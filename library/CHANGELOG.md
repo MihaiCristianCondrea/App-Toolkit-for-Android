@@ -15,6 +15,8 @@
 
 - About's build-version row uses `AboutItemAction.VersionTap`. Handle this case in exhaustive
   `when` expressions over `AboutItemAction`.
+- `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
+  beside `SettingsDetailPlaceholder`. Update its import.
 
 ### Removed
 

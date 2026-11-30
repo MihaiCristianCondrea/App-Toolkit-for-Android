@@ -12,7 +12,7 @@ each row opening its destination in the shell.
   `SettingsEvent.Load`, and the list's overflow menu (`SettingsMenuActions`, which opens Help and
   feedback).
 - `SettingsScreenContent`, the stateless list with its loading, empty and failure states, and
-  `SettingsList`, the rows themselves.
+  `SettingsList` in `ui/views`, the rows themselves.
 - `SettingsProvider`, the contract an app implements to describe its settings.
 - `settingsScreen()`, the registration of `SettingsScreen` as a list page.
 - The settings search: a field above the rows, not in the app bar, that searches the host's rows
