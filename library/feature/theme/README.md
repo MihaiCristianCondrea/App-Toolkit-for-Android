@@ -13,7 +13,8 @@ screen's easter egg unlocks.
   `Loadable`) and `ThemeSettingsEvent`.
 - `ThemeSettingsScreenContent`, the stateless page with its loading and failure states, in
   `ThemeSettingsScreen.kt`.
-- `WeatherEffectAction`, the weather effect button in the page's app bar, and its dialog.
+- `WeatherEffectAction`, the weather effect button in the page's app bar, and `WeatherEffectDialog`
+  in `ui/views/dialogs`, the choice it opens.
 - `themeSettingsScreen()`, the registration of `ThemeSettingsScreen`. The display settings' dark theme
   row opens it by key. The page is `PaneRole.None`: display is itself a detail beside the settings
   list, and a detail opened from a detail would replace it instead of stacking on it.

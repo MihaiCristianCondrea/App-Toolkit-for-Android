@@ -17,33 +17,21 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material3.ListItemDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.BasicAlertDialog
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.RadioButtonPreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.mappers.iconImageVector
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.mappers.labelResId
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.states.ThemeSettingsUiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.dialogs.WeatherEffectDialog
 import org.koin.compose.viewmodel.koinViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * The theme page's app bar action, once the About screen's easter egg is found: a button showing
@@ -74,54 +62,4 @@ internal fun WeatherEffectAction() {
             onSelected = { viewModel.onEvent(ThemeSettingsEvent.SetWeatherEffect(it)) },
         )
     }
-}
-
-/**
- * Chooses what falls over the app, the way the display settings choose the startup page: radio
- * rows, applied with Done.
- */
-@Composable
-internal fun WeatherEffectDialog(
-    current: WeatherEffect,
-    onDismiss: () -> Unit,
-    onSelected: (WeatherEffect) -> Unit,
-) {
-    var selected by rememberSaveable(current) { mutableStateOf(current) }
-    val options = WeatherEffect.entries
-
-    BasicAlertDialog(
-        onDismiss = onDismiss,
-        onConfirm = {
-            if (selected != current) {
-                onSelected(selected)
-            }
-            onDismiss()
-        },
-        icon = selected.iconImageVector(),
-        showDismissButton = false,
-        confirmButtonText = stringResource(id = CoreUiR.string.done_button_content_description),
-        title = stringResource(id = R.string.weather_effect),
-        content = {
-            Column(verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap)) {
-                Column(
-                    modifier = Modifier.selectableGroup(),
-                    verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap),
-                ) {
-                    options.forEachIndexed { index, effect ->
-                        RadioButtonPreferenceItem(
-                            text = stringResource(id = effect.labelResId()),
-                            selected = selected == effect,
-                            shapes = PreferenceItemDefaults.segmentedShapes(
-                                index = index,
-                                count = options.size,
-                            ),
-                            onSelect = { selected = effect },
-                        )
-                    }
-                }
-                MediumVerticalSpacer()
-                InfoMessageSection(message = stringResource(id = R.string.weather_effect_info))
-            }
-        },
-    )
 }
