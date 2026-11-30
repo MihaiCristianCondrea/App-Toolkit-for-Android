@@ -6,7 +6,7 @@ Status: live. Approved by Google Play review and published on November 8, 2026. 
 
 People calculating a restaurant gratuity and splitting the total equally between friends. The promise is to enter the bill, select a supported tip and read each person's share together with the tip and total. This is a local calculation, not a payment service, receipt scanner, itemized splitter or currency exchange tool.
 
-The Android source offers 10%, 15% and 20% tips, plus a tip-off checkbox. It accepts a positive whole-number party size. BillCurrency contains USD, EUR, GBP, RON, JPY and INR. BillSplitterRepository rounds the tip half up and each share up to the denomination's decimal places. Yen uses whole numbers. Screenshots preserve the rounding note.
+The Android source offers 10%, 15% and 20% tips, plus a tip-off checkbox. It accepts a positive whole-number party size. BillCurrency contains USD, EUR, GBP, RON, JPY and INR. SplitBillUseCase rounds the tip half up and each share up to the denomination's decimal places. Yen uses whole numbers. Screenshots preserve the rounding note.
 
 ## Listing text
 

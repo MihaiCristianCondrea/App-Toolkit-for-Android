@@ -4,7 +4,7 @@ Status: live. Approved by Google Play review and published on November 8, 2026. 
 
 ## Audience and positioning
 
-People converting everyday lengths, weights, temperatures, volumes and decimal storage sizes. The proposition is a readable pair of values, editable in either direction, with a swap control. Five categories and 25 units are verified in ConversionCategory, ConversionUnit and UnitConversionRepository under sample/feature/tiles. This is not a currency, scientific-calculator or camera-measurement campaign.
+People converting everyday lengths, weights, temperatures, volumes and decimal storage sizes. The proposition is a readable pair of values, editable in either direction, with a swap control. Five categories and 25 units are verified in ConversionCategory, ConversionUnit and ConvertUnitUseCase under sample/feature/tiles. This is not a currency, scientific-calculator or camera-measurement campaign.
 
 ## Listing text
 

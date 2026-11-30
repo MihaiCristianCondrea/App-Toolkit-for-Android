@@ -25,7 +25,7 @@ page frame, state handling, analytics hooks, and shared components.
   `SettingsPreference`, whose rows carry a `destination` key and an optional app `action`. They
   live here, not in the settings feature, so the features that describe settings (permissions, the
   app's provider) need no dependency on that feature.
-- Cross-feature contracts, such as `IssueReporterSheet` in `views/sheets`: one feature binds it in
+- Cross-feature contracts, such as `IssueReporterSheet` in `providers`: one feature binds it in
   Koin and another resolves it, so neither depends on the other.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and

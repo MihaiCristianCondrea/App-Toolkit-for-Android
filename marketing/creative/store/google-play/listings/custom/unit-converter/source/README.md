@@ -34,7 +34,7 @@ The four compositions serve different roles: a close converter hero, a two-devic
 - scripts/bundle.mjs inlines the installed symbol fonts to avoid interrupted WOFF2 HTTP requests. Every capture requires Google Sans Flex and both Material Symbol fonts to be loaded.
 - The verifier renders clean, caption-free and debug images and checks geometry, caption contrast, interference and pixel-weighted balance. placement.json records every projected control, shape, silhouette and pair measurement.
 
-Length shows 1 m = 100 cm, mass 2.26796185 kg = 5 lb, volume 1 L = 1000 mL, temperature 20 Celsius = 68 Fahrenheit, and data 1 GB = 1000 MB. The mass pair is exact under UnitConversionRepository's decimal factors. The Data note remains visible inside the whole Pixel.
+Length shows 1 m = 100 cm, mass 2.26796185 kg = 5 lb, volume 1 L = 1000 mL, temperature 20 Celsius = 68 Fahrenheit, and data 1 GB = 1000 MB. The mass pair is exact under ConvertUnitUseCase's decimal factors. The Data note remains visible inside the whole Pixel.
 
 The feature graphic, icon and large-screen upload assets are preserved. Earlier hero-study images remain as design history; contact-clean.png shows the current campaign.
 
