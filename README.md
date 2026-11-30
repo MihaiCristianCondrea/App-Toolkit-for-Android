@@ -142,9 +142,10 @@ library features cannot depend on each other beyond the edges listed in `ModuleB
 which shrink as each feature moves to the shell graph.
 
 Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. In library
-production sources, the task parses Kotlin declarations to check Compose preview filenames,
-feature screen files and ViewModel packages. Run `./gradlew :declaration-checker:test` for the
-checker tests. Child ownership and single-use values still require code review.
+production sources, the task parses Kotlin declarations to check Compose preview filenames and
+that screen, dialog and sheet entry point files hold only the entry point and its content. Run
+`./gradlew :declaration-checker:test` for the checker tests. Child ownership and single-use values
+still require code review.
 
 The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration.
 Feature Android components are declared by their owning manifests, advertising configuration lives

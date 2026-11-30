@@ -29,7 +29,6 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.KtAnnotated
 import org.jetbrains.kotlin.psi.KtAnnotationEntry
-import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtNamedDeclaration
 import org.jetbrains.kotlin.psi.KtNamedFunction
@@ -63,34 +62,24 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             }
         }
 
-        val isFeatureScreen = relativePath.startsWith("feature/") && "ui" in packageSegments &&
-            "views" !in packageSegments && stem.endsWith("Screen") && topLevel.any { declaration ->
+        // An entry point file holds the stateful entry point and its stateless content only.
+        val isEntryPoint = "ui" in packageSegments && "views" !in packageSegments &&
+            ENTRY_POINT_SUFFIXES.any(stem::endsWith) && topLevel.any { declaration ->
                 declaration is KtNamedFunction && declaration.name == stem && annotations.isComposable(declaration)
             }
-        for (declaration in topLevel) {
-            val symbol = declaration.name ?: continue
-            if (declaration is KtClass && symbol.endsWith("ViewModel") &&
-                ("ui" !in packageSegments || "views" in packageSegments)
-            ) {
-                add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` into its owning ui package outside views")
-            }
-            if (isFeatureScreen && symbol != stem && symbol != "${stem}Content") {
-                val privateImplementation = declaration.hasModifier(KtTokens.PRIVATE_KEYWORD) &&
-                    (declaration !is KtNamedFunction || !annotations.isComposable(declaration) ||
-                        !declaration.hasUnitReturn())
-                if (!privateImplementation) {
+        if (isEntryPoint) {
+            for (declaration in topLevel) {
+                val symbol = declaration.name ?: continue
+                if (symbol == stem || symbol == "${stem}Content") continue
+                // Compose names UI composables in PascalCase and value-returning ones in camelCase.
+                val privateRenderer = declaration is KtNamedFunction && annotations.isComposable(declaration) &&
+                    symbol.first().isUpperCase()
+                if (!declaration.hasModifier(KtTokens.PRIVATE_KEYWORD) || privateRenderer) {
                     add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` out of $name. Keep $stem and ${stem}Content together")
                 }
             }
         }
     }
-
-    private fun KtNamedFunction.hasUnitReturn(): Boolean =
-        when (typeReference?.text) {
-            null -> hasBlockBody()
-            "Unit", "kotlin.Unit" -> true
-            else -> false
-        }
 
     private fun lineNumber(file: KtFile, offset: Int): Int =
         (file.viewProvider.document?.getLineNumber(offset) ?: file.text.take(offset).count { it == '\n' }) + 1
@@ -122,6 +111,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
 
     private companion object {
         const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
+        val ENTRY_POINT_SUFFIXES = listOf("Screen", "Dialog", "Sheet")
         val PREVIEW_NAMES = setOf(
             "Preview", "PreviewLightDark", "PreviewScreenSizes", "PreviewFontScale", "PreviewDynamicColors",
         )

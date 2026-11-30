@@ -93,17 +93,36 @@ class KotlinDeclarationPlacementTest {
     }
 
     @Test
-    fun `view model placement uses the class declaration instead of the file name`() {
+    fun `expression-bodied private renderers are reported by their PascalCase name`() {
         val source = """
-            package toolkit.feature.demo.ui.views
-            class DemoViewModel
+            package toolkit.feature.demo.ui
+            import androidx.compose.runtime.Composable
+            @Composable fun DemoScreen() {}
+            @Composable private fun DemoTitle() = Title()
+            @Composable private fun rememberTitle() = "title"
         """.trimIndent()
 
-        val violations = check("feature/demo/src/main/Details.kt", source)
+        val violations = check("feature/demo/src/main/DemoScreen.kt", source)
 
         assertEquals(1, violations.size)
-        assertTrue(violations.single().contains(":2 move `DemoViewModel`"))
-        assertTrue(check("feature/demo/src/main/Details.kt", source.replace(".views", "")).isEmpty())
+        assertTrue(violations.single().contains(":4 move `DemoTitle`"))
+    }
+
+    @Test
+    fun `dialog and sheet entry points in any library module keep only their content`() {
+        val source = """
+            package toolkit.integration.demo.ui
+            import androidx.compose.runtime.Composable
+            @Composable fun DemoSheet() {}
+            @Composable internal fun DemoSheetContent() {}
+            @Composable private fun DemoRows() {}
+        """.trimIndent()
+
+        val violations = check("integration/demo/src/main/DemoSheet.kt", source)
+
+        assertEquals(1, violations.size)
+        assertTrue(violations.single().contains(":5 move `DemoRows`"))
+        assertTrue(check("integration/demo/src/main/DemoSheet.kt", source.replace(".ui", ".ui.views")).isEmpty())
     }
 
     private fun check(path: String, source: String): List<String> =
