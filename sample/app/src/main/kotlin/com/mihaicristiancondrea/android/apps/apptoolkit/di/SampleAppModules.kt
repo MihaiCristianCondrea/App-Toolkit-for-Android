@@ -17,13 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
-import android.content.Context
-import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.apptoolkit.di.appToolkitHostModules
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.di.appsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.display.di.displayModule
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.faq.utils.constants.FaqConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.di.onboardingModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.di.settingsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.startup.ui.providers.AppStartupProvider
@@ -31,8 +28,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.di.tilesMo
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.di.widgetModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import org.koin.android.ext.koin.androidContext
-import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 
 /** The exact Koin graph started by the sample application. */
@@ -53,19 +48,3 @@ internal fun sampleToolkitModules(hostBuildConfig: AppToolkitHostBuildConfig): L
         startupProviderFactory = ::AppStartupProvider,
         hostProviderModules = listOf(settingsModule, displayModule, aboutModule(hostBuildConfig)),
     )
-
-fun initializeKoin(context: Context) {
-    val appToolkitBuildConfig = AppToolkitHostBuildConfig(
-        applicationId = BuildConfig.APPLICATION_ID,
-        isDebugBuild = BuildConfig.DEBUG,
-        versionName = BuildConfig.VERSION_NAME,
-        versionCode = BuildConfig.VERSION_CODE.toLong(),
-        githubToken = BuildConfig.GITHUB_TOKEN,
-        faqProductId = FaqConstants.FAQ_PRODUCT_ID,
-    )
-
-    startKoin {
-        androidContext(androidContext = context)
-        modules(modules = sampleAppModules(hostBuildConfig = appToolkitBuildConfig))
-    }
-}
