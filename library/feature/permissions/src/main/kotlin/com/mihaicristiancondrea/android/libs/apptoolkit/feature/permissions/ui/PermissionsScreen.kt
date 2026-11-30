@@ -27,7 +27,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
@@ -40,6 +39,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.analytics.PERMISSIONS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.constants.PermissionKeys
 
 /** Describes permissions. Text resolves against the current UI locale on every configuration change. */
@@ -53,11 +53,6 @@ fun PermissionsScreen() {
         )
     }
 }
-
-private val PERMISSIONS_SCREEN: TrackedScreen = TrackedScreen(
-    name = "Permissions",
-    className = "PermissionsScreen",
-)
 
 @Composable
 internal fun permissionsConfig(): SettingsConfig {

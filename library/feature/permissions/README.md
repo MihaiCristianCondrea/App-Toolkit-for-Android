@@ -61,8 +61,9 @@ flowchart TD
 ## Internal implementations
 
 - Localized catalogue assembly and grouped row rendering in `ui/PermissionsScreen.kt`, sibling
-  preview in `ui/PermissionsScreenPreview.kt`, and stable keys in `ui/constants/PermissionKeys.kt`.
-- `PermissionsPageTest` covers `permissionsScreen()` registration and host override behavior.
+  preview in `ui/PermissionsScreenPreview.kt`, stable keys in `ui/constants/PermissionKeys.kt`, and
+  the tracked screen in `ui/analytics/PermissionsAnalytics.kt`.
+- `PermissionsNavigationTest` covers `permissionsScreen()` registration and host override behavior.
 - `PermissionsLocaleTest` in `:sample:app` verifies English-to-Romanian resource updates without
   recreating the screen. It passed on the API 37 emulator.
 
