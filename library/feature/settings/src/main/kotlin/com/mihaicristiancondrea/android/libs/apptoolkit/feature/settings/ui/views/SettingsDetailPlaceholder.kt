@@ -72,7 +72,7 @@ fun SettingsDetailPlaceholder(
         contentAlignment = Alignment.Center,
     ) {
         Card(
-            modifier = Modifier.widthIn(max = PlaceholderMaxWidth),
+            modifier = Modifier.widthIn(max = 516.dp),
             shape = MaterialTheme.shapes.extraLarge,
         ) {
             Column(
@@ -113,5 +113,3 @@ fun SettingsDetailPlaceholder(
         }
     }
 }
-
-private val PlaceholderMaxWidth = 516.dp

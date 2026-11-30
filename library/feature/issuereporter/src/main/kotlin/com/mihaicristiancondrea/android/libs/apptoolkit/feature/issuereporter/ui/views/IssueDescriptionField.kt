@@ -32,7 +32,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.Gen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.constants.IssueReporterUiConstants
 
 /**
  * The report body: the toolkit's Markdown editor, cut into the grouped form above and below it.
@@ -42,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
  * typed, and the formatting bar edits the Markdown source, so someone can fence a stack trace or
  * list reproduction steps without knowing the syntax.
  *
- * Growth is capped at [IssueReporterUiConstants.DESCRIPTION_MAX_LINES] rows; past that the field
+ * Growth is capped at 12 rows; past that the field
  * scrolls internally instead of pushing the rest of the form off screen while a long log is pasted
  * in.
  *
@@ -67,8 +66,8 @@ internal fun IssueDescriptionField(
         placeholder = stringResource(id = R.string.issue_description_placeholder),
         leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Description),
         leadingIconContentDescription = stringResource(id = R.string.issue_description_label),
-        minLines = IssueReporterUiConstants.DESCRIPTION_MIN_LINES,
-        maxLines = IssueReporterUiConstants.DESCRIPTION_MAX_LINES,
+        minLines = 5,
+        maxLines = 12,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Sentences,
             imeAction = ImeAction.Default,

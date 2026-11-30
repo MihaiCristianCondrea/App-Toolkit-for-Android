@@ -41,8 +41,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
@@ -185,8 +183,6 @@ private fun DrawerHeader(graph: ShellGraph) {
         )
     }
 }
-
-internal val PermanentDrawerWidth: Dp = 300.dp
 
 /** A drawer keeps clear of the top and start; its rows pad the bottom themselves, to scroll behind it. */
 internal val DrawerContentInsets: WindowInsets

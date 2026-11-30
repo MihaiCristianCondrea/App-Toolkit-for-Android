@@ -43,6 +43,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -160,7 +161,7 @@ internal fun ShellFrame(
             if (framed) {
                 when (layout.mode) {
                     ShellLayoutMode.PermanentDrawer -> PermanentDrawerSheet(
-                        Modifier.width(PermanentDrawerWidth),
+                        Modifier.width(300.dp),
                         drawerContainerColor = if (tinted) frameColor else DrawerDefaults.standardContainerColor,
                         windowInsets = DrawerContentInsets,
                     ) {

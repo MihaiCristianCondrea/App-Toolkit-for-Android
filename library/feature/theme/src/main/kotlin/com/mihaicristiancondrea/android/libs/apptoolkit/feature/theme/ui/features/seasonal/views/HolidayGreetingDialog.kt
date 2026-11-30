@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -68,7 +69,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.HolidayGreetingLayoutConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.mappers.toHolidayGreetingStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models.HolidayGreetingStyle
 import kotlin.math.roundToInt
@@ -128,19 +128,13 @@ internal fun HolidayGreetingContent(
             .safeDrawingPadding(),
         contentAlignment = Alignment.Center,
     ) {
+        // The card is 280 to 400 dp wide and at least 240 dp tall, or fills a smaller window. It
+        // prefers 65% of the window's height, up to 500 dp, and lays out compactly under 420 dp.
         val windowMargin: Dp = MaterialTheme.spacing.extraExtraLargeCompact
-        val cardWidth: Dp = min(maxWidth - windowMargin, HolidayGreetingLayoutConstants.MAX_CARD_WIDTH)
-            .coerceAtLeast(min(maxWidth, HolidayGreetingLayoutConstants.MIN_CARD_WIDTH))
-        val maxCardHeight: Dp = (maxHeight - windowMargin)
-            .coerceAtLeast(min(maxHeight, HolidayGreetingLayoutConstants.MIN_CARD_HEIGHT))
-        val preferredHeight: Dp = min(
-            min(
-                maxHeight * HolidayGreetingLayoutConstants.PREFERRED_HEIGHT_FRACTION,
-                HolidayGreetingLayoutConstants.MAX_PREFERRED_CARD_HEIGHT,
-            ),
-            maxCardHeight,
-        )
-        val compact: Boolean = maxCardHeight < HolidayGreetingLayoutConstants.COMPACT_CARD_HEIGHT
+        val cardWidth: Dp = min(maxWidth - windowMargin, 400.dp).coerceAtLeast(min(maxWidth, 280.dp))
+        val maxCardHeight: Dp = (maxHeight - windowMargin).coerceAtLeast(min(maxHeight, 240.dp))
+        val preferredHeight: Dp = min(min(maxHeight * 0.65f, 500.dp), maxCardHeight)
+        val compact: Boolean = maxCardHeight < 420.dp
         val title = stringResource(style.title)
         val cardShape = MaterialTheme.shapes.extraLarge
         Box(
@@ -157,11 +151,8 @@ internal fun HolidayGreetingContent(
             GreetingLayout(
                 style = style,
                 preferredHeight = preferredHeight,
-                minVisibleArt = if (compact) {
-                    HolidayGreetingLayoutConstants.MIN_VISIBLE_ART_COMPACT
-                } else {
-                    HolidayGreetingLayoutConstants.MIN_VISIBLE_ART
-                },
+                // In a short window the choices matter more than the whole of the art.
+                minVisibleArt = if (compact) 0.3f else 0.55f,
                 header = { GreetingHeader(style = style, title = title, compact = compact) },
                 actions = {
                     GreetingActions(
@@ -217,10 +208,12 @@ private fun GreetingLayout(
         val fullWidth = Constraints(minWidth = width, maxWidth = width)
         val headPlaceable = head.first().measure(fullWidth)
         val actPlaceable = act.first().measure(fullWidth)
-        val artHeight = (width / HolidayGreetingLayoutConstants.ILLUSTRATION_ASPECT_RATIO).roundToInt()
+        // The illustrations are drawn on a 360 by 480 viewport. Their scene, the middle band, starts
+        // 140 units down and is 200 units tall, with sky above it and ground below.
+        val artHeight = (width / (360f / 480f)).roundToInt()
         val artPlaceable = art.first().measure(Constraints.fixed(width, artHeight))
-        val sceneTop = (artHeight * HolidayGreetingLayoutConstants.SCENE_TOP_FRACTION).roundToInt()
-        val sceneHeight = (artHeight * HolidayGreetingLayoutConstants.SCENE_HEIGHT_FRACTION).roundToInt()
+        val sceneTop = (artHeight * (140f / 480f)).roundToInt()
+        val sceneHeight = (artHeight * (200f / 480f)).roundToInt()
         val minArtGap = (sceneHeight * minVisibleArt).roundToInt()
         val height = maxOf(
             preferredHeightPx,

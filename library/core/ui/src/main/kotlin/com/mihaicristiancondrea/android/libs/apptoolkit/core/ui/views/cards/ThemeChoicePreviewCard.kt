@@ -60,7 +60,6 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.elevation.elevation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemeChoiceCardConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraTinyVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
@@ -92,8 +91,9 @@ fun ThemeChoicePreviewCard(
         MaterialTheme.colorScheme.surfaceContainerHigh
     }
 
+    // A selected card lifts between Material's level 2 (3 dp) and level 3 (6 dp).
     val cardElevation = if (isSelected) {
-        ThemeChoiceCardConstants.SELECTED_ELEVATION
+        4.dp
     } else {
         MaterialTheme.elevation.level1
     }

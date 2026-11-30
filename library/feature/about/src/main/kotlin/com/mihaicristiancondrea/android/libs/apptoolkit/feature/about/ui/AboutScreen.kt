@@ -42,7 +42,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.ABOUT_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.aboutPreferenceTapEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.constants.AboutEasterEggConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItem
@@ -70,7 +69,7 @@ fun AboutScreen(
     val context: Context = LocalContext.current
     ScreenHost(screen = ABOUT_SCREEN, status = state.items, viewModel = viewModel) {
         TapCelebration(
-            threshold = AboutEasterEggConstants.EASTER_EGG_TAPS,
+            threshold = 5,
             onTap = onVersionTap,
             onThresholdReached = { viewModel.onEvent(event = AboutEvent.EasterEggFound) },
             modifier = Modifier.fillMaxHeight(),

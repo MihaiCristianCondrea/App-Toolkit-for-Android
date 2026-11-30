@@ -61,11 +61,25 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val animationsDisabled: Boolean = remember(context) { context.isSystemAnimationDisabled() }
     val isDarkSurface: Boolean = isAppInDarkTheme(themeMode = state.themeMode)
+    // White snow and pale streaks vanish on a light surface, so light themes get a cold blue-grey
+    // snow and a deeper slate-blue rain.
     val snowStyle: SnowfallStyle = remember(isDarkSurface) {
-        SnowfallStyle(colors = if (isDarkSurface) darkSurfaceSnow else lightSurfaceSnow)
+        SnowfallStyle(
+            colors = if (isDarkSurface) {
+                listOf(Color.White, Color(0xFFDCE8F5))
+            } else {
+                listOf(Color(0xFF8FAACB), Color(0xFFA9C0DB))
+            },
+        )
     }
     val rainStyle: RainfallStyle = remember(isDarkSurface) {
-        RainfallStyle(colors = if (isDarkSurface) darkSurfaceRain else lightSurfaceRain)
+        RainfallStyle(
+            colors = if (isDarkSurface) {
+                listOf(Color(0xFFB3C7DD), Color(0xFFD6E2EF))
+            } else {
+                listOf(Color(0xFF5E7A99), Color(0xFF7890AD))
+            },
+        )
     }
 
     Box(
@@ -86,13 +100,3 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
         }
     }
 }
-
-private val darkSurfaceSnow: List<Color> = listOf(Color.White, Color(0xFFDCE8F5))
-
-/** White snow vanishes on a light surface, so light themes get a cold blue-grey instead. */
-private val lightSurfaceSnow: List<Color> = listOf(Color(0xFF8FAACB), Color(0xFFA9C0DB))
-
-private val darkSurfaceRain: List<Color> = listOf(Color(0xFFB3C7DD), Color(0xFFD6E2EF))
-
-/** Pale streaks disappear on a light surface, so light themes get a deeper slate blue. */
-private val lightSurfaceRain: List<Color> = listOf(Color(0xFF5E7A99), Color(0xFF7890AD))

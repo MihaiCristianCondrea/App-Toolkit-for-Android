@@ -51,7 +51,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -83,9 +82,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-
-/** How wide an onboarding page grows on a large window; it is centred in the rest. */
-private val OnboardingContentMaxWidth: Dp = 640.dp
 
 /**
  * The onboarding start screen: the host's pages from [OnboardingProvider], with Skip, Back and
@@ -263,7 +259,7 @@ internal fun OnboardingScreenContent(
                     Box(
                         modifier = Modifier
                             .fillMaxHeight()
-                            .widthIn(max = OnboardingContentMaxWidth),
+                            .widthIn(max = 640.dp),
                     ) {
                         when (val page = pages[pageIndex]) {
                             is OnboardingPage.DefaultPage -> DefaultOnboardingPage(page = page)
