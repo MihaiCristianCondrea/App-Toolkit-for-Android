@@ -521,6 +521,10 @@ The file tree, templates and migration guidance are in the
   the same text for the failures a user can act on (offline, timeout, busy server, full storage)
   and the screen's own `fallback` for the rest, bugs included. A screen with failures of its own
   maps them first and passes the rest on.
+- **A retry in a snackbar** comes from `toErrorMessage(fallback, retryable = error.isRetryable)`,
+  which labels the action with `RetryActionLabel`. The screen's `onMessageAction` checks
+  `message.isRetry` and sends the event that runs the operation again, so the ViewModel and the
+  screen share one definition of the retry action.
 - **Floating action buttons follow the state** through `ScreenHost(fabs = ...)`, declared once for
   the screen rather than inside the cases of a `StateContent`.
 - **There is no action stream.** One-off effects such as navigation are added with the first screen

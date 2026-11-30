@@ -32,9 +32,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
@@ -72,7 +72,7 @@ fun AdvancedSettingsScreen() {
         status = state.cacheClear,
         viewModel = viewModel,
         onMessageAction = { message ->
-            if (message.actionLabel == UiText.StringResource(resourceId = CoreUiR.string.try_again)) {
+            if (message.isRetry) {
                 viewModel.onEvent(event = AdvancedSettingsEvent.ObserveDeveloperOptions)
             }
         },

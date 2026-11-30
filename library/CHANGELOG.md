@@ -8,6 +8,8 @@
 
 - `ScreenActionHandler` connects Compose content to a screen action handler and its ViewModel
   event dispatcher. `rememberTapThreshold` provides a saveable counter for repeated taps.
+- `toErrorMessage(fallback, retryable)` adds the shared Try again action to an error message, and
+  `UiMessage.isRetry` tells a screen's `onMessageAction` that the action is that retry.
 
 ### Changed
 

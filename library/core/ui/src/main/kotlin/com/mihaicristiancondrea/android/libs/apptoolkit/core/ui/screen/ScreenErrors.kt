@@ -92,10 +92,23 @@ fun Throwable.toFailed(
 ): Loadable.Failed = Loadable.Failed(message = toUiText(fallback), retryable = retryable)
 
 /**
- * This failure as an error [UiMessage]: [toUiText] with [fallback].
+ * The action label of a message whose action runs the failed operation again.
  */
-fun Throwable.toErrorMessage(fallback: UiText = GenericErrorText): UiMessage =
-    UiMessage(text = toUiText(fallback), isError = true)
+val RetryActionLabel: UiText = UiText.StringResource(R.string.try_again)
+
+/**
+ * This failure as an error [UiMessage]: [toUiText] with [fallback]. With [retryable], the message
+ * offers [RetryActionLabel], and the screen runs the operation again when [UiMessage.isRetry].
+ */
+fun Throwable.toErrorMessage(fallback: UiText = GenericErrorText, retryable: Boolean = false): UiMessage =
+    UiMessage(text = toUiText(fallback), isError = true, actionLabel = RetryActionLabel.takeIf { retryable })
+
+/**
+ * Whether this message's action runs the failed operation again, as one built by
+ * [toErrorMessage] with `retryable` does.
+ */
+val UiMessage.isRetry: Boolean
+    get() = actionLabel == RetryActionLabel
 
 private val NonRetryableNetworkReasons: Set<NetworkException.Reason> = setOf(
     NetworkException.Reason.CLIENT,

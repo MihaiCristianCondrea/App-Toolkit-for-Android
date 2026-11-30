@@ -33,7 +33,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.stat
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * Owns cache-clear status and developer options visibility.
@@ -69,16 +68,7 @@ class AdvancedSettingsViewModel(
         observeJob = observeJob.ifIsActive {
             developerOptionsUnlocked.collectReport(
                 action = AdvancedSettingsOperationNames.OBSERVE_DEVELOPER_OPTIONS,
-                onError = { error ->
-                    val message = error.toErrorMessage()
-                    showMessage(
-                        message = if (error.isRetryable) {
-                            message.copy(actionLabel = UiText.StringResource(resourceId = CoreUiR.string.try_again))
-                        } else {
-                            message
-                        },
-                    )
-                },
+                onError = { error -> showMessage(message = error.toErrorMessage(retryable = error.isRetryable)) },
             ) { isUnlocked ->
                 setState { copy(developerOptionsUnlocked = isUnlocked) }
             }

@@ -24,6 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class ScreenErrorsTest {
@@ -76,5 +77,16 @@ class ScreenErrorsTest {
 
         assertTrue(message.isError)
         assertEquals(UiText.StringResource(R.string.screen_error_no_internet), message.text)
+        assertNull(message.actionLabel)
+        assertFalse(message.isRetry)
+    }
+
+    @Test
+    fun `a retryable error message offers the retry action`() {
+        val message = StorageException(StorageException.Reason.BUSY).toErrorMessage(fallback, retryable = true)
+
+        assertEquals(RetryActionLabel, message.actionLabel)
+        assertTrue(message.isRetry)
+        assertFalse(UiMessage(text = fallback, actionLabel = UiText.DynamicString("Undo")).isRetry)
     }
 }

@@ -122,7 +122,8 @@ flowchart TD
   so a later change to the app's defaults does not move it.
 - The page passes the `ShellHost`'s `LocalShellPreferences` repository to `DeveloperOptionsViewModel`
   as a Koin parameter so state and writes always use the same store. A read failure keeps the last
-  settings visible and offers Try again in the error snackbar when `error.isRetryable` is true.
+  settings visible and offers Try again in the error snackbar when `error.isRetryable` is true,
+  through `toErrorMessage(retryable = ...)`; the screen sends `Load` when `message.isRetry`.
   `Load` restarts observation, replacing the previous collector. `DefaultShellPreferencesRepository`
   translates storage read failures to `StorageException`, so read retries trigger for both the
   default store and custom host repositories.
