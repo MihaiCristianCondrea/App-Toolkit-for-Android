@@ -125,6 +125,41 @@ class KotlinDeclarationPlacementTest {
         assertTrue(check("integration/demo/src/main/DemoSheet.kt", source.replace(".ui", ".ui.views")).isEmpty())
     }
 
+    @Test
+    fun `repository class needs a repository interface`() {
+        val source = """
+            package toolkit.feature.demo.data.repositories
+            interface DemoRepository
+            class DefaultDemoRepository(private val id: Int) : DemoRepository
+            object NoOpDemoRepository : toolkit.feature.demo.data.repositories.DemoRepository
+            class CounterRepository(private val id: Int)
+        """.trimIndent()
+
+        val violations = check("feature/demo/src/main/DemoRepository.kt", source)
+
+        assertEquals(1, violations.size)
+        assertTrue(violations.single().contains(":5 declare a `CounterRepository` interface"))
+    }
+
+    @Test
+    fun `parameterless Koin module function should be a property`() {
+        val source = """
+            package toolkit.feature.demo.di
+            import org.koin.core.module.Module
+            val demoModule: Module = module {}
+            fun demoModule(config: String): Module = module {}
+            @Deprecated("Use demoModule") fun legacyModule(): Module = demoModule
+            fun otherModule(): Module = module {}
+            fun demoModules(): List<Module> = listOf(demoModule)
+        """.trimIndent()
+
+        val violations = check("feature/demo/src/main/DemoModule.kt", source)
+
+        assertEquals(1, violations.size)
+        assertTrue(violations.single().contains(":6 declare `otherModule` as a `val otherModule: Module`"))
+        assertTrue(check("feature/demo/src/main/DemoModule.kt", source.replace(".di", ".ui")).isEmpty())
+    }
+
     private fun check(path: String, source: String): List<String> =
         KotlinDeclarationPlacement().use { it.violations(path, source) }
 }

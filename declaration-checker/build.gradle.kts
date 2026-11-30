@@ -30,17 +30,19 @@ tasks.test {
     useJUnitPlatform()
 }
 
-tasks.register<JavaExec>("checkLibraryDeclarations") {
+tasks.register<JavaExec>("checkDeclarations") {
     group = "verification"
-    description = "Checks Kotlin declarations in library production source files."
-    val libraryRoot = rootProject.layout.projectDirectory.dir("../library")
-    inputs.files(libraryRoot.asFileTree.matching {
-        include("**/src/main/**/*.kt")
-        exclude("**/build/**")
-    }).withPathSensitivity(PathSensitivity.RELATIVE)
+    description = "Checks Kotlin declarations in the library's and the sample's production source files."
+    val sourceRoots = listOf("library", "sample").map { rootProject.layout.projectDirectory.dir("../$it") }
+    sourceRoots.forEach { root ->
+        inputs.files(root.asFileTree.matching {
+            include("**/src/main/**/*.kt")
+            exclude("**/build/**")
+        }).withPathSensitivity(PathSensitivity.RELATIVE)
+    }
 
     // Keep the parser's compiler classes out of the Gradle and AGP classpaths.
     classpath = sourceSets.main.get().runtimeClasspath
-    mainClass.set("com.mihaicristiancondrea.android.apptoolkit.buildlogic.declarations.CheckLibraryDeclarationsKt")
-    args(libraryRoot.asFile.absolutePath)
+    mainClass.set("com.mihaicristiancondrea.android.apptoolkit.buildlogic.declarations.CheckDeclarationsKt")
+    args(sourceRoots.map { it.asFile.absolutePath })
 }

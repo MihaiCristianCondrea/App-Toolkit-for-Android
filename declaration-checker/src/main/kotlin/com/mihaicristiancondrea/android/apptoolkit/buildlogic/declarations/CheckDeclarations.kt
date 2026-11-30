@@ -20,20 +20,18 @@ package com.mihaicristiancondrea.android.apptoolkit.buildlogic.declarations
 import java.io.File
 
 fun main(args: Array<String>) {
-    val libraryRoot = File(args.single())
-    require(libraryRoot.isDirectory) { "Library source root does not exist: $libraryRoot" }
-    val files = libraryRoot.walkTopDown()
-        .onEnter { it.name != "build" }
-        .filter { it.extension == "kt" && "/src/main/" in it.invariantSeparatorsPath }
-        .toList()
+    val roots = args.map(::File)
+    roots.forEach { root -> require(root.isDirectory) { "Source root does not exist: $root" } }
+    val files = roots.flatMap { root ->
+        root.walkTopDown()
+            .onEnter { it.name != "build" }
+            .filter { it.extension == "kt" && "/src/main/" in it.invariantSeparatorsPath }
+            .map { file -> file to file.relativeTo(root.parentFile).invariantSeparatorsPath }
+            .toList()
+    }
     val violations = KotlinDeclarationPlacement().use { checker ->
-        files.flatMap { file ->
-            checker.violations(
-                relativePath = file.relativeTo(libraryRoot).invariantSeparatorsPath,
-                source = file.readText(),
-            )
-        }
+        files.flatMap { (file, relativePath) -> checker.violations(relativePath = relativePath, source = file.readText()) }
     }
     check(violations.isEmpty()) { violations.sorted().joinToString(separator = "\n") }
-    println("Checked Kotlin declaration placement in ${files.size} library production files.")
+    println("Checked Kotlin declaration placement in ${files.size} production files.")
 }

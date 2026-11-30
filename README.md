@@ -141,9 +141,15 @@ cannot depend on features or on
 library features cannot depend on each other beyond the edges listed in `ModuleBoundariesPlugin`,
 which shrink as each feature moves to the shell graph.
 
-Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. In library
-production sources, the task parses Kotlin declarations to check Compose preview filenames and
-that screen, dialog and sheet entry point files hold only the entry point and its content. Run
+Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. In library and
+sample production sources, the task parses Kotlin declarations to check that:
+
+- Compose previews sit in `*Preview.kt` files;
+- screen, dialog and sheet entry point files hold only the entry point and its content;
+- every repository class implements a repository interface;
+- a Koin module without parameters is a `val`, not a function.
+
+Run
 `./gradlew :declaration-checker:test` for the checker tests. Child ownership and single-use values
 still require code review.
 

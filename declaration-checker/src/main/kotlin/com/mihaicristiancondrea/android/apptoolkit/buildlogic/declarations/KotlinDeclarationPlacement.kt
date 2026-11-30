@@ -29,6 +29,8 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.KtAnnotated
 import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtClass
+import org.jetbrains.kotlin.psi.KtClassOrObject
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtNamedDeclaration
 import org.jetbrains.kotlin.psi.KtNamedFunction
@@ -67,6 +69,24 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             ENTRY_POINT_SUFFIXES.any(stem::endsWith) && topLevel.any { declaration ->
                 declaration is KtNamedFunction && declaration.name == stem && annotations.isComposable(declaration)
             }
+        for (declaration in topLevel) {
+            val symbol = declaration.name ?: continue
+            // A repository is an interface beside its implementation, so callers depend on the contract.
+            if (declaration is KtClassOrObject && symbol.endsWith("Repository") &&
+                !(declaration is KtClass && declaration.isInterface()) &&
+                declaration.superTypeListEntries.none { entry -> entry.typeAsUserType?.referencedName?.endsWith("Repository") == true }
+            ) {
+                add("$relativePath:${lineNumber(file, declaration.textOffset)} declare a `$symbol` interface and implement it in `Default$symbol`")
+            }
+            // A Koin module is a typed property, so every caller loads the same definitions.
+            if (packageSegments.lastOrNull() == "di" && declaration is KtNamedFunction &&
+                declaration.receiverTypeReference == null && declaration.valueParameters.isEmpty() &&
+                declaration.typeReference?.text == "Module" && declaration.annotationEntries.none { it.shortName?.asString() == "Deprecated" }
+            ) {
+                add("$relativePath:${lineNumber(file, declaration.textOffset)} declare `$symbol` as a `val $symbol: Module`")
+            }
+        }
+
         if (isEntryPoint) {
             for (declaration in topLevel) {
                 val symbol = declaration.name ?: continue

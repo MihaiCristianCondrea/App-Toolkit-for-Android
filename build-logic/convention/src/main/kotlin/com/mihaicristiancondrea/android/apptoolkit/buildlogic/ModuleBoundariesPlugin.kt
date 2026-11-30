@@ -50,7 +50,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         rootProject.tasks.register(CHECK_TASK_NAME) {
             group = "verification"
             description = "Checks dependency, package, Kotlin declaration and telemetry boundaries."
-            dependsOn(rootProject.gradle.includedBuild("declaration-checker").task(":checkLibraryDeclarations"))
+            dependsOn(rootProject.gradle.includedBuild("declaration-checker").task(":checkDeclarations"))
 
             doLast {
                 val sampleRoot = rootProject.layout.projectDirectory.dir("sample").asFile
