@@ -15,8 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.faq.utils.constants
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.faq.data.constants
 
+/** Identifies this app's questions in the FAQ service. */
 object FaqConstants {
     const val FAQ_PRODUCT_ID: String = "com.mihaicristiancondrea.toolkit"
 }
