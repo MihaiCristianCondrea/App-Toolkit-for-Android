@@ -60,8 +60,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.LiveToolsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.CompassRose
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.LevelFace
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.views.CompassRose
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.views.LevelFace
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.compassDirection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.size.size

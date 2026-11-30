@@ -24,11 +24,16 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.BillSplitterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.UnitConverterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.WheelToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.WaterEjectToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.protractorGeometry
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.contracts.UnitConverterToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.contracts.WaterEjectToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.models.protractorGeometry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -67,16 +72,16 @@ class RedesignStateTest {
         val repository = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository(preferences)
         val saved = SavedStateHandle()
         val first = RulerToolViewModel(repository, FakeTelemetryRepository(), saved)
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.RangeChanged(.2f,.8f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.MarkerMoved(.3f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.ScaleChanged(1.4f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.Dismiss)
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.RangeChanged(.2f,.8f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.MarkerMoved(.3f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.ScaleChanged(1.4f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.Dismiss)
         val restored = RulerToolViewModel(repository, FakeTelemetryRepository(), saved)
         assertEquals(first.state.value, restored.state.value)
         assertEquals(.3f, restored.state.value.marker)
         assertEquals(.2f, restored.state.value.start)
         assertEquals(.8f, restored.state.value.end)
-        restored.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.SaveScale)
+        restored.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.SaveScale)
         assertEquals(1.4f, preferences.rulerScale.value)
     }
     @Test fun converterSwapAndRestoration() {

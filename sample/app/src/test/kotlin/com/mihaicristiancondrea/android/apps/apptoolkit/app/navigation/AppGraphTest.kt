@@ -18,6 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
 import android.content.Intent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
