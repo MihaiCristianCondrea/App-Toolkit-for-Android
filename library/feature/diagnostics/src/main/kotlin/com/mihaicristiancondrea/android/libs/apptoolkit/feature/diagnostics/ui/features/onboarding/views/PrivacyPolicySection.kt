@@ -20,6 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Launch
@@ -40,7 +42,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 
 /** Displays the onboarding privacy note and a button that opens the privacy policy. */
@@ -65,7 +66,7 @@ fun PrivacyPolicySection() {
             modifier = Modifier.padding(horizontal = MaterialTheme.spacing.extraLargeCompact),
         )
 
-        MediumVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.medium))
 
         GeneralButton(
             style = GeneralButtonStyle.Outlined,

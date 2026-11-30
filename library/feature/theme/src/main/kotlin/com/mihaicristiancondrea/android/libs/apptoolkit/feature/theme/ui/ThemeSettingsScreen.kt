@@ -27,6 +27,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openDisplaySettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenActionHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
@@ -39,6 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analyti
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.staticPaletteSelectEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.themeModeSelectEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.constants.ThemeLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.states.ThemeSettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.ThemeSettingsList
@@ -59,47 +61,48 @@ fun ThemeSettingsScreen() {
     val context: Context = LocalContext.current
 
     ScreenHost(screen = THEME_SCREEN, status = state.preferences, viewModel = viewModel) {
-        ThemeSettingsScreenContent(
-            state = state,
+        val padding = contentPadding()
+        ScreenActionHandler(
             onEvent = viewModel::onEvent,
-            onPaletteTabSelected = { page ->
-                telemetry.logEvent(paletteTabSelectEvent(page = page))
-            },
-            onDynamicPaletteSelected = { variant ->
-                telemetry.logEvent(dynamicPaletteSelectEvent(variant = variant))
-                viewModel.onEvent(ThemeSettingsEvent.SelectDynamicPalette(variant = variant))
-            },
-            onStaticPaletteSelected = { id, seasonal ->
-                telemetry.logEvent(staticPaletteSelectEvent(id = id, seasonal = seasonal))
-                viewModel.onEvent(ThemeSettingsEvent.SelectStaticPalette(id = id))
-            },
-            onThemeModeSelected = { mode ->
-                telemetry.logEvent(themeModeSelectEvent(mode = mode))
-                viewModel.onEvent(ThemeSettingsEvent.SelectThemeMode(mode = mode))
-            },
-            onAmoledModeChanged = { enabled ->
-                telemetry.logEvent(amoledToggleEvent(enabled = enabled))
-                viewModel.onEvent(ThemeSettingsEvent.SetAmoledMode(enabled = enabled))
-            },
-            onOpenDisplaySettings = {
-                val opened: Boolean = context.openDisplaySettings()
-                telemetry.logEvent(openDisplaySettingsEvent(opened = opened))
-                if (!opened) {
-                    Log.w(ThemeLogTags.THEME_SETTINGS_SCREEN, "Failed to open display settings from theme page")
+            handleAction = { action: ThemeSettingsAction, onEvent ->
+                when (action) {
+                    ThemeSettingsAction.Retry -> onEvent(ThemeSettingsEvent.Load)
+                    is ThemeSettingsAction.SelectPaletteTab ->
+                        telemetry.logEvent(event = paletteTabSelectEvent(page = action.page))
+                    is ThemeSettingsAction.SelectDynamicPalette -> {
+                        telemetry.logEvent(event = dynamicPaletteSelectEvent(variant = action.variant))
+                        onEvent(ThemeSettingsEvent.SelectDynamicPalette(variant = action.variant))
+                    }
+                    is ThemeSettingsAction.SelectStaticPalette -> {
+                        telemetry.logEvent(event = staticPaletteSelectEvent(id = action.id, seasonal = action.seasonal))
+                        onEvent(ThemeSettingsEvent.SelectStaticPalette(id = action.id))
+                    }
+                    is ThemeSettingsAction.SelectThemeMode -> {
+                        telemetry.logEvent(event = themeModeSelectEvent(mode = action.mode))
+                        onEvent(ThemeSettingsEvent.SelectThemeMode(mode = action.mode))
+                    }
+                    is ThemeSettingsAction.SetAmoledMode -> {
+                        telemetry.logEvent(event = amoledToggleEvent(enabled = action.enabled))
+                        onEvent(ThemeSettingsEvent.SetAmoledMode(enabled = action.enabled))
+                    }
+                    ThemeSettingsAction.OpenDisplaySettings -> {
+                        val opened = context.openDisplaySettings()
+                        telemetry.logEvent(event = openDisplaySettingsEvent(opened = opened))
+                        if (!opened) {
+                            Log.w(ThemeLogTags.THEME_SETTINGS_SCREEN, "Failed to open display settings from theme page")
+                        }
+                    }
                 }
             },
-            contentPadding = contentPadding(),
-        )
+        ) { onAction ->
+            ThemeSettingsScreenContent(state = state, onAction = onAction, contentPadding = padding)
+        }
     }
 }
 
 /**
- * Renders [state] and reports each tap through its own callback, so the caller can log it.
+ * Renders [state] and reports interactions through [onAction].
  *
- * @param onEvent Receives [ThemeSettingsEvent.Load] from the failure screen's retry.
- * @param onPaletteTabSelected Called with the pager page a palette tab opens.
- * @param onStaticPaletteSelected Called with the palette id and whether it is a holiday palette in
- * its season.
  * @param contentPadding Padding from the shell, applied inside the list and the state screens.
  * @param supportsDynamicColors Whether the device offers wallpaper colors, which adds the palette
  * tabs.
@@ -107,13 +110,7 @@ fun ThemeSettingsScreen() {
 @Composable
 internal fun ThemeSettingsScreenContent(
     state: ThemeSettingsUiState,
-    onEvent: (ThemeSettingsEvent) -> Unit,
-    onPaletteTabSelected: (page: Int) -> Unit,
-    onDynamicPaletteSelected: (variant: Int) -> Unit,
-    onStaticPaletteSelected: (id: String, seasonal: Boolean) -> Unit,
-    onThemeModeSelected: (mode: String) -> Unit,
-    onAmoledModeChanged: (enabled: Boolean) -> Unit,
-    onOpenDisplaySettings: () -> Unit,
+    onAction: (ThemeSettingsAction) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
     supportsDynamicColors: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
@@ -122,19 +119,14 @@ internal fun ThemeSettingsScreenContent(
         state = state.preferences,
         modifier = modifier,
         contentPadding = contentPadding,
-        onRetry = { onEvent(ThemeSettingsEvent.Load) },
+        onRetry = { onAction(ThemeSettingsAction.Retry) },
     ) { ready ->
         ThemeSettingsList(
             preferences = ready.value,
             seasonalThemesUnlocked = state.seasonalThemesUnlocked,
             supportsDynamicColors = supportsDynamicColors,
             contentPadding = contentPadding,
-            onPaletteTabSelected = onPaletteTabSelected,
-            onDynamicPaletteSelected = onDynamicPaletteSelected,
-            onStaticPaletteSelected = onStaticPaletteSelected,
-            onThemeModeSelected = onThemeModeSelected,
-            onAmoledModeChanged = onAmoledModeChanged,
-            onOpenDisplaySettings = onOpenDisplaySettings,
+            onAction = onAction,
         )
     }
 }

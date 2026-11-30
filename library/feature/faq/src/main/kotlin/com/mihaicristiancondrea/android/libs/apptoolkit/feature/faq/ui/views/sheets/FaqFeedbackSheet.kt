@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.sheets
 
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Lightbulb
@@ -33,8 +35,6 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.GroupedAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.GroupedActionList
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeCompactVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import kotlinx.collections.immutable.persistentListOf
 
@@ -59,7 +59,7 @@ internal fun FaqFeedbackSheet(
             style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.padding(horizontal = MaterialTheme.spacing.extraLargeCompact),
         )
-        SmallVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.small))
 
         GroupedActionList(
             modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium),
@@ -79,6 +79,6 @@ internal fun FaqFeedbackSheet(
             ),
         )
 
-        ExtraLargeCompactVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraLargeCompact))
     }
 }

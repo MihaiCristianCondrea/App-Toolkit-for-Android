@@ -32,7 +32,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
@@ -50,24 +49,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
-import org.koin.compose.koinInject
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-
-/**
- * Displays the help destination's app bar actions with saveable version dialog state.
- * Requires an [AppVersionInfo] binding in the host's Koin graph.
- */
-@Composable
-fun FaqMenuActions() {
-    val config: AppVersionInfo = koinInject()
-    var showDialog by rememberSaveable { mutableStateOf(value = false) }
-    FaqScreenMenuActions(
-        config = config,
-        showDialog = showDialog,
-        onShowDialogChange = { showDialog = it },
-    )
-}
 
 /**
  * Displays the help overflow actions and version dialog.

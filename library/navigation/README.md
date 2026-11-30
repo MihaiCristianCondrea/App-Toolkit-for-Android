@@ -218,8 +218,8 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 - `ShellNavDisplay`, `ShellBackHandler`, `ShellHomeScreen`, the scenes and their strategies,
   `ScreenTransition`, `ShellTransitions`, `ShellMotion` with its tab and screen transitions, and
   `ShellLayoutPolicy`. `CrossActivityBackMotion`, `PageScene` and `PageSurface` are internal.
-- The composition locals `LocalShellNavigator`, `LocalShellGraph`, `LocalPageKey`,
-  `LocalPaneRole`, `LocalShellSearch`, `LocalShellLayout`,
+- `LocalShellNavigator`, `LocalShellGraph` and `LocalPageKey` each have a declaration file in
+  `navigation`. The other composition locals include `LocalPaneRole`, `LocalShellSearch`, `LocalShellLayout`,
   `LocalShellMotion` and `LocalBesideNavigation`, with `isTopLevelPage`. While the shared colour
   beside the navigation follows scrolling, `BesideNavigation.scrollTint` is a `FrameScrollTint`,
   and app bars join it with `FollowScrollWithFrameTint`, saying how far to tint as a `FrameTint`:

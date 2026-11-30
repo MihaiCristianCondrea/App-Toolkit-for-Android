@@ -121,9 +121,9 @@ flowchart TD
   `SwitchDefaults`, `DividerDefaults`, `ListItemDefaults`) and `MaterialTheme.spacing` (from
   `:library:core:designsystem`) or explicit `dp` dimensions for layout spacing. Introduce a custom
   dimension object only when it defines a meaningful, reusable component contract.
-  `views/spacers/SystemBarsSpacers.kt` wraps `WindowInsets` spacing, and
-  `views/spacers/VerticalSpacers.kt` and `views/spacers/HorizontalSpacers.kt` provide themed
-  spacers backed by `MaterialTheme.spacing`.
+  `views/spacers/SystemBarsSpacers.kt` wraps `WindowInsets` spacing. Use a Compose `Spacer`
+  with the matching `MaterialTheme.spacing` token for an isolated gap, or a parent arrangement
+  for repeated gaps. The public vertical and horizontal spacer helpers retain their theme values.
 
 ## Public contracts
 

@@ -22,9 +22,11 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.NewReleases
@@ -53,7 +55,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenSta
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.analytics.CHANGELOG_SCREEN
@@ -143,7 +144,7 @@ internal fun ChangelogDialogContent(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(imageVector = Icons.Outlined.NewReleases, contentDescription = null)
-            LargeHorizontalSpacer()
+            Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.large))
             Text(
                 text = stringResource(id = R.string.changelog_title),
                 style = MaterialTheme.typography.headlineSmall,
@@ -173,7 +174,7 @@ internal fun ChangelogDialogContent(
                         horizontalArrangement = Arrangement.Center,
                     ) {
                         CircularWavyProgressIndicator()
-                        LargeHorizontalSpacer()
+                        Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.large))
                         Text(text = stringResource(id = R.string.loading_changelog_message))
                     }
                 },

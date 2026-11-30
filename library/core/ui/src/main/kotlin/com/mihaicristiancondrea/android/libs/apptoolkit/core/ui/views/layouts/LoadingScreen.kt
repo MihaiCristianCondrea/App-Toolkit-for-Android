@@ -21,7 +21,9 @@ import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -36,7 +38,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 
 /**
  * Fullscreen wrapper that displays an animated [LoadingIndicator].
@@ -68,7 +69,7 @@ fun LoadingScreen(
     ) {
         LoadingIndicator(modifier = Modifier.size(size = indicatorSize))
         if (showText) {
-            MediumVerticalSpacer()
+            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.medium))
             Text(
                 text = stringResource(R.string.loading),
                 style = MaterialTheme.typography.bodyMedium

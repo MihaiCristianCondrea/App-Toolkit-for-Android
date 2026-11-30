@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.featur
 import androidx.compose.ui.graphics.Color
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models.HolidayGreetingStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.styles.HolidayGreetingStyle
 
 /**
  * The greeting for each season. Christmas is a frosty night: navy sky under white text, snow fading

@@ -37,13 +37,7 @@ private fun ThemeSettingsScreenContentPreview() {
     MaterialTheme {
         ThemeSettingsScreenContent(
             state = ThemeSettingsUiState(preferences = Loadable.Ready(PreviewPreferences)),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
             supportsDynamicColors = false,
         )
     }
@@ -58,13 +52,7 @@ private fun ThemeSettingsScreenContentWallpaperColorsPreview() {
                 preferences = Loadable.Ready(PreviewPreferences.copy(dynamicColors = true)),
                 seasonalThemesUnlocked = true,
             ),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
             supportsDynamicColors = true,
         )
     }
@@ -76,13 +64,7 @@ private fun ThemeSettingsScreenContentLoadingPreview() {
     MaterialTheme {
         ThemeSettingsScreenContent(
             state = ThemeSettingsUiState(),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
         )
     }
 }

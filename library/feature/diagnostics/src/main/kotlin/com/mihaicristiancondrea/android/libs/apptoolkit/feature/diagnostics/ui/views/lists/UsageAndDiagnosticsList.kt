@@ -20,8 +20,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +37,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.se
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchCardItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.analytics.diagnosticsPrivacyChoicesEvent
@@ -60,7 +61,7 @@ internal fun UsageAndDiagnosticsList(
         verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.large),
     ) {
         animatedItem {
-            LargeVerticalSpacer()
+            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
         }
 
         animatedItem {

@@ -7,8 +7,8 @@ Displays a localized explanation of the permissions used by AppToolkit hosts.
 ## Owns
 
 - `PermissionsScreen`, the static permission catalogue and screen tracking.
-- `permissionsConfig()`, an internal composable that resolves existing resource IDs against the
-  current configuration, and `PermissionsContent`, the stateless grouped catalogue renderer.
+- `ui.providers.permissionsConfig()`, an internal composable that resolves existing resource IDs against the
+  current configuration, and `PermissionsScreenContent`, the stateless grouped catalogue renderer.
 - `permissionsScreen()`, the registration of `PermissionsScreen`.
 
 ## Does not own
@@ -36,7 +36,7 @@ flowchart TD
     Page[permissionsScreen] --> Screen[PermissionsScreen]
     Screen --> Resources[Current locale resources]
     Resources --> Config[SettingsConfig]
-    Config --> Content[PermissionsContent]
+    Config --> Content[PermissionsScreenContent]
 ```
 
 ## Architectural decisions
@@ -51,12 +51,12 @@ flowchart TD
   scroll position.
 - Screen-view tracking keeps the existing `Permissions` identity (`ScreenHost(screen = ...)`), and
   no `screen_state` event is emitted because nothing loads.
-- The public `PermissionsContent` still accepts a host-built `SettingsConfig` (including optional
+- The public `PermissionsScreenContent` still accepts a host-built `SettingsConfig` (including optional
   row icons and click actions); rows without an `action` render as non-clickable descriptive cards.
 
 ## Public contracts
 
-- `PermissionsScreen`, `PermissionsContent`, and `permissionsScreen()`.
+- `PermissionsScreen`, `PermissionsScreenContent`, and `permissionsScreen()`.
 
 ## Internal implementations
 

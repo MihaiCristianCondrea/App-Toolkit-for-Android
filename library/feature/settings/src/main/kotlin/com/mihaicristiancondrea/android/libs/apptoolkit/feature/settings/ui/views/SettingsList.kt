@@ -19,8 +19,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.vie
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -46,7 +48,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -110,7 +111,7 @@ fun SettingsList(
                     }
                 } else {
                     animatedItem(key = "settings_category_spacing_$categoryIndex") {
-                        LargeVerticalSpacer()
+                        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
                     }
                 }
 
@@ -155,7 +156,7 @@ private fun LazyListScope.searchResults(
     onPreferenceClick: (SettingsPreference) -> Unit,
 ) {
     animatedItem(key = "settings_search_spacing") {
-        LargeVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
     }
     if (results.isEmpty()) {
         animatedItem(key = "settings_search_empty") {

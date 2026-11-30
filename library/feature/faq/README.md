@@ -25,7 +25,8 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
   `faqModule(hostBuildConfig)`. The build config selects the debug or release catalog and
   provides `faqProductId`, which matches a catalog product ID or key.
 - The FAQ bindings use the host's Ktor client, diagnostics, telemetry and review use case.
-  The app bar resolves `AppVersionInfo` to render the version dialog.
+  The `ui.navigation.FaqMenuActions` app bar slot resolves `AppVersionInfo` and saves the version
+  dialog's visibility. `FaqScreenMenuActions` takes both from its caller.
 - Bind `AdsConfig` under `AdsQualifiers.HELP_NATIVE_AD`. Set `bannerAdUnitId` to a blank string
   to omit the ad row. The screen requires the binding even when ads are disabled. See
   [`:sample:integration:ads`](../../../sample/integration/ads/README.md).

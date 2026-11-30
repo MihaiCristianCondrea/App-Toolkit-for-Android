@@ -25,8 +25,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extens
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.SEASONAL_THEME_OVERLAY_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.holidayGreetingAnsweredEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.SEASONAL_THEME_OVERLAY_SCREEN_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.holidayGreetingAnsweredEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models.SeasonalWeather
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.contracts.SeasonalThemeOverlayEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
@@ -120,14 +121,18 @@ class SeasonalThemeOverlayViewModel(
                 WeatherEffect.Off -> false
             }
             val showRain = seasonalState.weatherEffect == WeatherEffect.Rain && unlocked && !holidaySnow
-            Triple(showSnowfall, showRain, themeState.themeMode)
+            SeasonalWeather(
+                showSnowfall = showSnowfall,
+                showRain = showRain,
+                themeMode = themeState.themeMode,
+            )
         }.distinctUntilChanged()
-            .collectReport(action = SeasonalThemeOperationNames.OBSERVE_WEATHER) { (showSnowfall, showRain, themeMode) ->
+            .collectReport(action = SeasonalThemeOperationNames.OBSERVE_WEATHER) { weather ->
                 setState {
                     copy(
-                        showSnowfall = showSnowfall,
-                        showRain = showRain,
-                        themeMode = themeMode,
+                        showSnowfall = weather.showSnowfall,
+                        showRain = weather.showRain,
+                        themeMode = weather.themeMode,
                     )
                 }
             }

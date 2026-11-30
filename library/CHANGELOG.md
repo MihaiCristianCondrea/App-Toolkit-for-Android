@@ -18,8 +18,15 @@
 - `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
   beside `SettingsDetailPlaceholder`. Update its import.
 
+- Theme settings dispatches typed UI actions and separates its weather control and greeting views
+  from the destination wiring.
+- The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
+  from `feature.faq.ui.navigation` when registering a custom help page.
+
 ### Removed
 
+- The public metrics for built-in native ad layouts. Custom View factories still use the public
+  builders and font weights and supply their own layout dimensions.
 - `SupportComposable()`, which only called `SupportScreen()`. Call `SupportScreen()`, or open the
   page with `navigator.navigate(key = SupportScreen)`. The page still reports `SupportComposable`
   as its GA4 screen class.

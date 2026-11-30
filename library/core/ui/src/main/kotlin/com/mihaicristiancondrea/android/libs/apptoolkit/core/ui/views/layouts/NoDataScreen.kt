@@ -21,7 +21,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -50,7 +52,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsCo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NoDataNativeAdCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
 
@@ -94,7 +95,7 @@ fun NoDataScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        LargeVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
         Box(
             contentAlignment = Alignment.Center
         ) {
@@ -118,7 +119,7 @@ fun NoDataScreen(
             color = if (isError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground
         )
         if (showRetry) {
-            LargeVerticalSpacer()
+            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
             GeneralButton(
                 onClick = onRetry,
                 icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Refresh),
@@ -126,7 +127,7 @@ fun NoDataScreen(
             )
         }
 
-        LargeVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
 
         // Only an ad that shows needs the ads configuration, so without one this renders without Koin.
         if (showAd) {
@@ -137,7 +138,7 @@ fun NoDataScreen(
             )
         }
 
-        LargeVerticalSpacer()
+        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
     }
 }
 

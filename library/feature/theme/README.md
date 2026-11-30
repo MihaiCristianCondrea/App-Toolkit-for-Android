@@ -8,13 +8,14 @@ screen's easter egg unlocks.
 
 ## Owns
 
-- Feature event builders and their bounded keys in `ui/analytics`; screens only report events.
+- Theme settings event builders in `ui/analytics` and greeting event builders in
+  `ui/features/seasonal/analytics`.
 - `ThemeSettingsScreen`, `ThemeSettingsViewModel`, `ThemeSettingsUiState` (whose `preferences` is a
   `Loadable`) and `ThemeSettingsEvent`.
 - `ThemeSettingsScreenContent`, the stateless page with its loading and failure states, in
   `ThemeSettingsScreen.kt`.
-- `WeatherEffectAction`, the weather effect button in the page's app bar, and `WeatherEffectDialog`
-  in `ui/views/dialogs`, the choice it opens.
+- `WeatherEffectAction` in `ui/views` and its `WeatherEffectDialog` in `ui/views/dialogs`.
+  The page registration observes the shared ViewModel and passes the current effect and callback.
 - `themeSettingsScreen()`, the registration of `ThemeSettingsScreen`. The display settings' dark theme
   row opens it by key. The page is `PaneRole.None`: display is itself a detail beside the settings
   list, and a detail opened from a detail would replace it instead of stacking on it.
@@ -82,11 +83,10 @@ flowchart TD
   they see, and the unlock can add palettes to them, so a placeholder would scroll to the wrong one.
 - **Failures are shown.** A failed read shows the failure screen with Retry, which sends
   `ThemeSettingsEvent.Load`. A failed write shows an error snackbar and leaves the page as it was.
-- **The screen logs, the content renders.** Each tap is a named callback of
-  `ThemeSettingsScreenContent`. `ThemeSettingsScreen` logs its GA4 event (`theme_tab_select`,
-  `theme_palette_select`, `settings_theme_switch`, `theme_toggle_amoled`,
-  `theme_open_display_settings`) and then sends the event, so the content needs no telemetry or
-  `Context` and renders in a preview.
+- `ThemeSettingsScreenContent` emits a `ThemeSettingsAction`. `ThemeSettingsScreen` handles
+  it through `ScreenActionHandler`, logs the matching GA4 event and dispatches a
+  `ThemeSettingsEvent` for interactions that change the ViewModel state. The content can render in
+  a preview without telemetry or a `Context` lookup.
 - **No per-frame allocation in the content.** The theme mode and tab lists are constants, and the
   palette pager's pages are remembered with the values they show as keys.
 - **The overlay shows no failures.** It has nothing to show them on, and a failure only means a
@@ -141,7 +141,8 @@ What people see:
   - Off: nothing falls, and the Christmas palette stays.
 
   The choice is stored with `SeasonalThemeRepository.setWeatherEffect` as a `WeatherEffect`. The
-  action is `WeatherEffectAction`, which shares the page's `ThemeSettingsViewModel`.
+  action appears when `themeSettingsScreen()` observes the unlock on the page's
+  `ThemeSettingsViewModel`.
 
 ## Public contracts
 

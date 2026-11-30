@@ -22,9 +22,12 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ExpandMore
@@ -46,8 +49,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.text.HtmlText
 
 /**
@@ -104,7 +105,7 @@ fun QuestionCard(
                         .padding(all = MaterialTheme.spacing.small)
                 )
 
-                LargeHorizontalSpacer()
+                Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.large))
 
                 Text(
                     text = title,
@@ -121,7 +122,7 @@ fun QuestionCard(
                 )
             }
             if (isExpanded) {
-                SmallVerticalSpacer()
+                Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.small))
                 HtmlText(
                     text = summary,
                     style = MaterialTheme.typography.bodyMedium,

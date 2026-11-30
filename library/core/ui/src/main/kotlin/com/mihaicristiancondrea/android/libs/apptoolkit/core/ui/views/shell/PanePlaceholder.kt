@@ -19,7 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
@@ -36,8 +38,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeCompactVerticalSpacer
 
 /** What the detail side of a list page shows before anything is chosen: an icon, a title, a hint. */
 @Composable
@@ -67,10 +67,10 @@ fun PanePlaceholder(icon: ImageVector, title: String?, message: String) {
                         Icon(icon, contentDescription = null, modifier = Modifier.size(MaterialTheme.size.extraExtraLarge))
                     }
                 }
-                ExtraLargeCompactVerticalSpacer()
+                Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraLargeCompact))
                 if (title != null) {
                     Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-                    SmallVerticalSpacer()
+                    Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.small))
                 }
                 Text(
                     message,

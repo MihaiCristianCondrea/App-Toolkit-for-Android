@@ -23,7 +23,9 @@ import androidx.compose.animation.core.updateTransition
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -50,8 +52,6 @@ import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.effects.CelebrationConfetti
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeIncreasedVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.utils.FinalOnboardingKonfettiState
 import kotlinx.coroutines.delay
@@ -132,7 +132,7 @@ fun FinishOnboardingPage(isSelected: Boolean = true) {
                 tint = MaterialTheme.colorScheme.primary,
             )
 
-            ExtraLargeIncreasedVerticalSpacer()
+            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraLargeIncreased))
 
             Text(
                 text = stringResource(id = R.string.onboarding_final_title),
@@ -144,7 +144,7 @@ fun FinishOnboardingPage(isSelected: Boolean = true) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            LargeVerticalSpacer()
+            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
 
             Text(
                 text = stringResource(id = R.string.onboarding_final_description),

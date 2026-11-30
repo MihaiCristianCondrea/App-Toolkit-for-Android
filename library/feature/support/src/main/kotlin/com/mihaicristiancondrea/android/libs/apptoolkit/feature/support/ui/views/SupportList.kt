@@ -21,8 +21,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Paid
@@ -37,7 +39,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportPreferenceKeys
@@ -101,7 +102,7 @@ internal fun SupportList(
                             onDonate = onDonate,
                             modifier = Modifier.weight(1f),
                         )
-                        MediumHorizontalSpacer()
+                        Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.medium))
                         DonationButton(
                             productId = DonationProductIds.NORMAL_DONATION,
                             preferenceKey = SupportPreferenceKeys.DONATE_NORMAL,
@@ -125,7 +126,7 @@ internal fun SupportList(
                             onDonate = onDonate,
                             modifier = Modifier.weight(1f),
                         )
-                        MediumHorizontalSpacer()
+                        Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.medium))
                         DonationButton(
                             productId = DonationProductIds.EXTREME_DONATION,
                             preferenceKey = SupportPreferenceKeys.DONATE_EXTREME,

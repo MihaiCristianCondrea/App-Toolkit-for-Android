@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -23,43 +23,33 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.mappers.iconImageVector
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.states.ThemeSettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.dialogs.WeatherEffectDialog
-import org.koin.compose.viewmodel.koinViewModel
 
-/**
- * The theme page's app bar action, once the About screen's easter egg is found: a button showing
- * the weather effect in use, which opens a dialog to choose another.
- *
- * It shares the page's [ThemeSettingsViewModel], so it appears once the page has loaded and
- * disappears for anyone who has not found the easter egg. A failed save shows through the page's
- * messages.
- */
+/** Shows the active weather effect and lets the user choose a different one. */
 @Composable
-internal fun WeatherEffectAction() {
-    val viewModel: ThemeSettingsViewModel = koinViewModel()
-    val state: ThemeSettingsUiState by viewModel.state.collectAsStateWithLifecycle()
-    if (!state.seasonalThemesUnlocked) return
-    var open by rememberSaveable { mutableStateOf(false) }
+internal fun WeatherEffectAction(
+    effect: WeatherEffect,
+    onEffectSelected: (WeatherEffect) -> Unit,
+) {
+    var open by rememberSaveable { mutableStateOf(value = false) }
 
     AnimatedIconButtonDirection(
         fromRight = true,
-        icon = ToolkitIcon.Vector(state.weatherEffect.iconImageVector()),
-        contentDescription = stringResource(R.string.weather_effect),
+        icon = ToolkitIcon.Vector(imageVector = effect.iconImageVector()),
+        contentDescription = stringResource(id = R.string.weather_effect),
         onClick = { open = true },
     )
 
     if (open) {
         WeatherEffectDialog(
-            current = state.weatherEffect,
+            current = effect,
             onDismiss = { open = false },
-            onSelected = { viewModel.onEvent(ThemeSettingsEvent.SetWeatherEffect(it)) },
+            onSelected = onEffectSelected,
         )
     }
 }

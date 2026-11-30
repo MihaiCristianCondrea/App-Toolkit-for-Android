@@ -287,7 +287,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         sourceFiles.filter { "/src/main/" in it.invariantSeparatorsPath }.forEach { file ->
             val module = modulePath(root, file)
             if (!module.startsWith(":${root.name}:feature:") && !module.startsWith(":${root.name}:integration:")) return@forEach
-            if ("/ui/analytics/" in file.invariantSeparatorsPath) return@forEach
+            if (FEATURE_ANALYTICS_PATH_REGEX.containsMatchIn(file.invariantSeparatorsPath)) return@forEach
             ANALYTICS_EVENT_BUILD_REGEX.find(file.readText())?.let { match ->
                 violations += "${file.relativeTo(root)} builds ${match.groupValues[1]} outside ui/analytics; " +
                     "add a builder to the feature's ui/analytics package and call it"
@@ -367,6 +367,8 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         val VAGUE_MAPPER_REGEX = Regex("(?m)^\\s*(?:\\w+\\s+)*fun\\s+(?:<[^>]+>\\s*)?[\\w.<>?, ]+\\.(toDomain|toModel|toData|toUi|toEntity|toDto)\\(")
         val DOMAIN_ROOT_REGEX = Regex("^.*?\\.domain(?=\\.|$)")
+        val FEATURE_ANALYTICS_PATH_REGEX = Regex("/ui/(?:features/[^/]+/)?analytics/")
+
         /** Building an analytics event: a call to its constructor. */
         val ANALYTICS_EVENT_BUILD_REGEX = Regex("\\b(AnalyticsEvent|Ga4EventData)\\(")
 
