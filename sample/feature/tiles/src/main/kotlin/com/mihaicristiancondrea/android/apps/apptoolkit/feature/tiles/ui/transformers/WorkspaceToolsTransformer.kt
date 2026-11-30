@@ -15,17 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
-import java.math.BigDecimal
-import java.text.NumberFormat
-import java.util.Currency
-import java.util.Locale
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 
-internal fun formatBillAmount(amount: BigDecimal, currency: BillCurrency, locale: Locale): String =
-    NumberFormat.getCurrencyInstance(locale).apply {
-        this.currency = Currency.getInstance(currency.code)
-        minimumFractionDigits = currency.digits
-        maximumFractionDigits = currency.digits
-    }.format(amount)
+internal fun ToolkitTilesUiState.workspaceTools(defaults: List<ToolkitTile>): List<ToolkitTile> {
+    val current = when (val loadable = categories) {
+        is Loadable.Ready -> loadable.value.flatMap { it.tiles }.associateBy { it.id }
+        else -> emptyMap()
+    }
+    return defaults.map { current[it.id] ?: it }
+}
