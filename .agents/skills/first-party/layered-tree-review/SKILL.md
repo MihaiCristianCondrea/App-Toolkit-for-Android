@@ -53,16 +53,14 @@ This skill owns module, package, and file placement. Use the sibling skills for 
 1. Classify by responsibility before syntax. A DTO-to-model extension is a mapper; a pure
    UI-state transition is a reducer; a display-string function is a formatter even if it is an
    extension function. A Flow operator that owns a transformation follows transformer placement.
-2. Place each independently extracted responsibility and layer-owned constant in its designated
-   package and responsibility-named file. Keep local state copies and one-off implementation values with their owner. Follow the
-   reference for operation identifiers and analytics placement. Placement rules do not require
-   extracting a helper.
+2. Place independent declarations by responsibility. Keep implementation helpers with their
+   owner and apply the reference's [single-use value rule](references/android-tree-rules.md#single-use-values).
 3. Keep each responsibility in the owning module and layer. Use the package and file naming rules;
    keep layer-specific constants and extensions in their layer's packages.
 4. Create packages when their first real file is needed. Do not create empty directories, an
    unnecessary use case or domain layer, or an adapter with no actual interface to bridge.
-5. During reviews, flag misplaced or mixed responsibilities even for one-line functions;
-   recommend the smallest behavior-preserving extraction or move first.
+5. During reviews, inventory every top-level declaration in each file, including private ones.
+   Apply the placement table to each declaration and recommend the smallest behavior-preserving fix.
 
 When reviewing, prefer small mechanical moves and renames over behavior changes, and report only
 meaningful placement problems. When ownership depends on behavior, defer to the sibling skill.

@@ -18,11 +18,12 @@ tables in `layered-tree-review` define the available responsibilities. Create on
 files the feature uses.
 
 Keep a feature's primary screen and ViewModel under `ui/`. Place events in `ui/contracts/`,
-state in `ui/states/`, screen-specific models in `ui/models/`, and reusable Compose pieces in
-`ui/views/`. Give a distinct subfeature its own `ui/features/<name>/` when its screen or flow warrants a separate owner. Keep labels and display conversion close to their UI owner. Extract a named
-responsibility when it needs an independent contract. Once extracted, place it by responsibility
-using `layered-tree-review`. Local state copies stay with the operation. Stable operation names belong under
-`ui/constants/`; GA4 contracts belong under `ui/analytics/`.
+state in `ui/states/` and screen-specific models in `ui/models/`. Apply the
+[placement rules](../../layered-tree-review/references/android-tree-rules.md#placement-table)
+to child composables and presentation helpers. Use `ui/features/<name>/` for a distinct
+parent-owned destination or independently stateful surface. Local state copies stay with the
+operation. Stable operation names belong under `ui/constants/` and GA4 contracts under
+`ui/analytics/`.
 
 Repositories are the data layer entry points. Put repositories in `data/repositories/`, actual
 local or remote sources in `data/local/` or `data/remote/`, and data models in `data/models/`

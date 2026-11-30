@@ -39,8 +39,8 @@ Read only the references and installed specialist skills that the task needs. Lo
 skills by name in the active catalog, since installations can use different directory layouts.
 Load `android-ui-layer` for Google's guidance on UI state, events and state holders. This skill
 owns Toolkit-specific code and [starter templates](references/feature-template.md).
-Use `layered-tree-review` for placement and verify Toolkit APIs against the target checkout or
-resolved dependency.
+Use [layered-tree-review](../layered-tree-review/SKILL.md) for declaration placement and value
+ownership. Verify Toolkit APIs against the target checkout or resolved dependency.
 
 | Task                                           | Read                                                         | Specialist scope                                                                                                                                                         |
 |------------------------------------------------|--------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

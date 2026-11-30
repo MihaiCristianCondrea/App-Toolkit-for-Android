@@ -99,7 +99,9 @@ banned names below.
 | `ui/search/`              | typed settings search providers                                          |
 | `ui/navigation/`          | keys and page registration                                               |
 | `ui/providers/`           | host-supplied content contracts                                          |
-| `ui/views/`               | stateless composables the screen uses                                    |
+| `ui/views/`               | child rendering composables                                              |
+| `ui/styles/`              | independent UI style and defaults declarations                           |
+| `ui/effects/`             | independent rendering and composition effects                            |
 | `ui/utils/`               | UI-only helpers                                                          |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
 | `workers/`                | WorkManager workers: framework entry points                              |
@@ -149,11 +151,20 @@ Classify by responsibility first and Kotlin syntax second.
 | Event               | `ui/contracts/`                                                  |                                                                                                                                                                                            |
 | ViewModel           | `ui/`, or `ui/features/<name>/`                                  | **checked** (`*ViewModel.kt` in a `ui` package, not `views`)                                                                                                                               |
 | Screen              | `ui/`, with its content in one file                              | see `app-toolkit` for Toolkit screen contracts                                                                                                                                             |
-| Stateless piece     | `ui/views/`                                                      | child composable with a separate rendering responsibility                                                                                                                                  |
+| Child rendering      | `ui/views/`                                                     | named list, section, card, row, control or other child composable |
+| Style or effect      | `ui/styles/` or `ui/effects/`                                   | dedicated file named after the style or effect |
+| Preview              | sibling `XPreview.kt`                                           | name the file after the composable being previewed |
 | DI bindings         | `di/`                                                            |                                                                                                                                                                                            |
 | Worker              | `workers/`                                                       | an entry point; may report analytics on its outcome                                                                                                                                        |
 | Service or receiver | `services/` or `receivers/`                                      | an entry point; may report analytics on its outcome                                                                                                                                        |
 | Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                              |
+
+A destination file named `XScreen.kt` contains the entry point and its `XScreenContent`.
+Use the same pairing for dialog and sheet entry points and their content. Move named child
+rendering composables into `ui/views/` even when they are private, short or called once.
+A private implementation helper can stay with its component when it only serves that component
+and owns no independent responsibility. Keep one-off effects such as a `LaunchedEffect` at their
+use site. Give independent effects their own files.
 
 ## Mappers
 
@@ -241,18 +252,20 @@ those responsibilities.
 - A truly layer-neutral extension shared across layers may live in the module's
   `utils/extensions/`. It must not create an invalid layer dependency. Move it to a core
   module only when independent modules actually need the same operation.
-- Constants are organized in **each owning layer**: `data/constants/`,
-  `domain/constants/` (only with a justified domain layer), and `ui/constants/`.
-  Place layer-owned constants in concern-specific files. Put ViewModel operation names in
-  `ui/constants/`, for example `CatalogOperationNames.kt`. Keep GA4 event names, parameters
-  and builders together in `ui/analytics/` or their shared analytics contract. Inline simple
-  single-use values when their meaning is clear.
-  `utils/constants/` is reserved for genuinely layer-neutral constants needed across layers.
-- Stable identifiers are contracts, not arbitrary constants: analytics names and parameters
-  belong to the owning analytics contract, navigation keys to navigation, persisted keys to
-  data/local, and public product IDs to their owning module. Do not move them merely to centralize.
-- Avoid duplicating the same constant across layers. If two layers need a value, determine its
-  true owner and dependency direction before relocating it.
+### Single-use values
+
+Write straightforward single-use dimensions and configuration at the call site. For example,
+use `Modifier.widthIn(max = 640.dp)` directly. Add a short comment there when the value needs
+context. A private alias, constants object or constants file adds a lookup without adding a contract.
+
+Keep named values for shared contracts, stable identifiers, public configuration, algorithms,
+gestures, physics and simulations. Place names with the owning contract or implementation. Group
+genuinely shared layer constants by concern in the owning layer's `constants/` package. Use
+`utils/constants/` for layer-neutral values shared across layers. Preserve the owner and
+dependency direction when multiple layers need the same value.
+
+Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/`
+or their shared contract, navigation keys in navigation, and persisted keys in `data/local/`.
 
 ## Canonical feature structure
 
@@ -310,7 +323,7 @@ feature/
 | ViewModel                    | `XViewModel.kt`                          | Class                                                  |
 | UI state                     | `XUiState.kt`                            | Immutable data class                                   |
 | Events                       | `XEvent.kt`                              | Sealed interface                                       |
-| Related constants            | `XConstants.kt`                          | Object with named constants                            |
+| Shared constants             | `XConstants.kt`                          | Related values with shared ownership                   |
 | Operation names              | `XOperationNames.kt`                     | Object with stable operation identifiers               |
 | Log tags                     | `XLogTags.kt`                            | Object with named log tag constants                    |
 | Preference analytics keys    | `XPreferenceKeys.kt`                     | Object in `ui/analytics/`                              |
@@ -340,7 +353,10 @@ constants in a named object. Keep independent mappers, formatters and extensions
   extensions in the layer that uses them. Reserve module-level utils for code genuinely shared
   across layers. Use names that identify what the values or functions do.
 
-- One top-level class or interface per file, named after it. Private helpers may share the file.
+- Give each independent class, interface, object, property, function or composable a file named
+  after it or the responsibility it owns. Keep overloads and closely related declarations that
+  implement one contract together. Give defaults their own file when other components consume
+  them independently. Apply the placement table to private declarations as well.
 - An interface and its implementation are two files side by side. Name the implementation after
   how it differs, such as `OfflineFirstNewsRepository` or `AndroidTorchDataSource`, or `Default`
   when nothing differs.
@@ -367,8 +383,8 @@ Use `ui/features/<name>/` only when all of these are true:
 4. A separate module would add dependency or module overhead for nothing.
 
 Keep a nested destination's entry point and screen content in the same file. Put its destination-only
-analytics in its own `analytics/` package. Child views belong in `views/` when they own a separate
-rendering responsibility. Stateful UI driven by the main screen's ViewModel stays in the main
+analytics in its own `analytics/` package and its child composables in `views/`. Stateful UI
+driven by the main screen's ViewModel stays in the main
 `ui/` structure. Size or visual complexity alone never justifies `ui/features/`.
 
 ## Placement decision
@@ -383,17 +399,19 @@ rendering responsibility. Stateful UI driven by the main screen's ViewModel stay
 
 ## Review
 
-Report each problem with its file, the rule, and the smallest fix. Check for:
+List all top-level declarations in every reviewed file, including private declarations. Check the
+placement and ownership of each one. Report the file, declaration, rule and smallest fix.
 
-1. files in the wrong layer, package or module
-2. a `domain/` package without a use case
-3. package names outside the vocabulary
-4. mappers named after a layer, or placed away from their boundary
-5. reducers mixing state transitions with I/O or navigation; transformations or validators in the wrong layer; converters mistaken for mappers
-6. extensions, log tags, or constants outside their layer-owned, concern-specific files
-7. implementation types leaking across module ownership boundaries
-8. nested `ui/features/` that should be standalone modules
-9. folders with no real responsibility
+1. Multiple independent responsibilities in one file, or a declaration in the wrong package or module.
+2. Screen children in the entry-point file or outside `ui/views/`.
+3. Preview declarations outside their dedicated `*Preview.kt` files.
+4. Private aliases, constants objects or files holding straightforward single-use values.
+5. A `domain/` package without a use case or packages outside the vocabulary.
+6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced
+   transformers, validators, formatters or converters.
+7. Extensions, log tags or shared constants outside their owning responsibility.
+8. Implementation types that leak across modules or nested features that warrant their own module.
+9. Folders with no real responsibility.
 
 Prefer moving or renaming over rewriting behavior. Do not exempt a misplaced responsibility
 because it is small, private, or currently has one caller. A move of a published package is a
