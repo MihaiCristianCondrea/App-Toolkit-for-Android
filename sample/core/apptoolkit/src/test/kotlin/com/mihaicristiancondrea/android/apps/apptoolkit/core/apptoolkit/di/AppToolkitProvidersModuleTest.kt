@@ -32,7 +32,7 @@ class AppToolkitProvidersModuleTest {
     @Test
     fun `resolves the default theme palette`() {
         val koin = koinApplication {
-            modules(appToolkitProvidersModule())
+            modules(appToolkitProvidersModule)
         }.koin
 
         koin.get<ColorPalette>(named(AppToolkitDiConstants.DEFAULT_THEME_PALETTE))

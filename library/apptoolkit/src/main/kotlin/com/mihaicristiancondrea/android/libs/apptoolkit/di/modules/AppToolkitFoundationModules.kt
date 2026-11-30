@@ -56,12 +56,12 @@ fun appToolkitFoundationModules(
     listOf(
         dispatchersModule(),
         telemetryModule,
-        dataStoreModule(),
+        dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
-        consentModule(),
+        consentModule,
         mainSharedModule(),
         adsIntegrationModule(defaultAdsEnabled = defaultAdsEnabled),
-        updateModule(),
+        updateModule,
         googlePlayServicesModule,
     )
 

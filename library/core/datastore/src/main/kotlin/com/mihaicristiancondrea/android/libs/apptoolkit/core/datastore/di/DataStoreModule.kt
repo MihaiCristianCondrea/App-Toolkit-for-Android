@@ -41,7 +41,7 @@ import org.koin.dsl.module
  * Binds the shared settings file and the preferences more than one feature reads: theme, seasonal
  * themes and display. Every other module binds its own source over the same `DataStore<Preferences>`.
  */
-fun dataStoreModule(): Module = module {
+val dataStoreModule: Module = module {
     single<DataStore<Preferences>>(
         qualifier = named(DataStoreQualifiers.SETTINGS),
         createdAtStart = true,
@@ -67,3 +67,7 @@ fun dataStoreModule(): Module = module {
         DefaultSeasonalThemeRepository(seasonal = get())
     }
 }
+
+/** Returns [dataStoreModule]. */
+@Deprecated(message = "Use the dataStoreModule property.", replaceWith = ReplaceWith(expression = "dataStoreModule"))
+fun dataStoreModule(): Module = dataStoreModule

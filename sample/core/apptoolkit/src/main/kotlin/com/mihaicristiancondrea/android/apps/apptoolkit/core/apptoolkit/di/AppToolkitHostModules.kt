@@ -50,7 +50,7 @@ fun appToolkitHostModules(
             issueReporterConfig = IssueReporterConfig(shakeToReportEnabled = true),
         )
     )
-    add(appToolkitProvidersModule())
+    add(appToolkitProvidersModule)
     addAll(hostProviderModules)
 }
 
@@ -60,7 +60,7 @@ fun appToolkitHostModules(
  * The default theme palette is an application-level choice. Privacy uses the Toolkit's default
  * provider until the sample supplies its own privacy feature.
  */
-internal fun appToolkitProvidersModule(): Module =
+internal val appToolkitProvidersModule: Module =
     module {
         single<ColorPalette>(named(AppToolkitDiConstants.DEFAULT_THEME_PALETTE)) { bluePalette }
         single<PrivacySettingsProvider> { object : PrivacySettingsProvider {} }

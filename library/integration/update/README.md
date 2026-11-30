@@ -6,7 +6,7 @@ Encapsulates Google Play in-app update checks and update-flow launches behind a 
 
 ## Owns
 
-- `di.updateModule()` binds the Play update repository for the host graph.
+- `di.updateModule` binds the Play update repository for the host graph.
 - `InAppUpdateRepository`, its Play implementation, and host/result models.
 
 ## Does not own

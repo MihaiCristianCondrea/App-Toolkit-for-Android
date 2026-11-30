@@ -7,7 +7,7 @@ Platform (UMP).
 
 ## Owns
 
-- `di.consentModule()` binds the consent repository and UMP remote source; foundation providers and
+- `di.consentModule` binds the consent repository and UMP remote source; foundation providers and
   preferences are supplied by the composing host graph.
 - Consent models in `data/models`, host availability extensions in `data/extensions`, and the
   repository contract covering apply/request.
@@ -66,7 +66,7 @@ flowchart TD
   before SDK work and after reading the AdMob app id; `canShowConsentForm` is checked again
   immediately before form display. Asynchronous callbacks complete at most once via an atomic guard
   and must not retain permission to use a destroyed activity.
-- `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule()`
+- `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule`
   registers `onClose` so Koin teardown cancels the repository's owned round-trip scope.
 - `HOST_UNAVAILABLE` leaves consent unresolved. Automatic activity-resume callers should keep a
   breadcrumb and allow a later resume to retry, rather than recording the lifecycle interruption

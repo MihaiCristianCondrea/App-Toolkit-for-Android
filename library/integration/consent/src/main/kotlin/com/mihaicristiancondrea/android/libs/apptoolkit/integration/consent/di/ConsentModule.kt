@@ -38,7 +38,7 @@ import org.koin.dsl.onClose
  * One source holds the choices: the consent flow reads them through [ConsentPreferencesDataSource],
  * and the diagnostics settings write them through [UsageAndDiagnosticsPreferencesDataSource].
  */
-fun consentModule(): Module = module {
+val consentModule: Module = module {
     single { DefaultUsageAndDiagnosticsPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS))) }
     single<ConsentPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
     single<UsageAndDiagnosticsPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
@@ -59,3 +59,7 @@ fun consentModule(): Module = module {
         )
     } onClose { repository -> (repository as? Closeable)?.close() }
 }
+
+/** Returns [consentModule]. */
+@Deprecated(message = "Use the consentModule property.", replaceWith = ReplaceWith(expression = "consentModule"))
+fun consentModule(): Module = consentModule
