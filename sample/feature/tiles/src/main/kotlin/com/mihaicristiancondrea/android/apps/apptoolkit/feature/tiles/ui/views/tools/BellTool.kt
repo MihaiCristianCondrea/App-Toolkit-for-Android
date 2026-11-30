@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.BellWaveRipple
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.BellToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
@@ -313,12 +314,6 @@ private data class BellWaveRingSpec(
     val startStrokeDp: Float,
     val staticStrokeDp: Float,
     val endStrokeDp: Float,
-)
-
-internal data class BellWaveRipple(
-    val alpha: Float,
-    val scale: Float,
-    val strokeWidthDp: Float,
 )
 
 private val InnerWaveRing = BellWaveRingSpec(

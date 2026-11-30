@@ -31,7 +31,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -54,7 +53,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.DiceCubeFace
@@ -754,18 +752,3 @@ private const val PipRadius = 0.085f
 private const val PipSegmentCount = 18
 
 private const val FullCircleRadians = PI * 2.0
-
-@Preview(showBackground = true)
-@Composable
-private fun DiceRollToolPreview() {
-    MaterialTheme {
-        Surface {
-            DiceRollTool(
-                result = 1,
-                rollRequest = 0,
-                onRoll = {},
-            )
-        }
-    }
-}
-
