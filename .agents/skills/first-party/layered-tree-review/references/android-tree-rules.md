@@ -101,7 +101,7 @@ banned names below.
 | `ui/providers/`           | host-supplied content contracts                                          |
 | `ui/views/`               | child rendering composables                                              |
 | `ui/styles/`              | independent UI style and defaults declarations                           |
-| `ui/effects/`             | independent rendering and composition effects                            |
+| `ui/effects/`             | independent effects: content wrappers, overlays and composition effects  |
 | `ui/utils/`               | UI-only helpers                                                          |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
 | `workers/`                | WorkManager workers: framework entry points                              |
@@ -164,7 +164,8 @@ Use the same pairing for dialog and sheet entry points and their content. Move n
 rendering composables into `ui/views/` even when they are private, short or called once.
 A private implementation helper can stay with its component when it only serves that component
 and owns no independent responsibility. Keep one-off effects such as a `LaunchedEffect` at their
-use site. Give independent effects their own files.
+use site. Give independent effects their own files in `ui/effects/`. Subfolders of `ui/views/`,
+such as `dialogs/` or `lists/`, group child renderers by kind and do not hold effects.
 
 ## Mappers
 
@@ -257,6 +258,9 @@ those responsibilities.
 Write straightforward single-use dimensions and configuration at the call site. For example,
 use `Modifier.widthIn(max = 640.dp)` directly. Add a short comment there when the value needs
 context. A private alias, constants object or constants file adds a lookup without adding a contract.
+The rule covers declarations made for one use. It does not replace an existing theme token, such
+as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse those where their
+role fits.
 
 Keep named values for shared contracts, stable identifiers, public configuration, algorithms,
 gestures, physics and simulations. Place names with the owning contract or implementation. Group
@@ -265,7 +269,8 @@ genuinely shared layer constants by concern in the owning layer's `constants/` p
 dependency direction when multiple layers need the same value.
 
 Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/`
-or their shared contract, navigation keys in navigation, and persisted keys in `data/local/`.
+or their shared contract, navigation keys in navigation, persisted keys in `data/local/`, and
+public product IDs in their owning module. Do not move a stable identifier only to centralize it.
 
 ## Canonical feature structure
 
