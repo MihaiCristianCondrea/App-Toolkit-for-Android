@@ -21,6 +21,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -48,40 +49,46 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.readin
  */
 @Composable
 fun ArticleDemoScreen(branded: Boolean) {
+    ScreenHost(screen = AppScreenTracking.Screens.ARTICLE_DEMO) {
+        ArticleDemoScreenContent(branded = branded, contentPadding = contentPadding())
+    }
+}
+
+/** The article's headline and paragraphs, with the article bar they drive. */
+@Composable
+internal fun ArticleDemoScreenContent(branded: Boolean, contentPadding: PaddingValues) {
     val listState = rememberLazyListState()
     val headline = stringResource(id = R.string.components_article_headline)
     val paragraph = stringResource(id = R.string.components_article_paragraph)
     val brand = if (branded) painterResource(id = R.drawable.components_article_brand) else null
-    ScreenHost(screen = AppScreenTracking.Screens.ARTICLE_DEMO) {
-        ScaffoldArticleTopBar(
-            title = headline,
-            compact = { listState.firstVisibleItemIndex > 0 },
-            progress = listState::readingProgress,
-            brand = brand,
-            brandContentDescription = if (branded) stringResource(id = R.string.components_article_brand) else null,
-        )
-        LazyColumn(state = listState, contentPadding = contentPadding()) {
-            animatedItem(key = "headline") {
-                Column(
-                    modifier = Modifier.padding(all = MaterialTheme.spacing.large),
-                    verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-                ) {
-                    brand?.let { brandImage ->
-                        Image(painter = brandImage, contentDescription = null, modifier = Modifier.height(32.dp))
-                    }
-                    Text(text = headline, style = MaterialTheme.typography.headlineMedium)
+    ScaffoldArticleTopBar(
+        title = headline,
+        compact = { listState.firstVisibleItemIndex > 0 },
+        progress = listState::readingProgress,
+        brand = brand,
+        brandContentDescription = if (branded) stringResource(id = R.string.components_article_brand) else null,
+    )
+    LazyColumn(state = listState, contentPadding = contentPadding) {
+        animatedItem(key = "headline") {
+            Column(
+                modifier = Modifier.padding(all = MaterialTheme.spacing.large),
+                verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+            ) {
+                brand?.let { brandImage ->
+                    Image(painter = brandImage, contentDescription = null, modifier = Modifier.height(32.dp))
                 }
+                Text(text = headline, style = MaterialTheme.typography.headlineMedium)
             }
-            animatedItems(items = List(size = 16) { it }) {
-                Text(
-                    text = paragraph,
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(
-                        horizontal = MaterialTheme.spacing.large,
-                        vertical = MaterialTheme.spacing.small,
-                    ),
-                )
-            }
+        }
+        animatedItems(items = List(size = 16) { it }) {
+            Text(
+                text = paragraph,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(
+                    horizontal = MaterialTheme.spacing.large,
+                    vertical = MaterialTheme.spacing.small,
+                ),
+            )
         }
     }
 }
