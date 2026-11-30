@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.constants.CompassToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
@@ -58,7 +59,7 @@ class CompassToolViewModel(
 
     private fun open() {
         watchJob = watchJob.restart {
-            launchReport(action = Actions.OPEN) {
+            launchReport(action = CompassToolOperationNames.OPEN) {
                 delay(ToolUsageTracker.WATCHED_USE_DELAY_MS.milliseconds)
                 usage.markUsed()
             }
@@ -67,7 +68,7 @@ class CompassToolViewModel(
 
     private fun startSensor() {
         sensorJob = sensorJob.restart {
-            repository.getCompassAzimuth().collectReport(action = Actions.OBSERVE_AZIMUTH) { azimuth ->
+            repository.getCompassAzimuth().collectReport(action = CompassToolOperationNames.OBSERVE_AZIMUTH) { azimuth ->
                 setState { copy(azimuth = azimuth) }
             }
         }
@@ -83,10 +84,5 @@ class CompassToolViewModel(
         watchJob?.cancel()
         watchJob = null
         usage.endSession()
-    }
-
-    private object Actions {
-        const val OPEN: String = "openCompass"
-        const val OBSERVE_AZIMUTH: String = "observeAzimuth"
     }
 }

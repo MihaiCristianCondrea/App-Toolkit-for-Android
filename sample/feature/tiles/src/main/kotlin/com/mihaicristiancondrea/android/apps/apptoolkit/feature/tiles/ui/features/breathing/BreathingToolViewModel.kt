@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingPhase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.breathing.constants.BreathingToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.breathing.contracts.BreathingToolEvent
@@ -56,7 +57,7 @@ class BreathingToolViewModel(
         sessionJob = sessionJob.restart {
             repository.breathingState
                 .onStart { repository.start() }
-                .collectReport(action = Actions.START_SESSION) { breathing ->
+                .collectReport(action = BreathingToolOperationNames.START_SESSION) { breathing ->
                     setState { copy(breathing = breathing) }
                     if (breathing.phase == BreathingPhase.HOLD_EMPTY) usage.markUsed()
                 }
@@ -67,14 +68,9 @@ class BreathingToolViewModel(
         sessionJob?.cancel()
         sessionJob = null
         usage.endSession()
-        launchReport(action = Actions.STOP_SESSION) {
+        launchReport(action = BreathingToolOperationNames.STOP_SESSION) {
             repository.stop()
         }
         setState { BreathingToolUiState() }
-    }
-
-    private object Actions {
-        const val START_SESSION: String = "startBreathing"
-        const val STOP_SESSION: String = "stopBreathing"
     }
 }

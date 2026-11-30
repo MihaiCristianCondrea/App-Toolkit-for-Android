@@ -21,6 +21,7 @@ import androidx.lifecycle.SavedStateHandle
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.constants.MorseToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
@@ -63,7 +64,7 @@ class MorseToolViewModel(
     }
 
     private fun observePlayback() {
-        repository.state.collectReport(action = Actions.OBSERVE_PLAYBACK) { playback ->
+        repository.state.collectReport(action = MorseToolOperationNames.OBSERVE_PLAYBACK) { playback ->
             setState { copy(playback = playback) }
         }
     }
@@ -79,7 +80,7 @@ class MorseToolViewModel(
         setState { copy(inputError = error) }
         if (error != null) return
 
-        launchReport(action = Actions.START_MESSAGE) {
+        launchReport(action = MorseToolOperationNames.START_MESSAGE) {
             // A message the torch could not send is not a use.
             if (repository.start(message)) usage.markUsed()
         }
@@ -91,7 +92,7 @@ class MorseToolViewModel(
     }
 
     private fun stopMessage() {
-        launchReport(action = Actions.STOP_MESSAGE) {
+        launchReport(action = MorseToolOperationNames.STOP_MESSAGE) {
             repository.stop()
         }
     }
@@ -101,11 +102,5 @@ class MorseToolViewModel(
         length > MorseRepository.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
         !MorseRepository.isSupportedMessage(uppercase(Locale.ROOT)) -> MorseInputError.UnsupportedCharacters
         else -> null
-    }
-
-    private object Actions {
-        const val OBSERVE_PLAYBACK: String = "observePlayback"
-        const val START_MESSAGE: String = "startMorse"
-        const val STOP_MESSAGE: String = "stopMorse"
     }
 }

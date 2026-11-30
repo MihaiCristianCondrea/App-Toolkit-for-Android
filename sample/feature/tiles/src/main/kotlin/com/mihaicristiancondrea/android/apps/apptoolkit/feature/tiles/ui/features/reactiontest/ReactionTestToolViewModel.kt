@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import android.os.SystemClock
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.constants.ReactionTestToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logReactionScore
@@ -71,7 +72,7 @@ class ReactionTestToolViewModel(
         setState { copy(phase = ReactionTestPhase.Waiting) }
         val delayMs: Long = signalDelayMs()
         waitingJob = waitingJob.restart {
-            launchReport(action = Actions.START_ROUND) {
+            launchReport(action = ReactionTestToolOperationNames.START_ROUND) {
                 delay(delayMs.milliseconds)
                 if (currentState.phase == ReactionTestPhase.Waiting) {
                     signalTimeMs = timeProvider()
@@ -97,7 +98,7 @@ class ReactionTestToolViewModel(
         // The result lands before anything is launched, so a second tap on the same signal finds the
         // round over and is ignored rather than recorded twice.
         setState { withResult(reactionTimeMs) }
-        launchReport(action = Actions.FINISH_ROUND) {
+        launchReport(action = ReactionTestToolOperationNames.FINISH_ROUND) {
             telemetryRepository.logReactionScore(reactionTimeMs = reactionTimeMs)
             usage.markUsed()
         }
@@ -134,11 +135,6 @@ class ReactionTestToolViewModel(
         this in 200..250 -> ReactionRating.Fast
         this in 251..350 -> ReactionRating.Average
         else -> ReactionRating.Slow
-    }
-
-    private object Actions {
-        const val START_ROUND: String = "startReactionRound"
-        const val FINISH_ROUND: String = "finishReactionRound"
     }
 
     private companion object {

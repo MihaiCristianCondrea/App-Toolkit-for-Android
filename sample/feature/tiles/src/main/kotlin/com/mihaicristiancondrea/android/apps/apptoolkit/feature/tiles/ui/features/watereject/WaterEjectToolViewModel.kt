@@ -22,6 +22,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.Ap
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.toolCycleFinishedEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.constants.WaterEjectToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.contracts.WaterEjectToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.states.WaterEjectToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
@@ -51,7 +52,7 @@ class WaterEjectToolViewModel(
                 setState { copy(running = true, failed = false, seconds = 30) }
                 var outcome = ToolGa4Contract.ToolCycleOutcome.FAILED
                 cycle = launchReport(
-                    action = Actions.PLAY,
+                    action = WaterEjectToolOperationNames.PLAY,
                     onError = {
                         if (generation == currentGeneration) setState { copy(failed = true) }
                     },
@@ -86,6 +87,4 @@ class WaterEjectToolViewModel(
             }
         }
     }
-
-    private object Actions { const val PLAY = "playSpeakerCycle" }
 }

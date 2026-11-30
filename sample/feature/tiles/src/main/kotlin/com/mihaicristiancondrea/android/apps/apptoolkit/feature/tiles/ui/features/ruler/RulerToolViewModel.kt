@@ -22,6 +22,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants.RulerToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
@@ -52,10 +53,10 @@ class RulerToolViewModel(
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.RULER)
 
     init {
-        repository.scale.collectReport(action = Actions.LOAD, onError = { setState { copy(saveFailed = true) } }) { scale ->
+        repository.scale.collectReport(action = RulerToolOperationNames.LOAD, onError = { setState { copy(saveFailed = true) } }) { scale ->
             if (!savedStateHandle.contains(DRAFT_SCALE)) setState { copy(scale = scale) }
         }
-        repository.settings.collectReport(action = Actions.LOAD_SETTINGS) { settings ->
+        repository.settings.collectReport(action = RulerToolOperationNames.LOAD_SETTINGS) { settings ->
             setState { copy(settings = settings) }
         }
     }
@@ -99,7 +100,7 @@ class RulerToolViewModel(
 
     private fun saveScale() {
         val scale = currentState.scale
-        launchReport(action = Actions.SAVE, onError = { setState { copy(saveFailed = true) } }) {
+        launchReport(action = RulerToolOperationNames.SAVE, onError = { setState { copy(saveFailed = true) } }) {
             repository.saveScale(scale)
             savedStateHandle.remove<Float>(DRAFT_SCALE)
         }
@@ -108,16 +109,9 @@ class RulerToolViewModel(
     private fun updateSettings(change: RulerSettings.() -> RulerSettings) {
         setState { copy(settings = settings.change(), saveFailed = false) }
         val settings = currentState.settings
-        launchReport(action = Actions.SAVE_SETTINGS, onError = { setState { copy(saveFailed = true) } }) {
+        launchReport(action = RulerToolOperationNames.SAVE_SETTINGS, onError = { setState { copy(saveFailed = true) } }) {
             repository.saveSettings(settings)
         }
-    }
-
-    private object Actions {
-        const val LOAD = "loadRulerCalibration"
-        const val SAVE = "saveRulerCalibration"
-        const val LOAD_SETTINGS = "loadRulerSettings"
-        const val SAVE_SETTINGS = "saveRulerSettings"
     }
 
     private companion object {

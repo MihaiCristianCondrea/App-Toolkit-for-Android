@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.constants.LevelToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.contracts.LevelToolEvent
@@ -58,7 +59,7 @@ class LevelToolViewModel(
 
     private fun open() {
         watchJob = watchJob.restart {
-            launchReport(action = Actions.OPEN) {
+            launchReport(action = LevelToolOperationNames.OPEN) {
                 delay(ToolUsageTracker.WATCHED_USE_DELAY_MS.milliseconds)
                 usage.markUsed()
             }
@@ -67,7 +68,7 @@ class LevelToolViewModel(
 
     private fun startSensor() {
         sensorJob = sensorJob.restart {
-            repository.getLevelOrientation().collectReport(action = Actions.OBSERVE_ORIENTATION) { (pitch, roll) ->
+            repository.getLevelOrientation().collectReport(action = LevelToolOperationNames.OBSERVE_ORIENTATION) { (pitch, roll) ->
                 setState { copy(pitch = pitch, roll = roll) }
             }
         }
@@ -83,10 +84,5 @@ class LevelToolViewModel(
         watchJob?.cancel()
         watchJob = null
         usage.endSession()
-    }
-
-    private object Actions {
-        const val OPEN: String = "openLevel"
-        const val OBSERVE_ORIENTATION: String = "observeOrientation"
     }
 }

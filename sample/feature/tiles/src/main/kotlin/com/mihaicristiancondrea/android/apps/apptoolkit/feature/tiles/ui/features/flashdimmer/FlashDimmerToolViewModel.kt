@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.Ap
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.constants.FlashDimmerToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.contracts.FlashDimmerToolEvent
@@ -58,14 +59,14 @@ class FlashDimmerToolViewModel(
     }
 
     private fun observeTorch() {
-        torchRepository.state.collectReport(action = Actions.OBSERVE_TORCH) { torch ->
+        torchRepository.state.collectReport(action = FlashDimmerToolOperationNames.OBSERVE_TORCH) { torch ->
             setState { copy(torch = torch) }
         }
     }
 
     private fun setLevel(level: Int) {
         controlJob = controlJob.restart {
-            launchReport(action = Actions.SET_LEVEL) {
+            launchReport(action = FlashDimmerToolOperationNames.SET_LEVEL) {
                 morseRepository.stop()
                 torchRepository.setLevel(level)
                 usage.markUsed()
@@ -75,7 +76,7 @@ class FlashDimmerToolViewModel(
 
     private fun applyPreset(preset: TorchPreset) {
         controlJob = controlJob.restart {
-            launchReport(action = Actions.APPLY_PRESET) {
+            launchReport(action = FlashDimmerToolOperationNames.APPLY_PRESET) {
                 morseRepository.stop()
                 torchRepository.applyPreset(preset)
                 usage.markUsed()
@@ -86,16 +87,9 @@ class FlashDimmerToolViewModel(
     private fun dismiss() {
         controlJob?.cancel()
         usage.endSession()
-        controlJob = launchReport(action = Actions.TURN_OFF) {
+        controlJob = launchReport(action = FlashDimmerToolOperationNames.TURN_OFF) {
             morseRepository.stop()
             torchRepository.turnOff()
         }
-    }
-
-    private object Actions {
-        const val OBSERVE_TORCH: String = "observeTorch"
-        const val SET_LEVEL: String = "setTorchLevel"
-        const val APPLY_PRESET: String = "applyTorchPreset"
-        const val TURN_OFF: String = "turnOffTorch"
     }
 }

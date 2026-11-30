@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.constants.CounterToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
@@ -55,35 +56,28 @@ class CounterToolViewModel(
     }
 
     private fun observeCount() {
-        repository.count.collectReport(action = Actions.OBSERVE_COUNT) { count ->
+        repository.count.collectReport(action = CounterToolOperationNames.OBSERVE_COUNT) { count ->
             setState { copy(count = count) }
         }
     }
 
     private fun increment() {
-        launchReport(action = Actions.INCREMENT) {
+        launchReport(action = CounterToolOperationNames.INCREMENT) {
             repository.increment()
             usage.markUsed()
         }
     }
 
     private fun decrement() {
-        launchReport(action = Actions.DECREMENT) {
+        launchReport(action = CounterToolOperationNames.DECREMENT) {
             repository.decrement()
             usage.markUsed()
         }
     }
 
     private fun reset() {
-        launchReport(action = Actions.RESET) {
+        launchReport(action = CounterToolOperationNames.RESET) {
             repository.reset()
         }
-    }
-
-    private object Actions {
-        const val OBSERVE_COUNT: String = "observeCount"
-        const val INCREMENT: String = "incrementCount"
-        const val DECREMENT: String = "decrementCount"
-        const val RESET: String = "resetCount"
     }
 }

@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.Ap
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logQuickSettingsTileRequest
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolkitTilesOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTilesFilter
@@ -101,7 +102,7 @@ class ToolkitTilesViewModel(
                 }
             }
                 .collectReport(
-                    action = Actions.LOAD_TILES,
+                    action = ToolkitTilesOperationNames.LOAD_TILES,
                     onError = { error -> setState { copy(categories = error.toFailed(fallback = LoadFailedText)) } },
                 ) { (categories, expandedCategoryIds) ->
                     if (!hasLoggedCatalogueView) {
@@ -150,14 +151,14 @@ class ToolkitTilesViewModel(
         val updated = expandedIds.mutate { if (categoryId in it) it.remove(categoryId) else it.add(categoryId) }
         setState { copy(expandedCategoryIds = updated) }
         saveExpandedJob = saveExpandedJob.restart {
-            launchReport(action = Actions.SAVE_EXPANDED_CATEGORIES) {
+            launchReport(action = ToolkitTilesOperationNames.SAVE_EXPANDED_CATEGORIES) {
                 toolkitTilesRepository.saveExpandedCategoryIds(updated)
             }
         }
     }
 
     private fun handleAddTile(requestKey: String?) {
-        startOperation(action = Actions.ADD_TILE)
+        startOperation(action = ToolkitTilesOperationNames.ADD_TILE)
         if (requestKey == null) {
             showNoTileMessage()
         } else {
@@ -182,7 +183,7 @@ class ToolkitTilesViewModel(
             itemId = tileId,
         )
         startOperation(
-            action = Actions.OPEN_TILE_SETUP,
+            action = ToolkitTilesOperationNames.OPEN_TILE_SETUP,
             extra = mapOf(ExtraKeys.TILE_ID to tileId),
         )
         showNoTileMessage()
@@ -190,13 +191,6 @@ class ToolkitTilesViewModel(
 
     private fun showNoTileMessage() {
         showMessage(UiMessage(NoTileText))
-    }
-
-    private object Actions {
-        const val LOAD_TILES: String = "loadTiles"
-        const val ADD_TILE: String = "addTile"
-        const val OPEN_TILE_SETUP: String = "openTileSetup"
-        const val SAVE_EXPANDED_CATEGORIES: String = "saveExpandedCategories"
     }
 
     private object ExtraKeys {

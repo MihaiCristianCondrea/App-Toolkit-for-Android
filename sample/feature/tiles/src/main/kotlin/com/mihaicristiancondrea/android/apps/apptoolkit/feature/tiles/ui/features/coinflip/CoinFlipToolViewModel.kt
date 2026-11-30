@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.lifecycle.SavedStateHandle
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.constants.CoinFlipToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
@@ -49,7 +50,7 @@ class CoinFlipToolViewModel(
     }
 
     private fun flip() {
-        launchReport(action = Actions.FLIP) {
+        launchReport(action = CoinFlipToolOperationNames.FLIP) {
             val side: CoinSide = if (Random.nextBoolean()) CoinSide.Heads else CoinSide.Tails
             setState { copy(side = side, request = request + 1) }
             savedStateHandle["side"] = side.name
@@ -59,9 +60,5 @@ class CoinFlipToolViewModel(
 
     private fun dismiss() {
         usage.endSession()
-    }
-
-    private object Actions {
-        const val FLIP: String = "flipCoin"
     }
 }

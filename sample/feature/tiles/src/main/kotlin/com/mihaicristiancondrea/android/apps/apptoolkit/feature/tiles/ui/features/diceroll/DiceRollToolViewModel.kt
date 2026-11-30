@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.lifecycle.SavedStateHandle
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
@@ -48,7 +49,7 @@ class DiceRollToolViewModel(
     }
 
     private fun roll() {
-        launchReport(action = Actions.ROLL) {
+        launchReport(action = DiceRollToolOperationNames.ROLL) {
             val result: Int = Random.nextInt(from = 1, until = 7)
             setState { copy(result = result, request = request + 1) }
             savedStateHandle["result"] = currentState.result
@@ -58,9 +59,5 @@ class DiceRollToolViewModel(
 
     private fun dismiss() {
         usage.endSession()
-    }
-
-    private object Actions {
-        const val ROLL: String = "rollDice"
     }
 }

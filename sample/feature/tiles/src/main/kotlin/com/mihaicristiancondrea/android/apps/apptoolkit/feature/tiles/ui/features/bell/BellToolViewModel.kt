@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BellRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.constants.BellToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.contracts.BellToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
@@ -65,7 +66,7 @@ class BellToolViewModel(
     private fun open() {
         if (session?.isActive == true) return
         session = launchReport(
-            action = Actions.OPEN_SESSION,
+            action = BellToolOperationNames.OPEN_SESSION,
             onError = {
                 setState { copy(audioReady = false, audioFailed = true) }
             },
@@ -103,9 +104,5 @@ class BellToolViewModel(
         session = null
         usage.endSession()
         setState { BellToolUiState() }
-    }
-
-    private object Actions {
-        const val OPEN_SESSION = "openBellSession"
     }
 }

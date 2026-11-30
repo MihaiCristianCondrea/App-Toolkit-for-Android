@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SosRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.constants.SosToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.contracts.SosToolEvent
@@ -53,13 +54,13 @@ class SosToolViewModel(
     }
 
     private fun observeActive() {
-        repository.observeActive().collectReport(action = Actions.OBSERVE_SOS) { isActive ->
+        repository.observeActive().collectReport(action = SosToolOperationNames.OBSERVE_SOS) { isActive ->
             setState { copy(isActive = isActive) }
         }
     }
 
     private fun toggle() {
-        launchReport(action = Actions.TOGGLE_SOS) {
+        launchReport(action = SosToolOperationNames.TOGGLE_SOS) {
             val starting: Boolean = !repository.isActive
             repository.toggle()
             if (starting) usage.markUsed()
@@ -68,14 +69,8 @@ class SosToolViewModel(
 
     private fun dismiss() {
         usage.endSession()
-        launchReport(action = Actions.STOP_SOS) {
+        launchReport(action = SosToolOperationNames.STOP_SOS) {
             repository.stop()
         }
-    }
-
-    private object Actions {
-        const val OBSERVE_SOS: String = "observeSos"
-        const val TOGGLE_SOS: String = "toggleSos"
-        const val STOP_SOS: String = "stopSos"
     }
 }
