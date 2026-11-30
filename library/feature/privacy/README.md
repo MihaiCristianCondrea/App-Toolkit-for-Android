@@ -52,10 +52,10 @@ flowchart TD
     VM --> Mapper[PrivacyMappers to PrivacyItem list]
     Mapper --> State[Loadable: Loading / Ready / Failed]
     State --> Content[PrivacyScreenContent]
-    Content -->|row tapped| Click[PrivacyEvent.ItemClicked, reported]
-    Click --> VM
-    Content -->|link row| OpenUrl[onOpenUrl: device browser]
-    Content -->|page row| Navigate[navigator.navigate: Permissions / ads / diagnostics keys]
+    Content -->|PrivacyItemAction| Screen
+    Screen -->|PrivacyEvent.ItemClicked, reported| VM
+    Screen -->|link row| OpenUrl[Device browser]
+    Screen -->|page row| Navigate[navigator.navigate: Permissions / ads / diagnostics keys]
 ```
 
 ## Architectural decisions
@@ -66,11 +66,11 @@ flowchart TD
 - The page is on `core.ui.screen`. `PrivacyUiState.items` is a `Loadable`: the rows are `Ready`
   once built, and a provider that throws is `Loadable.Failed`, reported to telemetry, with a retry.
   The provider only returns URLs, so the ViewModel takes no dispatcher.
-- Opening a URL needs a `Context`, and opening a page needs the shell's navigator, so
-  `PrivacyScreen` does both from callbacks of the stateless `PrivacyScreenContent`: `onOpenUrl`,
-  `onOpenPermissions`, `onOpenAds` and `onOpenUsageAndDiagnostics`. The ViewModel does not navigate.
-  A tap still reaches it as `PrivacyEvent.ItemClicked`, which it reports as the `openPrivacyItem`
-  operation the dashboards already count.
+- `PrivacyScreenContent` forwards the tapped row's `PrivacyItemAction` and the failure state's
+  retry. `PrivacyScreen` handles the action through `ScreenActionHandler`: it sends
+  `PrivacyEvent.ItemClicked`, which the ViewModel reports as the `openPrivacyItem` operation the
+  dashboards already count, then opens the link with a `Context` or the page with the shell's
+  navigator. The ViewModel does not navigate.
 - The permissions, ads and diagnostics rows open their Toolkit keys, so the provider supplies no
   callback for each, and an app replaces one of those pages by registering its key.
 - Provider URLs keep interface defaults from `AppLinks`, so a host overrides only the links it

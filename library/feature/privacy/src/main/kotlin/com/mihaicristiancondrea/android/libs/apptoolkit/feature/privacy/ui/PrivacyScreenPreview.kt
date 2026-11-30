@@ -55,11 +55,8 @@ private fun PrivacyScreenContentPreview() {
                     ),
                 ),
             ),
-            onEvent = {},
-            onOpenUrl = {},
-            onOpenPermissions = {},
-            onOpenAds = {},
-            onOpenUsageAndDiagnostics = {},
+            onRetry = {},
+            onAction = {},
         )
     }
 }
@@ -70,11 +67,8 @@ private fun PrivacyScreenContentLoadingPreview() {
     MaterialTheme {
         PrivacyScreenContent(
             state = PrivacyUiState(items = Loadable.Loading),
-            onEvent = {},
-            onOpenUrl = {},
-            onOpenPermissions = {},
-            onOpenAds = {},
-            onOpenUsageAndDiagnostics = {},
+            onRetry = {},
+            onAction = {},
         )
     }
 }
