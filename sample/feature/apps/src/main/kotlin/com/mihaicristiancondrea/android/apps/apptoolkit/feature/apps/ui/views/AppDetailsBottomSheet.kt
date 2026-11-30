@@ -65,7 +65,7 @@ import coil3.compose.AsyncImage
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.AppInfoChipUi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.parsers.toDisplayRatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata

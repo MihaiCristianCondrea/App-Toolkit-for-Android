@@ -45,12 +45,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AnalyticsAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AndroidAppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AnalyticsAppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AndroidAppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon

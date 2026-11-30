@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remot
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.extensions.requireSuccess
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.extensions.requireSuccess
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.mappers.toAppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.mappers.toAppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.models.AppDetailsResponseDto

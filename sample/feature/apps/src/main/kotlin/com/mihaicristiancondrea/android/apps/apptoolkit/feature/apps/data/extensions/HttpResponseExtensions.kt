@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.extensions
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.extensions
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.mappers.toNetworkException
 import io.ktor.client.statement.HttpResponse

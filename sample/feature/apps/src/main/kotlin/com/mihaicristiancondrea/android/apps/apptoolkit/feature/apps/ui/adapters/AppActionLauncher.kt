@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters
 
 import android.provider.Settings
 import androidx.compose.runtime.Stable
