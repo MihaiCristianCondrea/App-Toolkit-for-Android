@@ -46,7 +46,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contrac
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.states.AboutUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.views.effects.TapCelebration
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.effects.TapCelebration
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen

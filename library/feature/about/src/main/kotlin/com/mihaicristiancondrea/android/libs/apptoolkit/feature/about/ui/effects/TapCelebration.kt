@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.views.effects
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.effects
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.Composable
