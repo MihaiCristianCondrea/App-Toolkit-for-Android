@@ -16,6 +16,12 @@
 - About's build-version row uses `AboutItemAction.VersionTap`. Handle this case in exhaustive
   `when` expressions over `AboutItemAction`.
 
+### Removed
+
+- `SupportComposable()`, which only called `SupportScreen()`. Call `SupportScreen()`, or open the
+  page with `navigator.navigate(key = SupportScreen)`. The page still reports `SupportComposable`
+  as its GA4 screen class.
+
 ---
 
 # November 24, 2026

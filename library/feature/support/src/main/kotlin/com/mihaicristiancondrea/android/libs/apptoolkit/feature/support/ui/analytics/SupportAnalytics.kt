@@ -27,6 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.exten
 
 internal const val SUPPORT_SCREEN_NAME: String = "Support"
 
+/** The screen class the page has always reported, kept so its GA4 history stays continuous. */
 private const val SUPPORT_SCREEN_CLASS: String = "SupportComposable"
 
 internal val SUPPORT_SCREEN: TrackedScreen = TrackedScreen(

@@ -88,7 +88,7 @@ flowchart TD
 
 ## Public contracts
 
-- `SupportScreen`, `SupportComposable`, `supportScreen()`, `SupportViewModel`, `SupportUiState`,
+- `SupportScreen`, `supportScreen()`, `SupportViewModel`, `SupportUiState`,
   `DonationOption`, `SupportEvent`, `SupportNativeAdCard`, `supportModule` and the donation product
   IDs. `SupportScreenContent` is internal.
 

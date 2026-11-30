@@ -66,12 +66,6 @@ import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.qualifier.named
 
-/** Compatibility entry point that delegates directly to [SupportScreen]. */
-@Composable
-fun SupportComposable() {
-    SupportScreen()
-}
-
 /**
  * The support page: donation tiers bought through Google Play, a web ad link and a native ad. It
  * is the body of the page `supportScreen()` registers, which the overflow menu's `supportUs()` entry
