@@ -15,20 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.sheets
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics
 
-import androidx.compose.runtime.Composable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 /**
- * The issue reporter's bottom sheet, for screens that offer a bug report without depending on
- * `:library:feature:issuereporter`.
- *
- * The issue reporter binds it in Koin. A screen resolves it with `getKoin().getOrNull()` and hides
- * its report entry when nothing is bound, so an app that leaves the reporter out still works.
+ * Logs a GA4 event for reusable UI components when both the controller and event data exist.
  */
-fun interface IssueReporterSheet {
-
-    /** Shows the sheet while composed; [onDismissRequest] asks the caller to stop composing it. */
-    @Composable
-    fun Show(onDismissRequest: () -> Unit)
+fun TelemetryRepository?.logGa4Event(ga4Event: Ga4EventData?) {
+    if (this == null || ga4Event == null) return
+    logEvent(ga4Event.toAnalyticsEvent())
 }

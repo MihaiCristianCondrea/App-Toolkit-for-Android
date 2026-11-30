@@ -33,10 +33,9 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.cards.ThemeChoicePreviewCard
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.DarkModePreview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.LightModePreview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.SystemModePreview
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.DarkModeThumbnail
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.LightModeThumbnail
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.SystemModeThumbnail
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
@@ -119,9 +118,9 @@ private fun ThemeModeCard(
         modifier = modifier,
         preview = {
             when (mode) {
-                DataStoreNamesConstants.THEME_MODE_LIGHT -> LightModePreview(Modifier.fillMaxWidth())
-                DataStoreNamesConstants.THEME_MODE_DARK -> DarkModePreview(Modifier.fillMaxWidth())
-                else -> SystemModePreview(Modifier.fillMaxWidth())
+                DataStoreNamesConstants.THEME_MODE_LIGHT -> LightModeThumbnail(Modifier.fillMaxWidth())
+                DataStoreNamesConstants.THEME_MODE_DARK -> DarkModeThumbnail(Modifier.fillMaxWidth())
+                else -> SystemModeThumbnail(Modifier.fillMaxWidth())
             }
         },
     )

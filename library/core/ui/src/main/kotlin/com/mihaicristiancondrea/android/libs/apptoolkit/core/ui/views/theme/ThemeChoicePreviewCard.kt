@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.cards
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme
 
 import android.view.View
 import androidx.compose.animation.animateColorAsState

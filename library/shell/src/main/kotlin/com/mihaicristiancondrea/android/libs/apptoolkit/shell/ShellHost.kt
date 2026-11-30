@@ -59,8 +59,8 @@ import androidx.navigation3.scene.Scene
 import androidx.navigationevent.NavigationEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.motionScheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LocalEntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.rememberTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.rememberTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.LocalEntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ContentWidthBox
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ListPlaceholder

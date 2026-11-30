@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -24,12 +24,22 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
 @Composable
-fun DarkModePreview(modifier: Modifier = Modifier) {
-    MiniUiPreview(
+fun SystemModeThumbnail(modifier: Modifier = Modifier) {
+    val lightBg = Color(0xFFF2F4F8)
+    val darkBg = Color(0xFF111318)
+
+    MiniUiThumbnail(
         modifier = modifier,
-        background = Brush.linearGradient(listOf(Color(0xFF16181D), Color(0xFF0F1115))),
-        surface = Color(0xFF23262D).copy(alpha = 0.95f),
-        line = Color.White.copy(alpha = 0.16f),
+        background = Brush.horizontalGradient(
+            colorStops = arrayOf(
+                0.0f to lightBg,
+                0.50f to lightBg,
+                0.50f to darkBg,
+                1.0f to darkBg
+            )
+        ),
+        surface = Color.White.copy(alpha = 0.72f),
+        line = Color(0xFF1B1F2A).copy(alpha = 0.18f),
         accent = MaterialTheme.colorScheme.primary,
     )
 }

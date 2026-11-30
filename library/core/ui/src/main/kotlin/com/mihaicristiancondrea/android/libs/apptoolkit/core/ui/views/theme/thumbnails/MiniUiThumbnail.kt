@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -43,7 +43,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 
 @Composable
-fun MiniUiPreview(
+fun MiniUiThumbnail(
     background: Brush,
     surface: Color,
     line: Color,
