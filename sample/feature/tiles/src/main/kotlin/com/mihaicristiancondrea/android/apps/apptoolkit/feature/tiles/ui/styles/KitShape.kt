@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size

@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.WidgetLabelStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -28,18 +27,14 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.StatusColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
@@ -51,51 +46,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Sm
  * and a note in the tool's accent. A signal widget (the torch and SOS) is tinted with its accent
  * and stretches its content; the others sit on the surface.
  */
-
-/** The small uppercase name above a widget's face. */
-@Composable
-internal fun WidgetLabel(
-    text: String,
-    modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.onSurfaceVariant,
-    letterSpacing: Float = 0.5f,
-) {
-    Text(
-        text = text.uppercase(),
-        modifier = modifier.padding(start = MaterialTheme.spacing.extraSmall),
-        style = WidgetLabelStyle.copy(letterSpacing = letterSpacing.sp),
-        color = color,
-    )
-}
-
-/** The bold reading under a face: 28 sp on a sensor widget, 24 sp on a signal widget. */
-@Composable
-internal fun WidgetValue(text: String, modifier: Modifier = Modifier, size: Int = 28, color: Color = Color.Unspecified) {
-    Text(
-        text = text,
-        modifier = modifier,
-        style = MaterialTheme.typography.headlineSmall.copy(
-            fontSize = size.sp,
-            lineHeight = (size + 6).sp,
-            fontWeight = FontWeight.Bold,
-            fontFeatureSettings = "tnum",
-        ),
-        color = color,
-        maxLines = 1,
-    )
-}
-
-/** The line under a value, in the tool's accent. */
-@Composable
-internal fun WidgetNote(text: String, color: Color, modifier: Modifier = Modifier) {
-    Text(
-        text = text,
-        modifier = modifier,
-        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.Medium),
-        color = color,
-        maxLines = 1,
-    )
-}
 
 /**
  * A live widget: [label], the tool's [face] drawn in [faceShape] on a tint of its [accent], then

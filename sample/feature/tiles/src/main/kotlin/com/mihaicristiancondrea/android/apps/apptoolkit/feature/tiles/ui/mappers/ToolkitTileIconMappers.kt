@@ -26,9 +26,9 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.StatusColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.Cookie16Shape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.Cookie8Shape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.KitShape
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.Cookie16Shape
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.Cookie8Shape
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.KitShape
 
 internal fun ToolkitTileIcon.imageVector(): ImageVector = when (this) {
     ToolkitTileIcon.Wheel -> ToolSymbols.RotateRight

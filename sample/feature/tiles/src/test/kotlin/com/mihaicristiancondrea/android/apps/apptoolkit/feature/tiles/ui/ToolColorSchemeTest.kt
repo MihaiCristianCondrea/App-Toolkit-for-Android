@@ -24,10 +24,10 @@ import androidx.compose.ui.graphics.lerp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.hasToolAccent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.StatusColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolDarkColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolLightColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.toolAccentScheme
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.toolColorScheme
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDarkColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolLightColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.toolAccentScheme
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.toolColorScheme
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

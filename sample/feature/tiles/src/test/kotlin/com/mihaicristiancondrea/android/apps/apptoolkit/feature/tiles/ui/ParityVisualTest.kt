@@ -77,8 +77,8 @@ import java.io.File
 class ParityVisualTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val kitLight = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolLightColors
-    private val kitDark = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolDarkColors
+    private val kitLight = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolLightColors
+    private val kitDark = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDarkColors
 
     private fun scheme(dark: Boolean): ColorScheme = if (dark) kitDark else kitLight
 
