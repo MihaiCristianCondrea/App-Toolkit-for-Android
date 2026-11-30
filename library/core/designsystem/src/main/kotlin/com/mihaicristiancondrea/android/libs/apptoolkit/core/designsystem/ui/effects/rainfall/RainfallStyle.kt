@@ -26,19 +26,19 @@ import androidx.compose.ui.unit.dp
  * Appearance and motion of [rainfall].
  *
  * @property density How much rain falls, from `0` (none) to `1` (a downpour). The drop count
- * scales with the drawn area, so a phone and a tablet at the same density look equally wet.
+ * scales with the drawn area up to [maxDrops].
  * @property colors Drop colors, picked at random per drop. Choose colors that stand apart from the
  * surface behind them.
  * @property minLength Shortest streak.
  * @property maxLength Longest streak. Longer streaks also fall faster, so length doubles as depth.
- * @property thickness Stroke width of a streak at middle depth. Near streaks are drawn thicker, far
- * ones thinner.
+ * @property thickness Reference width of a streak at middle depth. Drops taper along their
+ * length, and nearer drops are wider.
  * @property speed Fall speed multiplier. `1` is steady rain.
  * @property wind Slant and drift from `-1` (blown to the left) to `1` (to the right).
  * @property gusts How much the wind swings around [wind], from `0` (steady) to `1` (stormy).
  * @property showers How much the rain comes and goes, from `0` (steady) to `1` (dropping to
  * nothing between showers).
- * @property splashes Whether landing drops leave a widening ring.
+ * @property splashes Whether landing drops leave spray and a widening ripple.
  * @property splashSize How wide the splash of a drop at middle depth grows.
  * @property minAlpha Opacity of the faintest drops.
  * @property maxAlpha Opacity of the most visible drops.

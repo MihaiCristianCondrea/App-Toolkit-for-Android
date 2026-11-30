@@ -30,8 +30,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while snow falls, and the
  * frame loop follows the composition's frame clock, so it stops while the window is in the
- * background. Callers that honour the system's animation setting should pass `enabled = false`
- * when it is off (see `Context.isSystemAnimationDisabled`).
+ * background. A system animation scale of zero hides the effect and stops its frame loop.
  *
  * ```
  * Box(Modifier.fillMaxSize().snowfall(SnowfallStyle(density = 0.5f, wind = 0.2f)))

@@ -24,9 +24,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.rainfall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.SnowfallStyle
@@ -58,8 +56,6 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     val viewModel: SeasonalThemeOverlayViewModel = koinViewModel()
     val state: SeasonalThemeOverlayUiState by viewModel.state.collectAsStateWithLifecycle()
 
-    val context = LocalContext.current
-    val animationsDisabled: Boolean = remember(context) { context.isSystemAnimationDisabled() }
     val isDarkSurface: Boolean = isAppInDarkTheme(themeMode = state.themeMode)
     // White snow and pale streaks vanish on a light surface, so light themes get a cold blue-grey
     // snow and a deeper slate-blue rain.
@@ -85,8 +81,8 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .fillMaxSize()
-            .snowfall(style = snowStyle, enabled = state.showSnowfall && !animationsDisabled)
-            .rainfall(style = rainStyle, enabled = state.showRain && !animationsDisabled),
+            .snowfall(style = snowStyle, enabled = state.showSnowfall)
+            .rainfall(style = rainStyle, enabled = state.showRain),
     )
 
     state.greeting?.let { season ->

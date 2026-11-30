@@ -20,6 +20,9 @@
 
 - Theme settings dispatches typed UI actions and separates its weather control and greeting views
   from the destination wiring.
+- Rain has tapered, lit streaks, depth-dependent gusts and shorter, directional splashes.
+  The effect uses batched AGSL on Android 13 and later with a Canvas fallback. Rain and snow
+  respond to the system's animation setting while the screen is open.
 - The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 

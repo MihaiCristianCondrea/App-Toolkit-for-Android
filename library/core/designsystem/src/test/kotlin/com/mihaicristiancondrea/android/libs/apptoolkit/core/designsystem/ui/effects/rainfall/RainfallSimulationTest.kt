@@ -132,6 +132,44 @@ class RainfallSimulationTest {
         assertTrue(largestStep < 0.05f, "the wind jumped by $largestStep in one frame")
     }
 
+    @Test
+    fun `resizing at the same pixel dimensions responds to a new density`() {
+        val rain = simulation(RainfallStyle())
+        val original = rain.dropCount
+
+        rain.resize(widthPx = phoneWidthPx, heightPx = phoneHeightPx, pxPerDp = pxPerDp * 2f)
+
+        assertTrue(rain.dropCount in 1 until original)
+    }
+
+    @Test
+    fun `narrow surfaces wrap quickly moving drops through repeated edge crossings`() {
+        val rain = RainfallSimulation(
+            style = RainfallStyle(density = 1f, speed = 80f, wind = 1f, gusts = 0f),
+            random = Random(4),
+        )
+        rain.resize(widthPx = 20, heightPx = 1400, pxPerDp = 1f)
+        assertTrue(rain.dropCount > 0)
+
+        repeat(40) {
+            rain.advance(elapsedMillis = 50f)
+            for (index in 0 until rain.dropCount) {
+                assertTrue(rain.positionOf(index).x in 0f..20f)
+            }
+        }
+    }
+
+    @Test
+    fun `nonfinite frame intervals leave the drop state intact`() {
+        val rain = simulation(RainfallStyle())
+        val first = rain.positionOf(index = 0)
+
+        rain.advance(elapsedMillis = Float.NaN)
+        rain.advance(elapsedMillis = Float.POSITIVE_INFINITY)
+
+        assertEquals(first, rain.positionOf(index = 0))
+    }
+
     private fun simulation(style: RainfallStyle) = RainfallSimulation(style, Random(7)).apply {
         resize(widthPx = phoneWidthPx, heightPx = phoneHeightPx, pxPerDp = pxPerDp)
     }

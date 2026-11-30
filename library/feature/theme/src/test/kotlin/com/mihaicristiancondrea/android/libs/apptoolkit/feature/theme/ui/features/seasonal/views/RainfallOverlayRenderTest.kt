@@ -1,0 +1,125 @@
+/*
+ * Copyright (©) 2026 Mihai-Cristian Condrea
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views
+
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.test.ComposeUiTestConfig
+import androidx.compose.ui.test.captureToImage
+import androidx.compose.ui.test.click
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.rainfall
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [28, 36], qualifiers = "w320dp-h640dp")
+class RainfallOverlayRenderTest {
+    private val duration = mutableFloatStateOf(1f)
+    private val motion = object : MotionDurationScale {
+        override val scaleFactor: Float
+            get() = duration.floatValue
+    }
+
+    @get:Rule
+    val compose = createAndroidComposeRule<ComponentActivity>(config = ComposeUiTestConfig(effectContext = motion))
+
+    @Test
+    fun `light phone rain follows motion preference and passes taps through`() {
+        showRain(background = Color.White, tint = Color(0xFF5E7A99))
+
+        assertTrue(hasRain(background = Color.White))
+        compose.onNodeWithTag(SURFACE).performTouchInput { click(center) }
+        compose.runOnIdle { assertEquals(1, taps) }
+
+        setMotion(0f)
+        assertFalse(hasRain(background = Color.White))
+
+        setMotion(1f)
+        assertTrue(hasRain(background = Color.White))
+    }
+
+    @Test
+    @Config(qualifiers = "w900dp-h700dp")
+    fun `dark tablet rain remains visible`() {
+        val background = Color(0xFF172033)
+        showRain(background = background, tint = Color(0xFFB3C7DD))
+
+        assertTrue(hasRain(background = background))
+    }
+
+    private var taps = 0
+
+    private fun showRain(background: Color, tint: Color) {
+        compose.mainClock.autoAdvance = false
+        val style = RainfallStyle(colors = listOf(tint), density = 0.65f, gusts = 0f, showers = 0f)
+        compose.setContent {
+            Box(Modifier.fillMaxSize().testTag(SURFACE)) {
+                Box(
+                    Modifier
+                        .matchParentSize()
+                        .background(color = background)
+                        .clickable(interactionSource = null, indication = null, onClick = { taps++ }),
+                )
+                Box(Modifier.matchParentSize().rainfall(style = style))
+            }
+        }
+        compose.mainClock.advanceTimeBy(80L)
+    }
+
+    private fun setMotion(scale: Float) {
+        compose.runOnIdle { duration.floatValue = scale }
+        compose.mainClock.advanceTimeBy(80L)
+    }
+
+    private fun hasRain(background: Color): Boolean {
+        val pixels = compose.onNodeWithTag(SURFACE).captureToImage().toPixelMap()
+        val expected = background.toArgb()
+        for (y in 0 until pixels.height) {
+            for (x in 0 until pixels.width) {
+                if (pixels[x, y].toArgb() != expected) return true
+            }
+        }
+        return false
+    }
+
+    private companion object {
+        const val SURFACE = "rain_surface"
+    }
+}

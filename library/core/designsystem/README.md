@@ -384,13 +384,23 @@ follows the composition's frame clock, so nothing recomposes while snow falls an
 background. `SnowfallStyle` sets density, colors, flake size, speed, wind, opacity, and shape. The
 motion lives in `SnowfallSimulation`, which is covered by JVM tests.
 
-`Modifier.rainfall(RainfallStyle)` in `ui.effects.rainfall` draws falling rain the same way: drawn
-in the draw phase only from plain arrays, following the frame clock. Each drop has a depth, and a
-nearer drop is longer, thicker, brighter and faster, and lands lower. Landing drops leave a flat
-ring that widens and fades, the wind gusts around its set value, and the rain thickens and thins
-in showers. `RainfallStyle` sets density, colors, streak length and thickness, speed, wind, gusts,
-showers, splashes and their size, opacity, and a cap on the number of drops. The motion lives in
-`RainfallSimulation`, which is covered by JVM tests.
+`Modifier.rainfall(RainfallStyle)` in `ui.effects.rainfall` draws rain after the element's content.
+Faint, narrow drops fall in the distance. Nearer drops are wider and faster, with a bright edge
+and a tail that fades into the background. Wind varies across the surface and the drops take time
+to follow each gust. Landings produce spray and flattened ripples within the drawn bounds.
+`RainfallStyle` controls color, density, geometry, opacity, wind, showers, splashes and the drop cap.
+
+On Android 13 and above, a hardware canvas draws the streaks in one batched AGSL draw. Older
+versions and software canvases draw cached sprites of the same streak profile. The simulation and
+render buffers are reused between frames. The modifier does not participate in hit testing, and
+the shared particle frame loop observes the Compose motion duration scale. A scale of zero hides
+the effects and stops frame requests until motion is enabled again.
+
+The depth layers and drop lighting take cues from
+[AOSP Weather Effects](https://android.googlesource.com/platform/frameworks/libs/systemui/+/refs/tags/android-security-17.0.0_r3/weathereffects/graphics/),
+whose source carries the Apache 2.0 license. Wallpaper refraction samples image layers owned by
+that renderer. The Toolkit overlay shades the drops without sampling or distorting the app's
+content.
 
 ## Current risks
 

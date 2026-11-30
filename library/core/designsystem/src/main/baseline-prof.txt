@@ -32,6 +32,12 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/icons/
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/icons/ToolkitIconResolverKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/icons/ToolkitIconResolverKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/icons/ComposableSingletons$ToolkitIconResolverKt**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/ParticleEffectNode;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/rainfall/RainfallKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/rainfall/RainfallElement;->**(**)**
+HPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/rainfall/RainfallSimulation;->**(**)**
+HPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/rainfall/RainfallRenderer;->**(**)**
+HPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/rainfall/RainfallStreakBatch;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/snowfall/SnowfallKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/snowfall/SnowfallKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/snowfall/ComposableSingletons$SnowfallKt**;->**(**)**

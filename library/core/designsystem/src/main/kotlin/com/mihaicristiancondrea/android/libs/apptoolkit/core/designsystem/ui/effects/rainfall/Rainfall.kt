@@ -30,10 +30,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  * The rain is drawn after the content, so it sits on top of it, and it takes no input: taps go
  * through to whatever is underneath. Apply it last in a chain to cover everything the element draws.
  *
+ * Android 13 and later use a RuntimeShader on a hardware canvas. A cached Canvas sprite supplies
+ * the same streak profile on older versions and software canvases.
+ *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while rain falls, and the
  * frame loop follows the composition's frame clock, so it stops while the window is in the
- * background. Callers that honour the system's animation setting should pass `enabled = false`
- * when it is off (see `Context.isSystemAnimationDisabled`).
+ * background. A system animation scale of zero hides the effect and stops its frame loop.
  *
  * ```
  * Box(Modifier.fillMaxSize().rainfall(RainfallStyle(density = 0.5f, wind = 0.2f)))

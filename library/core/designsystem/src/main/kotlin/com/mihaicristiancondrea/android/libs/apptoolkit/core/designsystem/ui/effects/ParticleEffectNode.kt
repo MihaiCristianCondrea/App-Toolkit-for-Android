@@ -18,8 +18,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects
 
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.drawscope.ContentDrawScope
 import androidx.compose.ui.node.DrawModifierNode
 import androidx.compose.ui.node.LayoutAwareModifierNode
@@ -27,8 +29,10 @@ import androidx.compose.ui.node.invalidateDraw
 import androidx.compose.ui.node.requireDensity
 import androidx.compose.ui.unit.IntSize
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlin.coroutines.coroutineContext
 
 /**
  * Draws a [ParticleSimulation] over its element's content, shared by `snowfall` and `rainfall`.
@@ -49,15 +53,18 @@ internal class ParticleEffectNode<S : Any>(
     private var simulation: ParticleSimulation = createSimulation(style)
     private var size: IntSize = IntSize.Zero
     private var frameLoop: Job? = null
+    private var motionScale: MotionDurationScale? = null
 
     override val shouldAutoInvalidate: Boolean = false
 
     override fun onAttach() {
+        motionScale = coroutineScope.coroutineContext[MotionDurationScale]
         startIfNeeded()
     }
 
     override fun onDetach() {
         stop()
+        motionScale = null
     }
 
     fun update(style: S, enabled: Boolean) {
@@ -79,9 +86,14 @@ internal class ParticleEffectNode<S : Any>(
         resizeSimulation()
     }
 
+    override fun onDensityChange() {
+        resizeSimulation()
+        invalidateDraw()
+    }
+
     override fun ContentDrawScope.draw() {
         drawContent()
-        if (enabled) simulation.draw(this)
+        if (enabled && motionScale?.scaleFactor != 0f) simulation.draw(scope = this)
     }
 
     private fun resizeSimulation() {
@@ -98,16 +110,23 @@ internal class ParticleEffectNode<S : Any>(
     private fun startIfNeeded() {
         if (!enabled || !isAttached || simulation.particleCount == 0 || frameLoop?.isActive == true) return
         frameLoop = coroutineScope.launch {
-            var lastFrameNanos = -1L
-            while (isActive) {
-                withFrameNanos { frameNanos ->
-                    if (lastFrameNanos >= 0) {
-                        simulation.advance((frameNanos - lastFrameNanos) / NANOS_PER_MILLI)
-                    }
-                    lastFrameNanos = frameNanos
-                }
+            snapshotFlow { motionScale?.scaleFactor != 0f }.collectLatest { motionEnabled ->
                 invalidateDraw()
+                if (motionEnabled) runFrames()
             }
+        }
+    }
+
+    private suspend fun runFrames() {
+        var lastFrameNanos = -1L
+        while (coroutineContext.isActive) {
+            withFrameNanos { frameNanos ->
+                if (lastFrameNanos >= 0) {
+                    simulation.advance(elapsedMillis = (frameNanos - lastFrameNanos) / NANOS_PER_MILLI)
+                }
+                lastFrameNanos = frameNanos
+            }
+            invalidateDraw()
         }
     }
 
