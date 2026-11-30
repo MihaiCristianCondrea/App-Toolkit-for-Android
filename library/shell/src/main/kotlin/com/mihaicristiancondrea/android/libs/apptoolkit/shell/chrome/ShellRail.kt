@@ -23,7 +23,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -54,7 +53,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
@@ -64,6 +62,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
@@ -88,15 +87,17 @@ internal fun ShellRail(
     selectedEntry: NavKey? = null,
 ) {
     val feedback = rememberNavigationFeedback(haptic = true)
+    val collapsedWidth = 96.dp
+    val expandedWidth = 280.dp
     val width by animateDpAsState(
-        if (expanded) ExpandedRailWidth else CollapsedRailWidth,
+        if (expanded) expandedWidth else collapsedWidth,
         label = "RailWidth"
     )
     // How far the rail is between collapsed (0) and expanded (1), following its animated width.
     // Alignment and padding move with it; switching them at once made the menu button jump to
     // the middle of the still-wide rail and then slide back as the width caught up.
     val openness =
-        ((width - CollapsedRailWidth) / (ExpandedRailWidth - CollapsedRailWidth)).coerceIn(0f, 1f)
+        ((width - collapsedWidth) / (expandedWidth - collapsedWidth)).coerceIn(0f, 1f)
     val alignment = BiasAlignment.Horizontal(-openness)
     val (top, footer) = remember(graph.drawer) { graph.drawer.splitAtSpacer() }
     // The rail's own width comes after the start inset, so a display cutout or a three-button
@@ -116,7 +117,7 @@ internal fun ShellRail(
                 modifier = Modifier
                     .align(Alignment.Start)
                     .height(64.dp)
-                    .padding(start = (CollapsedRailWidth - MaterialTheme.size.extraExtraLarge) / 2),
+                    .padding(start = (collapsedWidth - MaterialTheme.size.extraExtraLarge) / 2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AnimatedIconButtonDirection(
@@ -186,7 +187,7 @@ internal fun ShellRail(
                             entry.opens(selectedEntry)
                         )
                     }
-                    Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.small))
+                    SmallVerticalSpacer()
                 },
             )
         }
@@ -246,6 +247,3 @@ private fun RailEntry(
         modifier = modifier,
     )
 }
-
-internal val CollapsedRailWidth: Dp = 96.dp
-internal val ExpandedRailWidth: Dp = 280.dp

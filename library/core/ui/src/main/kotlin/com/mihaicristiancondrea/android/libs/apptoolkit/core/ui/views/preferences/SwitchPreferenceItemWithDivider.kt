@@ -19,13 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferenc
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForwardIos
 import androidx.compose.material3.Icon
@@ -47,6 +45,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallHorizontalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.switches.CustomSwitch
 
 /**
@@ -102,12 +102,12 @@ fun SwitchPreferenceItemWithDivider(
                         .size(size = 12.dp),
                     tint = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 )
-                Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.extraSmall))
+                ExtraSmallHorizontalSpacer()
                 VerticalDivider(
                     modifier = Modifier.height(height = 36.dp),
                     color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.5f),
                 )
-                Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.large))
+                LargeHorizontalSpacer()
                 CustomSwitch(
                     checked = checked,
                     enabled = enabled,

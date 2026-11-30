@@ -19,9 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.v
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -32,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.default.containers.DefaultOnboardingIconContainer
 
@@ -54,7 +53,7 @@ fun DefaultOnboardingPage(page: OnboardingPage.DefaultPage) {
             style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )
-        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+        LargeVerticalSpacer()
         Text(
             text = page.description,
             style = MaterialTheme.typography.bodyLarge,

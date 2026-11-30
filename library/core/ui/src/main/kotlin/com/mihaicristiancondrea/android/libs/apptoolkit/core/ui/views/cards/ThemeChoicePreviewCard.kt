@@ -27,7 +27,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -61,6 +60,9 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.elevation.elevation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraTinyVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 
 /**
  * Displays a selectable theme choice card with optional preview content and description.
@@ -127,7 +129,7 @@ fun ThemeChoicePreviewCard(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
             ) {
-                Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraSmall))
+                ExtraSmallVerticalSpacer()
 
                 if (showTopIcon) {
                     val selectedBg = MaterialTheme.colorScheme.primary
@@ -192,7 +194,7 @@ fun ThemeChoicePreviewCard(
             }
         }
 
-        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.small))
+        SmallVerticalSpacer()
 
         Text(
             text = title,
@@ -205,7 +207,7 @@ fun ThemeChoicePreviewCard(
         )
 
         if (!description.isNullOrBlank()) {
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraTiny))
+            ExtraTinyVerticalSpacer()
 
             Text(
                 text = description,

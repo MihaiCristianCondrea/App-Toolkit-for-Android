@@ -282,8 +282,9 @@ CompositionLocalProvider(LocalNativeAdViewFactory provides remember { MyAdViewFa
 
 The view builders are public for exactly this: `nativeAdRoot`, `iconFrameView`, `headlineView`,
 `bodyView`, `advertiserView`, `callToActionView`, `sponsoredLabelView`, and the `dp` helper. These
-builders keep the common binding and disclosure behavior. Supply dimensions for your own layout.
-The built-in presentation metrics belong to the default factory.
+builders keep the common binding and disclosure behavior. Reuse public presentation metrics
+such as `CARD_PADDING_DP`, `MEDIA_ASPECT_RATIO`, and `CTA_CORNER_RADIUS_DP`
+to match the built-in layouts.
 
 When your layout has views the holder does not know about (a card behind part of the ad, an icon
 beside the label), pass `decorate` to `NativeAdViewHolder`: it runs after the palette is applied,

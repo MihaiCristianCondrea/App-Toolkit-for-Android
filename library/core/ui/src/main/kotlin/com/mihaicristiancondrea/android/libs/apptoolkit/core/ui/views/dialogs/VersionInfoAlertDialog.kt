@@ -20,11 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs
 import android.content.Context
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,7 +32,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.size.size
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 
 /**
  * Version-information dialog with caller-owned dismissal.
@@ -88,14 +86,14 @@ fun VersionInfoAlertDialogContent(
             contentDescription = null,
             modifier = Modifier.size(size = MaterialTheme.size.extraExtraLarge),
         )
-        Spacer(modifier = Modifier.width(width = MaterialTheme.spacing.large))
+        LargeHorizontalSpacer()
         Column {
             Text(text = stringResource(appName), style = MaterialTheme.typography.titleLarge)
             Text(
                 text = stringResource(versionString, versionName),
                 style = MaterialTheme.typography.bodyMedium
             )
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+            LargeVerticalSpacer()
             Text(
                 text = stringResource(id = copyrightString),
                 style = MaterialTheme.typography.bodyMedium

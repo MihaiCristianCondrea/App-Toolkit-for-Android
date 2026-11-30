@@ -20,10 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
@@ -59,6 +57,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.rememberPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraExtraLargeCompactVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.UsageAndDiagnosticsViewModel
@@ -145,7 +146,7 @@ internal fun TelemetryOnboardingPageContent(
                 tint = MaterialTheme.colorScheme.primary,
             )
 
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraLarge))
+            ExtraLargeVerticalSpacer()
 
             Text(
                 text = stringResource(id = R.string.onboarding_crashlytics_title),
@@ -157,7 +158,7 @@ internal fun TelemetryOnboardingPageContent(
                 color = MaterialTheme.colorScheme.onSurface,
             )
 
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+            LargeVerticalSpacer()
 
             Text(
                 text = stringResource(id = R.string.onboarding_crashlytics_description),
@@ -167,7 +168,7 @@ internal fun TelemetryOnboardingPageContent(
                 modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
             )
 
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraExtraLargeCompact))
+            ExtraExtraLargeCompactVerticalSpacer()
 
             if (failedState != null) {
                 Text(
@@ -179,7 +180,7 @@ internal fun TelemetryOnboardingPageContent(
                 )
 
                 if (failedState.retryable) {
-                    Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+                    LargeVerticalSpacer()
                     GeneralButton(
                         style = GeneralButtonStyle.Outlined,
                         onClick = { onEvent(UsageAndDiagnosticsEvent.Load) },
@@ -196,7 +197,7 @@ internal fun TelemetryOnboardingPageContent(
                     },
                 )
 
-                Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+                LargeVerticalSpacer()
 
                 GeneralButton(
                     style = GeneralButtonStyle.Outlined,
@@ -208,7 +209,7 @@ internal fun TelemetryOnboardingPageContent(
                 )
             }
 
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+            LargeVerticalSpacer()
 
             PrivacyPolicySection()
         }

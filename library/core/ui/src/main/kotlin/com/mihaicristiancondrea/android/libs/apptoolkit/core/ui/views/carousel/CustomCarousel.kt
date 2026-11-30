@@ -19,9 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.carousel
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
@@ -36,6 +34,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.hapticPagerSwipe
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.math.absoluteValue
 
@@ -101,7 +100,7 @@ fun <T> CustomCarousel(
             )
         }
 
-        Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.large))
+        LargeVerticalSpacer()
 
         AospPageIndicator(
             pagerState = pagerState,

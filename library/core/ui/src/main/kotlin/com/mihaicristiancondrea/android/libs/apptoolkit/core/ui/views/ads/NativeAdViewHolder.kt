@@ -31,8 +31,6 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 
-private const val CTA_TEXT_HORIZONTAL_PADDING_DP: Int = 12
-
 /**
  * Strong references to the views a native ad binds to, so binding never needs `findViewById`.
  *
@@ -74,7 +72,7 @@ class NativeAdViewHolder(
         } else {
             roundedDrawable(
                 color = palette.surfaceVariant,
-                radiusPx = label.context.dp(value = 8),
+                radiusPx = label.context.dp(value = LABEL_CORNER_RADIUS_DP),
             )
         }
         headline.setTextColor(style.headlineColor.orArgb(fallback = palette.onSurface))
@@ -137,7 +135,7 @@ class NativeAdViewHolder(
                 NativeAdCallToActionStyle.Filled -> {
                     cta.background = roundedDrawable(
                         color = palette.secondaryContainer,
-                        radiusPx = cta.context.dp(value = 20),
+                        radiusPx = cta.context.dp(value = CTA_CORNER_RADIUS_DP),
                     )
                     cta.setTextColor(palette.onSecondaryContainer)
                     cta.setPadding(

@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 
 @Composable
 fun MiniUiPreview(
@@ -86,17 +87,17 @@ fun MiniUiPreview(
                 .background(background)
                 .padding(MaterialTheme.spacing.extraSmall),
         ) {
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraSmall))
+            ExtraSmallVerticalSpacer()
             PreviewPill(
                 surface = surface,
                 line = line,
                 modifier = Modifier.height(12.dp)
             )
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraSmall))
+            ExtraSmallVerticalSpacer()
             PreviewRowItem(surface = surface, line = line, accent = accent)
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraSmall))
+            ExtraSmallVerticalSpacer()
             PreviewRowItem(surface = surface, line = line, accent = accent)
-            Spacer(modifier = Modifier.height(height = MaterialTheme.spacing.extraSmall))
+            ExtraSmallVerticalSpacer()
             PreviewRowItem(surface = surface, line = line, accent = accent, trailingDot = true)
         }
     }

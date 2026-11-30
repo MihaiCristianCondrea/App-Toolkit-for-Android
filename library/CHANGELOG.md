@@ -28,8 +28,6 @@
 
 ### Removed
 
-- The public metrics for built-in native ad layouts. Custom View factories still use the public
-  builders and font weights and supply their own layout dimensions.
 - `SupportComposable()`, which only called `SupportScreen()`. Call `SupportScreen()`, or open the
   page with `navigator.navigate(key = SupportScreen)`. The page still reports `SupportComposable`
   as its GA4 screen class.

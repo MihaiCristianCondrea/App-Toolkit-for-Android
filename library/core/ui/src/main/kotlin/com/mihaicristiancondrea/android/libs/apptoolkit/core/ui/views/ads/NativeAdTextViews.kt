@@ -30,10 +30,10 @@ import android.widget.TextView
 
 fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
     useAppFont(weight = FONT_WEIGHT_MEDIUM)
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 11f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SIZE_SP)
     isAllCaps = true
-    val horizontalPadding = context.dp(value = 8)
-    val verticalPadding = context.dp(value = 4)
+    val horizontalPadding = context.dp(value = LABEL_HORIZONTAL_PADDING_DP)
+    val verticalPadding = context.dp(value = LABEL_VERTICAL_PADDING_DP)
     setPadding(
         horizontalPadding,
         verticalPadding,
@@ -53,7 +53,7 @@ fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
  * than here, so one placement can differ without every factory restating the default.
  */
 fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).apply {
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_TEXT_SIZE_SP)
     useAppFont(weight = FONT_WEIGHT_BOLD)
     this.maxLines = maxLines
     ellipsize = TextUtils.TruncateAt.END
@@ -65,7 +65,7 @@ fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).
 
 fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).apply {
     useAppFont()
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, BODY_TEXT_SIZE_SP)
     this.maxLines = maxLines
     ellipsize = TextUtils.TruncateAt.END
     layoutParams = LinearLayout.LayoutParams(
@@ -76,7 +76,7 @@ fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).appl
 
 fun advertiserView(context: Context): TextView = TextView(context).apply {
     useAppFont()
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, ADVERTISER_TEXT_SIZE_SP)
     maxLines = 1
     ellipsize = TextUtils.TruncateAt.END
     layoutParams = LinearLayout.LayoutParams(
@@ -94,7 +94,7 @@ fun advertiserView(context: Context): TextView = TextView(context).apply {
  */
 fun callToActionView(context: Context): TextView = TextView(context).apply {
     useAppFont(weight = FONT_WEIGHT_MEDIUM)
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, CTA_TEXT_SIZE_SP)
     maxLines = 1
     gravity = Gravity.CENTER
     setPadding(

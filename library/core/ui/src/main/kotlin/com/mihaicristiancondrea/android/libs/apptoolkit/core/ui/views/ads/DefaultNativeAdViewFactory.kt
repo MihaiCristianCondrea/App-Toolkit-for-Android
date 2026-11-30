@@ -26,13 +26,6 @@ import android.widget.LinearLayout
 import android.widget.Space
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 
-private const val CARD_PADDING_DP: Int = 8
-private const val BAR_HORIZONTAL_PADDING_DP: Int = 16
-private const val SPACING_DP: Int = 16
-private const val SMALL_SPACING_DP: Int = 8
-private const val BAR_ICON_SIZE_DP: Int = 32
-private const val ICON_PADDING_DP: Int = 4
-
 /**
  * Default implementation of [NativeAdViewFactory] providing the toolkit's standard presentations.
  */
@@ -60,7 +53,7 @@ private fun createFeatured(context: Context): NativeAdViewHolder {
 
     // Constrain creative-dependent media height to the Featured presentation's 16:9 frame.
     val mediaFrame =
-        AspectRatioFrameLayout(context = context, widthToHeightRatio = (16f / 9f))
+        AspectRatioFrameLayout(context = context, widthToHeightRatio = MEDIA_ASPECT_RATIO)
             .apply {
                 clipToOutline = true
                 outlineProvider = roundedOutline(radiusPx = context.dp(MEDIA_CORNER_RADIUS_DP))
@@ -145,7 +138,7 @@ private fun createCompact(context: Context): NativeAdViewHolder {
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { topMargin = context.dp(SMALL_SPACING_DP) }
     }
-    val iconFrame = iconFrameView(context = context, sizeDp = 48)
+    val iconFrame = iconFrameView(context = context, sizeDp = COMPACT_ICON_SIZE_DP)
     val icon = iconFrame.getChildAt(0) as ImageView
 
     val texts = LinearLayout(context).apply {
@@ -208,7 +201,7 @@ private fun createGrid(context: Context): NativeAdViewHolder {
         )
     }
     val label = sponsoredLabelView(context = context).centerHorizontally()
-    val iconFrame = iconFrameView(context = context, sizeDp = 56).apply {
+    val iconFrame = iconFrameView(context = context, sizeDp = GRID_ICON_SIZE_DP).apply {
         (layoutParams as LinearLayout.LayoutParams).apply {
             topMargin = context.dp(SPACING_DP)
             gravity = Gravity.CENTER_HORIZONTAL
@@ -255,7 +248,7 @@ private fun createBarRow(context: Context): NativeAdViewHolder {
             context.dp(BAR_HORIZONTAL_PADDING_DP),
             context.dp(SMALL_SPACING_DP),
             context.dp(BAR_HORIZONTAL_PADDING_DP),
-            context.dp(12),
+            context.dp(BAR_VERTICAL_PADDING_DP),
         )
     }
     val label = sponsoredLabelView(context = context)
@@ -355,11 +348,11 @@ private fun createGridRow(
     val label = sponsoredLabelView(context = context)
 
     val body = bodyView(context = context, maxLines = 1).apply {
-        setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, GRID_ROW_BODY_TEXT_SIZE_SP)
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-        ).apply { marginStart = context.dp(6) }
+        ).apply { marginStart = context.dp(GRID_ROW_LABEL_SPACING_DP) }
     }
 
     val labelAndBody = LinearLayout(context).apply {
