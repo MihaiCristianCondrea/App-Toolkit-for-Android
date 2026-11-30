@@ -43,7 +43,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.IssueR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.ADVANCED_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.AdvancedPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.AdvancedSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.advancedPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.contracts.AdvancedSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.AdvancedSettingsUiState
@@ -132,7 +132,7 @@ internal fun AdvancedSettingsScreenContent(
                     title = stringResource(id = R.string.bug_report),
                     summary = stringResource(id = R.string.summary_preference_settings_bug_report),
                     onClick = onReportBug,
-                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedPreferenceKeys.BUG_REPORT),
+                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.BUG_REPORT),
                     shapes = rowShapes,
                     modifier = rowModifier,
                 )
@@ -152,7 +152,7 @@ internal fun AdvancedSettingsScreenContent(
                     id = if (isClearingCache) CoreUiR.string.loading else R.string.summary_preference_settings_clear_cache,
                 ),
                 onClick = { onEvent(AdvancedSettingsEvent.ClearCache) },
-                ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedPreferenceKeys.CLEAR_CACHE),
+                ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.CLEAR_CACHE),
                 shapes = rowShapes,
                 modifier = rowModifier,
             )
@@ -168,7 +168,7 @@ internal fun AdvancedSettingsScreenContent(
                     title = stringResource(id = R.string.developer_options),
                     summary = stringResource(id = R.string.summary_preference_settings_developer_options),
                     onClick = onOpenDeveloperOptions,
-                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedPreferenceKeys.DEVELOPER_OPTIONS),
+                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.DEVELOPER_OPTIONS),
                     shapes = rowShapes,
                     modifier = rowModifier,
                 )

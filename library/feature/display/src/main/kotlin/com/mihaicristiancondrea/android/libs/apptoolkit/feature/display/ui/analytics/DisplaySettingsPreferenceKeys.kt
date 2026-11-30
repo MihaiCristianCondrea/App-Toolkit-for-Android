@@ -15,12 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
 
-/** Operation names reported to telemetry by `SeasonalThemeOverlayViewModel`. */
-internal object SeasonalThemeOperationNames {
-    const val RESTORE_THEME_AFTER_HOLIDAY: String = "restoreThemeAfterHoliday"
-    const val PENDING_HOLIDAY_GREETING: String = "pendingHolidayGreeting"
-    const val OBSERVE_WEATHER: String = "observeWeather"
-    const val ANSWER_HOLIDAY_GREETING: String = "answerHolidayGreeting"
+internal object DisplaySettingsPreferenceKeys {
+    const val THEME_SETTINGS: String = "theme_settings"
+    const val STARTUP_PAGE: String = "startup_page"
+    const val LANGUAGE: String = "language"
 }

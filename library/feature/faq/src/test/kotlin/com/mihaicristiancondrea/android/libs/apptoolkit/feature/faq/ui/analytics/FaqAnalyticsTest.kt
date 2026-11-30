@@ -28,8 +28,8 @@ class FaqAnalyticsTest {
 
     @Test
     fun `screen identity preserves Help identity and FaqScreen class`() {
-        assertEquals(expected = "Help", actual = FaqAnalytics.SCREEN.name)
-        assertEquals(expected = "FaqScreen", actual = FaqAnalytics.SCREEN.className)
+        assertEquals(expected = "Help", actual = FAQ_SCREEN.name)
+        assertEquals(expected = "FaqScreen", actual = FAQ_SCREEN.className)
     }
 
     @Test

@@ -26,13 +26,13 @@ class AdvancedAnalyticsTest {
 
     @Test
     fun `advancedPreferenceTapEvent reports the advanced screen and preference key`() {
-        val event = advancedPreferenceTapEvent(preferenceKey = AdvancedPreferenceKeys.CLEAR_CACHE)
+        val event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.CLEAR_CACHE)
 
         assertEquals(SettingsAnalytics.Events.PREFERENCE_VIEW, event.name)
         assertEquals(
             mapOf(
                 SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADVANCED_SETTINGS_SCREEN.name),
-                SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdvancedPreferenceKeys.CLEAR_CACHE),
+                SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdvancedSettingsPreferenceKeys.CLEAR_CACHE),
             ),
             event.params,
         )

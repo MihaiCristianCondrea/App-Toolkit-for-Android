@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.u
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.FinishOnboardingPage
 
 /** Tracks whether the finish-page celebration konfetti has already played in this process. */
 object FinalOnboardingKonfettiState {

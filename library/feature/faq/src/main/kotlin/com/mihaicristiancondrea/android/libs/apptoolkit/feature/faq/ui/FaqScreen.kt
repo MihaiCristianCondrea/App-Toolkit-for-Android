@@ -48,7 +48,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalT
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.models.FaqItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqContentTypes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqItemIds
@@ -93,7 +93,7 @@ fun FaqScreen() {
     }
 
     ScreenHost(
-        screen = FaqAnalytics.SCREEN,
+        screen = FAQ_SCREEN,
         status = state.questions,
         viewModel = viewModel,
         fabs = listOf(

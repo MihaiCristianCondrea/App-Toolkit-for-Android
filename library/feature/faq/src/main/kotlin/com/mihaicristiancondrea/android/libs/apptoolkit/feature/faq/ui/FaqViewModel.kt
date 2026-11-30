@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.FaqRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.constants.FaqOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.contracts.FaqEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.states.FaqUiState
@@ -46,7 +46,7 @@ class FaqViewModel(
 ) : LoggedScreenViewModel<FaqUiState, FaqEvent>(
     initialState = FaqUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = FaqAnalytics.SCREEN_NAME,
+    screenName = FAQ_SCREEN_NAME,
     viewModelName = "FaqViewModel",
 ) {
     private var loadJob: Job? = null

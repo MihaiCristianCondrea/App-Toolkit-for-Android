@@ -25,10 +25,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.consta
 /**
  * Keeps the established `Help` analytics identity so the screen retains its GA4 history.
  */
-internal object FaqAnalytics {
-    const val SCREEN_NAME: String = "Help"
-    val SCREEN = TrackedScreen(name = SCREEN_NAME, className = "FaqScreen")
-}
+internal const val FAQ_SCREEN_NAME: String = "Help"
+
+/** The FAQ screen, tracked under the established `Help` name. */
+internal val FAQ_SCREEN: TrackedScreen = TrackedScreen(name = FAQ_SCREEN_NAME, className = "FaqScreen")
 
 /** Builds a GA4 selection event for a FAQ question, feedback action or support card. */
 internal fun faqSelectContentEvent(
@@ -39,7 +39,7 @@ internal fun faqSelectContentEvent(
     return AnalyticsEvent(
         name = FaqEventNames.SELECT_CONTENT,
         params = buildMap {
-            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = FaqAnalytics.SCREEN_NAME))
+            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = FAQ_SCREEN_NAME))
             put(key = FaqParams.CONTENT_TYPE, value = AnalyticsValue.Str(value = contentType))
             put(key = FaqParams.ITEM_ID, value = AnalyticsValue.Str(value = itemId))
             putAll(from = params)
@@ -71,7 +71,7 @@ internal fun faqActionEvent(
     return AnalyticsEvent(
         name = FaqEventNames.ACTION,
         params = buildMap {
-            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = FaqAnalytics.SCREEN_NAME))
+            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = FAQ_SCREEN_NAME))
             put(key = SettingsAnalytics.Params.ACTION_NAME, value = AnalyticsValue.Str(value = actionName))
             putAll(from = params)
         },

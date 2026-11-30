@@ -15,10 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
 
-internal object DisplayPreferenceKeys {
-    const val THEME_SETTINGS: String = "theme_settings"
-    const val STARTUP_PAGE: String = "startup_page"
-    const val LANGUAGE: String = "language"
+internal object AdsSettingsPreferenceKeys {
+    const val DISPLAY_ADS: String = "display_ads"
+    const val REDUCE_ADS: String = "reduce_ads"
+    const val PERSONALIZED_ADS: String = "personalized_ads"
+    const val LEARN_MORE: String = "learn_more"
 }

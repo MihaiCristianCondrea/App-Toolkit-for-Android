@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.constants
 
 /** Operation names, extra keys, and setting identifiers reported by `ThemeSettingsViewModel`. */
-internal object ThemeOperationNames {
+internal object ThemeSettingsOperationNames {
     const val OBSERVE_PREFERENCES: String = "observePreferences"
     const val PERSIST_THEME_SETTING: String = "persistThemeSetting"
 

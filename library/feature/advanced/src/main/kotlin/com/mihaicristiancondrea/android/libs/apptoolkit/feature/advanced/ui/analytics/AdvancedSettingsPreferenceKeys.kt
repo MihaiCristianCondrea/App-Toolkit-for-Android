@@ -15,13 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics
 
-internal object DisplayActionNames {
-    const val OPEN_THEME_SETTINGS: String = "open_theme_settings"
-    const val THEME_REDIRECT: String = "theme_redirect"
-    const val OPEN_STARTUP_DIALOG: String = "open_startup_dialog"
-    const val CHANGE_STARTUP_DESTINATION: String = "change_startup_destination"
-    const val OPEN_LANGUAGE_SETTINGS: String = "open_language_settings"
-    const val CHANGE_LANGUAGE: String = "change_language"
+internal object AdvancedSettingsPreferenceKeys {
+    const val BUG_REPORT: String = "bug_report"
+    const val CLEAR_CACHE: String = "clear_cache"
+    const val DEVELOPER_OPTIONS: String = "developer_options"
 }

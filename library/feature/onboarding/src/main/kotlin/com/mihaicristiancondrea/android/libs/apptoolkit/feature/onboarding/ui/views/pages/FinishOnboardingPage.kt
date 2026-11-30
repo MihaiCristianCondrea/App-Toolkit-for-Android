@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.finish
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages
 
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween

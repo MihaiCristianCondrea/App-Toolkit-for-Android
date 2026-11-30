@@ -7,10 +7,11 @@ The native Quick Tools, Measure and Play & Decide workspaces, their tool sheets,
 ## Ownership
 
 - `ToolkitTilesRepository` publishes the source-neutral catalogue for all three workspaces and Quick Settings membership. UI mappers own resources, shapes and artwork.
-- Sensor, breathing, torch, Morse, SOS, counter, conversion, bill and ruler repositories retain their existing responsibilities. `WaterEjectRepository` is the entry point to finite speaker playback; `AndroidSpeakerAudioDataSource` owns AudioTrack and audio focus.
-- Dedicated ViewModels own tool state and events. Tools with operation reporting use `LoggedScreenViewModel`. Koin supplies repositories and `SavedStateHandle` where input restoration is needed. No feature depends on another feature.
+- Each repository is an interface beside its `Default` implementation: bell, breathing, counter, Morse, ruler, sensor, SOS, torch and water eject. `WaterEjectRepository` is the entry point to finite speaker playback; `AndroidSpeakerAudioDataSource` owns AudioTrack and audio focus. The bill splitter and unit converter hold no data, so they are `SplitBillUseCase` and `ConvertUnitUseCase` in `domain/usecases`.
+- Each tool lives in `ui/features/<tool>/`: its sheet entry point and ViewModel, with `contracts`, `states`, `constants` (its `XOperationNames`), `models` and `views` packages as it needs them. Tools with operation reporting use `LoggedScreenViewModel`. Koin supplies repositories and `SavedStateHandle` where input restoration is needed. No feature depends on another feature.
+- A tool sheet takes its ViewModel as a defaulted parameter, which Compose reports as unstable. A sheet is composed once per open tool and never re-invoked with other arguments, so skipping would gain nothing, and the parameter is the tests' seam for a fake.
+- The Numbers, Play and Quick Tools screens in `ui/` compose the tools' views with the tools' ViewModels. Their workspace widgets live in `ui/views/catalog`, and the shapes, tool theme and widget text styles in `ui/styles`. The compass and level clip to the same 8-sided and 16-sided brand SVG paths as the web kit.
 - The app module owns serializable navigation keys and the shell graph. This feature exposes screens without importing app-owned routes.
-- Shared widget geometry lives in `ui/views/catalog`. The compass and level clip to the same 8-sided and 16-sided brand SVG paths as the web kit.
 
 ## Workspaces
 

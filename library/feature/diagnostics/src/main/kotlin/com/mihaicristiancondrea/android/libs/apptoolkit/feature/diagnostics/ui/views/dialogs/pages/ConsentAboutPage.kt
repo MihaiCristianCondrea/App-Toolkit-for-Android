@@ -33,7 +33,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 
 /** Displays the informational about tab inside [com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.FirebaseConsentDialog]. */
 @Composable
-fun AboutPage() {
+fun ConsentAboutPage() {
     Column(
         modifier = Modifier
             .fillMaxSize()

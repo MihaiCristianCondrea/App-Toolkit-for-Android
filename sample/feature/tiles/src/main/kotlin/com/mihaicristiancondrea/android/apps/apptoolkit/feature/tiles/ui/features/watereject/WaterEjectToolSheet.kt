@@ -21,7 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.SuppressShakeToReport
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.SuppressShakeToReport
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable

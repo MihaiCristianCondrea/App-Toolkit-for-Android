@@ -42,7 +42,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.v
 
 /** Displays per-category analytics and advertising consent toggles. */
 @Composable
-fun DetailsPage(
+fun ConsentDetailsPage(
     settings: UsageAndDiagnosticsSettings,
     onAnalyticsConsentChanged: (Boolean) -> Unit,
     onAdStorageConsentChanged: (Boolean) -> Unit,

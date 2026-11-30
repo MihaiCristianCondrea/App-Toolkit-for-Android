@@ -37,8 +37,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenSta
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DISPLAY_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsActionNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.LanguageDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayThemeModeEvent
@@ -101,9 +101,9 @@ fun DisplaySettingsScreen() {
             onOpenThemeSettings = {
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.OPEN_THEME_SETTINGS,
-                        preferenceKey = DisplayPreferenceKeys.THEME_SETTINGS,
-                        value = DisplayActionNames.THEME_REDIRECT,
+                        actionName = DisplaySettingsActionNames.OPEN_THEME_SETTINGS,
+                        preferenceKey = DisplaySettingsPreferenceKeys.THEME_SETTINGS,
+                        value = DisplaySettingsActionNames.THEME_REDIRECT,
                     ),
                 )
                 navigator.navigate(key = ThemeSettingsScreen)
@@ -113,8 +113,8 @@ fun DisplaySettingsScreen() {
                 val destination: String = context.openLanguageSettings()
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.OPEN_LANGUAGE_SETTINGS,
-                        preferenceKey = DisplayPreferenceKeys.LANGUAGE,
+                        actionName = DisplaySettingsActionNames.OPEN_LANGUAGE_SETTINGS,
+                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
                         value = destination,
                     ),
                 )
@@ -134,8 +134,8 @@ fun DisplaySettingsScreen() {
             viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
             telemetry.logEvent(
                 event = displayActionEvent(
-                    actionName = DisplayActionNames.CHANGE_STARTUP_DESTINATION,
-                    preferenceKey = DisplayPreferenceKeys.STARTUP_PAGE,
+                    actionName = DisplaySettingsActionNames.CHANGE_STARTUP_DESTINATION,
+                    preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
                     value = selectedDestination,
                 ),
             )
@@ -151,8 +151,8 @@ fun DisplaySettingsScreen() {
                 showLanguageDialog = false
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.CHANGE_LANGUAGE,
-                        preferenceKey = DisplayPreferenceKeys.LANGUAGE,
+                        actionName = DisplaySettingsActionNames.CHANGE_LANGUAGE,
+                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
                         value = newLanguageCode,
                     ),
                 )

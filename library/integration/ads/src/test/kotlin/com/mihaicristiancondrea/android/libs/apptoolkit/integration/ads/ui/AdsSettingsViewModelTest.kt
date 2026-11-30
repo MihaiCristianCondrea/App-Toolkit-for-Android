@@ -29,7 +29,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
@@ -170,7 +170,7 @@ class AdsSettingsViewModelTest {
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsPreferenceKeys.DISPLAY_ADS),
+                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.DISPLAY_ADS),
                     SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "false"),
                 ),
                 toggleEvent.params,
@@ -195,7 +195,7 @@ class AdsSettingsViewModelTest {
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsPreferenceKeys.REDUCE_ADS),
+                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.REDUCE_ADS),
                     SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "true"),
                 ),
                 toggleEvent.params,

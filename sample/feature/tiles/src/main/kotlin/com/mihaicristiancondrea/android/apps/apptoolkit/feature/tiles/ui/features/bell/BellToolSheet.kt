@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.views.BellTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolSheetHeader
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.SuppressShakeToReport
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.SuppressShakeToReport
 import org.koin.compose.viewmodel.koinViewModel
 
 /**

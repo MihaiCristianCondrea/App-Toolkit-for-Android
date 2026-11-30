@@ -28,7 +28,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.SEASONAL_THEME_OVERLAY_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.holidayGreetingAnsweredEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models.SeasonalWeather
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOperationNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.contracts.SeasonalThemeOverlayEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
 import java.time.LocalDate
@@ -87,7 +87,7 @@ class SeasonalThemeOverlayViewModel(
     /** Looks up the greeting once the restore is done, and also after it failed. */
     private fun restoreThemeAfterHoliday(date: LocalDate) {
         launchReport(
-            action = SeasonalThemeOperationNames.RESTORE_THEME_AFTER_HOLIDAY,
+            action = SeasonalThemeOverlayOperationNames.RESTORE_THEME_AFTER_HOLIDAY,
             onError = { lookUpGreeting(date = date) },
         ) {
             seasonal.restoreThemeAfterHoliday(today = date)
@@ -97,7 +97,7 @@ class SeasonalThemeOverlayViewModel(
 
     /** Shows a due greeting unless another activity's overlay already shows one. */
     private fun lookUpGreeting(date: LocalDate) {
-        launchReport(action = SeasonalThemeOperationNames.PENDING_HOLIDAY_GREETING) {
+        launchReport(action = SeasonalThemeOverlayOperationNames.PENDING_HOLIDAY_GREETING) {
             seasonal.pendingHolidayGreeting(today = date)?.let { season ->
                 if (HolidayGreetingPresence.claim()) {
                     greetingClaimed = true
@@ -127,7 +127,7 @@ class SeasonalThemeOverlayViewModel(
                 themeMode = themeState.themeMode,
             )
         }.distinctUntilChanged()
-            .collectReport(action = SeasonalThemeOperationNames.OBSERVE_WEATHER) { weather ->
+            .collectReport(action = SeasonalThemeOverlayOperationNames.OBSERVE_WEATHER) { weather ->
                 setState {
                     copy(
                         showSnowfall = weather.showSnowfall,
@@ -146,7 +146,7 @@ class SeasonalThemeOverlayViewModel(
             holidayGreetingAnsweredEvent(season = season, useHolidayTheme = useHolidayTheme),
         )
         launchReport(
-            action = SeasonalThemeOperationNames.ANSWER_HOLIDAY_GREETING,
+            action = SeasonalThemeOverlayOperationNames.ANSWER_HOLIDAY_GREETING,
             onError = { releaseGreeting() },
         ) {
             seasonal.answerHolidayGreeting(

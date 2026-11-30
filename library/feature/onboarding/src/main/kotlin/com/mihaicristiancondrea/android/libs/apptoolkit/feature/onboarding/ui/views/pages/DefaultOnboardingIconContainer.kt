@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.default.containers
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding

@@ -60,9 +60,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.pages.AboutPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.pages.ConsentAboutPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.pages.ConsentPage
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.pages.DetailsPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.pages.ConsentDetailsPage
 import kotlinx.coroutines.launch
 
 /**
@@ -171,7 +171,7 @@ fun FirebaseConsentDialog(
                         when (page) {
                             0 -> ConsentPage()
 
-                            1 -> DetailsPage(
+                            1 -> ConsentDetailsPage(
                                 settings = settings,
                                 onAnalyticsConsentChanged = onAnalyticsConsentChanged,
                                 onAdStorageConsentChanged = onAdStorageConsentChanged,
@@ -179,7 +179,7 @@ fun FirebaseConsentDialog(
                                 onAdPersonalizationConsentChanged = onAdPersonalizationConsentChanged,
                             )
 
-                            else -> AboutPage()
+                            else -> ConsentAboutPage()
                         }
                     }
                 }

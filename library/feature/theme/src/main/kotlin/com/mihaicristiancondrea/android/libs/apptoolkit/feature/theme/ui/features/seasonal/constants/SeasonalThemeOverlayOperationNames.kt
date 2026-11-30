@@ -15,11 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants
 
-internal object AdsPreferenceKeys {
-    const val DISPLAY_ADS: String = "display_ads"
-    const val REDUCE_ADS: String = "reduce_ads"
-    const val PERSONALIZED_ADS: String = "personalized_ads"
-    const val LEARN_MORE: String = "learn_more"
+/** Operation names reported to telemetry by `SeasonalThemeOverlayViewModel`. */
+internal object SeasonalThemeOverlayOperationNames {
+    const val RESTORE_THEME_AFTER_HOLIDAY: String = "restoreThemeAfterHoliday"
+    const val PENDING_HOLIDAY_GREETING: String = "pendingHolidayGreeting"
+    const val OBSERVE_WEATHER: String = "observeWeather"
+    const val ANSWER_HOLIDAY_GREETING: String = "answerHolidayGreeting"
 }

@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.mo
 internal const val SEASONAL_THEME_OVERLAY_SCREEN_NAME: String = "SeasonalThemeOverlay"
 
 /** GA4 vocabulary for the seasonal themes: the holiday greeting. */
-internal object SeasonalThemeAnalytics {
+internal object SeasonalThemeOverlayAnalytics {
 
     object Events {
         /** How the person answered the holiday greeting's offer of the holiday theme. */
@@ -47,14 +47,14 @@ internal fun holidayGreetingAnsweredEvent(
     season: HolidaySeason,
     useHolidayTheme: Boolean,
 ): AnalyticsEvent = AnalyticsEvent(
-    name = SeasonalThemeAnalytics.Events.HOLIDAY_GREETING_ANSWERED,
+    name = SeasonalThemeOverlayAnalytics.Events.HOLIDAY_GREETING_ANSWERED,
     params = mapOf(
-        SeasonalThemeAnalytics.Params.SEASON to AnalyticsValue.Str(season.name.lowercase()),
-        SeasonalThemeAnalytics.Params.CHOICE to AnalyticsValue.Str(
+        SeasonalThemeOverlayAnalytics.Params.SEASON to AnalyticsValue.Str(season.name.lowercase()),
+        SeasonalThemeOverlayAnalytics.Params.CHOICE to AnalyticsValue.Str(
             if (useHolidayTheme) {
-                SeasonalThemeAnalytics.Choices.USE_HOLIDAY_THEME
+                SeasonalThemeOverlayAnalytics.Choices.USE_HOLIDAY_THEME
             } else {
-                SeasonalThemeAnalytics.Choices.KEEP_CURRENT_THEME
+                SeasonalThemeOverlayAnalytics.Choices.KEEP_CURRENT_THEME
             },
         ),
     ),

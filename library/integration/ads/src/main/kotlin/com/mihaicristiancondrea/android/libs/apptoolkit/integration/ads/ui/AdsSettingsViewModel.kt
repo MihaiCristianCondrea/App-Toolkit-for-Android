@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMe
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsToggleEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsSettingsOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
@@ -70,7 +70,7 @@ class AdsSettingsViewModel(
                 persistAdsEnabledJob = persistPreference(
                     job = persistAdsEnabledJob,
                     action = AdsSettingsOperationNames.PERSIST_ADS_ENABLED,
-                    preferenceKey = AdsPreferenceKeys.DISPLAY_ADS,
+                    preferenceKey = AdsSettingsPreferenceKeys.DISPLAY_ADS,
                     enabled = event.enabled,
                 ) { repository.setAdsEnabled(enabled = event.enabled) }
 
@@ -78,7 +78,7 @@ class AdsSettingsViewModel(
                 persistReduceAdsJob = persistPreference(
                     job = persistReduceAdsJob,
                     action = AdsSettingsOperationNames.PERSIST_REDUCE_ADS,
-                    preferenceKey = AdsPreferenceKeys.REDUCE_ADS,
+                    preferenceKey = AdsSettingsPreferenceKeys.REDUCE_ADS,
                     enabled = event.enabled,
                 ) { repository.setReduceAds(enabled = event.enabled) }
 

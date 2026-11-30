@@ -99,8 +99,9 @@ flowchart TD
 
 ## Migration notes
 
-In `3.0.0-pre30`, `FirebaseOnboardingPage` was renamed directly to `TelemetryOnboardingPage`
-(`ui.features.onboarding`). Hosts must update imports and calls; no compatibility alias is provided.
+In `3.0.0-pre30`, `FirebaseOnboardingPage` was renamed directly to `TelemetryOnboardingPage`.
+In `3.0.0-rc2` it moved from `ui.features.onboarding` to `ui`, because it renders the diagnostics
+screen's ViewModel rather than a nested feature of its own. Hosts must update imports and calls; no compatibility alias is provided.
 The name covers the page's usage and diagnostics reporting and its analytics and advertising
 consent choices. Keep the existing page key and pass the same `isSelected` value. Consent state,
 defaults and SDK updates keep their existing behavior. See the

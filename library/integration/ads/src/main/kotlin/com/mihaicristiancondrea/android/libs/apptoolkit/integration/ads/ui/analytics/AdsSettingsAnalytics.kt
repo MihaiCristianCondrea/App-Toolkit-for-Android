@@ -40,7 +40,7 @@ private fun adsPreferenceParams(preferenceKey: String): Map<String, AnalyticsVal
 
 internal fun adsLearnMoreEvent(): AnalyticsEvent = AnalyticsEvent(
     name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsPreferenceKeys.LEARN_MORE),
+    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.LEARN_MORE),
 )
 
 internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsEvent = AnalyticsEvent(
@@ -51,5 +51,5 @@ internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsE
 
 internal fun adsPrivacyPreferenceEvent(): Ga4EventData = Ga4EventData(
     name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsPreferenceKeys.PERSONALIZED_ADS),
+    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.PERSONALIZED_ADS),
 )
