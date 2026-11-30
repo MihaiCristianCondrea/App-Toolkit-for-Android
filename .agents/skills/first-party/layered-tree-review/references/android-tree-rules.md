@@ -84,7 +84,7 @@ banned names below.
 | `di/`                     | Koin, Hilt or provider bindings                                          |
 | `ui/`                     | screens and ViewModels, flat                                             |
 | `ui/contracts/`           | `XEvent` sealed interfaces                                               |
-| `ui/states/`              | `XUiState` classes                                                       |
+| `ui/states/`              | `XUiState` classes and the status or phase types they hold               |
 | `ui/models/`              | render models                                                            |
 | `ui/mappers/`             | application model to UI model, failures to UI text                       |
 | `ui/reducers/`            | pure `UiState` + action to next `UiState` operations                     |
@@ -133,7 +133,7 @@ Classify by responsibility first and Kotlin syntax second.
 | DTO                 | `data/remote/models/`                                            | **checked** (`*Dto.kt`)                                                                                                                                                                    |
 | Entity              | `data/local/models/`                                             |                                                                                                                                                                                            |
 | Application model   | `data/models/`                                                   | never `domain/models/` without a use case                                                                                                                                                  |
-| Repository          | `data/repositories/`                                             | **checked** (`*Repository.kt`), interface and implementation; App Toolkit's `TelemetryRepository` family stays in `core.common.telemetry`, a cross-cutting contract the UI reports through |
+| Repository          | `data/repositories/`                                             | **checked** (`*Repository.kt`), interface and implementation, a class without a repository interface is **checked**; App Toolkit's `TelemetryRepository` family stays in `core.common.telemetry`, a cross-cutting contract the UI reports through |
 | Data source         | `data/local/` or `data/remote/`                                  | no `datasource` package, **checked**                                                                                                                                                       |
 | Use case            | `domain/usecases/`                                               | **checked** (`*UseCase.kt`)                                                                                                                                                                |
 | Domain package      | `domain/`                                                        | exists only with a use case, **checked**                                                                                                                                                   |
@@ -154,7 +154,7 @@ Classify by responsibility first and Kotlin syntax second.
 | Child rendering      | `ui/views/`                                                     | named list, section, card, row, control or other child composable |
 | Style or effect      | `ui/styles/` or `ui/effects/`                                   | dedicated file named after the style or effect |
 | Preview              | sibling `XPreview.kt`                                           | name the file after the composable being previewed |
-| DI bindings         | `di/`                                                            |                                                                                                                                                                                            |
+| DI bindings         | `di/`                                                            | a `val xModule: Module`; a module function without parameters is **checked**                                                                                                                |
 | Worker              | `workers/`                                                       | an entry point; may report analytics on its outcome                                                                                                                                        |
 | Service or receiver | `services/` or `receivers/`                                      | an entry point; may report analytics on its outcome                                                                                                                                        |
 | Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                              |
