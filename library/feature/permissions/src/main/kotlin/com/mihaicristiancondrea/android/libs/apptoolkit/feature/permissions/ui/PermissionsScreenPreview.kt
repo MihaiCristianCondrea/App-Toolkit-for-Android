@@ -25,7 +25,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.p
 
 @Preview(showBackground = true)
 @Composable
-private fun PermissionsContentPreview() {
+private fun PermissionsScreenContentPreview() {
     MaterialTheme {
         PermissionsScreenContent(
             paddingValues = PaddingValues(),
