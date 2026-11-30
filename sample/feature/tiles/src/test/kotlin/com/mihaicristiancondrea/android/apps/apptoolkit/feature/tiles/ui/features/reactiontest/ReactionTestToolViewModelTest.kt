@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.models.ReactionRating
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.models.ReactionTestPhase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import org.junit.jupiter.api.Test

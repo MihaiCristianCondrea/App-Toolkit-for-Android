@@ -15,10 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.models
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states
 
-enum class MorseInputError {
-    Empty,
-    TooLong,
-    UnsupportedCharacters,
+enum class ToolkitTilesFilter(val categoryId: String? = null) {
+    All,
+    Sensors("sensors"),
+    Utilities("utilities"),
+    System("system"),
+    Wellbeing("wellbeing"),
 }

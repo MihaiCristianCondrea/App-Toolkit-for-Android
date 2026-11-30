@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.models.MorseInputError
 
 /**
  * State rendered by the Morse tool.

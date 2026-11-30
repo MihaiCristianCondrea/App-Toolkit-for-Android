@@ -15,11 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.models
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states
 
-enum class ReactionRating {
-    Lightning,
-    Fast,
-    Average,
-    Slow,
+enum class ReactionTestPhase {
+    Idle,
+    Waiting,
+    Signal,
+    Result,
+    FalseStart,
 }

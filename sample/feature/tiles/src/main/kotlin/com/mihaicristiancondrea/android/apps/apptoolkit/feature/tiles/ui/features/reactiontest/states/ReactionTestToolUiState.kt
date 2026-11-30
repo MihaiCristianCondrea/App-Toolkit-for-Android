@@ -18,8 +18,6 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.models.ReactionRating
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.models.ReactionTestPhase
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
