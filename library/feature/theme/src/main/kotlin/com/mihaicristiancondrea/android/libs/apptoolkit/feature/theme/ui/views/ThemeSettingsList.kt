@@ -78,7 +78,9 @@ internal fun ThemeSettingsList(
             )
         }
 
-        animatedItem(key = "theme_palette_divider") { HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small)) }
+        animatedItem(key = "theme_palette_divider") {
+            HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small))
+        }
 
         animatedItem(key = "theme_palette_title") { ThemeSettingsSectionTitle(title = R.string.color_palette) }
 
@@ -95,7 +97,9 @@ internal fun ThemeSettingsList(
             )
         }
 
-        animatedItem(key = "theme_mode_divider") { HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small)) }
+        animatedItem(key = "theme_mode_divider") {
+            HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small))
+        }
 
         animatedItem(key = "theme_mode_title") { ThemeSettingsSectionTitle(title = R.string.theme_mode) }
 

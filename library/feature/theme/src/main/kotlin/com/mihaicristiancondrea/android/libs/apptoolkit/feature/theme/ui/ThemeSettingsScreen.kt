@@ -64,28 +64,28 @@ fun ThemeSettingsScreen() {
         val padding = contentPadding()
         ScreenActionHandler(
             onEvent = viewModel::onEvent,
-            handleAction = { action: ThemeSettingsAction, onEvent ->
+            handleAction = { action: ThemeSettingsAction, dispatch ->
                 when (action) {
-                    ThemeSettingsAction.Retry -> onEvent(ThemeSettingsEvent.Load)
+                    is ThemeSettingsAction.Retry -> dispatch(ThemeSettingsEvent.Load)
                     is ThemeSettingsAction.SelectPaletteTab ->
                         telemetry.logEvent(event = paletteTabSelectEvent(page = action.page))
                     is ThemeSettingsAction.SelectDynamicPalette -> {
                         telemetry.logEvent(event = dynamicPaletteSelectEvent(variant = action.variant))
-                        onEvent(ThemeSettingsEvent.SelectDynamicPalette(variant = action.variant))
+                        dispatch(ThemeSettingsEvent.SelectDynamicPalette(variant = action.variant))
                     }
                     is ThemeSettingsAction.SelectStaticPalette -> {
                         telemetry.logEvent(event = staticPaletteSelectEvent(id = action.id, seasonal = action.seasonal))
-                        onEvent(ThemeSettingsEvent.SelectStaticPalette(id = action.id))
+                        dispatch(ThemeSettingsEvent.SelectStaticPalette(id = action.id))
                     }
                     is ThemeSettingsAction.SelectThemeMode -> {
                         telemetry.logEvent(event = themeModeSelectEvent(mode = action.mode))
-                        onEvent(ThemeSettingsEvent.SelectThemeMode(mode = action.mode))
+                        dispatch(ThemeSettingsEvent.SelectThemeMode(mode = action.mode))
                     }
                     is ThemeSettingsAction.SetAmoledMode -> {
                         telemetry.logEvent(event = amoledToggleEvent(enabled = action.enabled))
-                        onEvent(ThemeSettingsEvent.SetAmoledMode(enabled = action.enabled))
+                        dispatch(ThemeSettingsEvent.SetAmoledMode(enabled = action.enabled))
                     }
-                    ThemeSettingsAction.OpenDisplaySettings -> {
+                    is ThemeSettingsAction.OpenDisplaySettings -> {
                         val opened = context.openDisplaySettings()
                         telemetry.logEvent(event = openDisplaySettingsEvent(opened = opened))
                         if (!opened) {

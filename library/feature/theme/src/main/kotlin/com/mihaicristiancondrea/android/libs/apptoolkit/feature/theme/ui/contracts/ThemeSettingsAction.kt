@@ -19,11 +19,24 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contra
 
 /** Interactions from the theme settings page. */
 internal sealed interface ThemeSettingsAction {
+    /** Reloads the preferences after a failed read. */
     data object Retry : ThemeSettingsAction
+
+    /** A palette tab opened the pager [page]. */
     data class SelectPaletteTab(val page: Int) : ThemeSettingsAction
+
+    /** A wallpaper color [variant] was picked. */
     data class SelectDynamicPalette(val variant: Int) : ThemeSettingsAction
+
+    /** The static palette [id] was picked; [seasonal] when it is a holiday palette in its season. */
     data class SelectStaticPalette(val id: String, val seasonal: Boolean) : ThemeSettingsAction
+
+    /** A theme [mode] card was picked. */
     data class SelectThemeMode(val mode: String) : ThemeSettingsAction
+
+    /** The AMOLED switch was toggled. */
     data class SetAmoledMode(val enabled: Boolean) : ThemeSettingsAction
+
+    /** The note's link to the system display settings was tapped. */
     data object OpenDisplaySettings : ThemeSettingsAction
 }
