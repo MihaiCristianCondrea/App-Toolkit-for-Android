@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts
 
+/** Checks the GA4 events the sample features build against [AppGa4Contract], in their tests. */
 object AppGa4ContractValidator {
     private val eventNameRegex = Regex("^[A-Za-z][A-Za-z0-9_]{0,39}$")
 

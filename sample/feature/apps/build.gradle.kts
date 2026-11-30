@@ -48,6 +48,7 @@ dependencies {
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(project(":sample:core:analytics"))
+    testImplementation(testFixtures(project(":sample:core:analytics")))
     api(project(":sample:integration:ads"))
     api(project(":library:core:datastore"))
     api(project(":library:apptoolkit"))
