@@ -44,7 +44,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Android and run unit tests, boundaries and lint
-        run: ./gradlew --no-daemon --stacktrace :sample:app:assembleDebug testDebugUnitTest checkModuleBoundaries lintDebug
+        run: ./gradlew --no-daemon --stacktrace :declaration-checker:test :sample:app:assembleDebug testDebugUnitTest checkModuleBoundaries lintDebug
 
       - name: Upload verification reports
         if: always()

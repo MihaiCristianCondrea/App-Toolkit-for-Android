@@ -48,6 +48,7 @@ plugins {
 }
 
 includeBuild("dokka-plugins")
+includeBuild("declaration-checker")
 
 rootProject.name = "App-Toolkit-for-Android"
 

@@ -1,0 +1,129 @@
+/*
+ * Copyright (©) 2026 Mihai-Cristian Condrea
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.mihaicristiancondrea.android.apptoolkit.buildlogic.declarations
+
+import org.jetbrains.kotlin.CoreEnvironmentDeprecation
+import org.jetbrains.kotlin.cli.extensionsStorage
+import org.jetbrains.kotlin.cli.jvm.compiler.EnvironmentConfigFiles
+import org.jetbrains.kotlin.cli.jvm.compiler.KotlinCoreEnvironment
+import org.jetbrains.kotlin.com.intellij.openapi.util.Disposer
+import org.jetbrains.kotlin.com.intellij.psi.util.PsiTreeUtil
+import org.jetbrains.kotlin.compiler.plugin.CompilerPluginRegistrar
+import org.jetbrains.kotlin.compiler.plugin.ExperimentalCompilerApi
+import org.jetbrains.kotlin.config.CompilerConfiguration
+import org.jetbrains.kotlin.lexer.KtTokens
+import org.jetbrains.kotlin.psi.KtAnnotated
+import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtClass
+import org.jetbrains.kotlin.psi.KtFile
+import org.jetbrains.kotlin.psi.KtNamedDeclaration
+import org.jetbrains.kotlin.psi.KtNamedFunction
+import org.jetbrains.kotlin.psi.KtPsiFactory
+import org.jetbrains.kotlin.psi.KtUserType
+
+/** Checks declaration shapes that Kotlin PSI can identify without resolving a module's classpath. */
+@OptIn(CoreEnvironmentDeprecation::class, CompilerConfiguration.Internals::class, ExperimentalCompilerApi::class)
+internal class KotlinDeclarationPlacement : AutoCloseable {
+    private val disposable = Disposer.newDisposable()
+    private val environment = KotlinCoreEnvironment.createForProduction(
+        disposable,
+        CompilerConfiguration().apply { extensionsStorage = CompilerPluginRegistrar.ExtensionStorage() },
+        EnvironmentConfigFiles.JVM_CONFIG_FILES,
+    )
+    private val factory = KtPsiFactory(environment.project, markGenerated = false)
+
+    fun violations(relativePath: String, source: String): List<String> = buildList {
+        val name = relativePath.substringAfterLast('/')
+        val stem = name.removeSuffix(".kt")
+        val file = factory.createFile(name, source.removePrefix("\uFEFF"))
+        val annotations = ImportedAnnotations(file)
+        val topLevel = file.declarations.filterIsInstance<KtNamedDeclaration>()
+        val packageSegments = file.packageFqName.pathSegments().map { it.asString() }
+
+        if (!stem.endsWith("Preview")) {
+            for (entry in PsiTreeUtil.collectElementsOfType(file, KtAnnotationEntry::class.java)) {
+                if (annotations.matches(entry, PREVIEW_PACKAGE, PREVIEW_NAMES)) {
+                    add("$relativePath:${lineNumber(file, entry.textOffset)} place Compose previews in a *Preview.kt file")
+                }
+            }
+        }
+
+        val isFeatureScreen = relativePath.startsWith("feature/") && "ui" in packageSegments &&
+            "views" !in packageSegments && stem.endsWith("Screen") && topLevel.any { declaration ->
+                declaration is KtNamedFunction && declaration.name == stem && annotations.isComposable(declaration)
+            }
+        for (declaration in topLevel) {
+            val symbol = declaration.name ?: continue
+            if (declaration is KtClass && symbol.endsWith("ViewModel") &&
+                ("ui" !in packageSegments || "views" in packageSegments)
+            ) {
+                add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` into its owning ui package outside views")
+            }
+            if (isFeatureScreen && symbol != stem && symbol != "${stem}Content") {
+                val privateImplementation = declaration.hasModifier(KtTokens.PRIVATE_KEYWORD) &&
+                    (declaration !is KtNamedFunction || !annotations.isComposable(declaration) ||
+                        !declaration.hasUnitReturn())
+                if (!privateImplementation) {
+                    add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` out of $name. Keep $stem and ${stem}Content together")
+                }
+            }
+        }
+    }
+
+    private fun KtNamedFunction.hasUnitReturn(): Boolean =
+        when (typeReference?.text) {
+            null -> hasBlockBody()
+            "Unit", "kotlin.Unit" -> true
+            else -> false
+        }
+
+    private fun lineNumber(file: KtFile, offset: Int): Int =
+        (file.viewProvider.document?.getLineNumber(offset) ?: file.text.take(offset).count { it == '\n' }) + 1
+
+    override fun close() = Disposer.dispose(disposable)
+
+    private class ImportedAnnotations(file: KtFile) {
+        private val explicit = file.importDirectives.filterNot { it.isAllUnder }.mapNotNull { directive ->
+            val fqName = directive.importedFqName ?: return@mapNotNull null
+            (directive.aliasName ?: fqName.shortName().asString()) to fqName.asString()
+        }.toMap()
+        private val wildcard = file.importDirectives.filter { it.isAllUnder }
+            .mapNotNull { it.importedFqName?.asString() }.toSet()
+
+        fun isComposable(declaration: KtAnnotated): Boolean =
+            declaration.annotationEntries.any { matches(it, "androidx.compose.runtime", setOf("Composable")) }
+
+        fun matches(entry: KtAnnotationEntry, packageName: String, shortNames: Set<String>): Boolean {
+            val type = entry.typeReference?.typeElement as? KtUserType ?: return false
+            val shortName = type.referencedName ?: return false
+            val qualified = if (type.qualifier == null) explicit[shortName] else type.text
+            if (qualified != null) {
+                return qualified.substringBeforeLast('.') == packageName &&
+                    qualified.substringAfterLast('.') in shortNames
+            }
+            return packageName in wildcard && shortName in shortNames
+        }
+    }
+
+    private companion object {
+        const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
+        val PREVIEW_NAMES = setOf(
+            "Preview", "PreviewLightDark", "PreviewScreenSizes", "PreviewFontScale", "PreviewDynamicColors",
+        )
+    }
+}

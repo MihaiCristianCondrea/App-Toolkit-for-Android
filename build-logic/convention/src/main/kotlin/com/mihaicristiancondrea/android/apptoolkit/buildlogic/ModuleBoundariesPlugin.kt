@@ -49,7 +49,8 @@ class ModuleBoundariesPlugin : Plugin<Project> {
     private fun registerRepositoryCheck(rootProject: Project) {
         rootProject.tasks.register(CHECK_TASK_NAME) {
             group = "verification"
-            description = "Checks sample and library source ownership, package separation, tree conventions, analytics ownership and placement, and telemetry conventions."
+            description = "Checks dependency, package, Kotlin declaration and telemetry boundaries."
+            dependsOn(rootProject.gradle.includedBuild("declaration-checker").task(":checkLibraryDeclarations"))
 
             doLast {
                 val sampleRoot = rootProject.layout.projectDirectory.dir("sample").asFile

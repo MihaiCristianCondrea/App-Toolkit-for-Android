@@ -141,8 +141,10 @@ cannot depend on features or on
 library features cannot depend on each other beyond the edges listed in `ModuleBoundariesPlugin`,
 which shrink as each feature moves to the shell graph.
 
-Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. These targeted
-guards complement compilation, unit tests, lint, and on-device validation.
+Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. In library
+production sources, the task parses Kotlin declarations to check Compose preview filenames,
+feature screen files and ViewModel packages. Run `./gradlew :declaration-checker:test` for the
+checker tests. Child ownership and single-use values still require code review.
 
 The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration.
 Feature Android components are declared by their owning manifests, advertising configuration lives

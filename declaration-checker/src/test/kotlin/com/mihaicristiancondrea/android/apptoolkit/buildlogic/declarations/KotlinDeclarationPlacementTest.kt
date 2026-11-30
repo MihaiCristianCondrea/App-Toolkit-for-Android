@@ -1,0 +1,111 @@
+/*
+ * Copyright (©) 2026 Mihai-Cristian Condrea
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.mihaicristiancondrea.android.apptoolkit.buildlogic.declarations
+
+import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Test
+
+class KotlinDeclarationPlacementTest {
+    @Test
+    fun `screen allows its renderer and private implementation helpers`() {
+        val source = """
+            package toolkit.feature.demo.ui
+            import androidx.compose.runtime.Composable
+            @Composable fun DemoScreen() {}
+            @Composable internal fun DemoScreenContent() {}
+            private val timeout = 300
+            @Composable private fun rememberTimeout(): Int = timeout
+            private fun reset() {}
+        """.trimIndent()
+
+        assertTrue(check("feature/demo/src/main/DemoScreen.kt", source).isEmpty())
+    }
+
+    @Test
+    fun `screen reports independent declarations including private renderers`() {
+        val source = """
+            package toolkit.feature.demo.ui
+            import androidx.compose.runtime.Composable as Ui
+            @Ui fun DemoScreen() {}
+            @Ui private fun DemoList() {}
+            internal class Formatter
+        """.trimIndent()
+
+        val violations = check("feature/demo/src/main/DemoScreen.kt", source)
+
+        assertEquals(2, violations.size)
+        assertTrue(violations[0].contains(":4 move `DemoList`"))
+        assertTrue(violations[1].contains(":5 move `Formatter`"))
+    }
+
+    @Test
+    fun `navigation key file is not a Compose screen`() {
+        val source = """
+            package toolkit.feature.demo.ui.navigation
+            data object DemoScreen
+            fun demoScreen() {}
+        """.trimIndent()
+
+        assertTrue(check("feature/demo/src/main/DemoScreen.kt", source).isEmpty())
+    }
+
+    @Test
+    fun `Compose preview annotations support aliases and qualified names`() {
+        val source = """
+            package toolkit.core.ui.views
+            import androidx.compose.ui.tooling.preview.PreviewLightDark as Themes
+            @Themes private fun DarkExample() {}
+            class Examples {
+                @androidx.compose.ui.tooling.preview.Preview fun Example() {}
+            }
+        """.trimIndent()
+
+        assertEquals(2, check("core/ui/src/main/Demo.kt", source).size)
+        assertTrue(check("core/ui/src/main/DemoPreview.kt", source).isEmpty())
+    }
+
+    @Test
+    fun `unrelated annotations strings and comments do not count as previews`() {
+        val source = """
+            package toolkit.core.ui.views
+            import unrelated.Preview
+            // @androidx.compose.ui.tooling.preview.Preview
+            @Preview private fun Example() = "@Preview"
+        """.trimIndent()
+
+        assertTrue(check("core/ui/src/main/Demo.kt", source).isEmpty())
+    }
+
+    @Test
+    fun `view model placement uses the class declaration instead of the file name`() {
+        val source = """
+            package toolkit.feature.demo.ui.views
+            class DemoViewModel
+        """.trimIndent()
+
+        val violations = check("feature/demo/src/main/Details.kt", source)
+
+        assertEquals(1, violations.size)
+        assertTrue(violations.single().contains(":2 move `DemoViewModel`"))
+        assertTrue(check("feature/demo/src/main/Details.kt", source.replace(".views", "")).isEmpty())
+    }
+
+    private fun check(path: String, source: String): List<String> =
+        KotlinDeclarationPlacement().use { it.violations(path, source) }
+}
