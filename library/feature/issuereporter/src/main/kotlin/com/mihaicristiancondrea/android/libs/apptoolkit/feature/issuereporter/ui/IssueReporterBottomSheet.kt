@@ -154,8 +154,19 @@ internal fun IssueReporterBottomSheetContent(
     modifier: Modifier = Modifier,
 ) {
     val submissionState: IssueSubmissionState = state.submissionState
+    val submitted: Boolean = submissionState is IssueSubmissionState.Submitted
+    val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
+    val focusManager: FocusManager = LocalFocusManager.current
+    val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
 
-    SubmissionSucceeded(submissionState = submissionState)
+    // The moment the report lands, the editing session closes: the keyboard goes down, focus
+    // clears, and a confirm haptic marks a change that is easy to miss on a glance away.
+    LaunchedEffect(submitted) {
+        if (!submitted) return@LaunchedEffect
+        keyboardController?.hide()
+        focusManager.clearFocus(force = true)
+        hapticFeedback.performHapticFeedback(hapticFeedbackType = HapticFeedbackType.Confirm)
+    }
 
     Column(
         modifier = modifier
@@ -169,7 +180,7 @@ internal fun IssueReporterBottomSheetContent(
             ),
     ) {
         StateContent(
-            state = submissionState is IssueSubmissionState.Submitted,
+            state = submitted,
             transition = fadeIn() togetherWith fadeOut(),
             label = "IssueReporterSubmission",
         ) { submitted: Boolean ->
@@ -185,24 +196,5 @@ internal fun IssueReporterBottomSheetContent(
                 )
             }
         }
-    }
-}
-
-/**
- * Closes the editing session the moment the report lands: the keyboard goes down, focus clears,
- * and a confirm haptic marks a change that is easy to miss on a glance away.
- */
-@Composable
-private fun SubmissionSucceeded(submissionState: IssueSubmissionState) {
-    val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
-    val focusManager: FocusManager = LocalFocusManager.current
-    val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
-    val submitted: Boolean = submissionState is IssueSubmissionState.Submitted
-
-    LaunchedEffect(submitted) {
-        if (!submitted) return@LaunchedEffect
-        keyboardController?.hide()
-        focusManager.clearFocus(force = true)
-        hapticFeedback.performHapticFeedback(hapticFeedbackType = HapticFeedbackType.Confirm)
     }
 }

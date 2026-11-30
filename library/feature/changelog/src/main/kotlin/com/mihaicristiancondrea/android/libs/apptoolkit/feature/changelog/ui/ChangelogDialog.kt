@@ -164,7 +164,24 @@ internal fun ChangelogDialogContent(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            ChangelogBody(releases = releases)
+            ScreenStateHandler(
+                state = releases,
+                showAd = false,
+                onLoading = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        CircularWavyProgressIndicator()
+                        LargeHorizontalSpacer()
+                        Text(text = stringResource(id = R.string.loading_changelog_message))
+                    }
+                },
+                onEmpty = { Text(text = stringResource(id = R.string.no_new_updates_message)) },
+                onError = { failure -> Text(text = failure.message.asString()) },
+            ) { ready ->
+                ChangelogReleaseList(releases = ready.value)
+            }
         }
         GeneralButton(
             modifier = Modifier.fillMaxWidth(),
@@ -176,27 +193,5 @@ internal fun ChangelogDialogContent(
                 stringResource(id = CoreUiR.string.done_button_content_description)
             },
         )
-    }
-}
-
-@Composable
-private fun ChangelogBody(releases: Loadable<ImmutableList<ChangelogRelease>>) {
-    ScreenStateHandler(
-        state = releases,
-        showAd = false,
-        onLoading = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                CircularWavyProgressIndicator()
-                LargeHorizontalSpacer()
-                Text(text = stringResource(id = R.string.loading_changelog_message))
-            }
-        },
-        onEmpty = { Text(text = stringResource(id = R.string.no_new_updates_message)) },
-        onError = { failure -> Text(text = failure.message.asString()) },
-    ) { ready ->
-        ChangelogReleaseList(releases = ready.value)
     }
 }
