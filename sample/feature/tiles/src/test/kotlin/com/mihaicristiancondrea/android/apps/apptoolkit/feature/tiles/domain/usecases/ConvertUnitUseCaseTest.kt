@@ -15,15 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
-class UnitConversionRepositoryTest {
-    private val repository = UnitConversionRepository()
+class ConvertUnitUseCaseTest {
+    private val convertUnit = ConvertUnitUseCase()
 
     @Test
     fun `localized digits and decimal marks produce the same measurement`() {
@@ -37,14 +37,14 @@ class UnitConversionRepositoryTest {
             "１２.５",
         )
         for (input in inputs) {
-            assertEquals("1250", repository.convert(input, ConversionUnit.Metre, ConversionUnit.Centimetre), input)
+            assertEquals("1250", convertUnit(input, ConversionUnit.Metre, ConversionUnit.Centimetre), input)
         }
     }
 
     @Test
     fun `localized negative temperatures retain their sign`() {
-        assertEquals("14", repository.convert("−١٠٫٠", ConversionUnit.Celsius, ConversionUnit.Fahrenheit))
-        assertNull(repository.convert("−٣٠٠", ConversionUnit.Celsius, ConversionUnit.Kelvin))
+        assertEquals("14", convertUnit("−١٠٫٠", ConversionUnit.Celsius, ConversionUnit.Fahrenheit))
+        assertNull(convertUnit("−٣٠٠", ConversionUnit.Celsius, ConversionUnit.Kelvin))
     }
 
     @Test
@@ -58,7 +58,7 @@ class UnitConversionRepositoryTest {
             "١٢٫٥٫٠",
         )
         for (input in inputs) {
-            assertNull(repository.convert(input, ConversionUnit.Metre, ConversionUnit.Centimetre), input)
+            assertNull(convertUnit(input, ConversionUnit.Metre, ConversionUnit.Centimetre), input)
         }
     }
 }

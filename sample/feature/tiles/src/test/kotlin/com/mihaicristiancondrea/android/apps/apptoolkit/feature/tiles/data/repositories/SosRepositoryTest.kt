@@ -39,8 +39,8 @@ class SosRepositoryTest {
     fun `toggle starts and stops SOS through shared Morse playback`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = RecordingTorchRepository()
-        val morse = MorseRepository(torch, TestDispatchers(dispatcher))
-        val repository = SosRepository(morse)
+        val morse = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
+        val repository = DefaultSosRepository(morse)
 
         repository.toggle()
         runCurrent()
@@ -60,8 +60,8 @@ class SosRepositoryTest {
     fun `stopping inactive SOS does not interrupt a custom Morse message`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = RecordingTorchRepository()
-        val morse = MorseRepository(torch, TestDispatchers(dispatcher))
-        val repository = SosRepository(morse)
+        val morse = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
+        val repository = DefaultSosRepository(morse)
 
         morse.start("HELLO")
         repository.stop()

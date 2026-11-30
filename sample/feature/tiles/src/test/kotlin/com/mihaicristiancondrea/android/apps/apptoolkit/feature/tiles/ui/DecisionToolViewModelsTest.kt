@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultCounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.CounterToolViewModel
@@ -70,7 +71,7 @@ class DecisionToolViewModelsTest {
 
     @Test
     fun `counter shares one count across sheets and resets it`() {
-        val repository = CounterRepository(
+        val repository = DefaultCounterRepository(
             preferencesDataSource = FakeToolkitTilesPreferencesDataSource(),
             dispatchers = TestDispatchers(dispatcherExtension.testDispatcher),
         )
@@ -93,7 +94,7 @@ class DecisionToolViewModelsTest {
 
     @Test
     fun `closing the counter keeps the count`() {
-        val repository = CounterRepository(
+        val repository = DefaultCounterRepository(
             preferencesDataSource = FakeToolkitTilesPreferencesDataSource(),
             dispatchers = TestDispatchers(dispatcherExtension.testDispatcher),
         )
@@ -107,7 +108,7 @@ class DecisionToolViewModelsTest {
     @Test
     fun `decrement updates the shared count and stops at zero`() {
         val source = FakeToolkitTilesPreferencesDataSource()
-        val repository = CounterRepository(source, TestDispatchers(dispatcherExtension.testDispatcher))
+        val repository = DefaultCounterRepository(source, TestDispatchers(dispatcherExtension.testDispatcher))
         val viewModel = CounterToolViewModel(repository, FakeTelemetryRepository())
         val otherSheet = CounterToolViewModel(repository, FakeTelemetryRepository())
         repeat(2) { viewModel.onEvent(CounterToolEvent.Increment) }

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillSplit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.extensions.toToolDecimalOrNull
@@ -23,9 +23,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.exte
 import java.math.BigDecimal
 import java.math.RoundingMode
 
-class BillSplitterRepository {
+/** Splits a bill and its tip evenly between people. */
+class SplitBillUseCase {
     /** Uses two decimal places; each share rounds up so the collected amount covers the bill. */
-    fun split(billInput: String, tipPercent: Int, peopleInput: String, fractionDigits: Int = 2): BillSplit? {
+    operator fun invoke(billInput: String, tipPercent: Int, peopleInput: String, fractionDigits: Int = 2): BillSplit? {
         val bill = billInput.toToolDecimalOrNull() ?: return null
         val people = peopleInput.toToolLongOrNull() ?: return null
         if (bill.signum() < 0 || bill.scale() > fractionDigits || fractionDigits !in 0..2 || people < 1 || tipPercent !in 0..100) return null

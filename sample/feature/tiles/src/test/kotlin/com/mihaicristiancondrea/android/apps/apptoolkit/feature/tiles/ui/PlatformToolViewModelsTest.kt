@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.FakeSensorLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
@@ -59,7 +61,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `the compass shows readings only while its sensor runs`() {
         val viewModel = CompassToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = DefaultSensorRepository(localDataSource = sensors),
             telemetryRepository = telemetryRepository,
         )
 
@@ -78,7 +80,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `closing the level stops its sensor`() {
         val viewModel = LevelToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = DefaultSensorRepository(localDataSource = sensors),
             telemetryRepository = telemetryRepository,
         )
 
@@ -96,7 +98,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `a failing sensor is reported, and starting it again listens again`() {
         val viewModel = CompassToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = DefaultSensorRepository(localDataSource = sensors),
             telemetryRepository = telemetryRepository,
         )
         sensors.failure = IllegalStateException("sensor")
@@ -118,7 +120,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `the dimmer stops Morse playback before it changes the torch, and turns it off on close`() {
         val torch = FakeTorchRepository()
-        val morse = MorseRepository(
+        val morse = DefaultMorseRepository(
             torchRepository = torch,
             dispatchers = TestDispatchers(dispatcherExtension.testDispatcher),
         )

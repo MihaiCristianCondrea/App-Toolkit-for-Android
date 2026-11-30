@@ -21,8 +21,9 @@ import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultWaterEjectRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
@@ -50,7 +51,7 @@ class RedesignStateTest {
     companion object { @JvmField @RegisterExtension val dispatcher = UnconfinedDispatcherExtension() }
     @Test fun currencyTipAndRestoration() {
         val saved = SavedStateHandle()
-        val model = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository(), saved)
+        val model = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), saved)
         model.onEvent(BillSplitterToolEvent.BillChanged("100"))
         model.onEvent(BillSplitterToolEvent.PeopleChanged("3"))
         model.onEvent(BillSplitterToolEvent.CurrencySelected(BillCurrency.JPY))
@@ -59,7 +60,7 @@ class RedesignStateTest {
         assertEquals(BigDecimal("34"), model.state.value.result?.perPerson)
         assertEquals(15, model.state.value.tipPercent)
         model.onEvent(BillSplitterToolEvent.Dismiss)
-        val restored = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository(), saved)
+        val restored = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), saved)
         assertEquals(model.state.value, restored.state.value)
         restored.onEvent(BillSplitterToolEvent.BillChanged("100.50"))
         assertTrue(restored.state.value.invalidInput)
@@ -69,7 +70,7 @@ class RedesignStateTest {
     }
     @Test fun rulerDraftReadingAndRangeRestore() {
         val preferences = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource()
-        val repository = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository(preferences)
+        val repository = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository(preferences)
         val saved = SavedStateHandle()
         val first = RulerToolViewModel(repository, FakeTelemetryRepository(), saved)
         first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.RangeChanged(.2f,.8f))
@@ -86,7 +87,7 @@ class RedesignStateTest {
     }
     @Test fun converterSwapAndRestoration() {
         val saved = SavedStateHandle()
-        val model = UnitConverterToolViewModel(UnitConversionRepository(), FakeTelemetryRepository(), saved)
+        val model = UnitConverterToolViewModel(ConvertUnitUseCase(), FakeTelemetryRepository(), saved)
         model.onEvent(UnitConverterToolEvent.InputChanged("2", true))
         model.onEvent(UnitConverterToolEvent.Swap)
         assertEquals(ConversionUnit.Centimetre, model.state.value.from)
@@ -96,7 +97,7 @@ class RedesignStateTest {
         model.onEvent(UnitConverterToolEvent.Swap)
         assertEquals("3", model.state.value.left)
         assertEquals("300", model.state.value.right)
-        val restored = UnitConverterToolViewModel(UnitConversionRepository(), FakeTelemetryRepository(), saved)
+        val restored = UnitConverterToolViewModel(ConvertUnitUseCase(), FakeTelemetryRepository(), saved)
         assertEquals(model.state.value, restored.state.value)
     }
     @Test fun wheelSelectionDuplicateSpinAndRestoration() {
@@ -153,7 +154,7 @@ class RedesignStateTest {
                 } finally { releases++ }
             }
         }
-        val model = WaterEjectToolViewModel(WaterEjectRepository(source), FakeTelemetryRepository())
+        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), FakeTelemetryRepository())
         model.onEvent(WaterEjectToolEvent.Start)
         model.onEvent(WaterEjectToolEvent.Start)
         assertEquals(1, starts)

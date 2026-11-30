@@ -23,8 +23,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
@@ -47,21 +48,21 @@ class ExpandedToolsViewModelsTest {
     }
 
     @Test
-    fun `unit conversion repository converts exact SI, Fahrenheit, and rejects below absolute zero`() {
-        val repository = UnitConversionRepository()
+    fun `unit conversion converts exact SI, Fahrenheit, and rejects below absolute zero`() {
+        val convertUnit = ConvertUnitUseCase()
 
-        assertEquals("100", repository.convert("1", ConversionUnit.Metre, ConversionUnit.Centimetre))
-        assertEquals("32", repository.convert("0", ConversionUnit.Celsius, ConversionUnit.Fahrenheit))
-        assertEquals("100", repository.convert("212", ConversionUnit.Fahrenheit, ConversionUnit.Celsius))
-        assertEquals("1000", repository.convert("1,0", ConversionUnit.Kilobyte, ConversionUnit.Byte))
-        assertNull(repository.convert("-300", ConversionUnit.Celsius, ConversionUnit.Kelvin))
-        assertNull(repository.convert("abc", ConversionUnit.Metre, ConversionUnit.Foot))
+        assertEquals("100", convertUnit("1", ConversionUnit.Metre, ConversionUnit.Centimetre))
+        assertEquals("32", convertUnit("0", ConversionUnit.Celsius, ConversionUnit.Fahrenheit))
+        assertEquals("100", convertUnit("212", ConversionUnit.Fahrenheit, ConversionUnit.Celsius))
+        assertEquals("1000", convertUnit("1,0", ConversionUnit.Kilobyte, ConversionUnit.Byte))
+        assertNull(convertUnit("-300", ConversionUnit.Celsius, ConversionUnit.Kelvin))
+        assertNull(convertUnit("abc", ConversionUnit.Metre, ConversionUnit.Foot))
     }
 
     @Test
     fun `unit converter view model updates bidirectionally and preserves inputs on dismiss`() {
         val viewModel = UnitConverterToolViewModel(
-            repository = UnitConversionRepository(),
+            convertUnit = ConvertUnitUseCase(),
             telemetryRepository = FakeTelemetryRepository(),
         )
 
@@ -88,7 +89,7 @@ class ExpandedToolsViewModelsTest {
     @Test
     fun `ruler view model clamps its reading, range and scale, and saves calibration and set-up`() {
         val preferences = FakeToolkitTilesPreferencesDataSource()
-        val repository = RulerRepository(preferences = preferences)
+        val repository = DefaultRulerRepository(preferences = preferences)
         val viewModel = RulerToolViewModel(
             repository = repository,
             telemetryRepository = FakeTelemetryRepository(),

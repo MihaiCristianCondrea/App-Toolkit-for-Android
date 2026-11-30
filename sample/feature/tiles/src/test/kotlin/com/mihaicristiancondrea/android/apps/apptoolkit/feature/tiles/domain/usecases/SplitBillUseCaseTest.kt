@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import org.junit.jupiter.api.Test
 import java.math.BigDecimal
@@ -23,12 +23,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 
-class BillSplitterRepositoryTest {
-    private val repository = BillSplitterRepository()
+class SplitBillUseCaseTest {
+    private val splitBill = SplitBillUseCase()
 
     @Test
     fun `tip rounds once and the exact total is split`() {
-        val split = assertNotNull(repository.split("125.50", 15, "3"))
+        val split = assertNotNull(splitBill("125.50", 15, "3"))
         assertEquals(BigDecimal("18.83"), split.tip)
         assertEquals(BigDecimal("144.33"), split.total)
         assertEquals(BigDecimal("48.11"), split.perPerson)
@@ -36,26 +36,26 @@ class BillSplitterRepositoryTest {
 
     @Test
     fun `shares round up to cover the total including small and zero bills`() {
-        assertEquals(BigDecimal("3.67"), repository.split("10", 10, "3")?.perPerson)
-        assertEquals(BigDecimal("0.01"), repository.split("0.01", 20, "3")?.perPerson)
-        assertEquals(BigDecimal("0.00"), repository.split("0", 15, "1")?.perPerson)
+        assertEquals(BigDecimal("3.67"), splitBill("10", 10, "3")?.perPerson)
+        assertEquals(BigDecimal("0.01"), splitBill("0.01", 20, "3")?.perPerson)
+        assertEquals(BigDecimal("0.00"), splitBill("0", 15, "1")?.perPerson)
     }
 
     @Test
     fun `localized decimal input and people are accepted`() {
-        assertEquals(BigDecimal("7.50"), repository.split("12,50", 20, "2")?.perPerson)
-        assertEquals(BigDecimal("7.50"), repository.split("١٢٫٥٠", 20, "٢")?.perPerson)
+        assertEquals(BigDecimal("7.50"), splitBill("12,50", 20, "2")?.perPerson)
+        assertEquals(BigDecimal("7.50"), splitBill("١٢٫٥٠", 20, "٢")?.perPerson)
     }
 
     @Test
     fun `invalid amounts people and tips do not produce results`() {
         for (bill in listOf("", "-1", "1.001", "1,000", "1.000", "NaN", "1e3", "1,000.00")) {
-            assertNull(repository.split(bill, 15, "2"), bill)
+            assertNull(splitBill(bill, 15, "2"), bill)
         }
         for (people in listOf("", "0", "-1", "2.5", "9223372036854775808")) {
-            assertNull(repository.split("100", 15, people), people)
+            assertNull(splitBill("100", 15, people), people)
         }
-        assertNull(repository.split("100", -1, "2"))
-        assertNull(repository.split("100", 101, "2"))
+        assertNull(splitBill("100", -1, "2"))
+        assertNull(splitBill("100", 101, "2"))
     }
 }

@@ -21,7 +21,7 @@ import androidx.lifecycle.SavedStateHandle
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.contracts.UnitConverterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
@@ -30,7 +30,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.Te
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
 class UnitConverterToolViewModel(
-    private val repository: UnitConversionRepository,
+    private val convertUnit: ConvertUnitUseCase,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : LoggedScreenViewModel<UnitConverterToolUiState, UnitConverterToolEvent>(
@@ -88,8 +88,8 @@ class UnitConverterToolViewModel(
     private fun recalculate(trackUse: Boolean = true) {
         val state = currentState
         val input = if (state.editingLeft) state.left else state.right
-        val result = if (state.editingLeft) repository.convert(input, state.from, state.to)
-        else repository.convert(input, state.to, state.from)
+        val result = if (state.editingLeft) convertUnit(input, state.from, state.to)
+        else convertUnit(input, state.to, state.from)
         setState {
             if (editingLeft) copy(right = result.orEmpty(), invalidInput = input.isNotBlank() && result == null)
             else copy(left = result.orEmpty(), invalidInput = input.isNotBlank() && result == null)

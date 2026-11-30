@@ -32,7 +32,16 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.torch.AndroidTorchDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.torch.TorchDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BellRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultBellRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultBreathingRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultCounterRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultWaterEjectRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultToolkitTilesRepository
@@ -43,7 +52,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.getTileServiceRequests
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.BellToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.ProtractorToolViewModel
@@ -72,12 +81,12 @@ import org.koin.dsl.module
 val tilesModule: Module = module {
     single<BellAudioDataSource> { AndroidBellAudioDataSource(context = androidContext(), dispatchers = get()) }
     single<BellShakeDataSource> { AndroidBellShakeDataSource(context = androidContext(), dispatchers = get()) }
-    single { BellRepository(audio = get(), sensors = get()) }
+    single<BellRepository> { DefaultBellRepository(audio = get(), sensors = get()) }
     viewModel { BellToolViewModel(repository = get(), telemetryRepository = get()) }
     single<com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource> {
         com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.AndroidSpeakerAudioDataSource(context = androidContext(), dispatchers = get())
     }
-    single { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository(audio = get()) }
+    single<WaterEjectRepository> { DefaultWaterEjectRepository(audio = get()) }
     viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
     single<TorchDataSource> { AndroidTorchDataSource(context = androidContext()) }
@@ -109,29 +118,29 @@ val tilesModule: Module = module {
             quickSettingsDataSource = get(),
         )
     }
-    single { MorseRepository(torchRepository = get(), dispatchers = get()) }
-    single {
-        SensorRepository(
+    single<MorseRepository> { DefaultMorseRepository(torchRepository = get(), dispatchers = get()) }
+    single<SensorRepository> {
+        DefaultSensorRepository(
             localDataSource = get(),
         )
     }
-    single {
-        BreathingRepository(
+    single<BreathingRepository> {
+        DefaultBreathingRepository(
             hapticsDataSource = get(),
             dispatchers = get()
         )
     }
-    single { BillSplitterRepository() }
+    single { SplitBillUseCase() }
     viewModel { ProtractorToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { BillSplitterToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
+    viewModel { BillSplitterToolViewModel(splitBill = get(), telemetryRepository = get(), savedStateHandle = get()) }
     viewModel { RandomNumberToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
-    single { UnitConversionRepository() }
-    single { RulerRepository(preferences = get()) }
-    viewModel { UnitConverterToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
+    single { ConvertUnitUseCase() }
+    single<RulerRepository> { DefaultRulerRepository(preferences = get()) }
+    viewModel { UnitConverterToolViewModel(convertUnit = get(), telemetryRepository = get(), savedStateHandle = get()) }
     viewModel { RulerToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
-    single { CounterRepository(preferencesDataSource = get(), dispatchers = get()) }
-    single {
-        SosRepository(
+    single<CounterRepository> { DefaultCounterRepository(preferencesDataSource = get(), dispatchers = get()) }
+    single<SosRepository> {
+        DefaultSosRepository(
             morseRepository = get(),
         )
     }

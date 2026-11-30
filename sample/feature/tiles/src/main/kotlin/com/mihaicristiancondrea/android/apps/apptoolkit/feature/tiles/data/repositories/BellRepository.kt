@@ -17,32 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.BellAudioDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.BellShakeDataSource
 import kotlinx.coroutines.flow.Flow
 
-/** Coordinates foreground bell audio playback and shake observations. */
-class BellRepository(
-    private val audio: BellAudioDataSource,
-    private val sensors: BellShakeDataSource,
-) {
-    fun shakes(): Flow<Float?> = sensors.observe()
+/** Plays the bell and reports the shakes that ring it. */
+interface BellRepository {
+    fun shakes(): Flow<Float?>
 
-    suspend fun play(
-        strikes: Flow<Float>,
-        onAudioReady: (Boolean) -> Unit,
-        onStrike: (Float) -> Unit,
-    ) {
-        var even = false
-        audio.runSession(onAudioReady = onAudioReady) { playSample ->
-            strikes.collect { strength ->
-                val rate = if (even) 1.0052f else 0.9948f
-                val volume = strength * if (even) 0.36f else 0.32f
-                if (playSample(volume, rate)) {
-                    even = !even
-                    onStrike(rate)
-                }
-            }
-        }
-    }
+    suspend fun play(strikes: Flow<Float>, onAudioReady: (Boolean) -> Unit, onStrike: (Float) -> Unit)
 }

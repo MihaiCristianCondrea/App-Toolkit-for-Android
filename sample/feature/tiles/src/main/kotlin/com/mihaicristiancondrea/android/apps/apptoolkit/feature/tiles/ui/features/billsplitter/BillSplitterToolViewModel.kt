@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
@@ -30,7 +30,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.extensions.toToolLongOrNull
 
 class BillSplitterToolViewModel(
-    private val repository: BillSplitterRepository,
+    private val splitBill: SplitBillUseCase,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : LoggedScreenViewModel<BillSplitterToolUiState, BillSplitterToolEvent>(
@@ -83,7 +83,7 @@ class BillSplitterToolViewModel(
 
     private fun recalculate(trackUse: Boolean = true) {
         val state = currentState
-        val result = repository.split(state.bill, if (state.tipEnabled) state.tipPercent else 0, state.people, state.currency.digits)
+        val result = splitBill(state.bill, if (state.tipEnabled) state.tipPercent else 0, state.people, state.currency.digits)
         setState { copy(result = result, invalidInput = bill.isNotBlank() && result == null) }
         savedStateHandle["bill"] = state.bill
         savedStateHandle["people"] = state.people

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
@@ -23,13 +23,14 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.exte
 import java.math.BigDecimal
 import java.math.MathContext
 
-class UnitConversionRepository {
+/** Converts a typed value between two units of the same quantity. */
+class ConvertUnitUseCase {
     /**
      * Accepts localized decimal digits and a dot, comma or Arabic decimal separator.
      * Grouping separators are unsupported. Returns null for invalid input or temperatures
      * below absolute zero.
      */
-    fun convert(input: String, from: ConversionUnit, to: ConversionUnit): String? {
+    operator fun invoke(input: String, from: ConversionUnit, to: ConversionUnit): String? {
         require(from.category == to.category)
         val value = input.toToolDecimalOrNull() ?: return null
         val base = if (from == ConversionUnit.Fahrenheit) {

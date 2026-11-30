@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4ContractValidator
@@ -73,7 +76,7 @@ class ToolAnalyticsTest {
         .filter { it.name == "vm_op_start" && it.params["view_model"] == AnalyticsValue.Str(viewModelName) }
         .map { (it.params.getValue("action") as AnalyticsValue.Str).value }
 
-    private fun morseRepository(): MorseRepository = MorseRepository(
+    private fun morseRepository(): MorseRepository = DefaultMorseRepository(
         torchRepository = FakeTorchRepository(),
         dispatchers = TestDispatchers(dispatcherExtension.testDispatcher),
     )
@@ -139,7 +142,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `stopping SOS is not reported as another use`() {
-        val sos = SosRepository(morseRepository = morseRepository())
+        val sos = DefaultSosRepository(morseRepository = morseRepository())
         val viewModel = SosToolViewModel(repository = sos, telemetryRepository = telemetryRepository)
 
         viewModel.onEvent(SosToolEvent.Toggle)
@@ -181,7 +184,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `a watched tool counts as used only once it has stayed open`() {
-        val sensors = SensorRepository(localDataSource = FakeSensorLocalDataSource())
+        val sensors = DefaultSensorRepository(localDataSource = FakeSensorLocalDataSource())
         val scheduler = dispatcherExtension.testDispatcher.scheduler
 
         val glance = CompassToolViewModel(repository = sensors, telemetryRepository = telemetryRepository)

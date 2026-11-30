@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.BellAudioDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.BellShakeDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BellRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultBellRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.contracts.BellToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
@@ -50,7 +51,7 @@ class BellToolViewModelTest {
         val played = mutableListOf<Pair<Float, Float>>()
         var shakeCollectors = 0
         val viewModel = BellToolViewModel(
-            repository = BellRepository(
+            repository = DefaultBellRepository(
                 audio = FakeBellAudioDataSource(
                     ready = true,
                     onPlay = { volume, rate ->
@@ -106,7 +107,7 @@ class BellToolViewModelTest {
         val telemetry = FakeTelemetryRepository()
         val shakes = MutableSharedFlow<Float?>(extraBufferCapacity = 2)
         val viewModel = BellToolViewModel(
-            repository = BellRepository(
+            repository = DefaultBellRepository(
                 audio = FakeBellAudioDataSource(ready = true),
                 sensors = FakeBellShakeDataSource(flow = shakes),
             ),
@@ -128,7 +129,7 @@ class BellToolViewModelTest {
         val shakes = MutableSharedFlow<Float?>()
         var shakeCollectors = 0
         val viewModel = BellToolViewModel(
-            repository = BellRepository(
+            repository = DefaultBellRepository(
                 audio = FakeBellAudioDataSource(ready = false),
                 sensors = FakeBellShakeDataSource(
                     flow = shakes
@@ -153,7 +154,7 @@ class BellToolViewModelTest {
         val shakes = MutableSharedFlow<Float?>()
         var shakeCollectors = 0
         val viewModel = BellToolViewModel(
-            repository = BellRepository(
+            repository = DefaultBellRepository(
                 audio = object : BellAudioDataSource {
                     override suspend fun runSession(
                         onAudioReady: (Boolean) -> Unit,

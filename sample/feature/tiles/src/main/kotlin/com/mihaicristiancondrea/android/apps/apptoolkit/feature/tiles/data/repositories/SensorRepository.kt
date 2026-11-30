@@ -17,13 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.SensorLocalDataSource
 import kotlinx.coroutines.flow.Flow
 
-class SensorRepository(
-    private val localDataSource: SensorLocalDataSource,
-) {
-    fun getCompassAzimuth(): Flow<Float> = localDataSource.getCompassAzimuth()
+/** Compass and level readings from the device's motion sensors. */
+interface SensorRepository {
+    fun getCompassAzimuth(): Flow<Float>
 
-    fun getLevelOrientation(): Flow<Pair<Float, Float>> = localDataSource.getLevelOrientation()
+    fun getLevelOrientation(): Flow<Pair<Float, Float>>
 }

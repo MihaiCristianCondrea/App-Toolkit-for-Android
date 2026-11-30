@@ -50,7 +50,7 @@ class MorseRepositoryTest {
     fun `playback publishes current character and flashes maximum strength`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = MorseRecordingTorchRepository()
-        val repository = MorseRepository(torch, TestDispatchers(dispatcher))
+        val repository = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
 
         assertTrue(repository.start("e"))
         runCurrent()
@@ -70,7 +70,7 @@ class MorseRepositoryTest {
     fun `replacing playback prevents cancelled job from turning off new message`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = MorseRecordingTorchRepository()
-        val repository = MorseRepository(torch, TestDispatchers(dispatcher))
+        val repository = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
 
         repository.start("E")
         runCurrent()
@@ -87,7 +87,7 @@ class MorseRepositoryTest {
     fun `stopping with nothing playing leaves the torch alone`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = MorseRecordingTorchRepository()
-        val repository = MorseRepository(torch, TestDispatchers(dispatcher))
+        val repository = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
 
         // The Flash Dimmer and its tile stop Morse before every level change; that must not switch the torch off.
         repository.stop()

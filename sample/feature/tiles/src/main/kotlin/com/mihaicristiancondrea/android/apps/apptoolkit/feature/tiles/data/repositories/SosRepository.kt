@@ -20,36 +20,17 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.map
 
-/** Provides the fixed SOS action through the shared Morse playback owner. */
-class SosRepository(
-    private val morseRepository: MorseRepository,
-) {
-    val state: StateFlow<MorsePlaybackState> = morseRepository.state
+/** Starts and stops the SOS signal on the torch. */
+interface SosRepository {
+    val state: StateFlow<MorsePlaybackState>
 
     /** Emits [isActive] now and on every change, so a custom Morse message never reads as SOS. */
-    fun observeActive(): Flow<Boolean> = state.map { playback -> playback.isSos() }.distinctUntilChanged()
+    fun observeActive(): Flow<Boolean>
 
-    suspend fun toggle() {
-        if (isActive) {
-            stop()
-        } else {
-            morseRepository.start(SOS_MESSAGE)
-        }
-    }
+    suspend fun toggle()
 
-    suspend fun stop() {
-        if (isActive) morseRepository.stop()
-    }
+    suspend fun stop()
 
     val isActive: Boolean
-        get() = state.value.isSos()
-
-    private fun MorsePlaybackState.isSos(): Boolean = isActive && message == SOS_MESSAGE
-
-    private companion object {
-        const val SOS_MESSAGE: String = "SOS"
-    }
 }
