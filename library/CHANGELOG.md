@@ -23,6 +23,8 @@
 - `SupportComposable()`, which only called `SupportScreen()`. Call `SupportScreen()`, or open the
   page with `navigator.navigate(key = SupportScreen)`. The page still reports `SupportComposable`
   as its GA4 screen class.
+- `PermissionsConstants` and its `REQUEST_CODE_NOTIFICATION_PERMISSION`, which nothing used.
+  Request the notification permission with the Activity Result API, as the startup screen does.
 
 ---
 
