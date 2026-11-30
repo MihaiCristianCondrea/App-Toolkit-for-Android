@@ -30,7 +30,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
@@ -126,15 +125,4 @@ private fun ThemeModeCard(
             }
         },
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ThemeModePickerPreview() {
-    MaterialTheme {
-        ThemeModePicker(
-            selectedMode = DataStoreNamesConstants.THEME_MODE_DARK,
-            onSelected = {},
-        )
-    }
 }

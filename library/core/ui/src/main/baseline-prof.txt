@@ -8,6 +8,9 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/**;
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/MainTopAppBarKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/MainTopAppBarKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/ComposableSingletons$MainTopAppBarKt**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/SupportMenuActionKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/SupportMenuActionKt$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/ComposableSingletons$SupportMenuActionKt**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/buttons/fab/AnimatedExtendedFloatingActionButtonKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/buttons/fab/AnimatedExtendedFloatingActionButtonKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/buttons/fab/ComposableSingletons$AnimatedExtendedFloatingActionButtonKt**;->**(**)**

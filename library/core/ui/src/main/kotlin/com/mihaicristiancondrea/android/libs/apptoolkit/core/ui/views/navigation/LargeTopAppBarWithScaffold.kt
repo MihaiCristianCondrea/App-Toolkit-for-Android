@@ -29,7 +29,6 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -104,44 +103,5 @@ fun LargeTopAppBarWithScaffold(
         ) {
             content(paddingValues)
         }
-    }
-}
-
-/**
- * Provides a scaffold with a scroll-aware large top app bar and optional floating action button.
- *
- * State ownership:
- * - Callers own [title], optional [floatingActionButton], and body [content].
- * - This composable owns an internal enter-always [TopAppBarScrollBehavior].
- *
- * Usage note:
- * - Apply the provided [PaddingValues] inside [content] so list and screen content does not draw
- *   under the app bar.
- *
- * @param title Title rendered in the large top app bar.
- * @param content Main scaffold content that receives top app bar paddings.
- * @param floatingActionButton Optional floating action button content.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun TopAppBarScaffold(
-    title: String,
-    content: @Composable (PaddingValues) -> Unit,
-    floatingActionButton: @Composable (() -> Unit)? = null
-) {
-    val scrollBehaviorState: TopAppBarScrollBehavior =
-        TopAppBarDefaults.enterAlwaysScrollBehavior(state = rememberTopAppBarState())
-
-    Scaffold(
-        modifier = Modifier.nestedScroll(connection = scrollBehaviorState.nestedScrollConnection),
-        topBar = {
-            LargeTopAppBar(
-                title = { Text(modifier = Modifier.animateContentSize(), text = title) },
-                scrollBehavior = scrollBehaviorState
-            )
-        },
-        floatingActionButton = floatingActionButton ?: {},
-    ) { paddingValues ->
-        content(paddingValues)
     }
 }

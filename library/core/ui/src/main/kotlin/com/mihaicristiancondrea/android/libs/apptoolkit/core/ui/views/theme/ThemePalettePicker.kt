@@ -52,7 +52,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
@@ -355,18 +354,4 @@ private fun rememberScrolledToSelected(selectedIndex: Int): LazyListState {
         centered = true
     }
     return state
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ThemePalettePickerPreview() {
-    MaterialTheme {
-        ThemePalettePicker(
-            preferences = ThemePreferencesState(dynamicColors = false),
-            seasonalThemesUnlocked = false,
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            supportsDynamicColors = false,
-        )
-    }
 }

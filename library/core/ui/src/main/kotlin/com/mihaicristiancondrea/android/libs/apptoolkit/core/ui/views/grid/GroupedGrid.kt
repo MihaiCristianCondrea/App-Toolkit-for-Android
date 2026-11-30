@@ -35,20 +35,10 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Image
-import androidx.compose.material.icons.outlined.MusicNote
-import androidx.compose.material.icons.outlined.SnippetFolder
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -67,19 +57,15 @@ import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIconContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberNativeAdBadgeShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdSlot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 /**
  * A block of category cells laid out as one rounded group.
@@ -333,55 +319,6 @@ private fun RowScope.GroupedGridAdCell(
             showContainer = false,
             style = adStyle,
             onAdLoaded = onAdLoaded,
-        )
-    }
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Preview(showBackground = true)
-@Composable
-private fun GroupedGridPreview() {
-    val items: ImmutableList<GroupedGridItem> = persistentListOf(
-        GroupedGridItem(
-            title = "Installed apps",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Apps),
-            subtitle = "12.4 GB",
-            iconShape = MaterialShapes.Cookie9Sided.toShape(),
-            onClick = {},
-        ),
-        GroupedGridItem(
-            title = "Images",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Image),
-            subtitle = "3.1 GB",
-            iconShape = MaterialShapes.Flower.toShape(),
-            onClick = {},
-        ),
-        GroupedGridItem(
-            title = "Music",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MusicNote),
-            subtitle = "820 MB",
-            iconShape = MaterialShapes.Gem.toShape(),
-            onClick = {},
-        ),
-        GroupedGridItem(
-            title = "Documents",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.SnippetFolder),
-            subtitle = "216 MB",
-            iconShape = MaterialShapes.Cookie12Sided.toShape(),
-            onClick = {},
-        ),
-        GroupedGridItem(
-            title = "Downloads",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Download),
-            subtitle = "94 MB",
-            onClick = {},
-        ),
-    )
-
-    MaterialTheme {
-        GroupedGrid(
-            items = items,
-            modifier = Modifier.padding(all = MaterialTheme.spacing.large),
         )
     }
 }
