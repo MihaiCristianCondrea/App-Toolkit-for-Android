@@ -138,7 +138,7 @@ class KotlinDeclarationPlacementTest {
         val violations = check("feature/demo/src/main/DemoRepository.kt", source)
 
         assertEquals(1, violations.size)
-        assertTrue(violations.single().contains(":5 declare a `CounterRepository` interface"))
+        assertTrue(violations.single().contains(":5 `CounterRepository` must declare a direct supertype"))
     }
 
     @Test

@@ -76,7 +76,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
                 !(declaration is KtClass && declaration.isInterface()) &&
                 declaration.superTypeListEntries.none { entry -> entry.typeAsUserType?.referencedName?.endsWith("Repository") == true }
             ) {
-                add("$relativePath:${lineNumber(file, declaration.textOffset)} declare a `$symbol` interface and implement it in `Default$symbol`")
+                add("$relativePath:${lineNumber(file, declaration.textOffset)} `$symbol` must declare a direct supertype whose name ends with `Repository`")
             }
             // A Koin module is a typed property, so every caller loads the same definitions.
             if (packageSegments.lastOrNull() == "di" && declaration is KtNamedFunction &&

@@ -4,7 +4,8 @@ A stateful `XScreen` (or sheet/dialog entry point) resolves the ViewModel at the
 collects its state with lifecycle awareness, and passes current values and event callbacks to a
 stateless, previewable `XScreenContent` in the same file. Keep ViewModel lookup, navigation, tracking
 and side effects at the screen boundary. Content takes the data it displays and callbacks for
-what the person can do.
+what the person can do. A thin sheet can pass state and callbacks directly to an existing
+stateless renderer in `ui/views/` when the entry point has no separate content to own.
 
 Apply the [screen placement rules](../../layered-tree-review/references/android-tree-rules.md#placement-table)
 to static and parent-owned destinations as well. Only the destination's entry point and its

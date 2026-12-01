@@ -42,7 +42,7 @@ to the target. Standalone Android apps can use the same layout with the AndroidX
   [XItem.kt](../templates/ui/XItem.kt.txt), [XUiMappers.kt](../templates/ui/XUiMappers.kt.txt),
   [XView.kt](../templates/ui/XView.kt.txt), [XViewPreview.kt](../templates/ui/XViewPreview.kt.txt).
 - **Tests.** [XViewModelTest.kt](../templates/testing/XViewModelTest.kt.txt),
-  [XRepositoryTest.kt](../templates/testing/XRepositoryTest.kt.txt).
+  [DefaultXRepositoryTest.kt](../templates/testing/DefaultXRepositoryTest.kt.txt).
 
 The full catalog uses a Ktor client configured for JSON, Kotlin serialization, Compose, Koin,
 and the Toolkit UI, navigation and network APIs. The host loads `xModule`, binds the client and

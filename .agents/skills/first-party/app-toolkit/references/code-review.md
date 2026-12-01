@@ -20,8 +20,10 @@ feature's behavior.
   meaningful internal operations, then check the owning README and Mermaid diagram against the
   implementation. Resolve stale identifiers and links. Use the project's Dokka checks where
   configured.
-- Check public API impact and feature string ownership. Use relevant specialist skills if
-  the review covers localization, security, navigation or another specialized concern.
+- For a public declaration move, compare the released and proposed package and JVM owner.
+  Check host bindings, migration imports, KDoc links, package-based boundary rules and
+  profile descriptors that name the old declaration.
+- Check feature string ownership. Load the relevant specialist guidance when needed.
 
 Report concrete findings with code locations, user or consumer impact, and the smallest correction.
 Separate defects from optional cleanup. State which behavior was verified and what needs a check.
