@@ -35,7 +35,7 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class MorseRepositoryTest {
+class DefaultMorseRepositoryTest {
 
     @Test
     fun `encoder supports the reference alphabet`() {

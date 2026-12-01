@@ -33,7 +33,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class SosRepositoryTest {
+class DefaultSosRepositoryTest {
 
     @Test
     fun `toggle starts and stops SOS through shared Morse playback`() = runTest {
