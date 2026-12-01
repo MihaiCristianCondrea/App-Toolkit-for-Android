@@ -381,7 +381,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "com\\.mihaicristiancondrea\\.android\\.libs\\.apptoolkit\\.(" +
                 "core\\.common\\.telemetry\\.(TelemetryRepository|AnalyticsReporter|models)\\b|" +
                 "core\\.common\\.utils\\.extensions\\.analytics\\b|" +
-                "core\\.ui\\.(views|models)\\.analytics\\b)" +
+                "core\\.ui\\.(?:(?:views|models)\\.)?analytics\\b)" +
                 "|com\\.google\\.firebase\\.analytics\\b",
         )
         val INLINE_SCREEN_NAME_REGEX = Regex("screenName\\s*=\\s*\"")

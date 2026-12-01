@@ -24,6 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.vi
 
 /** Tracks whether the finish-page celebration konfetti has already played in this process. */
 object FinalOnboardingKonfettiState {
-    /** `true` once [FinishOnboardingPage][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.finish.FinishOnboardingPage] has shown konfetti. */
+    /** `true` once [FinishOnboardingPage] has shown konfetti. */
     var hasKonfettiBeenShownGlobally by mutableStateOf(value = false)
 }
