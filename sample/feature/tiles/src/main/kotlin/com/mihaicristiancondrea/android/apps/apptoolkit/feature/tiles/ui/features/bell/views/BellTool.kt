@@ -130,6 +130,12 @@ internal fun BellTool(state: BellToolUiState, onRing: () -> Unit) {
             waveElapsed = { waveElapsed },
             waveDirection = { waveDirection },
             staticWaves = { staticWaves },
+            modifier = Modifier.semantics {
+                if (!state.audioFailed && ringing) {
+                    liveRegion = LiveRegionMode.Polite
+                    contentDescription = ringingDescription
+                }
+            },
         )
     }
     val action: @Composable (Modifier) -> Unit = { modifier ->
@@ -140,12 +146,6 @@ internal fun BellTool(state: BellToolUiState, onRing: () -> Unit) {
                 enabled = state.audioReady,
                 measurements = ButtonMeasurements.Medium,
                 label = stringResource(id = R.string.bell_ring),
-            )
-            Box(
-                modifier = Modifier.semantics {
-                    liveRegion = LiveRegionMode.Polite
-                    contentDescription = if (!state.audioFailed && ringing) ringingDescription else ""
-                },
             )
             if (state.audioFailed) {
                 Text(
@@ -186,10 +186,11 @@ private fun BellFace(
     waveElapsed: () -> Float,
     waveDirection: () -> Int,
     staticWaves: () -> Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val colors = ToolkitTileIcon.Bell.iconColors()
     Box(
-        modifier = Modifier.widthIn(max = 236.dp).fillMaxWidth().height(176.dp),
+        modifier = modifier.widthIn(max = 236.dp).fillMaxWidth().height(176.dp),
         contentAlignment = Alignment.Center,
     ) {
         Box(
