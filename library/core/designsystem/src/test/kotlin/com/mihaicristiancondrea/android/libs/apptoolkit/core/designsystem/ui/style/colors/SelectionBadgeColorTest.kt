@@ -15,17 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.ThemePaletteProvider
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class MaterialYouCircleSwatchTest {
+class SelectionBadgeColorTest {
 
     @Test
     fun `the selection check stands out on every static palette swatch`() {

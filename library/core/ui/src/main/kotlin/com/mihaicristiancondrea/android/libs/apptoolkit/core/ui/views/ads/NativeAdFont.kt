@@ -27,14 +27,6 @@ import android.widget.TextView
 import androidx.core.content.res.ResourcesCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 
-const val FONT_WEIGHT_REGULAR: Int = 400
-
-const val FONT_WEIGHT_MEDIUM: Int = 500
-
-const val FONT_WEIGHT_SEMI_BOLD: Int = 600
-
-const val FONT_WEIGHT_BOLD: Int = 700
-
 /**
  * Sets the app's typeface (Google Sans Flex) at [weight], so an ad's text matches the Compose text
  * around it instead of falling back to the system font.

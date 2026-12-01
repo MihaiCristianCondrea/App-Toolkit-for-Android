@@ -54,7 +54,7 @@ fun appToolkitFoundationModules(
     defaultAdsEnabled: Boolean = true,
 ): List<Module> =
     listOf(
-        dispatchersModule(),
+        dispatchersModule,
         telemetryModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
@@ -65,9 +65,10 @@ fun appToolkitFoundationModules(
         googlePlayServicesModule,
     )
 
-private fun dispatchersModule(): Module = module {
-    single<DispatcherProvider> { StandardDispatchers() }
-}
+private val dispatchersModule: Module
+    get() = module {
+        single<DispatcherProvider> { StandardDispatchers() }
+    }
 
 private fun corePlatformModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
     single<InstalledAppsRepository> { DefaultInstalledAppsRepository(context = get(), dispatchers = get()) }

@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.app.privacy.ui
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.runtime.remember
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.privacy.ui.navigation.permissionUsageGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.AppTheme
@@ -40,7 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
  * instead would bring the app's own task forward (or, for a `singleTask` activity, push the page
  * onto whatever the person had open) and back would then stay in the app.
  */
-class PermissionUsageActivity : ComponentActivity() { // TODO: We need to see if these should be moved somewhere else like its own module
+class PermissionUsageActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()

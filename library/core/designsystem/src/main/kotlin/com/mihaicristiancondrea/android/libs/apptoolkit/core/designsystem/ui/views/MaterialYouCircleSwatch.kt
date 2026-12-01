@@ -39,8 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.luminance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.selectionBadgeColor
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 
 /**
@@ -112,28 +111,8 @@ fun MaterialYouCircleSwatch(
                 imageVector = Icons.Rounded.Check,
                 contentDescription = null,
                 tint = primary,
-                modifier = Modifier.fillMaxSize(CHECK_FRACTION),
+                modifier = Modifier.fillMaxSize(fraction = 0.7f),
             )
         }
     }
 }
-
-/**
- * The disc behind the selection check: [primary] taken most of the way to black or to white,
- * whichever contrasts more with it, so the check drawn in [primary] on top always shows.
- */
-internal fun selectionBadgeColor(primary: Color): Color {
-    val deep = lerp(primary, Color.Black, BADGE_DEEP_FRACTION)
-    val pale = lerp(primary, Color.White, BADGE_PALE_FRACTION)
-    return if (contrast(deep, primary) >= contrast(pale, primary)) deep else pale
-}
-
-private fun contrast(first: Color, second: Color): Float {
-    val lighter = maxOf(first.luminance(), second.luminance())
-    val darker = minOf(first.luminance(), second.luminance())
-    return (lighter + 0.05f) / (darker + 0.05f)
-}
-
-private const val BADGE_DEEP_FRACTION: Float = 0.72f
-private const val BADGE_PALE_FRACTION: Float = 0.8f
-private const val CHECK_FRACTION: Float = 0.7f

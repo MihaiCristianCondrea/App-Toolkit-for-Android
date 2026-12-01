@@ -71,6 +71,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.parsers.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -286,7 +287,7 @@ private fun AppDetailsActions(
                     contentDescription = stringResource(R.string.app_details_view_on_play_store),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier
-                        .height(48.dp) // FIXME: Use the MaterialTheme.size
+                        .height(MaterialTheme.size.extraExtraLarge)
                         .bounceClick()
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },

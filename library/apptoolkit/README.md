@@ -192,6 +192,7 @@ information icon beside an app that declares an activity for `VIEW_PERMISSION_US
 `VIEW_PERMISSION_USAGE_FOR_PERIOD`, protected by `START_VIEW_PERMISSION_USAGE`. This module's
 manifest declares `PermissionUsageActivity` for both, so every app built on the Toolkit gets the
 icon without declaring anything. Tapping it opens the privacy page.
+The activity declares its own AppCompat window theme so a host can use a different app theme.
 
 - **Only the system can open it.** `START_VIEW_PERMISSION_USAGE` is held by the permission
   controller alone, which is why the activity may be exported.

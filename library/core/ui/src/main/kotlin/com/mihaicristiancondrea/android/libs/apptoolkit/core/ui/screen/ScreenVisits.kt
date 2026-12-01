@@ -26,4 +26,9 @@ internal class ScreenVisits : ViewModel() {
 
     fun trackerFor(screen: TrackedScreen): ScreenVisitTracker =
         trackers.getOrPut(screen) { ScreenVisitTracker(screen) }
+
+    companion object {
+        const val VIEW_MODEL_KEY: String =
+            "com.mihaicristiancondrea.android.libs.apptoolkit.ScreenVisits"
+    }
 }

@@ -185,7 +185,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
 private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracker {
     val owner = LocalViewModelStoreOwner.current
     return if (owner != null) {
-        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = SCREEN_VISITS_KEY) {
+        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = ScreenVisits.VIEW_MODEL_KEY) {
             ScreenVisits()
         }
         remember(holder, screen) { holder.trackerFor(screen) }
@@ -193,6 +193,3 @@ private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracke
         remember(screen) { ScreenVisitTracker(screen) }
     }
 }
-
-private const val SCREEN_VISITS_KEY: String =
-    "com.mihaicristiancondrea.android.libs.apptoolkit.ScreenVisits"
