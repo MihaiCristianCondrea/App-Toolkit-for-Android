@@ -23,10 +23,11 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 /** Binds the Play in-app update repository for consuming features. */
-val updateModule: Module = module {
-    single<InAppUpdateRepository> { DefaultInAppUpdateRepository() }
-}
+val updateModule: Module
+    get() = module {
+        single<InAppUpdateRepository> { DefaultInAppUpdateRepository() }
+    }
 
-/** Returns [updateModule]. */
+/** Creates a fresh Koin module through [updateModule]. */
 @Deprecated(message = "Use the updateModule property.", replaceWith = ReplaceWith(expression = "updateModule"))
 fun updateModule(): Module = updateModule

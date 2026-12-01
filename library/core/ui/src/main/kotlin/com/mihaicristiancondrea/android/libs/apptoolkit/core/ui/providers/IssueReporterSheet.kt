@@ -17,18 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers
 
-import androidx.compose.runtime.Composable
-
-/**
- * The issue reporter's bottom sheet, for screens that offer a bug report without depending on
- * `:library:feature:issuereporter`.
- *
- * The issue reporter binds it in Koin. A screen resolves it with `getKoin().getOrNull()` and hides
- * its report entry when nothing is bound, so an app that leaves the reporter out still works.
- */
-fun interface IssueReporterSheet {
-
-    /** Shows the sheet while composed; [onDismissRequest] asks the caller to stop composing it. */
-    @Composable
-    fun Show(onDismissRequest: () -> Unit)
-}
+/** The issue reporter contract shared by hosts and the reporter binding. */
+typealias IssueReporterSheet =
+    com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.sheets.IssueReporterSheet

@@ -25,7 +25,7 @@ page frame, state handling, analytics hooks, and shared components.
   `SettingsPreference`, whose rows carry a `destination` key and an optional app `action`. They
   live here, not in the settings feature, so the features that describe settings (permissions, the
   app's provider) need no dependency on that feature.
-- Cross-feature contracts, such as `IssueReporterSheet` in `providers`: one feature binds it in
+- Cross-feature contracts, such as `IssueReporterSheet` (also available from `providers`): one feature binds it in
   Koin and another resolves it, so neither depends on the other.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
@@ -234,7 +234,7 @@ flowchart TD
   and pass cancellation through. ViewModels take repositories, use cases and
   `TelemetryRepository`, never a `Context`. Product analytics are reported here, in the UI layer;
   repositories report only diagnostics.
-- Composables report through `LocalTelemetry` (`core.ui.views.analytics`), never a `TelemetryRepository`
+- Composables report through `LocalTelemetry` (`core.ui.analytics`), never a `TelemetryRepository`
   parameter. `ScreenHost` and every component with a `ga4Event` read it themselves; a screen that
   logs its own interactions reads it once as `val telemetry = LocalTelemetry.current`.
   `ShellHost` provides it. A composition started outside `ShellHost`, such as a sheet in its own
