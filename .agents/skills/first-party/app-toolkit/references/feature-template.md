@@ -36,6 +36,7 @@ to the target. Standalone Android apps can use the same layout with the AndroidX
   [XViewModel.kt](../templates/ui/XViewModel.kt.txt), [XUiState.kt](../templates/ui/XUiState.kt.txt),
   [XEvent.kt](../templates/ui/XEvent.kt.txt),
   [XOperationNames.kt](../templates/ui/XOperationNames.kt.txt),
+  [XConstants.kt](../templates/ui/XConstants.kt.txt) for a shared value or stable key,
   [XAnalytics.kt](../templates/ui/XAnalytics.kt.txt),
   [XNavigation.kt](../templates/ui/XNavigation.kt.txt),
   [XSettingsSearchProvider.kt](../templates/ui/XSettingsSearchProvider.kt.txt),

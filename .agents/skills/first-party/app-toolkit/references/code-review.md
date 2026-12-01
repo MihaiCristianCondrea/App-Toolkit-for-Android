@@ -16,6 +16,8 @@ feature's behavior.
 - Check first load, empty content, usable state after a failure, retry, and the distinction
   between write success and a tap. Check that diagnostics use stable names and bounded context.
 - Check eligible Kotlin call sites against the named-argument rules in `traceable-code`.
+- Scan first-party code and configuration for `TODO` and `FIXME` comments. Check whether each
+  comment still applies and report any open work with its file location.
 - Apply `writing-style` to new and inherited documentation. Review public KDoc coverage and
   meaningful internal operations, then check the owning README and Mermaid diagram against the
   implementation. Resolve stale identifiers and links. Use the project's Dokka checks where

@@ -1,0 +1,6 @@
+package <base>.feature.x.ui.constants
+
+internal object XConstants {
+    /** Stable key used to read and write the catalog query in SavedStateHandle. */
+    const val SAVED_QUERY_KEY: String = "catalog_query"
+}
