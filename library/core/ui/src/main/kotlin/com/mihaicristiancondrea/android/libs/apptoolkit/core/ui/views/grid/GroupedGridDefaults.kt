@@ -26,7 +26,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.SpacingDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 
 /** Values a [GroupedGrid] falls back to when a caller does not choose its own. */
 object GroupedGridDefaults {
@@ -54,7 +54,7 @@ object GroupedGridDefaults {
     val InnerRadius: Dp = 2.dp
 
     /** Gap between neighbouring cells, horizontally and vertically. */
-    val ItemSpacing: Dp = SpacingDefaults.ExtraTiny
+    val ItemSpacing: Dp = DimensionConstants.Level2
 
     val Measurements: GroupedGridMeasurements = GroupedGridMeasurements.Medium
 

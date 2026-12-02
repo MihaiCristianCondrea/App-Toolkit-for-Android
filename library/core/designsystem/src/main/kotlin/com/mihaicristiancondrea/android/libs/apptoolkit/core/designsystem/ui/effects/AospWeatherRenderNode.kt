@@ -71,7 +71,7 @@ internal class AospWeatherRenderNode<S : Any>(
     LayoutAwareModifierNode,
     CompositionLocalConsumerModifierNode {
 
-    private var size: IntSize = IntSize.Zero
+    private var measuredSize: IntSize = IntSize.Zero
     private var frameLoop: Job? = null
     private var motionScale: MotionDurationScale? = null
     private var elapsedSeconds: Float = 0f
@@ -105,8 +105,8 @@ internal class AospWeatherRenderNode<S : Any>(
     }
 
     override fun onRemeasured(size: IntSize) {
-        if (size == this.size) return
-        this.size = size
+        if (size == measuredSize) return
+        measuredSize = size
         if (shouldAnimate()) startIfNeeded() else stop()
     }
 
@@ -185,8 +185,8 @@ internal class AospWeatherRenderNode<S : Any>(
             enabled &&
             isAttached &&
             hasEffect(style) &&
-            size.width > 0 &&
-            size.height > 0
+            measuredSize.width > 0 &&
+            measuredSize.height > 0
 
     private fun startIfNeeded() {
         if (!shouldAnimate() || frameLoop?.isActive == true) return

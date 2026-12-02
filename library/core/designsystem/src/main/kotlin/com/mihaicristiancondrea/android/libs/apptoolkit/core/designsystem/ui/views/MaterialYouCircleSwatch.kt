@@ -40,7 +40,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSelectionBadgeColor
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
  * A round preview of a palette: [primary] across the top half, [secondary] and [tertiary] sharing
@@ -75,16 +75,25 @@ fun MaterialYouCircleSwatch(
 
     Box(
         modifier = modifier.drawWithCache {
-            val circle = Path().apply { addOval(Rect(Offset.Zero, size)) }
+            val circle = Path().apply {
+                addOval(oval = Rect(offset = Offset.Zero, size = size))
+            }
             val half = size.height / 2f
             onDrawBehind {
-                clipPath(circle) {
-                    drawRect(primary, size = Size(size.width, half))
-                    drawRect(secondary, topLeft = Offset(0f, half), size = Size(size.width / 2f, half))
+                clipPath(path = circle) {
                     drawRect(
-                        tertiary,
-                        topLeft = Offset(size.width / 2f, half),
-                        size = Size(size.width / 2f, half),
+                        color = primary,
+                        size = Size(width = size.width, height = half),
+                    )
+                    drawRect(
+                        color = secondary,
+                        topLeft = Offset(x = 0f, y = half),
+                        size = Size(width = size.width / 2f, height = half),
+                    )
+                    drawRect(
+                        color = tertiary,
+                        topLeft = Offset(x = size.width / 2f, y = half),
+                        size = Size(width = size.width / 2f, height = half),
                     )
                 }
             }
@@ -94,7 +103,7 @@ fun MaterialYouCircleSwatch(
         val badgeColor: Color = remember(primary) { primary.toSelectionBadgeColor() }
         Box(
             modifier = Modifier
-                .fillMaxSize(indicatorFraction)
+                .fillMaxSize(fraction = indicatorFraction)
                 .graphicsLayer {
                     // Read in the draw phase, so the selection spring never recomposes the swatch.
                     val value = progress.value
@@ -103,8 +112,8 @@ fun MaterialYouCircleSwatch(
                     scaleX = scale
                     scaleY = scale
                 }
-                .drawWithCache { onDrawBehind { drawCircle(badgeColor) } }
-                .padding(MaterialTheme.spacing.extraSmall),
+                .drawWithCache { onDrawBehind { drawCircle(color = badgeColor) } }
+                .padding(all = MaterialTheme.spacing.extraSmall),
             contentAlignment = Alignment.Center,
         ) {
             Icon(

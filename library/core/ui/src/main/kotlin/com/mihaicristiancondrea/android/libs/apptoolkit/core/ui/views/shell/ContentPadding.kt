@@ -25,8 +25,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.SpacingDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
  * The part of a screen the shell draws over: the system navigation bar, and on a tab the bottom
@@ -37,7 +37,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * [contentPadding], so its last item can still scroll clear; a screen that does not scroll pads
  * itself by it instead. It changes as the bars appear, hide and grow.
  */
-val LocalContentPadding = compositionLocalOf { PaddingValues(SpacingDefaults.None) }
+val LocalContentPadding = compositionLocalOf { PaddingValues(DimensionConstants.Level0) }
 
 /**
  * [LocalContentPadding] plus [extra], for the content padding of a scrolling container.
@@ -80,5 +80,5 @@ fun PaddingValues.withoutBottom(): PaddingValues = object : PaddingValues {
     override fun calculateLeftPadding(layoutDirection: LayoutDirection) = this@withoutBottom.calculateLeftPadding(layoutDirection)
     override fun calculateTopPadding() = this@withoutBottom.calculateTopPadding()
     override fun calculateRightPadding(layoutDirection: LayoutDirection) = this@withoutBottom.calculateRightPadding(layoutDirection)
-    override fun calculateBottomPadding() = SpacingDefaults.None
+    override fun calculateBottomPadding() = DimensionConstants.Level0
 }

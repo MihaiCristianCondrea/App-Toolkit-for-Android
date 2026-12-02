@@ -24,7 +24,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.SpacingDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdBadgeShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdCallToActionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
@@ -86,23 +86,23 @@ internal val GroupedGridMeasurements.iconSize: Dp
 internal val GroupedGridMeasurements.contentPadding: PaddingValues
     get() = when (this) {
         GroupedGridMeasurements.ExtraSmall -> PaddingValues(
-            horizontal = SpacingDefaults.Medium,
-            vertical = SpacingDefaults.Small,
+            horizontal = DimensionConstants.Level12,
+            vertical = DimensionConstants.Level8,
         )
 
-        GroupedGridMeasurements.Small -> PaddingValues(all = SpacingDefaults.Medium)
-        GroupedGridMeasurements.Medium -> PaddingValues(all = SpacingDefaults.Large)
-        GroupedGridMeasurements.Large -> PaddingValues(all = SpacingDefaults.Large)
-        GroupedGridMeasurements.ExtraLarge -> PaddingValues(all = SpacingDefaults.ExtraLargeCompact)
+        GroupedGridMeasurements.Small -> PaddingValues(all = DimensionConstants.Level12)
+        GroupedGridMeasurements.Medium -> PaddingValues(all = DimensionConstants.Level16)
+        GroupedGridMeasurements.Large -> PaddingValues(all = DimensionConstants.Level16)
+        GroupedGridMeasurements.ExtraLarge -> PaddingValues(all = DimensionConstants.Level24)
     }
 
 internal val GroupedGridMeasurements.iconSpacing: Dp
     get() = when (this) {
-        GroupedGridMeasurements.ExtraSmall -> SpacingDefaults.Small
-        GroupedGridMeasurements.Small -> SpacingDefaults.Medium
-        GroupedGridMeasurements.Medium -> SpacingDefaults.Medium
-        GroupedGridMeasurements.Large -> SpacingDefaults.Large
-        GroupedGridMeasurements.ExtraLarge -> SpacingDefaults.Large
+        GroupedGridMeasurements.ExtraSmall -> DimensionConstants.Level8
+        GroupedGridMeasurements.Small -> DimensionConstants.Level12
+        GroupedGridMeasurements.Medium -> DimensionConstants.Level12
+        GroupedGridMeasurements.Large -> DimensionConstants.Level16
+        GroupedGridMeasurements.ExtraLarge -> DimensionConstants.Level16
     }
 
 @Composable

@@ -48,10 +48,6 @@ private const val SNOW_FLAKE_SAMPLES_BUFFER_WIDTH: Float =
 private const val SNOW_FLAKE_SAMPLES_BUFFER_HEIGHT: Float =
     (SNOW_FLAKE_SAMPLES_ROW_COUNT * SNOW_FLAKE_SAMPLES_SIZE).toFloat()
 
-internal fun SnowfallStyle.hasSnow(): Boolean = intensity > 0f
-
-internal fun SnowfallStyle.effectiveSpeed(): Float = speed * AOSP_SNOW_BASE_SPEED
-
 /**
  * Computes AOSP `SnowEffect.updateGridSize` `(columns, rows)` for the given viewport width and
  * display density.

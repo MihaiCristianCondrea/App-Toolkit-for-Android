@@ -224,9 +224,14 @@
   `integration.firebase.services`, removed redundant `POST_NOTIFICATIONS` and `WAKE_LOCK`
   declarations from `:library:integration:firebase`'s manifest, and removed `Boolean.asConsentStatus()`
   from `:library:core:common` (now mapped internally in `:library:integration:firebase`).
-- The color values in `core.designsystem.ui.style.colors.*` are `internal`, and
+- The color values in `core.designsystem.ui.styles.colors.*` are `internal`, and
   `:library:core:designsystem` declares `:library:core:datastore` with `implementation`.
   `:library:core:ui` no longer declares `:library:core:datastore`.
+- In `:library:core:designsystem`, the `ui.style` package moved to `ui.styles`, `bounceClick` moved
+  to `ui.effects`, `filterSeasonalStaticPalettes` moved to `ui.transformers`, and
+  `SpacingDefaults`, `SizeDefaults`, and `ElevationDefaults` were replaced by shared
+  `DimensionConstants` (`Level0`..`Level72`) in `ui.constants`. `MaterialTheme.spacing`,
+  `MaterialTheme.size`, and `MaterialTheme.elevation` are unchanged at call sites.
 - `AdLoadReporter` takes `diagnostics: DiagnosticsReporter` instead of
   `telemetryRepository: TelemetryRepository`.
 - `StartupValueExtensions.startupValueFlow` renames `defaultRoute` to `defaultScreenId`.

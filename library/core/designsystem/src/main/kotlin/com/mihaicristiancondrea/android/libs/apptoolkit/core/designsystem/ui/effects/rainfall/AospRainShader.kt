@@ -34,8 +34,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
 
 internal const val AOSP_RAIN_SHADER_ASSET_PATH: String = "shaders/rain_shower_layer.agsl"
 
-internal fun RainfallStyle.hasRain(): Boolean = intensity > 0f
-
 /**
  * Loads the verbatim AOSP `shaders/rain_shower_layer.agsl` asset with its `#include` shaders and
  * binds its static inputs (`foreground`, `outlineBuffer`, and identity transform matrices).

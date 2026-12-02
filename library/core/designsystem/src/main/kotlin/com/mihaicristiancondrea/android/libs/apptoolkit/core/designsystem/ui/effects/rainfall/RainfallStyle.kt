@@ -36,4 +36,7 @@ data class RainfallStyle(
         require(intensity in 0f..1f) { "intensity must be between 0 and 1" }
         require(speed >= 0f) { "speed must not be negative" }
     }
+
+    internal val hasRain: Boolean
+        get() = intensity > 0f
 }

@@ -1,0 +1,158 @@
+/*
+ * Copyright (©) 2026 Mihai-Cristian Condrea
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ * GNU General Public License for more details.
+ *
+ * You should have received a copy of the GNU General Public License
+ * along with this program. If not, see <https://www.gnu.org/licenses/>.
+ */
+
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles
+
+import android.content.Context
+import android.os.Build
+import android.view.View
+import android.view.Window
+import androidx.compose.material3.ColorScheme
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialExpressiveTheme
+import androidx.compose.material3.dynamicDarkColorScheme
+import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.applyDynamicVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.findActivity
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.orDefaultOnStorageFailure
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
+import org.koin.compose.koinInject
+
+/**
+ * Resolves the color scheme the app is drawn in.
+ *
+ * The wallpaper-based schemes are only built when they are used: each one reads roughly fifty
+ * colors from the system, and this runs whenever an input changes.
+ */
+private fun resolveColorScheme(
+    isDarkTheme: Boolean,
+    isAmoledMode: Boolean,
+    isDynamicColors: Boolean,
+    dynamicPaletteVariant: Int,
+    staticPaletteId: String,
+    customLightScheme: ColorScheme?,
+    customDarkScheme: ColorScheme?,
+    context: Context,
+): ColorScheme {
+    val chosen: ColorScheme = if (isDynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        val dynamic = if (isDarkTheme) {
+            dynamicDarkColorScheme(context = context)
+        } else {
+            dynamicLightColorScheme(context = context)
+        }
+        dynamic.applyDynamicVariant(variant = dynamicPaletteVariant)
+    } else {
+        val selectedPalette: ColorPalette = paletteById(id = staticPaletteId)
+        val useCustomOverride: Boolean = staticPaletteId == StaticPaletteIds.DEFAULT
+        if (isDarkTheme) {
+            (if (useCustomOverride) customDarkScheme else null) ?: selectedPalette.darkColorScheme
+        } else {
+            (if (useCustomOverride) customLightScheme else null) ?: selectedPalette.lightColorScheme
+        }
+    }
+
+    return if (isAmoledMode && isDarkTheme) {
+        chosen.copy(surface = Color.Black, background = Color.Black)
+    } else {
+        chosen
+    }
+}
+
+/**
+ * Applies the stored appearance and provides UI preferences through dynamic composition locals.
+ * Preference changes recompose their readers; the color scheme is rebuilt only when its inputs
+ * change. Configure [AppThemeConfig] before the first composition. If the stored
+ * preferences cannot be read, the defaults apply instead of the app failing.
+ */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+fun AppTheme(content: @Composable () -> Unit) {
+    val context: Context = LocalContext.current
+    val themePreferences = rememberThemePreferencesState()
+    val displayPreferences: DisplayPreferencesRepository = koinInject()
+    val adsSettings: AdsSettingsRepository = koinInject()
+    val bouncyAnimationsEnabled = remember(displayPreferences) {
+        displayPreferences.bouncyButtons.orDefaultOnStorageFailure(default = true)
+    }.collectAsStateWithLifecycle(initialValue = true)
+    val showBottomBarLabels = remember(displayPreferences) {
+        displayPreferences.showBottomBarLabels.orDefaultOnStorageFailure(default = true)
+    }.collectAsStateWithLifecycle(initialValue = true)
+    val adsEnabled = adsSettings.adsEnabled
+        .collectAsStateWithLifecycle()
+
+    val isDarkTheme: Boolean = isAppInDarkTheme(themeMode = themePreferences.themeMode)
+    val customLightScheme: ColorScheme? = AppThemeConfig.customLightScheme
+    val customDarkScheme: ColorScheme? = AppThemeConfig.customDarkScheme
+
+    val colorScheme: ColorScheme = remember(
+        isDarkTheme,
+        themePreferences,
+        customLightScheme,
+        customDarkScheme,
+        context,
+    ) {
+        resolveColorScheme(
+            isDarkTheme = isDarkTheme,
+            isAmoledMode = themePreferences.amoledMode,
+            isDynamicColors = themePreferences.dynamicColors,
+            dynamicPaletteVariant = themePreferences.dynamicPaletteVariant,
+            staticPaletteId = themePreferences.staticPaletteId,
+            customLightScheme = customLightScheme,
+            customDarkScheme = customDarkScheme,
+            context = context,
+        )
+    }
+
+    val view: View = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            // Wrapped contexts may have no Activity; only an Activity-backed view has a window to style.
+            val window: Window = (view.context.findActivity() ?: return@SideEffect).window
+            @Suppress("DEPRECATION")
+            window.statusBarColor = Color.Transparent.toArgb()
+            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
+                !isDarkTheme
+        }
+    }
+
+    CompositionLocalProvider(
+        LocalBouncyAnimationsEnabled provides bouncyAnimationsEnabled.value,
+        LocalShowBottomBarLabels provides showBottomBarLabels.value,
+        LocalAdsEnabled provides adsEnabled.value,
+    ) {
+        MaterialExpressiveTheme(
+            colorScheme = colorScheme,
+            typography = AppTypography,
+            content = content,
+        )
+    }
+}

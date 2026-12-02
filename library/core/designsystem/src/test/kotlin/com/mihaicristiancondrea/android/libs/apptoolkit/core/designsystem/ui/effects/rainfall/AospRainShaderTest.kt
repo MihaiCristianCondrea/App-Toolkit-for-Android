@@ -86,9 +86,9 @@ class AospRainShaderTest {
 
     @Test
     fun `hasRain reflects intensity`() {
-        assertTrue(RainfallStyle(intensity = 1f).hasRain())
-        assertTrue(RainfallStyle(intensity = 0.25f).hasRain())
-        assertFalse(RainfallStyle(intensity = 0f).hasRain())
+        assertTrue(RainfallStyle(intensity = 1f).hasRain)
+        assertTrue(RainfallStyle(intensity = 0.25f).hasRain)
+        assertFalse(RainfallStyle(intensity = 0f).hasRain)
     }
 
     @Test

@@ -44,7 +44,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
@@ -126,7 +126,7 @@ class RedesignVisualTest {
     @Config(sdk = [36], qualifiers = "w430dp-h500dp")
     @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
     fun quickToolsAd() {
-        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.typography.AppTypography) { Surface {
+        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) { Surface {
             val palette = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.nativeAdPalette()
             val style = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle(
                 badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
@@ -160,7 +160,7 @@ class RedesignVisualTest {
         capture("coin-turns")
     }
     private fun ruler(name: String, state: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState) {
-        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.typography.AppTypography) {
+        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) {
             com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool(state, {})
         } }
         compose.waitForIdle()

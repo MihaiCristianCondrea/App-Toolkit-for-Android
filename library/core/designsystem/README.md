@@ -7,10 +7,10 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 
 ## Owns
 
-- `AppTheme`, theme configuration, typography, spacing scale (`Spacing`, `SpacingDefaults`,
-  `LocalSpacing`, `MaterialTheme.spacing`), size scale (`Size`, `SizeDefaults`, `LocalSize`,
-  `MaterialTheme.size`), elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette
-  selection.
+- `AppTheme`, theme configuration, typography, shared dp dimension levels (`DimensionConstants`),
+  spacing scale (`Spacing`, `LocalSpacing`, `MaterialTheme.spacing`), size scale (`Size`,
+  `LocalSize`, `MaterialTheme.size`), elevation levels (`Elevation`, `LocalElevation`,
+  `MaterialTheme.elevation`), and palette selection under `ui.styles`.
 - Static, seasonal, monochrome, rose, and Material You color definitions.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
   internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
@@ -19,8 +19,8 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 - `ToolkitFab`, `FabSize` and `FabColor`, the description of a floating action button. It lives
   here, beside `ToolkitIcon`, so the navigation graph can take it; `:library:core:ui` draws it
   (see its [Floating action buttons](../ui/README.md#floating-action-buttons)).
-- Reusable bundled AVD resources, including classic and Material book animations, Check, Clock,
-  Grid, Settings, and Share.
+- Reusable bundled AVD resources, including classic and Material book animations, Alarm, Check,
+  Grid, Settings, Share, Stopwatch, and Timer.
 - `il_wavy_line`, the wavy line the wavy dividers in `:library:core:ui` reproduce.
 
 ## Does not own
@@ -93,7 +93,10 @@ flowchart TD
   softer, slower springs for a calmer feel. The shell installs the scheme through
   `MaterialExpressiveTheme`, so every animation that reads `MaterialTheme.motionScheme`
   (entrances, app bar buttons, title and search swaps, `bounceClick`, state cross-fades) follows it.
-- `Spacing`, `SpacingDefaults`, `LocalSpacing`, and `MaterialTheme.spacing`, the Toolkit's one
+- `DimensionConstants` (`ui.constants`), the shared dp level scale (`Level0` through `Level72`)
+  used as default values across `Spacing`, `Size`, and `Elevation`, and available to non-composable
+  layout defaults in `core:ui`.
+- `Spacing`, `LocalSpacing`, and `MaterialTheme.spacing` (`ui.styles.spacing`), the Toolkit's one
   spacing scale. Material 3 has no spacing tokens, so the steps take the names of its shape corner
   scale: `none`, `extraSmall`, `small`, `medium`, `large`, `largeIncreased`, `extraLarge`,
   `extraLargeIncreased` and `extraExtraLarge` have the dp value of the `MaterialTheme.shapes`
@@ -101,7 +104,7 @@ flowchart TD
   name, `Compact` the step just below (`extraLargeCompact` 24dp, `extraExtraLargeCompact` 40dp),
   and `extraTiny` (2dp), `huge` (64dp) and `extraHuge` (72dp) extend the ends. Call sites use the
   names only; there are no numeric `space*` steps.
-- `Size`, `SizeDefaults`, `LocalSize`, and `MaterialTheme.size`, the size scale for images,
+- `Size`, `LocalSize`, and `MaterialTheme.size` (`ui.styles.size`), the size scale for images,
   avatars and other graphics: `extraSmall` 16dp, `small` 20dp, `medium` 24dp, `large` 32dp,
   `extraLarge` 40dp, `extraExtraLarge` 48dp and `huge` 64dp, following the icon sizes of Material's
   icon buttons. The order of preference for a size is:
@@ -110,7 +113,7 @@ flowchart TD
   2. `MaterialTheme.size` for an image or graphic that is not a component's icon, such as a 24dp
      illustration (`MaterialTheme.size.medium`);
   3. a named constant in the owning module's `ui/constants` for a size outside the scale.
-- `Elevation`, `ElevationDefaults`, `LocalElevation`, and `MaterialTheme.elevation`, Material 3's
+- `Elevation`, `LocalElevation`, and `MaterialTheme.elevation` (`ui.styles.elevation`), Material 3's
   elevation levels (`level0` 0dp, `level1` 1dp, `level2` 3dp, `level3` 6dp, `level4` 8dp, `level5`
   12dp), which Compose Material keeps internal. A component's own default, such as
   `CardDefaults.cardElevation()`, comes first.
@@ -341,9 +344,10 @@ playback; it remains local presentation state in `core:designsystem`.
 - Compose collection of `themePreferencesState()` at the design-system boundary.
 - `LocalBouncyAnimationsEnabled`, the design-system-owned UI contract used by interactive core UI
   components without introducing a dependency cycle back from the design system to core UI.
-- `bounceClick`, the shared press-feedback modifier consumed by core and navigation UI.
-- Concrete palette color tables, seasonal filtering, typography definitions, and dynamic-color
-  resolution.
+- `bounceClick` (`ui.effects`), the shared press-feedback modifier consumed by core and navigation
+  UI.
+- Concrete palette color tables, seasonal filtering (`ui.transformers.filterSeasonalStaticPalettes`),
+  typography definitions (`ui.styles.typography.AppTypography`), and dynamic-color resolution.
 
 Static palettes include purple and orange alongside blue, Android, green, red, yellow, rose, skin,
 monochrome, and the seasonal Christmas and Halloween options. Palettes keep their authored colors
@@ -422,13 +426,13 @@ leaves the icon without a spoken description, so callers own any surrounding acc
 Labelled icons are decorative; the label names the action by default.
 An explicit description replaces the visible label's accessibility text without announcing both.
 
-| Style | Label / icon + label | Icon only |
-|---|---|---|
-| `Filled` (default) | Material Button | FilledIconButton |
-| `Tonal` | FilledTonalButton | FilledTonalIconButton |
-| `Outlined` | OutlinedButton | OutlinedIconButton |
-| `Elevated` | ElevatedButton | Compact 40 dp ElevatedButton with zero content padding |
-| `Text` | TextButton | IconButton |
+| Style              | Label / icon + label | Icon only                                              |
+|--------------------|----------------------|--------------------------------------------------------|
+| `Filled` (default) | Material Button      | FilledIconButton                                       |
+| `Tonal`            | FilledTonalButton    | FilledTonalIconButton                                  |
+| `Outlined`         | OutlinedButton       | OutlinedIconButton                                     |
+| `Elevated`         | ElevatedButton       | Compact 40 dp ElevatedButton with zero content padding |
+| `Text`             | TextButton           | IconButton                                             |
 
 The elevated icon form retains Material elevation, disabled behavior, shape, and minimum interactive
 target; it does not fall back to a filled style. Caller size constraints take precedence.
@@ -495,8 +499,8 @@ transitions. FABs remain specialized floating action components.
 ## Bundled animated icons
 
 Reusable AVDs belong in this module's `res/drawable`, alongside the shared icon renderer, rather
-than navigation. Import this module's `R` when selecting `anim_check`, `anim_clock`, `anim_grid`,
-`anim_settings`, or `anim_share`. These animations are still being evaluated in the sample's
+than navigation. Import this module's `R` when selecting `anim_alarm`, `anim_check`, `anim_grid`,
+`anim_settings`, `anim_share`, `anim_stopwatch`, or `anim_timer`. These animations are still being evaluated in the sample's
 Components animation playground, whose controls are the three decisions an animated icon makes: a
 replay menu (Restart plays forward each time, Reverse alternates direction), a Loop checkbox, and,
 once looping is on, a menu choosing whether the loop starts right away or on the first tap. Changing

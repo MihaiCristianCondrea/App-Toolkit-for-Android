@@ -140,8 +140,8 @@ sealed interface ToolkitIcon {
     ) : Animated
 
     companion object {
-        fun of(imageVector: ImageVector): ToolkitIcon = Vector(imageVector)
-        fun of(@DrawableRes resId: Int): ToolkitIcon = Resource(resId)
+        fun of(imageVector: ImageVector): ToolkitIcon = Vector(imageVector = imageVector)
+        fun of(@DrawableRes resId: Int): ToolkitIcon = Resource(resId = resId)
         fun of(imageBitmap: ImageBitmap, tintable: Boolean = false): ToolkitIcon =
             Bitmap(imageBitmap = imageBitmap, tintable = tintable)
 
@@ -151,6 +151,12 @@ sealed interface ToolkitIcon {
             replayMode: ToolkitIconReplayMode = ToolkitIconReplayMode.Restart,
             loop: Boolean = false,
             loopTrigger: ToolkitIconLoopTrigger = ToolkitIconLoopTrigger.Immediately,
-        ): AnimatedVector = AnimatedVector(resId, atEnd, replayMode, loop, loopTrigger)
+        ): AnimatedVector = AnimatedVector(
+            resId = resId,
+            atEnd = atEnd,
+            replayMode = replayMode,
+            loop = loop,
+            loopTrigger = loopTrigger,
+        )
     }
 }

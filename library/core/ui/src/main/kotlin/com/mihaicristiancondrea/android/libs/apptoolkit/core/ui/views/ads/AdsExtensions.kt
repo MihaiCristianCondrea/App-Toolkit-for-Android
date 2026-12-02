@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads
 
 import androidx.compose.runtime.Composable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalAdsEnabled
 
 /**
  * Reads the ads preference provided by [LocalAdsEnabled]. Reuses the theme's observation and

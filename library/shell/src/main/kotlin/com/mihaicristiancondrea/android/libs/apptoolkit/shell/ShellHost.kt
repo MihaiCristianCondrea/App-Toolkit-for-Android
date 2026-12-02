@@ -57,7 +57,7 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigationevent.NavigationEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.motionScheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.motionScheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LocalEntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.rememberTelemetry

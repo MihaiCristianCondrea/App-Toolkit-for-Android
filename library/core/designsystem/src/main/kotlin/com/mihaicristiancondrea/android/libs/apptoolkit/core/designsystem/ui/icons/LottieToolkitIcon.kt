@@ -23,6 +23,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.size
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -34,13 +35,14 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.unit.dp
 import com.airbnb.lottie.LottieProperty
 import com.airbnb.lottie.compose.LottieAnimation
 import com.airbnb.lottie.compose.LottieCompositionSpec
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.airbnb.lottie.compose.rememberLottieDynamicProperties
 import com.airbnb.lottie.compose.rememberLottieDynamicProperty
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.ToolkitIconPlaybackConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import kotlin.math.abs
 import kotlin.math.roundToInt
 
@@ -63,16 +65,16 @@ internal fun LottieToolkitIcon(
     looping: Boolean,
     clickCount: Int = 0,
 ) {
-    val composition by rememberLottieComposition(LottieCompositionSpec.RawRes(icon.resId))
-    val progress = remember(icon) { Animatable(if (atEnd && clickCount == 0) 1f else 0f) }
-    val playback = remember(icon) { LottieIconPlayback(atEnd && clickCount == 0) }
+    val composition by rememberLottieComposition(spec = LottieCompositionSpec.RawRes(resId = icon.resId))
+    val progress = remember(icon) { Animatable(initialValue = if (atEnd && clickCount == 0) 1f else 0f) }
+    val playback = remember(icon) { LottieIconPlayback(restingAtEnd = atEnd && clickCount == 0) }
 
     if (looping) {
         LaunchedEffect(composition, icon) {
             val loaded = composition ?: return@LaunchedEffect
-            // Floor zero-duration cycles to one frame to prevent a busy loop.
             val cycle = tween<Float>(
-                durationMillis = loaded.duration.roundToInt().coerceAtLeast(minimumValue = 16),
+                durationMillis = loaded.duration.roundToInt()
+                    .coerceAtLeast(minimumValue = ToolkitIconPlaybackConstants.MIN_LOOP_CYCLE_MILLIS.toInt()),
                 easing = LinearEasing,
             )
             // Start interaction-triggered loops from the resting frame so reverse playback can move.
@@ -93,8 +95,12 @@ internal fun LottieToolkitIcon(
     } else {
         LaunchedEffect(composition, icon, atEnd, clickCount) {
             val loaded = composition ?: return@LaunchedEffect
-            val target = playback.target(atEnd, clickCount, icon.replayMode)
-            if (target.restart) progress.snapTo(0f)
+            val target = playback.target(
+                atEnd = atEnd,
+                clickCount = clickCount,
+                mode = icon.replayMode,
+            )
+            if (target.restart) progress.snapTo(targetValue = 0f)
             progress.animateTo(
                 targetValue = target.progress,
                 animationSpec = tween(
@@ -108,7 +114,11 @@ internal fun LottieToolkitIcon(
     val properties = if (icon.tintable && tint != Color.Unspecified) {
         val filter = remember(tint) { PorterDuffColorFilter(tint.toArgb(), PorterDuff.Mode.SRC_IN) }
         rememberLottieDynamicProperties(
-            rememberLottieDynamicProperty(LottieProperty.COLOR_FILTER, filter, "**"),
+            rememberLottieDynamicProperty(
+                property = LottieProperty.COLOR_FILTER,
+                value = filter,
+                keyPath = arrayOf("**"),
+            ),
         )
     } else null
     val semantics = if (contentDescription != null) Modifier.semantics {
@@ -119,7 +129,7 @@ internal fun LottieToolkitIcon(
     LottieAnimation(
         composition = composition,
         progress = { progress.value },
-        modifier = modifier.size(24.dp).then(semantics),
+        modifier = modifier.size(size = MaterialTheme.size.medium).then(semantics),
         dynamicProperties = properties,
     )
 }

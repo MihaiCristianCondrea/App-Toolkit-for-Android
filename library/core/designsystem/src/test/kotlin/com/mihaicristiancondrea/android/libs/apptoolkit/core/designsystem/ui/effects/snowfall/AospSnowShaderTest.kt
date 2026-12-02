@@ -41,12 +41,12 @@ class AospSnowShaderTest {
 
     @Test
     fun `hasSnow and effectiveSpeed reflect style parameters`() {
-        assertTrue(SnowfallStyle(intensity = 1f).hasSnow())
-        assertTrue(SnowfallStyle(intensity = 0.2f).hasSnow())
-        assertFalse(SnowfallStyle(intensity = 0f).hasSnow())
+        assertTrue(SnowfallStyle(intensity = 1f).hasSnow)
+        assertTrue(SnowfallStyle(intensity = 0.2f).hasSnow)
+        assertFalse(SnowfallStyle(intensity = 0f).hasSnow)
 
-        assertEquals(AOSP_SNOW_BASE_SPEED, SnowfallStyle().effectiveSpeed(), 1e-5f)
-        assertEquals(AOSP_SNOW_BASE_SPEED * 1.5f, SnowfallStyle(speed = 1.5f).effectiveSpeed(), 1e-5f)
+        assertEquals(AOSP_SNOW_BASE_SPEED, SnowfallStyle().effectiveSpeed, 1e-5f)
+        assertEquals(AOSP_SNOW_BASE_SPEED * 1.5f, SnowfallStyle(speed = 1.5f).effectiveSpeed, 1e-5f)
     }
 
     @Test

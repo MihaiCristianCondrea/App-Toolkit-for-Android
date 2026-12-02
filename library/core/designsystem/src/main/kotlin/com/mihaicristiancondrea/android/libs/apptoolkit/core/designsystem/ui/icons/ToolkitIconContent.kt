@@ -25,20 +25,11 @@ import androidx.compose.foundation.Image
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
-import kotlinx.coroutines.delay
 
 /**
  * Renders a single [ToolkitIcon] exactly as described: a Compose [ImageVector], a static
@@ -137,54 +128,3 @@ fun ToolkitIconContent(
         }
     }
 }
-
-/**
- * Plays an [ToolkitIcon.AnimatedVector] over and over for as long as it is composed, one cycle per
- * [AnimatedImageVector.totalDuration].
- *
- * The two replay modes shape the cycle the same way they shape a click:
- * [ToolkitIconReplayMode.Restart] drops the painter between cycles so every cycle runs forward from
- * the first frame, while [ToolkitIconReplayMode.Reverse] keeps one painter and flips its target, so
- * the drawable travels forward and back.
- *
- * A reversing loop picks [restingAtEnd] up as its first frame, so a loop that starts on an
- * interaction travels on from the frame the icon was resting on rather than snapping to the other
- * one. A restarting loop always opens on the first frame, which is the cycle it repeats.
- */
-@OptIn(ExperimentalAnimationGraphicsApi::class)
-@Composable
-private fun LoopingAnimatedVectorIcon(
-    icon: ToolkitIcon.AnimatedVector,
-    contentDescription: String?,
-    modifier: Modifier,
-    restingAtEnd: Boolean,
-    tint: Color,
-) {
-    val image = AnimatedImageVector.animatedVectorResource(id = icon.resId)
-    val restarts: Boolean = icon.replayMode == ToolkitIconReplayMode.Restart
-    // Floor zero-duration cycles to one frame to prevent a busy loop.
-    val cycleMillis: Long = image.totalDuration.toLong().coerceAtLeast(minimumValue = OneFrameMillis)
-    var cycle: Int by remember(icon) { mutableIntStateOf(value = 0) }
-
-    key(if (restarts) cycle else 0) {
-        var atEnd: Boolean by remember(icon) { mutableStateOf(value = !restarts && restingAtEnd) }
-
-        LaunchedEffect(icon, cycle) {
-            // Draw the initial frame before changing the target so the drawable can animate.
-            withFrameNanos { }
-            atEnd = if (restarts) true else !atEnd
-            delay(timeMillis = cycleMillis)
-            cycle++
-        }
-
-        Icon(
-            painter = rememberAnimatedVectorPainter(animatedImageVector = image, atEnd = atEnd),
-            contentDescription = contentDescription,
-            modifier = modifier,
-            tint = tint,
-        )
-    }
-}
-
-/** Floor for one loop cycle, so a duration-less animation cannot outrun the frame clock. */
-private const val OneFrameMillis: Long = 16L

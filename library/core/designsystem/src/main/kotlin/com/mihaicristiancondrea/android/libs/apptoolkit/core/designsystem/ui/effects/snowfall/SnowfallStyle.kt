@@ -37,4 +37,10 @@ data class SnowfallStyle(
         require(intensity in 0f..1f) { "intensity must be between 0 and 1" }
         require(speed >= 0f) { "speed must not be negative" }
     }
+
+    internal val hasSnow: Boolean
+        get() = intensity > 0f
+
+    internal val effectiveSpeed: Float
+        get() = speed * AOSP_SNOW_BASE_SPEED
 }

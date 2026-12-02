@@ -52,7 +52,7 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalShowBottomBarLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.frameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
