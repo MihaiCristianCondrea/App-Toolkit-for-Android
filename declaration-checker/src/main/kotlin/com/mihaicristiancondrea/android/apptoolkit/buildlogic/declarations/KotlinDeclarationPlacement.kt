@@ -58,8 +58,8 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
 
         if ("data" !in packageSegments && ("ui" in packageSegments || "domain" in packageSegments)) {
             for (directive in file.importDirectives) {
-                val segments = directive.importedFqName?.pathSegments() ?: continue
-                if (segments.any { it.asString() in PREFERENCE_STORAGE_NAMES }) {
+                val segments = directive.importedFqName?.pathSegments()?.map { it.asString() } ?: continue
+                if (isPreferenceStorageImport(segments)) {
                     add("$relativePath:${lineNumber(file, directive.textOffset)} keep DataStore preference keys in the data layer")
                 }
             }
@@ -110,6 +110,15 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
         }
     }
 
+    private fun isPreferenceStorageImport(segments: List<String>): Boolean {
+        val dataIndex = segments.indexOf("data")
+        if (dataIndex == -1) return false
+        val ownerIndex = if (segments.getOrNull(dataIndex + 1) == "local") dataIndex + 2 else dataIndex + 1
+        if (segments.getOrNull(ownerIndex) != "constants") return false
+        val owner = segments.getOrNull(ownerIndex + 1) ?: return false
+        return owner.endsWith("PreferenceKeys") || owner in PREFERENCE_STORAGE_NAMES
+    }
+
     private fun lineNumber(file: KtFile, offset: Int): Int =
         (file.viewProvider.document?.getLineNumber(offset) ?: file.text.take(offset).count { it == '\n' }) + 1
 
@@ -139,7 +148,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
     }
 
     private companion object {
-        val PREFERENCE_STORAGE_NAMES = setOf("DataStoreNamesConstants", "ThemeModePreferenceValues")
+        val PREFERENCE_STORAGE_NAMES = setOf("SETTINGS_DATA_STORE_NAME", "ThemeModePreferenceValues")
         const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
         val ENTRY_POINT_SUFFIXES = listOf("Screen", "Dialog", "Sheet")
         val PREVIEW_NAMES = setOf(

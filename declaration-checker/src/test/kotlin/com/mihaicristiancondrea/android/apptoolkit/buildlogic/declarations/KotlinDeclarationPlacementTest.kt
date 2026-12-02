@@ -164,15 +164,17 @@ class KotlinDeclarationPlacementTest {
     fun `rejects preference key imports outside the data layer`() {
         val source = """
             package toolkit.feature.demo.ui
-            import toolkit.core.common.data.constants.DataStoreNamesConstants as Keys
+            import toolkit.integration.consent.data.constants.ConsentPreferenceKeys as Keys
             import toolkit.core.datastore.data.local.constants.ThemeModePreferenceValues.DARK
+            import toolkit.core.datastore.data.constants.SETTINGS_DATA_STORE_NAME
+            import toolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
             import toolkit.core.common.domain.models.ThemeMode
             val selected = ThemeMode.FOLLOW_SYSTEM
         """.trimIndent()
 
         val path = "feature/demo/src/main/Demo.kt"
-        assertEquals(2, check(path, source).size)
-        assertEquals(2, check(path, source.replace(".ui", ".domain")).size)
+        assertEquals(3, check(path, source).size)
+        assertEquals(3, check(path, source.replace(".ui", ".domain")).size)
         assertTrue(check(path, source.replace(".ui", ".ui.data.local")).isEmpty())
     }
 
