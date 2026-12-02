@@ -37,8 +37,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.findActivity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
@@ -94,8 +94,8 @@ private fun resolveColorScheme(
  */
 @Composable
 fun isAppInDarkTheme(themeMode: String): Boolean = when (themeMode) {
-    DataStoreNamesConstants.THEME_MODE_DARK -> true
-    DataStoreNamesConstants.THEME_MODE_LIGHT -> false
+    ThemeMode.DARK -> true
+    ThemeMode.LIGHT -> false
     else -> isSystemInDarkTheme()
 }
 

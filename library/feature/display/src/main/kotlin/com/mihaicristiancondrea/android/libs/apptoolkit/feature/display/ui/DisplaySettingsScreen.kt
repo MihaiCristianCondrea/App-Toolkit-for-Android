@@ -30,7 +30,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
@@ -91,9 +91,9 @@ fun DisplaySettingsScreen() {
             rows = rows,
             onDarkThemeChanged = { isChecked ->
                 val targetMode = if (isChecked) {
-                    DataStoreNamesConstants.THEME_MODE_DARK
+                    ThemeMode.DARK
                 } else {
-                    DataStoreNamesConstants.THEME_MODE_LIGHT
+                    ThemeMode.LIGHT
                 }
                 telemetry.logEvent(event = displayThemeModeEvent(mode = targetMode))
                 viewModel.onEvent(event = DisplaySettingsEvent.ThemeModeChanged(mode = targetMode))

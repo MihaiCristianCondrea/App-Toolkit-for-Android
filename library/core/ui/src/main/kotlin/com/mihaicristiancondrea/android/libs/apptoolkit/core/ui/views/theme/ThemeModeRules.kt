@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * Returns whether the AMOLED toggle should be enabled for the selected theme mode.
@@ -26,5 +26,5 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.consta
  * theme, the AMOLED toggle is disabled to prevent unsupported combinations.
  */
 fun isAmoledAllowed(themeModeKey: String): Boolean {
-    return themeModeKey != DataStoreNamesConstants.THEME_MODE_LIGHT
+    return themeModeKey != ThemeMode.LIGHT
 }

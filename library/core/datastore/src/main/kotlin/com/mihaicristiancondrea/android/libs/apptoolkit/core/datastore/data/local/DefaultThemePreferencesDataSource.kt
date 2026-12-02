@@ -28,7 +28,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import kotlinx.coroutines.flow.Flow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
 import kotlinx.coroutines.flow.catch
@@ -85,7 +86,7 @@ class DefaultThemePreferencesDataSource(
         }.distinctUntilChanged()
 
     private fun Preferences.themeMode(): String =
-        this[themeModeKey] ?: DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM
+        this[themeModeKey] ?: ThemeMode.FOLLOW_SYSTEM
 
     private fun Preferences.amoledMode(): Boolean = this[amoledModeKey] == true
 

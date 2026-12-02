@@ -17,48 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore
 
-/**
- * Persisted preference identifiers and stored theme-mode values. Keep these values stable to
- * preserve existing user settings.
- */
-open class DataStoreNamesConstants {
-    companion object {
-        const val DATA_STORE_SETTINGS = "settings"
-        const val DATA_STORE_STARTUP = "startup"
-        const val DATA_STORE_THEME_MODE = "theme_mode"
-        const val THEME_MODE_FOLLOW_SYSTEM = "follow_system"
-        const val THEME_MODE_DARK = "dark_mode"
-        const val THEME_MODE_LIGHT = "light_mode"
-        const val DATA_STORE_AMOLED_MODE = "amoled_mode"
-        const val DATA_STORE_DYNAMIC_PALETTE_VARIANT = "data_store_dynamic_palette_variant"
-        const val DATA_STORE_STATIC_PALETTE_ID = "data_store_static_palette_id"
-        const val DATA_STORE_DYNAMIC_COLORS = "dynamic_colors"
-        const val DATA_STORE_BOUNCY_BUTTONS = "bouncy_buttons"
-        const val DATA_STORE_SHOW_BOTTOM_BAR_LABELS = "show_bottom_bar_labels"
-        const val DATA_STORE_LANGUAGE = "language"
-        const val DATA_STORE_USAGE_AND_DIAGNOSTICS = "usage_and_diagnostics"
-        const val DATA_STORE_ANALYTICS_CONSENT = "consent_analytics"
-        const val DATA_STORE_AD_STORAGE_CONSENT = "consent_ad_storage"
-        const val DATA_STORE_AD_USER_DATA_CONSENT = "consent_ad_user_data"
-        const val DATA_STORE_AD_PERSONALIZATION_CONSENT = "consent_ad_personalization"
-        const val DATA_STORE_ADS = "ads"
-        const val DATA_STORE_REDUCE_ADS = "reduce_ads"
-        const val DATA_STORE_SESSION_COUNT = "session_count"
-        const val DATA_STORE_REVIEW_PROMPTED = "review_prompted"
-        const val DATA_STORE_STARTUP_PAGE = "startup_page"
-        const val DATA_STORE_LAST_SEEN_VERSION = "last_seen_version"
-        const val DATA_STORE_CACHED_CHANGELOG = "cached_changelog"
-        const val DATA_STORE_SEASONAL_THEMES_UNLOCKED = "seasonal_themes_unlocked"
-        /**
-         * Stores the weather-effect choice separately from the retired snowfall switch; legacy
-         * switch values are ignored.
-         */
-        const val DATA_STORE_SEASONAL_WEATHER_EFFECT = "seasonal_weather_effect"
-        const val DATA_STORE_LAST_HOLIDAY_GREETING = "seasonal_last_holiday_greeting"
-        const val DATA_STORE_HOLIDAY_THEME_SEASON = "seasonal_holiday_theme_season"
-        const val DATA_STORE_HOLIDAY_PREVIOUS_PALETTE_ID = "seasonal_holiday_previous_palette_id"
-        const val DATA_STORE_HOLIDAY_PREVIOUS_DYNAMIC_COLORS = "seasonal_holiday_previous_dynamic_colors"
-        // Unlike its neighbors this key has no "seasonal_" prefix; stored values depend on it.
-        const val DATA_STORE_HOLIDAY_PREVIOUS_THEME_MODE = "holiday_previous_theme_mode"
-    }
-}
+/** Source alias for older Kotlin data-layer imports. */
+@Deprecated("Import preference keys from the data layer.", ReplaceWith("DataStoreNamesConstants", "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants"))
+typealias DataStoreNamesConstants = com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants

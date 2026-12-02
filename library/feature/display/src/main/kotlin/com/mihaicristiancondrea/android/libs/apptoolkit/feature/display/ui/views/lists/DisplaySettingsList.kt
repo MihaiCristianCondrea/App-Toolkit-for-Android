@@ -29,7 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItemsIndexed
@@ -66,12 +66,12 @@ internal fun DisplaySettingsList(
 ) {
     val isSystemDarkTheme: Boolean = isSystemInDarkTheme()
     val isDarkThemeActive: Boolean = when (settings.themeMode) {
-        DataStoreNamesConstants.THEME_MODE_DARK -> true
-        DataStoreNamesConstants.THEME_MODE_LIGHT -> false
+        ThemeMode.DARK -> true
+        ThemeMode.LIGHT -> false
         else -> isSystemDarkTheme
     }
     val themeSummary: String = when (settings.themeMode) {
-        DataStoreNamesConstants.THEME_MODE_DARK, DataStoreNamesConstants.THEME_MODE_LIGHT -> stringResource(
+        ThemeMode.DARK, ThemeMode.LIGHT -> stringResource(
             id = R.string.will_never_turn_on_automatically,
         )
 

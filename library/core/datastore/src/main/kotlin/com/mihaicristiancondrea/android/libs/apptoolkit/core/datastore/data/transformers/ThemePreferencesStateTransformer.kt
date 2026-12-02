@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -36,7 +36,7 @@ import kotlinx.coroutines.flow.map
  * write that changes several values, such as a palette choice, arrives as one state.
  */
 internal fun ThemePreferencesDataSource.themePreferencesState(
-    themeModeDefault: String = DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+    themeModeDefault: String = ThemeMode.FOLLOW_SYSTEM,
     staticPaletteIdDefault: String = StaticPaletteIds.DEFAULT,
 ): Flow<ThemePreferencesState> = storedPreferences.map { stored ->
     stored.copy(

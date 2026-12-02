@@ -23,6 +23,8 @@
 - Rain has tapered, lit streaks, depth-dependent gusts and shorter, directional splashes.
   The effect uses batched AGSL on Android 13 and later with a Canvas fallback. Rain and snow
   respond to the system's animation setting while the screen is open.
+- Theme selection uses `ThemeMode` values in UI and state holders. The DataStore constants now live
+  in `core.common.data.constants`, with a deprecated alias for the old Kotlin import.
 - The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 

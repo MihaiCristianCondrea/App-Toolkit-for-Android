@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 
 /**
  * Stored theme preferences exposed to the UI layer.
@@ -26,14 +25,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.consta
  * Defaults match the Toolkit's first-launch appearance: follow the system theme, dynamic colors
  * enabled, pure-black AMOLED mode off, dynamic palette variant `0`, and [StaticPaletteIds.DEFAULT].
  *
- * @property themeMode Selected theme mode key from [DataStoreNamesConstants].
+ * @property themeMode Selected mode from [ThemeMode].
  * @property dynamicColors Whether dynamic wallpaper colors are enabled when supported.
  * @property amoledMode Whether pure-black dark surfaces are enabled.
  * @property dynamicPaletteVariant Clamped index of the active dynamic palette variant.
  * @property staticPaletteId Identifier of the selected static color palette from [StaticPaletteIds].
  */
 data class ThemePreferencesState(
-    val themeMode: String = DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+    val themeMode: String = ThemeMode.FOLLOW_SYSTEM,
     val dynamicColors: Boolean = true,
     val amoledMode: Boolean = false,
     val dynamicPaletteVariant: Int = 0,

@@ -20,14 +20,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 @Preview(showBackground = true)
 @Composable
 private fun ThemeModePickerPreview() {
     MaterialTheme {
         ThemeModePicker(
-            selectedMode = DataStoreNamesConstants.THEME_MODE_DARK,
+            selectedMode = ThemeMode.DARK,
             onSelected = {},
         )
     }

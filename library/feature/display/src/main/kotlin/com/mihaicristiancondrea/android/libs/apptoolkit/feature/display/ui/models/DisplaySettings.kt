@@ -22,7 +22,7 @@ import androidx.compose.runtime.Immutable
 /**
  * The stored display preferences the display settings screen shows.
  *
- * @property themeMode One of the `DataStoreNamesConstants.THEME_MODE_*` keys.
+ * @property themeMode One of the `ThemeMode` values.
  * @property language The stored language tag, empty when the app follows the system.
  * @property startupRoute The route the app opens on, empty while none was chosen.
  */

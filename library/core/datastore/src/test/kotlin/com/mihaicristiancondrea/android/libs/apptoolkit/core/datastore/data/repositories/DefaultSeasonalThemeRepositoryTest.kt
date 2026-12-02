@@ -27,7 +27,8 @@ import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultSeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
@@ -138,23 +139,23 @@ class DefaultSeasonalThemeRepositoryTest {
 
         assertEquals(HolidaySeason.HALLOWEEN, repository.state.first().holidayThemeInUse)
         assertEquals(StaticPaletteIds.HALLOWEEN, theme.staticPaletteId.first())
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, theme.themeMode.first())
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, theme.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
     }
 
     @Test
     fun `halloween restores the prior mode unless the user changes it`() = runTest {
-        theme.saveThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT)
+        theme.saveThemeMode(ThemeMode.LIGHT)
         repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, true)
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, theme.themeMode.first())
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_LIGHT, theme.themeMode.first())
+        assertEquals(ThemeMode.LIGHT, theme.themeMode.first())
 
         repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, true)
-        theme.saveThemeMode(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM)
+        theme.saveThemeMode(ThemeMode.FOLLOW_SYSTEM)
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, theme.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
     }
 
     @Test

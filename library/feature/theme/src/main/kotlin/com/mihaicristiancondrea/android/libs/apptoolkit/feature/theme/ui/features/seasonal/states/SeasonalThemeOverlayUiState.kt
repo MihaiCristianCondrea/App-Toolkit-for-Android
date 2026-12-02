@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.featur
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * What the app-wide seasonal overlay draws.
@@ -35,5 +35,5 @@ data class SeasonalThemeOverlayUiState(
     val showSnowfall: Boolean = false,
     val showRain: Boolean = false,
     val greeting: HolidaySeason? = null,
-    val themeMode: String = DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+    val themeMode: String = ThemeMode.FOLLOW_SYSTEM,
 )

@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -78,7 +78,7 @@ class FakeThemePreferencesRepository(
 
     companion object {
         val DefaultPreferences: ThemePreferencesState = ThemePreferencesState(
-            themeMode = DataStoreNamesConstants.THEME_MODE_DARK,
+            themeMode = ThemeMode.DARK,
             dynamicColors = true,
             amoledMode = false,
             dynamicPaletteVariant = 2,

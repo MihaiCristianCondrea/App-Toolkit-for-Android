@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -34,11 +34,11 @@ class ThemePreferencesDataSourceTest {
     fun `theme mode defaults to follow system and persists new selection`() = runTest {
         val source = source()
 
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, source.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, source.themeMode.first())
 
-        source.saveThemeMode(DataStoreNamesConstants.THEME_MODE_DARK)
+        source.saveThemeMode(ThemeMode.DARK)
 
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, source.themeMode.first())
+        assertEquals(ThemeMode.DARK, source.themeMode.first())
     }
 
     @Test
