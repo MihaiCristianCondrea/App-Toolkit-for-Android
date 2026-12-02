@@ -15,12 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.ThemePaletteProvider
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -33,7 +33,7 @@ class SelectionBadgeColorTest {
             listOf("light" to palette.lightColorScheme, "dark" to palette.darkColorScheme)
                 .mapNotNull { (mode, scheme) ->
                     val primary = scheme.toSwatchColors().primary
-                    val ratio = contrast(selectionBadgeColor(primary), primary)
+                    val ratio = contrast(primary.toSelectionBadgeColor(), primary)
                     if (ratio < NON_TEXT_CONTRAST) "$id $mode ${"%.2f".format(ratio)}" else null
                 }
         }
@@ -44,7 +44,7 @@ class SelectionBadgeColorTest {
     @Test
     fun `the check stands out on the extremes`() {
         listOf(Color.Black, Color.White, Color(0xFF808080), Color(0xFF3DDC84)).forEach { primary ->
-            val ratio = contrast(selectionBadgeColor(primary), primary)
+            val ratio = contrast(primary.toSelectionBadgeColor(), primary)
             assertTrue(ratio >= NON_TEXT_CONTRAST, "$primary: $ratio")
         }
     }

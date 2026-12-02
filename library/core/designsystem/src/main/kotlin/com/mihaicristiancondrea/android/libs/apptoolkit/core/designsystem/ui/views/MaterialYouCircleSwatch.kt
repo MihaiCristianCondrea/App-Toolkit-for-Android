@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.selectionBadgeColor
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSelectionBadgeColor
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 
 /**
@@ -91,7 +91,7 @@ fun MaterialYouCircleSwatch(
         },
         contentAlignment = Alignment.Center,
     ) {
-        val badgeColor: Color = remember(primary) { selectionBadgeColor(primary) }
+        val badgeColor: Color = remember(primary) { primary.toSelectionBadgeColor() }
         Box(
             modifier = Modifier
                 .fillMaxSize(indicatorFraction)

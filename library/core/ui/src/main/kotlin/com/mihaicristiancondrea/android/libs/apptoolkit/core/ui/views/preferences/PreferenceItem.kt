@@ -23,18 +23,17 @@ import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemColors
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.ListItemShapes
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.inheritedContentColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logGa4Event
@@ -61,7 +60,7 @@ fun PreferenceItem(
     shapes: ListItemShapes = ListItemDefaults.shapes(
         shape = MaterialTheme.shapes.large,
     ),
-    colors: ListItemColors = inheritedContentColors(),
+    colors: ListItemColors = ListItemDefaults.inheritedContentColors(),
     onClick: (() -> Unit)? = {},
     ga4Event: Ga4EventData? = null,
     ga4EventProvider: (() -> Ga4EventData?)? = null,
@@ -137,7 +136,7 @@ fun PreferenceItem(
     shapes: ListItemShapes = ListItemDefaults.shapes(
         shape = MaterialTheme.shapes.large,
     ),
-    colors: ListItemColors = inheritedContentColors(),
+    colors: ListItemColors = ListItemDefaults.inheritedContentColors(),
     onClick: (() -> Unit)? = {},
     ga4Event: Ga4EventData? = null,
     ga4EventProvider: (() -> Ga4EventData?)? = null,
@@ -156,19 +155,5 @@ fun PreferenceItem(
         onClick = onClick,
         ga4Event = ga4Event,
         ga4EventProvider = ga4EventProvider,
-    )
-}
-
-/** Transparent row colors that follow the parent's [LocalContentColor], as a plain row did. */
-@Composable
-private fun inheritedContentColors(): ListItemColors {
-    val contentColor = LocalContentColor.current
-    return ListItemDefaults.colors(
-        containerColor = Color.Transparent,
-        contentColor = contentColor,
-        leadingContentColor = contentColor,
-        trailingContentColor = contentColor,
-        supportingContentColor = contentColor,
-        disabledContainerColor = Color.Transparent,
     )
 }

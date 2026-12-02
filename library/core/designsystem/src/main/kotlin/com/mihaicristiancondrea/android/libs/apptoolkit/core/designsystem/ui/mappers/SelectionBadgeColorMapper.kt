@@ -15,20 +15,21 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SelectionBadgeConstants.DEEP_FRACTION
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SelectionBadgeConstants.PALE_FRACTION
 
 /**
- * The disc behind the selection check: [primary] taken most of the way to black or to white,
- * whichever contrasts more with it, so the check drawn in [primary] on top always shows.
+ * Maps a swatch color to a light or dark badge color that contrasts with its check mark.
  */
-internal fun selectionBadgeColor(primary: Color): Color {
-    val deep = lerp(primary, Color.Black, BADGE_DEEP_FRACTION)
-    val pale = lerp(primary, Color.White, BADGE_PALE_FRACTION)
-    return if (contrast(deep, primary) >= contrast(pale, primary)) deep else pale
+internal fun Color.toSelectionBadgeColor(): Color {
+    val deep = lerp(this, Color.Black, DEEP_FRACTION)
+    val pale = lerp(this, Color.White, PALE_FRACTION)
+    return if (contrast(deep, this) >= contrast(pale, this)) deep else pale
 }
 
 private fun contrast(first: Color, second: Color): Float {
@@ -36,6 +37,3 @@ private fun contrast(first: Color, second: Color): Float {
     val darker = minOf(first.luminance(), second.luminance())
     return (lighter + 0.05f) / (darker + 0.05f)
 }
-
-private const val BADGE_DEEP_FRACTION: Float = 0.72f
-private const val BADGE_PALE_FRACTION: Float = 0.8f
