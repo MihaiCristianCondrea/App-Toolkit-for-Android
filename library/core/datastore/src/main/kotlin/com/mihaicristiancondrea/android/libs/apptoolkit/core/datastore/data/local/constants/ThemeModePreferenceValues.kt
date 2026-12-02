@@ -15,8 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants
 
-/** Source alias for older Kotlin data-layer imports. */
-@Deprecated("Import preference keys from the data layer.", ReplaceWith("DataStoreNamesConstants", "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants"))
-typealias DataStoreNamesConstants = com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
+/** String values already stored in the theme preference and holiday snapshots. */
+internal object ThemeModePreferenceValues {
+    const val FOLLOW_SYSTEM: String = "follow_system"
+    const val LIGHT: String = "light_mode"
+    const val DARK: String = "dark_mode"
+}

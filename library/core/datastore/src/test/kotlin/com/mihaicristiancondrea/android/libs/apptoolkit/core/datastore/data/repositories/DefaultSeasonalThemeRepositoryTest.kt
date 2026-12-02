@@ -23,12 +23,13 @@ import androidx.datastore.preferences.core.Preferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import kotlinx.coroutines.flow.flow
 import kotlin.test.assertFailsWith
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultSeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
@@ -155,6 +156,19 @@ class DefaultSeasonalThemeRepositoryTest {
         repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, true)
         theme.saveThemeMode(ThemeMode.FOLLOW_SYSTEM)
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
+    }
+
+    @Test
+    fun `halloween restores an unrecognized mode without rewriting it as follow system`() = runTest {
+        val key = stringPreferencesKey(name = "theme_mode")
+        preferences.edit { it[key] = "future_mode" }
+
+        repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, useHolidayTheme = true)
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
+        repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
+
+        assertEquals("future_mode", preferences.data.first()[key])
         assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
     }
 

@@ -17,10 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
-
 /**
- * Persisted preference identifiers and stored theme-mode values. Keep these values stable to
+ * DataStore filenames and preference keys. Keep these names stable to
  * preserve existing user settings.
  */
 open class DataStoreNamesConstants {
@@ -28,12 +26,6 @@ open class DataStoreNamesConstants {
         const val DATA_STORE_SETTINGS = "settings"
         const val DATA_STORE_STARTUP = "startup"
         const val DATA_STORE_THEME_MODE = "theme_mode"
-        @Deprecated("Use ThemeMode.FOLLOW_SYSTEM.", ReplaceWith("ThemeMode.FOLLOW_SYSTEM", "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode"))
-        const val THEME_MODE_FOLLOW_SYSTEM = ThemeMode.FOLLOW_SYSTEM
-        @Deprecated("Use ThemeMode.DARK.", ReplaceWith("ThemeMode.DARK", "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode"))
-        const val THEME_MODE_DARK = ThemeMode.DARK
-        @Deprecated("Use ThemeMode.LIGHT.", ReplaceWith("ThemeMode.LIGHT", "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode"))
-        const val THEME_MODE_LIGHT = ThemeMode.LIGHT
         const val DATA_STORE_AMOLED_MODE = "amoled_mode"
         const val DATA_STORE_DYNAMIC_PALETTE_VARIANT = "data_store_dynamic_palette_variant"
         const val DATA_STORE_STATIC_PALETTE_ID = "data_store_static_palette_id"

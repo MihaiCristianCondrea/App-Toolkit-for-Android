@@ -68,7 +68,3 @@ val dataStoreModule: Module
             DefaultSeasonalThemeRepository(seasonal = get())
         }
     }
-
-/** Creates a fresh Koin module through [dataStoreModule]. */
-@Deprecated(message = "Use the dataStoreModule property.", replaceWith = ReplaceWith(expression = "dataStoreModule"))
-fun dataStoreModule(): Module = dataStoreModule

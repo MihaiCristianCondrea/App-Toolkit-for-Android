@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories.InAppUpdateRepository
 import org.junit.jupiter.api.Test
-import org.koin.core.module.Module
 import org.koin.dsl.koinApplication
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
@@ -27,20 +26,10 @@ import kotlin.test.assertSame
 class UpdateModuleTest {
     @Test
     fun `module property isolates repositories per host graph`() {
-        assertIsolatedGraphs { updateModule }
-    }
-
-    @Suppress("DEPRECATION")
-    @Test
-    fun `legacy module function isolates repositories per host graph`() {
-        assertIsolatedGraphs { updateModule() }
-    }
-
-    private fun assertIsolatedGraphs(createModule: () -> Module) {
-        val first = koinApplication { modules(createModule()) }
+        val first = koinApplication { modules(updateModule) }
         try {
             val repository = first.koin.get<InAppUpdateRepository>()
-            val second = koinApplication { modules(createModule()) }
+            val second = koinApplication { modules(updateModule) }
             try {
                 assertNotSame(repository, second.koin.get<InAppUpdateRepository>())
             } finally {

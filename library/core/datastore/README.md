@@ -47,7 +47,9 @@ instance from the graph using `get(qualifier = named(DataStoreQualifiers.SETTING
   diagnostics feature already depends on; integration code cannot depend on the feature.
 - A preference stays here only when more than one module reads it. One owner keeps its source,
   with its keys, in its own `data/local`.
-- Repositories expose application data to UI. UI must not read sources directly.
+- Repositories expose application data to UI. `ThemePreferencesRepository` exposes the
+  `ThemeMode` enum and `ThemePreferencesState`. The theme data source translates between the
+  enum and stored strings. UI collects the repository's state.
 - `SeasonalThemeRepository` owns holiday palette application and restoration across the shared
   theme and seasonal preferences. Its source atomically reads and updates appearance and snapshot
   keys with `updateHolidayTheme`, so a concurrent user choice survives restoration.

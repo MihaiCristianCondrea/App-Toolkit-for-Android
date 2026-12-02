@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemePreferencesState
 import io.mockk.coVerify
 import io.mockk.coVerifyOrder
 import io.mockk.every

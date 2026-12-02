@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.ThemeModePicker
@@ -76,8 +77,8 @@ internal fun ThemeOnboardingPageTabContent(
     modifier: Modifier = Modifier,
 ) {
     val scrollState = rememberScrollState()
-    val themeMode: String = state.preferences.themeMode
-    val amoledAllowed: Boolean = isAmoledAllowed(themeModeKey = themeMode)
+    val themeMode: ThemeMode = state.preferences.themeMode
+    val amoledAllowed: Boolean = isAmoledAllowed(themeMode = themeMode)
 
     Column(
         modifier = modifier

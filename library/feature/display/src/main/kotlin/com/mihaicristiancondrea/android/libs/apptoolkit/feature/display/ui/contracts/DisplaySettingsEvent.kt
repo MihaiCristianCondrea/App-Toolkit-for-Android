@@ -17,13 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+
 /** What the display settings screen asks its ViewModel to do. */
 sealed interface DisplaySettingsEvent {
     /** Follows the stored preferences, on start and on retry. */
     data object Load : DisplaySettingsEvent
 
     /** Stores the selected theme mode key. */
-    data class ThemeModeChanged(val mode: String) : DisplaySettingsEvent
+    data class ThemeModeChanged(val mode: ThemeMode) : DisplaySettingsEvent
 
     /** Updates whether Material You dynamic colors are enabled. */
     data class DynamicColorsChanged(val enabled: Boolean) : DisplaySettingsEvent

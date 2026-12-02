@@ -59,7 +59,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
         if ("data" !in packageSegments && ("ui" in packageSegments || "domain" in packageSegments)) {
             for (directive in file.importDirectives) {
                 val segments = directive.importedFqName?.pathSegments() ?: continue
-                if (segments.any { it.asString() == "DataStoreNamesConstants" }) {
+                if (segments.any { it.asString() in PREFERENCE_STORAGE_NAMES }) {
                     add("$relativePath:${lineNumber(file, directive.textOffset)} keep DataStore preference keys in the data layer")
                 }
             }
@@ -139,6 +139,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
     }
 
     private companion object {
+        val PREFERENCE_STORAGE_NAMES = setOf("DataStoreNamesConstants", "ThemeModePreferenceValues")
         const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
         val ENTRY_POINT_SUFFIXES = listOf("Screen", "Dialog", "Sheet")
         val PREVIEW_NAMES = setOf(

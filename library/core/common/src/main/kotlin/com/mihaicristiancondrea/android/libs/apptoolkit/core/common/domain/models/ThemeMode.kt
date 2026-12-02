@@ -15,11 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models
 
-/** Theme selections accepted by the Toolkit. The string values also round-trip through preferences. */
-object ThemeMode {
-    const val FOLLOW_SYSTEM: String = "follow_system"
-    const val LIGHT: String = "light_mode"
-    const val DARK: String = "dark_mode"
+/** The appearance selection exposed by the theme repository. */
+enum class ThemeMode {
+    FOLLOW_SYSTEM,
+    LIGHT,
+    DARK,
 }

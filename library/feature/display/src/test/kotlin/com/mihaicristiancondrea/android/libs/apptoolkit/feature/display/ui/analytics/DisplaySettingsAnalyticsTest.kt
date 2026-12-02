@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
 import org.junit.jupiter.api.Test
@@ -88,7 +89,7 @@ class DisplaySettingsAnalyticsTest {
 
     @Test
     fun `displayThemeModeEvent formats theme switch event`() {
-        val event = displayThemeModeEvent(mode = "dark")
+        val event = displayThemeModeEvent(mode = ThemeMode.DARK)
 
         assertEquals(expected = SettingsAnalytics.Events.THEME_SWITCH, actual = event.name)
         assertEquals(
@@ -96,7 +97,7 @@ class DisplaySettingsAnalyticsTest {
             actual = event.params[SettingsAnalytics.Params.SCREEN],
         )
         assertEquals(
-            expected = AnalyticsValue.Str(value = "dark"),
+            expected = AnalyticsValue.Str(value = "dark_mode"),
             actual = event.params[SettingsAnalytics.Params.THEME_MODE],
         )
     }

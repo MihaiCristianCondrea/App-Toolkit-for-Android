@@ -27,7 +27,3 @@ val updateModule: Module
     get() = module {
         single<InAppUpdateRepository> { DefaultInAppUpdateRepository() }
     }
-
-/** Creates a fresh Koin module through [updateModule]. */
-@Deprecated(message = "Use the updateModule property.", replaceWith = ReplaceWith(expression = "updateModule"))
-fun updateModule(): Module = updateModule

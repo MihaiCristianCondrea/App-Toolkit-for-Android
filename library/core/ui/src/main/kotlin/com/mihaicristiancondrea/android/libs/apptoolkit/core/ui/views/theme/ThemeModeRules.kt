@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 
 /**
  * Returns whether the AMOLED toggle should be enabled for the selected theme mode.
@@ -25,6 +25,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
  * AMOLED is only applicable to dark or follow-system themes. When the user selects the light
  * theme, the AMOLED toggle is disabled to prevent unsupported combinations.
  */
-fun isAmoledAllowed(themeModeKey: String): Boolean {
-    return themeModeKey != ThemeMode.LIGHT
+fun isAmoledAllowed(themeMode: ThemeMode): Boolean {
+    return themeMode != ThemeMode.LIGHT
 }

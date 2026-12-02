@@ -17,13 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.contracts
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+
 /**
  * What the user can ask the onboarding theme page's ViewModel to do. Each event saves one theme
  * setting.
  */
 sealed interface OnboardingThemeEvent {
     /** Selects the app theme mode (follow system, light, or dark). */
-    data class SelectThemeMode(val mode: String) : OnboardingThemeEvent
+    data class SelectThemeMode(val mode: ThemeMode) : OnboardingThemeEvent
 
     /** Enables or disables pure-black AMOLED dark surfaces. */
     data class SetAmoledMode(val enabled: Boolean) : OnboardingThemeEvent

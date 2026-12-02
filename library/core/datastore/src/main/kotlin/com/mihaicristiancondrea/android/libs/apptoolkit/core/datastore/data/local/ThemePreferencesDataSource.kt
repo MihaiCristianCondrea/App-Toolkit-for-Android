@@ -17,7 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemePreferencesState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -26,8 +27,8 @@ import kotlinx.coroutines.flow.combine
  */
 interface ThemePreferencesDataSource {
 
-    /** Emits the stored theme mode, defaulting to "follow system". */
-    val themeMode: Flow<String>
+    /** Emits the decoded theme selection, defaulting to [ThemeMode.FOLLOW_SYSTEM]. */
+    val themeMode: Flow<ThemeMode>
 
     val amoledMode: Flow<Boolean>
 
@@ -64,7 +65,7 @@ interface ThemePreferencesDataSource {
             )
         }
 
-    suspend fun saveThemeMode(mode: String)
+    suspend fun saveThemeMode(mode: ThemeMode)
 
     suspend fun saveAmoledMode(isChecked: Boolean)
 

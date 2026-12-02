@@ -37,7 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsAction
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.drawables.rememberPaletteImageVector
@@ -117,7 +117,7 @@ internal fun ThemeSettingsList(
                     .fillMaxWidth()
                     .padding(horizontal = MaterialTheme.spacing.extraLargeCompact),
                 title = stringResource(id = R.string.amoled_mode),
-                enabled = isAmoledAllowed(preferences.themeMode),
+                enabled = isAmoledAllowed(themeMode = preferences.themeMode),
                 switchState = rememberUpdatedState(preferences.amoledMode),
                 onSwitchToggled = { enabled -> onAction(ThemeSettingsAction.SetAmoledMode(enabled = enabled)) },
                 checkIcon = Icons.Filled.Contrast,

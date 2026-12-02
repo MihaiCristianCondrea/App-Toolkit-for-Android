@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+
 /** Interactions from the theme settings page. */
 internal sealed interface ThemeSettingsAction {
     /** Reloads the preferences after a failed read. */
@@ -32,7 +34,7 @@ internal sealed interface ThemeSettingsAction {
     data class SelectStaticPalette(val id: String, val seasonal: Boolean) : ThemeSettingsAction
 
     /** A theme [mode] card was picked. */
-    data class SelectThemeMode(val mode: String) : ThemeSettingsAction
+    data class SelectThemeMode(val mode: ThemeMode) : ThemeSettingsAction
 
     /** The AMOLED switch was toggled. */
     data class SetAmoledMode(val enabled: Boolean) : ThemeSettingsAction

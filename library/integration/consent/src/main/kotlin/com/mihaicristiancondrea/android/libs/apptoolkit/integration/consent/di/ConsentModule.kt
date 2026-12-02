@@ -60,7 +60,3 @@ val consentModule: Module
             )
         } onClose { repository -> (repository as? Closeable)?.close() }
     }
-
-/** Creates a fresh Koin module through [consentModule]. */
-@Deprecated(message = "Use the consentModule property.", replaceWith = ReplaceWith(expression = "consentModule"))
-fun consentModule(): Module = consentModule

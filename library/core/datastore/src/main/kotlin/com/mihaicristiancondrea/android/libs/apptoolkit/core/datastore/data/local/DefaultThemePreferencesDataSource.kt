@@ -24,12 +24,14 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toThemeMode
 import kotlinx.coroutines.flow.Flow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
 import kotlinx.coroutines.flow.catch
@@ -57,7 +59,7 @@ class DefaultThemePreferencesDataSource(
         intPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_DYNAMIC_PALETTE_VARIANT)
     private val staticPaletteIdKey = ThemePreferenceKeys.staticPaletteId
 
-    override val themeMode: Flow<String> =
+    override val themeMode: Flow<ThemeMode> =
         preferencesFlow.map { preferences: Preferences -> preferences.themeMode() }.distinctUntilChanged()
 
     override val amoledMode: Flow<Boolean> =
@@ -85,8 +87,7 @@ class DefaultThemePreferencesDataSource(
             )
         }.distinctUntilChanged()
 
-    private fun Preferences.themeMode(): String =
-        this[themeModeKey] ?: ThemeMode.FOLLOW_SYSTEM
+    private fun Preferences.themeMode(): ThemeMode = this[themeModeKey].toThemeMode()
 
     private fun Preferences.amoledMode(): Boolean = this[amoledModeKey] == true
 
@@ -98,9 +99,9 @@ class DefaultThemePreferencesDataSource(
     private fun Preferences.staticPaletteId(): String =
         StaticPaletteIds.sanitize(this[staticPaletteIdKey] ?: StaticPaletteIds.DEFAULT)
 
-    override suspend fun saveThemeMode(mode: String) {
+    override suspend fun saveThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[themeModeKey] = mode
+            preferences[themeModeKey] = mode.toPreferenceValue()
         }
     }
 

@@ -165,13 +165,14 @@ class KotlinDeclarationPlacementTest {
         val source = """
             package toolkit.feature.demo.ui
             import toolkit.core.common.data.constants.DataStoreNamesConstants as Keys
-            import toolkit.core.common.data.models.ThemeMode
+            import toolkit.core.datastore.data.local.constants.ThemeModePreferenceValues.DARK
+            import toolkit.core.common.domain.models.ThemeMode
             val selected = ThemeMode.FOLLOW_SYSTEM
         """.trimIndent()
 
         val path = "feature/demo/src/main/Demo.kt"
-        assertEquals(1, check(path, source).size)
-        assertEquals(1, check(path, source.replace(".ui", ".domain")).size)
+        assertEquals(2, check(path, source).size)
+        assertEquals(2, check(path, source.replace(".ui", ".domain")).size)
         assertTrue(check(path, source.replace(".ui", ".ui.data.local")).isEmpty())
     }
 

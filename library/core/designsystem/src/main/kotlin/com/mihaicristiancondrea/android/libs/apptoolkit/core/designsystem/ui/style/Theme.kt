@@ -37,7 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.findActivity
@@ -93,10 +93,10 @@ private fun resolveColorScheme(
  * picked Light gets light.
  */
 @Composable
-fun isAppInDarkTheme(themeMode: String): Boolean = when (themeMode) {
+fun isAppInDarkTheme(themeMode: ThemeMode): Boolean = when (themeMode) {
     ThemeMode.DARK -> true
     ThemeMode.LIGHT -> false
-    else -> isSystemInDarkTheme()
+    ThemeMode.FOLLOW_SYSTEM -> isSystemInDarkTheme()
 }
 
 /**

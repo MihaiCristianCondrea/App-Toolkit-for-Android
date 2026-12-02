@@ -17,9 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+
 /** The weather overlay and theme mode selected by the current preferences. */
 internal data class SeasonalWeather(
     val showSnowfall: Boolean,
     val showRain: Boolean,
-    val themeMode: String,
+    val themeMode: ThemeMode,
 )
