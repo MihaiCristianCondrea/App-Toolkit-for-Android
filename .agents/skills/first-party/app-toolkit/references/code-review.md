@@ -18,6 +18,8 @@ feature's behavior.
 - Check eligible Kotlin call sites against the named-argument rules in `traceable-code`.
 - Scan first-party code and configuration for `TODO` and `FIXME` comments. Check whether each
   comment still applies and report any open work with its file location.
+  From the project root, run `python3 .agents/skills/first-party/layered-tree-review/scripts/review_markers.py .`
+  for Kotlin comments, then review the matching lines in context.
 - Apply `writing-style` to new and inherited documentation. Review public KDoc coverage and
   meaningful internal operations, then check the owning README and Mermaid diagram against the
   implementation. Resolve stale identifiers and links. Use the project's Dokka checks where

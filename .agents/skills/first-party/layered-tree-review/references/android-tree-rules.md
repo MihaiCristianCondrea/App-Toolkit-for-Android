@@ -268,6 +268,12 @@ genuinely shared layer constants by concern in the owning layer's `constants/` p
 `utils/constants/` for layer-neutral values shared across layers. Preserve the owner and
 dependency direction when multiple layers need the same value.
 
+Put DataStore filenames and preference keys in `data/constants/` or beside the owning data
+source. UI and domain code use semantic values and repository contracts. App Toolkit checks
+`DataStoreNamesConstants` imports in UI and domain packages. Shared blend fractions or other
+algorithm inputs belong in their owning layer's constants. A color-to-color transformation
+belongs in a mapper. A reducer takes previous state and an action and returns new state.
+
 Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/`
 or their shared contract, navigation keys in navigation, persisted keys in `data/local/`, and
 public product IDs in their owning module. Do not move a stable identifier only to centralize it.
