@@ -25,8 +25,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 
 /** Logs [ga4Event] the moment the element takes focus, and not again until focus comes back. */
 @Composable

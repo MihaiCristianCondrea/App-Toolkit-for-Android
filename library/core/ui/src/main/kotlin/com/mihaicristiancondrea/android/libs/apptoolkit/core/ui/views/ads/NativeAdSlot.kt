@@ -27,6 +27,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalInspectionMode
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdSlotFailure
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdSlotState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.nativeAdPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
 import org.koin.compose.koinInject
 

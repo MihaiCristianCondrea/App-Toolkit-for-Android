@@ -38,8 +38,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 
 /**
  * A [FilterChip] with the toolkit's click feedback, bounce, and GA4 logging.

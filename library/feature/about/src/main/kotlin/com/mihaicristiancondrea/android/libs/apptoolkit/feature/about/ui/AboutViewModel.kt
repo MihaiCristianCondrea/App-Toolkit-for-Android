@@ -25,8 +25,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.AboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.ABOUT_SCREEN

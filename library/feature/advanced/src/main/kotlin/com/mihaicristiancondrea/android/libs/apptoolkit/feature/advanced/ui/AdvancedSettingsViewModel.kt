@@ -21,8 +21,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.Te
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.isRetryable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetryable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.data.repositories.CacheRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.ADVANCED_SETTINGS_SCREEN

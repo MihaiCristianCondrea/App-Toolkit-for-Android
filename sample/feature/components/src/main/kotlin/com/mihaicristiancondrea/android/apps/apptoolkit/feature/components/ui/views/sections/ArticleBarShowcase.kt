@@ -35,8 +35,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.vi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 
 /** Opens the article app bar demo, with and without the sample publisher's mark. */
 @Composable

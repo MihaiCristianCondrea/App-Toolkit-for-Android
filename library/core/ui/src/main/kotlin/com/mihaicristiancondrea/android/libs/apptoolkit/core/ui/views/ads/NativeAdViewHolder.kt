@@ -30,6 +30,21 @@ import androidx.core.view.isVisible
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_HORIZONTAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_TEXT_HORIZONTAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_VERTICAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ICON_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.LABEL_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MEDIA_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.NativeAdFontWeights
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.useAppFont
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdBadgeShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdCallToActionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
 
 /**
  * Strong references to the views a native ad binds to, so binding never needs `findViewById`.
@@ -80,7 +95,7 @@ class NativeAdViewHolder(
             headline.setTextSize(TypedValue.COMPLEX_UNIT_SP, size)
         }
         style.headlineBold?.let { bold ->
-            headline.useAppFont(weight = if (bold) FONT_WEIGHT_BOLD else FONT_WEIGHT_REGULAR)
+            headline.useAppFont(weight = if (bold) NativeAdFontWeights.BOLD else NativeAdFontWeights.REGULAR)
         }
 
         body?.let { bodyView ->

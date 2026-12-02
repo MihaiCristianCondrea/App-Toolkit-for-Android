@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GROUPED_GRID_AD_INDEX
 
 /** One cell of a planned row: the item it draws, and how its corners are cut. */
 @Immutable

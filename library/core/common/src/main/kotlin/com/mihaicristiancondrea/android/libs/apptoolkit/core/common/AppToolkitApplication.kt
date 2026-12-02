@@ -20,6 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.common
 import android.app.Activity
 import android.app.Application
 import android.os.Bundle
+import androidx.compose.ui.ComposeUiFlags
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.lifecycle.LifecycleObserver
 import androidx.multidex.MultiDexApplication
 import com.google.firebase.Firebase
@@ -74,6 +76,14 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
      */
     protected open val installsConsentSdkCrashGuard: Boolean = true
 
+    /**
+     * Whether [ComposeUiFlags.isMediaQueryIntegrationEnabled] is turned on at application startup
+     * so root Compose views provide `LocalUiMediaScope` for `mediaQuery` and `derivedMediaQuery`.
+     *
+     * Override with `false` to opt out before Compose initializes.
+     */
+    protected open val enablesMediaQueryIntegration: Boolean = true
+
     companion object {
         /**
          * Flag indicating whether the application finished its startup work.
@@ -94,7 +104,11 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
      * Start Koin before calling `super.onCreate()`. This class reads [billingRepository] and its
      * diagnostics reporter from Koin, and the startup coroutine launched here uses them at once.
      */
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate() {
+        if (enablesMediaQueryIntegration) {
+            ComposeUiFlags.isMediaQueryIntegrationEnabled = true
+        }
         super.onCreate()
         Firebase.initialize(context = this)
         installConsentSdkCrashGuard()

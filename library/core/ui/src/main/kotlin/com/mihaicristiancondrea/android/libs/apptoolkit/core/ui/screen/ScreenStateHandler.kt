@@ -27,8 +27,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.EntranceStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 
 /**
  * Draws [state], animating between its cases with the app's [ScreenStates].

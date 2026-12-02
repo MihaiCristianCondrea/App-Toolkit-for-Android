@@ -53,12 +53,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.views.RandomNumberTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.views.UnitConverterTool
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalAdsEnabled
 import androidx.compose.ui.graphics.Color
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test

@@ -25,10 +25,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdCallToActionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdBadgeShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdCallToActionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
 import kotlin.math.roundToInt
 
 /**

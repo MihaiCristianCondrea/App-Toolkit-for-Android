@@ -40,7 +40,10 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.AnalyticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first

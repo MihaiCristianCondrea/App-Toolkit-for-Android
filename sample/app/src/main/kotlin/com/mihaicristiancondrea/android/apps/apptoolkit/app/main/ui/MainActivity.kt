@@ -23,7 +23,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.github.GithubConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.ProvideTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.StartupScreen
 import android.os.Bundle
 import androidx.activity.compose.setContent

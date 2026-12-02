@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers
 
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.TextFieldValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownEdit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownEdit
 
 /** Places the caret and the selection a [MarkdownEdit] asks for on the text it produced. */
 internal fun MarkdownEdit.toTextFieldValue(): TextFieldValue = TextFieldValue(

@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads
 
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.staticCompositionLocalOf
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
@@ -48,8 +47,3 @@ fun interface NativeAdLoaderClient {
         }
     }
 }
-
-/**
- * The [NativeAdLoaderClient] used by every [NativeAdSlot] below this point in the composition.
- */
-val LocalNativeAdLoaderClient = staticCompositionLocalOf { NativeAdLoaderClient.Default }

@@ -23,6 +23,8 @@ import androidx.compose.runtime.setValue
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdSlotFailure
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdSlotState
 
 /**
  * One slot's ad and its request.

@@ -20,13 +20,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 import androidx.compose.animation.ContentTransform
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.LoadingScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.NoDataScreen
 
 /**
  * How an app draws loading, empty and failed content, and how one case replaces another. Every
- * [ScreenStateHandler] and [StateContent] follows the nearest [LocalScreenStates], so an app sets
+ * [ScreenStateHandler] and [StateContent] follows the nearest `LocalScreenStates`, so an app sets
  * its own once around its content and every screen follows; a single section passes its own
  * `onLoading`, `onEmpty` or `onError` instead.
  *
@@ -70,6 +69,3 @@ class ScreenStates(
     },
     val transition: ContentTransform? = null,
 )
-
-/** The [ScreenStates] screens draw with here. */
-val LocalScreenStates = staticCompositionLocalOf { ScreenStates() }

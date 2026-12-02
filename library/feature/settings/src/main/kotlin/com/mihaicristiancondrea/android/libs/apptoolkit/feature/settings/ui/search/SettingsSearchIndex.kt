@@ -29,8 +29,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.constants.SettingsLogTags
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellGraph
 import org.koin.compose.getKoin
 import java.text.Normalizer
 import java.util.Locale

@@ -24,12 +24,12 @@ import android.view.View
 import android.widget.ImageView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdBadgeShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.DefaultNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPalette
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertSame

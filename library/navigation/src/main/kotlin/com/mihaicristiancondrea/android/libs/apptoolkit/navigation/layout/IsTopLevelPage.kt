@@ -20,7 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 
 /**
  * Whether [key] is the page the navigation beside it opened, which stands in for a tab: the first

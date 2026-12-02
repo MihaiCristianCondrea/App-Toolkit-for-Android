@@ -70,7 +70,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toTextFi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormattingBar
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.rememberMarkdownVisualTransformation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.logFocusGain

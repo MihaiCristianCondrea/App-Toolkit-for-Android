@@ -25,6 +25,23 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Space
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.BAR_HORIZONTAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.BAR_ICON_SIZE_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.BAR_VERTICAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CARD_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.COMPACT_ICON_SIZE_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GRID_ICON_SIZE_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GRID_ROW_BODY_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GRID_ROW_LABEL_SPACING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ICON_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MEDIA_ASPECT_RATIO
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MEDIA_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.SMALL_SPACING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.SPACING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.centerHorizontally
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withTopMargin
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
 
 /**
  * Default implementation of [NativeAdViewFactory] providing the toolkit's standard presentations.

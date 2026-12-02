@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mapp
 
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.hasOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.primaryFormattedPrice
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption

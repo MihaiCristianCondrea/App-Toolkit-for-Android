@@ -20,14 +20,17 @@ it in the activity; this module has no chrome of its own.
 - The page and list-detail scenes and their strategies, in `scenes`.
 - `ScreenTransition`, `ShellTransitions`, the tab transitions and `CrossActivityBackMotion`, in
   `motion`.
-- `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo`, `rememberShellLayoutInfo` and
-  `LocalShellLayout`, in `layout`.
+- `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` and `rememberShellLayoutInfo`, in
+  `layout`.
 - `ShellCapabilities`, in `graph`: what the app's declared graph and layout policy can show.
-- The article app bar a screen declares, in `layout`: `ArticleTopBarHost`, `LocalArticleTopBarHost`,
-  `ScaffoldArticleTopBar`, the compact title and reading progress line every bar draws for it
-  (`ArticleTopBarTitle`, `ArticleReadingProgress`), and `readingProgress()` for `ScrollState` and
-  `LazyListState`. It is here, not in `:library:core:ui`, because the list-detail scene draws it
-  too.
+- The article app bar a screen declares, in `layout`: `ArticleTopBarHost`, `ScaffoldArticleTopBar`,
+  the compact title and reading progress line every bar draws for it (`ArticleTopBarTitle`,
+  `ArticleReadingProgress`), and `readingProgress()` for `ScrollState` and `LazyListState`. It is
+  here, not in `:library:core:ui`, because the list-detail scene draws it too.
+- Shared `CompositionLocal` contracts, in `compositions` (one file each): `LocalPageKey`,
+  `LocalShellGraph`, `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`,
+  `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`,
+  `LocalBesideNavigationTransitions`, `LocalShellLayout`, `LocalShellMotion`, and `LocalPaneRole`.
 - `AppToolkitNavKey`, one `@Serializable` key per Toolkit page: `SettingsScreen`, `HelpScreen`,
   `SupportScreen`, `AdsSettingsScreen`, `PermissionsScreen`, `LicensesScreen`, `AboutScreen`,
   `ThemeSettingsScreen`, `DisplaySettingsScreen`, `PrivacySettingsScreen`,
@@ -218,15 +221,17 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 - `ShellNavDisplay`, `ShellBackHandler`, `ShellHomeScreen`, the scenes and their strategies,
   `ScreenTransition`, `ShellTransitions`, `ShellMotion` with its tab and screen transitions, and
   `ShellLayoutPolicy`. `CrossActivityBackMotion`, `PageScene` and `PageSurface` are internal.
-- `LocalShellNavigator`, `LocalShellGraph` and `LocalPageKey` each have a declaration file in
-  `navigation`. The other composition locals include `LocalPaneRole`, `LocalShellSearch`, `LocalShellLayout`,
-  `LocalShellMotion` and `LocalBesideNavigation`, with `isTopLevelPage`. While the shared colour
-  beside the navigation follows scrolling, `BesideNavigation.scrollTint` is a `FrameScrollTint`,
-  and app bars join it with `FollowScrollWithFrameTint`, saying how far to tint as a `FrameTint`:
-  the one on top decides, pages above the tabs. `LocalBesideNavigationTransitions` and
-  `besideNavigationTitle()` let the title of the tab's bar and of the page standing in for it
-  grow or shrink into one another as one replaces the other in place. `ShellLayoutInfo`
-  carries the layout drawn now and the content width in force.
+- All 12 navigation `CompositionLocal`s live in `navigation.compositions` (one declaration file
+  each): `LocalShellNavigator`, `LocalShellGraph`, `LocalPageKey`, `LocalShellSearch`,
+  `LocalShellCapabilities`, `LocalPaneRole`, `LocalShellLayout`, `LocalShellMotion`,
+  `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`, and
+  `LocalBesideNavigationTransitions`. While the shared colour beside the navigation follows
+  scrolling, `BesideNavigation.scrollTint` is a `FrameScrollTint`, and app bars join it with
+  `FollowScrollWithFrameTint`, saying how far to tint as a `FrameTint`: the one on top decides,
+  pages above the tabs. `LocalBesideNavigationTransitions` and `besideNavigationTitle()` let the
+  title of the tab's bar and of the page standing in for it grow or shrink into one another as one
+  replaces the other in place. `ShellLayoutInfo` carries the layout drawn now and the content width
+  in force.
 - `ShellCapabilities`, `ShellCapabilities.of(graph, policy)` and `LocalShellCapabilities`, with
   `ShellLayoutPolicy.reachesBottomBar` and `reachesWideNavigation`. See
   [Capabilities](#capabilities).

@@ -28,7 +28,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.ProvideTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 
 /**

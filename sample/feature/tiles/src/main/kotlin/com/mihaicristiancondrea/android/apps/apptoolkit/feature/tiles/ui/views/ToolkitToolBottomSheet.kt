@@ -32,7 +32,7 @@ import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.LaunchedEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.toolOpenedEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.BellToolSheet
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R

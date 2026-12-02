@@ -28,7 +28,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalBouncyAnimationsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalBouncyAnimationsEnabled
 
 /** Applies the design system's optional press-scale feedback. */
 @Composable

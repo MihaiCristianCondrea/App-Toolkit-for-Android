@@ -28,6 +28,10 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalNativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
 
 /**
  * Renders [nativeAd] inside a programmatically built [NativeAdView].

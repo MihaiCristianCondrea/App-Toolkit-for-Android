@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads
 
 import android.content.Context
-import androidx.compose.runtime.staticCompositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
 
 /**
  * Interface for creating the view hierarchy for different native ad presentations.
@@ -28,8 +28,4 @@ import androidx.compose.runtime.staticCompositionLocalOf
  */
 interface NativeAdViewFactory {
     fun createViewHolder(context: Context, presentation: NativeAdPresentation): NativeAdViewHolder
-}
-
-val LocalNativeAdViewFactory = staticCompositionLocalOf<NativeAdViewFactory> {
-    DefaultNativeAdViewFactory()
 }

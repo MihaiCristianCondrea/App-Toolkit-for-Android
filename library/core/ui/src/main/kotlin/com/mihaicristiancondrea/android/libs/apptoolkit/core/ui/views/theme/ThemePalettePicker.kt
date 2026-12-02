@@ -66,6 +66,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.OTHER_PALETTE_PAGE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WALLPAPER_PALETTE_PAGE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.dedupeStaticPaletteIds
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.collections.immutable.ImmutableList
@@ -74,12 +77,6 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-
-/** The [ThemePalettePicker] page of the wallpaper color variants. */
-const val WALLPAPER_PALETTE_PAGE: Int = 0
-
-/** The [ThemePalettePicker] page of the static palettes. */
-const val OTHER_PALETTE_PAGE: Int = 1
 
 private const val DARK_SURFACE_LUMINANCE: Float = 0.5f
 

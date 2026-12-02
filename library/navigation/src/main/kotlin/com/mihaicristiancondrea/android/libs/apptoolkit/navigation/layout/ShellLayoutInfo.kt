@@ -19,11 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ContentWidth
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
 
@@ -77,9 +75,4 @@ fun rememberShellLayoutInfo(
         contentMaxWidth = if (limitContentWidth) policy.contentMaxWidth else Dp.Unspecified,
         allowsLargeTopBar = height >= policy.largeTopBarFrom,
     )
-}
-
-/** The layout the shell is drawing now. A bottom bar in a zero-size window outside `ShellHost`. */
-val LocalShellLayout = staticCompositionLocalOf {
-    ShellLayoutInfo(ShellLayoutMode.BottomBar, 0.dp, 0.dp, listDetail = false)
 }

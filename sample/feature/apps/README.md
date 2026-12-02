@@ -9,8 +9,9 @@ details, favorites and install state.
 
 - App interaction event names, parameters, schemas and builders in `ui/analytics`, and the reporting
   launcher in `ui/utils`.
-- App-card launching through the Toolkit's `InstalledAppsRepository` and `AppLauncher`; the sample
-  keeps its Play Store fallback when a package is absent or cannot be launched.
+- App-card launching through the Toolkit's `InstalledAppsRepository` and
+  `Context.openInstalledApp`; the sample keeps its Play Store fallback when a package is absent or
+  cannot be launched.
 - `DeveloperAppsRepository`, `FavoritesRepository` and their `Default` implementations.
   Installed-package queries use the Toolkit's `InstalledAppsRepository`.
 - `FavoritesPreferencesDataSource`, the favorited package names under the `favorite_apps` key of

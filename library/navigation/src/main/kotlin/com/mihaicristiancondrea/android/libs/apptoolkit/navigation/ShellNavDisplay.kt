@@ -66,9 +66,9 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler as SystemBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState as rememberSystemBackState
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ActivityMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.CrossActivityBackMotion
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.rememberDeviceCornerShape
 import kotlin.math.roundToInt
 

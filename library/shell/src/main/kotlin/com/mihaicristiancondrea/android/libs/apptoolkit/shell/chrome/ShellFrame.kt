@@ -37,7 +37,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
@@ -45,20 +44,18 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigationTransitions
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellLayout
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.BesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameScrollTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalBesideNavigationTransitions
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalShellLayout
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.compositions.LocalShellFrame
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.compositions.LocalShellSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
 import kotlinx.coroutines.flow.collectLatest
-
-/** The frame around the displays, for the chrome inside them; null outside `ShellHost`. */
-internal val LocalShellFrame = staticCompositionLocalOf<ShellFrameState?> { null }
 
 /**
  * Where the shell's displays are drawn. Beside a rail or a permanent drawer, the navigation is part

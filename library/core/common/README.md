@@ -12,6 +12,9 @@ Android utility abstractions shared across the toolkit.
 - `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
   `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
   Every lookup is main-safe; the repository owns the IO switch and keeps cancellation intact.
+  `Context.openInstalledApp` (in `utils/extensions/context`) launches another installed app using
+  the API 33+ token first, then the launcher intent, and returns `AppLaunchResult` (`Launched`,
+  `NotInstalled`, `Failed`) without showing UI itself.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
   manifest contract and its cached, main-safe platform implementation.
 - Analytics and billing value models, and the application-facing theme preference model.
@@ -166,5 +169,10 @@ represent the host's fixed build values, with no platform I/O. The Toolkit graph
 and `ManifestAdMobAppIdDataSource`. Reading the ID is now suspending so the source can own the IO
 switch. Hosts providing a replacement update their binding directly.
 
-`AppInfoHelper` is removed. Use `InstalledAppsRepository` for data queries and core UI's
-`AppLauncher` when launching with the Toolkit's failure feedback.
+`AppInfoHelper` and `core.ui.utils.AppLauncher` are removed. Use `InstalledAppsRepository` for
+data queries and `Context.openInstalledApp` (`utils.extensions.context`) to launch another app and
+handle `AppLaunchResult` in the caller.
+
+`AppToolkitApplication` sets `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in `onCreate()`
+so root Compose views provide `LocalUiMediaScope`. Hosts may opt out by overriding
+`enablesMediaQueryIntegration` with `false`.

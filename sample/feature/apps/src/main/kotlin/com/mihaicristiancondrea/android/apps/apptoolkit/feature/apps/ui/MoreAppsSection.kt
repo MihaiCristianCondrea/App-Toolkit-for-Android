@@ -54,7 +54,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
@@ -63,8 +62,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extens
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.utils.AppLauncher
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseState
@@ -113,11 +111,9 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
     val installedApps: InstalledAppsRepository = koinInject()
-    val dispatchers: DispatcherProvider = koinInject()
     val clipboard: ClipboardRepository = koinInject()
-    val launcher = remember(installedApps, dispatchers) { AppLauncher(installedApps, dispatchers) }
     // Opens an installed app, and falls back to its store page when it cannot be launched.
-    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(launcher, installedApps::isInstalled)
+    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
     val appActionLauncher = remember(context, clipboard, installedApps) { AndroidAppActionLauncher(context, clipboard, installedApps) }
     val selectedApp = state.selectedApp
     val detailsActionLauncher: AppActionLauncher = remember(appActionLauncher, telemetry, selectedApp) {

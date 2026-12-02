@@ -47,6 +47,9 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownEdit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.MarkdownFormattingTransformer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 
@@ -92,11 +95,11 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.Bold,
-                        MarkdownFormatting.toggleWrap(
+                        MarkdownFormattingTransformer.toggleWrap(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormatting.BOLD_MARKER,
+                            marker = MarkdownFormattingTransformer.BOLD_MARKER,
                         ),
                     )
                 },
@@ -108,11 +111,11 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.Italic,
-                        MarkdownFormatting.toggleWrap(
+                        MarkdownFormattingTransformer.toggleWrap(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormatting.ITALIC_MARKER,
+                            marker = MarkdownFormattingTransformer.ITALIC_MARKER,
                         ),
                     )
                 },
@@ -124,11 +127,11 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.Code,
-                        MarkdownFormatting.toggleWrap(
+                        MarkdownFormattingTransformer.toggleWrap(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormatting.INLINE_CODE_MARKER,
+                            marker = MarkdownFormattingTransformer.INLINE_CODE_MARKER,
                         ),
                     )
                 },
@@ -140,7 +143,7 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.CodeBlock,
-                        MarkdownFormatting.insertCodeBlock(
+                        MarkdownFormattingTransformer.insertCodeBlock(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
@@ -155,11 +158,11 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.BulletList,
-                        MarkdownFormatting.toggleLinePrefix(
+                        MarkdownFormattingTransformer.toggleLinePrefix(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            prefix = MarkdownFormatting.BULLET_PREFIX,
+                            prefix = MarkdownFormattingTransformer.BULLET_PREFIX,
                         ),
                     )
                 },
@@ -171,7 +174,7 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.NumberedList,
-                        MarkdownFormatting.toggleLinePrefix(
+                        MarkdownFormattingTransformer.toggleLinePrefix(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
@@ -188,11 +191,11 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.Quote,
-                        MarkdownFormatting.toggleLinePrefix(
+                        MarkdownFormattingTransformer.toggleLinePrefix(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            prefix = MarkdownFormatting.QUOTE_PREFIX,
+                            prefix = MarkdownFormattingTransformer.QUOTE_PREFIX,
                         ),
                     )
                 },
@@ -204,7 +207,7 @@ internal fun MarkdownFormattingBar(
                 onClick = {
                     onEdit(
                         MarkdownFormatAction.Link,
-                        MarkdownFormatting.insertLink(
+                        MarkdownFormattingTransformer.insertLink(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,

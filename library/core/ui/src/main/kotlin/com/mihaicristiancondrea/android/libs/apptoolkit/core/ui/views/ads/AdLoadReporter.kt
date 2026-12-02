@@ -21,6 +21,8 @@ import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CoreUiLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.exceptions.AdSlotLoadException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.exceptions.AdSlotNotRequestedException
 
 /**
  * The one place an ad that failed to load is written down.

@@ -26,23 +26,22 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.NativeAdFontWeights
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.useAppFont
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withTopMargin
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.DefaultNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.FONT_WEIGHT_MEDIUM
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.FONT_WEIGHT_SEMI_BOLD
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdViewFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdViewHolder
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.advertiserView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.bodyView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.callToActionView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.headlineView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.iconFrameView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.nativeAdRoot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.roundedDrawable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.sponsoredLabelView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.useAppFont
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.withTopMargin
 
 /**
  * The Quick Tools ad as the marketing kit draws it (`.qt-ad` in marketing/ui/src/kit/kit.css): a
@@ -82,7 +81,7 @@ private fun createQuickToolsAd(context: Context): NativeAdViewHolder {
         isAllCaps = false
         setPadding(0, 0, 0, 0)
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 16f)
-        useAppFont(weight = FONT_WEIGHT_SEMI_BOLD)
+        useAppFont(weight = NativeAdFontWeights.SEMI_BOLD)
         layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             .apply { marginStart = context.dp(8) }
     }
@@ -109,12 +108,12 @@ private fun createQuickToolsAd(context: Context): NativeAdViewHolder {
     }
     val headline = headlineView(context, maxLines = 2).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 18f)
-        useAppFont(weight = FONT_WEIGHT_SEMI_BOLD)
+        useAppFont(weight = NativeAdFontWeights.SEMI_BOLD)
     }
     val body = bodyView(context, maxLines = 2).withTopMargin(context.dp(2))
     val advertiser = advertiserView(context).withTopMargin(context.dp(4)).apply {
         setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-        useAppFont(weight = FONT_WEIGHT_MEDIUM)
+        useAppFont(weight = NativeAdFontWeights.MEDIUM)
     }
     texts.addView(headline)
     texts.addView(body)

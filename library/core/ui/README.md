@@ -7,8 +7,10 @@ page frame, state handling, analytics hooks, and shared components.
 
 ## Owns
 
-- `utils.AppLauncher`, which uses `InstalledAppsRepository` to look up launcher intents, then
-  launches on the main dispatcher and owns the failure Toast. Package lookup remains in core common.
+- Adaptive window queries in `effects/WindowMediaQueries` (`rememberWindowSizeClass`,
+  `rememberWindowWidthSizeClass`) built on Compose 1.13 `derivedMediaQuery`, backed by
+  `WindowSizeClassMappers` (`WindowSizeClass`, `Dp`, and `UiMediaScope` mappers in `mappers`) and
+  `AppWindowWidthSizeClass` (in `models/window`).
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`
   and `MessageHost`. `MessageToastHost` presents the same queue above modal sheets when a
@@ -17,20 +19,25 @@ page frame, state handling, analytics hooks, and shared components.
 - `ScreenActionHandler` gives content an action callback. The screen handles UI actions and sends
   ViewModel events through the supplied dispatcher. `rememberTapThreshold` saves a cumulative tap
   count and invokes a callback on each threshold multiple.
+- Shared `CompositionLocal` contracts, in `compositions`: `LocalTelemetry` (`ProvideTelemetry`,
+  `rememberTelemetry`), `LocalContentPadding`, `LocalPageSnackbarHostState`,
+  `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`, `LocalTopBarTint`, `LocalHideTopBarOnScroll`,
+  `LocalFabHost`, `LocalScreenStates`, `LocalScreenEntrance`, `LocalScreenOpening`,
+  `LocalEntranceCue`, `LocalEntranceReplay`, `LocalEntranceStyle`, `LocalInsideEntrance`,
+  `LocalNativeAdLoaderClient`, and `LocalNativeAdViewFactory`.
 - The shell's page frame, in `views/shell`: `PageScaffold`, `ShellTopAppBar` and
-  `rememberTopBarScrollBehavior`, the app bar's search field, `LocalContentPadding` and
-  `contentPadding`, `ContentWidthBox`, the pane placeholders, and the page's snackbar host
-  (`LocalPageSnackbarHostState`, `rememberPageSnackbarHostState`). See [Page frame](#page-frame).
+  `rememberTopBarScrollBehavior`, the app bar's search field, `contentPadding`, `ContentWidthBox`,
+  the pane placeholders, and `rememberPageSnackbarHostState`. See [Page frame](#page-frame).
 - The settings models, in `models/settings`: `SettingsConfig`, `SettingsCategory` and
   `SettingsPreference`, whose rows carry a `destination` key and an optional app `action`. They
   live here, not in the settings feature, so the features that describe settings (permissions, the
   app's provider) need no dependency on that feature.
-- Cross-feature contracts, such as `IssueReporterSheet` (also available from `providers`): one feature binds it in
+- Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
   Koin and another resolves it, so neither depends on the other.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
-  `ScaffoldFabs` with `FabHost` and `LocalFabHost` let a screen put its own buttons in the
-  scaffold around it. See [Floating action buttons](#floating-action-buttons).
+  `ScaffoldFabs` with `FabHost` (and `LocalFabHost` in `compositions`) let a screen put its own
+  buttons in the scaffold around it. See [Floating action buttons](#floating-action-buttons).
 - The theme choices, in `views/theme`: `ThemeModePicker` (light, dark and follow system cards) and
   `ThemePalettePicker` (wallpaper color variants and static palettes on two tabs, or the static
   palettes alone without wallpaper colors), with `ThemePalettePager` and the mode previews under
@@ -39,8 +46,8 @@ page frame, state handling, analytics hooks, and shared components.
 - `ChoicePreferenceItem`, the settings row that shows the chosen option and opens a radio-list
   dialog to change it. Its `icon` is optional; the Toolkit's settings rows go without one, while
   their dialogs keep an icon on top through `dialogIcon`.
-- `CelebrationConfetti`, the shared particle overlay for About and onboarding. Each feature
-  controls when it mounts and removes the overlay.
+- `CelebrationConfetti` (`views/effects`), the shared particle overlay for About and onboarding.
+  Each feature controls when it mounts and removes the overlay.
 - Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, ads slots, effects, and
   adaptive-window helpers.
 - `MainTopAppBar`, the host main-screen app bar, its optional centre-aligned title, and its
@@ -235,12 +242,12 @@ flowchart TD
   and pass cancellation through. ViewModels take repositories, use cases and
   `TelemetryRepository`, never a `Context`. Product analytics are reported here, in the UI layer;
   repositories report only diagnostics.
-- Composables report through `LocalTelemetry` (`core.ui.analytics`), never a `TelemetryRepository`
-  parameter. `ScreenHost` and every component with a `ga4Event` read it themselves; a screen that
-  logs its own interactions reads it once as `val telemetry = LocalTelemetry.current`.
-  `ShellHost` provides it. A composition started outside `ShellHost`, such as a sheet in its own
-  window, wraps itself in `ProvideTelemetry { }`. Where nothing provides it, as in a preview, it is
-  `NoOpTelemetryRepository` and events are dropped.
+- Composables report through `LocalTelemetry` (`core.ui.compositions`), never a
+  `TelemetryRepository` parameter. `ScreenHost` and every component with a `ga4Event` read it
+  themselves; a screen that logs its own interactions reads it once as
+  `val telemetry = LocalTelemetry.current`. `ShellHost` provides it. A composition started outside
+  `ShellHost`, such as a sheet in its own window, wraps itself in `ProvideTelemetry { }`. Where
+  nothing provides it, as in a preview, it is `NoOpTelemetryRepository` and events are dropped.
 - Initialization is represented by an event sent from `init`; long-running work is owned and
   cancelled by the ViewModel.
 - State/render models, reusable composables, lifecycle effects, and analytics APIs are intentional
@@ -303,9 +310,10 @@ the field gains focus, since a field is not a button, and a per-keystroke event 
   one block; a grouped field hands the bottom corners of its `shape` to the bar.
 
 Either mode replaces `visualTransformation`, since the field draws the source itself.
-`onMarkdownFormat` reports which action was used, as a `MarkdownFormatAction` whose `analyticsName`
-is a stable identity for hosts that log them. `MarkdownFormatting`, the source edits behind the bar,
-is plain string transformation and unit tested without a Compose runtime.
+`onMarkdownFormat` reports which action was used, as a `MarkdownFormatAction` (in `models/markdown`)
+whose `analyticsName` is a stable identity for hosts that log them. `MarkdownFormattingTransformer`
+(in `transformers`), the source edits behind the bar, is plain string transformation and unit tested
+without a Compose runtime.
 
 ## Top app bars
 
@@ -523,16 +531,16 @@ The file tree, templates and migration guidance are in the
   with `collectInBackground(viewModel.state)` from `:library:core:testing`. `catchReport` reports a failure of a flow that
   keeps going, and hands it to a block that can emit a fallback. The
   messages, keys and events are fixed, because dashboards and Crashlytics filters read them.
-- **Failures are mapped here.** The data layer throws `NetworkException`, `StorageException` or a
-  feature's own exception. In `onError`, `toFailed(fallback)` builds the `Loadable.Failed` and
-  `toErrorMessage(fallback)` the error `UiMessage`. Both use `toUiText`, which gives every screen
-  the same text for the failures a user can act on (offline, timeout, busy server, full storage)
-  and the screen's own `fallback` for the rest, bugs included. A screen with failures of its own
-  maps them first and passes the rest on.
+- **Failures are mapped in `mappers` and `constants`.** The data layer throws `NetworkException`,
+  `StorageException` or a feature's own exception. In `onError`, `toFailed(fallback)` builds the
+  `Loadable.Failed` and `toErrorMessage(fallback)` the error `UiMessage`. Both use `toUiText`, which
+  gives every screen the same text for the failures a user can act on (offline, timeout, busy
+  server, full storage) and the screen's own `fallback` for the rest, bugs included. A screen with
+  failures of its own maps them first and passes the rest on.
 - **A retry in a snackbar** comes from `toErrorMessage(fallback, retryable = error.isRetryable)`,
-  which labels the action with `RetryActionLabel`. The screen's `onMessageAction` checks
-  `message.isRetry` and sends the event that runs the operation again, so the ViewModel and the
-  screen share one definition of the retry action.
+  which labels the action with `RetryActionLabel` (in `constants`). The screen's `onMessageAction`
+  checks `message.isRetry` and sends the event that runs the operation again, so the ViewModel and
+  the screen share one definition of the retry action.
 - **Floating action buttons follow the state** through `ScreenHost(fabs = ...)`, declared once for
   the screen rather than inside the cases of a `StateContent`.
 - **There is no action stream.** One-off effects such as navigation are added with the first screen
@@ -588,11 +596,12 @@ UI dependency.
 Feature-specific theme, onboarding-preview, and display-dialog code lives in this generic core
 module. The native-ad UI also exposes an advertising concern from the shared UI foundation.
 
-`views/ads` holds only primitives now: the slot, the renderer, the palette, the presentations, and
-the two generic containers a host can place anywhere. Single-screen cards moved to the features that
-draw them, and the sample's to the sample. Do not add a one-screen wrapper back here: write it next
-to its screen, or add a `NativeAdPresentation` if the shape itself is new. The primitives themselves
-belong in `:library:integration:ads`; the reason they have not moved is recorded in
+`views/ads` holds only view primitives now: the slot, the renderer, the view factories, and the two
+generic containers a host can place anywhere. Ad presentation/style/palette/state models live in
+`models/ads`, and ad slot exceptions live in `exceptions`. Single-screen cards moved to the features
+that draw them, and the sample's to the sample. Do not add a one-screen wrapper back here: write it
+next to its screen, or add a `NativeAdPresentation` if the shape itself is new. The primitives
+themselves belong in `:library:integration:ads`; the reason they have not moved is recorded in
 [that module's README](../../integration/ads/README.md#current-risks).
 
 ## Migration notes

@@ -57,7 +57,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItems
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItems
 import kotlinx.collections.immutable.ImmutableList
 
 /** [AppShowcaseLabels] with the Toolkit's own loading and retry strings. */

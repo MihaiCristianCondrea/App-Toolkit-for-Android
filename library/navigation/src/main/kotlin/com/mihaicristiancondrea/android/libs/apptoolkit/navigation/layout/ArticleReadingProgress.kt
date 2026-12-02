@@ -39,7 +39,7 @@ import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.LocalShellMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellMotion
 import kotlin.math.roundToInt
 
 /**

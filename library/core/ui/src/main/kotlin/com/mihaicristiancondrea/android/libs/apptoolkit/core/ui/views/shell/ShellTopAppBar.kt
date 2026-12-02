@@ -47,9 +47,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
-import kotlinx.coroutines.flow.first
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -60,19 +57,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleReadingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
-
-/**
- * A style that replaces every destination's own, set from the developer options to try one bar
- * across the whole app. Null keeps each destination's.
- */
-val LocalTopBarStyleOverride = staticCompositionLocalOf<TopBarStyle?> { null }
 
 /**
  * Returns the scroll behaviour that suits [style]: large bars collapse until the content is back
@@ -98,34 +90,6 @@ fun rememberTopBarScrollBehavior(style: TopBarStyle): TopAppBarScrollBehavior {
 }
 
 /**
- * How far the navigation's shared colour should follow this bar, the way Material tints the bar
- * itself: a large bar blends as it collapses, the others switch once content scrolls under them.
- * Read it inside `FollowScrollWithFrameTint`.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-fun TopAppBarScrollBehavior.frameTint(style: TopBarStyle): FrameTint = when {
-    style.isLarge -> FrameTint(amount = state.collapsedFraction, snap = true)
-    state.overlappedFraction > 0.01f -> FrameTint.Full
-    else -> FrameTint.None
-}
-
-/**
- * Moves the bar back to where a newly opened destination starts: fully expanded, or fully
- * collapsed once the bar has measured how far it can collapse.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
-    state.contentOffset = 0f
-    if (!collapsed) {
-        state.heightOffset = 0f
-        return
-    }
-    // The limit is unknown, a huge negative number, until the bar has been laid out once.
-    val limit = snapshotFlow { state.heightOffsetLimit }.first { it < 0f && it > -Float.MAX_VALUE }
-    state.heightOffset = limit
-}
-
-/**
  * The insets an app bar keeps clear of: the status bar and any display cutout, on the top and on
  * the sides the bar reaches. A bar beside a rail or drawer only reaches the end side.
  */
@@ -133,13 +97,6 @@ suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
 fun topBarInsets(reachesStart: Boolean = true): WindowInsets = WindowInsets.safeDrawing.only(
     WindowInsetsSides.Top + if (reachesStart) WindowInsetsSides.Horizontal else WindowInsetsSides.End,
 )
-
-/**
- * Uses a small bar while an article bar is declared. A large bar would show a second, expanded
- * title above the article's own header.
- */
-fun TopBarStyle.forArticle(article: ArticleTopBarHost?): TopBarStyle =
-    if (isLarge && article?.isDeclared == true) TopBarStyle.Small else this
 
 /**
  * Draws [style]. Draws nothing for [TopBarStyle.Hidden].

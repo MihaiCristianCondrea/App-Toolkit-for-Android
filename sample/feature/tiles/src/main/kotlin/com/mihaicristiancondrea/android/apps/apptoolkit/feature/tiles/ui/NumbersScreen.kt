@@ -87,7 +87,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.cons
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellSearch
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable

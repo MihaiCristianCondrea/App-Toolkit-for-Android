@@ -3,6 +3,7 @@
 # module README. Merged into the host's release build and installed by androidx.profileinstaller.
 # The screen contract every Toolkit page runs (ScreenHost, ScreenViewModel, Loadable, messages and
 # entrance), the main top app bar, FAB, snackbar host, drawer haptics and window size helpers.
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/compositions/**->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/**->**(**)**
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/**;
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/navigation/MainTopAppBarKt;->**(**)**
@@ -20,6 +21,6 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/snackbar/Comp
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/modifiers/HapticDrawerSwipeKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/modifiers/HapticDrawerSwipeKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/modifiers/ComposableSingletons$HapticDrawerSwipeKt**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/window/WindowSizeClassUtilsKt;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/window/WindowSizeClassUtilsKt$**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/window/ComposableSingletons$WindowSizeClassUtilsKt**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/effects/WindowMediaQueriesKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/effects/WindowMediaQueriesKt$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/effects/ComposableSingletons$WindowMediaQueriesKt**;->**(**)**

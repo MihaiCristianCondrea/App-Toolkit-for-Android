@@ -26,8 +26,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.staticCompositionLocalOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.CustomSnackbarVisuals
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarStyle
@@ -136,8 +136,6 @@ class ScaffoldSnackbars(
         if (style == ToolkitSnackbarStyle.Error || actionLabel != null) SnackbarDuration.Long else SnackbarDuration.Short
 }
 
-/** The [ScaffoldSnackbars] of the Toolkit scaffold around this point of the composition, if any. */
-val LocalScaffoldSnackbars = staticCompositionLocalOf<ScaffoldSnackbars?> { null }
 
 /**
  * The snackbars of the Toolkit scaffold around this screen. Outside one, snackbars go to a host of

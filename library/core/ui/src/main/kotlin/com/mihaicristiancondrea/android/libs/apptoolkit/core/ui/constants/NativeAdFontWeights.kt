@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
 /** Typeface weights used by native ad text views. */
-internal object NativeAdFontWeights {
+object NativeAdFontWeights {
     const val REGULAR: Int = 400
     const val MEDIUM: Int = 500
     const val SEMI_BOLD: Int = 600

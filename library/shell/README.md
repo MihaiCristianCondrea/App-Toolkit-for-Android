@@ -31,12 +31,14 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - The chrome, in `chrome`: app bar (with the search field of searchable tabs and the overflow
   menu), navigation bar, rail, expanded rail, modal and permanent drawers with the app's header,
   banner slot, docked on the bottom navigation bar and nowhere else, docked player, and the inner
-  display. `ShellChromeController` and
-  `LocalShellChrome` let a page's own frame open the navigation: a screen reads
-  `LocalShellChrome.current`, shows a menu button when `showsMenuButton` is true and calls
-  `openNavigation()` from it. The shell creates the controller; an app cannot construct one.
-- The shell's developer overrides: `ShellSettings` and Compose locals in `settings`, repositories
-  in `data/repositories`, and the DataStore delegate in `data/local`.
+  display. `ShellChromeController` (in `chrome`) and `LocalShellChrome` (in `compositions`) let a
+  page's own frame open the navigation: a screen reads `LocalShellChrome.current`, shows a menu
+  button when `showsMenuButton` is true and calls `openNavigation()` from it. The shell creates the
+  controller; an app cannot construct one.
+- Shared `CompositionLocal` contracts, in `compositions` (one file each): `LocalShellChrome`,
+  `LocalShellFrame`, `LocalShellSnackbarHost`, `LocalShellPreferences`, and `LocalShellSettings`.
+- The shell's developer overrides: `ShellSettings` in `settings`, repositories in
+  `data/repositories`, and the DataStore delegate in `data/local`.
 - An app's defaults for the Toolkit, in `settings`: `AppToolkitDefaults` and its
   `appToolkitDefaults { }` builder, which hold the app's `ShellSettings` and its
   `NavigationDefaults`.

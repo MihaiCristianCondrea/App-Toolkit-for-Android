@@ -27,9 +27,21 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ADVERTISER_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.BODY_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_HORIZONTAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.CTA_VERTICAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.HEADLINE_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.LABEL_HORIZONTAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.LABEL_TEXT_SIZE_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.LABEL_VERTICAL_PADDING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.useAppFont
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.NativeAdFontWeights
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
 
 fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
-    useAppFont(weight = FONT_WEIGHT_MEDIUM)
+    useAppFont(weight = NativeAdFontWeights.MEDIUM)
     setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SIZE_SP)
     isAllCaps = true
     val horizontalPadding = context.dp(value = LABEL_HORIZONTAL_PADDING_DP)
@@ -54,7 +66,7 @@ fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
  */
 fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).apply {
     setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_TEXT_SIZE_SP)
-    useAppFont(weight = FONT_WEIGHT_BOLD)
+    useAppFont(weight = NativeAdFontWeights.BOLD)
     this.maxLines = maxLines
     ellipsize = TextUtils.TruncateAt.END
     layoutParams = LinearLayout.LayoutParams(
@@ -93,7 +105,7 @@ fun advertiserView(context: Context): TextView = TextView(context).apply {
  * presentation that puts it on a row with an icon or an advertiser line.
  */
 fun callToActionView(context: Context): TextView = TextView(context).apply {
-    useAppFont(weight = FONT_WEIGHT_MEDIUM)
+    useAppFont(weight = NativeAdFontWeights.MEDIUM)
     setTextSize(TypedValue.COMPLEX_UNIT_SP, CTA_TEXT_SIZE_SP)
     maxLines = 1
     gravity = Gravity.CENTER

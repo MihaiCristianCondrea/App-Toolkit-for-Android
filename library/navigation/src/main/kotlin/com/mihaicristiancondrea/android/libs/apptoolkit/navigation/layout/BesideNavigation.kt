@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout
 
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.ui.graphics.Color
 
 /**
@@ -42,6 +41,3 @@ class BesideNavigation(
     val scrollTint: FrameScrollTint? = null,
     val frameColor: () -> Color,
 )
-
-/** The shell's pages open beside the navigation; null when they cover the window. */
-val LocalBesideNavigation = compositionLocalOf<BesideNavigation?> { null }

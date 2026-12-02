@@ -8,9 +8,10 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 ## Owns
 
 - `AppTheme`, theme configuration, typography, shared dp dimension levels (`DimensionConstants`),
-  spacing scale (`Spacing`, `LocalSpacing`, `MaterialTheme.spacing`), size scale (`Size`,
-  `LocalSize`, `MaterialTheme.size`), elevation levels (`Elevation`, `LocalElevation`,
-  `MaterialTheme.elevation`), and palette selection under `ui.styles`.
+  spacing scale (`Spacing`, `MaterialTheme.spacing`), size scale (`Size`, `MaterialTheme.size`),
+  elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette selection under `ui.styles`,
+  with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`, `LocalAdsEnabled`,
+  `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in `ui.compositions`.
 - Static, seasonal, monochrome, rose, and Material You color definitions.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
   internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
@@ -97,27 +98,27 @@ flowchart TD
 - `DimensionConstants` (`ui.constants`), the shared dp level scale (`Level0` through `Level72`)
   used as default values across `Spacing`, `Size`, and `Elevation`, and available to non-composable
   layout defaults in `core:ui`.
-- `Spacing`, `LocalSpacing`, and `MaterialTheme.spacing` (`ui.styles.spacing`), the Toolkit's one
-  spacing scale. Material 3 has no spacing tokens, so the steps take the names of its shape corner
-  scale: `none`, `extraSmall`, `small`, `medium`, `large`, `largeIncreased`, `extraLarge`,
-  `extraLargeIncreased` and `extraExtraLarge` have the dp value of the `MaterialTheme.shapes`
-  corner of the same name. Toolkit steps fill the gaps: `Increased` is the step just above its base
-  name, `Compact` the step just below (`extraLargeCompact` 24dp, `extraExtraLargeCompact` 40dp),
-  and `extraTiny` (2dp), `huge` (64dp) and `extraHuge` (72dp) extend the ends. Call sites use the
-  names only; there are no numeric `space*` steps.
-- `Size`, `LocalSize`, and `MaterialTheme.size` (`ui.styles.size`), the size scale for images,
-  avatars and other graphics: `extraSmall` 16dp, `small` 20dp, `medium` 24dp, `large` 32dp,
-  `extraLarge` 40dp, `extraExtraLarge` 48dp and `huge` 64dp, following the icon sizes of Material's
-  icon buttons. The order of preference for a size is:
+- `Spacing` and `MaterialTheme.spacing` (`ui.styles.spacing`) with `LocalSpacing` (`ui.compositions`),
+  the Toolkit's one spacing scale. Material 3 has no spacing tokens, so the steps take the names of
+  its shape corner scale: `none`, `extraSmall`, `small`, `medium`, `large`, `largeIncreased`,
+  `extraLarge`, `extraLargeIncreased` and `extraExtraLarge` have the dp value of the
+  `MaterialTheme.shapes` corner of the same name. Toolkit steps fill the gaps: `Increased` is the
+  step just above its base name, `Compact` the step just below (`extraLargeCompact` 24dp,
+  `extraExtraLargeCompact` 40dp), and `extraTiny` (2dp), `huge` (64dp) and `extraHuge` (72dp) extend
+  the ends. Call sites use the names only; there are no numeric `space*` steps.
+- `Size` and `MaterialTheme.size` (`ui.styles.size`) with `LocalSize` (`ui.compositions`), the size
+  scale for images, avatars and other graphics: `extraSmall` 16dp, `small` 20dp, `medium` 24dp,
+  `large` 32dp, `extraLarge` 40dp, `extraExtraLarge` 48dp and `huge` 64dp, following the icon sizes
+  of Material's icon buttons. The order of preference for a size is:
   1. a Material component token when one fits (`ButtonDefaults.IconSize`,
      `IconButtonDefaults.mediumIconSize`, `SwitchDefaults.IconSize`), or `Icon`'s own 24dp default;
   2. `MaterialTheme.size` for an image or graphic that is not a component's icon, such as a 24dp
      illustration (`MaterialTheme.size.medium`);
   3. a named constant in the owning module's `ui/constants` for a size outside the scale.
-- `Elevation`, `LocalElevation`, and `MaterialTheme.elevation` (`ui.styles.elevation`), Material 3's
-  elevation levels (`level0` 0dp, `level1` 1dp, `level2` 3dp, `level3` 6dp, `level4` 8dp, `level5`
-  12dp), which Compose Material keeps internal. A component's own default, such as
-  `CardDefaults.cardElevation()`, comes first.
+- `Elevation` and `MaterialTheme.elevation` (`ui.styles.elevation`) with `LocalElevation`
+  (`ui.compositions`), Material 3's elevation levels (`level0` 0dp, `level1` 1dp, `level2` 3dp,
+  `level3` 6dp, `level4` 8dp, `level5` 12dp), which Compose Material keeps internal. A component's
+  own default, such as `CardDefaults.cardElevation()`, comes first.
 
 ## Toolkit Icon API
 
@@ -348,8 +349,9 @@ playback; it remains local presentation state in `core:designsystem`.
 - `AppTheme` observes global bounce-animation, bottom-bar-label, and ad-slot preferences once at the
   root and provides them to reusable UI without per-component DataStore collectors.
 - Compose collection of `themePreferencesState()` at the design-system boundary.
-- `LocalBouncyAnimationsEnabled`, the design-system-owned UI contract used by interactive core UI
-  components without introducing a dependency cycle back from the design system to core UI.
+- `LocalBouncyAnimationsEnabled` (`ui.compositions`), the design-system-owned UI contract used by
+  interactive core UI components without introducing a dependency cycle back from the design system
+  to core UI.
 - `bounceClick` (`ui.views.modifiers`), the shared press-feedback modifier consumed by core and
   navigation UI.
 - Concrete palette color tables, seasonal filtering (`ui.transformers.filterSeasonalStaticPalettes`),

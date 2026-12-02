@@ -20,8 +20,49 @@
 - `:library:core:designsystem` split `ui.icons` into `ui.models.icons` (`ToolkitIcon`,
   `ToolkitIconReplayMode`, `ToolkitIconLoopTrigger`), `ui.views.icons` (`AnimatedToolkitIcon`,
   `ToolkitIconContent`), and `ui.transformers` (`resolveToolkitIcon`, `resolveToolkitIconLoop`).
-  `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, and `bounceClick`,
-  `rainfall`, and `snowfall` moved to `ui.views.modifiers`. Update these imports.
+  `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, `bounceClick`,
+  `rainfall`, and `snowfall` moved to `ui.views.modifiers`, and its `CompositionLocal`s
+  (`LocalAdsEnabled`, `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`, `LocalSpacing`,
+  `LocalSize`, `LocalElevation`) moved to `ui.compositions`. Update these imports.
+- `:library:core:ui` moved its `CompositionLocal`s (`LocalTelemetry`, `LocalContentPadding`,
+  `LocalPageSnackbarHostState`, `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`,
+  `LocalTopBarTint`, `LocalHideTopBarOnScroll`, `LocalFabHost`, `LocalScreenStates`,
+  `LocalScreenEntrance`, `LocalScreenOpening`, `LocalEntranceCue`, `LocalEntranceReplay`,
+  `LocalEntranceStyle`, `LocalInsideEntrance`, `LocalNativeAdLoaderClient`,
+  `LocalNativeAdViewFactory`) to `core.ui.compositions`. Error helpers (`toUiText`, `isRetryable`,
+  `toFailed`, `toErrorMessage`, `isRetry`) and `toAppWindowWidthSizeClass` moved to
+  `core.ui.mappers` (with `Dp` and `UiMediaScope` overloads plus `UiMediaScope.toWindowSizeClass`);
+  `GenericErrorText`, `RetryActionLabel`, `WALLPAPER_PALETTE_PAGE`, `OTHER_PALETTE_PAGE`,
+  `GROUPED_GRID_AD_INDEX`, `GROUPED_GRID_AD_ROW_KEY`, and `NativeAdFontWeights` live in
+  `core.ui.constants`; `AdSlotLoadException` and `AdSlotNotRequestedException` moved to
+  `core.ui.exceptions`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
+  `TopAppBarScrollBehavior.frameTint`/`resetTo`, `TopBarStyle.forArticle`, `TextView.useAppFont`,
+  and native-ad view layout helpers moved to `core.ui.extensions`; `EntranceStyle`,
+  `DialogContentSizing`, and `AppWindowWidthSizeClass` moved to `core.ui.models`; native-ad
+  data/style/palette/state types (`AdSlotFailure`, `NativeAdBadgeShape`,
+  `rememberNativeAdBadgeShape`, `NativeAdCallToActionStyle`, `NativeAdPalette`, `nativeAdPalette`,
+  `NativeAdPresentation`, `NativeAdSlotState`, `NativeAdStyle`) moved to `core.ui.models.ads`;
+  `MarkdownEdit` and `MarkdownFormatAction` moved to `core.ui.models.markdown`;
+  `dedupeStaticPaletteIds` moved to `core.ui.transformers`; `isAmoledAllowed` moved to
+  `core.ui.validators`; `rememberWindowSizeClass` and `rememberWindowWidthSizeClass` moved to
+  `core.ui.effects` (`WindowMediaQueries.kt`) backed by Compose `derivedMediaQuery` (replacing
+  `core.ui.utils.WindowSizeClassUtils` and `rememberWindowAdaptiveInfo`); `DropdownMenuBox` moved
+  to `core.ui.views.dropdowns`; `animatedItem`/`animatedItems`/`animatedItemsIndexed` moved to
+  `core.ui.views.lists`; `dialogContentHeight` moved to `core.ui.views.modifiers`;
+  `CelebrationConfetti` moved back to `core.ui.views.effects`; `core.ui.utils.AppLauncher` was
+  replaced by `Context.openInstalledApp` and `AppLaunchResult` in `:library:core:common`; and the
+  redundant `core.ui.providers.IssueReporterSheet` typealias was removed. Update these imports.
+- `AppToolkitApplication` enables `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in
+  `onCreate()` (opt out by overriding `enablesMediaQueryIntegration = false`) so root Compose views
+  provide `LocalUiMediaScope` for `mediaQuery` and `derivedMediaQuery`.
+- `:library:navigation` moved all 12 of its `CompositionLocal`s (`LocalPageKey`, `LocalShellGraph`,
+  `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`, `LocalTopBarScrollMode`,
+  `LocalArticleTopBarHost`, `LocalBesideNavigation`, `LocalBesideNavigationTransitions`,
+  `LocalShellLayout`, `LocalShellMotion`, `LocalPaneRole`) to `navigation.compositions`. Update
+  these imports.
+- `:library:shell` moved all 5 of its `CompositionLocal`s (`LocalShellChrome`, `LocalShellFrame`,
+  `LocalShellSnackbarHost`, `LocalShellPreferences`, `LocalShellSettings`) to `shell.compositions`.
+  Update these imports.
 
 - Theme settings dispatches typed UI actions and separates its weather control and greeting views
   from the destination wiring.

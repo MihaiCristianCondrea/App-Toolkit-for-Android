@@ -25,6 +25,8 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ICON_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
 
 /**
  * Icon container. The icon itself is the registered `iconView`; the frame carries the rounded

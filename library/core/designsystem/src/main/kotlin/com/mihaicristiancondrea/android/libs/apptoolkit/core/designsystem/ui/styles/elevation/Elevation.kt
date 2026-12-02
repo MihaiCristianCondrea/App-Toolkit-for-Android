@@ -20,10 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.st
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.ReadOnlyComposable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.Dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalElevation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 
 /**
@@ -41,9 +40,6 @@ data class Elevation(
     val level4: Dp = DimensionConstants.Level8,
     val level5: Dp = DimensionConstants.Level12,
 )
-
-/** The active [Elevation]. Defaults to [Elevation] with Material 3's six elevation levels. */
-val LocalElevation: ProvidableCompositionLocal<Elevation> = staticCompositionLocalOf { Elevation() }
 
 /** The [Elevation] at the call site's position in the hierarchy. */
 @Suppress("UnusedReceiverParameter")

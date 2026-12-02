@@ -19,6 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads
 
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.exceptions.AdSlotLoadException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.exceptions.AdSlotNotRequestedException
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic

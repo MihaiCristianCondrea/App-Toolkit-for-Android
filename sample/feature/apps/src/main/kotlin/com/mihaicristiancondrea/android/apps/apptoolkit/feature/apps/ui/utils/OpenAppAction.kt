@@ -24,31 +24,30 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppLaunchResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openInstalledApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openPlayStoreForApp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.utils.AppLauncher
 import kotlinx.coroutines.launch
 
 @Composable
 fun rememberOpenAppAction(
-    appLauncher: AppLauncher,
-    isInstalled: suspend (String) -> Boolean,
+    installedApps: InstalledAppsRepository,
 ): (AppSummary) -> Unit {
     val context = LocalContext.current
     val currentContext by rememberUpdatedState(newValue = context)
-    val currentIsInstalled by rememberUpdatedState(isInstalled)
     val coroutineScope = rememberCoroutineScope()
-    return remember(appLauncher, coroutineScope) {
+    return remember(installedApps, coroutineScope) {
         { appInfo ->
-            coroutineScope.launch {
-                val context = currentContext
-                if (appInfo.packageName.isNotEmpty()) {
-                    val isInstalled = currentIsInstalled(appInfo.packageName)
-                    if (isInstalled) {
-                        if (!appLauncher.openApp(context, appInfo.packageName)) {
-                            context.openPlayStoreForApp(appInfo.packageName)
-                        }
-                    } else {
-                        context.openPlayStoreForApp(appInfo.packageName)
+            if (appInfo.packageName.isNotEmpty()) {
+                coroutineScope.launch {
+                    val activeContext = currentContext
+                    val result = activeContext.openInstalledApp(
+                        installedApps = installedApps,
+                        packageName = appInfo.packageName,
+                    )
+                    if (result !is AppLaunchResult.Launched) {
+                        activeContext.openPlayStoreForApp(appInfo.packageName)
                     }
                 }
             }

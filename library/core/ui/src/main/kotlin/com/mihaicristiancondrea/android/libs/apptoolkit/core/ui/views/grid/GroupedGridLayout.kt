@@ -19,15 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.unit.Dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GROUPED_GRID_AD_INDEX
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GROUPED_GRID_AD_ROW_KEY
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-
-/** Marks the cell that carries the ad rather than one of the caller's items. */
-internal const val GROUPED_GRID_AD_INDEX: Int = -1
-
-/** Row key of the ad row, stable across the ad loading, failing, and being re-requested. */
-internal const val GROUPED_GRID_AD_ROW_KEY: String = "grouped-grid-ad"
 
 /**
  * Plans the rows of a grid, and which corners of which cells are cut at the group's outer radius.

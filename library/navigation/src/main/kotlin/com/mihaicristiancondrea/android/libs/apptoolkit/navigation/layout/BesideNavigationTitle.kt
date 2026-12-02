@@ -15,7 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
@@ -23,16 +22,10 @@ import androidx.compose.animation.SharedTransitionScope
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-
-/**
- * Set by the shell around the destinations it shows beside a rail or a permanent drawer: the
- * scope their app bar titles share. Null elsewhere.
- */
-@OptIn(ExperimentalSharedTransitionApi::class)
-val LocalBesideNavigationTransitions = staticCompositionLocalOf<SharedTransitionScope?> { null }
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigationTransitions
 
 /**
  * The modifier for the title of an app bar that stands in for the tab's beside the navigation:

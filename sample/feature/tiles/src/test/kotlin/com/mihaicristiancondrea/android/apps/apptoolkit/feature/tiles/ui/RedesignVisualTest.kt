@@ -44,10 +44,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
@@ -127,16 +127,16 @@ class RedesignVisualTest {
     @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
     fun quickToolsAd() {
         compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) { Surface {
-            val palette = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.nativeAdPalette()
-            val style = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle(
-                badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
+            val palette = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.nativeAdPalette()
+            val style = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle(
+                badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
                 badgeColor = MaterialTheme.colorScheme.tertiaryContainer,
                 iconInsetDp = 16,
             )
             androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) {
                 androidx.compose.ui.viewinterop.AndroidView(factory = { context ->
                     com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory()
-                        .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation.Compact).apply {
+                        .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation.Compact).apply {
                             label.text = "Sponsored content"; headline.text = "Advertiser app name"
                             body?.text = "One short line from the advertiser about what the app does."
                             advertiser.text = "Advertiser"; callToAction?.text = "Install"
