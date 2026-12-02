@@ -160,6 +160,21 @@ class KotlinDeclarationPlacementTest {
         assertTrue(check("feature/demo/src/main/DemoModule.kt", source.replace(".di", ".ui")).isEmpty())
     }
 
+    @Test
+    fun `rejects preference key imports outside the data layer`() {
+        val source = """
+            package toolkit.feature.demo.ui
+            import toolkit.core.common.data.constants.DataStoreNamesConstants as Keys
+            import toolkit.core.common.data.models.ThemeMode
+            val selected = ThemeMode.FOLLOW_SYSTEM
+        """.trimIndent()
+
+        val path = "feature/demo/src/main/Demo.kt"
+        assertEquals(1, check(path, source).size)
+        assertEquals(1, check(path, source.replace(".ui", ".domain")).size)
+        assertTrue(check(path, source.replace(".ui", ".ui.data.local")).isEmpty())
+    }
+
     private fun check(path: String, source: String): List<String> =
         KotlinDeclarationPlacement().use { it.violations(path, source) }
 }

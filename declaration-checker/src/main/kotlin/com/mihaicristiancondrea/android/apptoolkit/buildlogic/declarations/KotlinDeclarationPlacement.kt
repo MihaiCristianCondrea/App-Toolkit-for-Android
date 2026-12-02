@@ -56,6 +56,15 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
         val topLevel = file.declarations.filterIsInstance<KtNamedDeclaration>()
         val packageSegments = file.packageFqName.pathSegments().map { it.asString() }
 
+        if ("data" !in packageSegments && ("ui" in packageSegments || "domain" in packageSegments)) {
+            for (directive in file.importDirectives) {
+                val segments = directive.importedFqName?.pathSegments() ?: continue
+                if (segments.any { it.asString() == "DataStoreNamesConstants" }) {
+                    add("$relativePath:${lineNumber(file, directive.textOffset)} keep DataStore preference keys in the data layer")
+                }
+            }
+        }
+
         if (!stem.endsWith("Preview")) {
             for (entry in PsiTreeUtil.collectElementsOfType(file, KtAnnotationEntry::class.java)) {
                 if (annotations.matches(entry, PREVIEW_PACKAGE, PREVIEW_NAMES)) {
