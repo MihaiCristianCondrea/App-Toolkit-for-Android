@@ -36,6 +36,8 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -64,7 +66,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logGa4
  *
  * Feedback, analytics and icon replay run once per enabled click, before [onClick]. Do not add
  * click feedback at call sites. Null color overrides retain each Material style's defaults,
- * including disabled colors. [iconTint] follows ToolkitIcon tinting rules (Lottie must be tintable).
+ * including disabled colors; when only [containerColor] is provided and matches a theme role,
+ * [contentColor] derives from it. [iconTint] follows ToolkitIcon tinting rules (Lottie must be tintable).
  * Elevated icon-only buttons use a compact ElevatedButton with Material elevation and touch target.
  *
  * [measurements] picks one of the five Material 3 Expressive size classes. Container height, shape,
@@ -142,17 +145,33 @@ fun GeneralButton(
         )
         if (iconPosition == ButtonIconPosition.Start) text() else image()
     }
+    val hasColorOverrides = containerColor != null || contentColor != null
     val container = containerColor ?: Color.Unspecified
-    val foreground = contentColor ?: Color.Unspecified
+    val foreground = contentColor
+        ?: containerColor?.let { MaterialTheme.colorScheme.contentColorFor(backgroundColor = it) }
+        ?: Color.Unspecified
     if (!hasLabel && style != GeneralButtonStyle.Elevated) {
-        val iconButtonModifier = buttonModifier.size(size = measurements.iconButtonContainerSize)
+        // Small icon buttons already enforce their 40dp visual container inside a 48dp touch target.
+        // Applying .size(40.dp) before the Material button would clamp the outer touch target to 40dp.
+        val iconButtonModifier = if (measurements == ButtonMeasurements.Small) {
+            buttonModifier
+        } else {
+            buttonModifier
+                .minimumInteractiveComponentSize()
+                .size(size = measurements.iconButtonContainerSize)
+        }
         val iconButtonShapes = measurements.iconButtonShapes()
-        val colors = when (style) {
+        val defaultColors = when (style) {
             GeneralButtonStyle.Filled -> IconButtonDefaults.filledIconButtonColors()
             GeneralButtonStyle.Tonal -> IconButtonDefaults.filledTonalIconButtonColors()
             GeneralButtonStyle.Outlined -> IconButtonDefaults.outlinedIconButtonColors()
             else -> IconButtonDefaults.iconButtonColors()
-        }.copy(containerColor = container, contentColor = foreground)
+        }
+        val colors = if (hasColorOverrides) {
+            defaultColors.copy(containerColor = container, contentColor = foreground)
+        } else {
+            defaultColors
+        }
         when (style) {
             GeneralButtonStyle.Filled -> FilledIconButton(
                 onClick = click,
@@ -192,13 +211,18 @@ fun GeneralButton(
         }
         return
     }
-    val colors = when (style) {
+    val defaultColors = when (style) {
         GeneralButtonStyle.Filled -> ButtonDefaults.buttonColors()
         GeneralButtonStyle.Tonal -> ButtonDefaults.filledTonalButtonColors()
         GeneralButtonStyle.Outlined -> ButtonDefaults.outlinedButtonColors()
         GeneralButtonStyle.Elevated -> ButtonDefaults.elevatedButtonColors()
         GeneralButtonStyle.Text -> ButtonDefaults.textButtonColors()
-    }.copy(containerColor = container, contentColor = foreground)
+    }
+    val colors = if (hasColorOverrides) {
+        defaultColors.copy(containerColor = container, contentColor = foreground)
+    } else {
+        defaultColors
+    }
     val rowContent: @Composable RowScope.() -> Unit = { content() }
     val sizeShapes = measurements.buttonShapes()
     val resolvedShapes = shape?.let { ButtonDefaults.shapes(shape = it) } ?: sizeShapes
@@ -252,7 +276,9 @@ fun GeneralButton(
             onClick = click,
             shapes = resolvedShapes,
             modifier = if (hasLabel) labelledModifier
-            else buttonModifier.size(size = measurements.iconButtonContainerSize),
+            else buttonModifier
+                .minimumInteractiveComponentSize()
+                .size(size = measurements.iconButtonContainerSize),
             enabled = enabled,
             colors = colors,
             contentPadding = if (hasLabel) labelledContentPadding else PaddingValues(all = MaterialTheme.spacing.none),

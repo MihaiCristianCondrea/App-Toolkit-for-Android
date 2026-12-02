@@ -17,14 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation
 
-import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -45,7 +44,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
  * @param content Main scaffold content that receives top app bar paddings.
  * @param floatingActionButton Optional floating action button content.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TopAppBarScaffold(
     title: String,
@@ -58,9 +57,13 @@ fun TopAppBarScaffold(
     Scaffold(
         modifier = Modifier.nestedScroll(connection = scrollBehaviorState.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(modifier = Modifier.animateContentSize(), text = title) },
-                scrollBehavior = scrollBehaviorState
+            TwoRowsTopAppBar(
+                title = { expanded ->
+                    TwoRowsTopAppBarTitle(title = title, expanded = expanded)
+                },
+                collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+                expandedHeight = TopAppBarDefaults.LargeAppBarExpandedHeight,
+                scrollBehavior = scrollBehaviorState,
             )
         },
         floatingActionButton = floatingActionButton ?: {},

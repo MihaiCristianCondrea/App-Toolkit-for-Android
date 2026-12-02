@@ -37,8 +37,9 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -91,23 +92,33 @@ internal fun ListDetailTopBar(
             ) {
                 // A list standing in for a tab has no way back but the navigation beside it.
                 if (showsBack) {
-                    // This module cannot depend on core UI, so it applies the bounce click locally.
-                    IconButton(
-                        onClick = {
-                            onCloseList()
-                        },
+                    // This module cannot depend on core UI, so it matches top app bar buttons
+                    // locally using native Material 3 small filled tonal icon button defaults.
+                    FilledTonalIconButton(
+                        onClick = { onCloseList() },
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        shapes = IconButtonDefaults.shapes(
+                            shape = IconButtonDefaults.smallRoundShape,
+                            pressedShape = IconButtonDefaults.smallPressedShape,
+                        ),
                         modifier = Modifier
-                            .padding(start = MaterialTheme.spacing.extraSmall)
+                            .padding(start = MaterialTheme.spacing.medium)
                             .bounceClick(),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.shell_navigate_back))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.shell_navigate_back),
+                        )
                     }
                 }
                 PaneTitle(
                     title = listChrome?.title?.invoke().orEmpty(),
                     article = listArticle,
                     modifier = Modifier.padding(
-                        start = if (showsBack) MaterialTheme.spacing.extraSmall else MaterialTheme.spacing.large,
+                        start = if (showsBack) MaterialTheme.spacing.small else MaterialTheme.spacing.large,
                         end = MaterialTheme.spacing.large,
                     ),
                     titleModifier = listTitleModifier,
@@ -128,7 +139,10 @@ internal fun ListDetailTopBar(
                 Row(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End)),
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))
+                        .padding(
+                            end = if (chrome?.actions != null) MaterialTheme.spacing.extraSmall else MaterialTheme.spacing.none,
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PaneTitle(

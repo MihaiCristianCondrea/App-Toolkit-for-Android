@@ -22,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -34,12 +33,15 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
 
 /** Overflow menu holding the host-provided Support entry. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun SupportMenuAction(onSupportClick: () -> Unit) {
+fun SupportMenuAction(
+    onSupportClick: () -> Unit,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
+) {
     val (expandedMenu, setExpandedMenu) = remember { mutableStateOf(value = false) }
 
     val rotation by animateFloatAsState(
@@ -52,6 +54,12 @@ fun SupportMenuAction(onSupportClick: () -> Unit) {
         fromRight = true,
         icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MoreVert),
         contentDescription = stringResource(id = R.string.content_description_more_options),
+        style = style,
+        containerColor = if (style == GeneralButtonStyle.Tonal) {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        } else {
+            null
+        },
         onClick = { setExpandedMenu(true) },
     )
 

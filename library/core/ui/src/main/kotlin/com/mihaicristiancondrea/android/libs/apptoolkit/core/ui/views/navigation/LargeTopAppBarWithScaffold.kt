@@ -17,18 +17,20 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation
 
-import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
@@ -37,14 +39,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
 
 /**
- * Provides a scaffold with a Material 3 large top app bar, back navigation, and optional actions.
+ * Provides a scaffold with a Material 3 large collapsing top app bar, back navigation, and
+ * optional actions.
  *
  * State ownership:
  * - Callers own the title text, navigation callback, top-bar actions, and body content.
@@ -64,9 +69,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.S
  * @param floatingActionButton Optional floating action button content for the scaffold.
  * @param snackbarHostState Snackbar host state used by the scaffold.
  * @param scrollBehavior Scroll behavior applied to the top app bar.
+ * @param navigationButtonStyle Button style for the back button; defaults to expressive tonal.
  * @param content Main screen content receiving scaffold paddings.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun LargeTopAppBarWithScaffold(
     title: String,
@@ -75,21 +81,40 @@ fun LargeTopAppBarWithScaffold(
     floatingActionButton: @Composable (() -> Unit)? = null,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     scrollBehavior: TopAppBarScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(),
-    content: @Composable (PaddingValues) -> Unit
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Tonal,
+    content: @Composable (PaddingValues) -> Unit,
 ) {
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
-            LargeTopAppBar(
-                title = { Text(modifier = Modifier.animateContentSize(), text = title) },
+            TwoRowsTopAppBar(
+                title = { expanded ->
+                    TwoRowsTopAppBarTitle(title = title, expanded = expanded)
+                },
                 navigationIcon = {
-                    AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Filled.ArrowBack),
-                        contentDescription = stringResource(id = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R.string.go_back),
-                        onClick = { onBackClicked() })
+                    Box(
+                        modifier = Modifier.padding(
+                            start = MaterialTheme.spacing.small,
+                            end = MaterialTheme.spacing.extraSmall,
+                        ),
+                    ) {
+                        AnimatedIconButtonDirection(
+                            icon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Filled.ArrowBack),
+                            contentDescription = stringResource(id = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R.string.go_back),
+                            onClick = { onBackClicked() },
+                            style = navigationButtonStyle,
+                            containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                                MaterialTheme.colorScheme.surfaceContainerHighest
+                            } else {
+                                null
+                            },
+                        )
+                    }
                 },
                 actions = actions,
-                scrollBehavior = scrollBehavior
+                collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+                expandedHeight = TopAppBarDefaults.LargeAppBarExpandedHeight,
+                scrollBehavior = scrollBehavior,
             )
         },
         snackbarHost = { DefaultSnackbarHost(snackbarState = snackbarHostState) },

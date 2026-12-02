@@ -68,6 +68,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNav
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalTopBarScrollMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarScrollMode
@@ -121,6 +122,7 @@ fun PageScaffold(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     topBarScrollMode: TopBarScrollMode = LocalTopBarScrollMode.current,
     backButton: Boolean = true,
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Tonal,
     content: @Composable () -> Unit,
 ) {
     val navigator = LocalShellNavigator.current
@@ -175,11 +177,24 @@ fun PageScaffold(
                     title = title,
                     navigationIcon = {
                         if (backButton && !topLevel) {
-                            AnimatedIconButtonDirection(
-                                icon = ToolkitIcon.Vector(Icons.AutoMirrored.Filled.ArrowBack),
-                                contentDescription = stringResource(R.string.go_back),
-                                onClick = { if (pageKey != null) navigator.close(pageKey) else navigator.goBack() },
-                            )
+                            Box(
+                                modifier = Modifier.padding(
+                                    start = MaterialTheme.spacing.small,
+                                    end = MaterialTheme.spacing.extraSmall,
+                                ),
+                            ) {
+                                AnimatedIconButtonDirection(
+                                    icon = ToolkitIcon.Vector(Icons.AutoMirrored.Filled.ArrowBack),
+                                    contentDescription = stringResource(R.string.go_back),
+                                    onClick = { if (pageKey != null) navigator.close(pageKey) else navigator.goBack() },
+                                    style = navigationButtonStyle,
+                                    containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                                        MaterialTheme.colorScheme.surfaceContainerHighest
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
                         }
                     },
                     actions = actions,

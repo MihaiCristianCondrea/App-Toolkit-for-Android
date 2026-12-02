@@ -75,21 +75,30 @@ fun BasicFullScreenDialog(
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(), topBar = {
-                CenterAlignedTopAppBar(navigationIcon = {
-                    GeneralButton(
-                        style = GeneralButtonStyle.Text,
-                        onClick = onDismiss,
-                        icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Close),
-                        contentDescription = title
-                    )
-                }, title = { Text(text = title) }, actions = {
-                    GeneralButton(
-                        style = GeneralButtonStyle.Text,
-                        onClick = onConfirm,
-                        enabled = confirmEnabled,
-                        label = confirmButtonText,
-                    )
-                })
+                CenterAlignedTopAppBar(
+                    navigationIcon = {
+                        GeneralButton(
+                            modifier = Modifier.padding(
+                                start = MaterialTheme.spacing.small,
+                                end = MaterialTheme.spacing.extraSmall,
+                            ),
+                            style = GeneralButtonStyle.Tonal,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            onClick = onDismiss,
+                            icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Close),
+                            contentDescription = title,
+                        )
+                    },
+                    title = { Text(text = title) },
+                    actions = {
+                        GeneralButton(
+                            style = GeneralButtonStyle.Text,
+                            onClick = onConfirm,
+                            enabled = confirmEnabled,
+                            label = confirmButtonText,
+                        )
+                    },
+                )
             }) { innerPadding: PaddingValues ->
             Column(
                 modifier = Modifier

@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.HelpScreen
@@ -45,7 +46,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as Navigati
  * settings list's app bar carries it; `settingsScreen()` puts it there. It opens [HelpScreen].
  */
 @Composable
-fun SettingsMenuActions() {
+fun SettingsMenuActions(
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
+) {
     val navigator = LocalShellNavigator.current
     val showMenu = rememberSaveable { mutableStateOf(value = false) }
     val rotation by animateFloatAsState(
@@ -58,6 +61,12 @@ fun SettingsMenuActions() {
         fromRight = true,
         contentDescription = stringResource(id = CoreUiR.string.content_description_more_options),
         icon = ToolkitIcon.Vector(imageVector = Icons.Default.MoreVert),
+        style = style,
+        containerColor = if (style == GeneralButtonStyle.Tonal) {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        } else {
+            null
+        },
         onClick = { showMenu.value = true },
     )
 

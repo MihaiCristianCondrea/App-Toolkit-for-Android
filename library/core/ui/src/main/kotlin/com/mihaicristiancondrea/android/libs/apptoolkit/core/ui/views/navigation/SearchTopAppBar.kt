@@ -33,12 +33,11 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -52,6 +51,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
@@ -105,8 +105,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  * @param showSupportAction Whether to render the Support overflow action when a callback exists.
  * @param scrollBehavior Applied to the bar, defining how it behaves as content is scrolled.
  * @param windowInsets Insets the bar consumes.
+ * @param navigationButtonStyle Button style for the navigation icon; defaults to expressive tonal.
+ * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SearchTopAppBar(
     navigationIcon: ImageVector?,
@@ -126,6 +127,8 @@ fun SearchTopAppBar(
     showSupportAction: Boolean = true,
     scrollBehavior: TopAppBarScrollBehavior? = null,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
+    supportActionStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     val titleSlot: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
@@ -180,18 +183,34 @@ fun SearchTopAppBar(
 
     val navigationSlot: @Composable () -> Unit = {
         navigationIcon?.let { icon ->
-            AnimatedIconButtonDirection(
-                icon = ToolkitIcon.Vector(imageVector = icon),
-                contentDescription = stringResource(id = R.string.go_back),
-                onClick = onNavigationIconClick,
-                feedback = ButtonFeedback(hapticFeedbackType = null),
-            )
+            Box(
+                modifier = Modifier.padding(
+                    start = MaterialTheme.spacing.small,
+                    end = MaterialTheme.spacing.extraSmall,
+                ),
+            ) {
+                AnimatedIconButtonDirection(
+                    icon = ToolkitIcon.Vector(imageVector = icon),
+                    contentDescription = stringResource(id = R.string.go_back),
+                    onClick = onNavigationIconClick,
+                    style = navigationButtonStyle,
+                    containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                        MaterialTheme.colorScheme.surfaceContainerHighest
+                    } else {
+                        null
+                    },
+                    feedback = ButtonFeedback(hapticFeedbackType = null),
+                )
+            }
         }
     }
 
     val actionsSlot: @Composable RowScope.() -> Unit = {
         if (showSupportAction && onSupportClick != null) {
-            SupportMenuAction(onSupportClick = onSupportClick)
+            SupportMenuAction(
+                onSupportClick = onSupportClick,
+                style = supportActionStyle,
+            )
         }
         actions()
     }

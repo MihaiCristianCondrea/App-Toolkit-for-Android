@@ -19,11 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigatio
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -34,9 +34,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 
 /**
@@ -59,8 +61,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  * @param actions Additional destination-owned app bar actions.
  * @param scrollBehavior A [TopAppBarScrollBehavior] to be applied to the top app bar,
  * which defines its behavior when content is scrolled.
+ * @param navigationButtonStyle Button style for the navigation icon; defaults to expressive tonal.
+ * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MainTopAppBar(
     title: String = stringResource(id = CommonR.string.app_name),
@@ -72,6 +75,8 @@ fun MainTopAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
+    supportActionStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     val titleSlot: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
@@ -89,18 +94,34 @@ fun MainTopAppBar(
 
     val navigationSlot: @Composable () -> Unit = {
         navigationIcon?.let {
-            AnimatedIconButtonDirection(
-                icon = ToolkitIcon.Vector(imageVector = it),
-                contentDescription = stringResource(id = R.string.go_back),
-                onClick = onNavigationIconClick,
-                feedback = ButtonFeedback(hapticFeedbackType = null),
-            )
+            Box(
+                modifier = Modifier.padding(
+                    start = MaterialTheme.spacing.small,
+                    end = MaterialTheme.spacing.extraSmall,
+                ),
+            ) {
+                AnimatedIconButtonDirection(
+                    icon = ToolkitIcon.Vector(imageVector = it),
+                    contentDescription = stringResource(id = R.string.go_back),
+                    onClick = onNavigationIconClick,
+                    style = navigationButtonStyle,
+                    containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                        MaterialTheme.colorScheme.surfaceContainerHighest
+                    } else {
+                        null
+                    },
+                    feedback = ButtonFeedback(hapticFeedbackType = null),
+                )
+            }
         }
     }
 
     val actionsSlot: @Composable RowScope.() -> Unit = {
         if (showSupportAction && onSupportClick != null) {
-            SupportMenuAction(onSupportClick = onSupportClick)
+            SupportMenuAction(
+                onSupportClick = onSupportClick,
+                style = supportActionStyle,
+            )
         }
         actions()
     }

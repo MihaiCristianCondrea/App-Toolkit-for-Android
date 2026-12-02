@@ -34,12 +34,14 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import androidx.navigation3.runtime.NavKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
@@ -108,6 +110,18 @@ class StaticTopBarTest {
     fun `a static large collapsed bar stays expanded`() {
         show(page = false, style = TopBarStyle.LargeCollapsed)
         assertStaticBar()
+    }
+
+    @Test
+    fun `a static large bar stays expanded and keeps its back button stationary while scrolling`() {
+        show(page = true, style = TopBarStyle.Large)
+        val goBack = compose.activity.getString(CoreUiR.string.go_back)
+        val backBoundsBefore = compose.onNodeWithContentDescription(goBack).fetchSemanticsNode().boundsInRoot
+        assertStaticBar()
+        assertEquals(
+            backBoundsBefore,
+            compose.onNodeWithContentDescription(goBack).fetchSemanticsNode().boundsInRoot,
+        )
     }
 
     @Test

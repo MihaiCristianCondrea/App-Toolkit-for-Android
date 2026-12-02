@@ -62,6 +62,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -126,6 +127,8 @@ internal fun ShellRail(
                         if (expanded) R.string.shell_collapse_navigation else R.string.shell_expand_navigation,
                     ),
                     onClick = onMenuClick,
+                    style = GeneralButtonStyle.Tonal,
+                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                     feedback = ButtonFeedback(hapticFeedbackType = null),
                 )
                 AnimatedVisibility(visible = expanded, enter = fadeIn(), exit = fadeOut()) {

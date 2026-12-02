@@ -255,6 +255,14 @@ class ArticleTopBarTest {
         compose.onNodeWithText("Compact Story page").assertExists()
         compose.onAllNodes(HasProgress).assertCountEquals(1)
         compose.onAllNodesWithText("Story page title").assertCountEquals(0)
+        val backNode = compose.onNodeWithContentDescription("Go back")
+        val touchBounds = backNode.fetchSemanticsNode().touchBoundsInRoot
+        val minTouchPx = with(compose.density) { 48.dp.toPx() }
+        assertTrue(touchBounds.width >= minTouchPx - 0.5f)
+        assertTrue(touchBounds.height >= minTouchPx - 0.5f)
+        val backBounds = backNode.getUnclippedBoundsInRoot()
+        val titleBounds = compose.onNodeWithText("Compact Story page", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue("Compact article title overlapped back button: $backBounds vs $titleBounds", titleBounds.left >= backBounds.right)
 
         back()
         compose.onNodeWithText("Story").assertExists()

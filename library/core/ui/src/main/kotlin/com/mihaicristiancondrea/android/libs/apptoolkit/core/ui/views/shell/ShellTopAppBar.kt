@@ -30,12 +30,13 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
@@ -59,6 +60,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleReadingProgress
@@ -151,7 +153,7 @@ fun TopBarStyle.forArticle(article: ArticleTopBarHost?): TopBarStyle =
  * and draws its reading progress over its bottom edge, keeping its height. A [search] field still
  * takes the title's place, and a hidden bar stays hidden.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ShellTopAppBar(
     style: TopBarStyle,
@@ -174,11 +176,11 @@ fun ShellTopAppBar(
     }
     // Wrap centered titles; other styles fill the width available to search.
     val centred = resolvedStyle == TopBarStyle.CenterAligned
-    val textModifier = if (resolvedStyle.isLarge) Modifier else titleModifier
     val titleAlignment = if (centred) Alignment.Center else Alignment.CenterStart
-    val titleContent: @Composable () -> Unit = {
+    // Compact single-row title and search slot. Kept separate from large two-row titles so search
+    // transitions stay pinned to the field height while large titles grow freely with font scaling.
+    val compactTitleContent: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
-        // Fix the slot height so search transitions do not move the bar or its actions.
         AnimatedContent(
             targetState = TitleSlot(search, title, showsArticle),
             // Share a content key across searching tabs to retain the field and avoid flicker.
@@ -225,7 +227,7 @@ fun ShellTopAppBar(
                         text = text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = textModifier.animateContentSize(),
+                        modifier = titleModifier.animateContentSize(),
                     )
                 }
             }
@@ -234,16 +236,16 @@ fun ShellTopAppBar(
     // The bar is a different Material composable per style, and a tab with search is always small,
     // so moving between tabs can swap the bar. Moved rather than rebuilt, the title, the menu button
     // and the actions keep their state across that swap instead of replaying their entrance.
-    val currentTitle by rememberUpdatedState(titleContent)
+    val currentCompactTitle by rememberUpdatedState(compactTitleContent)
     val currentNavigationIcon by rememberUpdatedState(navigationIcon)
     val currentActions by rememberUpdatedState(actions)
-    val movableTitle = remember { movableContentOf { currentTitle() } }
+    val movableCompactTitle = remember { movableContentOf { currentCompactTitle() } }
     val movableNavigationIcon = remember { movableContentOf { currentNavigationIcon() } }
     val movableActions = remember { movableContentWithReceiverOf<RowScope> { currentActions() } }
     Box {
         when (resolvedStyle) {
             TopBarStyle.Small -> TopAppBar(
-                title = movableTitle,
+                title = movableCompactTitle,
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
                 windowInsets = windowInsets,
@@ -252,7 +254,7 @@ fun ShellTopAppBar(
             )
 
             TopBarStyle.CenterAligned -> CenterAlignedTopAppBar(
-                title = movableTitle,
+                title = movableCompactTitle,
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
                 windowInsets = windowInsets,
@@ -260,10 +262,18 @@ fun ShellTopAppBar(
                 scrollBehavior = scrollBehavior,
             )
 
-            TopBarStyle.Large, TopBarStyle.LargeCollapsed -> LargeTopAppBar(
-                title = movableTitle,
+            TopBarStyle.Large, TopBarStyle.LargeCollapsed -> TwoRowsTopAppBar(
+                title = { expanded ->
+                    TwoRowsTopAppBarTitle(
+                        title = title,
+                        expanded = expanded,
+                        animateTitleChanges = true,
+                    )
+                },
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
+                collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+                expandedHeight = TopAppBarDefaults.LargeAppBarExpandedHeight,
                 windowInsets = windowInsets,
                 colors = colors ?: TopAppBarDefaults.topAppBarColors(),
                 scrollBehavior = scrollBehavior,

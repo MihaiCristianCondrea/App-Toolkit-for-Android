@@ -39,6 +39,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -52,7 +53,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 internal fun OverflowMenu(
     entries: List<DrawerEntry>,
     callbacks: NavigationCallbacks,
-    visible: Boolean
+    visible: Boolean,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     if (entries.isEmpty()) return
     var open by remember { mutableStateOf(false) }
@@ -65,6 +67,12 @@ internal fun OverflowMenu(
             fromRight = true,
             icon = ToolkitIcon.Vector(Icons.Outlined.MoreVert),
             contentDescription = stringResource(CoreUiR.string.content_description_more_options),
+            style = style,
+            containerColor = if (style == GeneralButtonStyle.Tonal) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                null
+            },
             onClick = { open = true },
         )
         DropdownMenu(

@@ -58,7 +58,7 @@ internal fun TopBarSearchField(search: TopBarSearch) {
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .fillMaxSize()
-            .padding(end = MaterialTheme.spacing.small),
+            .padding(end = MaterialTheme.spacing.extraSmall),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(

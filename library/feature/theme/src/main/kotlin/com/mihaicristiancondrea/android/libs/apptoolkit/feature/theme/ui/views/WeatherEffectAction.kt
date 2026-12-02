@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views
 
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -26,6 +27,7 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.mappers.iconImageVector
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.dialogs.WeatherEffectDialog
@@ -35,6 +37,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.d
 internal fun WeatherEffectAction(
     effect: WeatherEffect,
     onEffectSelected: (WeatherEffect) -> Unit,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     var open by rememberSaveable { mutableStateOf(value = false) }
 
@@ -42,6 +45,12 @@ internal fun WeatherEffectAction(
         fromRight = true,
         icon = ToolkitIcon.Vector(imageVector = effect.iconImageVector()),
         contentDescription = stringResource(id = R.string.weather_effect),
+        style = style,
+        containerColor = if (style == GeneralButtonStyle.Tonal) {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        } else {
+            null
+        },
         onClick = { open = true },
     )
 

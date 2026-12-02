@@ -42,6 +42,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.AppVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
@@ -58,12 +59,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  * @param config Version shown in the dialog.
  * @param showDialog Whether the version dialog is currently shown.
  * @param onShowDialogChange Requests a change to the version dialog's visibility.
+ * @param style Button style for the overflow trigger; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
 @Composable
 fun FaqScreenMenuActions(
     config: AppVersionInfo,
     showDialog: Boolean,
     onShowDialogChange: (Boolean) -> Unit,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
@@ -80,6 +83,12 @@ fun FaqScreenMenuActions(
         fromRight = true,
         contentDescription = stringResource(id = CoreUiR.string.content_description_more_options),
         icon = ToolkitIcon.Vector(imageVector = Icons.Default.MoreVert),
+        style = style,
+        containerColor = if (style == GeneralButtonStyle.Tonal) {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        } else {
+            null
+        },
         onClick = { showMenu.value = true },
     )
 

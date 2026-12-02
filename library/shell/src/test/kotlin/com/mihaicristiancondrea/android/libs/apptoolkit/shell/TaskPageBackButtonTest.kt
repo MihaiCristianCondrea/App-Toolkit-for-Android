@@ -22,9 +22,14 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.unit.dp
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import androidx.navigation3.runtime.NavKey
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
@@ -78,15 +83,20 @@ class TaskPageBackButtonTest {
     fun tearDown() = stopKoin()
 
     @Test
-    fun `a titled page keeps its back arrow by default`() {
+    fun `a titled page keeps its back arrow by default with at least 48dp touch target`() {
         show(backButton = true, ownFrame = false)
         compose.onAllNodesWithContentDescription(goBack).assertCountEquals(1)
+        val backNode = compose.onNodeWithContentDescription(goBack).fetchSemanticsNode()
+        val minTouchPx = with(compose.density) { 48.dp.toPx() }
+        assertTrue(backNode.touchBoundsInRoot.width >= minTouchPx - 0.5f)
+        assertTrue(backNode.touchBoundsInRoot.height >= minTouchPx - 0.5f)
     }
 
     @Test
-    fun `a titled task page drops the arrow and keeps its title`() {
+    fun `a titled task page drops the arrow and aligns its title to the leading keyline`() {
         show(backButton = false, ownFrame = false)
-        compose.onNodeWithText("Cleanup").assertExists()
+        val titleBounds = compose.onNodeWithText("Cleanup").getUnclippedBoundsInRoot()
+        assertEquals(16f, titleBounds.left.value, 1f)
         compose.onAllNodesWithContentDescription(goBack).assertCountEquals(0)
     }
 

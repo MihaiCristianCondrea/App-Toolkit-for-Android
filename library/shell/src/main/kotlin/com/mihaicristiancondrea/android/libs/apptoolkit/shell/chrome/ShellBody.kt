@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -47,6 +46,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.Menu
 import androidx.compose.material3.BottomAppBarDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -77,6 +77,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ToolkitFabColumn
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.rememberFabScrollBehavior
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.HideOnScrollTopBar
@@ -116,6 +117,7 @@ import kotlinx.coroutines.launch
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ShellBody(
     graph: ShellGraph,
@@ -220,15 +222,21 @@ internal fun ShellBody(
                     style = style,
                     title = title,
                     navigationIcon = {
-                        // One button for both roles, so the menu becoming a back arrow crossfades in
-                        // place; it slides out only where there is neither, beside a rail or drawer.
+                        // One expressive tonal button for both drawer and back roles so switching
+                        // between them crossfades in place without shifting the title.
                         AnimatedIconButtonDirection(
+                            modifier = Modifier.padding(
+                                start = MaterialTheme.spacing.small,
+                                end = MaterialTheme.spacing.extraSmall,
+                            ),
                             visible = isChild || showMenuButton,
                             icon = ToolkitIcon.Vector(if (isChild) Icons.AutoMirrored.Filled.ArrowBack else Icons.Outlined.Menu),
                             contentDescription = stringResource(
                                 if (isChild) CoreUiR.string.go_back else R.string.shell_open_navigation,
                             ),
                             onClick = if (isChild) navigator::goBack else onMenuClick,
+                            style = GeneralButtonStyle.Tonal,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             // Opening the drawer or going back already moves the screen, so the
                             // Toolkit's main app bar plays only the click sound here.
                             feedback = ButtonFeedback(hapticFeedbackType = null),
