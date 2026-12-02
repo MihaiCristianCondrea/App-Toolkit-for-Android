@@ -45,8 +45,9 @@ instance from the graph using `get(qualifier = named(DataStoreQualifiers.SETTING
 - Consent and diagnostics retain one shared implementation because their keys overlap and bulk
   consent writes must remain atomic. It lives in `:library:integration:consent`, which the
   diagnostics feature already depends on; integration code cannot depend on the feature.
-- A preference stays here only when more than one module reads it. One owner keeps its source,
-  with its keys, in its own `data/local`.
+- Each module keeps its preference source in `data/local` and its typed keys in `data/constants`.
+  `:library:core:datastore` owns shared theme, display, and seasonal keys. It also owns the ads keys
+  used by the ads source and by the migration that runs before the first read of `settings`.
 - Repositories expose application data to UI. `ThemePreferencesRepository` exposes the
   `ThemeMode` enum and `ThemePreferencesState`. The theme data source translates between the
   enum and stored strings. UI collects the repository's state.

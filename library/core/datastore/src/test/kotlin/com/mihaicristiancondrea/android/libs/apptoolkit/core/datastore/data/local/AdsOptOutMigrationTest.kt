@@ -21,7 +21,6 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -31,8 +30,8 @@ import kotlin.test.assertTrue
 
 class AdsOptOutMigrationTest {
 
-    private val adsKey = booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_ADS)
-    private val reduceAdsKey = booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_REDUCE_ADS)
+    private val adsKey = booleanPreferencesKey(name = "ads")
+    private val reduceAdsKey = booleanPreferencesKey(name = "reduce_ads")
 
     private val migration = AdsOptOutMigration()
 
@@ -63,7 +62,7 @@ class AdsOptOutMigrationTest {
 
     @Test
     fun `unrelated preferences survive`() = runTest {
-        val other = booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_AMOLED_MODE)
+        val other = booleanPreferencesKey(name = "amoled_mode")
 
         val after = migration.migrate(mutablePreferencesOf(adsKey to false, other to true))
 

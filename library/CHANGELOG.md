@@ -24,7 +24,10 @@
   droplets with trails. The effect uses batched AGSL on Android 13 and later with a Canvas fallback.
   Rain and snow respond to the system's animation setting while the screen is open.
 - Theme pickers, appearance repositories and their callers use the `ThemeMode` enum. DataStore
-  keeps the existing values and keys. Import `DataStoreNamesConstants` from `core.common.data.constants`.
+  keeps the existing values and keys.
+- Toolkit preference keys live in their owning modules' data layers. Use the owning repository
+  or data source in place of `DataStoreNamesConstants`.
+- The permission usage activity theme is now `LibraryPermissionUsageTheme`.
 - Load `dataStoreModule`, `consentModule` and `updateModule` as properties in Koin setup.
 - The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.

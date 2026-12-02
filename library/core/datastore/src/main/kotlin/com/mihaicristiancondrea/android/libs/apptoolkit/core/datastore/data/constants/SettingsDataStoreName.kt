@@ -15,14 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants
 
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
-
-/** Appearance keys also needed by the seasonal source's atomic palette transaction. */
-internal object ThemePreferenceKeys {
-    val dynamicColors = booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_DYNAMIC_COLORS)
-    val staticPaletteId = stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_STATIC_PALETTE_ID)
-}
+/** Filename stem of the toolkit's shared preferences file. */
+internal const val SETTINGS_DATA_STORE_NAME: String = "settings"

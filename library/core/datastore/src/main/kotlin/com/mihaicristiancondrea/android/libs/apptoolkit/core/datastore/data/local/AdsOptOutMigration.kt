@@ -20,8 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.loc
 import androidx.datastore.core.DataMigration
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.AdsPreferenceKeys
 
 /**
  * Migrates the legacy ads opt-out to the release-visible reduced-ads preference.
@@ -35,19 +34,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
  */
 class AdsOptOutMigration : DataMigration<Preferences> {
 
-    private val adsKey = booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_ADS)
-
-    private val reduceAdsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_REDUCE_ADS)
-
     override suspend fun shouldMigrate(currentData: Preferences): Boolean =
-        currentData[adsKey] == false
+        currentData[AdsPreferenceKeys.ads] == false
 
     override suspend fun migrate(currentData: Preferences): Preferences {
         val migrated: MutablePreferences = currentData.toMutablePreferences()
 
-        migrated[reduceAdsKey] = true
-        migrated.remove(adsKey)
+        migrated[AdsPreferenceKeys.reduceAds] = true
+        migrated.remove(AdsPreferenceKeys.ads)
         return migrated
     }
 

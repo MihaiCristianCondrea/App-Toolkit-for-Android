@@ -28,7 +28,6 @@ import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultSeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
@@ -55,7 +54,7 @@ class DefaultSeasonalThemeRepositoryTest {
     private val summer = LocalDate.parse("2026-07-14")
 
     private val preferences = FakePreferencesDataStore(
-        preferencesOf(stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_STATIC_PALETTE_ID) to StaticPaletteIds.GOOGLE_BLUE),
+        preferencesOf(stringPreferencesKey(name = "data_store_static_palette_id") to StaticPaletteIds.GOOGLE_BLUE),
     )
     private val seasonal = DefaultSeasonalThemePreferencesDataSource(preferences)
     private val theme = DefaultThemePreferencesDataSource(preferences)
@@ -204,7 +203,7 @@ class DefaultSeasonalThemeRepositoryTest {
     fun `a palette choice queued before restoration is preserved`() = runTest {
         repository.answerHolidayGreeting(HolidaySeason.CHRISTMAS, christmasEve, useHolidayTheme = true)
         val release = CompletableDeferred<Unit>()
-        val palette = stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_STATIC_PALETTE_ID)
+        val palette = stringPreferencesKey(name = "data_store_static_palette_id")
         val choice = async(start = CoroutineStart.UNDISPATCHED) {
             preferences.updateData { current ->
                 release.await()

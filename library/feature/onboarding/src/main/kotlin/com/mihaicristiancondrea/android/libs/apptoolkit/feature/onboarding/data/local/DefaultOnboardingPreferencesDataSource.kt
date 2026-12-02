@@ -20,28 +20,24 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DataStoreNamesConstants
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.constants.OnboardingPreferenceKeys
 
 /** First-run state stored in the shared `settings` Preferences DataStore. */
 class DefaultOnboardingPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : OnboardingPreferencesDataSource {
 
-    private val startupKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_STARTUP)
-
     override val startup: Flow<Boolean> = dataStore.data.map { preferences: Preferences ->
-        preferences[startupKey] != false
+        preferences[OnboardingPreferenceKeys.startup] != false
     }.distinctUntilChanged()
 
     override suspend fun saveStartup(isFirstTime: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[startupKey] = isFirstTime
+            preferences[OnboardingPreferenceKeys.startup] = isFirstTime
         }
     }
 }
