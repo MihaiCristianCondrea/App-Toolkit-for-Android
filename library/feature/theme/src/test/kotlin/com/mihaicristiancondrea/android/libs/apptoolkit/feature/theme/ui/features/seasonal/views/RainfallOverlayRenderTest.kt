@@ -17,12 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views
 
+import android.graphics.RenderEffect
+import android.os.Build
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.Color
@@ -37,9 +41,12 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.rainfall
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -62,42 +69,101 @@ class RainfallOverlayRenderTest {
 
     @Test
     fun `light phone rain follows motion preference and passes taps through`() {
-        showRain(background = Color.White, tint = Color(0xFF5E7A99))
+        showRain(background = Color.White)
 
-        assertTrue(hasRain(background = Color.White))
         compose.onNodeWithTag(SURFACE).performTouchInput { click(center) }
         compose.runOnIdle { assertEquals(1, taps) }
 
-        setMotion(0f)
-        assertFalse(hasRain(background = Color.White))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            assertTrue(hasRain(background = Color.White))
 
-        setMotion(1f)
-        assertTrue(hasRain(background = Color.White))
+            setMotion(0f)
+            assertFalse(hasRain(background = Color.White))
+
+            setMotion(1f)
+            assertTrue(hasRain(background = Color.White))
+        } else {
+            assertFalse(hasRain(background = Color.White))
+        }
     }
 
     @Test
     @Config(qualifiers = "w900dp-h700dp")
-    fun `dark tablet rain remains visible`() {
+    fun `dark tablet rain renders AOSP shader on API 33+ and no-ops on older APIs`() {
         val background = Color(0xFF172033)
-        showRain(background = background, tint = Color(0xFFB3C7DD))
+        showRain(background = background)
 
-        assertTrue(hasRain(background = background))
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            assertTrue(hasRain(background = background))
+        } else {
+            assertFalse(hasRain(background = background))
+        }
+    }
+
+    @Test
+    fun `view effect loads AOSP rain_shower_layer asset on API 33+ and clears when disabled`() {
+        val appliedEffects = mutableListOf<RenderEffect?>()
+        val enabledState = mutableStateOf(true)
+        val targetView = object : View(compose.activity) {
+            override fun isHardwareAccelerated(): Boolean = true
+
+            override fun setRenderEffect(renderEffect: RenderEffect?) {
+                appliedEffects += renderEffect
+                super.setRenderEffect(renderEffect)
+            }
+        }.apply {
+            layout(0, 0, 320, 640)
+        }
+
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            RainfallViewEffect(
+                targetView = targetView,
+                style = RainfallStyle(),
+                enabled = enabledState.value,
+            )
+        }
+        compose.mainClock.advanceTimeBy(80L)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            assertTrue(appliedEffects.isNotEmpty())
+            assertNotNull(appliedEffects.last())
+
+            setMotion(0f)
+            compose.waitForIdle()
+            assertNull(appliedEffects.last())
+
+            setMotion(1f)
+            compose.waitForIdle()
+            compose.mainClock.advanceTimeBy(80L)
+            assertNotNull(appliedEffects.last())
+
+            compose.runOnIdle { enabledState.value = false }
+            compose.mainClock.advanceTimeByFrame()
+            compose.waitForIdle()
+            assertNull(appliedEffects.last())
+        } else {
+            assertTrue(appliedEffects.isEmpty())
+        }
     }
 
     private var taps = 0
 
-    private fun showRain(background: Color, tint: Color) {
+    private fun showRain(background: Color) {
         compose.mainClock.autoAdvance = false
-        val style = RainfallStyle(colors = listOf(tint), density = 0.65f, gusts = 0f, showers = 0f)
         compose.setContent {
-            Box(Modifier.fillMaxSize().testTag(SURFACE)) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .testTag(SURFACE)
+                    .rainfall(style = RainfallStyle()),
+            ) {
                 Box(
-                    Modifier
+                    modifier = Modifier
                         .matchParentSize()
                         .background(color = background)
-                        .clickable(interactionSource = null, indication = null, onClick = { taps++ }),
+                        .clickable(interactionSource = null, indication = null) { taps++ },
                 )
-                Box(Modifier.matchParentSize().rainfall(style = style))
             }
         }
         compose.mainClock.advanceTimeBy(80L)

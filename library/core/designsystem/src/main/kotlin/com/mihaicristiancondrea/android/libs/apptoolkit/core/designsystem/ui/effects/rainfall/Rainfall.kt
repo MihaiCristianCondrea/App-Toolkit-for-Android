@@ -17,31 +17,35 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall
 
+import android.os.Build
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.ParticleEffectNode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AospWeatherRenderNode
 
 /**
- * Draws falling rain over this element's content, the way `snowfall` draws snow: streaks at
- * different depths that lean with gusting wind, thicken and thin in showers, and splash where they
- * land. A few foreground beads slide down slowly and leave faint trails.
+ * Applies the verbatim AOSP Android 17 `shaders/rain_shower_layer.agsl` rain effect to this
+ * element's content: three depth layers of wind-swept streaks, two layers of sliding glass
+ * droplets with sticky trails, static evaporating droplets, and optical refraction.
  *
- * The rain is drawn after the content, so it sits on top of it, and it takes no input: taps go
- * through to whatever is underneath. Apply it last in a chain to cover everything the element draws.
+ * Wrap the content you want rained over so the shader can sample and refract its pixels. The
+ * modifier takes no input: taps pass through untouched.
  *
- * Android 13 and later use a RuntimeShader on a hardware canvas. A cached Canvas sprite supplies
- * the same streak profile on older versions and software canvases.
+ * Runs on Android 13 and later (via `GraphicsLayer.renderEffect` on hardware canvases). On older
+ * Android versions where `RuntimeShader` is unavailable, this modifier draws the content unchanged
+ * and schedules no frames.
  *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while rain falls, and the
- * frame loop follows the composition's frame clock, so it stops while the window is in the
- * background. A system animation scale of zero hides the effect and stops its frame loop.
+ * frame loop follows the composition's frame clock, stopping while the window is in the background
+ * or when the system animation scale is zero.
  *
  * ```
- * Box(Modifier.fillMaxSize().rainfall(RainfallStyle(density = 0.5f, wind = 0.2f)))
+ * Box(Modifier.fillMaxSize().rainfall()) {
+ *     ScreenContent()
+ * }
  * ```
  *
- * @param style Appearance and motion of the drops.
+ * @param style Intensity and speed parameters for the AOSP shader.
  * @param enabled When false nothing is drawn and no frames are requested.
  */
 fun Modifier.rainfall(
@@ -52,12 +56,34 @@ fun Modifier.rainfall(
 private data class RainfallElement(
     val style: RainfallStyle,
     val enabled: Boolean,
-) : ModifierNodeElement<ParticleEffectNode<RainfallStyle>>() {
+) : ModifierNodeElement<AospWeatherRenderNode<RainfallStyle>>() {
 
-    override fun create(): ParticleEffectNode<RainfallStyle> =
-        ParticleEffectNode(style = style, enabled = enabled) { RainfallSimulation(style = it) }
+    override fun create(): AospWeatherRenderNode<RainfallStyle> = AospWeatherRenderNode(
+        style = style,
+        enabled = enabled,
+        hasEffect = RainfallStyle::hasRain,
+        timeSpeed = RainfallStyle::speed,
+        loadShader = { assets ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                loadAospRainShader(assets = assets)
+            } else {
+                null
+            }
+        },
+        updateUniforms = { widthPx, heightPx, density, timeSeconds, rainStyle ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                updateAospRainUniforms(
+                    widthPx = widthPx,
+                    heightPx = heightPx,
+                    density = density,
+                    timeSeconds = timeSeconds,
+                    style = rainStyle,
+                )
+            }
+        },
+    )
 
-    override fun update(node: ParticleEffectNode<RainfallStyle>) {
+    override fun update(node: AospWeatherRenderNode<RainfallStyle>) {
         node.update(style = style, enabled = enabled)
     }
 

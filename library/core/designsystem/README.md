@@ -80,8 +80,8 @@ flowchart TD
 
 - `AppTheme`, `AppThemeConfig`, `ColorPalette`, palette providers/values, theme models, and
   selection composables.
-- `Modifier.snowfall`, `SnowfallStyle`, and `SnowflakeShape`.
-- `Modifier.rainfall` and `RainfallStyle`.
+- `Modifier.snowfall`, `SnowfallViewEffect`, and `SnowfallStyle`.
+- `Modifier.rainfall`, `RainfallViewEffect`, and `RainfallStyle`.
 - `isAppInDarkTheme(themeMode)`, the same light or dark decision `AppTheme` makes, for surfaces
   that need it without composing a whole theme.
 - `ColorScheme.toSwatchColors()`, the colors a palette swatch shows.
@@ -378,29 +378,31 @@ overlay). A rule naming a moved or renamed file matches nothing, so update the l
 a profile generated from a Macrobenchmark startup journey on a device, extended with a Settings and
 Theme journey if those screens matter, and measured against a release build before and after.
 
-`Modifier.snowfall(SnowfallStyle)` in `ui.effects.snowfall` draws falling snow over an element. It
-runs in the draw phase only, keeps flake state in plain arrays rather than snapshot state, and
-follows the composition's frame clock, so nothing recomposes while snow falls and it stops in the
-background. `SnowfallStyle` sets density, colors, flake size, speed, wind, opacity, and shape. The
-motion lives in `SnowfallSimulation`, which is covered by JVM tests.
+`Modifier.snowfall(SnowfallStyle)` in `ui.effects.snowfall` and `Modifier.rainfall(RainfallStyle)`
+in `ui.effects.rainfall` load the verbatim
+[AOSP Android 17 Weather Effects](https://android.googlesource.com/platform/frameworks/libs/systemui/+/refs/tags/android-security-17.0.0_r3/weathereffects/graphics/)
+AGSL shader assets (Apache 2.0):
 
-`Modifier.rainfall(RainfallStyle)` in `ui.effects.rainfall` draws rain after the element's content.
-Soft, curved streaks fall at different depths and follow the wind. Landings produce spray and
-flattened ripples. A few of the nearest drops slide slowly down the glass with a trail and
-highlight. All three are drawn within the same bounds.
-`RainfallStyle` controls color, density, geometry, opacity, wind, showers, splashes and the drop cap.
+- Snow loads `shaders/snow_effect.agsl`, its `#include` shaders (`constants.agsl`, `utils.agsl`,
+  `snow.agsl`), and chains `shaders/snow_flake_samples.agsl` as its child flake-pattern shader:
+  atmospheric range conversion, subtle frost tint, and five parallax layers of soft irregular
+  flakes scaled across screen widths with AOSP's `computeDefaultGridSize` formula.
+- Rain loads `shaders/rain_shower_layer.agsl` and its `#include` shaders (`constants.agsl`,
+  `utils.agsl`, `rain_constants.agsl`, `rain_shower.agsl`, `rain_splash.agsl`, `glass_rain.agsl`):
+  atmospheric range conversion, three depth layers of wind-bent streaks, two layers of sliding
+  glass droplets with sticky micro-trails, static evaporating droplets, optical refraction,
+  highlights, and contact shadows, scaled with the same `computeDefaultGridSize` formula.
 
-On Android 13 and above, a hardware canvas draws the streaks in one batched AGSL draw. Older
-versions and software canvases draw cached sprites of the same streak profile. The simulation and
-render buffers are reused between frames. The modifier does not participate in hit testing, and
-the shared particle frame loop observes the Compose motion duration scale. A scale of zero hides
-the effects and stops frame requests until motion is enabled again.
+On Android 13 and above, a hardware-accelerated canvas records the element into a `GraphicsLayer`
+and runs the shader as a `RenderEffect` so rain droplets refract and snowflakes composite against
+the content underneath. Older API levels and software canvases render the content unchanged without
+scheduling frames. `SnowfallViewEffect(targetView, style, enabled)` and
+`RainfallViewEffect(targetView, style, enabled)` apply the same AOSP `RenderEffect`s directly to
+an Android `View` when the weather layer sits outside the target hierarchy, such as
+`SeasonalThemeOverlay` over an activity's content view.
 
-The depth layers and drop lighting take cues from
-[AOSP Weather Effects](https://android.googlesource.com/platform/frameworks/libs/systemui/+/refs/tags/android-security-17.0.0_r3/weathereffects/graphics/),
-whose source carries the Apache 2.0 license. Wallpaper refraction samples image layers owned by
-that renderer. The Toolkit overlay shades the drops without sampling or distorting the app's
-content.
+Both weather paths stay out of hit testing, pause with Compose's frame clock, and hide the effect
+when the system motion duration scale is zero.
 
 ## Current risks
 

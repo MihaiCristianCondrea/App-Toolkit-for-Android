@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
@@ -38,7 +37,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
  * [contentPadding] insets the content from the card edges. Drop the horizontal inset for content
  * that scrolls sideways or is meant to bleed to the card edge, so it is not clipped short of it.
  */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ShowcaseSurface(
     modifier: Modifier = Modifier,
@@ -47,13 +45,12 @@ fun ShowcaseSurface(
     onClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val containerColor = MaterialTheme.colorScheme.surfaceContainerLow
     if (onClick != null) {
         Surface(
             onClick = onClick,
             modifier = modifier.fillMaxWidth(),
             shape = shape,
-            color = containerColor,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
             tonalElevation = MaterialTheme.elevation.level1,
         ) {
             Column(
@@ -65,7 +62,7 @@ fun ShowcaseSurface(
         Surface(
             modifier = modifier.fillMaxWidth(),
             shape = shape,
-            color = containerColor,
+            color = MaterialTheme.colorScheme.surfaceContainerLow,
             tonalElevation = MaterialTheme.elevation.level1,
         ) {
             Column(

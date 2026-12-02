@@ -78,7 +78,7 @@ fun ThemeSettingsScreen() {
                         dispatch(ThemeSettingsEvent.SelectStaticPalette(id = action.id))
                     }
                     is ThemeSettingsAction.SelectThemeMode -> {
-                        telemetry.logEvent(event = themeModeSelectEvent(mode = action.mode))
+                        telemetry.logEvent(event = themeModeSelectEvent(mode = action.mode.name))
                         dispatch(ThemeSettingsEvent.SelectThemeMode(mode = action.mode))
                     }
                     is ThemeSettingsAction.SetAmoledMode -> {

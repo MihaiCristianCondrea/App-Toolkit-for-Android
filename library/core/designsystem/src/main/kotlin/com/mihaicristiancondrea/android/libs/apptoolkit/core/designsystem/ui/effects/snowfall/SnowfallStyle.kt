@@ -18,44 +18,23 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 
 /**
- * Appearance and motion of [snowfall].
+ * Parameters passed to the AOSP Android 17 `snow_effect.agsl` shader by [snowfall] and
+ * [SnowfallViewEffect].
  *
- * @property density How much snow falls, from `0` (none) to `1` (a blizzard). The flake count
- * scales with the drawn area, so a phone and a tablet at the same density look equally snowy.
- * @property colors Flake colors, picked at random per flake. Choose colors that stand apart from
- * the surface behind them: white flakes disappear on a light theme.
- * @property minSize Smallest flake diameter.
- * @property maxSize Largest flake diameter. Larger flakes also fall faster, so size doubles as depth.
- * @property speed Fall speed multiplier. `1` is a gentle drift; values above `2` look like a storm.
- * @property wind Constant horizontal drift from `-1` (strong wind to the left) to `1` (to the right).
- * @property minAlpha Opacity of the faintest flakes.
- * @property maxAlpha Opacity of the most visible flakes.
- * @property shape How the flakes are drawn.
- * @property maxFlakes Hard cap on the flake count, which bounds the per-frame cost on large or
- * very dense surfaces.
+ * @property intensity Snow density passed to the shader's `intensity` uniform, from `0` (none) to
+ * `1` (AOSP's default snowfall).
+ * @property speed Multiplier applied to elapsed shader time on top of AOSP's base snow speed. `1`
+ * matches Android OS timing.
  */
 @Immutable
 data class SnowfallStyle(
-    val density: Float = 0.35f,
-    val colors: List<Color> = listOf(Color.White),
-    val minSize: Dp = 2.dp,
-    val maxSize: Dp = 7.dp,
+    val intensity: Float = 1f,
     val speed: Float = 1f,
-    val wind: Float = 0f,
-    val minAlpha: Float = 0.45f,
-    val maxAlpha: Float = 0.95f,
-    val shape: SnowflakeShape = SnowflakeShape.Mixed,
-    val maxFlakes: Int = 160,
 ) {
     init {
-        require(colors.isNotEmpty()) { "SnowfallStyle needs at least one color" }
-        require(minSize <= maxSize) { "minSize must not exceed maxSize" }
-        require(minAlpha <= maxAlpha) { "minAlpha must not exceed maxAlpha" }
-        require(maxFlakes >= 0) { "maxFlakes must not be negative" }
+        require(intensity in 0f..1f) { "intensity must be between 0 and 1" }
+        require(speed >= 0f) { "speed must not be negative" }
     }
 }

@@ -126,19 +126,22 @@ What people see:
 - Accepting applies the holiday palette. Halloween also enables dark mode, restoring the previous mode
   after the holiday if it has not been changed. When the holiday ends, the palette and wallpaper-colors
   setting they had before come back, unless they picked another palette during the holiday.
-- Snow falls over the app while the Christmas palette is on screen, during the Christmas season.
-  The particle frame loop hides rain and snow while the system animator duration scale is zero,
-  including when it changes while the activity is open.
+- Snow falls over the app on Android 13 and later while the Christmas palette is on screen, during
+  the Christmas season, using the verbatim AOSP Android 17 `snow_effect.agsl` shader. The weather
+  frame loop hides rain and snow while the system animator duration scale is zero, including when
+  it changes while the activity is open.
 - Tapping the build version five times on the About screen unlocks the seasonal themes. From then
   on the Christmas and Halloween palettes stay in the palette list all year, snow follows the
   Christmas palette outside the season too, and the theme page's app bar gets a weather effect
   action. Its icon shows the effect in use, and it opens a dialog of radio rows, applied with Done,
   like the display settings' startup page dialog:
   - Automatic, the default: snow with the Christmas palette, as described above.
-  - Snow: snow falls over the app, whatever the palette and the season.
-  - Rain: rain falls over the app, whatever the palette. Gusts bend the tapered drops in depth,
-    and landings leave short sprays and ripples. While the Christmas palette is worn during the Christmas season,
-    snow falls instead, and the rain comes back once the season is over.
+  - Snow: snow falls over the app on Android 13 and later, whatever the palette and the season,
+    using the verbatim AOSP Android 17 `snow_effect.agsl` shader with five parallax depth layers.
+  - Rain: rain falls over the app on Android 13 and later, whatever the palette, using the
+    verbatim AOSP Android 17 `rain_shower_layer.agsl` shader with falling depth layers and glass
+    droplets that optically refract the UI underneath. While the Christmas palette is worn during
+    the Christmas season, snow falls instead, and the rain comes back once the season is over.
   - Off: nothing falls, and the Christmas palette stays.
 
   The choice is stored with `SeasonalThemeRepository.setWeatherEffect` as a `WeatherEffect`. The

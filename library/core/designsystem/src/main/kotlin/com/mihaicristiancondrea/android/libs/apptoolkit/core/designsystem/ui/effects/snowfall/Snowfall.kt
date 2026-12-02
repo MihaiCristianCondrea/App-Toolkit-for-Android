@@ -17,26 +17,35 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall
 
+import android.os.Build
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.ParticleEffectNode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AospWeatherRenderNode
 
 /**
- * Draws falling snow over this element's content.
+ * Applies the verbatim AOSP Android 17 `shaders/snow_effect.agsl` snow effect to this element's
+ * content: atmospheric range conversion and subtle frost tint plus five parallax depth layers of
+ * soft, irregular flakes sampled from `shaders/snow_flake_samples.agsl`.
  *
- * The snow is drawn after the content, so it sits on top of it, and it takes no input: taps go
- * through to whatever is underneath. Apply it last in a chain to cover everything the element draws.
+ * Wrap the content you want snowed over so the shader can composite flakes against its pixels. The
+ * modifier takes no input: taps pass through untouched.
+ *
+ * Runs on Android 13 and later (via `GraphicsLayer.renderEffect` on hardware canvases). On older
+ * Android versions where `RuntimeShader` is unavailable, this modifier draws the content unchanged
+ * and schedules no frames.
  *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while snow falls, and the
- * frame loop follows the composition's frame clock, so it stops while the window is in the
- * background. A system animation scale of zero hides the effect and stops its frame loop.
+ * frame loop follows the composition's frame clock, stopping while the window is in the background
+ * or when the system animation scale is zero.
  *
  * ```
- * Box(Modifier.fillMaxSize().snowfall(SnowfallStyle(density = 0.5f, wind = 0.2f)))
+ * Box(Modifier.fillMaxSize().snowfall()) {
+ *     ScreenContent()
+ * }
  * ```
  *
- * @param style Appearance and motion of the flakes.
+ * @param style Intensity and speed parameters for the AOSP shader.
  * @param enabled When false nothing is drawn and no frames are requested.
  */
 fun Modifier.snowfall(
@@ -47,12 +56,34 @@ fun Modifier.snowfall(
 private data class SnowfallElement(
     val style: SnowfallStyle,
     val enabled: Boolean,
-) : ModifierNodeElement<ParticleEffectNode<SnowfallStyle>>() {
+) : ModifierNodeElement<AospWeatherRenderNode<SnowfallStyle>>() {
 
-    override fun create(): ParticleEffectNode<SnowfallStyle> =
-        ParticleEffectNode(style = style, enabled = enabled) { SnowfallSimulation(style = it) }
+    override fun create(): AospWeatherRenderNode<SnowfallStyle> = AospWeatherRenderNode(
+        style = style,
+        enabled = enabled,
+        hasEffect = SnowfallStyle::hasSnow,
+        timeSpeed = SnowfallStyle::effectiveSpeed,
+        loadShader = { assets ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                loadAospSnowShader(assets = assets)
+            } else {
+                null
+            }
+        },
+        updateUniforms = { widthPx, heightPx, density, timeSeconds, snowStyle ->
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                updateAospSnowUniforms(
+                    widthPx = widthPx,
+                    heightPx = heightPx,
+                    density = density,
+                    timeSeconds = timeSeconds,
+                    style = snowStyle,
+                )
+            }
+        },
+    )
 
-    override fun update(node: ParticleEffectNode<SnowfallStyle>) {
+    override fun update(node: AospWeatherRenderNode<SnowfallStyle>) {
         node.update(style = style, enabled = enabled)
     }
 
