@@ -26,27 +26,12 @@ import android.content.res.AssetManager
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AOSP_EMPTY_MASK_SHADER
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AOSP_IDENTITY_MATRIX_3X3
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.computeAospWeatherAspectRatio
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.computeAospWeatherGridScale
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.loadAospShaderFromAssets
-
-internal const val AOSP_SNOW_SHADER_ASSET_PATH: String = "shaders/snow_effect.agsl"
-internal const val AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH: String = "shaders/snow_flake_samples.agsl"
-
-// Matches AOSP SnowEffect's default steady-state snowSpeed (0.8f).
-internal const val AOSP_SNOW_BASE_SPEED: Float = 0.8f
-
-private const val SNOW_GRID_COLUMNS_BASE: Float = 7f
-private const val SNOW_GRID_ROWS_BASE: Float = 2f
-private const val SNOW_FLAKE_SAMPLES_COLUMN_COUNT: Int = 14
-private const val SNOW_FLAKE_SAMPLES_ROW_COUNT: Int = 4
-private const val SNOW_FLAKE_SAMPLES_SIZE: Int = 100
-private const val SNOW_FLAKE_SAMPLES_BUFFER_WIDTH: Float =
-    (SNOW_FLAKE_SAMPLES_COLUMN_COUNT * SNOW_FLAKE_SAMPLES_SIZE).toFloat()
-private const val SNOW_FLAKE_SAMPLES_BUFFER_HEIGHT: Float =
-    (SNOW_FLAKE_SAMPLES_ROW_COUNT * SNOW_FLAKE_SAMPLES_SIZE).toFloat()
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_EMPTY_MASK_SHADER
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_IDENTITY_MATRIX_3X3
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherAspectRatio
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherGridScale
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.loadAospShaderFromAssets
 
 /**
  * Computes AOSP `SnowEffect.updateGridSize` `(columns, rows)` for the given viewport width and
@@ -54,7 +39,8 @@ private const val SNOW_FLAKE_SAMPLES_BUFFER_HEIGHT: Float =
  */
 internal fun computeAospSnowGridSize(widthPx: Float, density: Float): Pair<Float, Float> {
     val gridScale: Float = computeAospWeatherGridScale(widthPx = widthPx, density = density)
-    return (SNOW_GRID_COLUMNS_BASE * gridScale) to (SNOW_GRID_ROWS_BASE * gridScale)
+    return (WeatherEffectsConstants.SNOW_GRID_COLUMNS_BASE * gridScale) to
+        (WeatherEffectsConstants.SNOW_GRID_ROWS_BASE * gridScale)
 }
 
 /**
@@ -65,18 +51,31 @@ internal fun computeAospSnowGridSize(widthPx: Float, density: Float): Pair<Float
 internal fun loadAospSnowShader(assets: AssetManager): RuntimeShader? = runCatching {
     val flakeSamplesShader: RuntimeShader = loadAospShaderFromAssets(
         assets = assets,
-        assetPath = AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH,
+        assetPath = WeatherEffectsConstants.AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH,
     ).apply {
-        setFloatUniform("canvasSize", SNOW_FLAKE_SAMPLES_BUFFER_WIDTH, SNOW_FLAKE_SAMPLES_BUFFER_HEIGHT)
-        setFloatUniform("snowFlakeSamplesSize", SNOW_FLAKE_SAMPLES_SIZE.toFloat())
+        setFloatUniform(
+            "canvasSize",
+            WeatherEffectsConstants.SNOW_FLAKE_SAMPLES_BUFFER_WIDTH,
+            WeatherEffectsConstants.SNOW_FLAKE_SAMPLES_BUFFER_HEIGHT,
+        )
+        setFloatUniform(
+            "snowFlakeSamplesSize",
+            WeatherEffectsConstants.SNOW_FLAKE_SAMPLES_SIZE.toFloat(),
+        )
     }
-    loadAospShaderFromAssets(assets = assets, assetPath = AOSP_SNOW_SHADER_ASSET_PATH).apply {
+    loadAospShaderFromAssets(
+        assets = assets,
+        assetPath = WeatherEffectsConstants.AOSP_SNOW_SHADER_ASSET_PATH,
+    ).apply {
         // Transparent foreground keeps all five depth layers visible; empty accumulation disables
         // wallpaper subject-outline snow buildup when there is no segmented subject mask.
         setInputBuffer("foreground", AOSP_EMPTY_MASK_SHADER)
         setInputBuffer("accumulatedSnow", AOSP_EMPTY_MASK_SHADER)
         setInputShader("snowFlakeSamples", flakeSamplesShader)
-        setFloatUniform("snowFlakeSamplesSize", SNOW_FLAKE_SAMPLES_SIZE.toFloat())
+        setFloatUniform(
+            "snowFlakeSamplesSize",
+            WeatherEffectsConstants.SNOW_FLAKE_SAMPLES_SIZE.toFloat(),
+        )
         setFloatUniform("transformMatrixBitmap", AOSP_IDENTITY_MATRIX_3X3)
         setFloatUniform("transformMatrixWeather", AOSP_IDENTITY_MATRIX_3X3)
         setFloatUniform("transformMatrixAccumulation", AOSP_IDENTITY_MATRIX_3X3)

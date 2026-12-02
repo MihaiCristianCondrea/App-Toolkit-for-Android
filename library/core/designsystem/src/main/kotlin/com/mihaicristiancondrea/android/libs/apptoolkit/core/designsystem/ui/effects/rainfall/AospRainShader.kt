@@ -26,13 +26,12 @@ import android.content.res.AssetManager
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AOSP_EMPTY_MASK_SHADER
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AOSP_IDENTITY_MATRIX_3X3
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.computeAospWeatherAspectRatio
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.computeAospWeatherGridScale
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.loadAospShaderFromAssets
-
-internal const val AOSP_RAIN_SHADER_ASSET_PATH: String = "shaders/rain_shower_layer.agsl"
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_EMPTY_MASK_SHADER
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_IDENTITY_MATRIX_3X3
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherAspectRatio
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherGridScale
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.loadAospShaderFromAssets
 
 /**
  * Loads the verbatim AOSP `shaders/rain_shower_layer.agsl` asset with its `#include` shaders and
@@ -40,7 +39,10 @@ internal const val AOSP_RAIN_SHADER_ASSET_PATH: String = "shaders/rain_shower_la
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal fun loadAospRainShader(assets: AssetManager): RuntimeShader? = runCatching {
-    loadAospShaderFromAssets(assets = assets, assetPath = AOSP_RAIN_SHADER_ASSET_PATH).apply {
+    loadAospShaderFromAssets(
+        assets = assets,
+        assetPath = WeatherEffectsConstants.AOSP_RAIN_SHADER_ASSET_PATH,
+    ).apply {
         // Transparent foreground keeps all three rain depth layers visible; zero outline disables
         // wallpaper subject-cutout splashes when there is no segmented subject mask.
         setInputBuffer("foreground", AOSP_EMPTY_MASK_SHADER)

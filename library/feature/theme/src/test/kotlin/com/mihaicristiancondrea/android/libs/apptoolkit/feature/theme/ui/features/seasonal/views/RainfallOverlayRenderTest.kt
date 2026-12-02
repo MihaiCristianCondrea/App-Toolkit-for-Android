@@ -42,7 +42,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallViewEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.rainfall
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.rainfall
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull

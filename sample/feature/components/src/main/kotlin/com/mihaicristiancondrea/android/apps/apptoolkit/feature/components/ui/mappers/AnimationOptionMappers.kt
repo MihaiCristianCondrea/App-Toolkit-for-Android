@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.m
 
 import androidx.annotation.StringRes
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIconLoopTrigger
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconLoopTrigger
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
 
 /** Label of the replay mode as it is offered in the animation showcase menu. */
 @StringRes

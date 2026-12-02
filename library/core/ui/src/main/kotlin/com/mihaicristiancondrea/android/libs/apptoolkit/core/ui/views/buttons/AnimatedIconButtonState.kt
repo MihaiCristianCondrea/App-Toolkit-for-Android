@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
 
 /**
  * Snapshot of visual properties animated in place by [AnimatedIconButtonDirection].

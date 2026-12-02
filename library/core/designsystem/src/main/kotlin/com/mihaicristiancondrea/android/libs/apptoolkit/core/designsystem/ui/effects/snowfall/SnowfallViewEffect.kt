@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ef
 import android.os.Build
 import android.view.View
 import androidx.compose.runtime.Composable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.AospWeatherViewEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherViewEffect
 
 /**
  * Applies the verbatim AOSP Android 17 `shaders/snow_effect.agsl` `RenderEffect` directly to

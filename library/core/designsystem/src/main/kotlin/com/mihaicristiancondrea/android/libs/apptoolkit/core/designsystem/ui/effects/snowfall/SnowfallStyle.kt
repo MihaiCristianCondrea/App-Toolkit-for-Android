@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.snowfall
 
 /**
  * Parameters passed to the AOSP Android 17 `snow_effect.agsl` shader by [snowfall] and
@@ -42,5 +44,5 @@ data class SnowfallStyle(
         get() = intensity > 0f
 
     internal val effectiveSpeed: Float
-        get() = speed * AOSP_SNOW_BASE_SPEED
+        get() = speed * WeatherEffectsConstants.AOSP_SNOW_BASE_SPEED
 }

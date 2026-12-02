@@ -17,6 +17,11 @@
   `when` expressions over `AboutItemAction`.
 - `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
   beside `SettingsDetailPlaceholder`. Update its import.
+- `:library:core:designsystem` split `ui.icons` into `ui.models.icons` (`ToolkitIcon`,
+  `ToolkitIconReplayMode`, `ToolkitIconLoopTrigger`), `ui.views.icons` (`AnimatedToolkitIcon`,
+  `ToolkitIconContent`), and `ui.transformers` (`resolveToolkitIcon`, `resolveToolkitIconLoop`).
+  `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, and `bounceClick`,
+  `rainfall`, and `snowfall` moved to `ui.views.modifiers`. Update these imports.
 
 - Theme settings dispatches typed UI actions and separates its weather control and greeting views
   from the destination wiring.

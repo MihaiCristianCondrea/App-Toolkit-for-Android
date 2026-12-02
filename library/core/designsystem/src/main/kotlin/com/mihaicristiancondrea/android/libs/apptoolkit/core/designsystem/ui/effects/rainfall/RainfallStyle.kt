@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.rainfall
 
 /**
  * Parameters passed to the AOSP Android 17 `rain_shower_layer.agsl` shader by [rainfall] and

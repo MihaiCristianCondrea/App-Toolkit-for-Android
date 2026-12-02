@@ -25,10 +25,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R
-
-private const val ROUNDED_AXIS_TAG = "ROND"
-private const val ROUNDED_AXIS_VALUE = 100f
-private const val ITALIC_SLANT = -10f
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.TypographyConstants
 
 private val GoogleSansFlexWeights = listOf(
     FontWeight.Thin,
@@ -54,10 +51,15 @@ private fun googleSansFlexFamily(rounded: Boolean): FontFamily {
                 val settings = buildList {
                     add(FontVariation.weight(weight.weight))
                     if (style == FontStyle.Italic) {
-                        add(FontVariation.slant(ITALIC_SLANT))
+                        add(FontVariation.slant(TypographyConstants.ITALIC_SLANT))
                     }
                     if (rounded) {
-                        add(FontVariation.Setting(ROUNDED_AXIS_TAG, ROUNDED_AXIS_VALUE))
+                        add(
+                            FontVariation.Setting(
+                                TypographyConstants.ROUNDED_AXIS_TAG,
+                                TypographyConstants.ROUNDED_AXIS_VALUE,
+                            ),
+                        )
                     }
                 }
                 add(

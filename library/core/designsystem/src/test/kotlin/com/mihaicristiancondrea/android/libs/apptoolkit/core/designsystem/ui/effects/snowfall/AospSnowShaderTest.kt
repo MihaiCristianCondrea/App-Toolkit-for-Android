@@ -17,7 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.resolveAospShaderIncludes
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.resolveAospShaderIncludes
 import java.io.File
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
@@ -45,15 +46,19 @@ class AospSnowShaderTest {
         assertTrue(SnowfallStyle(intensity = 0.2f).hasSnow)
         assertFalse(SnowfallStyle(intensity = 0f).hasSnow)
 
-        assertEquals(AOSP_SNOW_BASE_SPEED, SnowfallStyle().effectiveSpeed, 1e-5f)
-        assertEquals(AOSP_SNOW_BASE_SPEED * 1.5f, SnowfallStyle(speed = 1.5f).effectiveSpeed, 1e-5f)
+        assertEquals(WeatherEffectsConstants.AOSP_SNOW_BASE_SPEED, SnowfallStyle().effectiveSpeed, 1e-5f)
+        assertEquals(
+            WeatherEffectsConstants.AOSP_SNOW_BASE_SPEED * 1.5f,
+            SnowfallStyle(speed = 1.5f).effectiveSpeed,
+            1e-5f,
+        )
     }
 
     @Test
     fun `bundled AOSP snow_effect and snow_flake_samples assets resolve all includes cleanly`() {
         val assetsRoot = File("src/main/assets")
 
-        val rawSnow = File(assetsRoot, AOSP_SNOW_SHADER_ASSET_PATH).readText()
+        val rawSnow = File(assetsRoot, WeatherEffectsConstants.AOSP_SNOW_SHADER_ASSET_PATH).readText()
         val resolvedSnow = resolveAospShaderIncludes(source = rawSnow) { includePath ->
             File(assetsRoot, includePath).readText()
         }
@@ -63,7 +68,10 @@ class AospSnowShaderTest {
         assertTrue(resolvedSnow.contains("Snow generateSnow("))
         assertTrue(resolvedSnow.contains("const vec4 snowColor = vec4(1., 1., 1., 0.95);"))
 
-        val rawSamples = File(assetsRoot, AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH).readText()
+        val rawSamples = File(
+            assetsRoot,
+            WeatherEffectsConstants.AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH,
+        ).readText()
         val resolvedSamples = resolveAospShaderIncludes(source = rawSamples) { includePath ->
             File(assetsRoot, includePath).readText()
         }

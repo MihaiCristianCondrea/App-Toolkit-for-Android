@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 
 /** The drawer's entries before its [DrawerEntry.Spacer], and the pinned footer after it. */

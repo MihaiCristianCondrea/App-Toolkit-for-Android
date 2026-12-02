@@ -48,7 +48,7 @@ flowchart TD
     Store[ThemePreferencesRepository] --> State[ThemePreferencesState Flow]
     State --> Root[AppTheme]
     Host[Host default ColorPalette] --> Palette[Palette selection]
-    Seasonal[SeasonalPaletteFilter] --> Palette
+    Seasonal[SeasonalPaletteTransformer] --> Palette
     Wallpaper[Android wallpaper colors] --> Dynamic{Dynamic colors enabled and supported?}
     Dynamic -->|yes| Scheme[Dynamic Material color scheme]
     Dynamic -->|no| Palette
@@ -88,11 +88,12 @@ flowchart TD
 - `ToolkitIcon`, `ToolkitIconReplayMode`, `resolveToolkitIcon`, `ToolkitIconContent`, and
   `AnimatedToolkitIcon`. See [the Toolkit Icon API](#toolkit-icon-api) below.
 - `ToolkitFab`, `FabSize` and `FabColor`.
-- `MotionTempo` (`Calm`, `Standard`, `Brisk`) and `MotionTempo.motionScheme()`, the pace of the
-  app's springs. `Standard` is Material's expressive scheme; `Calm`, the shell's default, uses
-  softer, slower springs for a calmer feel. The shell installs the scheme through
-  `MaterialExpressiveTheme`, so every animation that reads `MaterialTheme.motionScheme`
-  (entrances, app bar buttons, title and search swaps, `bounceClick`, state cross-fades) follows it.
+- `MotionTempo` (`Calm`, `Standard`, `Brisk`, in `ui.models`) and `MotionTempo.motionScheme()`
+  (in `ui.mappers`), the pace of the app's springs. `Standard` is Material's expressive scheme;
+  `Calm`, the shell's default, uses softer, slower springs for a calmer feel. The shell installs
+  the scheme through `MaterialExpressiveTheme`, so every animation that reads
+  `MaterialTheme.motionScheme` (entrances, app bar buttons, title and search swaps, `bounceClick`,
+  state cross-fades) follows it.
 - `DimensionConstants` (`ui.constants`), the shared dp level scale (`Level0` through `Level72`)
   used as default values across `Spacing`, `Size`, and `Elevation`, and available to non-composable
   layout defaults in `core:ui`.
@@ -121,9 +122,14 @@ flowchart TD
 ## Toolkit Icon API
 
 `ToolkitIcon` is the icon slot used by every toolkit component that draws an icon: navigation drawer
-items, bottom bar and rail items, and `GeneralButton`. It lives in
-`:library:core:designsystem`, package
-`com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons`.
+items, bottom bar and rail items, and `GeneralButton`. It lives in `:library:core:designsystem`:
+
+- Icon models (`ToolkitIcon`, `ToolkitIconReplayMode`, `ToolkitIconLoopTrigger`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons`
+- Icon renderers (`AnimatedToolkitIcon`, `ToolkitIconContent`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons`
+- Icon resolution (`resolveToolkitIcon`, `resolveToolkitIconLoop`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers`
 
 ### The five sources
 
@@ -344,8 +350,8 @@ playback; it remains local presentation state in `core:designsystem`.
 - Compose collection of `themePreferencesState()` at the design-system boundary.
 - `LocalBouncyAnimationsEnabled`, the design-system-owned UI contract used by interactive core UI
   components without introducing a dependency cycle back from the design system to core UI.
-- `bounceClick` (`ui.effects`), the shared press-feedback modifier consumed by core and navigation
-  UI.
+- `bounceClick` (`ui.views.modifiers`), the shared press-feedback modifier consumed by core and
+  navigation UI.
 - Concrete palette color tables, seasonal filtering (`ui.transformers.filterSeasonalStaticPalettes`),
   typography definitions (`ui.styles.typography.AppTypography`, which registers Google Sans Flex
   variable weights and italic slant on all baseline and emphasized styles, with `ROND = 100`
@@ -384,8 +390,9 @@ overlay). A rule naming a moved or renamed file matches nothing, so update the l
 a profile generated from a Macrobenchmark startup journey on a device, extended with a Settings and
 Theme journey if those screens matter, and measured against a release build before and after.
 
-`Modifier.snowfall(SnowfallStyle)` in `ui.effects.snowfall` and `Modifier.rainfall(RainfallStyle)`
-in `ui.effects.rainfall` load the verbatim
+`Modifier.snowfall(SnowfallStyle)` and `Modifier.rainfall(RainfallStyle)` in `ui.views.modifiers`
+(paired with `SnowfallStyle`/`SnowfallViewEffect` in `ui.effects.snowfall` and
+`RainfallStyle`/`RainfallViewEffect` in `ui.effects.rainfall`) load the verbatim
 [AOSP Android 17 Weather Effects](https://android.googlesource.com/platform/frameworks/libs/systemui/+/refs/tags/android-security-17.0.0_r3/weathereffects/graphics/)
 AGSL shader assets (Apache 2.0):
 
