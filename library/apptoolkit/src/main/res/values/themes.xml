@@ -31,7 +31,7 @@
         <item name="android:fontFamily">@font/google_sans_flex_variable</item>
         <item name="fontFamily">@font/google_sans_flex_variable</item>
     </style>
-    <style name="AppToolkitPermissionUsageTheme" parent="Theme.Material3.DynamicColors.DayNight">
+    <style name="LibraryPermissionUsageTheme" parent="Theme.Material3.DynamicColors.DayNight">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:fontFamily">@font/google_sans_flex_variable</item>

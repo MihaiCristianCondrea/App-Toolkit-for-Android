@@ -138,7 +138,7 @@ class ManifestContractTest {
         assertContains(entry, "android.intent.action.VIEW_PERMISSION_USAGE_FOR_PERIOD\"")
         assertContains(entry, "android.intent.category.DEFAULT")
         assertContains(entry, "android:taskAffinity=\"\"")
-        assertContains(entry, "android:theme=\"@style/AppToolkitPermissionUsageTheme\"")
+        assertContains(entry, "android:theme=\"@style/LibraryPermissionUsageTheme\"")
         assertFalse("VIEW_PERMISSION_USAGE" in File(repositoryRoot, SAMPLE_MANIFEST).readText())
     }
 

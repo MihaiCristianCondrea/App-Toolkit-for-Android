@@ -51,7 +51,7 @@
             android:exported="true"
             android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
             android:taskAffinity=""
-            android:theme="@style/AppToolkitPermissionUsageTheme">
+            android:theme="@style/LibraryPermissionUsageTheme">
             <intent-filter>
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
                 <action android:name="android.intent.action.VIEW_PERMISSION_USAGE_FOR_PERIOD" />
