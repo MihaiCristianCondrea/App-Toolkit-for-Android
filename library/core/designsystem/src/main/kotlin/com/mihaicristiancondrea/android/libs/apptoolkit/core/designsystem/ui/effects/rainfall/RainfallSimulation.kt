@@ -71,6 +71,7 @@ internal class RainfallSimulation(
     private var splashAge = FloatArray(0)
     private var splashColor = IntArray(0)
     private var nextSplash: Int = 0
+    private var glassStart: Int = 0
     private val renderer by lazy(LazyThreadSafetyMode.NONE) { RainfallRenderer(style = style) }
 
     /**
@@ -114,6 +115,7 @@ internal class RainfallSimulation(
         this.pxPerDp = pxPerDp
 
         val count = dropCountFor(widthPx = widthPx, heightPx = heightPx, pxPerDp = pxPerDp)
+        glassStart = count - min(count / PARTICLES_PER_GLASS_DROP, MAX_GLASS_DROPS)
         x = FloatArray(count)
         y = FloatArray(count)
         length = FloatArray(count)
@@ -132,13 +134,18 @@ internal class RainfallSimulation(
         val speed = if (style.speed.isFinite()) style.speed.coerceAtLeast(0f) else 0f
         for (index in 0 until count) {
             val depth = (index + random.nextFloat()) / count
+            val onGlass = index >= glassStart
             length[index] = minLength + (maxLength - minLength) * depth
             thickness[index] = style.thickness.value * pxPerDp * (MIN_THICKNESS + THICKNESS_RANGE * depth)
-            localSlant[index] = windSlant
+            localSlant[index] = slantFor(index, windSlant)
             val responseMillis = FAR_WIND_RESPONSE_MILLIS * (1f - depth) + NEAR_WIND_RESPONSE_MILLIS * depth
             windResponse[index] = 1f / responseMillis
-            fallSpeed[index] = (MIN_FALL_DP_PER_SECOND + FALL_RANGE_DP_PER_SECOND * depth) *
-                speed * pxPerDp / MILLIS_PER_SECOND
+            val fallDpPerSecond = if (onGlass) {
+                MIN_GLASS_FALL_DP_PER_SECOND + GLASS_FALL_RANGE_DP_PER_SECOND * random.nextFloat()
+            } else {
+                MIN_FALL_DP_PER_SECOND + FALL_RANGE_DP_PER_SECOND * depth
+            }
+            fallSpeed[index] = fallDpPerSecond * speed * pxPerDp / MILLIS_PER_SECOND
             splashRadius[index] = style.splashSize.value * pxPerDp * (MIN_SPLASH + SPLASH_RANGE * depth)
             val opacity = (style.minAlpha + (style.maxAlpha - style.minAlpha) * depth).coerceIn(0f, 1f)
             val tint = random.nextInt(style.colors.size)
@@ -146,7 +153,7 @@ internal class RainfallSimulation(
             paletteIndex[index] = tint
             color[index] = (base.toArgb() and 0x00FFFFFF) or ((base.alpha * opacity * 255).roundToInt() shl 24)
             x[index] = random.nextFloat() * width
-            landingY[index] = landingFor(depth)
+            landingY[index] = if (onGlass) height + length[index] else landingFor(depth)
             // Anywhere above where it lands, so the first frames are not one burst of splashes.
             y[index] = random.nextFloat() * min(landingY[index], height)
             visible[index] = true
@@ -185,7 +192,7 @@ internal class RainfallSimulation(
             if (!fall.isFinite()) continue
             val xBefore = x[index]
             val yBefore = y[index]
-            val targetSlant = windSlant + gustAcross * (2f * xBefore / width - 1f)
+            val targetSlant = slantFor(index, windSlant + gustAcross * (2f * xBefore / width - 1f))
             localSlant[index] += (targetSlant - localSlant[index]) * (step * windResponse[index])
             val drift = fall * localSlant[index]
             if (yBefore + fall >= landingY[index] && fall > 0f) {
@@ -207,11 +214,16 @@ internal class RainfallSimulation(
     }
 
     inline fun forEachStreak(draw: (Float, Float, Float, Float, Float, Int, Int) -> Unit) {
-        for (index in 0 until dropCount) {
-            if (!visible[index] || y[index] <= 0f || y[index] - length[index] > height ||
-                length[index] <= 0f || thickness[index] <= 0f || color[index] ushr 24 == 0
-            ) continue
+        for (index in 0 until glassStart) {
+            if (!isDrawable(index)) continue
             draw(x[index], y[index], length[index], thickness[index], localSlant[index], paletteIndex[index], color[index])
+        }
+    }
+
+    inline fun forEachGlassDrop(draw: (Float, Float, Float, Float, Float, Int) -> Unit) {
+        for (index in glassStart until dropCount) {
+            if (!isDrawable(index)) continue
+            draw(x[index], y[index], length[index], thickness[index], localSlant[index], color[index])
         }
     }
 
@@ -221,6 +233,10 @@ internal class RainfallSimulation(
             draw(splashX[index], splashY[index], splashMaxRadius[index], splashAge[index] / SPLASH_MILLIS, splashColor[index])
         }
     }
+
+    private fun isDrawable(index: Int): Boolean =
+        visible[index] && y[index] > 0f && y[index] - length[index] <= height &&
+            length[index] > 0f && thickness[index] > 0f && color[index] ushr 24 != 0
 
     private fun wrapX(value: Float): Float {
         if (value >= 0f && value < width) return value
@@ -242,8 +258,11 @@ internal class RainfallSimulation(
         y[index] = -random.nextFloat() * height * RESPAWN_SPREAD
         x[index] = random.nextFloat() * width
         visible[index] = random.nextFloat() < intensity
-        localSlant[index] = windSlant
+        localSlant[index] = slantFor(index, windSlant)
     }
+
+    private fun slantFor(index: Int, slant: Float): Float =
+        if (index >= glassStart) GLASS_WIND_STRENGTH * slant else slant
 
     /**
      * Nearer drops land lower: the surface reads as ground seen from above. The nearest can land
@@ -283,6 +302,11 @@ internal class RainfallSimulation(
         const val DROPS_PER_SQUARE_DP: Float = 0.0006f
         const val MIN_FALL_DP_PER_SECOND: Float = 350f
         const val FALL_RANGE_DP_PER_SECOND: Float = 650f
+        const val PARTICLES_PER_GLASS_DROP: Int = 16
+        const val MAX_GLASS_DROPS: Int = 6
+        const val MIN_GLASS_FALL_DP_PER_SECOND: Float = 32f
+        const val GLASS_FALL_RANGE_DP_PER_SECOND: Float = 36f
+        const val GLASS_WIND_STRENGTH: Float = 0.12f
         const val MIN_THICKNESS: Float = 0.44f
         const val THICKNESS_RANGE: Float = 0.98f
         const val MAX_SLANT: Float = 0.35f

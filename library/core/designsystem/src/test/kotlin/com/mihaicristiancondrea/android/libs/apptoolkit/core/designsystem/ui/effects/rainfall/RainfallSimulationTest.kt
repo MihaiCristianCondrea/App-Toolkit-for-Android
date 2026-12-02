@@ -68,6 +68,25 @@ class RainfallSimulationTest {
     }
 
     @Test
+    fun `glass drops share the cap and slide more slowly than airborne rain`() {
+        val rain = simulation(RainfallStyle(density = 1f, maxDrops = 32, gusts = 0f))
+        var airborne = 0
+        var glass = 0
+        rain.forEachStreak { _, _, _, _, _, _, _ -> airborne++ }
+        rain.forEachGlassDrop { _, _, _, _, _, _ -> glass++ }
+        assertEquals(30, airborne)
+        assertEquals(2, glass)
+
+        val beforeStreak = rain.positionOf(index = 0).y
+        val beforeBead = rain.positionOf(index = 31).y
+        rain.advance(elapsedMillis = 16f)
+
+        val streakTravel = rain.positionOf(index = 0).y - beforeStreak
+        val beadTravel = rain.positionOf(index = 31).y - beforeBead
+        assertTrue(beadTravel > 0f && beadTravel < streakTravel)
+    }
+
+    @Test
     fun `landing drops splash, unless splashes are off`() {
         val splashing = simulation(RainfallStyle(density = 0.5f))
         val dry = simulation(RainfallStyle(density = 0.5f, splashes = false))

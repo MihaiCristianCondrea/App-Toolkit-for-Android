@@ -30,7 +30,8 @@ import androidx.compose.ui.unit.dp
  * @property colors Drop colors, picked at random per drop. Choose colors that stand apart from the
  * surface behind them.
  * @property minLength Shortest streak.
- * @property maxLength Longest streak. Longer streaks also fall faster, so length doubles as depth.
+ * @property maxLength Longest streak. Airborne streaks tend to speed up at nearer depths.
+ * A small number of the nearest drops slide more slowly down the foreground.
  * @property thickness Reference width of a streak at middle depth. Drops taper along their
  * length, and nearer drops are wider.
  * @property speed Fall speed multiplier. `1` is steady rain.

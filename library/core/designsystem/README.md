@@ -385,9 +385,9 @@ background. `SnowfallStyle` sets density, colors, flake size, speed, wind, opaci
 motion lives in `SnowfallSimulation`, which is covered by JVM tests.
 
 `Modifier.rainfall(RainfallStyle)` in `ui.effects.rainfall` draws rain after the element's content.
-Faint, narrow drops fall in the distance. Nearer drops are wider and faster, with a bright edge
-and a tail that fades into the background. Wind varies across the surface and the drops take time
-to follow each gust. Landings produce spray and flattened ripples within the drawn bounds.
+Soft, curved streaks fall at different depths and follow the wind. Landings produce spray and
+flattened ripples. A few of the nearest drops slide slowly down the glass with a trail and
+highlight. All three are drawn within the same bounds.
 `RainfallStyle` controls color, density, geometry, opacity, wind, showers, splashes and the drop cap.
 
 On Android 13 and above, a hardware canvas draws the streaks in one batched AGSL draw. Older

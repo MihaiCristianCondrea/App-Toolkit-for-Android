@@ -45,6 +45,7 @@ internal class RainfallRenderer(style: RainfallStyle) {
     }
     private val sprayPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val splashThickness = style.thickness.value
+    private val glassRenderer = RainfallGlassRenderer()
 
     fun draw(scope: DrawScope, simulation: RainfallSimulation) {
         val canvas = scope.drawContext.canvas.nativeCanvas
@@ -68,6 +69,9 @@ internal class RainfallRenderer(style: RainfallStyle) {
             val impactStroke = (splashThickness * scope.density * 0.55f).coerceAtLeast(0.5f)
             simulation.forEachSplash { x, y, size, progress, color ->
                 drawSplash(canvas, x, y, size, progress, impactStroke, color)
+            }
+            simulation.forEachGlassDrop { x, y, length, width, slant, color ->
+                glassRenderer.draw(canvas, x, y, length, width, slant, color)
             }
         } finally {
             canvas.restoreToCount(save)

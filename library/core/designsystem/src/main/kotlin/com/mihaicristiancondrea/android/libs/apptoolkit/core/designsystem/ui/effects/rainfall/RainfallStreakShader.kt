@@ -33,13 +33,13 @@ internal fun createRainfallStreakPaint(): Paint? =
 
 private const val STREAK_SHADER = """
     half4 main(float2 uv) {
-        float time = clamp(uv.y, 0.0, 1.0);
-        float tip = clamp((time - 0.86) / 0.14, 0.0, 1.0);
-        float radius = (0.10 + 0.80 * smoothstep(0.0, 0.84, time)) * sqrt(1.0 - tip * tip);
-        float edge = 1.0 - smoothstep(radius * 0.72, radius + 0.07, abs(uv.x));
-        float fade = smoothstep(0.08, 0.88, time) * (1.0 - smoothstep(0.95, 1.0, time));
-        float light = 0.76 + 0.24 * (1.0 - smoothstep(0.12, 0.70, abs(uv.x + 0.24)));
-        half opacity = half(edge * fade);
+        float along = clamp(uv.y, 0.0, 1.0);
+        float across = uv.x;
+        float ovalY = 2.0 * along - 1.0 + 0.22 * across * across;
+        float body = 1.0 - length(float2(across, ovalY));
+        float fade = smoothstep(0.0, 0.72, body) * (0.50 + 0.50 * along);
+        float light = 0.65 + 0.35 * (1.0 - smoothstep(0.10, 0.58, abs(across + 0.18)));
+        half opacity = half(fade);
         return half4(half3(half(light) * opacity), opacity);
     }
 """
