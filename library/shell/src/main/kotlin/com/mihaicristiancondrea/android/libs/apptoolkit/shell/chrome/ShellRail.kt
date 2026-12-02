@@ -34,8 +34,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuOpen
-import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.automirrored.rounded.MenuOpen
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -122,13 +122,12 @@ internal fun ShellRail(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(if (expanded) Icons.AutoMirrored.Outlined.MenuOpen else Icons.Outlined.Menu),
+                    icon = ToolkitIcon.Vector(if (expanded) Icons.AutoMirrored.Rounded.MenuOpen else Icons.Rounded.Menu),
                     contentDescription = stringResource(
                         if (expanded) R.string.shell_collapse_navigation else R.string.shell_expand_navigation,
                     ),
                     onClick = onMenuClick,
-                    style = GeneralButtonStyle.Tonal,
-                    containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                    style = GeneralButtonStyle.Text,
                     feedback = ButtonFeedback(hapticFeedbackType = null),
                 )
                 AnimatedVisibility(visible = expanded, enter = fadeIn(), exit = fadeOut()) {

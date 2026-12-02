@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigatio
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
@@ -52,7 +52,7 @@ fun SupportMenuAction(
     AnimatedIconButtonDirection(
         modifier = Modifier.graphicsLayer { rotationZ = rotation },
         fromRight = true,
-        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MoreVert),
+        icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.MoreVert),
         contentDescription = stringResource(id = R.string.content_description_more_options),
         style = style,
         containerColor = if (style == GeneralButtonStyle.Tonal) {

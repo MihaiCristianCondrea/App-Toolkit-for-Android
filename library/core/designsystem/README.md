@@ -347,7 +347,9 @@ playback; it remains local presentation state in `core:designsystem`.
 - `bounceClick` (`ui.effects`), the shared press-feedback modifier consumed by core and navigation
   UI.
 - Concrete palette color tables, seasonal filtering (`ui.transformers.filterSeasonalStaticPalettes`),
-  typography definitions (`ui.styles.typography.AppTypography`), and dynamic-color resolution.
+  typography definitions (`ui.styles.typography.AppTypography`, which registers Google Sans Flex
+  variable weights and italic slant on all baseline and emphasized styles, with `ROND = 100`
+  enabled on display, headline, and `titleLarge` styles), and dynamic-color resolution.
 
 Static palettes include purple and orange alongside blue, Android, green, red, yellow, rose, skin,
 monochrome, and the seasonal Christmas and Halloween options. Palettes keep their authored colors

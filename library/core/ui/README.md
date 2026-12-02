@@ -408,16 +408,16 @@ app bar, such as tabs, call `PageScaffold` themselves.
   on tabs, the bottom bar, banner and player. What covers it arrives as `LocalContentPadding`, so a
   list adds `contentPadding()` to its own padding and scrolls under the bars instead of stopping
   above them.
-- **Top app bar navigation buttons use `GeneralButtonStyle.Tonal` with `ButtonMeasurements.Small`,**
+- **Top app bar back and dialog close buttons use `GeneralButtonStyle.Tonal` with `ButtonMeasurements.Small`,**
   rendered through `GeneralButton` (or `AnimatedIconButtonDirection` where directional visibility
   or icon crossfading is needed) using native Material 3 Expressive small filled tonal icon button
   proportions (`40 dp` visible circle and `24 dp` icon inside a `48 dp` interactive touch target)
   with `MaterialTheme.colorScheme.surfaceContainerHighest` containers (paired with `onSurface`
-  icons by `GeneralButton`) for back, drawer, and dialog close buttons. Trailing top app bar
-  action buttons default to standard icon buttons (`GeneralButtonStyle.Text`) with
-  `ButtonMeasurements.Small`, while callers can pass `GeneralButtonStyle.Tonal` or another style
-  override when needed. Large collapsing bars render through Material 3 `TwoRowsTopAppBar` with
-  `displaySmallEmphasized` expanded titles and `titleLargeEmphasized` collapsed titles.
+  icons by `GeneralButton`). Drawer menu buttons and trailing top app bar action buttons default
+  to standard icon buttons (`GeneralButtonStyle.Text`) with `ButtonMeasurements.Small`, while
+  callers can pass `GeneralButtonStyle.Tonal` or another style override when needed. Large
+  collapsing bars render through Material 3 `TwoRowsTopAppBar` with `displaySmallEmphasized`
+  expanded titles and `titleLargeEmphasized` collapsed titles.
 - **The scaffolds show the snackbars.** `PageScaffold` and the shell's tab scaffold each draw one
   host above their bars, buttons and the system bars, and provide it to the screen inside as
   `LocalScaffoldSnackbars` (a `ScaffoldSnackbars`) and `LocalPageSnackbarHostState`. A screen

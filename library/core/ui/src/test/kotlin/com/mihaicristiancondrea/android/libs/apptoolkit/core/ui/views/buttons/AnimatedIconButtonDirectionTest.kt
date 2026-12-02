@@ -22,9 +22,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Menu
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.lightColorScheme
@@ -75,7 +75,7 @@ class AnimatedIconButtonDirectionTest {
                 Row {
                     AnimatedIconButtonDirection(
                         visible = visible,
-                        icon = ToolkitIcon.Vector(Icons.Outlined.Search),
+                        icon = ToolkitIcon.Vector(Icons.Rounded.Search),
                         contentDescription = "Search",
                         onClick = {},
                     )
@@ -104,7 +104,7 @@ class AnimatedIconButtonDirectionTest {
             MaterialTheme {
                 Row {
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.AutoMirrored.Filled.ArrowBack),
+                        icon = ToolkitIcon.Vector(Icons.AutoMirrored.Rounded.ArrowBack),
                         contentDescription = "Go back",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Tonal,
@@ -130,7 +130,7 @@ class AnimatedIconButtonDirectionTest {
         compose.setContent {
             MaterialTheme {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(if (isBack) Icons.AutoMirrored.Filled.ArrowBack else Icons.Outlined.Menu),
+                    icon = ToolkitIcon.Vector(if (isBack) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                     contentDescription = if (isBack) "Go back" else "Open menu",
                     onClick = { clicks++ },
                     style = GeneralButtonStyle.Tonal,
@@ -162,13 +162,13 @@ class AnimatedIconButtonDirectionTest {
             MaterialTheme {
                 Row {
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.Outlined.Search),
+                        icon = ToolkitIcon.Vector(Icons.Rounded.Search),
                         contentDescription = "Text action",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Text,
                     )
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.Outlined.Menu),
+                        icon = ToolkitIcon.Vector(Icons.Rounded.Menu),
                         contentDescription = "Outlined action",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Outlined,

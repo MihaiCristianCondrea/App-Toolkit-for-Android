@@ -61,7 +61,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  * @param actions Additional destination-owned app bar actions.
  * @param scrollBehavior A [TopAppBarScrollBehavior] to be applied to the top app bar,
  * which defines its behavior when content is scrolled.
- * @param navigationButtonStyle Button style for the navigation icon; defaults to expressive tonal.
+ * @param navigationButtonStyle Button style for the navigation icon; defaults to standard icon button ([GeneralButtonStyle.Text]).
  * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
 @Composable

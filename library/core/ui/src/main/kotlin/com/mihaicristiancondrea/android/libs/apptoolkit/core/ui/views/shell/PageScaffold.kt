@@ -49,7 +49,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -184,7 +184,7 @@ fun PageScaffold(
                                 ),
                             ) {
                                 AnimatedIconButtonDirection(
-                                    icon = ToolkitIcon.Vector(Icons.AutoMirrored.Filled.ArrowBack),
+                                    icon = ToolkitIcon.Vector(Icons.AutoMirrored.Rounded.ArrowBack),
                                     contentDescription = stringResource(R.string.go_back),
                                     onClick = { if (pageKey != null) navigator.close(pageKey) else navigator.goBack() },
                                     style = navigationButtonStyle,

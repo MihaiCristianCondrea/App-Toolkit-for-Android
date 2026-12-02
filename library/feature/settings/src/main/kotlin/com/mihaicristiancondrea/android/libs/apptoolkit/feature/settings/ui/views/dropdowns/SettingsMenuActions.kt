@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.vie
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -60,7 +60,7 @@ fun SettingsMenuActions(
         modifier = Modifier.graphicsLayer { rotationZ = rotation },
         fromRight = true,
         contentDescription = stringResource(id = CoreUiR.string.content_description_more_options),
-        icon = ToolkitIcon.Vector(imageVector = Icons.Default.MoreVert),
+        icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.MoreVert),
         style = style,
         containerColor = if (style == GeneralButtonStyle.Tonal) {
             MaterialTheme.colorScheme.surfaceContainerHighest

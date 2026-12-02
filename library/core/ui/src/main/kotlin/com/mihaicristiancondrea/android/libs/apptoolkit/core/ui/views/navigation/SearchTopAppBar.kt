@@ -35,7 +35,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.MaterialTheme
@@ -105,7 +106,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  * @param showSupportAction Whether to render the Support overflow action when a callback exists.
  * @param scrollBehavior Applied to the bar, defining how it behaves as content is scrolled.
  * @param windowInsets Insets the bar consumes.
- * @param navigationButtonStyle Button style for the navigation icon; defaults to expressive tonal.
+ * @param navigationButtonStyle Button style for the navigation icon; defaults to standard icon button ([GeneralButtonStyle.Text]).
  * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
 @Composable
@@ -150,6 +151,7 @@ fun SearchTopAppBar(
                     modifier = Modifier.fillMaxSize(),
                     style = GeneralTextFieldStyle.Search,
                     placeholder = searchPlaceholder,
+                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Search),
                     textStyle = MaterialTheme.typography.labelMedium,
                     onSearch = onSearch,
                     trailingContent = {
@@ -162,7 +164,7 @@ fun SearchTopAppBar(
                         ) {
                             GeneralButton(
                                 onClick = { onSearchQueryChange("") },
-                                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Close),
+                                icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Close),
                                 contentDescription = clearSearchContentDescription,
                                 iconSize = ButtonDefaults.IconSize,
                             )

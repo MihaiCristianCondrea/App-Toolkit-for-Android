@@ -43,8 +43,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.BottomAppBarDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
@@ -222,21 +222,26 @@ internal fun ShellBody(
                     style = style,
                     title = title,
                     navigationIcon = {
-                        // One expressive tonal button for both drawer and back roles so switching
-                        // between them crossfades in place without shifting the title.
+                        // One button for both drawer (standard icon) and back (tonal) roles so
+                        // switching between them crossfades in place without shifting the title.
+                        val navigationStyle = if (isChild) GeneralButtonStyle.Tonal else GeneralButtonStyle.Text
                         AnimatedIconButtonDirection(
                             modifier = Modifier.padding(
                                 start = MaterialTheme.spacing.small,
                                 end = MaterialTheme.spacing.extraSmall,
                             ),
                             visible = isChild || showMenuButton,
-                            icon = ToolkitIcon.Vector(if (isChild) Icons.AutoMirrored.Filled.ArrowBack else Icons.Outlined.Menu),
+                            icon = ToolkitIcon.Vector(if (isChild) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                             contentDescription = stringResource(
                                 if (isChild) CoreUiR.string.go_back else R.string.shell_open_navigation,
                             ),
                             onClick = if (isChild) navigator::goBack else onMenuClick,
-                            style = GeneralButtonStyle.Tonal,
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            style = navigationStyle,
+                            containerColor = if (navigationStyle == GeneralButtonStyle.Tonal) {
+                                MaterialTheme.colorScheme.surfaceContainerHighest
+                            } else {
+                                null
+                            },
                             // Opening the drawer or going back already moves the screen, so the
                             // Toolkit's main app bar plays only the click sound here.
                             feedback = ButtonFeedback(hapticFeedbackType = null),

@@ -25,17 +25,17 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Menu
-import androidx.compose.material.icons.outlined.MoreVert
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material.icons.outlined.PrivacyTip
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Tune
+import androidx.compose.material.icons.rounded.Menu
+import androidx.compose.material.icons.rounded.MoreVert
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -308,13 +308,13 @@ class ExpressiveTopAppBarTest {
             title = longTitle,
             actions = {
                 GeneralButton(
-                    icon = ToolkitIcon.Vector(Icons.Outlined.Search),
+                    icon = ToolkitIcon.Vector(Icons.Rounded.Search),
                     contentDescription = "Search settings",
                     onClick = {},
                     style = GeneralButtonStyle.Text,
                 )
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(Icons.Outlined.MoreVert),
+                    icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
                     contentDescription = "More options",
                     onClick = {},
                     style = GeneralButtonStyle.Text,
@@ -444,7 +444,7 @@ class ExpressiveTopAppBarTest {
             AppTheme {
                 SearchTopAppBar(
                     title = "Settings",
-                    navigationIcon = Icons.AutoMirrored.Filled.ArrowBack,
+                    navigationIcon = Icons.AutoMirrored.Rounded.ArrowBack,
                     onNavigationIconClick = {},
                     onSupportClick = {},
                     showSearch = showSearch,
@@ -484,7 +484,7 @@ class ExpressiveTopAppBarTest {
             AppTheme {
                 MainTopAppBar(
                     title = "Preferences",
-                    navigationIcon = if (isBack) Icons.AutoMirrored.Filled.ArrowBack else Icons.Outlined.Menu,
+                    navigationIcon = if (isBack) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu,
                     onNavigationIconClick = {},
                     onSupportClick = {},
                     navigationButtonStyle = navStyle,

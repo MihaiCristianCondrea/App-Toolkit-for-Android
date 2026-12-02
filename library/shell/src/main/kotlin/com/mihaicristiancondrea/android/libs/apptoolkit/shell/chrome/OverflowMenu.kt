@@ -21,7 +21,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -65,7 +65,7 @@ internal fun OverflowMenu(
             modifier = Modifier.graphicsLayer { rotationZ = rotation },
             visible = visible,
             fromRight = true,
-            icon = ToolkitIcon.Vector(Icons.Outlined.MoreVert),
+            icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
             contentDescription = stringResource(CoreUiR.string.content_description_more_options),
             style = style,
             containerColor = if (style == GeneralButtonStyle.Tonal) {

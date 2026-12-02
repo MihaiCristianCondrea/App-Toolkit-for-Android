@@ -33,7 +33,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -208,7 +208,7 @@ internal fun OnboardingScreenContent(
                                         ),
                                     )
                                 },
-                                icon = ToolkitIcon.Vector(imageVector = Icons.Filled.SkipNext),
+                                icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.SkipNext),
                                 contentDescription = stringResource(id = R.string.skip_button_content_description),
                                 label = stringResource(id = R.string.skip_button_text),
                             )

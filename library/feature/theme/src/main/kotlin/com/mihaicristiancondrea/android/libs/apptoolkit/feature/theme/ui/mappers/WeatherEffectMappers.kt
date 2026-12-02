@@ -19,20 +19,20 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.mapper
 
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AcUnit
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.CloudOff
-import androidx.compose.material.icons.outlined.WaterDrop
+import androidx.compose.material.icons.rounded.AcUnit
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.CloudOff
+import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 
 /** Icon shown for the weather effect in the app bar action and its dialog. */
 internal fun WeatherEffect.iconImageVector(): ImageVector = when (this) {
-    WeatherEffect.Automatic -> Icons.Outlined.AutoAwesome
-    WeatherEffect.Snow -> Icons.Outlined.AcUnit
-    WeatherEffect.Rain -> Icons.Outlined.WaterDrop
-    WeatherEffect.Off -> Icons.Outlined.CloudOff
+    WeatherEffect.Automatic -> Icons.Rounded.AutoAwesome
+    WeatherEffect.Snow -> Icons.Rounded.AcUnit
+    WeatherEffect.Rain -> Icons.Rounded.WaterDrop
+    WeatherEffect.Off -> Icons.Rounded.CloudOff
 }
 
 /** Label of the weather effect as it is offered in the dialog. */

@@ -33,8 +33,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -62,7 +62,7 @@ internal fun TopBarSearchField(search: TopBarSearch) {
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                Icons.Outlined.Search,
+                Icons.Rounded.Search,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
@@ -97,7 +97,7 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                 exit = fadeOut() + scaleOut(),
             ) {
                 IconButton(onClick = { state.query = "" }) {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.clear_search))
+                    Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
                 }
             }
         }
