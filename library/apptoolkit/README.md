@@ -185,6 +185,26 @@ drawer {
 Pass `null` for `onShowUpdates` to leave Updates out. The developer options are not a drawer entry:
 the advanced settings offer them once the About screen's version easter egg is found.
 
+## Application preferences
+
+To expose the app's settings from Android's App info page, add this separate intent filter to
+the host's exported shell activity:
+
+```xml
+<intent-filter>
+    <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+    <category android:name="android.intent.category.DEFAULT" />
+</intent-filter>
+```
+
+`toolkitGraph { }` maps the action to `SettingsScreen` by default. A host can supply its own
+mapping with `deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { MySettingsKey } }`.
+The host's mapping takes priority if its destination is registered. `ShellHost` handles cold
+and warm launches through the existing intent handling. No separate settings activity or
+permission is needed. The entry's availability and label depend on the Android Settings app.
+Back follows the host's navigation stack, including any page that was open before the intent.
+The action opens ordinary settings only; it is not proof that the caller is the system.
+
 ## Permission usage
 
 Android's permission manager (from each permission's page) and its privacy dashboard show an

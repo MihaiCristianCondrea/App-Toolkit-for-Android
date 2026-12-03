@@ -6,6 +6,9 @@
 
 ### Added
 
+- `toolkitGraph` routes `Intent.ACTION_APPLICATION_PREFERENCES` to `SettingsScreen` by default.
+  Hosts can expose the entry in Android's App info by declaring the intent filter on their shell
+  activity; a host deep link takes priority.
 - `ScreenActionHandler` connects Compose content to a screen action handler and its ViewModel
   event dispatcher. `rememberTapThreshold` provides a saveable counter for repeated taps.
 - `toErrorMessage(fallback, retryable)` adds the shared Try again action to an error message, and

@@ -121,6 +121,26 @@ class ManifestContractTest {
         assertContains(appGraph, "deepLinks { action(ACTION_OPEN_SETTINGS) { SettingsScreen } }")
     }
 
+    @Test
+    fun `application preferences enter through the exported sample launcher`() {
+        val manifest = File(repositoryRoot, SAMPLE_MANIFEST).readText().replace(XML_COMMENT, "")
+        val activity = Regex(
+            """<activity\b[^>]*android:name="\.app\.main\.ui\.MainActivity"[^>]*>.*?</activity>""",
+            RegexOption.DOT_MATCHES_ALL,
+        ).find(manifest)?.value
+
+        assertNotNull(activity)
+        assertContains(activity, "android:exported=\"true\"")
+        val filters = Regex("""<intent-filter\b[^>]*>.*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(activity).map { it.value }.toList()
+        val preferences = filters.single {
+            "android.intent.action.APPLICATION_PREFERENCES" in it
+        }
+        assertContains(preferences, "android.intent.category.DEFAULT")
+        assertFalse("android.intent.action.MAIN" in preferences)
+        assertFalse("android.intent.category.LAUNCHER" in preferences)
+    }
+
     /**
      * The entry point opens over the system's settings, never inside the app's own task. The host
      * no longer declares one, which would give the system two entry points.

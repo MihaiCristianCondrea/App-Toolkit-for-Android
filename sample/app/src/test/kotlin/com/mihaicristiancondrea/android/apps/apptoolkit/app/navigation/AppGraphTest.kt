@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
 import android.content.Intent
+import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
@@ -203,6 +204,25 @@ class AppGraphTest {
     @Test
     fun `the first-launch screens are start screens`() {
         assertTrue(graph().startOptions.containsAll(listOf(StartupScreen, OnboardingScreen)))
+    }
+
+    @Test
+    fun `system application preferences open the settings page`() {
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(SettingsScreen, graph().keyFor(preferences))
+        assertEquals(SettingsScreen, graph(showDebugPages = true).keyFor(preferences))
+    }
+
+    @Test
+    fun `the host can override the system application preferences destination`() {
+        val graph = toolkitGraph(appTitle = android.R.string.ok) {
+            start(SettingsScreen)
+            deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { AboutScreen } }
+        }
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(AboutScreen, graph.keyFor(preferences))
     }
 
     @Test
