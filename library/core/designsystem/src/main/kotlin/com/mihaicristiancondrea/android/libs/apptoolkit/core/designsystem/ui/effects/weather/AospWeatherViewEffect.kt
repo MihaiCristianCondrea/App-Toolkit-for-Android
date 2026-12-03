@@ -22,10 +22,13 @@ import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import android.os.Build
 import android.view.View
+import androidx.annotation.RequiresApi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
@@ -38,7 +41,8 @@ import kotlinx.coroutines.isActive
 
 /**
  * Drives an AOSP Android 17 weather [RenderEffect] directly on [targetView] on Android 13 and
- * later while hardware acceleration and system animations are active.
+ * later while hardware acceleration and system animations are active. Returns true only when
+ * the caller must draw its Canvas fallback in the overlay.
  */
 @Composable
 internal fun <S : Any> AospWeatherViewEffect(
@@ -55,27 +59,35 @@ internal fun <S : Any> AospWeatherViewEffect(
         timeSeconds: Float,
         style: S,
     ) -> Unit,
-) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
+): Boolean {
+    val active = enabled && hasEffect(style)
+    if (!active) return false
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return true
+    if (weatherRenderPath(Build.VERSION.SDK_INT, targetView.isHardwareAccelerated, true) == WeatherRenderPath.Canvas) {
+        return true
+    }
 
     val currentStyle: S by rememberUpdatedState(newValue = style)
-    val active: Boolean = hasEffect(style)
+    var fallback by remember(targetView) { mutableStateOf(false) }
     val timeHolder: WeatherTimeHolder = remember(targetView) { WeatherTimeHolder() }
 
     DisposableEffect(targetView) {
         onDispose {
-            targetView.setRenderEffect(null)
+            targetView.clearWeatherRenderEffect()
         }
     }
 
-    LaunchedEffect(targetView, enabled, active) {
-        if (!enabled || !active) {
-            targetView.setRenderEffect(null)
-            return@LaunchedEffect
+    LaunchedEffect(targetView) {
+        val shader = try {
+            loadShader(targetView.context.assets)
+        } catch (_: RuntimeException) {
+            null
+        } catch (_: LinkageError) {
+            null
         }
-
-        val shader: RuntimeShader = loadShader(targetView.context.assets) ?: run {
-            targetView.setRenderEffect(null)
+        if (weatherRenderPath(Build.VERSION.SDK_INT, targetView.isHardwareAccelerated, shader != null) == WeatherRenderPath.Canvas || shader == null) {
+            targetView.clearWeatherRenderEffect()
+            fallback = true
             return@LaunchedEffect
         }
         val motionScale: MotionDurationScale? = currentCoroutineContext()[MotionDurationScale]
@@ -83,7 +95,7 @@ internal fun <S : Any> AospWeatherViewEffect(
         try {
             snapshotFlow { motionScale?.scaleFactor != 0f }.collectLatest { motionEnabled ->
                 if (!motionEnabled) {
-                    targetView.setRenderEffect(null)
+                    targetView.clearWeatherRenderEffect()
                     return@collectLatest
                 }
 
@@ -115,15 +127,37 @@ internal fun <S : Any> AospWeatherViewEffect(
                                     WeatherEffectsConstants.AOSP_WEATHER_BACKGROUND_UNIFORM,
                                 ),
                             )
+                        } else if (!targetView.isHardwareAccelerated) {
+                            throw IllegalStateException("Weather view is no longer hardware accelerated")
                         } else {
-                            targetView.setRenderEffect(null)
+                            targetView.clearWeatherRenderEffect()
                         }
                     }
                 }
             }
+        } catch (_: RuntimeException) {
+            // Cancellation is not a shader failure.
+            if (!currentCoroutineContext().isActive) return@LaunchedEffect
+            targetView.clearWeatherRenderEffect()
+            fallback = true
+        } catch (_: LinkageError) {
+            targetView.clearWeatherRenderEffect()
+            fallback = true
         } finally {
-            targetView.setRenderEffect(null)
+            targetView.clearWeatherRenderEffect()
         }
+    }
+    return fallback
+}
+
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+private fun View.clearWeatherRenderEffect() {
+    try {
+        setRenderEffect(null)
+    } catch (_: RuntimeException) {
+        // A view that rejects render effects may also reject clearing one.
+    } catch (_: LinkageError) {
+        // The runtime shader path is unavailable on this device.
     }
 }
 

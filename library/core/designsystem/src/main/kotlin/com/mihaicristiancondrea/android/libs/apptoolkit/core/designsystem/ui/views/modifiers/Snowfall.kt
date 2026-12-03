@@ -19,11 +19,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vi
 
 import android.os.Build
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.SnowfallStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.loadAospSnowShader
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.updateAospSnowUniforms
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.fallback.SnowfallFallbackStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.fallback.SnowfallSimulation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherRenderNode
 
 /**
@@ -34,9 +37,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  * Wrap the content you want snowed over so the shader can composite flakes against its pixels. The
  * modifier takes no input: taps pass through untouched.
  *
- * Runs on Android 13 and later (via `GraphicsLayer.renderEffect` on hardware canvases). On older
- * Android versions where `RuntimeShader` is unavailable, this modifier draws the content unchanged
- * and schedules no frames.
+ * Uses the AOSP shader on Android 13+ hardware canvases and a Canvas fallback on older devices,
+ * software canvases or when shader setup fails.
  *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while snow falls, and the
  * frame loop follows the composition's frame clock, stopping while the window is in the background
@@ -56,9 +58,13 @@ fun Modifier.snowfall(
     enabled: Boolean = true,
 ): Modifier = this then SnowfallElement(style = style, enabled = enabled)
 
+internal fun Modifier.snowfallFallback(style: SnowfallStyle): Modifier =
+    this then SnowfallElement(style = style, enabled = true, fallbackOnly = true)
+
 private data class SnowfallElement(
     val style: SnowfallStyle,
     val enabled: Boolean,
+    val fallbackOnly: Boolean = false,
 ) : ModifierNodeElement<AospWeatherRenderNode<SnowfallStyle>>() {
 
     override fun create(): AospWeatherRenderNode<SnowfallStyle> = AospWeatherRenderNode(
@@ -66,6 +72,16 @@ private data class SnowfallElement(
         enabled = enabled,
         hasEffect = SnowfallStyle::hasSnow,
         timeSpeed = SnowfallStyle::effectiveSpeed,
+        fallbackSpeed = SnowfallStyle::speed,
+        createFallback = { snowStyle ->
+            SnowfallSimulation(
+                style = SnowfallFallbackStyle(
+                    density = snowStyle.intensity,
+                    colors = listOf(Color(0xFFDCE9F5), Color.White),
+                ),
+            )
+        },
+        fallbackOnly = fallbackOnly,
         loadShader = { assets ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 loadAospSnowShader(assets = assets)
@@ -87,7 +103,7 @@ private data class SnowfallElement(
     )
 
     override fun update(node: AospWeatherRenderNode<SnowfallStyle>) {
-        node.update(style = style, enabled = enabled)
+        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly)
     }
 
     override fun InspectorInfo.inspectableProperties() {

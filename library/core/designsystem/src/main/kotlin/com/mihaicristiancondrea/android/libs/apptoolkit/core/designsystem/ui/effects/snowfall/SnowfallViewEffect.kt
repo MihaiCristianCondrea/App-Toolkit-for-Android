@@ -19,8 +19,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ef
 
 import android.os.Build
 import android.view.View
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherViewEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.snowfallFallback
 
 /**
  * Applies the verbatim AOSP Android 17 `shaders/snow_effect.agsl` `RenderEffect` directly to
@@ -32,35 +36,42 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  *
  * The frame loop follows Compose's frame clock, pauses automatically while the window is in the
  * background, and clears [targetView]'s render effect whenever [enabled] becomes false, the system
- * animator duration scale reaches zero, or this composable leaves composition. On API levels below
- * 33 or non-hardware-accelerated views this composable does nothing.
+ * animator duration scale reaches zero, or this composable leaves composition. On older devices,
+ * software views or shader failure, draws the Canvas fallback in this composable's overlay.
  *
- * @param targetView The host content view to composite with the AOSP snow shader.
+ * @param targetView The optional host content view to composite with the AOSP snow shader.
  * @param style Intensity and speed parameters mapped to the snow shader uniforms.
  * @param enabled When false, removes any active snow render effect and stops frame updates.
  */
 @Composable
 fun SnowfallViewEffect(
-    targetView: View,
+    targetView: View?,
     style: SnowfallStyle = SnowfallStyle(),
     enabled: Boolean = true,
 ) {
-    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) return
-    AospWeatherViewEffect(
-        targetView = targetView,
-        style = style,
-        enabled = enabled,
-        hasEffect = SnowfallStyle::hasSnow,
-        timeSpeed = SnowfallStyle::effectiveSpeed,
-        loadShader = { assets -> loadAospSnowShader(assets = assets) },
-        updateUniforms = { widthPx, heightPx, density, timeSeconds, snowStyle ->
-            updateAospSnowUniforms(
-                widthPx = widthPx,
-                heightPx = heightPx,
-                density = density,
-                timeSeconds = timeSeconds,
-                style = snowStyle,
-            )
-        },
-    )
+    if (!enabled || !style.hasSnow) return
+    val useFallback = if (targetView == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+        true
+    } else {
+        AospWeatherViewEffect(
+            targetView = targetView,
+            style = style,
+            enabled = enabled,
+            hasEffect = SnowfallStyle::hasSnow,
+            timeSpeed = SnowfallStyle::effectiveSpeed,
+            loadShader = { assets -> loadAospSnowShader(assets = assets) },
+            updateUniforms = { widthPx, heightPx, density, timeSeconds, snowStyle ->
+                updateAospSnowUniforms(
+                    widthPx = widthPx,
+                    heightPx = heightPx,
+                    density = density,
+                    timeSeconds = timeSeconds,
+                    style = snowStyle,
+                )
+            },
+        )
+    }
+    if (useFallback) {
+        Box(modifier = Modifier.fillMaxSize().snowfallFallback(style = style))
+    }
 }

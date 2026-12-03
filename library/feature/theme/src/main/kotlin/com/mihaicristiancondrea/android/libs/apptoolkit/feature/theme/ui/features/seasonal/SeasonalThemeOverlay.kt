@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal
 
-import android.os.Build
 import android.view.View
 import android.view.ViewGroup
 import androidx.compose.foundation.layout.Box
@@ -49,7 +48,8 @@ import org.koin.compose.viewmodel.koinViewModel
  * the verbatim AOSP `rain_shower_layer.agsl` and `snow_effect.agsl` `RenderEffect`s on the
  * activity's content view so droplets refract and snowflakes composite cleanly over the UI
  * underneath. A host that places this composable directly inside its own root `Box` can skip the
- * manager; in that setup weather targets the host's Compose view.
+ * manager; in that setup weather targets the host's Compose view. Older devices and shader
+ * failures use Canvas particles in the existing overlay instead.
  *
  * Snow and rain are skipped when the person has turned animations off system-wide.
  *
@@ -66,7 +66,7 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     val rainStyle: RainfallStyle = remember { RainfallStyle() }
 
     val weatherTargetView: View? = rememberWeatherTargetView()
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && weatherTargetView != null) {
+    Box(modifier = modifier.fillMaxSize()) {
         when {
             state.showRain -> RainfallViewEffect(
                 targetView = weatherTargetView,
@@ -81,8 +81,6 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
             )
         }
     }
-
-    Box(modifier = modifier.fillMaxSize())
 
     state.greeting?.let { season ->
         AppTheme {

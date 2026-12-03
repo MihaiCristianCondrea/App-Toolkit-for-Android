@@ -24,6 +24,8 @@ import androidx.compose.ui.platform.InspectorInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.loadAospRainShader
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.updateAospRainUniforms
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.fallback.RainfallFallbackStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.fallback.RainfallSimulation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherRenderNode
 
 /**
@@ -34,9 +36,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  * Wrap the content you want rained over so the shader can sample and refract its pixels. The
  * modifier takes no input: taps pass through untouched.
  *
- * Runs on Android 13 and later (via `GraphicsLayer.renderEffect` on hardware canvases). On older
- * Android versions where `RuntimeShader` is unavailable, this modifier draws the content unchanged
- * and schedules no frames.
+ * Uses the AOSP shader on Android 13+ hardware canvases and a Canvas fallback on older devices,
+ * software canvases or when shader setup fails.
  *
  * Only the draw phase runs per frame. Nothing recomposes or re-measures while rain falls, and the
  * frame loop follows the composition's frame clock, stopping while the window is in the background
@@ -56,9 +57,13 @@ fun Modifier.rainfall(
     enabled: Boolean = true,
 ): Modifier = this then RainfallElement(style = style, enabled = enabled)
 
+internal fun Modifier.rainfallFallback(style: RainfallStyle): Modifier =
+    this then RainfallElement(style = style, enabled = true, fallbackOnly = true)
+
 private data class RainfallElement(
     val style: RainfallStyle,
     val enabled: Boolean,
+    val fallbackOnly: Boolean = false,
 ) : ModifierNodeElement<AospWeatherRenderNode<RainfallStyle>>() {
 
     override fun create(): AospWeatherRenderNode<RainfallStyle> = AospWeatherRenderNode(
@@ -66,6 +71,11 @@ private data class RainfallElement(
         enabled = enabled,
         hasEffect = RainfallStyle::hasRain,
         timeSpeed = RainfallStyle::speed,
+        fallbackSpeed = RainfallStyle::speed,
+        createFallback = { rainStyle ->
+            RainfallSimulation(style = RainfallFallbackStyle(density = rainStyle.intensity))
+        },
+        fallbackOnly = fallbackOnly,
         loadShader = { assets ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 loadAospRainShader(assets = assets)
@@ -87,7 +97,7 @@ private data class RainfallElement(
     )
 
     override fun update(node: AospWeatherRenderNode<RainfallStyle>) {
-        node.update(style = style, enabled = enabled)
+        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly)
     }
 
     override fun InspectorInfo.inspectableProperties() {

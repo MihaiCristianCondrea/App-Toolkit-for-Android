@@ -126,8 +126,9 @@ What people see:
 - Accepting applies the holiday palette. Halloween also enables dark mode, restoring the previous mode
   after the holiday if it has not been changed. When the holiday ends, the palette and wallpaper-colors
   setting they had before come back, unless they picked another palette during the holiday.
-- Snow falls over the app on Android 13 and later while the Christmas palette is on screen, during
-  the Christmas season, using the verbatim AOSP Android 17 `snow_effect.agsl` shader. The weather
+- Snow falls over the app while the Christmas palette is on screen, during
+  the Christmas season, using the AOSP Android 17 `snow_effect.agsl` shader on supported hardware.
+  Older devices and shader failures use Canvas particles in the existing seasonal overlay. The weather
   frame loop hides rain and snow while the system animator duration scale is zero, including when
   it changes while the activity is open.
 - Tapping the build version five times on the About screen unlocks the seasonal themes. From then
@@ -136,9 +137,9 @@ What people see:
   action. Its icon shows the effect in use, and it opens a dialog of radio rows, applied with Done,
   like the display settings' startup page dialog:
   - Automatic, the default: snow with the Christmas palette, as described above.
-  - Snow: snow falls over the app on Android 13 and later, whatever the palette and the season,
+  - Snow: snow falls over the app, whatever the palette and the season,
     using the verbatim AOSP Android 17 `snow_effect.agsl` shader with five parallax depth layers.
-  - Rain: rain falls over the app on Android 13 and later, whatever the palette, using the
+  - Rain: rain falls over the app, whatever the palette, using the
     verbatim AOSP Android 17 `rain_shower_layer.agsl` shader with falling depth layers and glass
     droplets that optically refract the UI underneath. While the Christmas palette is worn during
     the Christmas season, snow falls instead, and the rain comes back once the season is over.

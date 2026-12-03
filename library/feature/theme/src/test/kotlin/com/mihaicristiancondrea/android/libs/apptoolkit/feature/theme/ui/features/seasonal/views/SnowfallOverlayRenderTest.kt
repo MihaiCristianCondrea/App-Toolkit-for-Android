@@ -74,30 +74,22 @@ class SnowfallOverlayRenderTest {
         compose.onNodeWithTag(SURFACE).performTouchInput { click(center) }
         compose.runOnIdle { assertEquals(1, taps) }
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            assertTrue(hasSnow(background = Color.White))
+        assertTrue(hasSnow(background = Color.White))
 
-            setMotion(0f)
-            assertFalse(hasSnow(background = Color.White))
+        setMotion(0f)
+        assertFalse(hasSnow(background = Color.White))
 
-            setMotion(1f)
-            assertTrue(hasSnow(background = Color.White))
-        } else {
-            assertFalse(hasSnow(background = Color.White))
-        }
+        setMotion(1f)
+        assertTrue(hasSnow(background = Color.White))
     }
 
     @Test
     @Config(qualifiers = "w900dp-h700dp")
-    fun `dark tablet snow renders AOSP shader on API 33+ and no-ops on older APIs`() {
+    fun `dark tablet snow renders on shader and Canvas paths`() {
         val background = Color(0xFF172033)
         showSnow(background = background)
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            assertTrue(hasSnow(background = background))
-        } else {
-            assertFalse(hasSnow(background = background))
-        }
+        assertTrue(hasSnow(background = background))
     }
 
     @Test
@@ -117,17 +109,20 @@ class SnowfallOverlayRenderTest {
 
         compose.mainClock.autoAdvance = false
         compose.setContent {
-            SnowfallViewEffect(
-                targetView = targetView,
-                style = SnowfallStyle(),
-                enabled = enabledState.value,
-            )
+            Box(modifier = Modifier.fillMaxSize().background(Color(0xFF172033)).testTag(SURFACE)) {
+                SnowfallViewEffect(
+                    targetView = targetView,
+                    style = SnowfallStyle(),
+                    enabled = enabledState.value,
+                )
+            }
         }
         compose.mainClock.advanceTimeBy(80L)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             assertTrue(appliedEffects.isNotEmpty())
             assertNotNull(appliedEffects.last())
+            assertFalse(hasSnow(background = Color(0xFF172033)))
 
             setMotion(0f)
             compose.waitForIdle()
@@ -145,6 +140,39 @@ class SnowfallOverlayRenderTest {
         } else {
             assertTrue(appliedEffects.isEmpty())
         }
+    }
+
+    @Test
+    fun `view overlay draws Canvas when shader is unavailable or fails`() {
+        val background = Color(0xFF172033)
+        val enabled = mutableStateOf(true)
+        val targetView = object : View(compose.activity) {
+            override fun isHardwareAccelerated(): Boolean = true
+
+            override fun setRenderEffect(renderEffect: RenderEffect?) {
+                if (renderEffect != null) throw IllegalStateException("Shader rejected")
+            }
+        }.apply {
+            layout(0, 0, 320, 640)
+        }
+
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            Box(modifier = Modifier.fillMaxSize().background(background).testTag(SURFACE)) {
+                SnowfallViewEffect(targetView = targetView, enabled = enabled.value)
+            }
+        }
+        compose.mainClock.advanceTimeBy(160L)
+        assertTrue(hasSnow(background = background))
+
+        setMotion(0f)
+        assertFalse(hasSnow(background = background))
+        setMotion(1f)
+        assertTrue(hasSnow(background = background))
+
+        compose.runOnIdle { enabled.value = false }
+        compose.mainClock.advanceTimeBy(80L)
+        assertFalse(hasSnow(background = background))
     }
 
     private var taps = 0
