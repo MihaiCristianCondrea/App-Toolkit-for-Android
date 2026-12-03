@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui
 
+import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -30,8 +31,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openAppStorageSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -47,7 +50,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.anal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.advancedPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.contracts.AdvancedSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.AdvancedSettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.CacheClearStatus
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DeveloperOptionsScreen
 import org.koin.compose.getKoin
@@ -55,7 +57,7 @@ import org.koin.compose.viewmodel.koinViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
- * Displays cache management and unlocked developer options.
+ * Displays a link to system storage settings and unlocked developer options.
  *
  * A bound [IssueReporterSheet] enables bug reporting. Its visibility survives configuration changes.
  */
@@ -64,12 +66,12 @@ fun AdvancedSettingsScreen() {
     val viewModel: AdvancedSettingsViewModel = koinViewModel()
     val state: AdvancedSettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val navigator = LocalShellNavigator.current
+    val context = LocalContext.current
     val issueReporterSheet: IssueReporterSheet? = getKoin().getOrNull()
     var showIssueReporter: Boolean by rememberSaveable { mutableStateOf(value = false) }
 
     ScreenHost(
         screen = ADVANCED_SETTINGS_SCREEN,
-        status = state.cacheClear,
         viewModel = viewModel,
         onMessageAction = { message ->
             if (message.isRetry) {
@@ -79,7 +81,11 @@ fun AdvancedSettingsScreen() {
     ) {
         AdvancedSettingsScreenContent(
             state = state,
-            onEvent = viewModel::onEvent,
+            onOpenStorageSettings = {
+                if (!context.openAppStorageSettings()) {
+                    Toast.makeText(context, CoreUiR.string.screen_error_generic, Toast.LENGTH_SHORT).show()
+                }
+            },
             onReportBug = { showIssueReporter = true },
             onOpenDeveloperOptions = { navigator.navigate(key = DeveloperOptionsScreen) },
             contentPadding = contentPadding(),
@@ -101,7 +107,7 @@ fun AdvancedSettingsScreen() {
 @Composable
 internal fun AdvancedSettingsScreenContent(
     state: AdvancedSettingsUiState,
-    onEvent: (AdvancedSettingsEvent) -> Unit,
+    onOpenStorageSettings: () -> Unit,
     onReportBug: () -> Unit,
     onOpenDeveloperOptions: () -> Unit,
     modifier: Modifier = Modifier,
@@ -140,19 +146,15 @@ internal fun AdvancedSettingsScreenContent(
         }
 
         animatedItem {
-            PreferenceCategoryItem(title = stringResource(id = R.string.cache_management))
+            PreferenceCategoryItem(title = stringResource(id = R.string.storage_management))
         }
 
         animatedItem {
-            val isClearingCache = state.cacheClear == CacheClearStatus.Clearing
             SettingsPreferenceItem(
-                enabled = !isClearingCache,
-                title = stringResource(id = R.string.clear_cache),
-                summary = stringResource(
-                    id = if (isClearingCache) CoreUiR.string.loading else R.string.summary_preference_settings_clear_cache,
-                ),
-                onClick = { onEvent(AdvancedSettingsEvent.ClearCache) },
-                ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.CLEAR_CACHE),
+                title = stringResource(id = R.string.storage_and_cache),
+                summary = stringResource(id = R.string.summary_preference_settings_storage),
+                onClick = onOpenStorageSettings,
+                ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.STORAGE_AND_CACHE),
                 shapes = rowShapes,
                 modifier = rowModifier,
             )

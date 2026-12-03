@@ -28,7 +28,7 @@ private fun AdvancedSettingsScreenContentPreview() {
     MaterialTheme {
         AdvancedSettingsScreenContent(
             state = AdvancedSettingsUiState(developerOptionsUnlocked = true),
-            onEvent = {},
+            onOpenStorageSettings = {},
             onReportBug = {},
             onOpenDeveloperOptions = {},
             showBugReport = true,
@@ -36,14 +36,14 @@ private fun AdvancedSettingsScreenContentPreview() {
     }
 }
 
-/** Without an issue reporter and before the easter egg, only the cache row shows. */
+/** Without an issue reporter and before the easter egg, only the storage row shows. */
 @Preview(showBackground = true)
 @Composable
 private fun AdvancedSettingsScreenContentMinimalPreview() {
     MaterialTheme {
         AdvancedSettingsScreenContent(
             state = AdvancedSettingsUiState(),
-            onEvent = {},
+            onOpenStorageSettings = {},
             onReportBug = {},
             onOpenDeveloperOptions = {},
         )

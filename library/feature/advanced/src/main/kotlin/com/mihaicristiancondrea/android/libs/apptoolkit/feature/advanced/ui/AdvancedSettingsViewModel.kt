@@ -18,29 +18,23 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetryable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.data.repositories.CacheRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.ADVANCED_SETTINGS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.constants.AdvancedSettingsOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.contracts.AdvancedSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.AdvancedSettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.CacheClearStatus
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 
 /**
- * Owns cache-clear status and developer options visibility.
+ * Owns developer options visibility.
  *
  * @param developerOptionsUnlocked Emits the current developer options unlock state.
  */
 class AdvancedSettingsViewModel(
-    private val repository: CacheRepository,
     telemetryRepository: TelemetryRepository,
     private val developerOptionsUnlocked: Flow<Boolean> = flowOf(value = false),
 ) : LoggedScreenViewModel<AdvancedSettingsUiState, AdvancedSettingsEvent>(
@@ -49,7 +43,6 @@ class AdvancedSettingsViewModel(
     screenName = ADVANCED_SETTINGS_SCREEN.name,
     viewModelName = "AdvancedSettingsViewModel",
 ) {
-    private var clearJob: Job? = null
     private var observeJob: Job? = null
 
     init {
@@ -59,7 +52,6 @@ class AdvancedSettingsViewModel(
     override fun handleEvent(event: AdvancedSettingsEvent) {
         when (event) {
             is AdvancedSettingsEvent.ObserveDeveloperOptions -> observeDeveloperOptions()
-            is AdvancedSettingsEvent.ClearCache -> clearCache()
         }
     }
 
@@ -75,29 +67,4 @@ class AdvancedSettingsViewModel(
         }
     }
 
-    /** Runs one cache clear at a time and reports completion through a snackbar. */
-    private fun clearCache() {
-        clearJob = clearJob.ifIsActive {
-            launchReport(
-                action = AdvancedSettingsOperationNames.CLEAR_CACHE,
-                onError = { error ->
-                    setState { copy(cacheClear = CacheClearStatus.Failed) }
-                    showMessage(
-                        message = error.toErrorMessage(
-                            fallback = UiText.StringResource(resourceId = R.string.cache_cleared_error),
-                        ),
-                    )
-                },
-            ) {
-                setState { copy(cacheClear = CacheClearStatus.Clearing) }
-                repository.clearCache()
-                setState { copy(cacheClear = CacheClearStatus.Idle) }
-                showMessage(
-                    message = UiMessage(
-                        text = UiText.StringResource(resourceId = R.string.cache_cleared_success),
-                    ),
-                )
-            }
-        }
-    }
 }

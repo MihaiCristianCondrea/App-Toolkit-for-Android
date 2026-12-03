@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Raportare bug</string>
-    <string name="cache_cleared_success">Cache-ul a fost șters cu succes</string>
-    <string name="cache_management">Gestionare cache</string>
-    <string name="clear_cache">Șterge cache</string>
+    <string name="storage_management">Stocare</string>
+    <string name="storage_and_cache">Stocare și cache</string>
     <string name="error_reporting">Raportare erori</string>
     <string name="summary_preference_settings_bug_report">Trimite rapoarte de erori și solicitări de funcții pe pagina de probleme a aplicației din GitHub</string>
-    <string name="summary_preference_settings_clear_cache">Șterge datele temporare ale aplicației.</string>
+    <string name="summary_preference_settings_storage">Gestionează stocarea și memoria cache a aplicației în setările Android.</string>
     <string name="advanced">Avansat</string>
     <string name="developer_options">Opțiuni pentru dezvoltatori</string>
     <string name="summary_preference_settings_developer_options">Testează pagina de pornire, aspectul navigării și animațiile</string>

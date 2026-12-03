@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Rapport de bug</string>
-    <string name="cache_cleared_success">Cache vidé avec succès</string>
-    <string name="cache_management">Gestion du cache</string>
-    <string name="clear_cache">Vider le cache</string>
+    <string name="storage_management">Stockage</string>
+    <string name="storage_and_cache">Stockage et cache</string>
     <string name="error_reporting">Rapport d\'erreurs</string>
     <string name="summary_preference_settings_bug_report">Envoyez des rapports de bugs et des demandes de fonctionnalités à la page de problèmes de GitHub</string>
-    <string name="summary_preference_settings_clear_cache">Effacer les données temporaires de l\'application.</string>
+    <string name="summary_preference_settings_storage">Gérer le stockage et le cache de l\'application dans les paramètres Android.</string>
     <string name="advanced">Avancé</string>
     <string name="developer_options">Options pour les développeurs</string>
     <string name="summary_preference_settings_developer_options">Tester la page de démarrage, la disposition de la navigation et les animations</string>

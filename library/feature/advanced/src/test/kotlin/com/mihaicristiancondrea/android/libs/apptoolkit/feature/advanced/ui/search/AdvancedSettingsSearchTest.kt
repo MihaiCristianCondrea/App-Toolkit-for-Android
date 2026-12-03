@@ -35,14 +35,14 @@ class AdvancedSettingsSearchTest {
     private val graph = shellGraph(appTitle = 0) { tab(Home, 0, ToolkitIcon.Vector(Icons.Outlined.Home)) {} }
 
     @Test
-    fun `only clearing the cache is listed`() {
+    fun `only storage and cache is listed`() {
         assertEquals(
             listOf(
                 SettingsSearchEntry(
-                    title = R.string.clear_cache,
+                    title = R.string.storage_and_cache,
                     section = R.string.advanced,
                     destination = AdvancedSettingsScreen,
-                    summary = R.string.summary_preference_settings_clear_cache,
+                    summary = R.string.summary_preference_settings_storage,
                 ),
             ),
             advancedSettingsSearch.entries(SettingsSearchContext(graph)),

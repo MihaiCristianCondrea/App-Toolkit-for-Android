@@ -16,6 +16,8 @@
 
 ### Changed
 
+- Advanced settings opens Android's Storage & cache page, with App info as the fallback.
+  The Toolkit no longer deletes cache files. The preference tap key is now `storage_and_cache`.
 - About's build-version row uses `AboutItemAction.VersionTap`. Handle this case in exhaustive
   `when` expressions over `AboutItemAction`.
 - `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
@@ -83,6 +85,9 @@
 
 ### Removed
 
+- `CacheRepository`, `DefaultCacheRepository`, `CacheClearStatus`,
+  `AdvancedSettingsEvent.ClearCache`, and `AdvancedSettingsUiState.cacheClear`. The
+  `AdvancedSettingsViewModel` no longer takes a cache repository.
 - `SupportComposable()`, which only called `SupportScreen()`. Call `SupportScreen()`, or open the
   page with `navigator.navigate(key = SupportScreen)`. The page still reports `SupportComposable`
   as its GA4 screen class.

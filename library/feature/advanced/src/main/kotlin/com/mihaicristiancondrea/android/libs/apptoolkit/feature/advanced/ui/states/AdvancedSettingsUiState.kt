@@ -22,11 +22,9 @@ import androidx.compose.runtime.Immutable
 /**
  * State rendered by the advanced settings page.
  *
- * @property cacheClear Status of the current or most recent cache clear.
  * @property developerOptionsUnlocked Whether the developer options row is available.
  */
 @Immutable
 data class AdvancedSettingsUiState(
-    val cacheClear: CacheClearStatus = CacheClearStatus.Idle,
     val developerOptionsUnlocked: Boolean = false,
 )

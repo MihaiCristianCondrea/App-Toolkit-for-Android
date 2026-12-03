@@ -138,6 +138,17 @@ fun Context.openPlayStoreForApp(packageName: String): Boolean {
 }
 
 /**
+ * Opens the app's Storage & cache page when Settings supports the AOSP action, otherwise App info.
+ * The direct action is not part of the public SDK, so try it without a version or resolver check.
+ */
+fun Context.openAppStorageSettings(): Boolean {
+    val packageUri = Uri.fromParts("package", packageName, null)
+    val storage = Intent("com.android.settings.APP_STORAGE_SETTINGS", packageUri)
+    val appDetails = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri)
+    return startActivitySafely(intent = storage) || startActivitySafely(intent = appDetails)
+}
+
+/**
  * Opens app notification settings, falling back to app details and then general settings when a
  * launch fails.
  */

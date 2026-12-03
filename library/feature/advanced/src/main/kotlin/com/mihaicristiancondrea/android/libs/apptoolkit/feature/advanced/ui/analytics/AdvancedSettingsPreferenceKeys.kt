@@ -19,6 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.ana
 
 internal object AdvancedSettingsPreferenceKeys {
     const val BUG_REPORT: String = "bug_report"
-    const val CLEAR_CACHE: String = "clear_cache"
+    const val STORAGE_AND_CACHE: String = "storage_and_cache"
     const val DEVELOPER_OPTIONS: String = "developer_options"
 }
