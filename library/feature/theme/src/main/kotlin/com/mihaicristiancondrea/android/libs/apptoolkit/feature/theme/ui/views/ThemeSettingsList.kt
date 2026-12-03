@@ -28,7 +28,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Contrast
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
@@ -41,6 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.validators.isAmoledAllowed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers.HorizontalWavyDivider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.drawables.rememberPaletteImageVector
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
@@ -78,10 +78,6 @@ internal fun ThemeSettingsList(
             )
         }
 
-        animatedItem(key = "theme_palette_divider") {
-            HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small))
-        }
-
         animatedItem(key = "theme_palette_title") { ThemeSettingsSectionTitle(title = R.string.color_palette) }
 
         animatedItem(key = "theme_palette_picker") {
@@ -98,7 +94,7 @@ internal fun ThemeSettingsList(
         }
 
         animatedItem(key = "theme_mode_divider") {
-            HorizontalDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small))
+            HorizontalWavyDivider(modifier = Modifier.padding(all = MaterialTheme.spacing.small))
         }
 
         animatedItem(key = "theme_mode_title") { ThemeSettingsSectionTitle(title = R.string.theme_mode) }
