@@ -168,7 +168,7 @@ class KotlinDeclarationPlacementTest {
             import toolkit.core.datastore.data.local.constants.ThemeModePreferenceValues.DARK
             import toolkit.core.datastore.data.constants.SETTINGS_DATA_STORE_NAME
             import toolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
-            import toolkit.core.common.domain.models.ThemeMode
+            import toolkit.core.common.data.models.ThemeMode
             val selected = ThemeMode.FOLLOW_SYSTEM
         """.trimIndent()
 

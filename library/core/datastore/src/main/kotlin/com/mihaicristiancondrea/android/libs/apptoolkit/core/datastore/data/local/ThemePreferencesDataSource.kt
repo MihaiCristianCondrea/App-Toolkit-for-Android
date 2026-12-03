@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemePreferencesState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 

@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.validators
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * Returns whether the AMOLED toggle should be enabled for the selected theme mode.

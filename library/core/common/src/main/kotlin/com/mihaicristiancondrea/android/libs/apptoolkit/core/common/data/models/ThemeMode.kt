@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models
 
 /** The appearance selection exposed by the theme repository. */
 enum class ThemeMode {
