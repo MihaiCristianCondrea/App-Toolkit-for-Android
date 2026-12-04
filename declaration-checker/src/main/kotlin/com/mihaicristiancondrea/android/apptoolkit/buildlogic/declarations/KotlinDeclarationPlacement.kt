@@ -61,6 +61,8 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
                 val segments = directive.importedFqName?.pathSegments()?.map { it.asString() } ?: continue
                 if (isPreferenceStorageImport(segments)) {
                     add("$relativePath:${lineNumber(file, directive.textOffset)} keep DataStore preference keys in the data layer")
+                } else if (isDataSourceRepresentationImport(segments)) {
+                    add("$relativePath:${lineNumber(file, directive.textOffset)} use a data or domain model instead of importing a data source representation")
                 }
             }
         }
@@ -109,6 +111,12 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             }
         }
     }
+
+    private fun isDataSourceRepresentationImport(segments: List<String>): Boolean =
+        segments.windowed(size = 3).any { (layer, source, responsibility) ->
+            layer == "data" && source in setOf("local", "remote") &&
+                responsibility in setOf("models", "converters")
+        }
 
     private fun isPreferenceStorageImport(segments: List<String>): Boolean {
         val dataIndex = segments.indexOf("data")

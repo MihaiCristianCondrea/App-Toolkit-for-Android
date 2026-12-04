@@ -178,6 +178,26 @@ class KotlinDeclarationPlacementTest {
         assertTrue(check(path, source.replace(".ui", ".ui.data.local")).isEmpty())
     }
 
+    @Test
+    fun `rejects data source representations in UI and domain`() {
+        val source = """
+            package toolkit.feature.demo.ui
+            import toolkit.feature.demo.data.local.models.RecordEntity as StoredRecord
+            import toolkit.feature.demo.data.remote.models.*
+            import toolkit.feature.demo.data.local.converters.RecordConverter
+            import toolkit.feature.demo.data.models.Record
+            import toolkit.feature.demo.data.repositories.RecordRepository
+        """.trimIndent()
+
+        val path = "feature/demo/src/main/Demo.kt"
+        val violations = check(path, source)
+
+        assertEquals(3, violations.size)
+        assertTrue(violations.all { it.contains("instead of importing a data source representation") })
+        assertEquals(violations, check(path, source.replace(".ui", ".domain")))
+        assertTrue(check(path, source.replace(".ui", ".data.repositories")).isEmpty())
+    }
+
     private fun check(path: String, source: String): List<String> =
         KotlinDeclarationPlacement().use { it.violations(path, source) }
 }
