@@ -29,7 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -89,7 +89,7 @@ internal fun IssueReportEditor(
             style = GeneralButtonStyle.Filled,
             enabled = state.submissionState !is IssueSubmissionState.Sending,
             label = stringResource(id = R.string.issue_send),
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.BugReport),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.BugReport),
             measurements = ButtonMeasurements.Medium,
             modifier = Modifier.fillMaxWidth(),
         )

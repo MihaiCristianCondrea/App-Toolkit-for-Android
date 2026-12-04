@@ -29,9 +29,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.AppToolkitAp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppThemeConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.IssueReporterShakeManager
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.IssueReporterShakeManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.SeasonalThemeManager
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AppOpenAdController
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope

@@ -17,14 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads
 
-import android.os.Handler
-import android.os.Looper
 import android.os.SystemClock
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.adapters.mainThreadPoster
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 
@@ -130,10 +129,4 @@ fun rememberNativeAdCache(maxAdAge: Duration = NativeAdCache.DefaultMaxAdAge): N
         onDispose { cache.clear() }
     }
     return cache
-}
-
-/** Posts to the main thread, where the SDK's callbacks are moved before touching snapshot state. */
-internal fun mainThreadPoster(): (() -> Unit) -> Unit {
-    val handler = Handler(Looper.getMainLooper())
-    return { block -> handler.post(block) }
 }

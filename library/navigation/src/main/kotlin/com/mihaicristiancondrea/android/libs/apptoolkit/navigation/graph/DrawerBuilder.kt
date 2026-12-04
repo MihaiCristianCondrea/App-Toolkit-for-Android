@@ -23,7 +23,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.VolunteerActivism
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SupportScreen
@@ -54,7 +54,7 @@ class DrawerBuilder internal constructor() {
     fun link(
         key: NavKey,
         @StringRes label: Int,
-        icon: ToolkitIcon,
+        icon: IconSource,
         @StringRes shortLabel: Int? = null,
         badge: String? = null,
         badgeText: (@Composable () -> String?)? = null,
@@ -65,7 +65,7 @@ class DrawerBuilder internal constructor() {
     /** An entry that runs [onClick] instead of navigating. */
     fun action(
         @StringRes label: Int,
-        icon: ToolkitIcon,
+        icon: IconSource,
         @StringRes shortLabel: Int? = null,
         onClick: (Context) -> Unit,
     ) {
@@ -77,7 +77,7 @@ class DrawerBuilder internal constructor() {
         link(
             key = SupportScreen,
             label = R.string.shell_support_us,
-            icon = ToolkitIcon.Vector(Icons.Outlined.VolunteerActivism),
+            icon = IconSource.Vector(Icons.Outlined.VolunteerActivism),
             shortLabel = R.string.shell_support_short,
         )
     }
@@ -92,6 +92,6 @@ class DrawerBuilder internal constructor() {
      * settings feature registers the page.
      */
     fun settings() {
-        link(SettingsScreen, R.string.settings, ToolkitIcon.AnimatedVector(DesignSystemR.drawable.anim_settings))
+        link(SettingsScreen, R.string.settings, IconSource.AnimatedVector(DesignSystemR.drawable.anim_settings))
     }
 }

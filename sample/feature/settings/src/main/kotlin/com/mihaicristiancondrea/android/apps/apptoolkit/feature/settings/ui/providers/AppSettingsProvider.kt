@@ -27,7 +27,7 @@ import androidx.compose.material.icons.outlined.Security
 import androidx.compose.ui.graphics.Color
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.constants.SettingsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openAppNotificationSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
@@ -56,7 +56,7 @@ class AppSettingsProvider(context: Context) : SettingsProvider {
                     preferences = listOf(
                         SettingsPreference(
                             key = SettingsConstants.KEY_SETTINGS_NOTIFICATION,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Notifications),
+                            icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
                             useIconContainer = true,
                             iconColor = Color(color = 0xFF8D0154),
                             iconContainerColor = Color(color = 0xFFFFD8EF),
@@ -67,7 +67,7 @@ class AppSettingsProvider(context: Context) : SettingsProvider {
                         ),
                         SettingsPreference(
                             key = SettingsConstants.KEY_SETTINGS_DISPLAY,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Palette),
+                            icon = IconSource.Vector(imageVector = Icons.Outlined.Palette),
                             useIconContainer = true,
                             iconColor = Color(color = 0xFF763504),
                             iconContainerColor = Color(color = 0xFFFFDCC3),
@@ -81,7 +81,7 @@ class AppSettingsProvider(context: Context) : SettingsProvider {
                     preferences = listOf(
                         SettingsPreference(
                             key = SettingsConstants.KEY_SETTINGS_SECURITY_AND_PRIVACY,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Security),
+                            icon = IconSource.Vector(imageVector = Icons.Outlined.Security),
                             useIconContainer = true,
                             iconColor = Color(color = 0xFF014E69),
                             iconContainerColor = Color(color = 0xFFBDE9FF),
@@ -91,7 +91,7 @@ class AppSettingsProvider(context: Context) : SettingsProvider {
                         ),
                         SettingsPreference(
                             key = SettingsConstants.KEY_SETTINGS_ADVANCED,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Build),
+                            icon = IconSource.Vector(imageVector = Icons.Outlined.Build),
                             useIconContainer = true,
                             iconColor = Color(color = 0xFF572AA4),
                             iconContainerColor = Color(color = 0xFFEEDCFE),
@@ -101,7 +101,7 @@ class AppSettingsProvider(context: Context) : SettingsProvider {
                         ),
                         SettingsPreference(
                             key = SettingsConstants.KEY_SETTINGS_ABOUT,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Info),
+                            icon = IconSource.Vector(imageVector = Icons.Outlined.Info),
                             useIconContainer = true,
                             iconColor = Color(color = 0xFF484848),
                             iconContainerColor = Color(color = 0xFFE3E3E3),

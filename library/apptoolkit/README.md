@@ -177,7 +177,7 @@ which the graph always places after the app's own entries:
 
 ```kotlin
 drawer {
-    link(DownloadsRoute, R.string.downloads, ToolkitIcon.Vector(Icons.Outlined.Download))
+    link(DownloadsRoute, R.string.downloads, IconSource.Vector(Icons.Outlined.Download))
     toolkitFooter(onShowUpdates = { showChangelog = true })
 }
 ```

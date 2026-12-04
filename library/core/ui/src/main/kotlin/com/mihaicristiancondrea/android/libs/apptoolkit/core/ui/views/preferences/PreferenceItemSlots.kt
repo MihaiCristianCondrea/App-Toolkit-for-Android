@@ -33,8 +33,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.darken
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.ToolkitIconContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
@@ -73,7 +73,7 @@ internal fun ControlRowLeadingIcon(imageVector: ImageVector) {
  */
 @Composable
 internal fun PreferenceLeadingIcon(
-    icon: ToolkitIcon,
+    icon: IconSource,
     useIconContainer: Boolean,
     iconColor: Color?,
     iconContainerColor: Color?,
@@ -93,7 +93,7 @@ internal fun PreferenceLeadingIcon(
             color = containerColor,
         ) {
             Box(contentAlignment = Alignment.Center) {
-                ToolkitIconContent(
+                IconFromSource(
                     icon = icon,
                     contentDescription = null,
                     modifier = Modifier.size(size = MaterialTheme.size.medium),
@@ -102,7 +102,7 @@ internal fun PreferenceLeadingIcon(
             }
         }
     } else {
-        ToolkitIconContent(
+        IconFromSource(
             icon = icon,
             contentDescription = null,
             modifier = gapModifier.size(size = MaterialTheme.size.medium),

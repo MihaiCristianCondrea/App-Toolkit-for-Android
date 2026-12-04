@@ -58,10 +58,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ma
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconLoopTrigger
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconLoopTrigger
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonIconPosition
@@ -129,16 +129,16 @@ private val animationSamples = listOf(
     "anim_device_vacuum" to DesignSystemR.drawable.anim_device_vacuum,
 )
 
-private val replayModes: ImmutableList<ToolkitIconReplayMode> =
-    persistentListOf(ToolkitIconReplayMode.Restart, ToolkitIconReplayMode.Reverse)
+private val replayModes: ImmutableList<IconReplayMode> =
+    persistentListOf(IconReplayMode.Restart, IconReplayMode.Reverse)
 
-private val loopTriggers: ImmutableList<ToolkitIconLoopTrigger> =
-    persistentListOf(ToolkitIconLoopTrigger.OnInteraction, ToolkitIconLoopTrigger.Immediately)
+private val loopTriggers: ImmutableList<IconLoopTrigger> =
+    persistentListOf(IconLoopTrigger.OnInteraction, IconLoopTrigger.Immediately)
 
 /**
  * Tap-driven previews of every bundled animation, above one compact block of playback controls.
  *
- * The three controls are the three independent decisions a `ToolkitIcon.Animated` makes, which is
+ * The three controls are the three independent decisions a `IconSource.Animated` makes, which is
  * why the replay mode is a menu rather than a switch: it names a cycle shape, so a switch would have
  * to be labelled after only one of the two. Loop stays a checkbox because it is a yes/no, and it
  * reveals the trigger menu, which is meaningless while nothing loops.
@@ -148,12 +148,12 @@ private val loopTriggers: ImmutableList<ToolkitIconLoopTrigger> =
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun AnimationShowcase() {
-    var replayMode: ToolkitIconReplayMode by rememberSaveable {
-        mutableStateOf(value = ToolkitIconReplayMode.Restart)
+    var replayMode: IconReplayMode by rememberSaveable {
+        mutableStateOf(value = IconReplayMode.Restart)
     }
     var loop: Boolean by rememberSaveable { mutableStateOf(value = false) }
-    var loopTrigger: ToolkitIconLoopTrigger by rememberSaveable {
-        mutableStateOf(value = ToolkitIconLoopTrigger.OnInteraction)
+    var loopTrigger: IconLoopTrigger by rememberSaveable {
+        mutableStateOf(value = IconLoopTrigger.OnInteraction)
     }
     val hapticFeedback = LocalHapticFeedback.current
     val totalCards = animationSamples.size + 1
@@ -285,7 +285,7 @@ private fun <T> AnimationOptionMenu(
             onClick = { expanded = true },
             style = GeneralButtonStyle.Tonal,
             label = selectedLabel,
-            icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.ArrowDropDown),
+            icon = IconSource.Vector(imageVector = Icons.Rounded.ArrowDropDown),
             iconPosition = ButtonIconPosition.End,
             contentDescription = "$controlLabel: $selectedLabel",
         )
@@ -312,16 +312,16 @@ private fun AnimationPreviewCard(
     name: String,
     @DrawableRes resource: Int,
     shape: Shape,
-    replayMode: ToolkitIconReplayMode,
+    replayMode: IconReplayMode,
     loop: Boolean,
-    loopTrigger: ToolkitIconLoopTrigger,
+    loopTrigger: IconLoopTrigger,
     modifier: Modifier = Modifier,
 ) {
     val hapticFeedback = LocalHapticFeedback.current
     var clickCount by rememberSaveable(replayMode, loop, loopTrigger) { mutableIntStateOf(0) }
 
     val icon = remember(resource, replayMode, loop, loopTrigger) {
-        ToolkitIcon.AnimatedVector(
+        IconSource.AnimatedVector(
             resId = resource,
             atEnd = resource == DesignSystemR.drawable.anim_check,
             replayMode = replayMode,
@@ -355,7 +355,7 @@ private fun AnimationPreviewCard(
                 modifier = Modifier.size(52.dp),
             ) {
                 Box(contentAlignment = Alignment.Center) {
-                    AnimatedToolkitIcon(
+                    AnimatedIcon(
                         icon = icon,
                         clickCount = clickCount,
                         contentDescription = name,

@@ -38,7 +38,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.AppVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
@@ -82,7 +82,7 @@ fun FaqScreenMenuActions(
         modifier = Modifier.graphicsLayer { rotationZ = rotation },
         fromRight = true,
         contentDescription = stringResource(id = CoreUiR.string.content_description_more_options),
-        icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.MoreVert),
+        icon = IconSource.Vector(imageVector = Icons.Rounded.MoreVert),
         style = style,
         containerColor = if (style == GeneralButtonStyle.Tonal) {
             MaterialTheme.colorScheme.surfaceContainerHighest

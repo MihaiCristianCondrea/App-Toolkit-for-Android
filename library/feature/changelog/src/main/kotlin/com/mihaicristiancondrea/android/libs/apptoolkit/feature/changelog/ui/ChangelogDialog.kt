@@ -45,7 +45,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -153,7 +153,7 @@ internal fun ChangelogDialogContent(
                 GeneralButton(
                     style = GeneralButtonStyle.Text,
                     onClick = onOpenReleases,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Info),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Info),
                     contentDescription = stringResource(id = R.string.changelog_all_releases),
                 )
             }

@@ -42,7 +42,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGrid
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGridItem
@@ -90,45 +90,45 @@ internal fun AppDetailsQuickActions(
         listOfNotNull(
             GroupedGridItem(
                 title = notificationsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Notifications),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
             ) {
                 actionLauncher.openNotifications(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = permissionsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Security),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Security),
             ) {
                 actionLauncher.openPermissions(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = storageLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Storage),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Storage),
             ) {
                 actionLauncher.openStorage(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = batteryLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.BatteryFull),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.BatteryFull),
             ) {
                 actionLauncher.openBattery(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = favoriteLabel,
                 // Use a visibly outlined star for the unselected state; the bundled Material variant appears filled.
-                icon = ToolkitIcon.Vector(
+                icon = IconSource.Vector(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                 ),
                 onClick = onFavoriteClick,
             ),
             GroupedGridItem(
                 title = playStoreLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.PlayArrow),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.PlayArrow),
             ) {
                 actionLauncher.openPlayStore(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = copyPackageLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.ContentCopy),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.ContentCopy),
             ) {
                 actionLauncher.copyPackageName(appInfo.packageName)
             },

@@ -16,6 +16,9 @@
 
 ### Changed
 
+- Import the issue reporter launcher and shake detector from `ui.adapters`, sheet presence
+  from `ui.states`, and the shake manager from `ui.effects`. The app-open ad controller
+  moved to `integration.ads.ui.effects`.
 - Rain and snow restore their Canvas particle fallback on Android 12 and earlier, software
   canvases, or shader failure. The seasonal overlay uses the same fallback without drawing
   particles over a working AOSP shader. The public weather styles remain unchanged.
@@ -25,9 +28,13 @@
   `when` expressions over `AboutItemAction`.
 - `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
   beside `SettingsDetailPlaceholder`. Update its import.
-- `:library:core:designsystem` split `ui.icons` into `ui.models.icons` (`ToolkitIcon`,
-  `ToolkitIconReplayMode`, `ToolkitIconLoopTrigger`), `ui.views.icons` (`AnimatedToolkitIcon`,
-  `ToolkitIconContent`), and `ui.transformers` (`resolveToolkitIcon`, `resolveToolkitIconLoop`).
+- Icon slots use `IconSource`, with `IconReplayMode` and `IconLoopTrigger` in `ui.models.icons`.
+  Render a source with `IconFromSource` or drive playback with `AnimatedIcon` in `ui.views.icons`.
+  Custom renderers use `resolveIconSource` and `shouldLoopIcon` in `ui.transformers`.
+- Snackbar customization uses `MessageSnackbar`, `MessageSnackbarStyle`, and `MessageSnackbarColors`.
+  Import `MessageSnackbarDefaults` from `core.ui.styles.snackbar`.
+- Import `FinalOnboardingKonfettiState` from `feature.onboarding.ui.states`.
+- In `:library:core:designsystem`,
   `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, `bounceClick`,
   `rainfall`, and `snowfall` moved to `ui.views.modifiers`, and its `CompositionLocal`s
   (`LocalAdsEnabled`, `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`, `LocalSpacing`,

@@ -32,7 +32,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -156,7 +156,7 @@ internal fun SupportList(
                     preferenceKey = SupportPreferenceKeys.WEB_AD,
                     destination = ShortenLinkConstants.LINKVERTISE_APP_DIRECT_LINK,
                 ),
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Paid),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Paid),
                 label = stringResource(id = R.string.web_ad),
             )
         }
@@ -194,7 +194,7 @@ private fun DonationButton(
             productId = productId,
         ),
         enabled = eligibleOption != null && !isBillingInProgress,
-        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Paid),
+        icon = IconSource.Vector(imageVector = Icons.Outlined.Paid),
         label = if (eligibleOption != null) {
             eligibleOption.formattedPrice.orEmpty()
         } else {

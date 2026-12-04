@@ -240,9 +240,9 @@ JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme`
   each level has its own transition and its own predictive back while the chrome stays still.
   Beside a rail or permanent drawer both sit inside `ShellFrame`, next to the navigation, which
   therefore belongs to no entry and never moves with a page.
-- **Toolkit components throughout.** Tab, rail and drawer icons are `AnimatedToolkitIcon`s with
+- **Toolkit components throughout.** Tab, rail and drawer icons are `AnimatedIcon`s with
   `bounceClick`, Compose's click sound and a haptic, so an animated vector plays on each click; the
-  drawer header sizes the app's `ToolkitIcon` to the title's line height; the app bar's buttons are
+  drawer header sizes the app's `IconSource` to the title's line height; the app bar's buttons are
   `AnimatedIconButtonDirection`s.
 - **The app bar's buttons move, not pop.** The navigation button is one
   `AnimatedIconButtonDirection` whose glyph crossfades between the menu and the back arrow as a

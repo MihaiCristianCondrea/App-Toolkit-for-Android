@@ -38,8 +38,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.t
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.BottomAppBarNativeAdBanner
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
@@ -75,15 +75,15 @@ fun appGraph(
     onShowChangelog: () -> Unit,
 ): ShellGraph = toolkitGraph(
     appTitle = R.string.app_name,
-    appIcon = ToolkitIcon.Resource(R.drawable.app_logo),
+    appIcon = IconSource.Resource(R.drawable.app_logo),
     defaults = AppDefaults.navigation,
 ) {
     tab(
         key = ToolkitTilesScreen,
         label = TilesR.string.tiles_title,
-        icon = ToolkitIcon.AnimatedVector(
+        icon = IconSource.AnimatedVector(
             resId = DesignSystemR.drawable.anim_grid_select,
-            replayMode = ToolkitIconReplayMode.Reverse,
+            replayMode = IconReplayMode.Reverse,
         ),
         // The app bar holds a search field for the tools; the screen filters by its query.
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
@@ -96,16 +96,16 @@ fun appGraph(
         key = NumbersScreen,
         label = TilesR.string.measure_title,
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
-        icon = ToolkitIcon.Vector(Icons.Outlined.Straighten),
-        selectedIcon = ToolkitIcon.Vector(Icons.Filled.Straighten),
+        icon = IconSource.Vector(Icons.Outlined.Straighten),
+        selectedIcon = IconSource.Vector(Icons.Filled.Straighten),
     ) {
         NumbersScreen()
     }
     tab(
         key = PlayScreen,
         label = TilesR.string.play_title,
-        icon = ToolkitIcon.Vector(Icons.Outlined.Casino),
-        selectedIcon = ToolkitIcon.Vector(Icons.Filled.Casino),
+        icon = IconSource.Vector(Icons.Outlined.Casino),
+        selectedIcon = IconSource.Vector(Icons.Filled.Casino),
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
     ) {
         PlayScreen()
@@ -137,7 +137,7 @@ fun appGraph(
             link(
                 key = ComponentsScreen,
                 label = ComponentsR.string.components_title,
-                icon = ToolkitIcon.Vector(Icons.Outlined.Widgets),
+                icon = IconSource.Vector(Icons.Outlined.Widgets),
             )
         }
         toolkitFooter(onShowUpdates = onShowChangelog)

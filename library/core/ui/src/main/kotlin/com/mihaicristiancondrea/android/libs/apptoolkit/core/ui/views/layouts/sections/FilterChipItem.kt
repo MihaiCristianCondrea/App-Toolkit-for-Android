@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * One chip in a [TopListFilters] row.
@@ -32,5 +32,5 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 data class FilterChipItem<T>(
     val value: T,
     val label: String,
-    val icon: ToolkitIcon? = null,
+    val icon: IconSource? = null,
 )

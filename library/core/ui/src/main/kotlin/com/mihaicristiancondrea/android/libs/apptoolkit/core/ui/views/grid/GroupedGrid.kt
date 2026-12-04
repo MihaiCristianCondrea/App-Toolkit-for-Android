@@ -58,7 +58,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.ToolkitIconContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
@@ -252,7 +252,7 @@ private fun RowScope.GroupedGridCard(
                     ),
                 contentAlignment = Alignment.Center,
             ) {
-                ToolkitIconContent(
+                IconFromSource(
                     icon = item.icon,
                     contentDescription = null,
                     modifier = Modifier.size(size = measurements.iconSize),

@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings
 
 import androidx.compose.runtime.Immutable
 
+/** Group of settings rows in display order. A null title omits the section heading. */
 @Immutable
 data class SettingsCategory(
     val title: String? = null,

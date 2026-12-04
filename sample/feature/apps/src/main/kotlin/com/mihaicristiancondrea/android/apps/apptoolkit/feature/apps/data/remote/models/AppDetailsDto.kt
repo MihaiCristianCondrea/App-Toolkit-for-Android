@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppDetailsDto(
+internal data class AppDetailsDto(
     @SerialName("name") val name: String,
     @SerialName("package_name") val packageName: String,
     @SerialName("icon_logo") val iconUrl: String,

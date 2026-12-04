@@ -34,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -116,7 +116,7 @@ internal fun QuickSettingsIntegrationCard(
                 measurements = ButtonMeasurements.Medium,
                 onClick = onAddTile,
                 label = stringResource(id = R.string.tiles_add_to_qs),
-                icon = ToolkitIcon.Vector(ToolSymbols.Add),
+                icon = IconSource.Vector(ToolSymbols.Add),
                 shape = actionShape,
                 containerColor = containerColor,
                 contentColor = contentColor,

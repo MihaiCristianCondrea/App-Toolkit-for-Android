@@ -216,6 +216,10 @@ and unavailable versions still produce a null name and version code -1.
 
 ## Public contracts
 
+The activity launcher and sensor listener live in `ui.adapters`. `ui.states` holds
+`IssueReporterPresence`. The app-scoped shake manager and the Compose suppression
+effect live in `ui.effects`.
+
 - The `single<IssueReporterSheet>` binding in the module's Koin module. A feature that offers a
   bug report resolves it with `getOrNull()` and hides the entry when it is absent.
 - `IssueReporterBottomSheet(onDismissRequest)` is the entry point for a host inside a composition,

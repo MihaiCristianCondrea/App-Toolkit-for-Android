@@ -58,7 +58,7 @@ page frame, state handling, analytics hooks, and shared components.
   formatting bar, and the source edits it applies.
 - Render models such as `AppVersionInfo` and `AdsConfig`.
 - The shared theme-mode preview composables used by both the onboarding and settings theme UI.
-- The single adaptive `GeneralButton` and FAB icon slots accept `ToolkitIcon`, including bundled Lottie icons.
+- The single adaptive `GeneralButton` and FAB icon slots accept `IconSource`, including bundled Lottie icons.
   FAB ImageVector/custom-content overloads remain compatible; rendering and playback are delegated
   to `core:designsystem`, while buttons retain feedback and analytics ownership.
 
@@ -76,7 +76,7 @@ page frame, state handling, analytics hooks, and shared components.
 - No DataStore dependency: reusable modifiers and ad slots consume design-system-provided values
   rather than DataStore. Modules that need `:library:core:datastore` declare it themselves.
 - [`:library:core:designsystem`](../designsystem/README.md) for theme primitives and the
-  `ToolkitIcon` slot the buttons render.
+  `IconSource` slot the buttons render.
 - [`:library:navigation`](../../navigation/README.md) for the navigator, the page key and pane
   role, and the layout the page frame reads.
 
@@ -151,7 +151,7 @@ flowchart TD
   `PanePlaceholder`, `ListPlaceholder`, `LocalPageSnackbarHostState` and
   `rememberPageSnackbarHostState`; see [Page frame](#page-frame).
 - `SettingsConfig`, `SettingsCategory` and `SettingsPreference`. A row opens its `destination` key
-  unless its `action` returns `true`. Its `icon` is a `ToolkitIcon`, so a row can show an animated,
+  unless its `action` returns `true`. Its `icon` is an `IconSource`, so a row can show an animated,
   Lottie or drawable icon as the navigation does; the `ImageVector` constructor is deprecated.
   `PreferenceItem` and `SettingsPreferenceItem` take either. Preference rows (`SettingsPreferenceItem`,
   `SwitchPreferenceItem`, `CheckBoxPreferenceItem`, `RadioButtonPreferenceItem`,
@@ -252,9 +252,9 @@ flowchart TD
   cancelled by the ViewModel.
 - State/render models, reusable composables, lifecycle effects, and analytics APIs are intentional
   cross-module contracts.
-- Every button takes its icon as a single `ToolkitIcon`, so a button can carry a Compose icon, a
+- Every button takes its icon as a single `IconSource`, so a button can carry a Compose icon, a
   drawable resource, or an animated vector that plays on each click. See
-  [the design system README](../designsystem/README.md#toolkit-icon-api).
+  [the design system README](../designsystem/README.md#icon-source-api).
 
 ## GeneralTextField
 
@@ -430,15 +430,16 @@ app bar, such as tabs, call `PageScaffold` themselves.
   host above their bars, buttons and the system bars, and provide it to the screen inside as
   `LocalScaffoldSnackbars` (a `ScaffoldSnackbars`) and `LocalPageSnackbarHostState`. A screen
   shows a message with `rememberScaffoldSnackbars()`: `post(...)` from a click handler, or
-  `show(...)` from a coroutine, with the `ToolkitSnackbarStyle.Normal` or `Error` look, an action
-  (`actionLabel`, `onAction`), a close button, an icon, its own `ToolkitSnackbarColors`, or its own
+  `show(...)` from a coroutine, with the `MessageSnackbarStyle.Normal` or `Error` look, an action
+  (`actionLabel`, `onAction`), a close button, an icon, its own `MessageSnackbarColors`, or its own
   drawing through `content`. A view model's messages go through `MessageHost(viewModel)`, which
   uses the scaffold's host by default and calls `onAction` when a message's action is performed. It
   draws a host of its own only when given a different one, so a screen never shows two
   (`drawHost` overrides that). An app's own messages,
   such as those of its activity's view model, go to the host it hands `ShellHost(snackbarHostState)`,
   shown by the tabs' scaffold. `DefaultSnackbarHost` draws every snackbar with
-  `ToolkitSnackbar`, the default look, unless its visuals carry their own `content`.
+  `MessageSnackbar` unless its visuals supply `content`. `MessageSnackbarDefaults.colors(style)`
+  in `ui.styles.snackbar` exposes the Material colors used by each style.
 - `ContentWidthBox` centres content no wider than the layout policy's maximum width, and
   `PanePlaceholder` and `ListPlaceholder` fill a detail pane nothing is open in.
 
@@ -455,8 +456,8 @@ A screen hands its buttons to the scaffold around it, so a screen that draws its
 ```kotlin
 ScaffoldFabs(
     listOf(
-        ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Search), onClick = ::search, contentDescription = searchLabel, size = FabSize.Small, color = FabColor.Secondary),
-        ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = ::add, label = newLabel),
+        ToolkitFab(IconSource.Vector(Icons.Outlined.Search), onClick = ::search, contentDescription = searchLabel, size = FabSize.Small, color = FabColor.Secondary),
+        ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = ::add, label = newLabel),
     ),
 )
 ```

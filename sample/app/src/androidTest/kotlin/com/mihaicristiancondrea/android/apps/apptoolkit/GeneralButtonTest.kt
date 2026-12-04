@@ -37,7 +37,7 @@ import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -63,7 +63,7 @@ class GeneralButtonTest {
                     GeneralButtonStyle.entries.forEach { style ->
                         GeneralButton(
                             onClick = { clicks++ }, style = style, enabled = enabled.value,
-                            icon = ToolkitIcon.Vector(Icons.Default.Add),
+                            icon = IconSource.Vector(Icons.Default.Add),
                             contentDescription = style.name,
                         )
                     }
@@ -88,13 +88,13 @@ class GeneralButtonTest {
                     GeneralButton(
                         onClick = {},
                         style = GeneralButtonStyle.Tonal,
-                        icon = ToolkitIcon.Vector(Icons.Default.Add),
+                        icon = IconSource.Vector(Icons.Default.Add),
                         contentDescription = "Default tonal",
                     )
                     GeneralButton(
                         onClick = {},
                         style = GeneralButtonStyle.Tonal,
-                        icon = ToolkitIcon.Vector(Icons.Default.Add),
+                        icon = IconSource.Vector(Icons.Default.Add),
                         contentDescription = "Custom tonal",
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -103,7 +103,7 @@ class GeneralButtonTest {
                         onClick = {},
                         style = GeneralButtonStyle.Tonal,
                         measurements = ButtonMeasurements.ExtraSmall,
-                        icon = ToolkitIcon.Vector(Icons.Default.Add),
+                        icon = IconSource.Vector(Icons.Default.Add),
                         contentDescription = "Extra small tonal",
                         containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -111,7 +111,7 @@ class GeneralButtonTest {
                     GeneralButton(
                         onClick = {},
                         style = GeneralButtonStyle.Text,
-                        icon = ToolkitIcon.Vector(Icons.Default.Add),
+                        icon = IconSource.Vector(Icons.Default.Add),
                         contentDescription = "Default text",
                     )
                 }
@@ -135,8 +135,8 @@ class GeneralButtonTest {
         compose.setContent {
             MaterialTheme {
                 Column {
-                    GeneralButton(onClick = {}, label = "Save", icon = ToolkitIcon.Vector(Icons.Default.Add))
-                    GeneralButton(onClick = {}, label = "Next", icon = ToolkitIcon.Vector(Icons.Default.Add),
+                    GeneralButton(onClick = {}, label = "Save", icon = IconSource.Vector(Icons.Default.Add))
+                    GeneralButton(onClick = {}, label = "Next", icon = IconSource.Vector(Icons.Default.Add),
                         iconPosition = ButtonIconPosition.End, contentDescription = "Next page")
                 }
             }
@@ -156,7 +156,7 @@ class GeneralButtonTest {
             MaterialTheme {
                 GeneralButton(
                     onClick = { clicks++ },
-                    icon = ToolkitIcon.Bitmap(imageBitmap = bitmap),
+                    icon = IconSource.Bitmap(imageBitmap = bitmap),
                     contentDescription = "Bitmap action",
                 )
             }
@@ -177,11 +177,11 @@ class GeneralButtonTest {
                             Row {
                                 GeneralButton(onClick = { clicks++ }, style = style, label = style.name)
                                 GeneralButton(onClick = {}, style = style, label = "Next",
-                                    icon = ToolkitIcon.Vector(Icons.Default.Add), iconPosition = ButtonIconPosition.End)
-                                GeneralButton(onClick = {}, style = style, icon = ToolkitIcon.Vector(Icons.Default.Add),
+                                    icon = IconSource.Vector(Icons.Default.Add), iconPosition = ButtonIconPosition.End)
+                                GeneralButton(onClick = {}, style = style, icon = IconSource.Vector(Icons.Default.Add),
                                     contentDescription = "${style.name} icon")
                                 GeneralButton(onClick = {}, style = style, enabled = false,
-                                    icon = ToolkitIcon.Vector(Icons.Default.Add), contentDescription = "${style.name} disabled")
+                                    icon = IconSource.Vector(Icons.Default.Add), contentDescription = "${style.name} disabled")
                             }
                         }
                     }

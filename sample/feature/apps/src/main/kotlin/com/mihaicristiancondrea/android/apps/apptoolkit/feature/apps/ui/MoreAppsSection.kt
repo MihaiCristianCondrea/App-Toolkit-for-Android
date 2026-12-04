@@ -51,7 +51,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AnalyticsAppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AndroidAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.rememberOpenAppAction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository

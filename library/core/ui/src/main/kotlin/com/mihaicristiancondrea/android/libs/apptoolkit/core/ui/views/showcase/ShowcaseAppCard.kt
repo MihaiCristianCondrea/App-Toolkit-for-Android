@@ -46,7 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -133,7 +133,7 @@ fun ShowcaseAppCard(
                 modifier = Modifier.fillMaxWidth(),
                 style = GeneralButtonStyle.Tonal,
                 label = if (app.installed) labels.open else labels.store,
-                icon = ToolkitIcon.Vector(if (app.installed) Icons.AutoMirrored.Outlined.OpenInNew else Icons.Outlined.Store),
+                icon = IconSource.Vector(if (app.installed) Icons.AutoMirrored.Outlined.OpenInNew else Icons.Outlined.Store),
                 contentDescription = actionDescription,
             )
         }

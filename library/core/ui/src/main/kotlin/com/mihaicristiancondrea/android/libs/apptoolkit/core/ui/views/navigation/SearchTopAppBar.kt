@@ -50,7 +50,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
@@ -151,7 +151,7 @@ fun SearchTopAppBar(
                     modifier = Modifier.fillMaxSize(),
                     style = GeneralTextFieldStyle.Search,
                     placeholder = searchPlaceholder,
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Search),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.Rounded.Search),
                     textStyle = MaterialTheme.typography.labelMedium,
                     onSearch = onSearch,
                     trailingContent = {
@@ -164,7 +164,7 @@ fun SearchTopAppBar(
                         ) {
                             GeneralButton(
                                 onClick = { onSearchQueryChange("") },
-                                icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Close),
+                                icon = IconSource.Vector(imageVector = Icons.Rounded.Close),
                                 contentDescription = clearSearchContentDescription,
                                 iconSize = ButtonDefaults.IconSize,
                             )
@@ -192,7 +192,7 @@ fun SearchTopAppBar(
                 ),
             ) {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(imageVector = icon),
+                    icon = IconSource.Vector(imageVector = icon),
                     contentDescription = stringResource(id = R.string.go_back),
                     onClick = onNavigationIconClick,
                     style = navigationButtonStyle,
@@ -296,7 +296,7 @@ fun SearchFilterAction(
             onClick = onClick,
             modifier = modifier,
             style = if (active) GeneralButtonStyle.Tonal else GeneralButtonStyle.Text,
-            icon = ToolkitIcon.Vector(imageVector = if (active) activeIcon else icon),
+            icon = IconSource.Vector(imageVector = if (active) activeIcon else icon),
             contentDescription = contentDescription,
             iconSize = ButtonDefaults.IconSize,
         )

@@ -31,7 +31,7 @@ import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
@@ -43,35 +43,35 @@ private fun GroupedGridPreview() {
     val items: ImmutableList<GroupedGridItem> = persistentListOf(
         GroupedGridItem(
             title = "Installed apps",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Apps),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.Apps),
             subtitle = "12.4 GB",
             iconShape = MaterialShapes.Cookie9Sided.toShape(),
             onClick = {},
         ),
         GroupedGridItem(
             title = "Images",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Image),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.Image),
             subtitle = "3.1 GB",
             iconShape = MaterialShapes.Flower.toShape(),
             onClick = {},
         ),
         GroupedGridItem(
             title = "Music",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MusicNote),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.MusicNote),
             subtitle = "820 MB",
             iconShape = MaterialShapes.Gem.toShape(),
             onClick = {},
         ),
         GroupedGridItem(
             title = "Documents",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.SnippetFolder),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.SnippetFolder),
             subtitle = "216 MB",
             iconShape = MaterialShapes.Cookie12Sided.toShape(),
             onClick = {},
         ),
         GroupedGridItem(
             title = "Downloads",
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Download),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.Download),
             subtitle = "94 MB",
             onClick = {},
         ),

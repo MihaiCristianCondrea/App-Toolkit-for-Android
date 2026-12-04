@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * What a [ScreenStateHandler] knows when it draws a case other than [Loadable.Ready].
@@ -32,7 +32,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 @Immutable
 data class StateSlot(
     val contentPadding: PaddingValues,
-    val icon: ToolkitIcon,
+    val icon: IconSource,
     val onRetry: (() -> Unit)?,
     val showAd: Boolean,
 )

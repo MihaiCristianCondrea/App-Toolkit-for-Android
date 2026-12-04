@@ -61,7 +61,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
@@ -409,7 +409,7 @@ class ShellPlayerOverlayTest {
         deactivateOnDismiss: Boolean = true,
     ): PlayerTestHarness {
         val harness = PlayerTestHarness()
-        val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+        val icon = IconSource.Vector(Icons.Outlined.Home)
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
             tab(PlayerPrimaryTabKey, NavigationR.string.updates, icon) {
                 harness.currentBottomPaddingDp = contentPadding().calculateBottomPadding().value

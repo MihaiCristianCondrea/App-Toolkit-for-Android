@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class CachedAppCategory(
+internal data class CachedAppCategory(
     @SerialName("label") val label: String,
     @SerialName("category_id") val id: String,
 )

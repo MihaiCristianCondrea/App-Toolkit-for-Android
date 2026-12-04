@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppLatestVersionDto(
+internal data class AppLatestVersionDto(
     @SerialName("version_name") val versionName: String,
     @SerialName("version_code") val versionCode: Long,
     @SerialName("released_at") val releasedAt: String? = null,

@@ -21,7 +21,7 @@ Write code a developer can follow from top to bottom. Keep each value's source a
 
 1. **Keep condition and consequence together.** When a matching item is found, perform or return the result nearby instead of computing an intermediate code, sentinel, or index that must be decoded later.
 2. **Prefer visible execution flow.** Express the sequence of decisions and actions directly. Use early returns when they make the outcome clear.
-   3. **Use the language naturally.** In Kotlin, `forEach`, `forEachIndexed`, `if`, `when`, and other standard idioms are welcome. Do not mechanically replace them with traditional `for` loops. Do not mechanically replace every `indexOfFirst`, `map`, or `filter` either. Choose based on which intent is clearest.
+3. **Use the language naturally.** In Kotlin, `forEach`, `forEachIndexed`, `if`, `when`, and other standard idioms are welcome. Do not mechanically replace them with traditional `for` loops. Do not mechanically replace every `indexOfFirst`, `map`, or `filter` either. Choose based on which intent is clearest.
 4. **Avoid unnecessary intermediate state.** Do not create a temporary value solely to inspect a sentinel or repackage it if a direct conditional action is clearer. Keep intermediate variables when they name an important concept or prevent repeated work.
 5. **Prefer recognizable patterns.** Avoid clever one-liners, deeply chained transformations, unnecessary helpers, and abstractions that force the reader to jump around. Do not expand simple idiomatic code into verbose boilerplate.
 6. **Respect local conventions.** Follow existing identifiers, architecture, nullability, and formatting. Use descriptive names when introducing new variables. Preserve public interfaces unless explicitly changing them.

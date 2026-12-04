@@ -54,7 +54,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestToolUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -194,7 +194,7 @@ fun ReactionTestTool(
                 measurements = ButtonMeasurements.Medium,
                 onClick = onStart,
                 enabled = state.phase != ReactionTestPhase.Waiting && state.phase != ReactionTestPhase.Signal,
-                icon = ToolkitIcon.Vector(ToolSymbols.PlayArrow),
+                icon = IconSource.Vector(ToolSymbols.PlayArrow),
                 label = stringResource(
                     id = when (state.phase) {
                         ReactionTestPhase.Idle -> R.string.tool_reaction_test_start
@@ -208,7 +208,7 @@ fun ReactionTestTool(
                     style = GeneralButtonStyle.Outlined,
                     measurements = ButtonMeasurements.Medium,
                     onClick = onReset,
-                    icon = ToolkitIcon.Vector(ToolSymbols.Refresh),
+                    icon = IconSource.Vector(ToolSymbols.Refresh),
                     label = stringResource(id = R.string.tool_counter_reset),
                 )
             }

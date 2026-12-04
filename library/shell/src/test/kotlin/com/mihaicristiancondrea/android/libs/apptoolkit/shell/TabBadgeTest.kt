@@ -34,7 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.shellGraph
@@ -73,7 +73,7 @@ class TabBadgeTest {
     @Test
     fun `a tab's badge text follows the state it reads`() {
         val unread = mutableStateOf(0)
-        val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+        val icon = IconSource.Vector(Icons.Outlined.Home)
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
             tab(SingleTabKey, NavigationR.string.updates, icon, badgeText = { unread.value.takeIf { it > 0 }?.toString() }) {
                 Text("Inbox content")

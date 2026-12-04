@@ -44,7 +44,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.TextFieldValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownEdit
@@ -235,7 +235,7 @@ private fun FormattingAction(
     GeneralButton(
         onClick = onClick,
         style = GeneralButtonStyle.Text,
-        icon = ToolkitIcon.Vector(imageVector = icon),
+        icon = IconSource.Vector(imageVector = icon),
         contentDescription = stringResource(id = descriptionResId),
         iconSize = ButtonDefaults.IconSize,
     )

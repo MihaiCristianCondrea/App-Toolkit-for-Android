@@ -55,8 +55,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -122,7 +122,7 @@ internal fun ShellRail(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(if (expanded) Icons.AutoMirrored.Rounded.MenuOpen else Icons.Rounded.Menu),
+                    icon = IconSource.Vector(if (expanded) Icons.AutoMirrored.Rounded.MenuOpen else Icons.Rounded.Menu),
                     contentDescription = stringResource(
                         if (expanded) R.string.shell_collapse_navigation else R.string.shell_expand_navigation,
                     ),
@@ -232,7 +232,7 @@ private fun RailEntry(
         },
         icon = {
             val railIcon: @Composable () -> Unit = {
-                AnimatedToolkitIcon(
+                AnimatedIcon(
                     icon = icon,
                     clickCount = clicks,
                     contentDescription = null,

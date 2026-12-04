@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
 
-fun DeveloperAppsCache.toAppSummaries(): List<AppSummary> = data.apps.map { cached ->
+internal fun DeveloperAppsCache.toAppSummaries(): List<AppSummary> = data.apps.map { cached ->
     AppSummary(
         name = cached.name,
         packageName = cached.packageName,
@@ -34,7 +34,7 @@ fun DeveloperAppsCache.toAppSummaries(): List<AppSummary> = data.apps.map { cach
     )
 }
 
-fun List<AppSummary>.toCache(): DeveloperAppsCache = DeveloperAppsCache(
+internal fun List<AppSummary>.toCache(): DeveloperAppsCache = DeveloperAppsCache(
     data = DeveloperAppsCacheData(
         apps = map { app ->
             CachedAppSummary(

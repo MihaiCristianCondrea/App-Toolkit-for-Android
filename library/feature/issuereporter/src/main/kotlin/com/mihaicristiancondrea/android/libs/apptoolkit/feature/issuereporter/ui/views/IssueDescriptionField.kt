@@ -25,7 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextField
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldMarkdown
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldStyle
@@ -64,7 +64,7 @@ internal fun IssueDescriptionField(
         style = GeneralTextFieldStyle.Grouped,
         shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = 3).shape,
         placeholder = stringResource(id = R.string.issue_description_placeholder),
-        leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Description),
+        leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Description),
         leadingIconContentDescription = stringResource(id = R.string.issue_description_label),
         minLines = 5,
         maxLines = 12,

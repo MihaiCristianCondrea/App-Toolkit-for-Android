@@ -58,7 +58,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.DiceCubeFace
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.DiceFaceDefinition
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.Vec3
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeVerticalSpacer
@@ -236,7 +236,7 @@ fun DiceRollTool(
             },
             enabled = !rolling,
             measurements = ButtonMeasurements.Medium,
-            icon = ToolkitIcon.Vector(imageVector = ToolSymbols.PlayArrow),
+            icon = IconSource.Vector(imageVector = ToolSymbols.PlayArrow),
             label = stringResource(id = R.string.tool_dice_roll_action),
         )
     }

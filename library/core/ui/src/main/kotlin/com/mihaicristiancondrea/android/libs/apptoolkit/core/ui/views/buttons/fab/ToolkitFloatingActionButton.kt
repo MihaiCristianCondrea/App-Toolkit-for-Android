@@ -39,7 +39,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabColor
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabSize
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
@@ -72,7 +72,7 @@ fun ToolkitFloatingActionButton(
         FabSize.Large -> FloatingActionButtonDefaults.LargeIconSize
     }
     val icon: @Composable () -> Unit = {
-        AnimatedToolkitIcon(
+        AnimatedIcon(
             icon = fab.icon,
             clickCount = clickCount,
             // Material keeps an extended button's label out of accessibility, so the icon names the

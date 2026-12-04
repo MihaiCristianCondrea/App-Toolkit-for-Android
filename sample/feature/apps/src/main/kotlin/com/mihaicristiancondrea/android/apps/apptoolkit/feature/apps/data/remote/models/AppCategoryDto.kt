@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppCategoryDto(
+internal data class AppCategoryDto(
     @SerialName("label") val label: String,
     @SerialName("category_id") val categoryId: String,
 )

@@ -38,7 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellCapabilities
@@ -137,7 +137,7 @@ private fun CapabilityReadout() {
 }
 
 private val CapabilityGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_name) {
-    val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+    val icon = IconSource.Vector(Icons.Outlined.Home)
     tab(FirstTab, NavigationR.string.updates, icon) { CapabilityReadout() }
     tab(SecondTab, NavigationR.string.settings, icon) { CapabilityReadout() }
     tab(ThirdTab, NavigationR.string.share, icon) { CapabilityReadout() }

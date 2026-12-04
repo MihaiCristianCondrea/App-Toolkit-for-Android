@@ -21,6 +21,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppsListDataDto(
+internal data class AppsListDataDto(
     @SerialName("apps") val apps: List<AppSummaryDto> = emptyList()
 )

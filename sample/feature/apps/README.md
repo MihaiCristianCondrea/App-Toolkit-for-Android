@@ -7,6 +7,9 @@ details, favorites and install state.
 
 ## Owns
 
+Wire DTOs and serialized cache records are internal to this module. The app catalogue
+repository exposes `AppSummary` and `AppDetails` to the UI.
+
 - App interaction event names, parameters, schemas and builders in `ui/analytics`, and the reporting
   launcher in `ui/utils`.
 - App-card launching through the Toolkit's `InstalledAppsRepository` and

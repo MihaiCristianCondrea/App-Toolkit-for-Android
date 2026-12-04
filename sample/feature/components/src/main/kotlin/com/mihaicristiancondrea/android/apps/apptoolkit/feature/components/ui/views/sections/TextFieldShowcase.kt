@@ -49,7 +49,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -99,14 +99,14 @@ fun TextFieldShowcase(
                 label = stringResource(id = R.string.components_text_field_title_label),
                 placeholder = stringResource(id = R.string.components_text_field_title_placeholder),
                 supportingText = stringResource(id = R.string.components_text_field_support),
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Title),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Title),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_title_label,
                 ),
                 trailingIcon = if (title.isEmpty()) {
                     null
                 } else {
-                    ToolkitIcon.Vector(imageVector = Icons.Rounded.Close)
+                    IconSource.Vector(imageVector = Icons.Rounded.Close)
                 },
                 trailingIconContentDescription = stringResource(
                     id = R.string.components_text_field_clear,
@@ -139,7 +139,7 @@ fun TextFieldShowcase(
                 } else {
                     null
                 },
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Email),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Email),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_email_label,
                 ),
@@ -167,7 +167,7 @@ fun TextFieldShowcase(
                     placeholder = stringResource(
                         id = R.string.components_text_field_name_placeholder,
                     ),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Person),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Person),
                     leadingIconContentDescription = stringResource(
                         id = R.string.components_text_field_name_placeholder,
                     ),
@@ -186,7 +186,7 @@ fun TextFieldShowcase(
                     placeholder = stringResource(
                         id = R.string.components_text_field_note_placeholder,
                     ),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Outlined.Notes),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.Notes),
                     leadingIconContentDescription = stringResource(
                         id = R.string.components_text_field_note_placeholder,
                     ),
@@ -218,7 +218,7 @@ fun TextFieldShowcase(
                         GeneralButton(
                             onClick = { search = "" },
                             style = GeneralButtonStyle.Text,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Close),
+                            icon = IconSource.Vector(imageVector = Icons.Rounded.Close),
                             contentDescription = stringResource(
                                 id = R.string.components_text_field_clear,
                             ),
@@ -243,7 +243,7 @@ fun TextFieldShowcase(
                 trailingIcon = if (outlinedSearch.isEmpty()) {
                     null
                 } else {
-                    ToolkitIcon.Vector(imageVector = Icons.Rounded.Close)
+                    IconSource.Vector(imageVector = Icons.Rounded.Close)
                 },
                 trailingIconContentDescription = stringResource(
                     id = R.string.components_text_field_clear,
@@ -264,7 +264,7 @@ fun TextFieldShowcase(
                 placeholder = stringResource(
                     id = R.string.components_text_field_markdown_placeholder,
                 ),
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Description),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Description),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_markdown,
                 ),

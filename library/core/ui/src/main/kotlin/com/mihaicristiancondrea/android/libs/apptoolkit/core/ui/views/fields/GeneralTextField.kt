@@ -62,8 +62,8 @@ import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.ToolkitIconContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toTextFieldValue
@@ -154,9 +154,9 @@ fun GeneralTextField(
     supportingText: String? = null,
     errorText: String? = null,
     isError: Boolean = errorText != null,
-    leadingIcon: ToolkitIcon? = null,
+    leadingIcon: IconSource? = null,
     leadingIconContentDescription: String? = null,
-    trailingIcon: ToolkitIcon? = null,
+    trailingIcon: IconSource? = null,
     trailingIconContentDescription: String? = null,
     onTrailingIconClick: (() -> Unit)? = null,
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
@@ -361,9 +361,9 @@ fun GeneralTextField(
     supportingText: String? = null,
     errorText: String? = null,
     isError: Boolean = errorText != null,
-    leadingIcon: ToolkitIcon? = null,
+    leadingIcon: IconSource? = null,
     leadingIconContentDescription: String? = null,
-    trailingIcon: ToolkitIcon? = null,
+    trailingIcon: IconSource? = null,
     trailingIconContentDescription: String? = null,
     onTrailingIconClick: (() -> Unit)? = null,
     trailingContent: (@Composable RowScope.() -> Unit)? = null,
@@ -483,7 +483,7 @@ private fun GeneralTextFieldStyle.isOutlined(): Boolean =
     this == GeneralTextFieldStyle.Outlined || this == GeneralTextFieldStyle.SearchOutlined
 
 /** What a search field leads with when its caller names no icon of its own. */
-private val SearchLeadingIcon: ToolkitIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Search)
+private val SearchLeadingIcon: IconSource = IconSource.Vector(imageVector = Icons.Outlined.Search)
 
 /** Shapes and colors the chosen style gives the field and the bar under it. */
 @Immutable
@@ -609,9 +609,9 @@ private class GeneralTextFieldSlots(
     val label: String?,
     val placeholder: String?,
     val supportingText: String?,
-    val leadingIcon: ToolkitIcon?,
+    val leadingIcon: IconSource?,
     val leadingIconContentDescription: String?,
-    val trailingIcon: ToolkitIcon?,
+    val trailingIcon: IconSource?,
     val trailingIconContentDescription: String?,
     val onTrailingIconClick: (() -> Unit)?,
     val trailingContent: (@Composable RowScope.() -> Unit)?,
@@ -639,9 +639,9 @@ private class GeneralTextFieldSlots(
     }
 
     fun leadingIcon(): @Composable (() -> Unit)? {
-        val icon: ToolkitIcon = leadingIcon ?: return null
+        val icon: IconSource = leadingIcon ?: return null
         return {
-            ToolkitIconContent(
+            IconFromSource(
                 icon = icon,
                 contentDescription = leadingIconContentDescription,
                 modifier = Modifier.size(size = MaterialTheme.size.medium),
@@ -652,9 +652,9 @@ private class GeneralTextFieldSlots(
     fun trailingIcon(): @Composable (() -> Unit)? {
         val row: (@Composable RowScope.() -> Unit)? = trailingContent
         if (row != null) return { Row(verticalAlignment = Alignment.CenterVertically, content = row) }
-        val icon: ToolkitIcon = trailingIcon ?: return null
+        val icon: IconSource = trailingIcon ?: return null
         val onClick: () -> Unit = onTrailingIconClick ?: return {
-            ToolkitIconContent(
+            IconFromSource(
                 icon = icon,
                 contentDescription = trailingIconContentDescription,
                 modifier = Modifier.size(size = MaterialTheme.size.medium),

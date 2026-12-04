@@ -33,7 +33,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import kotlin.math.abs
@@ -49,11 +49,11 @@ class SettingsPreferenceItemTest {
     val compose = createComposeRule()
 
     @Test
-    fun `a row draws any ToolkitIcon and reports its click`() {
+    fun `a row draws any IconSource and reports its click`() {
         var clicks = 0
         compose.setContent {
             SettingsPreferenceItem(
-                icon = ToolkitIcon.Resource(android.R.drawable.ic_menu_info_details),
+                icon = IconSource.Resource(android.R.drawable.ic_menu_info_details),
                 title = "Display",
                 summary = "Theme and layout",
                 useIconContainer = true,

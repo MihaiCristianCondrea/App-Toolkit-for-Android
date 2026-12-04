@@ -31,8 +31,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -73,7 +73,7 @@ fun AnimatedExtendedFloatingActionButton(
     visible: Boolean = true,
     enabled: Boolean = true,
     onClick: () -> Unit,
-    icon: ToolkitIcon,
+    icon: IconSource,
     contentDescription: String? = null,
     text: (@Composable () -> Unit)? = null,
     expanded: Boolean = true,
@@ -87,7 +87,7 @@ fun AnimatedExtendedFloatingActionButton(
         visible = visible,
         enabled = enabled,
         onClick = { clickCount++; onClick() },
-        icon = { AnimatedToolkitIcon(icon, clickCount, contentDescription) },
+        icon = { AnimatedIcon(icon, clickCount, contentDescription) },
         text = text,
         expanded = expanded,
         containerColor = containerColor,

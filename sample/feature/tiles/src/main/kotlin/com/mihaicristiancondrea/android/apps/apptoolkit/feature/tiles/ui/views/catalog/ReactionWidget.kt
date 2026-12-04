@@ -30,7 +30,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -72,7 +72,7 @@ internal fun ReactionWidget(tile: ToolkitTile, bestMs: Long?, shape: Shape, onOp
             GeneralButton(
                 onClick = onStart,
                 style = GeneralButtonStyle.Tonal,
-                icon = ToolkitIcon.Vector(ToolSymbols.PlayArrow),
+                icon = IconSource.Vector(ToolSymbols.PlayArrow),
                 iconSize = ButtonDefaults.IconSize,
                 label = stringResource(R.string.tool_reaction_test_start),
             )

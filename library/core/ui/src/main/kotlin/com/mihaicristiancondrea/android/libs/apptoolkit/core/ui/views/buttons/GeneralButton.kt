@@ -31,6 +31,7 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
@@ -52,7 +53,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
@@ -67,7 +69,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa
  * Feedback, analytics and icon replay run once per enabled click, before [onClick]. Do not add
  * click feedback at call sites. Null color overrides retain each Material style's defaults,
  * including disabled colors; when only [containerColor] is provided and matches a theme role,
- * [contentColor] derives from it. [iconTint] follows ToolkitIcon tinting rules (Lottie must be tintable).
+ * [contentColor] derives from it. [iconTint] follows IconSource tinting rules (Lottie must be tintable).
  * Elevated icon-only buttons use a compact ElevatedButton with Material elevation and touch target.
  *
  * [measurements] picks one of the five Material 3 Expressive size classes. Container height, shape,
@@ -92,7 +94,7 @@ fun GeneralButton(
     style: GeneralButtonStyle = GeneralButtonStyle.Filled,
     enabled: Boolean = true,
     label: String? = null,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     iconPosition: ButtonIconPosition = ButtonIconPosition.Start,
     contentDescription: String? = label,
     measurements: ButtonMeasurements = ButtonMeasurements.Small,
@@ -131,13 +133,20 @@ fun GeneralButton(
             )
         }
         val image: @Composable () -> Unit = {
-            if (icon != null) IconContent(
-                icon = icon, clickCount = clickCount,
-                contentDescription = if (hasLabel) null else contentDescription,
-                size = iconSize ?: if (hasLabel) measurements.labelIconSize
-                else measurements.iconButtonIconSize,
-                tint = iconTint,
-            )
+            if (icon != null) {
+                val glyphSize = iconSize ?: if (hasLabel) {
+                    measurements.labelIconSize
+                } else {
+                    measurements.iconButtonIconSize
+                }
+                AnimatedIcon(
+                    icon = icon,
+                    clickCount = clickCount,
+                    contentDescription = if (hasLabel) null else contentDescription,
+                    modifier = Modifier.size(size = glyphSize),
+                    tint = iconTint ?: LocalContentColor.current,
+                )
+            }
         }
         if (iconPosition == ButtonIconPosition.Start) image() else text()
         if (hasLabel && icon != null) Spacer(

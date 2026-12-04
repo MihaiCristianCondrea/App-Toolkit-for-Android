@@ -21,6 +21,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppDetailsDataDto(
+internal data class AppDetailsDataDto(
     @SerialName("app") val app: AppDetailsDto,
 )

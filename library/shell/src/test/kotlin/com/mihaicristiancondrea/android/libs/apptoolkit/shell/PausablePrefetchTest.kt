@@ -39,7 +39,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
@@ -77,7 +77,7 @@ class PausablePrefetchTest {
     @Test
     fun `the shell returns to a lazy tab after a page transition`() {
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
-            tab(PrefetchHome, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+            tab(PrefetchHome, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
                 val navigator = LocalShellNavigator.current
                 LazyColumn {
                     items(100) { index ->

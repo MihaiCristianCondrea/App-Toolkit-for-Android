@@ -40,7 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
@@ -94,7 +94,7 @@ fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, on
                 style = GeneralButtonStyle.Outlined,
                 enabled = count > 0,
                 onClick = onDecrement,
-                icon = ToolkitIcon.Vector(imageVector = ToolSymbols.Remove),
+                icon = IconSource.Vector(imageVector = ToolSymbols.Remove),
                 contentDescription = stringResource(R.string.tool_counter_decrement),
                 measurements = ButtonMeasurements.Medium,
             )
@@ -102,7 +102,7 @@ fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, on
                 modifier = Modifier.weight(1f),
                 onClick = onIncrement,
                 measurements = ButtonMeasurements.Medium,
-                icon = ToolkitIcon.Vector(imageVector = ToolSymbols.Add),
+                icon = IconSource.Vector(imageVector = ToolSymbols.Add),
                 label = stringResource(id = R.string.tool_counter_increment),
             )
             if (count != 0) {
@@ -110,7 +110,7 @@ fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, on
                     style = GeneralButtonStyle.Outlined,
                     measurements = ButtonMeasurements.Medium,
                     onClick = onReset,
-                    icon = ToolkitIcon.Vector(imageVector = ToolSymbols.Refresh),
+                    icon = IconSource.Vector(imageVector = ToolSymbols.Refresh),
                     label = stringResource(id = R.string.tool_counter_reset),
                 )
             }
@@ -130,7 +130,7 @@ internal fun CounterControls(count: Int, onIncrement: () -> Unit, onDecrement: (
                 modifier = Modifier.size(size = MaterialTheme.size.huge),
                 measurements = ButtonMeasurements.Large,
                 iconSize = IconButtonDefaults.smallIconSize,
-                icon = ToolkitIcon.Vector(ToolSymbols.Remove),
+                icon = IconSource.Vector(ToolSymbols.Remove),
                 contentDescription = stringResource(R.string.tool_counter_decrement),
                 feedback = ButtonFeedback(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
             )
@@ -156,7 +156,7 @@ internal fun CounterControls(count: Int, onIncrement: () -> Unit, onDecrement: (
                 modifier = Modifier.size(size = MaterialTheme.size.huge),
                 measurements = ButtonMeasurements.Large,
                 iconSize = IconButtonDefaults.smallIconSize,
-                icon = ToolkitIcon.Vector(ToolSymbols.Add),
+                icon = IconSource.Vector(ToolSymbols.Add),
                 contentDescription = stringResource(R.string.tool_counter_increment),
                 feedback = ButtonFeedback(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
             )

@@ -39,9 +39,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.ToolkitIconContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -112,9 +112,9 @@ private fun DrawerEntryRow(entry: DrawerEntry, callbacks: NavigationCallbacks, s
 @Composable
 private fun DrawerRow(
     label: Int,
-    icon: ToolkitIcon,
+    icon: IconSource,
     onClick: () -> Unit,
-    selectedIcon: ToolkitIcon = icon,
+    selectedIcon: IconSource = icon,
     selected: Boolean = false,
     badge: String? = null,
 ) {
@@ -129,7 +129,7 @@ private fun DrawerRow(
             onClick()
         },
         icon = {
-            AnimatedToolkitIcon(
+            AnimatedIcon(
                 icon = icon,
                 selectedIcon = selectedIcon,
                 selected = selected,
@@ -164,7 +164,7 @@ private fun DrawerHeader(graph: ShellGraph) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         graph.appIcon?.let { logo ->
-            ToolkitIconContent(
+            IconFromSource(
                 icon = logo,
                 contentDescription = null,
                 modifier = Modifier.size(logoSize),

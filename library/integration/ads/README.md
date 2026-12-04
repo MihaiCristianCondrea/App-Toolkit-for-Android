@@ -11,7 +11,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
   module composes it; hosts supply their placement configuration and foundation providers.
 - Ads settings repository, ViewModel and screen, and `adsSettingsScreen()`, the registration of
   `AdsSettingsScreen` (opened from the privacy page).
-- `AppOpenAdController`, `AdsSdkInitializer`, and Google Mobile Ads SDK initialization.
+- `AppOpenAdController` in `ui.effects` coordinates app-open ads. `AdsSdkInitializer` initializes the Google Mobile Ads SDK.
 - `OnShowAdCompleteListener`, called once an app-open ad has been shown.
 - App-open ad lifecycle; the `INTERNET`, `ACCESS_NETWORK_STATE`, and `AD_ID` permissions required by
   the SDK; and default Mobile Ads initialization/loading metadata.

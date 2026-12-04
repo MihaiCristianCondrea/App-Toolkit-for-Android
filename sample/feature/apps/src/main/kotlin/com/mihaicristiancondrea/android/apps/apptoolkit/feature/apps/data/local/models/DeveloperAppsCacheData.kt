@@ -21,6 +21,6 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class DeveloperAppsCacheData(
+internal data class DeveloperAppsCacheData(
     @SerialName("apps") val apps: List<CachedAppSummary> = emptyList(),
 )

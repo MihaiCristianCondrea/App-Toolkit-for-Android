@@ -31,7 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextField
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
@@ -74,7 +74,7 @@ internal fun IssueReportForm(
             style = GeneralTextFieldStyle.Grouped,
             shape = PreferenceItemDefaults.segmentedShapes(index = 0, count = 3).shape,
             placeholder = stringResource(id = R.string.issue_title_label),
-            leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Title),
+            leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Title),
             leadingIconContentDescription = stringResource(id = R.string.issue_title_label),
             errorText = data.fieldErrors.titleError
                 ?.toUiText(missingText = R.string.error_title_missing)
@@ -103,7 +103,7 @@ internal fun IssueReportForm(
             style = GeneralTextFieldStyle.Grouped,
             shape = PreferenceItemDefaults.segmentedShapes(index = 2, count = 3).shape,
             placeholder = stringResource(id = R.string.issue_email_label),
-            leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Email),
+            leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Email),
             leadingIconContentDescription = stringResource(id = R.string.issue_email_label),
             errorText = data.fieldErrors.emailError
                 ?.toUiText(missingText = R.string.error_email_missing)

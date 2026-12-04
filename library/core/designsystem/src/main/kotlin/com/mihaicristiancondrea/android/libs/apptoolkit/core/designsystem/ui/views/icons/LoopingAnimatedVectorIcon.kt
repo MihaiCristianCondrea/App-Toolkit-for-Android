@@ -32,18 +32,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.ToolkitIconPlaybackConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.IconPlaybackConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 import kotlinx.coroutines.delay
 
 /**
- * Plays a [ToolkitIcon.AnimatedVector] over and over for as long as it is composed, one cycle per
+ * Plays a [IconSource.AnimatedVector] over and over for as long as it is composed, one cycle per
  * [AnimatedImageVector.totalDuration].
  *
  * The two replay modes shape the cycle the same way they shape a click:
- * [ToolkitIconReplayMode.Restart] drops the painter between cycles so every cycle runs forward from
- * the first frame, while [ToolkitIconReplayMode.Reverse] keeps one painter and flips its target, so
+ * [IconReplayMode.Restart] drops the painter between cycles so every cycle runs forward from
+ * the first frame, while [IconReplayMode.Reverse] keeps one painter and flips its target, so
  * the drawable travels forward and back.
  *
  * A reversing loop picks [restingAtEnd] up as its first frame, so a loop that starts on an
@@ -52,16 +52,16 @@ import kotlinx.coroutines.delay
  */
 @Composable
 internal fun LoopingAnimatedVectorIcon(
-    icon: ToolkitIcon.AnimatedVector,
+    icon: IconSource.AnimatedVector,
     contentDescription: String?,
     modifier: Modifier,
     restingAtEnd: Boolean,
     tint: Color,
 ) {
     val image = AnimatedImageVector.animatedVectorResource(id = icon.resId)
-    val restarts: Boolean = icon.replayMode == ToolkitIconReplayMode.Restart
+    val restarts: Boolean = icon.replayMode == IconReplayMode.Restart
     val cycleMillis: Long = image.totalDuration.toLong()
-        .coerceAtLeast(minimumValue = ToolkitIconPlaybackConstants.MIN_LOOP_CYCLE_MILLIS)
+        .coerceAtLeast(minimumValue = IconPlaybackConstants.MIN_LOOP_CYCLE_MILLIS)
     var cycle: Int by remember(icon) { mutableIntStateOf(value = 0) }
 
     key(if (restarts) cycle else 0) {

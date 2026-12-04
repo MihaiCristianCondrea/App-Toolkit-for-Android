@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppLinkDto(
+internal data class AppLinkDto(
     @SerialName("label") val label: String,
     @SerialName("url") val url: String,
 )

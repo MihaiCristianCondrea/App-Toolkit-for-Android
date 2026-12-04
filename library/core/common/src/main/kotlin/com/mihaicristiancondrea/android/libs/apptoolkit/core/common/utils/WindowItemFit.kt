@@ -24,7 +24,12 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 
+/** Calculates how many equal-height rows fit inside the current Compose window. */
 object WindowItemFit {
+    /**
+     * Counts complete rows after subtracting vertical [paddingValues].
+     * [itemSpacing] applies between rows.
+     */
     @Composable
     fun count(
         itemHeight: Dp,

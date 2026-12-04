@@ -21,7 +21,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerialName
 
 @Serializable
-data class AppScreenshotDto(
+internal data class AppScreenshotDto(
     @SerialName("url") val url: String,
     @SerialName("aspect_ratio") val aspectRatio: String,
     @SerialName("device_type") val deviceType: String,

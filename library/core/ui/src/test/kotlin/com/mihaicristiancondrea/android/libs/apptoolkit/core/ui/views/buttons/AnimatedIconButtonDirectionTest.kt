@@ -48,7 +48,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -75,7 +75,7 @@ class AnimatedIconButtonDirectionTest {
                 Row {
                     AnimatedIconButtonDirection(
                         visible = visible,
-                        icon = ToolkitIcon.Vector(Icons.Rounded.Search),
+                        icon = IconSource.Vector(Icons.Rounded.Search),
                         contentDescription = "Search",
                         onClick = {},
                     )
@@ -104,7 +104,7 @@ class AnimatedIconButtonDirectionTest {
             MaterialTheme {
                 Row {
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.AutoMirrored.Rounded.ArrowBack),
+                        icon = IconSource.Vector(Icons.AutoMirrored.Rounded.ArrowBack),
                         contentDescription = "Go back",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Tonal,
@@ -130,7 +130,7 @@ class AnimatedIconButtonDirectionTest {
         compose.setContent {
             MaterialTheme {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(if (isBack) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
+                    icon = IconSource.Vector(if (isBack) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                     contentDescription = if (isBack) "Go back" else "Open menu",
                     onClick = { clicks++ },
                     style = GeneralButtonStyle.Tonal,
@@ -162,13 +162,13 @@ class AnimatedIconButtonDirectionTest {
             MaterialTheme {
                 Row {
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.Rounded.Search),
+                        icon = IconSource.Vector(Icons.Rounded.Search),
                         contentDescription = "Text action",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Text,
                     )
                     AnimatedIconButtonDirection(
-                        icon = ToolkitIcon.Vector(Icons.Rounded.Menu),
+                        icon = IconSource.Vector(Icons.Rounded.Menu),
                         contentDescription = "Outlined action",
                         onClick = { clicks++ },
                         style = GeneralButtonStyle.Outlined,
@@ -201,7 +201,7 @@ class AnimatedIconButtonDirectionTest {
                     title = {},
                     navigationIcon = {
                         AnimatedIconButtonDirection(
-                            icon = ToolkitIcon.Vector(solidSquareIcon()),
+                            icon = IconSource.Vector(solidSquareIcon()),
                             contentDescription = "Back",
                             onClick = {},
                             style = GeneralButtonStyle.Tonal,
@@ -228,7 +228,7 @@ class AnimatedIconButtonDirectionTest {
         compose.setContent {
             MaterialTheme(colorScheme = scheme) {
                 GeneralButton(
-                    icon = ToolkitIcon.Vector(solidSquareIcon()),
+                    icon = IconSource.Vector(solidSquareIcon()),
                     contentDescription = "Neutral tonal",
                     onClick = {},
                     style = GeneralButtonStyle.Tonal,

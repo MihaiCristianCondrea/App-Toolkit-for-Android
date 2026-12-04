@@ -34,8 +34,8 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
@@ -67,7 +67,7 @@ fun CommonFilterChip(
     onClick: () -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     hasAnimation: Boolean = true,
     leadingIcon: (@Composable (() -> Unit))? = null,
     ga4Event: Ga4EventData? = null,
@@ -109,7 +109,7 @@ fun CommonFilterChip(
 @Composable
 private fun FilterChipLeadingIcon(
     selected: Boolean,
-    icon: ToolkitIcon?,
+    icon: IconSource?,
 ) {
     when {
         selected -> Icon(
@@ -118,7 +118,7 @@ private fun FilterChipLeadingIcon(
             modifier = Modifier.size(size = FilterChipDefaults.IconSize),
         )
 
-        icon != null -> AnimatedToolkitIcon(
+        icon != null -> AnimatedIcon(
             icon = icon,
             clickCount = 0,
             contentDescription = null,

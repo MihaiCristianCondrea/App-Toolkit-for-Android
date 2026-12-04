@@ -34,7 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
@@ -81,9 +81,9 @@ fun SettingsList(
                     onValueChange = onQueryChange,
                     style = GeneralTextFieldStyle.SearchOutlined,
                     placeholder = stringResource(id = R.string.search_settings),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Search),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Search),
                     trailingIcon = if (query.isNotEmpty()) {
-                        ToolkitIcon.Vector(imageVector = Icons.Outlined.Close)
+                        IconSource.Vector(imageVector = Icons.Outlined.Close)
                     } else {
                         null
                     },

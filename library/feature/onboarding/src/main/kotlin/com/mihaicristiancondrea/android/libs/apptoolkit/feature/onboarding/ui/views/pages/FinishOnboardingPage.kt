@@ -53,7 +53,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.effects.Ce
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeIncreasedVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.utils.FinalOnboardingKonfettiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.FinalOnboardingKonfettiState
 import kotlinx.coroutines.delay
 import kotlin.time.Duration.Companion.milliseconds
 

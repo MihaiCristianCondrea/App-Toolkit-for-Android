@@ -40,7 +40,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -98,7 +98,7 @@ fun OnboardingFooter(
                     style = GeneralButtonStyle.Outlined,
                     enabled = enabled,
                     onClick = onBackClicked,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft),
+                    icon = IconSource.Vector(imageVector = Icons.AutoMirrored.Filled.KeyboardArrowLeft),
                     contentDescription = stringResource(id = R.string.back_button_content_description),
                     label = stringResource(id = R.string.back_button_text),
                 )
@@ -127,7 +127,7 @@ fun OnboardingFooter(
                 onClick = onNextClicked,
                 enabled = enabled,
                 modifier = Modifier.animateContentSize(),
-                icon = ToolkitIcon.Vector(
+                icon = IconSource.Vector(
                     imageVector = if (isLastPage) {
                         Icons.Filled.Check
                     } else {

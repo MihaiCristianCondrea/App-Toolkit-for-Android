@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.shellGraph
@@ -40,7 +40,7 @@ class SettingsSearchScopeTest {
     private data object Missing : NavKey
 
     private fun graph(tabs: Int = 1): ShellGraph = shellGraph(appTitle = 0) {
-        val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+        val icon = IconSource.Vector(Icons.Outlined.Home)
         if (tabs >= 1) tab(Home, 0, icon) {}
         if (tabs >= 2) tab(Second, 0, icon) {}
         page<Reader> {}

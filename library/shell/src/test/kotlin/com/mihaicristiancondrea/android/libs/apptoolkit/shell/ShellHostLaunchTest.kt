@@ -38,7 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
@@ -262,11 +262,11 @@ class ShellHostLaunchTest {
     }
 
     private fun graph(includeSecondTab: Boolean = false) = shellGraph(appTitle = CommonR.string.app_name) {
-        tab(LaunchHomeKey, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+        tab(LaunchHomeKey, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
             Text("Home content")
         }
         if (includeSecondTab) {
-            tab(LaunchSecondKey, NavigationR.string.settings, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+            tab(LaunchSecondKey, NavigationR.string.settings, IconSource.Vector(Icons.Outlined.Home)) {
                 Text("Second content")
             }
         }

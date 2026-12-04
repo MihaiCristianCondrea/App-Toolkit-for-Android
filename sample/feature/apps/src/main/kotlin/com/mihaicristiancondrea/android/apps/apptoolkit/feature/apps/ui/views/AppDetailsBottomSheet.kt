@@ -69,7 +69,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.AppInfoChipUi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.parsers.toDisplayRatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -268,13 +268,13 @@ private fun AppDetailsActions(
                 GeneralButton(
                     style = GeneralButtonStyle.Outlined,
                     onClick = { actionLauncher.shareApp(appInfo.packageName, appInfo.name) },
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Share),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Share),
                     label = stringResource(id = R.string.app_details_share),
                     modifier = Modifier.weight(1f),
                 )
                 GeneralButton(
                     onClick = { scope.launch { actionLauncher.openApp(appInfo.packageName) } },
-                    icon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Outlined.OpenInNew),
+                    icon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.OpenInNew),
                     label = stringResource(id = R.string.app_details_open_app),
                     modifier = Modifier.weight(1f),
                 )

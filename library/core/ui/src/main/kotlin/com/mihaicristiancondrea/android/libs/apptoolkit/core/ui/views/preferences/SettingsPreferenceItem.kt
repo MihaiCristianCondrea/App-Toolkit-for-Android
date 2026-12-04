@@ -31,7 +31,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
@@ -45,7 +45,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 @Composable
 fun SettingsPreferenceItem(
     modifier: Modifier = Modifier,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     title: String? = null,
     summary: String? = null,
     useIconContainer: Boolean = false,
@@ -138,7 +138,7 @@ fun SettingsPreferenceItem(
 ) {
     SettingsPreferenceItem(
         modifier = modifier,
-        icon = ToolkitIcon.Vector(imageVector = icon),
+        icon = IconSource.Vector(imageVector = icon),
         title = title,
         summary = summary,
         useIconContainer = useIconContainer,

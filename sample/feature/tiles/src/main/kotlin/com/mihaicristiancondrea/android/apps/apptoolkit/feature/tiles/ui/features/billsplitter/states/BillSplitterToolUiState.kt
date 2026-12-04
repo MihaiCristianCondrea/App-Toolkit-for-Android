@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillSplit
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.BillSplit
 
 @Immutable
 data class BillSplitterToolUiState(

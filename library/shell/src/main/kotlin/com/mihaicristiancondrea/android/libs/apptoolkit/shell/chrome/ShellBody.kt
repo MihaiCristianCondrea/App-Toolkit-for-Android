@@ -73,7 +73,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
@@ -232,7 +232,7 @@ internal fun ShellBody(
                                 end = MaterialTheme.spacing.extraSmall,
                             ),
                             visible = isChild || showMenuButton,
-                            icon = ToolkitIcon.Vector(if (isChild) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
+                            icon = IconSource.Vector(if (isChild) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                             contentDescription = stringResource(
                                 if (isChild) CoreUiR.string.go_back else R.string.shell_open_navigation,
                             ),

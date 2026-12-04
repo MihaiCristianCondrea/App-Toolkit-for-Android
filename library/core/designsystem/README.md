@@ -16,9 +16,9 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
   internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
 - Theme option/swatch composables.
-- `ToolkitIcon` and its renderers, the icon slot shared by navigation items and buttons.
+- `IconSource` and its renderers, the icon slot shared by navigation items and buttons.
 - `ToolkitFab`, `FabSize` and `FabColor`, the description of a floating action button. It lives
-  here, beside `ToolkitIcon`, so the navigation graph can take it; `:library:core:ui` draws it
+  here, beside `IconSource`, so the navigation graph can take it; `:library:core:ui` draws it
   (see its [Floating action buttons](../ui/README.md#floating-action-buttons)).
 - Reusable bundled AVD resources, including classic and Material book animations, Alarm, Check,
   Grid, Settings, Share, Stopwatch, and Timer.
@@ -86,8 +86,8 @@ flowchart TD
 - `isAppInDarkTheme(themeMode)`, the same light or dark decision `AppTheme` makes, for surfaces
   that need it without composing a whole theme.
 - `ColorScheme.toSwatchColors()`, the colors a palette swatch shows.
-- `ToolkitIcon`, `ToolkitIconReplayMode`, `resolveToolkitIcon`, `ToolkitIconContent`, and
-  `AnimatedToolkitIcon`. See [the Toolkit Icon API](#toolkit-icon-api) below.
+- `IconSource`, `IconReplayMode`, `resolveIconSource`, `IconFromSource`, and
+  `AnimatedIcon`. See [the Icon source API](#icon-source-api) below.
 - `ToolkitFab`, `FabSize` and `FabColor`.
 - `MotionTempo` (`Calm`, `Standard`, `Brisk`, in `ui.models`) and `MotionTempo.motionScheme()`
   (in `ui.mappers`), the pace of the app's springs. `Standard` is Material's expressive scheme;
@@ -120,33 +120,33 @@ flowchart TD
   `level3` 6dp, `level4` 8dp, `level5` 12dp), which Compose Material keeps internal. A component's
   own default, such as `CardDefaults.cardElevation()`, comes first.
 
-## Toolkit Icon API
+## Icon source API
 
-`ToolkitIcon` is the icon slot used by every toolkit component that draws an icon: navigation drawer
+`IconSource` is the icon slot used by every toolkit component that draws an icon: navigation drawer
 items, bottom bar and rail items, and `GeneralButton`. It lives in `:library:core:designsystem`:
 
-- Icon models (`ToolkitIcon`, `ToolkitIconReplayMode`, `ToolkitIconLoopTrigger`):
+- Icon models (`IconSource`, `IconReplayMode`, `IconLoopTrigger`):
   `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons`
-- Icon renderers (`AnimatedToolkitIcon`, `ToolkitIconContent`):
+- Icon renderers (`AnimatedIcon`, `IconFromSource`):
   `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons`
-- Icon resolution (`resolveToolkitIcon`, `resolveToolkitIconLoop`):
+- Icon resolution (`resolveIconSource`, `shouldLoopIcon`):
   `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers`
 
 ### The five sources
 
 | Source                              | Declares                                                   | Animates                                |
 |-------------------------------------|------------------------------------------------------------|-----------------------------------------|
-| `ToolkitIcon.Vector(imageVector)`   | A Compose `ImageVector`, for example `Icons.Rounded.Share` | No                                      |
-| `ToolkitIcon.Resource(resId)`       | A drawable or vector XML resource, drawn through a painter | No                                      |
-| `ToolkitIcon.Bitmap(imageBitmap)`   | A runtime Compose `ImageBitmap`                            | No                                      |
-| `ToolkitIcon.AnimatedVector(resId)` | An `animated-vector` resource                              | Yes, on click and on selection          |
-| `ToolkitIcon.Lottie(resId)`         | Lottie JSON in `res/raw`                                   | Yes, once per click or selection change |
+| `IconSource.Vector(imageVector)`   | A Compose `ImageVector`, for example `Icons.Rounded.Share` | No                                      |
+| `IconSource.Resource(resId)`       | A drawable or vector XML resource, drawn through a painter | No                                      |
+| `IconSource.Bitmap(imageBitmap)`   | A runtime Compose `ImageBitmap`                            | No                                      |
+| `IconSource.AnimatedVector(resId)` | An `animated-vector` resource                              | Yes, on click and on selection          |
+| `IconSource.Lottie(resId)`         | Lottie JSON in `res/raw`                                   | Yes, once per click or selection change |
 
 Both animated sources also accept `loop = true`, and a `loopTrigger` that starts the loop either on
 composition or on the first interaction; see [Looping an animation](#looping-an-animation).
 
-`ToolkitIcon.of(...)` and `ToolkitIcon.animated(...)` are shorthand factories for the same
-static/AVD types. `ToolkitIcon.of(imageBitmap)` creates the bitmap source and preserves its colors by
+`IconSource.of(...)` and `IconSource.animated(...)` are shorthand factories for the same
+static/AVD types. `IconSource.of(imageBitmap)` creates the bitmap source and preserves its colors by
 default.
 
 `AnimatedVector` requires a real `animated-vector` drawable, the kind
@@ -155,12 +155,12 @@ it from the first frame to the last one. A plain `vector` resource passed as `An
 inflate at runtime. Declare it as `Resource` instead.
 
 Remote Lottie URLs and asset paths are not accepted by this icon API. Arbitrary `Painter` instances,
-such as a Coil painter, are also not stored in `ToolkitIcon`. Runtime raster artwork belongs in
-`ToolkitIcon.Bitmap` as an `ImageBitmap`.
+such as a Coil painter, are also not stored in `IconSource`. Runtime raster artwork belongs in
+`IconSource.Bitmap` as an `ImageBitmap`.
 
 ### Runtime bitmap icons
 
-Use `ToolkitIcon.Bitmap` when the artwork exists only at runtime rather than as a compile-time
+Use `IconSource.Bitmap` when the artwork exists only at runtime rather than as a compile-time
 resource. This covers downloaded or generated imagery and application icons resolved from another
 package after the host converts them to `ImageBitmap`.
 
@@ -168,7 +168,7 @@ package after the host converts them to `ImageBitmap`.
 GeneralButton(
     onClick = ::openApp,
     label = stringResource(id = R.string.open),
-    icon = ToolkitIcon.Bitmap(imageBitmap = appIconBitmap),
+    icon = IconSource.Bitmap(imageBitmap = appIconBitmap),
 )
 ```
 
@@ -176,7 +176,7 @@ Bitmap artwork preserves its original colors by default, which is the expected b
 icons and other branded imagery. Set `tintable = true` only for monochrome bitmap artwork that should
 follow the component's content color.
 
-`ToolkitIcon` deliberately does not store Android `Drawable` objects. `Drawable` is mutable and does
+`IconSource` deliberately does not store Android `Drawable` objects. `Drawable` is mutable and does
 not fit the immutable icon model shared by the toolkit. Resolve or rasterize a runtime drawable once
 at the application boundary, remember the resulting `ImageBitmap`, then pass that bitmap through the
 same icon slot as every other source.
@@ -208,14 +208,14 @@ just draws. Nothing else about the button changes.
 GeneralButton(
     onClick = ::share,
     label = stringResource(id = R.string.share),
-    icon = ToolkitIcon.AnimatedVector(R.drawable.anim_share),
+    icon = IconSource.AnimatedVector(R.drawable.anim_share),
 )
 ```
 
 ### Replaying an animation
 
 A click that happens while the drawable already rests on its last frame is a replay, and
-`ToolkitIconReplayMode` decides what it looks like:
+`IconReplayMode` decides what it looks like:
 
 - `Restart`, the default, plays the animation forward from its first frame again. It suits the usual
   icon whose last frame is drawn like its first one, so the reset is invisible and every click looks
@@ -233,9 +233,9 @@ is the device, not one direction of its animation. Bundle a second drawable only
 journey is genuinely different motion rather than the same one backwards.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(
+IconSource.AnimatedVector(
     resId = R.drawable.anim_menu,
-    replayMode = ToolkitIconReplayMode.Reverse,
+    replayMode = IconReplayMode.Reverse,
 )
 ```
 
@@ -255,11 +255,11 @@ Looping is independent from the replay mode, which keeps describing the shape of
 - `Reverse` + `loop` travels forward and back, so the drawable ping-pongs between its two frames.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(R.drawable.anim_graphic_eq, loop = true)
+IconSource.AnimatedVector(R.drawable.anim_graphic_eq, loop = true)
 
-ToolkitIcon.Lottie(
+IconSource.Lottie(
     resId = R.raw.sync_icon,
-    replayMode = ToolkitIconReplayMode.Reverse,
+    replayMode = IconReplayMode.Reverse,
     loop = true,
 )
 ```
@@ -278,10 +278,10 @@ composition's duration.
   once.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(
+IconSource.AnimatedVector(
     resId = R.drawable.anim_graphic_eq,
     loop = true,
-    loopTrigger = ToolkitIconLoopTrigger.OnInteraction,
+    loopTrigger = IconLoopTrigger.OnInteraction,
 )
 ```
 
@@ -297,17 +297,17 @@ the person just did.
 
 Two composables are public:
 
-- `ToolkitIconContent(icon, contentDescription, modifier, atEnd, interacted, tint)` draws exactly
+- `IconFromSource(icon, contentDescription, modifier, atEnd, interacted, tint)` draws exactly
   one icon and owns no state. `atEnd` picks the frame of an animated vector, and changing it
   animates between the two frames. `interacted` only matters for an icon looping `OnInteraction`,
   which rests until it is `true`.
-- `AnimatedToolkitIcon(icon, clickCount, contentDescription, modifier, selectedIcon, selected, tint)`
+- `AnimatedIcon(icon, clickCount, contentDescription, modifier, selectedIcon, selected, tint)`
   is the stateful one the toolkit components use. The owner keeps a click counter and increments it
   on every click; each increment replays the animation. Owners that never animate pass `0`.
 
-`resolveToolkitIcon(icon, selectedIcon, selected, interacted)` returns the icon a component should
+`resolveIconSource(icon, selectedIcon, selected, interacted)` returns the icon a component should
 be drawing, and is useful when a host renders its own navigation surface from toolkit item models.
-`resolveToolkitIconLoop(icon, interacted)` answers whether that icon has to be looping right now,
+`shouldLoopIcon(icon, interacted)` answers whether that icon has to be looping right now,
 which is the same rule the renderers apply.
 
 ### Accessibility
@@ -319,8 +319,8 @@ icon-only action unless its meaning is supplied by surrounding semantics.
 ### Lottie icons and performance
 
 ```kotlin
-ToolkitIcon.Lottie(R.raw.add_icon, tintable = true)
-ToolkitIcon.Lottie(R.raw.toggle_icon, replayMode = ToolkitIconReplayMode.Reverse)
+IconSource.Lottie(R.raw.add_icon, tintable = true)
+IconSource.Lottie(R.raw.toggle_icon, replayMode = IconReplayMode.Reverse)
 ```
 
 Use bundled JSON from `res/raw`. Lottie compositions load asynchronously and remain remembered
@@ -338,7 +338,7 @@ Loading or invalid JSON renders an empty icon slot without starting an animation
 small vector-only artwork and a meaningful component label. Avoid embedded images, expensive
 masks, and large compositions in lists. No network requests are made by this icon API.
 
-The FAB wrappers also accept `ToolkitIcon`: `AnimatedFloatingActionButton`,
+The FAB wrappers also accept `IconSource`: `AnimatedFloatingActionButton`,
 `SmallFloatingActionButton`, and `AnimatedExtendedFloatingActionButton`. Existing ImageVector
 and custom-content overloads remain available. The sample FAB showcase uses a bundled Lottie
 plus icon to demonstrate replay. No repository, domain model, or persisted preference owns
@@ -430,7 +430,7 @@ collection does not leak back into `:library:core:datastore`.
 
 Import `GeneralButton`, `GeneralButtonStyle`, and `ButtonIconPosition` from
 `com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons`. The component lives in
-`core:ui`, which owns feedback and analytics; this module owns its theme and ToolkitIcon rendering.
+`core:ui`, which owns feedback and analytics; this module owns its theme and IconSource rendering.
 
 One button API handles a nonblank label, an icon, or both. A null, empty, or whitespace-only label
 selects the icon-only form. Missing content fails fast. `contentDescription` is optional; a null value
@@ -455,7 +455,7 @@ target; it does not fall back to a filled style. Caller size constraints take pr
 null retains style defaults. Disabled colors remain Material defaults. `iconTint` overrides icon
 color through the shared renderer; null follows the button content color. Bitmap and Lottie artwork
 retain authored colors unless `tintable = true`; `Color.Unspecified` preserves artwork even when
-it is tintable. Vectors, resources, bitmaps, AVD and bundled Lottie all use the same `ToolkitIcon`
+it is tintable. Vectors, resources, bitmaps, AVD and bundled Lottie all use the same `IconSource`
 slot and existing `Restart` / `Reverse` replay contract described above, including its optional
 `loop` for animated sources.
 
@@ -480,20 +480,20 @@ GeneralButton(onClick = ::save, label = stringResource(R.string.save))
 GeneralButton(
     onClick = ::showMenu,
     style = GeneralButtonStyle.Text,
-    icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
+    icon = IconSource.Vector(Icons.Rounded.MoreVert),
     contentDescription = stringResource(R.string.more_options),
 )
 GeneralButton(
     onClick = ::continueFlow,
     style = GeneralButtonStyle.Elevated,
     label = stringResource(R.string.continue_label),
-    icon = ToolkitIcon.Vector(Icons.AutoMirrored.Rounded.ArrowForward),
+    icon = IconSource.Vector(Icons.AutoMirrored.Rounded.ArrowForward),
     iconPosition = ButtonIconPosition.End,
 )
 GeneralButton(
     onClick = ::openApp,
     label = stringResource(R.string.open),
-    icon = ToolkitIcon.Bitmap(imageBitmap = appIconBitmap),
+    icon = IconSource.Bitmap(imageBitmap = appIconBitmap),
 )
 ```
 
@@ -524,13 +524,13 @@ Each animation contains its private vector, target animators, and interpolators 
 `aapt:attr` resources. Keep a separate resource only when it is actually reused. `ic_settings` and
 `ic_share` remain available because the sample drawer also uses those static assets. The unused
 Success animation and its private resources were removed. The imported dummy color was removed;
-monochrome artwork receives the current component tint through ToolkitIcon rather than defining
+monochrome artwork receives the current component tint through IconSource rather than defining
 another theme color.
 
 ### One animation for a navigation item
 
 A shell tab takes `icon` and `selectedIcon`, and `selectedIcon` defaults to `icon`. Passing one
-`ToolkitIcon.Animated` (AVD or Lottie) as `icon` therefore uses the same animation for both states:
+`IconSource.Animated` (AVD or Lottie) as `icon` therefore uses the same animation for both states:
 selection changes animate between its first and last frames, and repeated clicks follow the chosen
 replay mode.
 
@@ -538,13 +538,13 @@ replay mode.
 tab(
     key = ToolkitTilesScreen,
     label = R.string.tiles_title,
-    icon = ToolkitIcon.AnimatedVector(
+    icon = IconSource.AnimatedVector(
         resId = DesignSystemR.drawable.anim_grid_select,
-        replayMode = ToolkitIconReplayMode.Reverse,
+        replayMode = IconReplayMode.Reverse,
     ),
 ) { ToolkitTilesScreen() }
 ```
 
 Pass a distinct `selectedIcon` when the two states need different artwork. Drawer and overflow
-entries take one `ToolkitIcon`, which plays on each click.
+entries take one `IconSource`, which plays on each click.
 Moved resources must now be imported from `core.designsystem.R`, not `navigation.R`.

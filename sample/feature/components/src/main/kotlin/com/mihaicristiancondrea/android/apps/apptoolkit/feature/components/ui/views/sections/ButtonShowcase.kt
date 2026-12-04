@@ -51,11 +51,11 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.elevation.elevation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonIconPosition
@@ -97,7 +97,7 @@ fun ButtonShowcase(
     val errorMessage = stringResource(id = R.string.components_snackbar_error)
     val retryLabel = stringResource(id = R.string.components_snackbar_retry)
     val iconMessage = stringResource(id = R.string.components_snackbar_icon)
-    val iconColors = ToolkitSnackbarColors(
+    val iconColors = MessageSnackbarColors(
         containerColor = MaterialTheme.colorScheme.tertiaryContainer,
         contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
         actionColor = MaterialTheme.colorScheme.tertiary,
@@ -111,12 +111,12 @@ fun ButtonShowcase(
         )
     }
     val showError: () -> Unit = {
-        snackbars.post(message = errorMessage, style = ToolkitSnackbarStyle.Error, actionLabel = retryLabel)
+        snackbars.post(message = errorMessage, style = MessageSnackbarStyle.Error, actionLabel = retryLabel)
     }
     val showWithIcon: () -> Unit = {
         snackbars.post(
             message = iconMessage,
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Info),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.Info),
             colors = iconColors,
         )
     }
@@ -150,19 +150,19 @@ fun ButtonShowcase(
                 )
                 GeneralButton(
                     label = stringResource(id = R.string.components_button_primary),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                     contentDescription = iconContentDescription,
                     onClick = showPlain,
                     ga4Event = onLogEvent("button", "primary_icon"),
                 )
                 GeneralButton(
                     label = stringResource(id = R.string.components_button_primary),
-                    icon = ToolkitIcon.Bitmap(imageBitmap = runtimeBitmapIcon),
+                    icon = IconSource.Bitmap(imageBitmap = runtimeBitmapIcon),
                     onClick = showPlain,
                     ga4Event = onLogEvent("button", "primary_bitmap_icon"),
                 )
                 GeneralButton(
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                     contentDescription = iconContentDescription,
                     onClick = showPlain,
                     ga4Event = onLogEvent("button", "primary_icon_only"),
@@ -191,14 +191,14 @@ fun ButtonShowcase(
                 GeneralButton(
                     style = GeneralButtonStyle.Tonal,
                     label = stringResource(id = R.string.components_button_tonal),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Favorite),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
                     contentDescription = iconContentDescription,
                     onClick = showWithAction,
                     ga4Event = onLogEvent("button", "tonal_icon"),
                 )
                 GeneralButton(
                     style = GeneralButtonStyle.Tonal,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Favorite),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
                     contentDescription = iconContentDescription,
                     onClick = showWithAction,
                     ga4Event = onLogEvent("button", "tonal_icon_only"),
@@ -227,14 +227,14 @@ fun ButtonShowcase(
                 GeneralButton(
                     style = GeneralButtonStyle.Outlined,
                     label = stringResource(id = R.string.components_button_outlined),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                     contentDescription = iconContentDescription,
                     onClick = showError,
                     ga4Event = onLogEvent("button", "outlined_icon"),
                 )
                 GeneralButton(
                     style = GeneralButtonStyle.Outlined,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                     contentDescription = iconContentDescription,
                     onClick = showError,
                     ga4Event = onLogEvent("button", "outlined_icon_only"),
@@ -263,20 +263,20 @@ fun ButtonShowcase(
                 GeneralButton(
                     style = GeneralButtonStyle.Text,
                     label = stringResource(id = R.string.components_button_text),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Favorite),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
                     contentDescription = iconContentDescription,
                     onClick = showWithIcon,
                     ga4Event = onLogEvent("button", "text_icon"),
                 )
                 GeneralButton(
                     style = GeneralButtonStyle.Text,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Favorite),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
                     contentDescription = iconContentDescription,
                     onClick = showWithIcon,
                     ga4Event = onLogEvent("button", "text_icon_only"),
                 )
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Filled.MoreVert),
+                    icon = IconSource.Vector(imageVector = Icons.Filled.MoreVert),
                     contentDescription = iconContentDescription,
                     onClick = showWithIcon,
                     fromRight = true,
@@ -293,7 +293,7 @@ fun ButtonShowcase(
         ) { measurements, sizeLabel ->
             val customMessage = stringResource(id = R.string.components_snackbar_custom, sizeLabel)
             GeneralButton(
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                 contentDescription = sizeLabel,
                 measurements = measurements,
                 onClick = { showCustom(customMessage) },
@@ -323,7 +323,7 @@ fun ButtonShowcase(
             GeneralButton(
                 style = GeneralButtonStyle.Outlined,
                 label = sizeLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Favorite),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
                 measurements = measurements,
                 onClick = { showCustom(customMessage) },
                 ga4Event = onLogEvent("button", "text_icon_size_${measurements.sizeVariant()}"),
@@ -338,7 +338,7 @@ fun ButtonShowcase(
             GeneralButton(
                 style = GeneralButtonStyle.Elevated,
                 label = sizeLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.StarOutline),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.StarOutline),
                 iconPosition = ButtonIconPosition.End,
                 measurements = measurements,
                 onClick = { showCustom(customMessage) },
@@ -427,7 +427,7 @@ private fun ShowcaseCustomSnackbar(data: SnackbarData) {
             )
             GeneralButton(
                 style = GeneralButtonStyle.Text,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Close),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Close),
                 contentDescription = stringResource(id = android.R.string.cancel),
                 onClick = data::dismiss,
             )

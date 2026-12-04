@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation
 
 import android.content.Intent
 import androidx.annotation.StringRes
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.navigation.advancedSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.navigation.developerOptionsScreen
@@ -58,15 +58,15 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.Settings
  *
  * ```
  * val graph = toolkitGraph(appTitle = R.string.app_name) {
- *     tab(HomeScreen, R.string.home, ToolkitIcon.Vector(Icons.Outlined.Home)) { HomeScreen() }
- *     drawer { settings(); link(HelpScreen, R.string.help, ToolkitIcon.Vector(Icons.Outlined.Help)) }
+ *     tab(HomeScreen, R.string.home, IconSource.Vector(Icons.Outlined.Home)) { HomeScreen() }
+ *     drawer { settings(); link(HelpScreen, R.string.help, IconSource.Vector(Icons.Outlined.Help)) }
  *     overflow { supportUs() }
  * }
  * ```
  */
 fun toolkitGraph(
     @StringRes appTitle: Int,
-    appIcon: ToolkitIcon? = null,
+    appIcon: IconSource? = null,
     defaults: NavigationDefaults = NavigationDefaults(),
     builder: ShellGraphBuilder.() -> Unit,
 ): ShellGraph = ShellGraphBuilder(appTitle, appIcon, defaults).apply {

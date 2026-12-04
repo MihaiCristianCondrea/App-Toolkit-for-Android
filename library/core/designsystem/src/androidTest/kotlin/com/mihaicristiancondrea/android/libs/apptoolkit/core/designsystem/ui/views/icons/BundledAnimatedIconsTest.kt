@@ -29,8 +29,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -38,14 +38,14 @@ import org.junit.runner.RunWith
 import org.junit.runners.Parameterized
 
 @RunWith(Parameterized::class)
-class BundledAnimatedIconsTest(private val resource: Int, private val mode: ToolkitIconReplayMode) {
+class BundledAnimatedIconsTest(private val resource: Int, private val mode: IconReplayMode) {
     @get:Rule val rule = createComposeRule()
 
     @Test fun bundledAnimationInflatesAndMovesOnRepeatedClicks() {
         val clicks = mutableIntStateOf(0)
         rule.setContent {
-            AnimatedToolkitIcon(
-                icon = ToolkitIcon.AnimatedVector(resource, replayMode = mode),
+            AnimatedIcon(
+                icon = IconSource.AnimatedVector(resource, replayMode = mode),
                 clickCount = clicks.intValue, contentDescription = "Animation",
                 modifier = Modifier.size(64.dp).background(Color.White).testTag("animation"),
                 tint = Color.Black,
@@ -74,6 +74,6 @@ class BundledAnimatedIconsTest(private val resource: Int, private val mode: Tool
         fun cases(): List<Array<Any>> = listOf(
             R.drawable.anim_check, R.drawable.anim_grid, R.drawable.anim_grid_select,
             R.drawable.anim_settings, R.drawable.anim_share,
-        ).flatMap { resource -> ToolkitIconReplayMode.entries.map { arrayOf(resource, it) } }
+        ).flatMap { resource -> IconReplayMode.entries.map { arrayOf(resource, it) } }
     }
 }

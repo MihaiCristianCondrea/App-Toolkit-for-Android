@@ -46,7 +46,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -185,7 +185,7 @@ internal fun TelemetryOnboardingPageContent(
                         style = GeneralButtonStyle.Outlined,
                         onClick = { onEvent(UsageAndDiagnosticsEvent.Load) },
                         modifier = Modifier.fillMaxWidth(),
-                        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Refresh),
+                        icon = IconSource.Vector(imageVector = Icons.Outlined.Refresh),
                         label = stringResource(id = CoreUiR.string.try_again),
                     )
                 }
@@ -203,7 +203,7 @@ internal fun TelemetryOnboardingPageContent(
                     style = GeneralButtonStyle.Outlined,
                     onClick = { isDetailsDialogVisible = true },
                     modifier = Modifier.fillMaxWidth(),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.PrivacyTip),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.PrivacyTip),
                     contentDescription = stringResource(id = R.string.onboarding_crashlytics_show_details_button_cd),
                     label = stringResource(id = R.string.onboarding_crashlytics_show_details_button),
                 )

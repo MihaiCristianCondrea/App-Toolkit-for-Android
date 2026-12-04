@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.ads.AdsSdkState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.adapters.mainThreadPoster
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalNativeAdLoaderClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdSlotState
 import org.koin.compose.koinInject

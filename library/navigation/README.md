@@ -52,7 +52,7 @@ it in the activity; this module has no chrome of its own.
 
 ## Depends on
 
-- [`:library:core:designsystem`](../core/designsystem/README.md) for `ToolkitIcon`, the slot every
+- [`:library:core:designsystem`](../core/designsystem/README.md) for `IconSource`, the slot every
   tab, drawer entry and overflow entry takes, and the `anim_settings` drawable.
 - Navigation 3, with the navigation event library it brings, and Compose, which define the
   module's public role.
@@ -95,15 +95,15 @@ val graph = shellGraph(appTitle = R.string.app_name) {
     tab(
         key = HomeRoute,
         label = R.string.home,
-        icon = ToolkitIcon.AnimatedVector(R.drawable.anim_home),
+        icon = IconSource.AnimatedVector(R.drawable.anim_home),
         search = TabSearch(hint = R.string.search_home),
-        fabs = { listOf(ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = ::add, label = "New")) },
+        fabs = { listOf(ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = ::add, label = "New")) },
     ) { HomeScreen() }
     child<ItemRoute>(title = { it.name }) { ItemScreen(it) }
     page<LicensesScreen>(paneRole = PaneRole.Detail, title = { stringResource(R.string.licenses) }) { LicensesScreen() }
     drawer {
-        link(LibraryRoute, R.string.library, ToolkitIcon.Vector(Icons.Outlined.VideoLibrary))
-        footer { settings(); link(HelpScreen, R.string.help_and_feedback, ToolkitIcon.Vector(Icons.Outlined.HelpOutline)) }
+        link(LibraryRoute, R.string.library, IconSource.Vector(Icons.Outlined.VideoLibrary))
+        footer { settings(); link(HelpScreen, R.string.help_and_feedback, IconSource.Vector(Icons.Outlined.HelpOutline)) }
     }
     overflow { supportUs() }
     deepLinks { action(ACTION_OPEN_SETTINGS) { SettingsScreen } }
@@ -151,7 +151,7 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 - **Features register, apps decide.** `pageIfAbsent` registers a page only when the app has not
   registered the key itself, so an app replaces any Toolkit page by registering its key first. The
   app alone decides where a page is offered: drawer, overflow menu or a screen's button.
-- **Every icon is a `ToolkitIcon`.** Tabs, drawer entries and overflow entries take the same icon
+- **Every icon is an `IconSource`.** Tabs, drawer entries and overflow entries take the same icon
   slot as every other Toolkit component, so an animated vector drawable or a Lottie icon plays
   when the entry is clicked or selected. `settings()` uses the `anim_settings` drawable.
 - **Every transition is a choice.** A child or a page enters and leaves with a

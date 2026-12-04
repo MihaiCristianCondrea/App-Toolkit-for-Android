@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
@@ -44,7 +44,7 @@ class ShellNavigatorTest {
     private data class Article(val id: Int) : NavKey
     private data class Label(val name: String) : NavKey
 
-    private val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+    private val icon = IconSource.Vector(Icons.Outlined.Home)
 
     private val graph = ShellGraphBuilder(appTitle = 0).apply {
         tab(First, 0, icon) {}

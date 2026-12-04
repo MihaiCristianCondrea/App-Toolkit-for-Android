@@ -41,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -109,7 +109,7 @@ class TaskPageBackButtonTest {
 
     private fun show(backButton: Boolean, ownFrame: Boolean) {
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
-            tab(TaskHome, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+            tab(TaskHome, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
                 val navigator = LocalShellNavigator.current
                 LaunchedEffect(Unit) { navigator.navigate(TaskRun) }
                 Text("Home")

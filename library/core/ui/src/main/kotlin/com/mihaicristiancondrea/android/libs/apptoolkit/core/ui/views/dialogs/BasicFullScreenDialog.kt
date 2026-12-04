@@ -38,7 +38,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -85,7 +85,7 @@ fun BasicFullScreenDialog(
                             style = GeneralButtonStyle.Tonal,
                             containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                             onClick = onDismiss,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Close),
+                            icon = IconSource.Vector(imageVector = Icons.Rounded.Close),
                             contentDescription = title,
                         )
                     },

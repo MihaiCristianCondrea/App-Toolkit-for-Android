@@ -31,7 +31,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.BasicAlertDialog
 
@@ -57,7 +57,7 @@ fun <T> ChoicePreferenceItem(
     var open by rememberSaveable { mutableStateOf(false) }
     SettingsPreferenceItem(
         modifier = modifier,
-        icon = icon?.let(ToolkitIcon::Vector),
+        icon = icon?.let(IconSource::Vector),
         title = title,
         summary = optionLabel(selected),
         shapes = shapes,

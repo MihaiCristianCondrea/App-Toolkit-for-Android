@@ -41,7 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 /**
@@ -72,7 +72,7 @@ fun AnimatedIconButtonDirection(
     modifier: Modifier = Modifier,
     visible: Boolean = true,
     enabled: Boolean = true,
-    icon: ToolkitIcon,
+    icon: IconSource,
     contentDescription: String? = null,
     onClick: () -> Unit,
     durationMillis: Int? = null,

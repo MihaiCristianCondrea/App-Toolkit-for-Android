@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGrid
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGridItem
@@ -93,35 +93,35 @@ fun GridShowcase() {
         persistentListOf(
             GroupedGridItem(
                 title = installedAppsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Apps),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Apps),
                 subtitle = "12.4 GB",
                 iconShape = installedAppsShape,
                 onClick = {},
             ),
             GroupedGridItem(
                 title = imagesLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Image),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Image),
                 subtitle = "3.1 GB",
                 iconShape = imagesShape,
                 onClick = {},
             ),
             GroupedGridItem(
                 title = musicLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MusicNote),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.MusicNote),
                 subtitle = "820 MB",
                 iconShape = musicShape,
                 onClick = {},
             ),
             GroupedGridItem(
                 title = documentsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.SnippetFolder),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.SnippetFolder),
                 subtitle = "216 MB",
                 iconShape = documentsShape,
                 onClick = {},
             ),
             GroupedGridItem(
                 title = downloadsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Download),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Download),
                 subtitle = "94 MB",
                 iconShape = downloadsShape,
                 onClick = {},

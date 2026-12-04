@@ -21,8 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -61,7 +61,7 @@ fun AnimatedFloatingActionButton(
     feedback: ButtonFeedback = ButtonFeedback(),
     ga4Event: Ga4EventData? = null,
 ) = AnimatedFloatingActionButton(
-    modifier, isVisible, ToolkitIcon.Vector(icon), contentDescription, onClick,
+    modifier, isVisible, IconSource.Vector(icon), contentDescription, onClick,
     feedback, ga4Event,
 )
 
@@ -71,7 +71,7 @@ fun AnimatedFloatingActionButton(
 fun AnimatedFloatingActionButton(
     modifier: Modifier = Modifier,
     isVisible: Boolean,
-    icon: ToolkitIcon,
+    icon: IconSource,
     contentDescription: String? = null,
     onClick: () -> Unit,
     feedback: ButtonFeedback = ButtonFeedback(),
@@ -100,7 +100,7 @@ fun AnimatedFloatingActionButton(
             },
             modifier = modifier.bounceClick()
         ) {
-            AnimatedToolkitIcon(icon = icon, clickCount = clickCount, contentDescription = contentDescription)
+            AnimatedIcon(icon = icon, clickCount = clickCount, contentDescription = contentDescription)
         }
     }
 }

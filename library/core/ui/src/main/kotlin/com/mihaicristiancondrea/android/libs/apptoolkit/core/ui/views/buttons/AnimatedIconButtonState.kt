@@ -20,14 +20,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * Snapshot of visual properties animated in place by [AnimatedIconButtonDirection].
  */
 @Immutable
 internal data class AnimatedIconButtonState(
-    val icon: ToolkitIcon,
+    val icon: IconSource,
     val contentDescription: String?,
     val measurements: ButtonMeasurements,
     val style: GeneralButtonStyle,

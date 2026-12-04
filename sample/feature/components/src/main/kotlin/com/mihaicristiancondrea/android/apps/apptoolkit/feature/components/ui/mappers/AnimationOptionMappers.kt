@@ -19,19 +19,19 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.m
 
 import androidx.annotation.StringRes
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconLoopTrigger
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconLoopTrigger
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 
 /** Label of the replay mode as it is offered in the animation showcase menu. */
 @StringRes
-internal fun ToolkitIconReplayMode.labelResId(): Int = when (this) {
-    ToolkitIconReplayMode.Restart -> R.string.components_animation_replay_restart
-    ToolkitIconReplayMode.Reverse -> R.string.components_animation_replay_reverse
+internal fun IconReplayMode.labelResId(): Int = when (this) {
+    IconReplayMode.Restart -> R.string.components_animation_replay_restart
+    IconReplayMode.Reverse -> R.string.components_animation_replay_reverse
 }
 
 /** Label of the loop trigger as it is offered in the animation showcase menu. */
 @StringRes
-internal fun ToolkitIconLoopTrigger.labelResId(): Int = when (this) {
-    ToolkitIconLoopTrigger.Immediately -> R.string.components_animation_loop_start_immediately
-    ToolkitIconLoopTrigger.OnInteraction -> R.string.components_animation_loop_start_on_tap
+internal fun IconLoopTrigger.labelResId(): Int = when (this) {
+    IconLoopTrigger.Immediately -> R.string.components_animation_loop_start_immediately
+    IconLoopTrigger.OnInteraction -> R.string.components_animation_loop_start_on_tap
 }

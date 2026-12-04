@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 
 /** The drawer's entries before its [DrawerEntry.Spacer], and the pinned footer after it. */
@@ -29,7 +29,7 @@ internal fun List<DrawerEntry>.splitAtSpacer(): Pair<List<DrawerEntry>, List<Dra
     return if (spacer < 0) this to emptyList() else take(spacer) to drop(spacer + 1).filterNot { it == DrawerEntry.Spacer }
 }
 
-internal fun DrawerEntry.labelAndIcon(): Pair<Int, ToolkitIcon>? = when (this) {
+internal fun DrawerEntry.labelAndIcon(): Pair<Int, IconSource>? = when (this) {
     is DrawerEntry.Link -> label to icon
     is DrawerEntry.Action -> label to icon
     DrawerEntry.Spacer -> null

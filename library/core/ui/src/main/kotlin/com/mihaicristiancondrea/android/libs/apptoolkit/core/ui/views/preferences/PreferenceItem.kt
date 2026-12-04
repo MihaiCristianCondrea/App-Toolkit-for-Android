@@ -32,7 +32,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.inheritedContentColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
@@ -44,14 +44,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa
  * analytics. Supply display-ready text, with [title] meaningful on its own and [summary] adding
  * context.
  *
- * @param icon Any [ToolkitIcon]; an overload takes an [ImageVector].
+ * @param icon Any [IconSource]; an overload takes an [ImageVector].
  * @param ga4EventProvider Resolves analytics at click time, taking precedence over [ga4Event]
  * when it returns an event.
  */
 @Composable
 fun PreferenceItem(
     modifier: Modifier = Modifier,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     title: String? = null,
     summary: String? = null,
     useIconContainer: Boolean = false,
@@ -144,7 +144,7 @@ fun PreferenceItem(
 ) {
     PreferenceItem(
         modifier = modifier,
-        icon = ToolkitIcon.Vector(imageVector = icon),
+        icon = IconSource.Vector(imageVector = icon),
         title = title,
         summary = summary,
         useIconContainer = useIconContainer,

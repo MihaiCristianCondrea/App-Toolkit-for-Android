@@ -77,7 +77,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
@@ -308,13 +308,13 @@ class ExpressiveTopAppBarTest {
             title = longTitle,
             actions = {
                 GeneralButton(
-                    icon = ToolkitIcon.Vector(Icons.Rounded.Search),
+                    icon = IconSource.Vector(Icons.Rounded.Search),
                     contentDescription = "Search settings",
                     onClick = {},
                     style = GeneralButtonStyle.Text,
                 )
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
+                    icon = IconSource.Vector(Icons.Rounded.MoreVert),
                     contentDescription = "More options",
                     onClick = {},
                     style = GeneralButtonStyle.Text,
@@ -369,7 +369,7 @@ class ExpressiveTopAppBarTest {
             tab(
                 ExpressiveHomeKey,
                 NavigationR.string.updates,
-                ToolkitIcon.Vector(Icons.Outlined.Home),
+                IconSource.Vector(Icons.Outlined.Home),
                 topBar = TopBarStyle.Small,
             ) {
                 val navigator = LocalShellNavigator.current
@@ -385,7 +385,7 @@ class ExpressiveTopAppBarTest {
                 Text("Child details")
             }
             drawer {
-                link(ExpressiveChildKey, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Info))
+                link(ExpressiveChildKey, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Info))
             }
             overflow {
                 supportUs()
@@ -546,7 +546,7 @@ class ExpressiveTopAppBarTest {
         densityScale: Float = 1f,
     ) {
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
-            tab(ExpressiveHomeKey, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+            tab(ExpressiveHomeKey, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
                 Text("Home")
             }
             page<ExpressiveSettingsKey> {

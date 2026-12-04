@@ -26,11 +26,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.CustomSnackbarVisuals
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ToolkitSnackbarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.rememberPageSnackbarHostState
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -52,8 +52,8 @@ import kotlinx.coroutines.launch
  * })
  * ```
  *
- * A new snackbar replaces the one showing. Each can take the [ToolkitSnackbarStyle.Normal] or
- * [ToolkitSnackbarStyle.Error] look, an icon, colours of its own, or be drawn entirely by the
+ * A new snackbar replaces the one showing. Each can take the [MessageSnackbarStyle.Normal] or
+ * [MessageSnackbarStyle.Error] look, an icon, colours of its own, or be drawn entirely by the
  * screen through `content`.
  *
  * @property hostState The scaffold's host, for code written against Material's API.
@@ -80,12 +80,12 @@ class ScaffoldSnackbars(
      */
     suspend fun show(
         message: String,
-        style: ToolkitSnackbarStyle = ToolkitSnackbarStyle.Normal,
+        style: MessageSnackbarStyle = MessageSnackbarStyle.Normal,
         actionLabel: String? = null,
         withDismissAction: Boolean = true,
         duration: SnackbarDuration? = null,
-        icon: ToolkitIcon? = null,
-        colors: ToolkitSnackbarColors? = null,
+        icon: IconSource? = null,
+        colors: MessageSnackbarColors? = null,
         content: (@Composable (SnackbarData) -> Unit)? = null,
     ): SnackbarResult {
         hostState.currentSnackbarData?.dismiss()
@@ -95,7 +95,7 @@ class ScaffoldSnackbars(
                 actionLabel = actionLabel,
                 withDismissAction = withDismissAction,
                 duration = duration ?: defaultDuration(style, actionLabel),
-                isError = style == ToolkitSnackbarStyle.Error,
+                isError = style == MessageSnackbarStyle.Error,
                 icon = icon,
                 colors = colors,
                 content = content,
@@ -110,12 +110,12 @@ class ScaffoldSnackbars(
      */
     fun post(
         message: String,
-        style: ToolkitSnackbarStyle = ToolkitSnackbarStyle.Normal,
+        style: MessageSnackbarStyle = MessageSnackbarStyle.Normal,
         actionLabel: String? = null,
         withDismissAction: Boolean = true,
         duration: SnackbarDuration? = null,
-        icon: ToolkitIcon? = null,
-        colors: ToolkitSnackbarColors? = null,
+        icon: IconSource? = null,
+        colors: MessageSnackbarColors? = null,
         content: (@Composable (SnackbarData) -> Unit)? = null,
         onAction: (() -> Unit)? = null,
         onDismiss: (() -> Unit)? = null,
@@ -132,8 +132,8 @@ class ScaffoldSnackbars(
         hostState.currentSnackbarData?.dismiss()
     }
 
-    private fun defaultDuration(style: ToolkitSnackbarStyle, actionLabel: String?): SnackbarDuration =
-        if (style == ToolkitSnackbarStyle.Error || actionLabel != null) SnackbarDuration.Long else SnackbarDuration.Short
+    private fun defaultDuration(style: MessageSnackbarStyle, actionLabel: String?): SnackbarDuration =
+        if (style == MessageSnackbarStyle.Error || actionLabel != null) SnackbarDuration.Long else SnackbarDuration.Short
 }
 
 

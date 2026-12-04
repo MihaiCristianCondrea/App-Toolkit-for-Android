@@ -42,8 +42,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.ToolkitIconContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
@@ -63,7 +63,7 @@ import org.koin.core.qualifier.named
  *
  * @param text Label for the retry action button.
  * @param textMessage Message describing the empty state.
- * @param icon Icon rendered at the center of the indicator: any [ToolkitIcon], such as a drawable
+ * @param icon Icon rendered at the center of the indicator: any [IconSource], such as a drawable
  * or an animated icon. An overload takes an [ImageVector].
  * @param showRetry Whether to display the retry button.
  * @param onRetry Callback invoked when the retry button is pressed.
@@ -77,7 +77,7 @@ import org.koin.core.qualifier.named
 fun NoDataScreen(
     text: Int = R.string.try_again,
     textMessage: Int = R.string.try_again,
-    icon: ToolkitIcon = ToolkitIcon.Vector(Icons.Default.Info),
+    icon: IconSource = IconSource.Vector(Icons.Default.Info),
     showRetry: Boolean = false,
     onRetry: () -> Unit = {},
     showAd: Boolean = true,
@@ -103,7 +103,7 @@ fun NoDataScreen(
                 color = if (isError) MaterialTheme.colorScheme.errorContainer else LoadingIndicatorDefaults.indicatorColor
             )
 
-            ToolkitIconContent(
+            IconFromSource(
                 icon = icon,
                 contentDescription = null,
                 modifier = Modifier
@@ -121,7 +121,7 @@ fun NoDataScreen(
             LargeVerticalSpacer()
             GeneralButton(
                 onClick = onRetry,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Refresh),
+                icon = IconSource.Vector(imageVector = Icons.Filled.Refresh),
                 label = stringResource(id = text)
             )
         }
@@ -157,7 +157,7 @@ fun NoDataScreen(
     NoDataScreen(
         text = text,
         textMessage = textMessage,
-        icon = ToolkitIcon.Vector(icon),
+        icon = IconSource.Vector(icon),
         showRetry = showRetry,
         onRetry = onRetry,
         showAd = showAd,

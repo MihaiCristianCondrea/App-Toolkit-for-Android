@@ -35,8 +35,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -65,7 +65,7 @@ internal fun OverflowMenu(
             modifier = Modifier.graphicsLayer { rotationZ = rotation },
             visible = visible,
             fromRight = true,
-            icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
+            icon = IconSource.Vector(Icons.Rounded.MoreVert),
             contentDescription = stringResource(CoreUiR.string.content_description_more_options),
             style = style,
             containerColor = if (style == GeneralButtonStyle.Tonal) {
@@ -88,7 +88,7 @@ internal fun OverflowMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(label)) },
                     leadingIcon = {
-                        AnimatedToolkitIcon(
+                        AnimatedIcon(
                             icon = icon,
                             clickCount = 0,
                             contentDescription = null,
