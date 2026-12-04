@@ -17,50 +17,18 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.di
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.DefaultDeveloperAppsLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.DefaultFavoritesPreferencesDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.DeveloperAppsLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.FavoritesPreferencesDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.DefaultDeveloperAppsRemoteDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.remote.DeveloperAppsRemoteDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.DefaultDeveloperAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.DefaultFavoritesRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.DeveloperAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.FavoritesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
-import kotlinx.serialization.json.Json
-import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val appsModule: Module = module {
-    single<DeveloperAppsLocalDataSource> {
-        DefaultDeveloperAppsLocalDataSource(
-            cacheFile = androidContext().filesDir.resolve("developer_apps/catalogue.json"),
-            json = Json { ignoreUnknownKeys = true },
-            dispatchers = get(),
-        )
-    }
-
-    single<DeveloperAppsRepository> {
-        DefaultDeveloperAppsRepository(
-            remoteDataSource = get(),
-            diagnostics = get(),
-            localDataSource = get(),
-        )
-    }
-
-    single<DeveloperAppsRemoteDataSource> {
-        DefaultDeveloperAppsRemoteDataSource(
-            client = get(),
-            baseUrl = get(qualifier = named(name = AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL)),
-        )
-    }
-
     viewModel {
         MoreAppsViewModel(
             developerAppsRepository = get(),

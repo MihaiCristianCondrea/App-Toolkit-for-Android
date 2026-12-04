@@ -55,7 +55,7 @@ rootProject.name = "App-Toolkit-for-Android"
 include(":sample:app")
 include(":sample:baselineprofile")
 include(":sample:core:analytics")
-include(":sample:core:apptoolkit")
+include(":sample:core:catalog")
 include(":sample:integration:ads")
 include(":sample:feature:apps")
 include(":sample:feature:components")

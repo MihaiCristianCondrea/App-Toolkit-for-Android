@@ -11,6 +11,9 @@ libraries with the host's own feature modules.
 - `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
   sends from `onResume`.
 - `sampleAppModules`, the single source of truth used by runtime startup and DI graph tests.
+- `appToolkitHostModules`, which loads the Toolkit's modules before the host's and sets the
+  sample's shake-to-report configuration, and `appToolkitProvidersModule`, which binds the sample's
+  default theme palette and default `PrivacySettingsProvider`.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps
   feature's "More apps" carousel placed in the Quick Tools footer.
 - Serializable route keys, each in its own file under `app/navigation/` with explicit serialized identities.
@@ -21,8 +24,7 @@ libraries with the host's own feature modules.
 - The sample onboarding provider, owned by
   [`:sample:feature:onboarding`](../feature/onboarding/README.md). Startup, settings, display, and
   About metadata providers live in their corresponding sample features. This module passes their
-  bindings to [`:sample:core:apptoolkit`](../core/apptoolkit/README.md), which owns Toolkit module
-  ordering and host-wide defaults.
+  bindings to `appToolkitHostModules`, after the Toolkit's own modules.
 - Application identity resources: launcher mipmaps and host-specific `xml/` configuration
   (shortcuts and widget provider info), including the shortcut target package generated from the
   released application ID.
@@ -49,10 +51,10 @@ libraries with the host's own feature modules.
 
 ## Depends on
 
-- Every `:sample:core:*`, `:sample:feature:*` and `:sample:widget` module, including
-  `:sample:core:apptoolkit` for the toolkit's module graph.
+- Every `:sample:core:*`, `:sample:integration:*`, `:sample:feature:*` and `:sample:widget` module.
 - [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `toolkitGraph { }` and
-  `ShellHost`, plus the toolkit feature and integration modules it configures.
+  `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not
+  declare them one by one.
 
 ## Used by
 
@@ -64,7 +66,7 @@ Nothing. This is the application entry point.
 flowchart TD
     Process[Android process] --> App[AppToolkit Application]
     App --> Koin[initializeKoin]
-    Koin --> Adapter[":sample:core:apptoolkit host modules"]
+    Koin --> Adapter[appToolkitHostModules]
     Adapter --> AppToolkit[AppToolkit module graph]
     Koin --> HostModules[App-specific data and feature bindings]
     App --> Lifecycle[Process/activity lifecycle]
@@ -107,8 +109,10 @@ The target SDK remains 37 and the minimum SDK remains 26.
   and its `an unavailable consent host is silent and a later resume retries` regression test.
 - The application module is the only place that knows the complete runtime graph, final manifest,
   and destination set; feature modules remain unaware of their siblings.
-- Host-to-toolkit module ordering is isolated in `:sample:core:apptoolkit`, while this module
-  retains final Koin startup and app-only configuration.
+- Host-to-toolkit module ordering lives in `appToolkitHostModules`, beside `sampleAppModules`,
+  because it connects the Toolkit with the features' provider modules. Toolkit modules load first,
+  then the host-wide defaults, then the feature provider modules, so Koin's later definitions keep
+  the host's overrides.
 - `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch
   start screens while onboarding is not done, the stored start page after. The splash screen stays
   up until `onReady`, so a default tab never flashes before the chosen one, and first launch no
@@ -135,8 +139,7 @@ The target SDK remains 37 and the minimum SDK remains 26.
 ## Public contracts
 
 Not a library. Its integration surface is the host configuration and app-specific modules passed
-through `appToolkitHostModules` in `:sample:core:apptoolkit`, plus the final manifest/resource
-overrides.
+through `appToolkitHostModules`, plus the final manifest/resource overrides.
 
 The host inherits common application attributes, backup/data-extraction rules, colors and themes
 from `:library:apptoolkit`. Android's manifest and resource merger gives this application higher
@@ -157,6 +160,10 @@ the application-level locale link.
 `appGraph` is the single place that knows the full feature set, so every new destination touches
 this module. That is deliberate, it is what keeps the feature modules from depending on each other,
 but it does make this file a merge point.
+
+Reversing the order in `appToolkitHostModules` can replace host choices with Toolkit defaults.
+`HostKoinGraphTest` verifies constructor dependencies, and `AppToolkitSettingsModuleTest` resolves
+the settings provider bindings that composables request directly.
 
 ## Architecture guards
 

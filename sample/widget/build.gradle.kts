@@ -28,6 +28,6 @@ dependencies {
     testImplementation(project(":library:core:testing"))
     testImplementation(libs.androidx.glance.testing)
     testImplementation(libs.androidx.glance.appwidget.testing)
-    api(project(":sample:feature:apps"))
+    implementation(project(":sample:core:catalog"))
     api(project(":library:apptoolkit"))
 }

@@ -21,7 +21,7 @@ plugins {
 
 android {
     namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics"
-    // The GA4 contract validator is for the features' tests, not the app.
+    // The GA4 event contract and its validator are for the features' tests, not the app.
     testFixtures.enable = true
 }
 

@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.data.models
 
 import android.content.Intent
 import android.graphics.Bitmap
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 
 /** Loaded widget data. Destination selection and rendering belong to the UI. */
 internal data class WidgetApp(

@@ -96,7 +96,11 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 .flatMap { configuration -> configuration.dependencies.withType(ProjectDependency::class.java) }
                 .mapTo(mutableSetOf()) { dependency -> dependency.path }
 
-            if (projectPath.startsWith(":sample:core:") || projectPath.startsWith(":sample:integration:")) {
+            // Only the app composes features. Core, integration and other reusable sample modules,
+            // such as the widget, read a capability shared with a feature from a core module.
+            if (projectPath.startsWith(":sample:") && projectPath != ":sample:app" &&
+                !projectPath.startsWith(":sample:feature:")
+            ) {
                 projectDependencies.forEach { dependencyPath ->
                     check(!dependencyPath.startsWith(":sample:feature:")) {
                         "Architecture violation: $projectPath cannot depend on feature module $dependencyPath"

@@ -94,12 +94,12 @@ integration, and widget modules. Reusable modules never depend back on the app.
 
 | Module type | Path                    | Responsibility                                                                                        |
 |-------------|-------------------------|-------------------------------------------------------------------------------------------------------|
-| App         | `:sample:app`           | Android packaging, startup, the complete DI graph, navigation aggregation, and cross-feature bridges. |
+| App         | `:sample:app`           | Android packaging, startup, the complete DI graph and Toolkit module order, navigation aggregation, and cross-feature bridges. |
 | Core        | `:sample:core:*`        | Neutral contracts and capabilities reused by multiple features.                                       |
-| Core        | `:sample:core:apptoolkit` | Toolkit module ordering and host-wide defaults, with feature provider modules supplied by the app. |
+| Core        | `:sample:core:catalog`  | The developer-app catalogue that the apps feature and the widget both read.                           |
 | Feature     | `:sample:feature:*`     | A user-facing vertical slice, including its routes, state, data ownership, and DI bindings.           |
 | Integration | `:sample:integration:*` | Host configuration for an external or reusable SDK boundary.                                          |
-| Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access.                                     |
+| Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access. It reads the catalogue from core.   |
 
 Each module has a local `README.md` that documents its ownership, dependencies, public contracts,
 important flows, and current risks. Package trees start at the module namespace. Feature modules
@@ -126,9 +126,9 @@ feature set. Route identifiers are declared once and referenced through their ro
 
 The build enforces these boundaries:
 
-- Core and integration modules cannot depend on feature modules.
+- Core, integration and widget modules cannot depend on feature modules; only `:sample:app` does.
 - Feature modules cannot depend on sibling features.
-- Core, feature, and integration modules cannot depend on `:sample:app`.
+- Core, feature, integration and widget modules cannot depend on `:sample:app`.
 - Kotlin packages cannot be split across sample modules.
 - App composition packages cannot be imported from reusable sample modules.
 - Core modules cannot import feature implementations.
@@ -156,7 +156,8 @@ still require code review.
 The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration.
 Feature Android components are declared by their owning manifests, advertising configuration lives
 in `:sample:integration:ads`, and `:sample:core:analytics` keeps only the analytics vocabulary
-features share: the GA4 recommended events and the screen registry. Each feature owns its own
+features share: the screen registry, with the GA4 recommended-event contract and its validator in
+its test fixtures for the features' tests. Each feature owns its own
 events, parameters and builders in its `ui/analytics` package, so the shared module does not grow
 with every feature; apps built on the Toolkit are encouraged to do the same. The app remains the intentional merge point for the final manifest,
 runtime graph, and complete destination set. This can produce conflicts when several destinations

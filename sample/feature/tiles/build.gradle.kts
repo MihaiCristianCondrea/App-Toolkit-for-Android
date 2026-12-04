@@ -45,6 +45,6 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(project(":sample:core:analytics"))
     testImplementation(testFixtures(project(":sample:core:analytics")))
-    api(project(":sample:integration:ads"))
+    implementation(project(":sample:integration:ads"))
     api(project(":library:apptoolkit"))
 }

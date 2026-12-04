@@ -40,7 +40,7 @@ and the strings that name them.
 ## Used by
 
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `privacySettingsScreen()` from
-  `toolkitScreens()`, and `:sample:core:apptoolkit`, which binds a default provider.
+  `toolkitScreens()`, and `:sample:app`, which binds a default provider.
 
 ## Flow chart
 

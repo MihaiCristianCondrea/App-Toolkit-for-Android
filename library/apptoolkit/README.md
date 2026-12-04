@@ -277,7 +277,7 @@ things:
 This is not a complete generic-host contract test. Reflection verification sees constructor
 dependencies, but it cannot discover `koinInject()` calls inside composables such as
 `DisplaySettingsProvider` and `PrivacySettingsProvider`. The sample's feature modules provide their
-own settings bindings, while `:sample:core:apptoolkit` supplies the default privacy provider.
+own settings bindings, while `:sample:app` supplies the default privacy provider.
 [`:sample:app`](../../sample/app/README.md) connects them and directly tests provider resolution.
 
 Two mechanics are easy to get wrong when editing that test. Koin resolves a definition against its

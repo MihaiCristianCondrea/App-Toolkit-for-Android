@@ -14,7 +14,7 @@ Supplies the sample's permission policy to the Toolkit startup screen.
 - Startup UI, permission handling, consent, and the transition to onboarding, owned by
   [`:library:feature:startup`](../../../library/feature/startup/README.md).
 - First-launch decisions and the final provider wiring, owned by `:sample:app`.
-- Toolkit module ordering, owned by `:sample:core:apptoolkit`.
+- Toolkit module ordering, owned by [`:sample:app`](../../app/README.md).
 
 ## Depends on
 

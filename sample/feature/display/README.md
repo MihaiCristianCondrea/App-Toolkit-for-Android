@@ -15,7 +15,7 @@ Customizes the Toolkit display settings with the sample's startup-page selector.
 - Display settings UI and preference persistence, owned by
   [`:library:feature:display`](../../../library/feature/display/README.md).
 - Available startup destinations, owned by `:sample:app`.
-- Toolkit module ordering, owned by `:sample:core:apptoolkit`.
+- Toolkit module ordering, owned by [`:sample:app`](../../app/README.md).
 
 ## Depends on
 

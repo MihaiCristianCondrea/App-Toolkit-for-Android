@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.apptoolkit.di.appToolkitHostModules
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.di.catalogModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.di.appsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.display.di.displayModule
@@ -35,6 +35,7 @@ fun sampleAppModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> =
     addAll(sampleToolkitModules(hostBuildConfig = hostBuildConfig))
     add(appModule)
     add(tilesModule)
+    add(catalogModule)
     add(appsModule)
     add(widgetModule)
     add(adsIntegrationModule)

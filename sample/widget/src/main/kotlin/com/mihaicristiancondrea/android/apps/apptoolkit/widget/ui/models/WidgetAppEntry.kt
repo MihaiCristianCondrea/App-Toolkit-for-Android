@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.models
 import android.content.Intent
 import android.graphics.Bitmap
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 
 @Immutable
 internal data class WidgetAppEntry(
