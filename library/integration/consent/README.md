@@ -7,31 +7,38 @@ Platform (UMP).
 
 ## Owns
 
-- `di.consentModule` binds the consent repository and UMP remote source; foundation providers and
-  preferences are supplied by the composing host graph.
+- `di.consentModule` binds the stored choices, the consent repository and the UMP remote source;
+  foundation providers and the `settings` DataStore are supplied by the composing host graph.
 - Consent models in `data/models`, host availability extensions in `data/extensions`, and the
   repository contract covering apply/request.
 - `DefaultConsentRepository` and the UMP remote data source abstraction/implementation.
+- Storage of the consent and usage-and-diagnostics choices:
+  `DefaultUsageAndDiagnosticsPreferencesDataSource` implements `ConsentPreferencesDataSource` and
+  `UsageAndDiagnosticsPreferencesDataSource` over the shared `settings` Preferences DataStore, under
+  the keys in `data/constants/ConsentPreferenceKeys`.
 - Mapping host availability into consent behavior.
 
 ## Does not own
 
 - Ads loading/presentation, owned by `:library:integration:ads`.
 - Diagnostics screen UI, owned by `:library:feature:diagnostics`.
-- Preference storage implementation, owned by `:library:core:datastore`.
+- The `settings` Preferences DataStore instance, provided by `:library:core:datastore`.
 
 ## Depends on
 
 - [`:library:core:common`](../../core/common/README.md) for dispatchers, build info, and telemetry
   contracts.
-- [`:library:core:datastore`](../../core/datastore/README.md) for consent preference persistence.
+- [`:library:core:datastore`](../../core/datastore/README.md) for the shared `settings` DataStore
+  that holds the stored choices.
 
 ## Used by
 
-- `:sample` and `:library:apptoolkit`.
-- `:library:feature:about`, `:library:feature:onboarding`, `:library:feature:startup`, and
-  `:library:feature:settings` for privacy/diagnostics flows.
-- `:library:integration:ads` before enabling ads.
+- `:library:apptoolkit`, which includes `consentModule`, and `:sample:app`, which requests consent
+  on resume.
+- `:library:feature:diagnostics`, which reads and writes the stored choices and applies them.
+- `:library:feature:onboarding` and `:library:feature:startup`, which request consent with a
+  `ConsentHost`.
+- `:library:integration:ads`, whose ads settings page requests consent from a `ConsentHost`.
 
 ## Flow chart
 

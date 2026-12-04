@@ -40,8 +40,8 @@ be restarted into a variation. The person's own preferences are display settings
 - `DeveloperOptionItem`, the row of each override, and its option labels.
 - `DeveloperStateLine` in `ui/models` and `DeveloperStateItem` in `ui/views` render live state.
 - Capability filtering and category derivation live in `ui/transformers/`, display labels and stack
-  text in `ui/formatters/`, stable operation names in `ui/constants/`, and the grouped row modifier
-  in `ui/extensions/`.
+  text in `ui/formatters/`, and stable operation names in `ui/constants/`. Rows take their grouped
+  shapes from `PreferenceItemDefaults.segmentedShapes` of `:library:core:ui`.
 - Screen identity (`DEVELOPER_OPTIONS_SCREEN`) and successful option/reset event builders live in
   `ui/analytics/`. Parameters contain bounded option keys, with no host names, stack text or
   selected values.

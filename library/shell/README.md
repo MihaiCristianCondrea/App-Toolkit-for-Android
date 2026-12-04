@@ -73,8 +73,7 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 
 ## Used by
 
-- [`:library:feature:display`](../feature/display/README.md) and
-  [`:library:feature:developer`](../feature/developer/README.md), which read and write the
+- [`:library:feature:developer`](../feature/developer/README.md), which reads and writes the
   settings.
 - [`:library:apptoolkit`](../apptoolkit/README.md), which exposes it as `api`, and through it every
   app built on the Toolkit.

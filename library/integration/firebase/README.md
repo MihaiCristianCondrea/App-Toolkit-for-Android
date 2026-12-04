@@ -16,8 +16,10 @@ service wiring.
 ## Does not own
 
 - The SDK-neutral `TelemetryRepository` contract, owned by `:library:core:common`.
-- User consent decisions and persisted diagnostics preferences, owned by consent/settings/DataStore
-  modules.
+- User consent decisions and the stored consent and diagnostics choices, owned by
+  [`:library:integration:consent`](../consent/README.md), which applies them through
+  `TelemetryCollection`. [`:library:feature:diagnostics`](../../feature/diagnostics/README.md) is the
+  settings page that edits them.
 
 ## Depends on
 
