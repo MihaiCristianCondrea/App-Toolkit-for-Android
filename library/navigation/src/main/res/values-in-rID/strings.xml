@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Bantuan &amp; umpan balik</string>
     <string name="settings">Pengaturan</string>
     <string name="share">Bagikan</string>
+    <string name="summary_share_message">Lihat aplikasi luar biasa yang saya gunakan ini. Aplikasi ini memiliki beberapa fitur keren yang mungkin menarik bagi Anda. Unduh dari Play Store di: %1$s</string>
     <string name="updates">Pembaruan</string>
     <string name="shell_navigate_back">Kembali</string>
     <string name="shell_pane_separator">Ubah ukuran panel</string>

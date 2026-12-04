@@ -25,19 +25,14 @@
     <string name="device_info">Impormasyon ng device</string>
     <string name="device_model">Modelo ng device</string>
     <string name="google_play_services_version">Bersyon ng mga serbisyo ng Google Play</string>
-    <string name="help_and_feedback">Tulong &amp; Feedback</string>
     <string name="manufacturer">Manufacturer</string>
     <string name="oss_license_title">Mga lisensya ng open source</string>
     <string name="release">Release</string>
-    <string name="settings">Mga Setting</string>
     <string name="settings_placeholder_description">Walang napiling setting. Pumili ng opsyon para tingnan ang mga detalye nito dito.</string>
-    <string name="share">Ibahagi</string>
     <string name="snack_copied_to_clipboard">Nakopya sa clipboard</string>
     <string name="snack_copy_failed">Hindi makopya sa clipboard</string>
     <string name="snack_device_info_copied">Nakopya sa clipboard ang impormasyon ng device</string>
     <string name="snack_device_info_failed">Hindi ma-load ang impormasyon ng device</string>
     <string name="summary_preference_settings_oss">Mga detalye ng lisensya para sa open source software</string>
-    <string name="summary_share_message">Tingnan itong kamangha-manghang app na ginagamit ko. Mayroon itong ilang mga talagang cool na feature na maaaring makita mong interesante. Maaari mo itong i-download mula sa Play Store sa: %1$s</string>
-    <string name="updates">Mga Update</string>
     <string name="snack_seasonal_themes_unlocked">Na-unlock ang mga pana-panahong tema at mga opsyon para sa developer</string>
 </resources>

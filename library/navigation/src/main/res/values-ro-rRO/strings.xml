@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Ajutor și feedback</string>
     <string name="settings">Setări</string>
     <string name="share">Distribuie</string>
+    <string name="summary_share_message">Verifică această aplicație uimitoare pe care o folosesc. Are câteva funcții interesante. O poți descărca din Play Store la: %1$s</string>
     <string name="updates">Actualizări</string>
     <string name="shell_navigate_back">Înapoi</string>
     <string name="shell_pane_separator">Redimensionează panourile</string>

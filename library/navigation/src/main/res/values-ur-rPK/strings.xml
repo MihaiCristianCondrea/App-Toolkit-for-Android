@@ -18,6 +18,7 @@
     <string name="help_and_feedback">مدد اور رائے</string>
     <string name="settings">ترتیبات</string>
     <string name="share">شیئر کریں</string>
+    <string name="summary_share_message">یہ حیرت انگیز ایپ دیکھیں جو میں استعمال کر رہا ہوں. اس میں کچھ واقعی عمدہ خصوصیات ہیں جو آپ کو دلچسپ لگ سکتی ہیں۔ آپ اسے پلے اسٹور سے یہاں سے ڈاؤن لوڈ کر سکتے ہیں: %1$s</string>
     <string name="updates">اپ ڈیٹس</string>
     <string name="shell_navigate_back">پیچھے جائیں</string>
     <string name="shell_pane_separator">پینلز کا سائز تبدیل کریں</string>

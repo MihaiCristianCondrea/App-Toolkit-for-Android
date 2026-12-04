@@ -62,7 +62,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R as AboutR
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
 class AppGraphTest {
 
@@ -152,8 +152,8 @@ class AppGraphTest {
         assertEquals(DrawerEntry.Spacer, drawer[drawer.size - 5])
         assertEquals(SettingsScreen, (footer[0] as DrawerEntry.Link).key)
         assertEquals(HelpScreen, (footer[1] as DrawerEntry.Link).key)
-        assertEquals(AboutR.string.updates, (footer[2] as DrawerEntry.Action).label)
-        assertEquals(AboutR.string.share, (footer[3] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.updates, (footer[2] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.share, (footer[3] as DrawerEntry.Action).label)
         // The debug page comes first, and developer options are reached from Advanced.
         assertEquals(ComponentsScreen, (drawer.first() as DrawerEntry.Link).key)
         assertFalse(DeveloperOptionsScreen in graph().drawerLinks())
@@ -164,7 +164,7 @@ class AppGraphTest {
         var shown = false
         val updates = graph(onShowChangelog = { shown = true }).drawer
             .filterIsInstance<DrawerEntry.Action>()
-            .single { it.label == AboutR.string.updates }
+            .single { it.label == NavigationR.string.updates }
 
         updates.onClick(mockk(relaxed = true))
 

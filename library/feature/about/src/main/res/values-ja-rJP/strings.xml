@@ -25,19 +25,14 @@
     <string name="device_info">デバイス情報</string>
     <string name="device_model">デバイスモデル</string>
     <string name="google_play_services_version">Google Play開発者サービスのバージョン</string>
-    <string name="help_and_feedback">ヘルプとフィードバック</string>
     <string name="manufacturer">メーカー</string>
     <string name="oss_license_title">オープンソースライセンス</string>
     <string name="release">リリース</string>
-    <string name="settings">設定</string>
     <string name="settings_placeholder_description">設定が選択されていません。詳細を表示するにはオプションを選択してください。</string>
-    <string name="share">共有</string>
     <string name="snack_copied_to_clipboard">クリップボードにコピーしました</string>
     <string name="snack_copy_failed">クリップボードにコピーできませんでした</string>
     <string name="snack_device_info_copied">デバイス情報がクリップボードにコピーされました</string>
     <string name="snack_device_info_failed">デバイス情報を読み込めませんでした</string>
     <string name="summary_preference_settings_oss">オープンソースソフトウェアのライセンス詳細</string>
-    <string name="summary_share_message">この素晴らしいアプリを見てください！本当に面白い機能があります。Playストアからダウンロードできます：%1$s</string>
-    <string name="updates">更新情報</string>
     <string name="snack_seasonal_themes_unlocked">季節のテーマと開発者向けオプションが使えるようになりました</string>
 </resources>

@@ -25,19 +25,14 @@
     <string name="device_info">Informasi perangkat</string>
     <string name="device_model">Model perangkat</string>
     <string name="google_play_services_version">Versi layanan Google Play</string>
-    <string name="help_and_feedback">Bantuan &amp; umpan balik</string>
     <string name="manufacturer">Pabrikan</string>
     <string name="oss_license_title">Lisensi sumber terbuka</string>
     <string name="release">Rilis</string>
-    <string name="settings">Pengaturan</string>
     <string name="settings_placeholder_description">Tidak ada pengaturan yang dipilih. Pilih opsi untuk melihat detailnya di sini.</string>
-    <string name="share">Bagikan</string>
     <string name="snack_copied_to_clipboard">Disalin ke papan klip</string>
     <string name="snack_copy_failed">Tidak dapat menyalin ke papan klip</string>
     <string name="snack_device_info_copied">Informasi perangkat disalin ke papan klip</string>
     <string name="snack_device_info_failed">Tidak dapat memuat info perangkat</string>
     <string name="summary_preference_settings_oss">Detail lisensi untuk perangkat lunak sumber terbuka</string>
-    <string name="summary_share_message">Lihat aplikasi luar biasa yang saya gunakan ini. Aplikasi ini memiliki beberapa fitur keren yang mungkin menarik bagi Anda. Unduh dari Play Store di: %1$s</string>
-    <string name="updates">Pembaruan</string>
     <string name="snack_seasonal_themes_unlocked">Tema musiman dan opsi pengembang telah dibuka</string>
 </resources>

@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Допомога та зворотній зв\'язок</string>
     <string name="settings">Налаштування</string>
     <string name="share">Поділитися</string>
+    <string name="summary_share_message">Перегляньте цей чудовий додаток, яким я користуюся. У ньому є цікаві функції, які можуть вас зацікавити. Ви можете завантажити його з Play Store за посиланням: %1$s</string>
     <string name="updates">Оновлення</string>
     <string name="shell_navigate_back">Повернутися</string>
     <string name="shell_pane_separator">Змінити розмір панелей</string>

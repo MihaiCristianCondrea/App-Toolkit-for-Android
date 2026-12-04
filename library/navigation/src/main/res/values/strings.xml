@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Help &amp; feedback</string>
     <string name="settings">Settings</string>
     <string name="share">Share</string>
+    <string name="summary_share_message">Check out this app that I\'m using. It has some really cool features that you might find interesting. You can download it from the Play Store at: %1$s</string>
     <string name="updates">Updates</string>
     <string name="shell_navigate_back">Go back</string>
     <string name="shell_pane_separator">Resize panes</string>

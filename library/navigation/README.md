@@ -37,8 +37,8 @@ it in the activity; this module has no chrome of its own.
   `AdvancedSettingsScreen`, `DiagnosticsSettingsScreen`, `DeveloperOptionsScreen`,
   `StartupScreen` and `OnboardingScreen`.
 - The strings the graph's built-in entries use: settings, support us, navigate back and the pane
-  separator's description. Other modules also read `help_and_feedback`, `share` and `updates` from
-  its `R`, for the drawer footer and the settings pages.
+  separator's description. Other modules also read `help_and_feedback`, `share`, `updates` and
+  `summary_share_message` from its `R`, for the drawer footer and the settings pages.
 
 ## Does not own
 

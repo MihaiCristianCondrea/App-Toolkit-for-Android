@@ -18,6 +18,7 @@
     <string name="help_and_feedback">幫助與反饋</string>
     <string name="settings">設定</string>
     <string name="share">分享</string>
+    <string name="summary_share_message">看看我正在使用的這個很棒的應用程式！它有一些您可能感興趣的酷炫功能。您可以從 Play 商店下載：%1$s</string>
     <string name="updates">更新</string>
     <string name="shell_navigate_back">返回</string>
     <string name="shell_pane_separator">調整窗格大小</string>

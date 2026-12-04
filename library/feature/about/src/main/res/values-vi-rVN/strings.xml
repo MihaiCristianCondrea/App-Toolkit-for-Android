@@ -25,19 +25,14 @@
     <string name="device_info">Thông tin thiết bị</string>
     <string name="device_model">Kiểu máy</string>
     <string name="google_play_services_version">Phiên bản Dịch vụ Google Play</string>
-    <string name="help_and_feedback">Trợ giúp &amp; phản hồi</string>
     <string name="manufacturer">Nhà sản xuất</string>
     <string name="oss_license_title">Giấy phép nguồn mở</string>
     <string name="release">Phát hành</string>
-    <string name="settings">Cài đặt</string>
     <string name="settings_placeholder_description">Chưa chọn cài đặt nào. Chọn một tùy chọn để xem chi tiết tại đây.</string>
-    <string name="share">Chia sẻ</string>
     <string name="snack_copied_to_clipboard">Đã sao chép vào khay nhớ tạm</string>
     <string name="snack_copy_failed">Không thể sao chép vào khay nhớ tạm</string>
     <string name="snack_device_info_copied">Đã sao chép thông tin thiết bị vào khay nhớ tạm</string>
     <string name="snack_device_info_failed">Không thể tải thông tin thiết bị</string>
     <string name="summary_preference_settings_oss">Chi tiết giấy phép cho phần mềm nguồn mở</string>
-    <string name="summary_share_message">Hãy xem ứng dụng tuyệt vời này mà tôi đang dùng. Nó có một số tính năng rất thú vị mà bạn có thể thấy hay. Bạn có thể tải xuống từ Play Store tại: %1$s</string>
-    <string name="updates">Cập nhật</string>
     <string name="snack_seasonal_themes_unlocked">Đã mở khóa chủ đề theo mùa và tùy chọn cho nhà phát triển</string>
 </resources>
