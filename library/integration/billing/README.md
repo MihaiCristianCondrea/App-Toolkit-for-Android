@@ -10,6 +10,8 @@ Wraps Google Play Billing behind a reusable repository and Koin module.
 - The `BillingRepository` contract and its `DefaultBillingRepository` Play Billing implementation.
 - `PurchaseResult`, and `Activity.isValidForBilling`, which a screen checks before launching a
   purchase.
+- One-time offer selection: `ProductDetails.primaryOneTimePurchaseOffer()` picks the offer whose
+  price a screen shows and whose token the repository launches.
 - The Play Billing manifest permission merged into consuming applications.
 
 ## Does not own
@@ -79,16 +81,19 @@ flowchart TD
   that do not replay or park coroutines when no UI is collecting.
 - `launchInAppDonationFlow` and `launchSubscriptionFlow` validate `Activity.isValidForBilling()`
   before launching and again on `dispatchers.main` after a reconnect (holding the host `Activity`
-  via `WeakReference`), resolve Play Billing 8/9 offer tokens from both `oneTimePurchaseOfferDetails`
-  and `oneTimePurchaseOfferDetailsList`, and reject missing subscription offer tokens before calling
-  the SDK.
+  via `WeakReference`), and reject missing subscription offer tokens before calling the SDK.
+- `primaryOneTimePurchaseOffer()` is the only one-time offer selection. It takes the first entry of
+  `oneTimePurchaseOfferDetailsList`, which Play Billing 8 added, and falls back to the deprecated
+  single `oneTimePurchaseOfferDetails`. The in-app launch and the support screen's price and
+  `begin_checkout` value use it, so the price shown always belongs to the offer launched.
 - `BillingRepository` extends the narrow `BillingCore` teardown contract so common lifecycle code
   can close billing without depending on Play Billing APIs. `billingModule` also registers
   `onClose { it?.close() }` so Koin teardown closes the client and scope cleanly.
 
 ## Public contracts
 
-- `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`, and `billingModule`.
+- `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`,
+  `ProductDetails.primaryOneTimePurchaseOffer()`, and `billingModule`.
   Consumers inject `BillingRepository`: the implementation is a process-wide singleton behind an
   internal constructor and `DefaultBillingRepository.getInstance(...)`.
 

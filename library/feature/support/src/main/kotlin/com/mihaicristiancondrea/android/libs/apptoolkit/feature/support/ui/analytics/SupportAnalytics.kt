@@ -23,7 +23,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.mo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.primaryOneTimePurchaseOffer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.primaryOneTimePurchaseOffer
 
 internal const val SUPPORT_SCREEN_NAME: String = "Support"
 

@@ -15,15 +15,21 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions
 
 import com.android.billingclient.api.ProductDetails
 
 /**
- * Returns the primary one-time purchase offer for this INAPP product, preferring Play Billing
- * Library 8's offer list before falling back to the legacy single offer property.
+ * Returns the one-time purchase offer that App Toolkit prices and launches for this INAPP product.
+ *
+ * Play Billing Library 8 added `oneTimePurchaseOfferDetailsList` and deprecated the single
+ * `oneTimePurchaseOfferDetails`, so the first entry of the list wins and the legacy offer is the
+ * fallback. The displayed price, the reported analytics value and the launched offer token all
+ * come from this one offer.
+ *
+ * @return the selected offer, or `null` when the product has no one-time purchase offer.
  */
-internal fun ProductDetails.primaryOneTimePurchaseOffer(): ProductDetails.OneTimePurchaseOfferDetails? {
+fun ProductDetails.primaryOneTimePurchaseOffer(): ProductDetails.OneTimePurchaseOfferDetails? {
     val offerList = runCatching { oneTimePurchaseOfferDetailsList }
         .getOrNull()
         ?.takeIf { it.isNotEmpty() }
@@ -34,13 +40,3 @@ internal fun ProductDetails.primaryOneTimePurchaseOffer(): ProductDetails.OneTim
 
     return runCatching { oneTimePurchaseOfferDetails }.getOrNull()
 }
-
-/**
- * Returns true when an INAPP product has a usable one-time purchase offer.
- */
-internal fun ProductDetails.hasOneTimePurchaseOffer(): Boolean =
-    primaryOneTimePurchaseOffer() != null
-
-/** Returns the store-formatted price of the primary one-time purchase offer, if available. */
-internal fun ProductDetails.primaryFormattedPrice(): String? =
-    primaryOneTimePurchaseOffer()?.formattedPrice

@@ -35,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.d
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingRetryConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.primaryOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import kotlinx.coroutines.CoroutineScope
@@ -703,9 +704,7 @@ class DefaultBillingRepository internal constructor(
                 subscriptionOfferDetails?.firstOrNull()?.offerToken?.takeIf { it.isNotBlank() }
 
             else ->
-                oneTimePurchaseOfferDetails?.offerToken?.takeIf { it.isNotBlank() }
-                    ?: oneTimePurchaseOfferDetailsList
-                        ?.firstNotNullOfOrNull { offer -> offer.offerToken?.takeIf { it.isNotBlank() } }
+                primaryOneTimePurchaseOffer()?.offerToken?.takeIf { it.isNotBlank() }
         }
 }
 
