@@ -63,7 +63,4 @@ dependencies {
     api(libs.firebase.appcheck.playintegrity)
     api(libs.firebase.crashlytics)
     api(libs.firebase.perf)
-
-    api(libs.google.ads.mobile.sdk)
-
 }

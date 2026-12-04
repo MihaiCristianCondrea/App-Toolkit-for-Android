@@ -23,6 +23,8 @@ Presents donation/support products and coordinates purchases through the billing
 
 - `:library:core:common` and `:library:core:ui` for shared billing/Firebase contracts, errors, and
   Compose foundations.
+- [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig` and
+  `AdsQualifiers`, which `SupportNativeAdCard` and `SupportScreen` use.
 - [`:library:integration:billing`](../../integration/billing/README.md) for Play Billing access.
 - [`:library:navigation`](../../navigation/README.md) for the key and the graph builder.
 

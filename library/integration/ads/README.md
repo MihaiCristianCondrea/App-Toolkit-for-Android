@@ -7,8 +7,21 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 ## Owns
 
 - Ads settings event builders and keys in `ui/analytics/AdsSettingsAnalytics.kt`.
-- `di.adsIntegrationModule()` binds the ads manager, settings repository, and ViewModel. The main toolkit
-  module composes it; hosts supply their placement configuration and foundation providers.
+- `di.adsIntegrationModule()` binds the ads manager, settings repository, ViewModel, `AdLoadReporter`,
+  and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts
+  supply their placement configuration and foundation providers.
+- The ad rendering primitives: `NativeAdSlot`, `AdBanner`, `BottomAppBarNativeAdBanner`,
+  `NoDataNativeAdCard`, `rememberNativeAd`, `rememberNativeAdState`, `NativeAdCache`, the renderer
+  and view factories (`NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder` and
+  the view builders) in `ui/views`; their models (`AdsConfig`, `NativeAdPresentation`,
+  `NativeAdStyle`, `NativeAdPalette`, `NativeAdSlotState`) in `ui/models`; `AdSlotLoadException` and
+  `AdSlotNotRequestedException` in `ui/exceptions`; and `AdLoadReporter` in `ui/utils`.
+- `LocalAdsEnabled` and `rememberAdsEnabled` in `ui/compositions`, with `LocalNativeAdLoaderClient`
+  and `LocalNativeAdViewFactory`. `rememberAdsEnabled` follows `AdsSettingsRepository.adsEnabled`
+  unless `LocalAdsEnabled` provides a value, and stays off without a bound repository.
+- `AdsSdkState` in `data/remote`, the SDK readiness the ad slots wait for; `DebugAdsConstants` and the
+  ad unit selectors in `data/constants`; and the `AdsQualifiers` Koin names in `di`.
+- The `sponsored_ad_label_plain` disclosure string and its translations.
 - Ads settings repository, ViewModel and screen, and `adsSettingsScreen()`, the registration of
   `AdsSettingsScreen` (opened from the privacy page).
 - `AppOpenAdController` in `ui.effects` coordinates app-open ads. `AdsSdkInitializer` initializes the Google Mobile Ads SDK.
@@ -19,22 +32,27 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 ## Does not own
 
 - Consent acquisition, owned by `:library:integration:consent`.
-- Generic native-ad rendering primitives, currently owned by `:library:core:ui`. See
-  [Where an ad placement lives](#where-an-ad-placement-lives) for the split, and
-  [Current risks](#current-risks) for why the primitives are still there.
+- One-screen ad cards, owned by the features that draw them. See
+  [Where an ad placement lives](#where-an-ad-placement-lives).
 - Host ad-unit IDs and host-specific ad policies, owned by the host/common configuration.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for ads/Firebase contracts and host
-  constants.
+- [`:library:core:common`](../../core/common/README.md) for `AdsSettingsRepository`,
+  `AdMobAppIdDataSource`, and the diagnostics and build info contracts.
 - [`:library:core:datastore`](../../core/datastore/README.md) for persisted ads enablement.
-- [`:library:core:ui`](../../core/ui/README.md) for screen contracts and reusable Compose UI.
-- [`:library:integration:consent`](../consent/README.md) so ad state respects consent.
+- [`:library:core:ui`](../../core/ui/README.md) for screen contracts, reusable Compose UI, and the
+  `NoDataAdContent` contract this module binds.
+- [`:library:integration:consent`](../consent/README.md) for the privacy options form the ads
+  settings screen opens. The ad slots do not read consent.
+- The Google Mobile Ads SDK, declared with `api` because the public ad views and models expose its
+  types (`NativeAd`, `NativeAdView`, `AdSize`).
 
 ## Used by
 
 - `:sample` and `:library:apptoolkit`.
+- [`:library:feature:faq`](../../feature/faq/README.md) and
+  [`:library:feature:support`](../../feature/support/README.md) for their native ad cards.
 
 ## Flow chart
 
@@ -122,7 +140,7 @@ without an ad, so bind every qualifier whose screen you include:
 
 | Qualifier           | Injected by                                     | Format          |
 |---------------------|-------------------------------------------------|-----------------|
-| `NO_DATA_NATIVE_AD` | `NoDataScreen`, in `:library:core:ui`           | Native advanced |
+| `NO_DATA_NATIVE_AD` | `NoDataAdContent`, shown by `NoDataScreen`      | Native advanced |
 | `HELP_NATIVE_AD`    | `FaqScreen`, in `:library:feature:faq`          | Native advanced |
 | `SUPPORT_NATIVE_AD` | `SupportScreen`, in `:library:feature:support`  | Native advanced |
 
@@ -172,8 +190,9 @@ keeps its shell banner registration and `BOTTOM_NAV_BAR_NATIVE_AD` configuration
 `enabled = false`, so the bottom-bar ad stays hidden and makes no request.
 
 This opt-in default applies to the bottom-bar component only. `NoDataScreen` keeps
-`showAd = true` by default and still requires a `NO_DATA_NATIVE_AD` binding. Its ad placement must
-remain distinct from the empty/error message and retry action.
+`showAd = true` by default and shows the `NoDataAdContent` this module binds, which requires a
+`NO_DATA_NATIVE_AD` binding. An app without this module's Koin module shows no ad there. The ad
+placement must remain distinct from the empty/error message and retry action.
 
 Native ads explicitly placed in a scrolling list or grid remain available. Keep each ad distinct
 from app content, preserve visible ad attribution and AdChoices, and avoid overlapping app
@@ -361,7 +380,7 @@ The toolkit owns *primitives*; a feature owns its *placements*. The rule:
 
 | Kind                                                    | Lives in                                | Example                          |
 |---------------------------------------------------------|-----------------------------------------|----------------------------------|
-| Loading, lifecycle, view tree, palette, disclosure       | `:library:core:ui`, `views/ads`         | `NativeAdSlot`, `NativeAdRenderer` |
+| Loading, lifecycle, view tree, palette, disclosure       | this module, `ui/views`                 | `NativeAdSlot`, `NativeAdRenderer` |
 | A shape an ad can take                                   | `NativeAdPresentation`                   | `Featured`, `Compact`, `GridRow`  |
 | A card only one screen draws                             | that feature's own `ui/views/ads`        | `FaqNativeAdCard`                 |
 | A card only the sample draws                             | the sample feature's `ui/views/ads`      | `QuickToolsNativeAdCard`          |
@@ -442,7 +461,7 @@ until an app ships with silent, empty ad slots.
 An empty ad slot is silent by design: the SDK hands the failure to a callback and the UI renders
 nothing. That is right for users and useless for debugging, because no fill, a wrong ad unit id and
 an SDK that was never initialized all look identical from the outside. The toolkit routes every ad
-failure through `AdLoadReporter`, in `:library:core:ui`, so they can be told apart:
+failure through `AdLoadReporter`, in `ui/utils`, so they can be told apart:
 
 - **Logcat**, tag `AdSlot`, carries the slot name, the ad unit and the SDK's error code on every
   failure.
@@ -532,7 +551,7 @@ asset. Your instinct was right: written in Compose, still based on Android views
 ### What this library does instead, and why
 
 The toolkit builds the view tree in Kotlin once per `NativeAdPresentation` and skips the per-asset
-`ComposeView` layer entirely. See `NativeAdRenderer` in `:library:core:ui`.
+`ComposeView` layer entirely. See `NativeAdRenderer` in `ui/views`.
 
 |                  | Google's sample                        | This toolkit                            |
 |------------------|----------------------------------------|-----------------------------------------|
@@ -594,6 +613,8 @@ so none of them need a `NativeAdView`.
   contracts.
 - `AppOpenAdController`, `OnShowAdCompleteListener`, and the replaceable `AdsSdkInitializer` test
   seam.
+- The rendering primitives and their models, `AdsConfig`, `AdsQualifiers`, `AdsSdkState`,
+  `AdLoadReporter`, `LocalAdsEnabled` and `rememberAdsEnabled`.
 
 ## Internal implementations
 
@@ -601,31 +622,71 @@ so none of them need a `NativeAdView`.
 
 ## Current risks
 
-Ad rendering is split between this integration and `:library:core:ui`, which weakens the integration
-boundary and makes the generic UI module depend conceptually on an optional SDK concern.
-
-The rendering primitives belong here, not in `:library:core:ui`. Two things pin them where they are:
-
-1. **The dependency runs the wrong way.** This module has `api(project(":library:core:ui"))`, for
-   the settings screen's contracts and components. Moving `NativeAdSlot` and friends here while two
-   composables in `:library:core:ui` still call them, `NoDataScreen` and `GroupedGrid`'s ad row,
-   makes the graph circular.
-2. **The SDK is on everyone's classpath already.** `:library:core:common` declares
-   `api(libs.google.ads.mobile.sdk)`, so every module in the library can see `NativeAd`. That is
-   what let ad code drift into the shared UI module in the first place, and moving the primitives
-   without demoting that dependency to the modules that need it only hides the problem.
-
-Untangling it means inverting both call sites so the layout takes the ad as a slot rather than an
-ad unit id. That is `NoDataScreen(adContent = { … })` instead of `showAd`, and the same for
-`GroupedGrid`. After that the primitives can move here and `:library:core:ui` can drop the SDK
-entirely. Both are
-breaking changes to published APIs, so they are worth doing in one deliberate pass rather than
-alongside a feature.
+None recorded for the rendering split. The primitives live here, `:library:core:ui` reaches the
+no-data ad only through `NoDataAdContent`, and no `:library:core:*` module declares the Mobile Ads
+SDK. `GroupedGrid` no longer carries an ad row.
 
 Placements are already where they belong: the Help and Support cards live in their features, and the
 sample's cards live in the sample.
 
 ## Migration notes
+
+### Rendering primitives moved here
+
+The ad views, models, exceptions and helpers moved from `:library:core:ui` (`core.ui.views.ads`,
+`core.ui.models.ads` and the ad files in `exceptions`, `constants`, `extensions`, `adapters` and
+`compositions`) to this module's `ui` packages. `AdsSdkState`, `DebugAdsConstants`, the ad unit
+selectors and `AdsQualifiers` moved from `:library:core:common`, and `LocalAdsEnabled` from
+`:library:core:designsystem`. Change the imports; the names, Koin qualifier values and the string
+resource name are unchanged. A module that uses them declares
+`api(project(":library:integration:ads"))`.
+
+`AppTheme` no longer provides `LocalAdsEnabled`. Its type is now `Boolean?` with a `null` default:
+leave it unset to follow the stored preference, or provide `false` in tests. `NoDataScreen` shows
+the `NoDataAdContent` bound in Koin instead of calling the ad card itself. `GroupedGrid` lost its
+unused `adUnitId` parameter and ad row, and `GroupedGridDefaults.MinItemsForAd` is gone.
+
+### Ad surfaces must fail closed and remain host-styleable
+
+Native and banner ad requests previously assumed the Mobile Ads SDK had already initialized. When
+the preference/UI path disagreed with initialization, SDK calls could throw synchronously from a
+Compose effect and kill the host process, reported as
+`IllegalStateException: MobileAds.initialize must be called before using the Google Mobile Ads SDK`
+with `NativeAdLoader.load` under `DisposableEffectImpl.onRemembered`. Preserve the current behavior:
+
+- `rememberAdsEnabled` observes the same `AdsSettingsRepository.adsEnabled` used by
+  `AppOpenAdController`, unless `LocalAdsEnabled` provides a value; it must not choose its own
+  default.
+- Ad slots take their unit id from a host-bound `AdsConfig` resolved by Koin qualifier, and the
+  bound `NoDataAdContent` injects `NO_DATA_NATIVE_AD` without a fallback: a host that has not bound
+  it crashes on the empty state rather than rendering without an ad. The host checklist is
+  [Ad unit IDs a host must provide](#ad-unit-ids-a-host-must-provide).
+- `BottomAppBarNativeAdBanner` defaults to `enabled = false`, with no rendering or ad request, and
+  reports `onAdLoaded(false)`. A host must explicitly opt in. Native ads next to navigation can
+  cause accidental clicks; review the
+  [placement warning and Google links](#placement-warning-and-explicit-opt-in)
+  before enabling this placement. The sample keeps the bottom-bar placement configured but disabled.
+- `rememberNativeAd` and `AdBanner` wait for `AdsSdkState`, retry when readiness changes, and treat
+  a synchronous SDK exception as a failed/empty ad slot rather than a fatal UI error.
+- Loaded native ads are destroyed when their unit ID changes, when ads are disabled, or when the
+  composable leaves composition.
+- `NativeAdSlot.containerColor` is a call-site override. Its default remains an unstyled Material
+  card, while exceptional toolkit screens and consumer apps may match their own surfaces without
+  changing every native ad.
+- The shared native-ad CTA view wraps its label and padding; do not restore a toolkit-wide custom
+  minimum height merely to align one screen.
+- Featured/no-data presentations retain the sponsored-label container, a clipped 16:9 media frame,
+  and an end-aligned CTA. Grid presentations keep their content centered.
+- `NativeAdPresentation.GridRow` is the one presentation whose metrics the caller supplies, because
+  it has to match the grid it is interleaved with. It keeps the disclosure chip inline with the body
+  so the row stays as short as a cell; do not restore a stacked label there. Its badge silhouette
+  comes from `rememberNativeAdBadgeShape`, and is deliberately excluded from the presentation's
+  equality: the renderer keys its view tree on the presentation, so comparing the badge by identity
+  would tear down and restart the ad request whenever a caller rebuilt the shape. The badge is
+  repainted in the palette pass instead. The ad icon is inset rather than clipped, which is what
+  lets the badge carry a silhouette no view outline could express.
+
+These are compatibility safeguards for host applications, not incidental styling details.
 
 ### Fixed:
 
@@ -658,8 +719,7 @@ consumer app. The durable safeguards are documented at the modules that own them
 - [`:library:integration:consent`](../consent/README.md) owns consent single-flight and
   host-lifecycle
   validation.
-- [`:library:core:ui`](../../core/ui/README.md) owns fail-closed ad loading and host-overridable
-  native-ad surfaces.
+- This module owns fail-closed ad loading and host-overridable native-ad surfaces.
 
 Changes to ads enablement must preserve all four boundaries; fixing only the settings repository is
 not sufficient.

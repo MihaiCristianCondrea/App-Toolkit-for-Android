@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">منتخب کریں کہ ہم آپ کی دلچسپیوں کی بنیاد پر آپ کے لیے اشتہارات کو کیسے ذاتی بناتے ہیں</string>
     <string name="error_ads_settings_storage">اسٹوریج کی خرابی.</string>
     <string name="error_ads_consent_failed">رضامندی کی معلومات لوڈ کرنے میں ناکام رہا</string>
+    <string name="sponsored_ad_label_plain">اسپانسر شدہ اشتہار</string>
 </resources>

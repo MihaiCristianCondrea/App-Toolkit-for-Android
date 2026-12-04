@@ -60,7 +60,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceS
  * change, such as a catalog that may have been updated.
  * @param icon The icon of the empty and failure content: any [IconSource], such as a drawable or
  * an animated icon. An overload takes an [ImageVector].
- * @param showAd Whether the empty and failure content show their native ad.
+ * @param showAd Whether the empty and failure content show their ad.
  * @param onLoading Replaces the loading content for this section only, such as with a skeleton of
  * its layout.
  * @param onEmpty Replaces the empty content for this section only.

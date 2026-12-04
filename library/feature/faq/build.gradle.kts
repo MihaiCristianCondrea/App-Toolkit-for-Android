@@ -68,5 +68,6 @@ dependencies {
     api(project(":library:core:network"))
     api(project(":library:core:ui"))
     api(project(":library:navigation"))
+    api(project(":library:integration:ads"))
     api(project(":library:integration:review"))
 }

@@ -35,12 +35,10 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.findActivity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalBouncyAnimationsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.orDefaultOnStorageFailure
@@ -100,15 +98,12 @@ fun AppTheme(content: @Composable () -> Unit) {
     val context: Context = LocalContext.current
     val themePreferences = rememberThemePreferencesState()
     val displayPreferences: DisplayPreferencesRepository = koinInject()
-    val adsSettings: AdsSettingsRepository = koinInject()
     val bouncyAnimationsEnabled = remember(displayPreferences) {
         displayPreferences.bouncyButtons.orDefaultOnStorageFailure(default = true)
     }.collectAsStateWithLifecycle(initialValue = true)
     val showBottomBarLabels = remember(displayPreferences) {
         displayPreferences.showBottomBarLabels.orDefaultOnStorageFailure(default = true)
     }.collectAsStateWithLifecycle(initialValue = true)
-    val adsEnabled = adsSettings.adsEnabled
-        .collectAsStateWithLifecycle()
 
     val isDarkTheme: Boolean = isAppInDarkTheme(themeMode = themePreferences.themeMode)
     val customLightScheme: ColorScheme? = AppThemeConfig.customLightScheme
@@ -148,7 +143,6 @@ fun AppTheme(content: @Composable () -> Unit) {
     CompositionLocalProvider(
         LocalBouncyAnimationsEnabled provides bouncyAnimationsEnabled.value,
         LocalShowBottomBarLabels provides showBottomBarLabels.value,
-        LocalAdsEnabled provides adsEnabled.value,
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,

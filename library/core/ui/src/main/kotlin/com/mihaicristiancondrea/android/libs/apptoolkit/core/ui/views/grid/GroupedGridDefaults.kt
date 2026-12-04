@@ -39,14 +39,6 @@ object GroupedGridDefaults {
      */
     const val Columns: Int = 2
 
-    /**
-     * Items a grid needs before it will place an ad row.
-     *
-     * A single cell is the whole group, so an ad under it would be the group's other half rather
-     * than a row inside it; from two cells up the ad reads as one more row of the same block.
-     */
-    const val MinItemsForAd: Int = 2
-
     /** Radius of the four corners at the outside of the group. */
     val OuterRadius: Dp = 20.dp
 

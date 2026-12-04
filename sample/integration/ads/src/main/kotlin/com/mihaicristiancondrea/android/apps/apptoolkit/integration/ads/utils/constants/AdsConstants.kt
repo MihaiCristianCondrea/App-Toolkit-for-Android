@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.utils.constants
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.BuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.DebugAdsConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.bannerAdUnitId as selectBannerAdUnitId
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.nativeAdUnitId as selectNativeAdUnitId
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.DebugAdsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.bannerAdUnitId as selectBannerAdUnitId
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.nativeAdUnitId as selectNativeAdUnitId
 
 object AdsConstants {
 

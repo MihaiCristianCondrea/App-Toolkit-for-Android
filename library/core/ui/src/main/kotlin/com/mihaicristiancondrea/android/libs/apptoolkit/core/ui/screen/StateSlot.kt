@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
  * @property contentPadding The padding the content keeps, usually the screen's content padding.
  * @property icon The screen's icon for its empty and failure content.
  * @property onRetry Tries again, or null when trying again does not apply to this case.
- * @property showAd Whether the content may show its native ad.
+ * @property showAd Whether the content may show its ad.
  */
 @Immutable
 data class StateSlot(

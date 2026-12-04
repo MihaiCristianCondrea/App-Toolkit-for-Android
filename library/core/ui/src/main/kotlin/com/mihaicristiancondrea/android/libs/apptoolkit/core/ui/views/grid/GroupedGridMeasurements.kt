@@ -22,14 +22,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnitType
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdCallToActionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
-import kotlin.math.roundToInt
 
 /**
  * The five size classes a [GroupedGrid] cell can be drawn at.
@@ -122,46 +116,3 @@ internal fun GroupedGridMeasurements.subtitleTextStyle(): TextStyle = when (this
     GroupedGridMeasurements.Large -> MaterialTheme.typography.bodyMedium
     GroupedGridMeasurements.ExtraLarge -> MaterialTheme.typography.bodyMedium
 }
-
-/**
- * The ad row that belongs in a grid drawn at this size class.
- *
- * The row is measured against the cells rather than against the other ad surfaces: same badge size,
- * same icon inset, same padding and gap, so a sponsored row lines up with the rows above and below
- * it instead of announcing itself by being bigger. Its colours and text come from
- * [nativeAdStyle].
- */
-internal fun GroupedGridMeasurements.nativeAdPresentation(): NativeAdPresentation.GridRow =
-    NativeAdPresentation.GridRow(
-        iconSizeDp = iconContainerSize.value.roundToInt(),
-        iconInsetDp = ((iconContainerSize - iconSize) / 2f).value.roundToInt(),
-        contentPaddingDp = contentPadding.calculateTopPadding().value.roundToInt(),
-        iconSpacingDp = iconSpacing.value.roundToInt(),
-    )
-
-/**
- * How the ad row is finished so it reads as one of the cells.
- *
- * The badge takes the grid's silhouette and its icon colour rather than the neutral surface an ad
- * gets on its own, the headline takes the cells' title size, and the call to action is a text
- * button, because a filled pill inside a block of quiet rows is the loudest thing on the screen.
- */
-internal fun GroupedGridMeasurements.nativeAdStyle(
-    titleTextStyle: TextStyle,
-    colors: GroupedGridColors,
-    badgeShape: NativeAdBadgeShape?,
-): NativeAdStyle = NativeAdStyle(
-    badgeShape = badgeShape,
-    badgeCornerRadiusDp = (iconContainerSize / AD_BADGE_RADIUS_DIVISOR).value.roundToInt(),
-    badgeColor = colors.iconContainerColor,
-    headlineTextSizeSp = titleTextStyle.fontSize
-        .takeIf { it.type == TextUnitType.Sp }
-        ?.value
-        ?: DEFAULT_AD_HEADLINE_TEXT_SIZE_SP,
-    headlineColor = colors.contentColor,
-    bodyColor = colors.subtitleColor,
-    callToAction = NativeAdCallToActionStyle.Text,
-)
-
-private const val AD_BADGE_RADIUS_DIVISOR: Float = 4f
-private const val DEFAULT_AD_HEADLINE_TEXT_SIZE_SP: Float = 16f

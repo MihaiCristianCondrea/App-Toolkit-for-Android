@@ -52,7 +52,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 /**
- * Groups app-detail actions in an ad-free [GroupedGrid].
+ * Groups app-detail actions in a [GroupedGrid].
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

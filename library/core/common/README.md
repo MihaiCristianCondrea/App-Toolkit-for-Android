@@ -160,6 +160,14 @@ Hosts may opt out by overriding `installsConsentSdkCrashGuard` with `false`. Do 
 guard predicate, and do not remove the guard until the affected UMP artifact behavior is verified as
 fixed. `AdMobAppIdDataSourceTest` and `ConsentSdkCrashGuardTest` protect these contracts.
 
+### Ads helpers moved to `:library:integration:ads`
+
+`utils.ads.AdsSdkState`, `utils.constants.ads.DebugAdsConstants`, the `bannerAdUnitId` and
+`nativeAdUnitId` selectors, and `AdsQualifiers` moved to `:library:integration:ads`. This module no
+longer declares the Mobile Ads SDK; a module that compiles against SDK types depends on
+`:library:integration:ads` or declares the SDK itself. `AdsSettingsRepository` and the AdMob
+application ID contracts stay here.
+
 ## Data API migration
 
 `BuildInfoProvider` is replaced by `data.repositories.BuildInfoRepository`; its properties still

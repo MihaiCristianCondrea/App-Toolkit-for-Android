@@ -130,7 +130,7 @@ fun Modifier.animateVisibility(
  * popup, which draw in windows of their own), or it or an item around it already enters.
  */
 @Composable
-internal fun Modifier.componentEntrance(): Modifier {
+fun Modifier.componentEntrance(): Modifier {
     val entrance: ScreenEntrance = LocalScreenEntrance.current ?: return this
     if (LocalInsideEntrance.current) return this
     if (LocalView.current !== entrance.view) return this

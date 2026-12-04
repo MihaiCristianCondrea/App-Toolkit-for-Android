@@ -10,7 +10,7 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 - `AppTheme`, theme configuration, typography, shared dp dimension levels (`DimensionConstants`),
   spacing scale (`Spacing`, `MaterialTheme.spacing`), size scale (`Size`, `MaterialTheme.size`),
   elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette selection under `ui.styles`,
-  with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`, `LocalAdsEnabled`,
+  with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`,
   `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in `ui.compositions`.
 - Static, seasonal, monochrome, rose, and Material You color definitions.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
@@ -56,7 +56,7 @@ flowchart TD
     Palette --> Scheme
     Root --> Scheme
     Root --> Typography[Toolkit typography]
-    Root --> Locals[Global bounce / labels / ad-slot CompositionLocals]
+    Root --> Locals[Global bounce / labels CompositionLocals]
     Scheme --> Content[Themed Compose content]
     Typography --> Content
     Locals --> Content
@@ -346,8 +346,8 @@ playback; it remains local presentation state in `core:designsystem`.
 
 ## Internal implementations
 
-- `AppTheme` observes global bounce-animation, bottom-bar-label, and ad-slot preferences once at the
-  root and provides them to reusable UI without per-component DataStore collectors.
+- `AppTheme` observes global bounce-animation and bottom-bar-label preferences once at the root and
+  provides them to reusable UI without per-component DataStore collectors.
 - Compose collection of `themePreferencesState()` at the design-system boundary.
 - `LocalBouncyAnimationsEnabled` (`ui.compositions`), the design-system-owned UI contract used by
   interactive core UI components without introducing a dependency cycle back from the design system

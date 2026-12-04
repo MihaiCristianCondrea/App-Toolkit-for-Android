@@ -230,9 +230,8 @@ the predictive back gesture from either edge. They run with the unit tests.
 ./gradlew :library:shell:recordRoborazziDebug   # rewrites the reference images after an intended change
 ```
 
-The tests are JUnit 4, so this module, and only this one, adds the JUnit vintage engine beside
-JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme` reads, over
-`FakePreferencesDataStore`.
+The tests are JUnit 4, so this module adds the JUnit vintage engine beside JUnit 5. They start
+Koin with the theme and display repositories `AppTheme` reads, over `FakePreferencesDataStore`.
 
 ## Architectural decisions
 

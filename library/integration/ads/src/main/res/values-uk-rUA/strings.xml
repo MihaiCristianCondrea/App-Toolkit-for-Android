@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Виберіть, як персоналізувати рекламу відповідно до ваших інтересів</string>
     <string name="error_ads_settings_storage">Помилка сховища.</string>
     <string name="error_ads_consent_failed">Не вдалося завантажити інформацію про згоду</string>
+    <string name="sponsored_ad_label_plain">Спонсорована реклама</string>
 </resources>

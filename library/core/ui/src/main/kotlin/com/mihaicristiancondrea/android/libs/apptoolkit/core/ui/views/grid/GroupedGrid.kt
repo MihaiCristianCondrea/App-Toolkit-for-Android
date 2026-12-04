@@ -37,33 +37,23 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.rememberNativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdSlot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
 import kotlinx.collections.immutable.ImmutableList
 
@@ -86,17 +76,9 @@ import kotlinx.collections.immutable.ImmutableList
  * - [columns] sets how many cells share a row. A last row that is short shares its width between
  *   the cells it does have, so a lone leftover item spans the row.
  *
- * Passing an [adUnitId] adds one native ad row spanning the full width, in the middle of the block,
- * from [GroupedGridDefaults.MinItemsForAd] items up. The ad is part of the group: it is cut with the
- * same radii, and takes the same badge, padding and headline size as the cells, so it reads as one
- * more row rather than as something dropped between them. A grid of one cell never shows one, and
- * neither does a grid whose ad fails to load, where the cells round off exactly as they would have
- * without it. Placement policy stays with the host, which decides whether to pass a unit id at all.
- *
  * @param items Cells to render, in order. An empty list renders nothing.
  * @param bounceOnClick `true` scales a cell down while it is held. Off by default: a grid is read as
  * one block, and a cell that shrinks on its own breaks the block apart.
- * @param adUnitId AdMob native ad unit for the ad row. `null` or blank renders no ad row.
  */
 @Composable
 fun GroupedGrid(
@@ -110,59 +92,28 @@ fun GroupedGrid(
     iconShape: Shape = GroupedGridDefaults.IconShape,
     colors: GroupedGridColors = GroupedGridDefaults.colors(),
     bounceOnClick: Boolean = false,
-    adUnitId: String? = null,
 ) {
     if (items.isEmpty()) return
 
-    val carriesAd: Boolean = !adUnitId.isNullOrBlank() &&
-            items.size >= GroupedGridDefaults.MinItemsForAd
-    var adLoaded: Boolean by remember(adUnitId) { mutableStateOf(value = false) }
-    // No ad can load in a preview or the layout inspector, where the slot draws a placeholder
-    // instead. Treating that as a loaded ad keeps the previewed group cut the way a real one is.
-    val adOnScreen: Boolean = adLoaded || LocalInspectionMode.current
-
-    val adRow: GroupedGridAdRow = when {
-        !carriesAd -> GroupedGridAdRow.None
-        adOnScreen -> GroupedGridAdRow.Visible
-        else -> GroupedGridAdRow.Collapsed
+    val rows: ImmutableList<GroupedGridRow> = remember(items.size, columns) {
+        groupedGridRows(itemCount = items.size, columns = columns)
     }
-    val rows: ImmutableList<GroupedGridRow> = remember(items.size, columns, adRow) {
-        groupedGridRows(itemCount = items.size, columns = columns, adRow = adRow)
-    }
-    val adPresentation: NativeAdPresentation.GridRow =
-        remember(measurements) { measurements.nativeAdPresentation() }
-    // The ad badge is filled with the same silhouette the cells cut theirs from, flattened to a
-    // path because the ad's icon lives in a real `NativeAdView` rather than in Compose.
-    val adStyle: NativeAdStyle = measurements.nativeAdStyle(
-        titleTextStyle = measurements.titleTextStyle(),
-        colors = colors,
-        badgeShape = rememberNativeAdBadgeShape(
-            shape = iconShape,
-            size = measurements.iconContainerSize,
-        ),
-    )
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .animateContentSize(),
     ) {
-        var precededByVisibleRow = false
-
-        rows.forEach { row ->
-            // Keyed so the ad slot keeps its identity, and its in-flight request, while the rows
-            // around it are re-cut. Composed positionally it would be torn down and restarted the
-            // moment an ad arrived and the plan grew a row, which never settles.
+        rows.forEachIndexed { rowIndex, row ->
             key(row.key) {
-                if (!row.collapsed && precededByVisibleRow) {
+                if (rowIndex > 0) {
                     Spacer(modifier = Modifier.height(height = itemSpacing))
                 }
 
-                val hasAdCell: Boolean = row.cells.any { cell -> cell.isAd }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(if (hasAdCell) Modifier else Modifier.height(IntrinsicSize.Min)),
+                        .height(IntrinsicSize.Min),
                     horizontalArrangement = Arrangement.spacedBy(space = itemSpacing),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -172,31 +123,17 @@ fun GroupedGrid(
                             innerRadius = innerRadius,
                         )
 
-                        if (cell.isAd) {
-                            GroupedGridAdCell(
-                                adUnitId = adUnitId.orEmpty(),
-                                shape = shape,
-                                visible = !row.collapsed,
-                                presentation = adPresentation,
-                                adStyle = adStyle,
-                                colors = colors,
-                                onAdLoaded = { adLoaded = it },
-                            )
-                        } else {
-                            GroupedGridCard(
-                                item = items[cell.itemIndex],
-                                shape = shape,
-                                measurements = measurements,
-                                iconShape = iconShape,
-                                colors = colors,
-                                bounceOnClick = bounceOnClick,
-                            )
-                        }
+                        GroupedGridCard(
+                            item = items[cell.itemIndex],
+                            shape = shape,
+                            measurements = measurements,
+                            iconShape = iconShape,
+                            colors = colors,
+                            bounceOnClick = bounceOnClick,
+                        )
                     }
                 }
             }
-
-            precededByVisibleRow = precededByVisibleRow || !row.collapsed
         }
     }
 }
@@ -287,38 +224,5 @@ private fun RowScope.GroupedGridCard(
                 }
             }
         }
-    }
-}
-
-/**
- * The group's ad row.
- *
- * The slot is composed whether or not an ad is on screen, because that is what lets it load one;
- * until it has, it renders nothing and the transparent surface around it collapses to no height.
- */
-@Composable
-private fun RowScope.GroupedGridAdCell(
-    adUnitId: String,
-    shape: Shape,
-    visible: Boolean,
-    presentation: NativeAdPresentation.GridRow,
-    adStyle: NativeAdStyle,
-    colors: GroupedGridColors,
-    onAdLoaded: (Boolean) -> Unit,
-) {
-    Surface(
-        modifier = Modifier.weight(weight = 1f),
-        shape = shape,
-        color = if (visible) colors.containerColor else Color.Transparent,
-        contentColor = colors.contentColor,
-    ) {
-        NativeAdSlot(
-            adUnitId = adUnitId,
-            presentation = presentation,
-            modifier = Modifier.fillMaxWidth(),
-            showContainer = false,
-            style = adStyle,
-            onAdLoaded = onAdLoaded,
-        )
     }
 }

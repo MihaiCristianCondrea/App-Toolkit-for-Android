@@ -18,13 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GROUPED_GRID_AD_INDEX
 
 /** One cell of a planned row: the item it draws, and how its corners are cut. */
 @Immutable
 internal data class GroupedGridCell(
     val itemIndex: Int,
     val corners: GroupedGridCorners,
-) {
-    val isAd: Boolean get() = itemIndex == GROUPED_GRID_AD_INDEX
-}
+)

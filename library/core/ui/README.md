@@ -23,8 +23,7 @@ page frame, state handling, analytics hooks, and shared components.
   `rememberTelemetry`), `LocalContentPadding`, `LocalPageSnackbarHostState`,
   `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`, `LocalTopBarTint`, `LocalHideTopBarOnScroll`,
   `LocalFabHost`, `LocalScreenStates`, `LocalScreenEntrance`, `LocalScreenOpening`,
-  `LocalEntranceCue`, `LocalEntranceReplay`, `LocalEntranceStyle`, `LocalInsideEntrance`,
-  `LocalNativeAdLoaderClient`, and `LocalNativeAdViewFactory`.
+  `LocalEntranceCue`, `LocalEntranceReplay`, `LocalEntranceStyle`, and `LocalInsideEntrance`.
 - The shell's page frame, in `views/shell`: `PageScaffold`, `ShellTopAppBar` and
   `rememberTopBarScrollBehavior`, the app bar's search field, `contentPadding`, `ContentWidthBox`,
   the pane placeholders, and `rememberPageSnackbarHostState`. See [Page frame](#page-frame).
@@ -33,7 +32,8 @@ page frame, state handling, analytics hooks, and shared components.
   live here, not in the settings feature, so the features that describe settings (permissions, the
   app's provider) need no dependency on that feature.
 - Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
-  Koin and another resolves it, so neither depends on the other.
+  Koin and another resolves it, so neither depends on the other. `NoDataAdContent` (in `providers`)
+  works the same way for the ad in `NoDataScreen`: `:library:integration:ads` binds it.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
   `ScaffoldFabs` with `FabHost` (and `LocalFabHost` in `compositions`) let a screen put its own
@@ -48,7 +48,7 @@ page frame, state handling, analytics hooks, and shared components.
   their dialogs keep an icon on top through `dialogIcon`.
 - `CelebrationConfetti` (`views/effects`), the shared particle overlay for About and onboarding.
   Each feature controls when it mounts and removes the overlay.
-- Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, ads slots, effects, and
+- Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, effects, and
   adaptive-window helpers.
 - `MainTopAppBar`, the host main-screen app bar, its optional centre-aligned title, and its
   host-supplied Support overflow action.
@@ -56,7 +56,7 @@ page frame, state handling, analytics hooks, and shared components.
   the filter toggle that sits inside that field.
 - `GeneralTextField` and the Markdown authoring behind it: the length-preserving highlighter, the
   formatting bar, and the source edits it applies.
-- Render models such as `AppVersionInfo` and `AdsConfig`.
+- Render models such as `AppVersionInfo`.
 - The shared theme-mode preview composables used by both the onboarding and settings theme UI.
 - The single adaptive `GeneralButton` and FAB icon slots accept `IconSource`, including bundled Lottie icons.
   FAB ImageVector/custom-content overloads remain compatible; rendering and playback are delegated
@@ -73,8 +73,8 @@ page frame, state handling, analytics hooks, and shared components.
 
 - [`:library:core:common`](../common/README.md) for common models, Firebase contracts, and platform
   helpers.
-- No DataStore dependency: reusable modifiers and ad slots consume design-system-provided values
-  rather than DataStore. Modules that need `:library:core:datastore` declare it themselves.
+- No DataStore dependency: reusable modifiers consume design-system-provided values rather than
+  DataStore. Modules that need `:library:core:datastore` declare it themselves.
 - [`:library:core:designsystem`](../designsystem/README.md) for theme primitives and the
   `IconSource` slot the buttons render.
 - [`:library:navigation`](../../navigation/README.md) for the navigator, the page key and pane
@@ -84,7 +84,7 @@ page frame, state handling, analytics hooks, and shared components.
 
 - `:sample` and `:library:apptoolkit`.
 - Every `:library:feature` module.
-- `:library:integration:ads` for its settings screen and ad presentation.
+- `:library:integration:ads` for its settings screen and ad views, and to bind `NoDataAdContent`.
 
 ## Flow chart
 
@@ -99,15 +99,15 @@ flowchart TD
     Handler --> Loading[Loading / empty / failed / ready]
     Loading --> Screen
     Messages --> Host[MessageHost: snackbars in order]
-    Theme[AppTheme CompositionLocals] --> Components[Reusable components and ad slots]
+    Theme[AppTheme CompositionLocals] --> Components[Reusable components]
     Components --> Screen
     Frame[PageScaffold page frame] --> Screen
 ```
 
 ## Architectural decisions
 
-- Ad slots keep no-fill and network failures in Logcat and telemetry breadcrumbs without recording
-  nonfatal exceptions. Other SDK failures and requests that cannot start remain nonfatal reports.
+- This module has no ads dependency. `NoDataScreen` resolves `NoDataAdContent` with
+  `getKoin().getOrNull()` when `showAd` is true and shows no ad when nothing is bound.
 - `ScreenViewModel` owns unidirectional event-to-state processing; feature composables render data
   and forward user intent rather than reaching repositories.
 - A screen's state is the feature's own type. The Toolkit puts the status on each piece of content
@@ -174,20 +174,15 @@ flowchart TD
   See [Settings search](../../feature/settings/README.md#settings-search).
 - `IssueReporterSheet`, a `fun interface` whose `Show(onDismissRequest)` draws the issue reporter.
   Resolve it with `getKoin().getOrNull()`: it is absent when the issue reporter is not installed.
+- `NoDataAdContent`, a `fun interface` whose `Content(modifier)` draws the ad of `NoDataScreen`.
+  `adsIntegrationModule` binds it to a native ad card; without that binding the screen shows no ad.
 - `AnimatedIconButtonDirection` slides, fades and scales in and out from its edge, and crossfades
   its glyph and button treatment (`style`, `containerColor`, `contentColor`) when they change, so
   one button can turn from a text menu button into an expressive tonal back button.
 - `GroupedGrid` is the grouped category/action block: `GroupedGridItem` cells, `GroupedGridDefaults`
   for radii, spacing, colors and the badge shape, and `GroupedGridMeasurements` for the size class.
-  The corner and ad-placement rules are `groupedGridRows`, which is unit tested; the composable
-  renders the plan it returns. Its ad row goes through `NativeAdSlot` like every other ad surface,
-  so a host that passes no `adUnitId` pulls in no ad behaviour at all. The size class also chooses
-  the ad's `NativeAdPresentation.GridRow` metrics, so the sponsored row matches the cells rather
-  than the other ad surfaces.
-- `NativeAdCache` and `rememberNativeAdCache` keep native ads alive while their slots scroll in
-  and out of a lazy layout. `NativeAdSlot`, `rememberNativeAd`, and `rememberNativeAdState` take a
-  `cache` and a `cacheKey`; without both they keep the uncached behaviour of destroying the ad on
-  disposal. See [Ads inside a lazy list or grid](../../integration/ads/README.md#ads-inside-a-lazy-list-or-grid).
+  The corner rules are `groupedGridRows`, which is unit tested; the composable renders the plan it
+  returns.
 - `Modifier.animateVisibility` brings an element in as its screen is shown, in a cascade. Inside a
   `ScreenHost` the screen owns the cascade: elements wait until the screen settles, then arrive one
   after another from the top of what is shown, each `staggerDelay` (50 ms) after the one before. An
@@ -589,62 +584,22 @@ UI dependency.
 
 ## Internal implementations
 
-- Component rendering, animation, native-ad hosting, snackbar orchestration, and default
-  state-handler behavior.
+- Component rendering, animation, snackbar orchestration, and default state-handler behavior.
 
 ## Current risks
 
 Feature-specific theme, onboarding-preview, and display-dialog code lives in this generic core
-module. The native-ad UI also exposes an advertising concern from the shared UI foundation.
+module.
 
-`views/ads` holds only view primitives now: the slot, the renderer, the view factories, and the two
-generic containers a host can place anywhere. Ad presentation/style/palette/state models live in
-`models/ads`, and ad slot exceptions live in `exceptions`. Single-screen cards moved to the features
-that draw them, and the sample's to the sample. Do not add a one-screen wrapper back here: write it
-next to its screen, or add a `NativeAdPresentation` if the shape itself is new. The primitives
-themselves belong in `:library:integration:ads`; the reason they have not moved is recorded in
-[that module's README](../../integration/ads/README.md#current-risks).
+Ad rendering moved to [`:library:integration:ads`](../../integration/ads/README.md). Do not add ad
+code back here: a screen in this module that needs an ad takes it through a contract such as
+`NoDataAdContent`.
 
 ## Migration notes
 
-### Ad surfaces must fail closed and remain host-styleable
+### Ad code moved to `:library:integration:ads`
 
-Native and banner ad requests previously assumed the Mobile Ads SDK had already initialized. When
-the preference/UI path disagreed with initialization, SDK calls could throw synchronously from a
-Compose effect and kill the host process, reported as
-`IllegalStateException: MobileAds.initialize must be called before using the Google Mobile Ads SDK`
-with `NativeAdLoader.load` under `DisposableEffectImpl.onRemembered`. Preserve the current behavior:
-
-- `rememberAdsEnabled` observes the same `AdsSettingsRepository.adsEnabled` used by
-  `AppOpenAdController`; it must not choose its own default.
-- Ad slots take their unit id from a host-bound `AdsConfig` resolved by Koin qualifier, and
-  `NoDataScreen` injects `NO_DATA_NATIVE_AD` without a fallback, a host that has not bound it
-  crashes on the empty state rather than rendering without an ad. The host checklist lives in
-  [`:library:integration:ads`](../../integration/ads/README.md).
-- `BottomAppBarNativeAdBanner` defaults to `enabled = false`, with no rendering or ad request, and
-  reports `onAdLoaded(false)`. A host must explicitly opt in. Native ads next to navigation can
-  cause accidental clicks; review the
-  [placement warning and Google links](../../integration/ads/README.md#placement-warning-and-explicit-opt-in)
-  before enabling this placement. The sample keeps the bottom-bar placement configured but disabled.
-- `rememberNativeAd` and `AdBanner` wait for `AdsSdkState`, retry when readiness changes, and treat
-  a
-  synchronous SDK exception as a failed/empty ad slot rather than a fatal UI error.
-- Loaded native ads are destroyed when their unit ID changes, when ads are disabled, or when the
-  composable leaves composition.
-- `NativeAdSlot.containerColor` is a call-site override. Its default remains an unstyled Material
-  card, while exceptional toolkit screens and consumer apps may match their own surfaces without
-  changing every native ad.
-- The shared native-ad CTA view wraps its label and padding; do not restore a toolkit-wide custom
-  minimum height merely to align one screen.
-- Featured/no-data presentations retain the sponsored-label container, a clipped 16:9 media frame,
-  and an end-aligned CTA. Grid presentations keep their content centered.
-- `NativeAdPresentation.GridRow` is the one presentation whose metrics the caller supplies, because
-  it has to match the grid it is interleaved with. It keeps the disclosure chip inline with the body
-  so the row stays as short as a cell; do not restore a stacked label there. Its badge silhouette
-  comes from `rememberNativeAdBadgeShape`, and is deliberately excluded from the presentation's
-  equality: the renderer keys its view tree on the presentation, so comparing the badge by identity
-  would tear down and restart the ad request whenever a caller rebuilt the shape. The badge is
-  repainted in the palette pass instead. The ad icon is inset rather than clipped, which is what
-  lets the badge carry a silhouette no view outline could express.
-
-These are compatibility safeguards for host applications, not incidental styling details.
+The ad views, models, exceptions and helpers left this module, and `NoDataScreen` shows its ad
+through `NoDataAdContent`. `GroupedGrid` lost its unused `adUnitId` parameter and its ad row. The
+ad surface safeguards are recorded in
+[`:library:integration:ads`](../../integration/ads/README.md#ad-surfaces-must-fail-closed-and-remain-host-styleable).

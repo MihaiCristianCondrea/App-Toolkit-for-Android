@@ -41,25 +41,22 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NoDataNativeAdCard
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
-import org.koin.compose.koinInject
-import org.koin.core.qualifier.named
+import org.koin.compose.getKoin
 
 /**
  * Displays a placeholder screen when no data is available.
  *
  * A progress indicator with an optional [icon] is shown in the center of the
- * screen. A retry button and native ad card can be toggled through [showRetry] and
- * [showAd] respectively. When [isError] is true error colors are used.
+ * screen. A retry button and an ad can be toggled through [showRetry] and [showAd]
+ * respectively. When [isError] is true error colors are used.
  *
  * @param text Label for the retry action button.
  * @param textMessage Message describing the empty state.
@@ -67,7 +64,7 @@ import org.koin.core.qualifier.named
  * or an animated icon. An overload takes an [ImageVector].
  * @param showRetry Whether to display the retry button.
  * @param onRetry Callback invoked when the retry button is pressed.
- * @param showAd Whether a [NoDataNativeAdCard] should be displayed.
+ * @param showAd Whether to display the bound [NoDataAdContent]. Without a binding no ad shows.
  * @param isError Shows the indicator with error styling when true.
  * @param message The message as text, for one that is not a string resource, such as a
  * `Loadable.Failed` message. Shown instead of [textMessage] when given.
@@ -128,10 +125,9 @@ fun NoDataScreen(
 
         LargeVerticalSpacer()
 
-        // Only an ad that shows needs the ads configuration, so without one this renders without Koin.
+        // Only an ad that shows looks up its content, so without one this renders without Koin.
         if (showAd) {
-            NoDataNativeAdCard(
-                adUnitId = koinInject<AdsConfig>(qualifier = named(name = AdsQualifiers.NO_DATA_NATIVE_AD)).bannerAdUnitId,
+            getKoin().getOrNull<NoDataAdContent>()?.Content(
                 modifier = Modifier
                     .padding(all = MaterialTheme.spacing.medium),
             )

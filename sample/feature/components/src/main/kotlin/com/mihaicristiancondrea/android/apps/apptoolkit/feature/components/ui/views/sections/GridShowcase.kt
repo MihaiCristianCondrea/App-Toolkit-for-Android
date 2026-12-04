@@ -52,9 +52,6 @@ import kotlinx.collections.immutable.toImmutableList
 /**
  * Demonstrates `GroupedGrid`: the grouped corners, the per-cell `MaterialShapes` badges, the size
  * classes, and the single-line variant.
- *
- * No ad unit is passed, so the showcase never asks for the grid's sponsored row. That row is shown
- * where it belongs, in the app-details quick actions.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

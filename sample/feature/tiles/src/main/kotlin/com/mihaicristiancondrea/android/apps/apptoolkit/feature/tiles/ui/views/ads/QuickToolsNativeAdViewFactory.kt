@@ -26,22 +26,22 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.core.content.ContextCompat
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.NativeAdFontWeights
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.useAppFont
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withTopMargin
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.DefaultNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdViewHolder
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.advertiserView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.bodyView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.callToActionView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.headlineView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.iconFrameView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.nativeAdRoot
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.roundedDrawable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.sponsoredLabelView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.withTopMargin
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.DefaultNativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewHolder
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.advertiserView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.bodyView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.callToActionView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.headlineView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.iconFrameView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeAdRoot
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.roundedDrawable
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.sponsoredLabelView
 
 /**
  * The Quick Tools ad as the marketing kit draws it (`.qt-ad` in marketing/ui/src/kit/kit.css): a

@@ -17,8 +17,6 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compos
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalBouncyAnimationsEnabledKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalShowBottomBarLabelsKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalShowBottomBarLabelsKt$**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalAdsEnabledKt;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalAdsEnabledKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/views/modifiers/BounceClickKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/views/modifiers/BounceClickKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/views/modifiers/ComposableSingletons$BounceClickKt**;->**(**)**

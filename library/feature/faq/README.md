@@ -39,7 +39,9 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 ## Depends on
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:network` and `:library:core:ui`
-  for shared configuration, ads preferences, networking and presentation.
+  for shared configuration, preferences, networking and presentation.
+- [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig`,
+  `AdsQualifiers` and `rememberAdsEnabled`, which `FaqNativeAdCard` and `FaqScreen` use.
 - [`:library:navigation`](../../navigation/README.md) for the destination keys and shell graph.
 - [`:library:integration:review`](../../integration/review/README.md) for the in-app review request.
 

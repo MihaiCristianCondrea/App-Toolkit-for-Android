@@ -27,7 +27,7 @@ integration modules.
 
 ```mermaid
 flowchart TD
-    Parent[":library:integration implicit parent"] --> Ads["ads: Mobile Ads lifecycle"]
+    Parent[":library:integration implicit parent"] --> Ads["ads: Mobile Ads lifecycle and ad views"]
     Parent --> Billing["billing: Play Billing client"]
     Parent --> Consent["consent: UMP orchestration"]
     Parent --> Firebase["firebase: analytics / crash / messaging"]
