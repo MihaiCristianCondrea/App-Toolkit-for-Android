@@ -62,7 +62,6 @@ banned names below.
 | `data/remote/`            | remote data sources: Ktor, Retrofit, SDK clients                         |
 | `data/remote/models/`     | DTOs and wire representations                                            |
 | `data/remote/mappers/`    | DTO to application model                                                 |
-| `data/converters/`        | source-independent encoding and decoding converters                      |
 | `data/local/converters/`  | Room type converters and storage encodings                               |
 | `data/remote/converters/` | wire/API encoding and decoding when not a model mapper                   |
 | `data/reducers/`          | pure data-owned state transitions                                        |
@@ -76,7 +75,6 @@ banned names below.
 | `domain/usecases/`        | use cases                                                                |
 | `domain/models/`          | models only a use case produces, next to that use case                   |
 | `domain/mappers/`         | domain to domain mappings                                                |
-| `domain/parsers/`         | domain-owned input parsing shared by use cases                           |
 | `domain/reducers/`        | business-state transitions, when a domain layer already exists           |
 | `domain/transformers/`    | domain-owned derivations for use cases                                   |
 | `domain/validators/`      | business-rule validation for use cases                                   |
@@ -159,7 +157,7 @@ Classify by responsibility first and Kotlin syntax second.
 | Transformer         | owning layer's `transformers/`                                   | separate any transformation responsibility; size is irrelevant                                                                                                                             |
 | Validator           | owning layer's `validators/`                                     | distinguish UI input checks from business and storage rules                                                                                                                                |
 | Formatter           | `ui/formatters/` for display text                                | data/domain only when the text is their own contract                                                                                                                                       |
-| Converter           | `data/converters/`, `data/local/converters/` or `data/remote/converters/` | encoding/decoding, not DTO-to-model mapping |
+| Converter           | `data/local/converters/` or `data/remote/converters/`            | persistence/API encoding, not DTO-to-model mapping                                                                                                                                         |
 | Adapter             | owning layer's `adapters/`                                       | bridges genuinely incompatible APIs or contracts                                                                                                                                           |
 | Layer extension     | owning layer's `extensions/`                                     | separate every extension that owns this responsibility                                                                                                                                     |
 | Layer constant      | owning layer's `constants/`                                      | shared layer-owned constants by concern                                                                                                                                                    |
@@ -219,11 +217,11 @@ function, class, or Flow operator. Use only the category that clarifies actual o
 | Reducer               | Calculates next state from current state and an action, without side effects | `reduce(state, action)`                          | `ui/reducers/` for UI state; data/domain equivalent only if it owns the state                                           |
 | Mapper                | Maps one model across a representation boundary                              | `ArticleDto.toArticle()`                         | the boundary's `mappers/` (see above)                                                                                   |
 | Extension             | Adds useful operations to a type; placement follows the operation's meaning  | `Context.isDarkMode()`                           | `ui/extensions/` if UI-only, otherwise owning layer's `extensions/`                                                     |
-| Parser                | Reads encoded content into a structured form                                 | `MarkdownReleaseParser.parse(markdown)`          | `ui/parsers/` when the result is presentation-owned; `domain/parsers/` when shared with use cases; otherwise the data source owns the format |
+| Parser                | Reads encoded content into a structured form                                 | `MarkdownReleaseParser.parse(markdown)`          | `ui/parsers/` when the result is presentation-owned; otherwise the data source owns the format                          |
 | Transformer           | Derives or combines information into a representation or stream              | combining `Flow<Article>` streams for a UI model | owning layer's `transformers/`                                                                                          |
 | Validator             | Checks rules and returns an outcome/violation                                | `EmailValidator.validate(input)`                 | `ui/validators/` for form feedback; `domain/validators/` for business rules; `data/validators/` for storage constraints |
 | Formatter             | Produces display-ready text                                                  | `date.formatForDisplay()`                        | `ui/formatters/` for user-visible formatting                                                                            |
-| Converter             | Encodes/decodes data, storage or wire representations                        | Room `@TypeConverter`, `Base64TokenConverter`    | `data/converters/` for source-independent encodings; `data/local/converters/` for storage; `data/remote/converters/` for wire formats |
+| Converter             | Encodes/decodes storage or wire representations                              | Room `@TypeConverter`                            | `data/local/converters/`; `data/remote/converters/` for wire formats                                                    |
 | Adapter               | Bridges incompatible APIs or interfaces                                      | `LegacyApiAdapter`                               | `data/adapters/` for data integrations; another layer only if it owns the bridge                                        |
 | Use case / interactor | Encapsulates a meaningful, reusable business operation                       | `GetArticlesUseCase`                             | `domain/usecases/` only when the optional domain layer is warranted                                                     |
 
@@ -235,6 +233,12 @@ function, class, or Flow operator. Use only the category that clarifies actual o
 - **Transformers:** classify the operation by responsibility, not syntax. Place a named transformation with its own contract in `transformers/`. Keep a local Flow
   composition with its caller when it only assembles that operation's inputs. A DTO-to-model mapping inside a Flow still belongs
   to `mappers/`. Do not mix transformation and reduction responsibilities in one file.
+  Normalizing or decoding a value for the layer's own use, such as localized number input before
+  `toBigDecimalOrNull()` or a Base64 host token, is a transformation in that layer's
+  `transformers/`. It is not a reason for a new `parsers/` or `converters/` package: `ui/parsers/`
+  reads encoded presentation content into structures, and converters stay storage or wire
+  encodings under `data/local/converters/` or `data/remote/converters/`. Do not add a package
+  whenever a declaration could technically fit a new category; extend the established one.
 - **Validators:** input formatting and presentation checks live in UI. Shared business invariants
   must not depend on UI; if they justify a use case, its domain rules can live in that domain
   layer. Data format, schema and persistence checks belong in data.
@@ -309,7 +313,6 @@ feature/
 ├── data/
 │   ├── constants/
 │   ├── contracts/
-│   ├── converters/
 │   ├── exceptions/
 │   ├── local/
 │   ├── remote/
@@ -321,7 +324,6 @@ feature/
 │   └── extensions/
 ├── domain/
 │   ├── models/
-│   ├── parsers/
 │   └── usecases/
 ├── di/
 │   └── XModule.kt
