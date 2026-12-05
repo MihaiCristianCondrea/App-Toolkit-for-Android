@@ -17,14 +17,12 @@ Wraps Google Play Billing behind a reusable repository and Koin module.
 ## Does not own
 
 - Donation product IDs or support-screen behavior, owned by `:library:feature:support`.
-- Narrow teardown contract `BillingCore`, owned by `:library:core:common`.
+- Billing client teardown policy beyond the Koin graph's `onClose`.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for `BillingCore`, `DispatcherProvider`,
-  and `DiagnosticsReporter`.
-  `BillingRepository` extends `BillingCore`, so the core manager can close billing without seeing
-  the purchase surface.
+- [`:library:core:common`](../../core/common/README.md) for `DispatcherProvider` and
+  `DiagnosticsReporter`.
 
 ## Used by
 
@@ -86,9 +84,9 @@ flowchart TD
   `oneTimePurchaseOfferDetailsList`, which Play Billing 8 added, and falls back to the deprecated
   single `oneTimePurchaseOfferDetails`. The in-app launch and the support screen's price and
   `begin_checkout` value use it, so the price shown always belongs to the offer launched.
-- `BillingRepository` extends the narrow `BillingCore` teardown contract so common lifecycle code
-  can close billing without depending on Play Billing APIs. `billingModule` also registers
-  `onClose { it?.close() }` so Koin teardown closes the client and scope cleanly.
+- `BillingRepository` has no `close()`. `billingModule` binds `DefaultBillingRepository` as
+  `BillingRepository` and registers `onClose { it?.close() }`, so Koin teardown closes the client and
+  scope. `close()` is internal to this module.
 
 ## Public contracts
 

@@ -19,11 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BillingCore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReporterConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.di.billingModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.startup.ConsentSdkCrashGuard
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.di.firebaseModule
@@ -63,8 +63,6 @@ private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module 
     single<ApplicationStartup> {
         val scope = this
         object : ApplicationStartup {
-            private var billing: BillingCore? = null
-
             override fun initialize(application: Application) {
                 FirebaseStartup.initialize(context = application)
                 if (installConsentCrashGuard) {
@@ -74,11 +72,7 @@ private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module 
                 }
                 FirebaseStartup.installAppCheck()
                 scope.get<AdsSettingsRepository>()
-                billing = scope.get()
-            }
-
-            override fun onTerminate() {
-                billing?.close()
+                scope.get<BillingRepository>()
             }
         }
     }

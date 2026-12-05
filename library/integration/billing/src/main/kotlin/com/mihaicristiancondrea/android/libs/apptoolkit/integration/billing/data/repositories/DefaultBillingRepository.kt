@@ -532,7 +532,8 @@ class DefaultBillingRepository internal constructor(
         }
     }
 
-    override fun close() {
+    /** Cancels in-flight work and ends the Play Billing connection. Called by the Koin graph on close. */
+    internal fun close() {
         scope.cancel()
         billingClient.endConnection()
     }

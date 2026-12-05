@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.dat
 
 import android.app.Activity
 import com.android.billingclient.api.ProductDetails
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BillingCore
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import kotlinx.coroutines.flow.Flow
@@ -32,15 +31,14 @@ import kotlinx.coroutines.flow.map
  * is a process-wide singleton behind a private constructor, which a consuming feature can neither
  * substitute nor fake in a test.
  *
- * It extends [BillingCore] because the core manager closes billing during teardown but must not see
- * the rest of this surface, that narrower contract is what breaks the dependency cycle between
- * `:library:core:common` and this module.
+ * Client lifecycle is not part of this contract. The Koin graph owns the Play Billing client and
+ * closes it with the graph.
  *
  * [ProductDetails] stays a Play Billing type on purpose. Offer tokens and pricing phases are read
  * straight from it at purchase time, so a toolkit-owned copy would have to reproduce the SDK's model
  * to stay useful.
  */
-interface BillingRepository : BillingCore {
+interface BillingRepository {
 
     /**
      * Products resolved by [queryProductDetails], keyed by product id.

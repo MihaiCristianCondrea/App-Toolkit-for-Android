@@ -34,7 +34,7 @@ Android utility abstractions shared across the toolkit.
   app's `TelemetryRepository` reports it. An app learns from it what the person does, such as which
   tools they open and finish, to order its own suggestions. Observers see events whatever the
   analytics consent, so what they receive must never leave the device.
-- `BillingCore`, dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
+- Dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
 - `corePlatformModule(hostBuildConfig)` in `di`, the Koin bindings for this module's defaults:
@@ -117,7 +117,7 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
   `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
-  `ApplicationStartup`, `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
+  `ApplicationStartup`, `DispatcherProvider`, and provider/helper interfaces.
 - `AppToolkitHostBuildConfig`, DI qualifiers, common result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
