@@ -27,6 +27,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultSeasonalThemePreferencesDataSource
@@ -70,6 +71,27 @@ class DefaultSeasonalThemeRepositoryTest {
 
         val failure = assertFailsWith<StorageException> { repository.state.first() }
         assertEquals(StorageException.Reason.CORRUPT, failure.reason)
+    }
+
+    @Test
+    fun `a failed write surfaces a typed storage failure`() = runTest {
+        val failingStore = object : DataStore<Preferences> by FakePreferencesDataStore() {
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                throw CorruptionException(message = "Invalid preferences")
+        }
+        val repository = DefaultSeasonalThemeRepository(
+            seasonal = DefaultSeasonalThemePreferencesDataSource(dataStore = failingStore),
+        )
+
+        val failure = assertFailsWith<StorageException> {
+            repository.setWeatherEffect(WeatherEffect.Automatic)
+        }
+        assertEquals(StorageException.Reason.CORRUPT, failure.reason)
+        assertFailsWith<StorageException> { repository.unlockSeasonalThemes() }
+        assertFailsWith<StorageException> {
+            repository.answerHolidayGreeting(HolidaySeason.CHRISTMAS, christmasEve, useHolidayTheme = true)
+        }
+        assertFailsWith<StorageException> { repository.restoreThemeAfterHoliday(afterChristmas) }
     }
 
     @Test

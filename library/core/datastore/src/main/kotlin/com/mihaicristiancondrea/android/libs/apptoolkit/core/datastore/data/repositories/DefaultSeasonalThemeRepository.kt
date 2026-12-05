@@ -25,6 +25,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.holidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.SeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -32,7 +33,10 @@ import kotlinx.coroutines.flow.first
 
 /**
  * Coordinates holiday palette changes and restoration. An existing snapshot retains the
- * original appearance when switching between holiday themes.
+ * original appearance when switching between holiday themes. Every read and write that does not
+ * go through [state] translates storage failures to
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException]
+ * with `storageCall`.
  */
 class DefaultSeasonalThemeRepository(
     private val seasonal: SeasonalThemePreferencesDataSource,
@@ -46,13 +50,15 @@ class DefaultSeasonalThemeRepository(
         SeasonalThemeState(unlocked = unlocked, holidayThemeInUse = snapshot?.season, weatherEffect = weatherEffect)
     }
 
-    override suspend fun setWeatherEffect(effect: WeatherEffect) = seasonal.saveWeatherEffect(effect)
+    override suspend fun setWeatherEffect(effect: WeatherEffect): Unit = storageCall {
+        seasonal.saveWeatherEffect(effect)
+    }
 
-    override suspend fun unlockSeasonalThemes(): Boolean = seasonal.unlockSeasonalThemes()
+    override suspend fun unlockSeasonalThemes(): Boolean = storageCall { seasonal.unlockSeasonalThemes() }
 
     override suspend fun pendingHolidayGreeting(today: LocalDate): HolidaySeason? {
         val season = today.holidaySeason ?: return null
-        val answered = seasonal.lastHolidayGreeting.first()
+        val answered = storageCall { seasonal.lastHolidayGreeting.first() }
         return season.takeIf { answered != today.holidayOccurrenceKey(season) }
     }
 
@@ -60,12 +66,12 @@ class DefaultSeasonalThemeRepository(
         season: HolidaySeason,
         today: LocalDate,
         useHolidayTheme: Boolean,
-    ) {
+    ): Unit = storageCall {
         if (useHolidayTheme) applyHolidayTheme(season)
         seasonal.saveLastHolidayGreeting(today.holidayOccurrenceKey(season))
     }
 
-    override suspend fun restoreThemeAfterHoliday(today: LocalDate) {
+    override suspend fun restoreThemeAfterHoliday(today: LocalDate): Unit = storageCall {
         seasonal.updateHolidayTheme { current ->
             val snapshot = current.snapshot ?: return@updateHolidayTheme current
             if (today.holidaySeason == snapshot.season) return@updateHolidayTheme current

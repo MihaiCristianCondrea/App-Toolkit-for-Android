@@ -55,7 +55,9 @@ instance from the graph using `get(qualifier = named(DataStoreQualifiers.SETTING
   keys with `updateHolidayTheme`, so a concurrent user choice survives restoration.
   Halloween also enables dark mode and restores the previous mode after the holiday if it remains dark.
   Existing snapshots, occurrence keys and weather-effect values persist. Seasonal unlocking also
-  checks and writes in one source transaction, so only one concurrent caller announces the unlock.
+  checks and writes in one source transaction, so only one concurrent caller announces the unlock. Its mutations and the greeting read translate
+  storage failures to `StorageException` through `storageCall`, like the theme and display
+  repositories.
 
 ## Public contracts
 
