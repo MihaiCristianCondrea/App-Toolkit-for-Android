@@ -25,6 +25,9 @@ import android.hardware.SensorManager
 import android.hardware.display.DisplayManager
 import android.os.Build
 import android.view.Display
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.azimuthDegrees
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.isFiniteReading
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.tiltDegrees
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
