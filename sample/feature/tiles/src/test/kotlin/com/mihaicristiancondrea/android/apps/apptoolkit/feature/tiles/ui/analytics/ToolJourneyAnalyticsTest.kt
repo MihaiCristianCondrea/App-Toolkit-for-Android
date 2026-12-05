@@ -17,9 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultWaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.contracts.WaterEjectToolEvent
@@ -88,7 +86,7 @@ class ToolJourneyAnalyticsTest {
     fun duplicateStartAndIdleStopDoNotDuplicateCycleResults() {
         val telemetry = FakeTelemetryRepository()
         var starts = 0
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) {
                 starts++
                 onSecond(30)
@@ -96,7 +94,7 @@ class ToolJourneyAnalyticsTest {
                 onSecond(0)
             }
         }
-        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), telemetry)
+        val model = WaterEjectToolViewModel(source, telemetry)
         model.onEvent(WaterEjectToolEvent.Stop)
         assertTrue(telemetry.loggedEvents.none { it.name == ToolGa4Contract.EventName.TOOL_CYCLE_FINISHED })
         model.onEvent(WaterEjectToolEvent.Start)
@@ -117,10 +115,10 @@ class ToolJourneyAnalyticsTest {
     @Test
     fun failureBeforePlaybackIsNotSuccessfulToolUse() {
         val telemetry = FakeTelemetryRepository()
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) { error("private hardware detail") }
         }
-        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), telemetry)
+        val model = WaterEjectToolViewModel(source, telemetry)
         model.onEvent(WaterEjectToolEvent.Start)
         assertTrue(model.state.value.failed)
         assertTrue(telemetry.loggedEvents.none { it.name == ToolGa4Contract.EventName.TOOL_USED })
@@ -132,13 +130,13 @@ class ToolJourneyAnalyticsTest {
     @Test
     fun audioFocusCancellationIsNotFailureOrCompletion() {
         val telemetry = FakeTelemetryRepository()
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) {
                 onSecond(30)
                 throw CancellationException("focus lost")
             }
         }
-        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), telemetry)
+        val model = WaterEjectToolViewModel(source, telemetry)
         model.onEvent(WaterEjectToolEvent.Start)
         assertTrue(!model.state.value.running && !model.state.value.failed)
         val result = telemetry.loggedEvents.single { it.name == ToolGa4Contract.EventName.TOOL_CYCLE_FINISHED }
@@ -151,10 +149,10 @@ class ToolJourneyAnalyticsTest {
         val scheduler = dispatcher.testDispatcher.scheduler
         Dispatchers.setMain(StandardTestDispatcher(scheduler))
         var starts = 0
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) { starts++ }
         }
-        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), telemetry)
+        val model = WaterEjectToolViewModel(source, telemetry)
         model.onEvent(WaterEjectToolEvent.Start)
         model.onEvent(WaterEjectToolEvent.Stop)
         scheduler.advanceUntilIdle()

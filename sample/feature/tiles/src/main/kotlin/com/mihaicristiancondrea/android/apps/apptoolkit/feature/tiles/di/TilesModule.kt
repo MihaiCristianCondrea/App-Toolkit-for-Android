@@ -26,9 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.AndroidQuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.AndroidBellShakeDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.AndroidSensorLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.BellShakeDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.SensorLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.torch.AndroidTorchDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.torch.TorchDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BellRepository
@@ -37,9 +35,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultCounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultWaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
@@ -48,7 +44,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultTorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.AndroidSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SpeakerWaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
@@ -83,16 +81,10 @@ val tilesModule: Module = module {
     single<BellShakeDataSource> { AndroidBellShakeDataSource(context = androidContext(), dispatchers = get()) }
     single<BellRepository> { DefaultBellRepository(audio = get(), sensors = get()) }
     viewModel { BellToolViewModel(repository = get(), telemetryRepository = get()) }
-    single<com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource> {
-        com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.AndroidSpeakerAudioDataSource(context = androidContext(), dispatchers = get())
-    }
-    single<WaterEjectRepository> { DefaultWaterEjectRepository(audio = get()) }
+    single<WaterEjectRepository> { SpeakerWaterEjectRepository(context = androidContext(), dispatchers = get()) }
     viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
     single<TorchDataSource> { AndroidTorchDataSource(context = androidContext()) }
-    single<SensorLocalDataSource> {
-        AndroidSensorLocalDataSource(context = androidContext(), dispatchers = get())
-    }
     single<BreathingHapticsDataSource> {
         AndroidBreathingHapticsDataSource(context = androidContext())
     }
@@ -119,11 +111,7 @@ val tilesModule: Module = module {
         )
     }
     single<MorseRepository> { DefaultMorseRepository(torchRepository = get(), dispatchers = get()) }
-    single<SensorRepository> {
-        DefaultSensorRepository(
-            localDataSource = get(),
-        )
-    }
+    single<SensorRepository> { AndroidSensorRepository(context = androidContext(), dispatchers = get()) }
     single<BreathingRepository> {
         DefaultBreathingRepository(
             hapticsDataSource = get(),

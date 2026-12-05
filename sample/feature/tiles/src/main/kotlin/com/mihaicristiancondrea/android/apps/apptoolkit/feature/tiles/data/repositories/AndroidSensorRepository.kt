@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
 import android.content.Context
 import android.hardware.Sensor
@@ -33,11 +33,11 @@ import kotlinx.coroutines.flow.flowOn
 import kotlin.math.atan2
 import kotlin.math.sqrt
 
-/** Converts Android sensor callbacks into streams consumed by tile previews. */
-class AndroidSensorLocalDataSource(
+/** Converts Android sensor callbacks into the compass and level streams used by the tools. */
+class AndroidSensorRepository(
     context: Context,
     private val dispatchers: DispatcherProvider,
-) : SensorLocalDataSource {
+) : SensorRepository {
 
     private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager

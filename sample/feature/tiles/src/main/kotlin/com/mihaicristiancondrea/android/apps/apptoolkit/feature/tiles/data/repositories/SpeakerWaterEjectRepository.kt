@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
 import android.content.Context
 import android.media.AudioAttributes
@@ -36,7 +36,8 @@ import kotlinx.coroutines.withContext
 import kotlin.math.PI
 import kotlin.math.sin
 
-class AndroidSpeakerAudioDataSource(context: Context, private val dispatchers: DispatcherProvider) : SpeakerAudioDataSource {
+/** Plays the water eject tone through the speaker and owns the audio focus and [AudioTrack] it needs. */
+class SpeakerWaterEjectRepository(context: Context, private val dispatchers: DispatcherProvider) : WaterEjectRepository {
     private val manager = context.applicationContext.getSystemService(AudioManager::class.java)
     private val playback = Mutex()
     override suspend fun playCycle(onSecond: (Int) -> Unit) = playback.withLock {

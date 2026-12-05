@@ -18,10 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import androidx.lifecycle.SavedStateHandle
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultWaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
@@ -144,7 +142,7 @@ class RedesignStateTest {
         var starts = 0
         var releases = 0
         var fail = false
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) {
                 starts++
                 try {
@@ -154,7 +152,7 @@ class RedesignStateTest {
                 } finally { releases++ }
             }
         }
-        val model = WaterEjectToolViewModel(DefaultWaterEjectRepository(source), FakeTelemetryRepository())
+        val model = WaterEjectToolViewModel(source, FakeTelemetryRepository())
         model.onEvent(WaterEjectToolEvent.Start)
         model.onEvent(WaterEjectToolEvent.Start)
         assertEquals(1, starts)

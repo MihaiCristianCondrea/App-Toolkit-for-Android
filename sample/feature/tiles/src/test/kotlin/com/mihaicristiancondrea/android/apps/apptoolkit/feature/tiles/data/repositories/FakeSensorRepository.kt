@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -26,7 +26,7 @@ import kotlinx.coroutines.flow.flow
  * Sensor readings a test emits by hand. [subscriptionCount] tells whether a tool is listening, and
  * [failure], when set, makes the next listener fail before its first reading.
  */
-internal class FakeSensorLocalDataSource : SensorLocalDataSource {
+internal class FakeSensorRepository : SensorRepository {
     val azimuth: MutableSharedFlow<Float> = MutableSharedFlow(extraBufferCapacity = BUFFER)
     val orientation: MutableSharedFlow<Pair<Float, Float>> = MutableSharedFlow(extraBufferCapacity = BUFFER)
     var failure: Throwable? = null

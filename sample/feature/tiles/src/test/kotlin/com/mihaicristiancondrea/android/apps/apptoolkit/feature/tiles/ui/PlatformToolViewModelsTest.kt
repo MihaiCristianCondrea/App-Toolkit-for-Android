@@ -18,9 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.FakeSensorLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
@@ -53,7 +52,7 @@ class PlatformToolViewModelsTest {
     }
 
     private val telemetryRepository = FakeTelemetryRepository()
-    private val sensors = FakeSensorLocalDataSource()
+    private val sensors = FakeSensorRepository()
 
     private fun operationErrors(): List<AnalyticsEvent> =
         telemetryRepository.loggedEvents.filter { it.name == "vm_op_error" }
@@ -61,7 +60,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `the compass shows readings only while its sensor runs`() {
         val viewModel = CompassToolViewModel(
-            repository = DefaultSensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
 
@@ -80,7 +79,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `closing the level stops its sensor`() {
         val viewModel = LevelToolViewModel(
-            repository = DefaultSensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
 
@@ -98,7 +97,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `a failing sensor is reported, and starting it again listens again`() {
         val viewModel = CompassToolViewModel(
-            repository = DefaultSensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
         sensors.failure = IllegalStateException("sensor")
