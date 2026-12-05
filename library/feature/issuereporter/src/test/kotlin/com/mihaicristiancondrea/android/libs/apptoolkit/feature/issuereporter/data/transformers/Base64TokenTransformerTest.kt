@@ -15,13 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.converters
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.transformers
 
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
 
-class Base64TokenConverterTest {
+class Base64TokenTransformerTest {
 
     @Test
     fun `decodeBase64Token decodes valid base64 and returns empty on invalid input`() {

@@ -127,7 +127,7 @@
 - The default theme and palette picker share the host's optional `ColorPalette` binding.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
   `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `decodeBase64Token`
-  (replacing `String.toToken`) in `feature.issuereporter.data.converters`,
+  (replacing `String.toToken`) in `feature.issuereporter.data.transformers`,
   `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
   `feature.faq.ui.extensions`,
   `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in

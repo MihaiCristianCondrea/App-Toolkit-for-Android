@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.converters
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.transformers
 
 import kotlin.io.encoding.Base64
 
