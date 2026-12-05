@@ -22,4 +22,13 @@ object FaqEndpointConstants {
     /** Base URL shared by the debug and release catalog paths. */
     const val FAQ_BASE_URL: String =
         "https://mihaicristiancondrea.github.io/com.d4rk.apis/api/faq/v1"
+
+    /** Catalog path segment that debug builds read. */
+    const val DEBUG_ENVIRONMENT: String = "debug"
+
+    /** Catalog path segment that release builds read. */
+    const val RELEASE_ENVIRONMENT: String = "release"
+
+    /** File name of the catalog inside each environment's path. */
+    const val CATALOG_FILE_NAME: String = "catalog.json"
 }

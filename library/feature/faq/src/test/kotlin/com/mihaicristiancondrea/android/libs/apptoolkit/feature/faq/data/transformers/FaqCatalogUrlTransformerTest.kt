@@ -15,12 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.transformers
 
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-class FaqCatalogUrlExtensionsTest {
+class FaqCatalogUrlTransformerTest {
 
     @Test
     fun `faqCatalogUrl builds environment specific url`() {
@@ -28,11 +28,11 @@ class FaqCatalogUrlExtensionsTest {
 
         assertEquals(
             expected = "$baseUrl/debug/catalog.json",
-            actual = baseUrl.faqCatalogUrl(isDebugBuild = true),
+            actual = faqCatalogUrl(baseUrl = baseUrl, isDebugBuild = true),
         )
         assertEquals(
             expected = "$baseUrl/release/catalog.json",
-            actual = baseUrl.faqCatalogUrl(isDebugBuild = false),
+            actual = faqCatalogUrl(baseUrl = baseUrl, isDebugBuild = false),
         )
     }
 }

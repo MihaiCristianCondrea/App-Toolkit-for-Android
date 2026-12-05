@@ -19,13 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.constants.FaqEndpointConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions.faqCatalogUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.local.FaqLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.local.ResourceFaqLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.FaqRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.KtorFaqRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.DefaultFaqRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.FaqRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.transformers.faqCatalogUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.FaqViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
 import org.koin.core.module.Module
@@ -48,7 +48,8 @@ fun faqModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
         DefaultFaqRepository(
             localDataSource = get(),
             remoteDataSource = get(),
-            catalogUrl = FaqEndpointConstants.FAQ_BASE_URL.faqCatalogUrl(
+            catalogUrl = faqCatalogUrl(
+                baseUrl = FaqEndpointConstants.FAQ_BASE_URL,
                 isDebugBuild = hostBuildConfig.isDebugBuild,
             ),
             productId = hostBuildConfig.faqProductId,

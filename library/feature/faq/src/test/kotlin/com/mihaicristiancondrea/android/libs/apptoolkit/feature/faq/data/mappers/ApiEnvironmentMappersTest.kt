@@ -15,13 +15,19 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.mappers
 
-/**
- * Maps a debug flag to the corresponding API environment name.
- */
-fun Boolean.toApiEnvironment(): String =
-    if (this) DEBUG_API_ENVIRONMENT else RELEASE_API_ENVIRONMENT
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertAll
+import kotlin.test.assertEquals
 
-private const val DEBUG_API_ENVIRONMENT: String = "debug"
-private const val RELEASE_API_ENVIRONMENT: String = "release"
+class ApiEnvironmentMappersTest {
+
+    @Test
+    fun `toApiEnvironment maps debug flag to environment`() {
+        assertAll(
+            { assertEquals("debug", true.toApiEnvironment()) },
+            { assertEquals("release", false.toApiEnvironment()) },
+        )
+    }
+}

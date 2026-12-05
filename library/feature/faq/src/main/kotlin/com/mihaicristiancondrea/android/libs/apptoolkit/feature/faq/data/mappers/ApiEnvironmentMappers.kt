@@ -15,19 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.mappers
 
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.api.assertAll
-import kotlin.test.assertEquals
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.constants.FaqEndpointConstants
 
-class ApiEnvironmentExtensionsTest {
-
-    @Test
-    fun `toApiEnvironment maps debug flag to environment`() {
-        assertAll(
-            { assertEquals("debug", true.toApiEnvironment()) },
-            { assertEquals("release", false.toApiEnvironment()) },
-        )
-    }
-}
+/** Maps the host's debug flag to the catalog environment it reads: debug or release. */
+fun Boolean.toApiEnvironment(): String =
+    if (this) FaqEndpointConstants.DEBUG_ENVIRONMENT else FaqEndpointConstants.RELEASE_ENVIRONMENT

@@ -15,14 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.transformers
+
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.constants.FaqEndpointConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.mappers.toApiEnvironment
 
 /**
- * Appends the build environment and catalog filename to a base URL without a trailing slash.
- *
- * @param isDebugBuild Selects the debug catalog when true and the release catalog otherwise.
+ * Builds the catalog URL for a build: [baseUrl], then the environment path segment for
+ * [isDebugBuild], then [FaqEndpointConstants.CATALOG_FILE_NAME].
  */
-fun String.faqCatalogUrl(isDebugBuild: Boolean): String {
-    val catalogEnvironment = isDebugBuild.toApiEnvironment()
-    return "$this/$catalogEnvironment/catalog.json"
-}
+fun faqCatalogUrl(baseUrl: String, isDebugBuild: Boolean): String =
+    "$baseUrl/${isDebugBuild.toApiEnvironment()}/${FaqEndpointConstants.CATALOG_FILE_NAME}"

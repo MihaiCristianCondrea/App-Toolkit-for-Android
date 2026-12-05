@@ -23,7 +23,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.emptyPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.IssueReportHistoryConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.converters.encode
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.converters.toIssueReportHistory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.mappers.toIssueReportHistory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportHistory
 import java.io.IOException
 import kotlinx.coroutines.flow.catch

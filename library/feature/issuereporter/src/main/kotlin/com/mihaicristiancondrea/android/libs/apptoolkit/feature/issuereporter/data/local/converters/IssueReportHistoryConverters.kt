@@ -17,17 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.converters
 
-import androidx.datastore.preferences.core.Preferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.IssueReportHistoryConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.FiledIssueReport
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportHistory
-
-internal fun Preferences.toIssueReportHistory(): IssueReportHistory = IssueReportHistory(
-    lastSubmittedAt = this[IssueReportHistoryConstants.LAST_SUBMITTED_AT_KEY],
-    reports = this[IssueReportHistoryConstants.RECENT_REPORTS_KEY]
-        .orEmpty()
-        .mapNotNull { value -> value.decodeIssueReport() },
-)
 
 internal fun FiledIssueReport.encode(): String =
     "$submittedAt${IssueReportHistoryConstants.ENTRY_SEPARATOR}$fingerprint"
