@@ -15,12 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
-import io.ktor.http.HttpStatusCode
-
-/** HTTP status and raw Markdown used to choose the changelog source and handle failed statuses. */
-data class MarkdownResponse(
-    val status: HttpStatusCode,
-    val body: String,
-)
+/** Thresholds of the scroll behavior that folds floating action buttons. */
+internal object FabScrollConstants {
+    /** Pixels of scrolling below which a jitter is ignored. */
+    const val SCROLL_THRESHOLD: Float = 1f
+}

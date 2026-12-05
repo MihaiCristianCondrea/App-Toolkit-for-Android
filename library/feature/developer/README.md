@@ -142,8 +142,8 @@ flowchart TD
 
 - `DeveloperOptionsTransformer.kt` filters applicable options by `ShellCapabilities`, groups them
   by `DeveloperCategory`, and normalizes single-accessory selections.
-- `DeveloperOptionLabels.kt` and `NavigationStackFormatter.kt` format display labels and readable
-  navigation stack traces.
+- `DeveloperOptionLabelFormatter.kt` and `NavigationStackFormatter.kt` format display labels and
+  readable navigation stack traces.
 - `DeveloperAnalytics.kt` owns `DEVELOPER_OPTIONS_SCREEN` and the bounded settings action builders.
 - `DeveloperOptionsOperationNames.kt` owns stable ViewModel operation names for telemetry.
 
@@ -151,7 +151,8 @@ flowchart TD
 
 - Adding a field to `ShellSettings` requires updating `DeveloperOption`, `DeveloperOptionsEvent`,
   `DeveloperOptionsViewModel`, `DeveloperOptionsTransformer`, `DeveloperOptionItem`,
-  `DeveloperOptionLabels`, and `DeveloperAnalytics` together so no override is silently omitted.
+  `DeveloperOptionLabelFormatter`, and `DeveloperAnalytics` together so no override is silently
+  omitted.
 - `DeveloperOptionsViewModelTest`, `DeveloperOptionsTest`, `DeveloperAnalyticsTest`, and
   `NavigationStackFormatterTest` cover state transitions, capability filtering, analytics
   vocabulary, and stack formatting.

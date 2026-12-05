@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Appen är inte installerad</string>
     <string name="welcome">Välkommen</string>
+    <string name="share_chooser_title">Dela</string>
 </resources>

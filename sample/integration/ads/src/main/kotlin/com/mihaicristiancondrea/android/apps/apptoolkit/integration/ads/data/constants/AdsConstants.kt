@@ -17,41 +17,16 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.BuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.DebugAdsConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.bannerAdUnitId as selectBannerAdUnitId
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.nativeAdUnitId as selectNativeAdUnitId
-
+/**
+ * The sample's release ad unit IDs. Debug builds request the Toolkit's test units instead: resolve
+ * an ID with `nativeAdUnitIdForBuild` or `appOpenAdUnitIdForBuild`.
+ */
 object AdsConstants {
-
-    private fun bannerAdUnitId(releaseId: String): String =
-        selectBannerAdUnitId(isDebug = BuildConfig.DEBUG, releaseId = releaseId)
-
-    private fun nativeAdUnitId(releaseId: String): String =
-        selectNativeAdUnitId(isDebug = BuildConfig.DEBUG, releaseId = releaseId)
-
-    val APP_OPEN_UNIT_ID: String
-        get() = if (BuildConfig.DEBUG) {
-            DebugAdsConstants.APP_OPEN_AD_UNIT_ID
-        } else {
-            "ca-app-pub-5294151573817700/8339177528"
-        }
-
-    val NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/5578142927")
-
-    val NO_DATA_NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/3430019286")
-
-    val BOTTOM_NAV_BAR_NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/6982251485")
-
-    val QUICK_TOOLS_NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/7704036670")
-
-    val HELP_NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/7512912137")
-
-    val SUPPORT_NATIVE_AD_UNIT_ID: String
-        get() = nativeAdUnitId("ca-app-pub-5294151573817700/9755754484")
+    const val APP_OPEN_UNIT_ID: String = "ca-app-pub-5294151573817700/8339177528"
+    const val NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/5578142927"
+    const val NO_DATA_NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/3430019286"
+    const val BOTTOM_NAV_BAR_NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/6982251485"
+    const val QUICK_TOOLS_NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/7704036670"
+    const val HELP_NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/7512912137"
+    const val SUPPORT_NATIVE_AD_UNIT_ID: String = "ca-app-pub-5294151573817700/9755754484"
 }

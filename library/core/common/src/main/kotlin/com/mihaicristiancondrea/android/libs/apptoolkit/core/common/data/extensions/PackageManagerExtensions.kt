@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions
 
-import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
@@ -32,21 +31,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
  */
 fun PackageManager.hasPackageVisible(packageName: String): Boolean =
     runCatching { getPackageInfoCompat(packageName) }.isSuccess
-
-/**
- * Returns `true` when [packageName] is installed.
- *
- * The visibility rules documented in [hasPackageVisible] apply here as well on Android 11+
- * devices.
- */
-fun PackageManager.isAppInstalled(packageName: String): Boolean =
-    hasPackageVisible(packageName)
-
-/**
- * Returns `true` when [packageName] is installed on this [Context]'s device.
- */
-fun Context.isAppInstalled(packageName: String): Boolean =
-    packageManager.isAppInstalled(packageName)
 
 /**
  * Reads [packageName]'s [PackageInfo] with the `PackageManager.GET_*` [flags], through the

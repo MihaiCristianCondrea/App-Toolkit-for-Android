@@ -26,8 +26,4 @@ object GithubConstants {
 
     /** App Toolkit's releases, with the library's notes for every version. */
     const val APP_TOOLKIT_RELEASES: String = "${GITHUB_BASE}App-Toolkit-for-Android/releases"
-
-    /** The raw `CHANGELOG.md` on the default branch of [repository], a repository of [GITHUB_USER]. */
-    fun githubChangelog(repository: String): String =
-        "$GITHUB_RAW/$repository/refs/heads/master/CHANGELOG.md"
 }

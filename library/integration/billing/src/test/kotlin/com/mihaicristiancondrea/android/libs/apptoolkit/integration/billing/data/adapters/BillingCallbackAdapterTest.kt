@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.adapters
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.Executors
@@ -27,7 +27,7 @@ import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class AwaitBillingCallbackTest {
+class BillingCallbackAdapterTest {
     @Test
     fun `duplicate timeout response preserves first result`() = runTest {
         val result = awaitBillingCallback { complete ->

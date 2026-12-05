@@ -42,7 +42,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.M
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdCard
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.rememberAdsEnabled
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -66,7 +67,12 @@ internal fun ToolkitTilesCatalog(
     val adAfterCategoryId = remember(filtered) {
         filtered.lastOrNull { it.id == "sensors" || it.id == "system" }?.id
     }
-    val ad = remember { ToolkitTilesListItem.Ad("ad_trailing", AdsConstants.QUICK_TOOLS_NATIVE_AD_UNIT_ID) }
+    val ad = remember {
+        ToolkitTilesListItem.Ad(
+            "ad_trailing",
+            nativeAdUnitIdForBuild(AdsConstants.QUICK_TOOLS_NATIVE_AD_UNIT_ID),
+        )
+    }
     fun open(tile: ToolkitTile) {
         selectedId = tile.id
     }

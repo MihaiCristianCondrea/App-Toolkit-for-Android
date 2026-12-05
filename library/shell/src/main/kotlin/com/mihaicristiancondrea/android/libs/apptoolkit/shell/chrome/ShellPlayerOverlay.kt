@@ -71,14 +71,16 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.Sh
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellPlayer
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_DRAG_THRESHOLD
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_DRAG_TRANSLATION_FACTOR
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_MAX_FADE
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_TRAVEL
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.FLING_VELOCITY
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MINI_PLAYER_HEIGHT
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MIN_DISMISS_FLING_DISTANCE
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.PLAYER_ENTRANCE_RISE
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
-
-/** Height of the collapsed player pill. */
-internal val MiniPlayerHeight: Dp = 64.dp
-
-/** Space the content keeps free at its bottom while the mini player is docked over it. */
-internal val MiniPlayerReserve: Dp = MiniPlayerHeight + 16.dp
 
 /**
  * Draws [player] over the shell.
@@ -165,7 +167,7 @@ internal fun ShellPlayerOverlay(
         }
     }
 
-    val travel = { _: Int -> with(density) { (dockBottom() + MiniPlayerHeight + PlayerEntranceRise).roundToPx() } }
+    val travel = { _: Int -> with(density) { (dockBottom() + MINI_PLAYER_HEIGHT + PLAYER_ENTRANCE_RISE).roundToPx() } }
     val reducedMotion = context.isSystemAnimationDisabled()
     val enterTransition = if (reducedMotion) {
         EnterTransition.None
@@ -196,8 +198,8 @@ internal fun ShellPlayerOverlay(
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val fullHeight: Dp = maxHeight
-            val travelPx = { with(density) { (fullHeight - MiniPlayerHeight - dockBottom()).toPx().coerceAtLeast(1f) } }
-            val dismissTravelPx = { with(density) { DismissTravel.toPx().coerceAtLeast(1f) } }
+            val travelPx = { with(density) { (fullHeight - MINI_PLAYER_HEIGHT - dockBottom()).toPx().coerceAtLeast(1f) } }
+            val dismissTravelPx = { with(density) { DISMISS_TRAVEL.toPx().coerceAtLeast(1f) } }
             val dragInteraction = remember { DragCancellationTracker() }
             var gesture by remember { mutableStateOf(PlayerDragGesture.Undecided) }
             val dragState = rememberDraggableState { delta ->
@@ -253,8 +255,8 @@ internal fun ShellPlayerOverlay(
                         shape = RoundedCornerShape(lerp(20.dp, 0.dp, progress))
                         clip = true
                         shadowElevation = lerp(6.dp, 0.dp, progress).toPx() * (1f - dismissFraction)
-                        translationY = dismissPx * DismissDragTranslationFactor
-                        alpha = 1f - dismissFraction * DismissMaxFade
+                        translationY = dismissPx * DISMISS_DRAG_TRANSLATION_FACTOR
+                        alpha = 1f - dismissFraction * DISMISS_MAX_FADE
                     }
                     .draggable(
                         state = dragState,
@@ -271,14 +273,14 @@ internal fun ShellPlayerOverlay(
                             }
                         },
                         onDragStopped = { velocity ->
-                            val flingVelocityPx = with(density) { FlingVelocity.toPx() }
+                            val flingVelocityPx = with(density) { FLING_VELOCITY.toPx() }
                             val currentGesture = gesture
                             val wasCancelled = dragInteraction.cancelled
                             scope.launch {
                                 when (currentGesture) {
                                     PlayerDragGesture.Dismiss -> {
-                                        val dismissThresholdPx = with(density) { DismissDragThreshold.toPx() }
-                                        val minDismissFlingPx = with(density) { MinDismissFlingDistance.toPx() }
+                                        val dismissThresholdPx = with(density) { DISMISS_DRAG_THRESHOLD.toPx() }
+                                        val minDismissFlingPx = with(density) { MIN_DISMISS_FLING_DISTANCE.toPx() }
                                         val shouldDismiss = !wasCancelled &&
                                             velocity > -flingVelocityPx && (
                                                 dismissOffset.value >= dismissThresholdPx ||
@@ -317,7 +319,7 @@ internal fun ShellPlayerOverlay(
                         Box(
                             Modifier
                                 .fillMaxWidth()
-                                .height(MiniPlayerHeight)
+                                .height(MINI_PLAYER_HEIGHT)
                                 .graphicsLayer { alpha = (1f - expansion.value * 4f).coerceIn(0f, 1f) },
                         ) {
                             player.mini()
@@ -345,11 +347,3 @@ internal fun ShellPlayerOverlay(
         ShellBackHandler { settle(0f) }
     }
 }
-
-private val PlayerEntranceRise = 96.dp
-private val FlingVelocity = 600.dp
-private val DismissDragThreshold = 48.dp
-private val MinDismissFlingDistance = 12.dp
-private val DismissTravel = MiniPlayerHeight + 24.dp
-private const val DismissDragTranslationFactor = 0.6f
-private const val DismissMaxFade = 0.75f

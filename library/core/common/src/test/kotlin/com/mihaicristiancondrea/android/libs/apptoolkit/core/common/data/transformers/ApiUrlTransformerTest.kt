@@ -15,30 +15,30 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers
 
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
-class ApiHostTest {
+class ApiUrlTransformerTest {
 
     @Test
-    fun `ApiHost builds public metadata routes and encodes packages`() {
+    fun `api url transformer builds public metadata routes and encodes packages`() {
         val baseUrl = "https://example.com/"
 
         assertAll(
             {
                 assertEquals(
                     "https://example.com/api/v1/apps",
-                    ApiHost.appsUrl(baseUrl),
+                    appsUrl(baseUrl),
                 )
             },
             {
                 assertEquals(
                     "https://example.com/api/v1/apps/com.example%2Fapp%20name",
-                    ApiHost.appDetailsUrl(
+                    appDetailsUrl(
                         packageName = "com.example/app name",
                         baseUrl = baseUrl,
                     ),
@@ -47,7 +47,7 @@ class ApiHostTest {
             {
                 assertEquals(
                     "https://example.com/api/v1/apps/com.example.app/changelog.md",
-                    ApiHost.appChangelogUrl(
+                    appChangelogUrl(
                         packageName = "com.example.app",
                         baseUrl = baseUrl,
                     ),
@@ -55,7 +55,7 @@ class ApiHostTest {
             },
         )
         assertFailsWith<IllegalArgumentException> {
-            ApiHost.appDetailsUrl(packageName = " ", baseUrl = baseUrl)
+            appDetailsUrl(packageName = " ", baseUrl = baseUrl)
         }
     }
 }

@@ -19,12 +19,13 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remot
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.extensions.requireSuccess
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.validators.requireSuccess
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.mappers.toAppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.mappers.toAppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppDetailsResponseDto
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppsListResponseDto
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.ApiHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.appDetailsUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.appsUrl
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get
@@ -35,12 +36,12 @@ class DefaultDeveloperAppsRemoteDataSource(
 ) : DeveloperAppsRemoteDataSource {
 
     override suspend fun fetchDeveloperApps(): List<AppSummary> {
-        val response = client.get(ApiHost.appsUrl(baseUrl)).requireSuccess()
+        val response = client.get(appsUrl(baseUrl)).requireSuccess()
         return response.body<AppsListResponseDto>().data.apps.map { it.toAppSummary() }
     }
 
     override suspend fun fetchAppDetails(packageName: String): AppDetails {
-        val response = client.get(ApiHost.appDetailsUrl(packageName = packageName, baseUrl = baseUrl))
+        val response = client.get(appDetailsUrl(packageName = packageName, baseUrl = baseUrl))
             .requireSuccess()
         return response.body<AppDetailsResponseDto>().data.app.toAppDetails()
     }

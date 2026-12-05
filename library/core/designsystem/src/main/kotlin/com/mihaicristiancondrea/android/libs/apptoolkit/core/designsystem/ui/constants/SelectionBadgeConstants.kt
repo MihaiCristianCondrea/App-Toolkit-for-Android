@@ -17,8 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants
 
-/** Blend fractions for the two candidates in the swatch's contrast calculation. */
+/** Values for the swatch's selection badge contrast calculation. */
 internal object SelectionBadgeConstants {
+    /** How far the dark candidate blends toward black. */
     const val DEEP_FRACTION: Float = 0.72f
+
+    /** How far the light candidate blends toward white. */
     const val PALE_FRACTION: Float = 0.8f
+
+    /** The offset WCAG adds to each relative luminance in a contrast ratio. */
+    const val CONTRAST_LUMINANCE_OFFSET: Float = 0.05f
 }

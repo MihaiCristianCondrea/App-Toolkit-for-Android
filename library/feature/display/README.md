@@ -19,7 +19,7 @@ it means something in the app. The shell's own variations are developer options,
   where the app can open: each route with its label.
 - The language and startup selection dialogs, `SelectLanguageAlertDialog` and the internal
   `SelectStartupScreenAlertDialog`, which renders the host's destinations, with `DialogContentSizing` (`ui/models`) and
-  `Modifier.dialogContentHeight` (`ui/extensions`), which size the startup dialog's list.
+  `Modifier.dialogContentHeight` (`ui/views/modifiers`), which size the startup dialog's list.
 - Its rows in the settings search, `displaySettingsSearch(startup, sdkInt)`, a
   `settingsSearchProvider` bound as `display` that lists exactly `displayRows`. And
   `displaySettingsModule`.

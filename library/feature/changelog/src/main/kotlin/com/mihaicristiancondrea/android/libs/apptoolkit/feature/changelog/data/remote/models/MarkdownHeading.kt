@@ -15,15 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models
 
 /**
- * Constant values for donation in-app product IDs.
+ * One ATX heading of a Markdown document.
+ *
+ * @property lineIndex The heading's zero-based line in the document.
+ * @property level The number of `#` marks, from 1 to 6.
+ * @property title The heading text without its marks.
  */
-object DonationProductIds {
-    const val LOW_DONATION = "low_donation"
-    const val NORMAL_DONATION = "normal_donation"
-    const val HIGH_DONATION = "high_donation"
-    const val EXTREME_DONATION = "extreme_donation"
-}
-
+internal data class MarkdownHeading(
+    val lineIndex: Int,
+    val level: Int,
+    val title: String,
+)

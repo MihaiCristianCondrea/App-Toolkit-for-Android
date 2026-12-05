@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.effects
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.effects
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember

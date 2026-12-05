@@ -91,9 +91,11 @@ flowchart TD
 
 ## Internal implementations
 
-- HTTP fetch in `data/remote/ChangelogRemoteDataSource`, its `data/remote/models/MarkdownResponse`,
+- HTTP fetch in `data/remote/ChangelogRemoteDataSource`, its `data/remote/models/MarkdownResponseDto`,
   status-to-`NetworkException` mapping, fallback selection, and Markdown-to-release mapping in
-  `data/remote/mappers/ChangelogReleaseMappers.kt`. The remote source and response model are public
+  `data/remote/mappers/ChangelogReleaseMappers.kt`. The Markdown syntax it reads (headings outside
+  code fences, thematic breaks and fences) is interpreted in
+  `data/remote/converters/ChangelogMarkdownConverter.kt`. The remote source and response model are public
   for callers that construct the repository directly.
 
 ## Current risks

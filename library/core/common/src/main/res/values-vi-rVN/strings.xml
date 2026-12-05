@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Ứng dụng chưa được cài đặt</string>
     <string name="welcome">Chào mừng</string>
+    <string name="share_chooser_title">Chia sẻ</string>
 </resources>

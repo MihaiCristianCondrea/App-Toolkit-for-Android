@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants.AppToolkitDiConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.GithubConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.githubChangelogUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.di.changelogModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.di.faqModule
@@ -61,6 +61,6 @@ private fun appToolkitCoreModule(hostBuildConfig: AppToolkitHostBuildConfig): Mo
         hostBuildConfig.githubRepository
     }
     single<String>(qualifier = named(AppToolkitDiConstants.GITHUB_CHANGELOG)) {
-        GithubConstants.githubChangelog(get<String>(named(AppToolkitDiConstants.GITHUB_REPOSITORY)))
+        githubChangelogUrl(get<String>(named(AppToolkitDiConstants.GITHUB_REPOSITORY)))
     }
 }

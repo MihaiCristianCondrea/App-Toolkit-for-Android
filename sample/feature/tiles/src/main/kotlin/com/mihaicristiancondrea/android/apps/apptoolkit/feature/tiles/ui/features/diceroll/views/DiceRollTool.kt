@@ -55,6 +55,16 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.CAMERA_DISTANCE
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.CORNER_RADIUS_FRACTION
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.CUBE_HALF_SIZE_FRACTION
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.FULL_CIRCLE_RADIANS
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.FULL_ROTATION_DEGREES
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.MAX_DICE_VALUE
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.MIN_DICE_VALUE
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.PIP_RADIUS
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.PIP_SEGMENT_COUNT
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolConstants.ROLL_DURATION_MILLIS
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.DiceCubeFace
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.DiceFaceDefinition
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.Vec3
@@ -96,8 +106,8 @@ fun DiceRollTool(
         rolling = true
 
         val finalResult: Int = result.coerceIn(
-            minimumValue = MinDiceValue,
-            maximumValue = MaxDiceValue,
+            minimumValue = MIN_DICE_VALUE,
+            maximumValue = MAX_DICE_VALUE,
         )
 
         val (targetX, targetY) = targetAnglesFor(finalResult)
@@ -111,7 +121,7 @@ fun DiceRollTool(
                         settledDegrees = targetX,
                     ),
                     animationSpec = tween(
-                        durationMillis = RollDurationMillis,
+                        durationMillis = ROLL_DURATION_MILLIS,
                         easing = FastOutSlowInEasing,
                     ),
                 )
@@ -125,7 +135,7 @@ fun DiceRollTool(
                         settledDegrees = targetY,
                     ),
                     animationSpec = tween(
-                        durationMillis = RollDurationMillis,
+                        durationMillis = ROLL_DURATION_MILLIS,
                         easing = FastOutSlowInEasing,
                     ),
                 )
@@ -139,7 +149,7 @@ fun DiceRollTool(
                         settledDegrees = 0f,
                     ),
                     animationSpec = tween(
-                        durationMillis = RollDurationMillis,
+                        durationMillis = ROLL_DURATION_MILLIS,
                         easing = FastOutSlowInEasing,
                     ),
                 )
@@ -289,7 +299,7 @@ private fun MaterialProceduralDice3D(
         modifier = modifier.drawWithCache {
             // Depends only on the size, so it is built when the size changes, not on every frame.
             val cornerEffect = PathEffect.cornerPathEffect(
-                min(size.width, size.height) * CubeHalfSizeFraction * CornerRadiusFraction,
+                min(size.width, size.height) * CUBE_HALF_SIZE_FRACTION * CORNER_RADIUS_FRACTION,
             )
             onDrawBehind {
                 drawProceduralDiceCube(
@@ -327,7 +337,7 @@ private fun DrawScope.drawProceduralDiceCube(
     val cubeHalfSize: Float = min(
         a = size.width,
         b = size.height,
-    ) * CubeHalfSizeFraction
+    ) * CUBE_HALF_SIZE_FRACTION
 
     val rotationXRadians: Double = rotationX.toRadians()
     val rotationYRadians: Double = rotationY.toRadians()
@@ -422,7 +432,7 @@ private fun DrawScope.drawProjectedPips(
         drawProjectedPip(
             corners = corners,
             center = center,
-            radius = PipRadius,
+            radius = PIP_RADIUS,
             color = pipColor,
             path = path,
         )
@@ -439,8 +449,8 @@ private fun DrawScope.drawProjectedPip(
 ) {
     path.reset()
 
-    repeat(times = PipSegmentCount) { index: Int ->
-        val angle: Double = (index.toDouble() / PipSegmentCount.toDouble()) * FullCircleRadians
+    repeat(times = PIP_SEGMENT_COUNT) { index: Int ->
+        val angle: Double = (index.toDouble() / PIP_SEGMENT_COUNT.toDouble()) * FULL_CIRCLE_RADIANS
 
         val pipPoint = bilinear(
             corners = corners,
@@ -592,7 +602,7 @@ private fun Vec3.project(
     center: Offset,
     cubeHalfSize: Float,
 ): Offset {
-    val perspective: Float = CameraDistance / (CameraDistance - z)
+    val perspective: Float = CAMERA_DISTANCE / (CAMERA_DISTANCE - z)
 
     return Offset(
         x = center.x + x * cubeHalfSize * perspective,
@@ -643,11 +653,11 @@ private fun nextSettledAngle(
     val normalizedCurrent: Float = normalizedDegrees(currentValue)
     val deltaToSettled: Float = normalizedDegrees(settledDegrees - normalizedCurrent)
 
-    return currentValue + extraTurns * FullRotationDegrees + deltaToSettled
+    return currentValue + extraTurns * FULL_ROTATION_DEGREES + deltaToSettled
 }
 
 private fun normalizedDegrees(value: Float): Float {
-    return ((value % FullRotationDegrees) + FullRotationDegrees) % FullRotationDegrees
+    return ((value % FULL_ROTATION_DEGREES) + FULL_ROTATION_DEGREES) % FULL_ROTATION_DEGREES
 }
 
 private fun Float.toRadians(): Double {
@@ -732,23 +742,3 @@ internal val DiceFaceDefinitions: List<DiceFaceDefinition> = listOf(
         normal = Vec3(x = 0f, y = 1f, z = 0f),
     ),
 )
-
-private const val MinDiceValue = 1
-private const val MaxDiceValue = 6
-
-// Settled rotation for the result face to be visible from a "top-down" view.
-private const val SettledRotationX = -90f
-private const val SettledRotationY = 0f
-private const val SettledRotationZ = 0f
-
-private const val RollDurationMillis = 960
-private const val FullRotationDegrees = 360f
-
-private const val CameraDistance = 3.2f
-// The die faces the viewer at rest, its face about 58% of its box: the marketing kit's 86 px die in a 150 px stage.
-private const val CubeHalfSizeFraction = 0.2f
-private const val CornerRadiusFraction = 0.4f
-private const val PipRadius = 0.085f
-private const val PipSegmentCount = 18
-
-private const val FullCircleRadians = PI * 2.0

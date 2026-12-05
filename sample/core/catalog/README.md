@@ -72,7 +72,7 @@ flowchart TD
 ## Internal implementations
 
 - Remote DTO mapping in `data/remote/mappers`, cache records and their mapping in `data/local`,
-  and `HttpResponse.requireSuccess` in `data/extensions`.
+  and `HttpResponse.requireSuccess` in `data/validators`.
 
 ## Current risks
 

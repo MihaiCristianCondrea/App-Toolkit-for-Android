@@ -67,7 +67,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.dedupeStaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.dedupeStaticPaletteIds
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.collections.immutable.ImmutableList

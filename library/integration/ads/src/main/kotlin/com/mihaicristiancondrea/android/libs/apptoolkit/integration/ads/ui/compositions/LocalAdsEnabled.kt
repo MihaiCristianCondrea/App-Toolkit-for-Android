@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions
 
 import androidx.compose.runtime.compositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 
 /**
  * Overrides whether the ad slots below it may request and render ads, for example `false` in a

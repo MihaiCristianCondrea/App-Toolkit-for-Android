@@ -25,10 +25,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 
-class CreateIssueRequestMappersTest {
+class CreateIssueRequestDtoMappersTest {
     @Test
     fun reportDataBecomesTheGithubRequestWithoutChangingItsFormatting() {
-        val request = report(email = "author@example.com").toCreateIssueRequest()
+        val request = report(email = "author@example.com").toCreateIssueRequestDto()
         val deviceTable = """
             | Item | Value |
             | --- | --- |
@@ -60,7 +60,7 @@ class CreateIssueRequestMappersTest {
 
     @Test
     fun emptyOptionalFieldsDoNotProduceSections() {
-        val body = report(email = null).toCreateIssueRequest().body
+        val body = report(email = null).toCreateIssueRequestDto().body
 
         assertFalse(body.contains("## Extra info"))
         assertFalse(body.contains("Reported by"))
@@ -77,7 +77,7 @@ class CreateIssueRequestMappersTest {
                     ),
                 ),
             )
-            .toCreateIssueRequest().body
+            .toCreateIssueRequestDto().body
 
         assertTrue(body.contains("| Host\\|field | Value\\|detail |\n"))
         assertTrue(body.contains("| Multi<br>line | Line 1<br>Line 2<br>Line 3 |\n"))

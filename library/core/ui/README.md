@@ -52,7 +52,7 @@ page frame, state handling, analytics hooks, and shared components.
 - `ChoicePreferenceItem`, the settings row that shows the chosen option and opens a radio-list
   dialog to change it. Its `icon` is optional; the Toolkit's settings rows go without one, while
   their dialogs keep an icon on top through `dialogIcon`.
-- `CelebrationConfetti` (`views/effects`), the shared particle overlay for About and onboarding.
+- `CelebrationConfetti` (`effects`), the shared particle overlay for About and onboarding.
   Each feature controls when it mounts and removes the overlay.
 - Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, effects, and
   adaptive-window helpers.

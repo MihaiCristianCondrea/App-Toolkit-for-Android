@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">アプリがインストールされていません</string>
     <string name="welcome">ようこそ</string>
+    <string name="share_chooser_title">共有</string>
 </resources>

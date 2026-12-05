@@ -27,10 +27,11 @@ import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemeModePreferenceValues
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemePreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toThemeMode
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -101,7 +102,7 @@ class DefaultSeasonalThemePreferencesDataSource(
                 paletteId = sanitizeStaticPaletteId(id = preferences[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT),
                 dynamicColors = preferences[ThemePreferenceKeys.dynamicColors] != false,
                 snapshot = preferences.readHolidaySnapshot(),
-                themeMode = preferences[ThemePreferenceKeys.themeMode] ?: ThemeModePreferenceValues.FOLLOW_SYSTEM,
+                themeMode = preferences[ThemePreferenceKeys.themeMode].toThemeMode(),
             )
             val next = transform(current)
             if (next.paletteId != current.paletteId) {
@@ -110,7 +111,9 @@ class DefaultSeasonalThemePreferencesDataSource(
             if (next.dynamicColors != current.dynamicColors) {
                 preferences[ThemePreferenceKeys.dynamicColors] = next.dynamicColors
             }
-            if (next.themeMode != current.themeMode) preferences[ThemePreferenceKeys.themeMode] = next.themeMode
+            if (next.themeMode != current.themeMode) {
+                preferences[ThemePreferenceKeys.themeMode] = next.themeMode.toPreferenceValue()
+            }
             if (next.snapshot != current.snapshot) preferences.writeHolidaySnapshot(next.snapshot)
         }
     }
@@ -123,7 +126,7 @@ class DefaultSeasonalThemePreferencesDataSource(
             season = season,
             previousPaletteId = sanitizeStaticPaletteId(id = this[SeasonalPreferenceKeys.previousPaletteId] ?: StaticPaletteIds.DEFAULT),
             previousDynamicColors = this[SeasonalPreferenceKeys.previousDynamicColors] != false,
-            previousThemeMode = this[SeasonalPreferenceKeys.previousThemeMode],
+            previousThemeMode = this[SeasonalPreferenceKeys.previousThemeMode]?.toThemeMode(),
         )
     }
 
@@ -137,8 +140,12 @@ class DefaultSeasonalThemePreferencesDataSource(
             this[SeasonalPreferenceKeys.holidaySeason] = snapshot.season.name
             this[SeasonalPreferenceKeys.previousPaletteId] = snapshot.previousPaletteId
             this[SeasonalPreferenceKeys.previousDynamicColors] = snapshot.previousDynamicColors
-            if (snapshot.previousThemeMode != null) this[SeasonalPreferenceKeys.previousThemeMode] = snapshot.previousThemeMode
-            else remove(SeasonalPreferenceKeys.previousThemeMode)
+            val previousThemeMode = snapshot.previousThemeMode
+            if (previousThemeMode != null) {
+                this[SeasonalPreferenceKeys.previousThemeMode] = previousThemeMode.toPreferenceValue()
+            } else {
+                remove(SeasonalPreferenceKeys.previousThemeMode)
+            }
         }
     }
 }

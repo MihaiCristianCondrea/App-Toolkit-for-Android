@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Hindi naka-install ang app</string>
     <string name="welcome">Maligayang pagdating</string>
+    <string name="share_chooser_title">Ibahagi</string>
 </resources>

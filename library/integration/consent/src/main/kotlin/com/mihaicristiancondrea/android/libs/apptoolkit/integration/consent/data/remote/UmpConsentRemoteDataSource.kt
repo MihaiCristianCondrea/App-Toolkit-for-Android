@@ -24,6 +24,7 @@ import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
@@ -218,7 +219,7 @@ class UmpConsentRemoteDataSource(
             Log.w(
                 ConsentLogTags.CONSENT,
                 "Requesting consent without an AdMob app id: the host app declares no valid " +
-                        "${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data."
+                        "${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data."
             )
         }
 

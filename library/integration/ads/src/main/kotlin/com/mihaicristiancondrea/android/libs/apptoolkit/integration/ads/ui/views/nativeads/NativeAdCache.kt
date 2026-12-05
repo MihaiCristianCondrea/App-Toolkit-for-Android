@@ -24,6 +24,8 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.adapters.mainThreadPoster
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAd
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 

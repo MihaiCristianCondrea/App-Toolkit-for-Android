@@ -17,12 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common
 
-import android.app.Activity
-import android.app.Application
-import android.os.Bundle
 import androidx.compose.ui.ComposeUiFlags
 import androidx.compose.ui.ExperimentalComposeUiApi
-import androidx.lifecycle.LifecycleObserver
 import androidx.multidex.MultiDexApplication
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
@@ -41,13 +37,11 @@ import org.koin.android.ext.android.getKoin
 /**
  * Base application class providing common initialization for the toolkit.
  *
- * It runs the host graph's synchronous startup, registers activity lifecycle callbacks and
- * launches asynchronous initialization work inside an application wide
- * coroutine scope. Subclasses can override [onInitializeApp] to perform
+ * It runs the host graph's synchronous startup and launches asynchronous initialization work
+ * inside an application-wide coroutine scope. Subclasses can override [onInitializeApp] to perform
  * additional setup before the app is marked as ready via [isAppLoaded].
  */
-open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLifecycleCallbacks,
-    LifecycleObserver {
+open class AppToolkitApplication : MultiDexApplication() {
 
     private val applicationStartup: ApplicationStartup? by lazy { getKoin().getOrNull() }
     protected open val dispatchers: DispatcherProvider
@@ -96,7 +90,6 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
         }
         super.onCreate()
         applicationStartup?.initialize(application = this)
-        registerActivityLifecycleCallbacks(this)
         applicationScope.launch {
             initializeApp()
         }
@@ -134,14 +127,6 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
     private fun finalizeInitialization() {
         isAppLoaded = true
     }
-
-    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-    override fun onActivityStarted(activity: Activity) {}
-    override fun onActivityResumed(activity: Activity) {}
-    override fun onActivityPaused(activity: Activity) {}
-    override fun onActivityStopped(activity: Activity) {}
-    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-    override fun onActivityDestroyed(activity: Activity) {}
 
     override fun onTerminate() {
         super.onTerminate()

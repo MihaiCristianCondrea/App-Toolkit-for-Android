@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Uygulama yüklü değil</string>
     <string name="welcome">Hoş geldiniz</string>
+    <string name="share_chooser_title">Paylaş</string>
 </resources>

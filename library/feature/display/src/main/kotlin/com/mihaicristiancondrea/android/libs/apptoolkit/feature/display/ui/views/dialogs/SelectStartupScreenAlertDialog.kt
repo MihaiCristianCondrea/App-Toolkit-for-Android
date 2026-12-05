@@ -42,7 +42,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.RadioButtonPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.dialogContentHeight
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.modifiers.dialogContentHeight
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DialogContentSizing
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import kotlinx.collections.immutable.ImmutableList

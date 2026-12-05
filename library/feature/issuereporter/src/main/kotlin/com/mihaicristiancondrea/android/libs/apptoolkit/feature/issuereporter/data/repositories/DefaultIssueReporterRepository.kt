@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.da
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.IssueReporterRemoteDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.mappers.toCreateIssueRequest
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.mappers.toCreateIssueRequestDto
 
 /**
  * Sends reports through [remoteDataSource] and captures device details through
@@ -54,7 +54,7 @@ class DefaultIssueReporterRepository(
         )
         return networkCall {
             remoteDataSource.createIssue(
-                payload = report.toCreateIssueRequest(),
+                payload = report.toCreateIssueRequestDto(),
                 target = target,
                 token = token,
             )

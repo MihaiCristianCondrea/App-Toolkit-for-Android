@@ -24,7 +24,7 @@ import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAppInstalled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.hasPackageVisible
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 
@@ -42,19 +42,21 @@ class DefaultInstalledAppsRepository(
     private val appContext = context.applicationContext
 
     override suspend fun isInstalled(packageName: String): Boolean = withContext(dispatchers.io) {
-        packageName.isNotBlank() && appContext.isAppInstalled(packageName)
+        packageName.isNotBlank() && appContext.packageManager.hasPackageVisible(packageName)
     }
 
     override suspend fun getInstalledPackages(packageNames: Collection<String>): Set<String> =
         withContext(dispatchers.io) {
-            packageNames.filter { it.isNotBlank() && appContext.isAppInstalled(it) }.toSet()
+            packageNames
+                .filter { it.isNotBlank() && appContext.packageManager.hasPackageVisible(it) }
+                .toSet()
         }
 
     override suspend fun getInstallInfo(packageName: String): AppInstallInfo {
         if (packageName.isBlank()) return AppInstallInfo(isInstalled = false, versionInfo = null)
         return withContext(dispatchers.io) {
             AppInstallInfo(
-                isInstalled = appContext.isAppInstalled(packageName),
+                isInstalled = appContext.packageManager.hasPackageVisible(packageName),
                 versionInfo = appContext.packageManager.getVersionMetadata(packageName),
             )
         }

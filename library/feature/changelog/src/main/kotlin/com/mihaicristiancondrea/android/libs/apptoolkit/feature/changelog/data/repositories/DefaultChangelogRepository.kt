@@ -18,13 +18,13 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.appChangelogUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.ApiHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.mappers.toNetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.ChangelogRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.mappers.toChangelogReleases
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownResponse
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownResponseDto
 import io.ktor.http.HttpStatusCode
 import kotlinx.coroutines.withContext
 
@@ -62,7 +62,7 @@ class DefaultChangelogRepository(
         }
 
         val primary = remoteDataSource.fetchMarkdown(
-            url = ApiHost.appChangelogUrl(
+            url = appChangelogUrl(
                 packageName = packageName,
                 baseUrl = apiBaseUrl,
             ),
@@ -84,7 +84,7 @@ class DefaultChangelogRepository(
         return remoteDataSource.fetchMarkdown(url = legacyChangelogUrl).bodyOrThrow()
     }
 
-    private fun MarkdownResponse.bodyOrThrow(): String {
+    private fun MarkdownResponseDto.bodyOrThrow(): String {
         status.toNetworkException()?.let { failure -> throw failure }
         return body
     }

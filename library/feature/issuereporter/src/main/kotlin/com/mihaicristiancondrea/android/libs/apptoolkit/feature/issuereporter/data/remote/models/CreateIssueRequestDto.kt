@@ -29,7 +29,7 @@ import kotlinx.serialization.Serializable
  * @property assignees Optional GitHub usernames assigned to the created issue.
  */
 @Serializable
-data class CreateIssueRequest(
+data class CreateIssueRequestDto(
     @SerialName("title") val title: String,
     @SerialName("body") val body: String,
     @SerialName("labels") val labels: List<String>? = null,

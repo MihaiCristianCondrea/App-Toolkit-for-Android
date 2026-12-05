@@ -29,7 +29,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.effects.rememberTapThreshold
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.effects.CelebrationConfetti
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.effects.CelebrationConfetti
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds

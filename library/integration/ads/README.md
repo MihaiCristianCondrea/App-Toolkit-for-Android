@@ -13,7 +13,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 - The ad rendering primitives, in `ui/views` by kind:
   - `banners`: `AdBanner`.
   - `nativeads`: `NativeAdSlot`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`,
-    `rememberNativeAd`, `rememberNativeAdState`, `NativeAdCache` and the renderer.
+    `NativeAdCache` and the renderer.
   - `nativeads/templates`: the Android View templates a host can reuse in its own factory:
     `NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder`, the view and
     drawable builders, and `AspectRatioFrameLayout`.
@@ -22,11 +22,15 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
   Their models (`AdsConfig`, `NativeAdPresentation`,
   `NativeAdStyle`, `NativeAdPalette`, `NativeAdSlotState`) in `ui/models`; `AdSlotLoadException` and
   `AdSlotNotRequestedException` in `ui/exceptions`; and `AdLoadReporter` in `ui/analytics`.
-- `LocalAdsEnabled` and `rememberAdsEnabled` in `ui/compositions`, with `LocalNativeAdLoaderClient`
-  and `LocalNativeAdViewFactory`. `rememberAdsEnabled` follows `AdsSettingsRepository.adsEnabled`
+- `LocalAdsEnabled`, `LocalNativeAdLoaderClient` and `LocalNativeAdViewFactory` in
+  `ui/compositions`.
+- The composables that observe state, in `ui/effects`: `rememberNativeAd` and
+  `rememberNativeAdState`, which load an ad for as long as they are composed, and
+  `rememberAdsEnabled`, which follows `AdsSettingsRepository.adsEnabled`
   unless `LocalAdsEnabled` provides a value, and stays off without a bound repository.
-- `AdsSdkState` in `data/remote`, the SDK readiness the ad slots wait for; `DebugAdsConstants` and the
-  ad unit selectors in `data/constants`; and the `AdsQualifiers` Koin names in `di`.
+- `AdsSdkState` in `data/remote`, the SDK readiness the ad slots wait for; `DebugAdsConstants` in
+  `data/constants` and the ad unit selectors (`bannerAdUnitId`, `nativeAdUnitId`,
+  `appOpenAdUnitId`) in `data/transformers`; and the `AdsQualifiers` Koin names in `di`.
 - The `sponsored_ad_label_plain` disclosure string and its translations.
 - Ads settings repository, ViewModel and screen, and `adsSettingsScreen()`, the registration of
   `AdsSettingsScreen` (opened from the privacy page).

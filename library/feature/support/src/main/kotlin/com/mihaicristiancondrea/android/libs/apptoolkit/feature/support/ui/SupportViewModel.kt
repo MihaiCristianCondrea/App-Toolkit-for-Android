@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.beginCheckoutEvent

@@ -15,14 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models
 
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DialogContentSizing
+import io.ktor.http.HttpStatusCode
 
-/** Applies [sizing] to a dialog body. */
-fun Modifier.dialogContentHeight(sizing: DialogContentSizing): Modifier = when (sizing) {
-    is DialogContentSizing.WrapContent -> this
-    is DialogContentSizing.FractionOfScreen -> this.fillMaxHeight(fraction = sizing.fraction)
-}
+/** HTTP status and raw Markdown used to choose the changelog source and handle failed statuses. */
+data class MarkdownResponseDto(
+    val status: HttpStatusCode,
+    val body: String,
+)

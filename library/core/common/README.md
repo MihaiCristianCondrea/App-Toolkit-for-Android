@@ -16,7 +16,11 @@ Android utility abstractions shared across the toolkit.
   the API 33+ token first, then the launcher intent, and returns `AppLaunchResult` (`Launched`,
   `NotInstalled`, `Failed`) without showing UI itself.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
-  manifest contract and its cached, main-safe platform implementation.
+  manifest contract and its cached, main-safe platform implementation. The manifest key and ID
+  format are in `data/constants/AdMobAppIdConstants`, and `sanitizeAdMobAppId` in
+  `data/transformers` trims and checks a raw value.
+- `ApiHost` and `GithubConstants` in `data/constants`, and the URL builders in `data/transformers`:
+  `appsUrl`, `appDetailsUrl` and `appChangelogUrl` for the metadata API, and `githubChangelogUrl`.
 - Analytics and billing value models, and the application-facing theme preference model.
 - `ui.adapters.ClipboardWriter` and its `SystemClipboardWriter`, the UI bridge to the system
   clipboard, so a ViewModel copies text without holding a `Context`. It holds no application data. It

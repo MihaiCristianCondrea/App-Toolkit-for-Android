@@ -218,9 +218,32 @@
   `ui.views`, motion in `ui.styles.motion` and the `CompositionLocal`s in `ui.compositions`.
   `ReadingProgressHeight` is `ArticleTopBarConstants.READING_PROGRESS_HEIGHT`. The shell's
   `CompositionLocal`s moved to `shell.ui.compositions`. The migration guide maps each import.
+- Constants objects hold only constants. The metadata API URLs are built by `appsUrl`,
+  `appDetailsUrl` and `appChangelogUrl`, and the GitHub changelog URL by `githubChangelogUrl`, all
+  in `core.common.data.transformers`. The ad unit selectors moved to
+  `integration.ads.data.transformers`, which adds `appOpenAdUnitId`. The AdMob manifest key and ID
+  format are in `AdMobAppIdConstants`, and `AdMobAppIdDataSource.sanitize` is
+  `sanitizeAdMobAppId`.
+- More declarations moved to the package named for their responsibility: `dedupeStaticPaletteIds`
+  to `core.designsystem.ui.transformers`, `CelebrationConfetti` to `core.ui.effects`,
+  `rememberAdsEnabled`, `rememberNativeAd` and `rememberNativeAdState` to
+  `integration.ads.ui.effects`, `DonationProductIds` to `feature.support.data.constants` and
+  `Modifier.dialogContentHeight` to `feature.display.ui.views.modifiers`. `MarkdownResponse` and
+  `CreateIssueRequest` are `MarkdownResponseDto` and `CreateIssueRequestDto`.
+- `HolidayThemePreferences.themeMode` and `HolidayThemeSnapshot.previousThemeMode` are `ThemeMode`
+  values. Stored values are unchanged.
+- `AppToolkitApplication` no longer implements `Application.ActivityLifecycleCallbacks` or
+  `LifecycleObserver`, whose callbacks were empty.
+- `AppTheme` sets the navigation bar's icon contrast from the resolved theme, as it does the status
+  bar's.
 
 ### Fixed
 
+- The share sheet for the app is titled "Share" in the person's language, in place of an
+  untranslated "Send mail using".
+- App notification settings open without an invalid channel ID extra.
+- `BasicAlertDialog` no longer reserves space for an icon, title or dismiss button it does not
+  show, and no longer restarts its content animation on every recomposition.
 - A consent request that completed while a newer one started no longer clears the newer request's
   tracking, which could start a second UMP round trip at the same time.
 
@@ -254,6 +277,7 @@
 - `SizeConstants` and `NavigationBarsVerticalSpacer`. Use Material defaults, `MaterialTheme.spacing`
   and `MaterialTheme.size`, or explicit `dp` values; the migration guide maps every constant.
 - `ThemePaletteProvider`; call `paletteById` in `core.designsystem.ui.mappers`.
+- `PackageManager.isAppInstalled` and `Context.isAppInstalled`; call `hasPackageVisible`.
 
 
 ---

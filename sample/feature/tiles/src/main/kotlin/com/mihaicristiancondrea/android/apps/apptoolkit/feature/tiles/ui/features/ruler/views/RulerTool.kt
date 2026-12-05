@@ -87,6 +87,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants.RulerToolConstants.STRIP_WIDTH
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.mappers.rulerScales
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerGeometry
@@ -174,7 +175,7 @@ fun RulerTool(
                         }
                     },
             ) {
-                val thickness = RulerStripWidth.toPx()
+                val thickness = STRIP_WIDTH.toPx()
                 for ((_, edge) in scales) {
                     drawStrip(edge, geometry, thickness, colors.strip)
                 }
@@ -207,10 +208,10 @@ fun RulerTool(
             val reading = (if (settings.advanced) state.end - state.start else state.marker) * lengthPx / pixelsPerMillimetre
             val edges = scales.map { it.second }.toSet()
             val inset = Modifier.padding(
-                start = if (!landscape && RulerEdge.Start in edges) RulerStripWidth else MaterialTheme.spacing.none,
-                end = if (!landscape && RulerEdge.End in edges) RulerStripWidth else MaterialTheme.spacing.none,
-                top = if (landscape && RulerEdge.Start in edges) RulerStripWidth else MaterialTheme.spacing.none,
-                bottom = if (landscape && RulerEdge.End in edges) RulerStripWidth else MaterialTheme.spacing.none,
+                start = if (!landscape && RulerEdge.Start in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
+                end = if (!landscape && RulerEdge.End in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
+                top = if (landscape && RulerEdge.Start in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
+                bottom = if (landscape && RulerEdge.End in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
             )
             Box(Modifier.fillMaxSize().then(inset).safeDrawingPadding()) {
                 RulerPanel(state, reading, landscape, onEvent, onClose)
@@ -532,5 +533,3 @@ private fun DrawScope.drawScale(
         }
     }
 }
-
-private val RulerStripWidth = 64.dp

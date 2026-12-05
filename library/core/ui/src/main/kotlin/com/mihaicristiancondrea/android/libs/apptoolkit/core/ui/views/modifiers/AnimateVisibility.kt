@@ -44,6 +44,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalInsideEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SCALE_INITIAL_SCALE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_DISTANCE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_INITIAL_SCALE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenEntrance
@@ -174,15 +177,6 @@ fun Modifier.animateVisibility(
 
 private val NoOp: () -> Unit = {}
 
-/** How far below its place a [EntranceStyle.Slide] element starts. */
-private val SlideDistance = 32.dp
-
-/** The size a [EntranceStyle.Slide] element starts at, as it rises. */
-private const val SlideInitialScale = 0.98f
-
-/** The size a [EntranceStyle.Scale] element starts at. */
-private const val InitialScale = 0.92f
-
 /** Where an entering element waits in the cascade; null enters as soon as it is placed. */
 private data class CascadePosition(val index: Int?, val staggerDelayMillis: Long, val maxStaggeredItems: Int)
 
@@ -259,7 +253,7 @@ private class EntranceNode(
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         val lookingAhead = isLookingAhead
-        val distance = SlideDistance.toPx()
+        val distance = SLIDE_DISTANCE.toPx()
         return layout(placeable.width, placeable.height) {
             if (awaitingPlacement && !lookingAhead) {
                 awaitingPlacement = false
@@ -307,12 +301,12 @@ private class EntranceNode(
         when (style) {
             EntranceStyle.Slide -> {
                 translationY = (1f - spatial.value) * distance
-                val scale = SlideInitialScale + (1f - SlideInitialScale) * spatial.value
+                val scale = SLIDE_INITIAL_SCALE + (1f - SLIDE_INITIAL_SCALE) * spatial.value
                 scaleX = scale
                 scaleY = scale
             }
             EntranceStyle.Scale -> {
-                val scale = InitialScale + (1f - InitialScale) * spatial.value
+                val scale = SCALE_INITIAL_SCALE + (1f - SCALE_INITIAL_SCALE) * spatial.value
                 scaleX = scale
                 scaleY = scale
             }

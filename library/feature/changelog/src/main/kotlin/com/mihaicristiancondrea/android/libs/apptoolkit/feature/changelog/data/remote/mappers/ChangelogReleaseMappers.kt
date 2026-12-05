@@ -18,8 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.mappers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.markdownHeadings
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.splitAtThematicBreaks
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.trimReleaseMarkdown
 
-private val heading = Regex(pattern = """^ {0,3}(#{1,6})[\t ]+(.+?)[\t ]*#*[\t ]*$""")
 private val date = Regex(pattern = """[A-Za-z]+[\t ]+\d{1,2},[\t ]+\d{4}""")
 private val versionHeading = Regex(
     pattern = """(?:Version[\t ]+|v)?\[?(\d[^ \t\]]*)]?(?:[\t ]+[-:(].*|[\t ]*:.*)?""",
@@ -30,23 +32,18 @@ private val versionLine = Regex(
     option = RegexOption.IGNORE_CASE,
 )
 
-/** Three or more of the same `-`, `*` or `_`, spaces allowed between, indented at most three. */
-private val thematicBreak = Regex(pattern = """^ {0,3}([-*_])(?:\s*\1){2,}\s*$""")
-
-/** Maps raw changelog Markdown into releases in document order and marks exact matches for [currentVersion]. */
+/**
+ * Maps raw changelog Markdown into releases in document order and marks exact matches for
+ * [currentVersion].
+ */
 internal fun String.toChangelogReleases(currentVersion: String): List<ChangelogRelease> {
     if (isBlank()) return emptyList()
     val lines = lines()
-    val fence = MarkdownFence()
     val boundaries = mutableListOf<Int>()
     val titles = mutableListOf<String>()
     var releaseLevel: Int? = null
 
-    lines.forEachIndexed { index, line ->
-        if (fence.consume(line = line)) return@forEachIndexed
-        val match = heading.matchEntire(input = line) ?: return@forEachIndexed
-        val level = match.groupValues[1].length
-        val title = match.groupValues[2]
+    lines.markdownHeadings().forEach { (index, level, title) ->
         val isUnreleased = title
             .removeSurrounding(prefix = "[", suffix = "]")
             .equals(other = "Unreleased", ignoreCase = true)
@@ -117,74 +114,4 @@ internal fun String.toChangelogReleases(currentVersion: String): List<ChangelogR
         )
     }
     return releases
-}
-
-/**
- * Splits Markdown at its thematic breaks (`---`, `***` or `___` on a line of their own) and drops
- * blank sections.
- *
- * A break counts only after a blank line, or at the start: under a line of text, `---` underlines
- * a heading instead. Lines inside a fenced code block are never breaks.
- */
-internal fun String.splitAtThematicBreaks(): List<String> {
-    val parts = mutableListOf<String>()
-    val current = StringBuilder()
-    val fence = MarkdownFence()
-    var previousBlank = true
-    lineSequence().forEach { line ->
-        val trimmed = line.trim()
-        val fenced = fence.consume(line = line)
-        if (!fenced && previousBlank && thematicBreak.matches(input = line)) {
-            parts += current.toString()
-            current.clear()
-        } else {
-            current.appendLine(line)
-        }
-        previousBlank = trimmed.isEmpty()
-    }
-    parts += current.toString()
-    return parts.mapNotNull { part -> part.trim().takeIf { it.isNotEmpty() } }
-}
-
-/** Removes a trailing thematic break while keeping literal text and fenced Markdown intact. */
-internal fun String.trimReleaseMarkdown(): String {
-    val lines = trimEnd().lines()
-    if ((lines.size < 2) || lines[lines.lastIndex - 1].isNotBlank() || !thematicBreak.matches(input = lines.last())) {
-        return trim()
-    }
-    val fence = MarkdownFence()
-    for (index in 0 until lines.lastIndex) {
-        fence.consume(line = lines[index])
-    }
-    return if (fence.consume(line = lines.last())) {
-        trim()
-    } else {
-        lines.dropLast(n = 1).joinToString(separator = "\n").trim()
-    }
-}
-
-/** Tracks backtick and tilde code fences across consecutive Markdown lines. */
-private class MarkdownFence {
-    private var marker: Char? = null
-    private var length: Int = 0
-
-    /** True for every line belonging to a fence, including its opening and closing lines. */
-    fun consume(line: String): Boolean {
-        val wasOpen = marker != null
-        val indent = line.takeWhile { it == ' ' }.length
-        if (indent > 3) return wasOpen
-        val text = line.substring(startIndex = indent)
-        val character = text.firstOrNull()
-        if ((character != '`') && (character != '~')) return wasOpen
-        val run = text.takeWhile { it == character }.length
-        val suffix = text.substring(startIndex = run)
-        if (wasOpen) {
-            if ((character == marker) && (run >= length) && suffix.isBlank()) marker = null
-            return true
-        }
-        if ((run < 3) || ((character == '`') && ('`' in suffix))) return false
-        marker = character
-        length = run
-        return true
-    }
 }

@@ -22,7 +22,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAppInstalled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.hasPackageVisible
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import io.mockk.every
 import io.mockk.mockk
@@ -94,14 +94,14 @@ class DefaultInstalledAppsRepositoryTest {
         val extensions = "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.PackageManagerExtensionsKt"
         mockkStatic(extensions)
         try {
-            every { context.isAppInstalled("example.installed") } returns true
-            every { context.isAppInstalled("example.missing") } returns false
+            every { manager.hasPackageVisible("example.installed") } returns true
+            every { manager.hasPackageVisible("example.missing") } returns false
             val repository = DefaultInstalledAppsRepository(context, TestDispatchers(StandardTestDispatcher(testScheduler)))
             assertEquals(
                 setOf("example.installed"),
                 repository.getInstalledPackages(listOf("", "example.installed", "example.missing", "example.installed")),
             )
-            verify(exactly = 0) { context.isAppInstalled("") }
+            verify(exactly = 0) { manager.hasPackageVisible("") }
         } finally {
             unmockkStatic(extensions)
         }
@@ -113,7 +113,7 @@ class DefaultInstalledAppsRepositoryTest {
         mockkStatic(extensions)
         try {
             val version = AppVersionMetadata(versionName = "1.2", versionCode = 12)
-            every { context.isAppInstalled("example.app") } returns true
+            every { manager.hasPackageVisible("example.app") } returns true
             every { manager.getVersionMetadata("example.app") } returns version
             val repository = DefaultInstalledAppsRepository(context, TestDispatchers(StandardTestDispatcher(testScheduler)))
             val info = repository.getInstallInfo("example.app")

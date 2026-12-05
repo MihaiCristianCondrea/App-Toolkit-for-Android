@@ -15,12 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
-/** Selects a banner ad unit ID while keeping debug IDs centralized in the toolkit library. */
-fun bannerAdUnitId(isDebug: Boolean, releaseId: String): String =
-    if (isDebug) DebugAdsConstants.BANNER_AD_UNIT_ID else releaseId
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 
-/** Selects a native ad unit ID while keeping debug IDs centralized in the toolkit library. */
-fun nativeAdUnitId(isDebug: Boolean, releaseId: String): String =
-    if (isDebug) DebugAdsConstants.NATIVE_AD_UNIT_ID else releaseId
+/** Starting offsets and sizes of the entrance styles. */
+internal object EntranceConstants {
+    /** How far below its place a [EntranceStyle.Slide] element starts. */
+    val SLIDE_DISTANCE: Dp = 32.dp
+
+    /** The size a [EntranceStyle.Slide] element starts at, as it rises. */
+    const val SLIDE_INITIAL_SCALE: Float = 0.98f
+
+    /** The size a [EntranceStyle.Scale] element starts at. */
+    const val SCALE_INITIAL_SCALE: Float = 0.92f
+}

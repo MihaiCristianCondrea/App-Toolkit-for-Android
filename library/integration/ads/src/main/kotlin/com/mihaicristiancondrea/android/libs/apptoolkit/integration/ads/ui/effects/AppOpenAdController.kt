@@ -28,6 +28,7 @@ import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
@@ -161,7 +162,7 @@ open class AppOpenAdController(
                 Log.e(
                     AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
                     "Skipping Mobile Ads initialization: the host app declares no valid " +
-                        "${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data.",
+                        "${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data.",
                 )
                 diagnostics?.logBreadcrumb(
                     message = "Mobile Ads initialization skipped: missing AdMob app ID",

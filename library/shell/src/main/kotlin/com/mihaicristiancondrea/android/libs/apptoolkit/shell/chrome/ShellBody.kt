@@ -117,6 +117,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MINI_PLAYER_RESERVE
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -193,7 +194,7 @@ internal fun ShellBody(
     }
 
     // Content and the floating action button keep clear of the docked player.
-    val playerReserve by animateDpAsState(if (playerActive) MiniPlayerReserve else 0.dp, label = "PlayerReserve")
+    val playerReserve by animateDpAsState(if (playerActive) MINI_PLAYER_RESERVE else 0.dp, label = "PlayerReserve")
 
     // The tabs' snackbars, drawn by this scaffold above the bars, the player and the buttons. The
     // host is the shell's, so the app can show its own messages here too.

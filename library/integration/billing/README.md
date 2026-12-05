@@ -99,6 +99,8 @@ flowchart TD
 - `DefaultBillingRepository`: BillingClient callbacks, mutex-guarded connection retries via
   `awaitBillingCallback`, product-detail replay, retry policy, past-purchase queries, donation
   consumption, and subscription acknowledgement.
+- `awaitBillingCallback`, in `data/adapters`: bridges one BillingClient callback to a suspending
+  call that accepts only the first response.
 
 ## Current risks
 

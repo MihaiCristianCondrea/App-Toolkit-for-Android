@@ -24,6 +24,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MINI_PLAYER_HEIGHT
 
 /**
  * Sizes and places the player between its docked pill and the full window, reading [progress] and
@@ -44,7 +45,7 @@ internal fun Modifier.playerFrame(
     val endPx = lerp(12.dp, 0.dp, fraction).roundToPx().coerceAtLeast(0)
     val bottomPx = lerp(dockBottom() + 8.dp, 0.dp, fraction).roundToPx().coerceAtLeast(0)
     val width = (constraints.maxWidth - startPx - endPx).coerceAtLeast(0)
-    val height = lerp(MiniPlayerHeight, fullHeight, fraction).roundToPx()
+    val height = lerp(MINI_PLAYER_HEIGHT, fullHeight, fraction).roundToPx()
         .coerceIn(0, (constraints.maxHeight - bottomPx).coerceAtLeast(0))
     val placeable = measurable.measure(Constraints.fixed(width, height))
     layout(constraints.maxWidth, constraints.constrainHeight(height + bottomPx)) {

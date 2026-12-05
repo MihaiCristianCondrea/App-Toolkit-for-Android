@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.koin.core.module.Module
@@ -26,22 +27,24 @@ import org.koin.dsl.module
 
 val adsIntegrationModule: Module = module {
     single<AdsConfig>(named(name = AdsQualifiers.NATIVE_AD)) {
-        AdsConfig(bannerAdUnitId = AdsConstants.NATIVE_AD_UNIT_ID)
+        AdsConfig(bannerAdUnitId = nativeAdUnitIdForBuild(AdsConstants.NATIVE_AD_UNIT_ID))
     }
 
     single<AdsConfig>(named(name = AdsQualifiers.NO_DATA_NATIVE_AD)) {
-        AdsConfig(bannerAdUnitId = AdsConstants.NO_DATA_NATIVE_AD_UNIT_ID)
+        AdsConfig(bannerAdUnitId = nativeAdUnitIdForBuild(AdsConstants.NO_DATA_NATIVE_AD_UNIT_ID))
     }
 
     single<AdsConfig>(named(name = AdsQualifiers.BOTTOM_NAV_BAR_NATIVE_AD)) {
-        AdsConfig(bannerAdUnitId = AdsConstants.BOTTOM_NAV_BAR_NATIVE_AD_UNIT_ID)
+        AdsConfig(
+            bannerAdUnitId = nativeAdUnitIdForBuild(AdsConstants.BOTTOM_NAV_BAR_NATIVE_AD_UNIT_ID),
+        )
     }
 
     single<AdsConfig>(named(name = AdsQualifiers.HELP_NATIVE_AD)) {
-        AdsConfig(bannerAdUnitId = AdsConstants.HELP_NATIVE_AD_UNIT_ID)
+        AdsConfig(bannerAdUnitId = nativeAdUnitIdForBuild(AdsConstants.HELP_NATIVE_AD_UNIT_ID))
     }
 
     single<AdsConfig>(named(name = AdsQualifiers.SUPPORT_NATIVE_AD)) {
-        AdsConfig(bannerAdUnitId = AdsConstants.SUPPORT_NATIVE_AD_UNIT_ID)
+        AdsConfig(bannerAdUnitId = nativeAdUnitIdForBuild(AdsConstants.SUPPORT_NATIVE_AD_UNIT_ID))
     }
 }

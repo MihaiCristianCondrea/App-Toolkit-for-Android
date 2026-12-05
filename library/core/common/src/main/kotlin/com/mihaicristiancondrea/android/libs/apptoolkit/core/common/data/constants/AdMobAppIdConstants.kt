@@ -15,14 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.mappers
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.models.CreateIssueRequest
+/** The manifest entry and format of a host app's AdMob application id. */
+object AdMobAppIdConstants {
+    /** Manifest `<meta-data>` key read by the Google Mobile Ads SDK. */
+    const val MANIFEST_METADATA_KEY: String = "com.google.android.gms.ads.APPLICATION_ID"
 
-internal fun Report.toCreateIssueRequest(): CreateIssueRequest =
-    CreateIssueRequest(
-        title = title,
-        body = toGithubIssueBody(),
-        labels = listOf("bug", "from-mobile"),
-    )
+    /**
+     * Canonical AdMob app id format.
+     *
+     * Example: `ca-app-pub-3940256099942544~3347511713`
+     */
+    val AD_MOB_APP_ID_REGEX: Regex = Regex(pattern = "^ca-app-pub-[0-9]{16}~[0-9]{10}$")
+}

@@ -39,6 +39,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalBouncyAnimationsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rememberThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.orDefaultOnStorageFailure
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
@@ -125,8 +126,11 @@ fun AppTheme(content: @Composable () -> Unit) {
         SideEffect {
             // Wrapped contexts may have no Activity; only an Activity-backed view has a window to style.
             val window: Window = (view.context.findActivity() ?: return@SideEffect).window
-            WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
-                !isDarkTheme
+            // Edge-to-edge keeps both bars transparent; their icons follow the resolved app theme.
+            WindowCompat.getInsetsController(window, view).apply {
+                isAppearanceLightStatusBars = !isDarkTheme
+                isAppearanceLightNavigationBars = !isDarkTheme
+            }
         }
     }
 

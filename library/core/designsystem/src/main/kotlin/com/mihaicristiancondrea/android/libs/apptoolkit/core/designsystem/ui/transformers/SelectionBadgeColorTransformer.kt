@@ -15,16 +15,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SelectionBadgeConstants.CONTRAST_LUMINANCE_OFFSET
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SelectionBadgeConstants.DEEP_FRACTION
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SelectionBadgeConstants.PALE_FRACTION
 
 /**
- * Maps a swatch color to a light or dark badge color that contrasts with its check mark.
+ * Returns the light or dark tone of this swatch color that contrasts most with it, for the badge
+ * behind its check mark.
  */
 internal fun Color.toSelectionBadgeColor(): Color {
     val deep = lerp(this, Color.Black, DEEP_FRACTION)
@@ -35,5 +37,5 @@ internal fun Color.toSelectionBadgeColor(): Color {
 private fun contrast(first: Color, second: Color): Float {
     val lighter = maxOf(first.luminance(), second.luminance())
     val darker = minOf(first.luminance(), second.luminance())
-    return (lighter + 0.05f) / (darker + 0.05f)
+    return (lighter + CONTRAST_LUMINANCE_OFFSET) / (darker + CONTRAST_LUMINANCE_OFFSET)
 }

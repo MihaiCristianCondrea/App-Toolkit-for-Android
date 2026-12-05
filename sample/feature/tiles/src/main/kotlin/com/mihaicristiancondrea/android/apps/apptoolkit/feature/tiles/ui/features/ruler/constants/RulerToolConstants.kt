@@ -15,16 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.extensions
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.mappers.toNetworkException
-import io.ktor.client.statement.HttpResponse
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
-/**
- * Throws the `NetworkException` an error status stands for. The client is not set to throw on
- * error statuses, so without this an error body would be decoded as a catalogue.
- */
-internal fun HttpResponse.requireSuccess(): HttpResponse {
-    status.toNetworkException()?.let { failure -> throw failure }
-    return this
+/** Fixed sizes of the ruler tool. */
+internal object RulerToolConstants {
+    /** The width of each ruler strip along a screen edge. */
+    val STRIP_WIDTH: Dp = 64.dp
 }

@@ -39,7 +39,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSelectionBadgeColor
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.toSelectionBadgeColor
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**

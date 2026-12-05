@@ -156,7 +156,6 @@ fun Context.openAppNotificationSettings(): Boolean {
 
     val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
         putExtra(Settings.EXTRA_APP_PACKAGE, pkg)
-        putExtra(Settings.EXTRA_CHANNEL_ID, 0)
     }
     if (startActivitySafely(intent)) return true
 
@@ -182,6 +181,6 @@ fun Context.shareApp(
         putExtra(Intent.EXTRA_TEXT, message)
     }
 
-    val chooser = Intent.createChooser(send, getString(R.string.send_email_using))
+    val chooser = Intent.createChooser(send, getString(R.string.share_chooser_title))
     return startActivitySafely(chooser)
 }
