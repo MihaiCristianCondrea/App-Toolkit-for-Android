@@ -19,8 +19,15 @@
 - `ProductDetails.primaryOneTimePurchaseOffer()` in `integration.billing.data.extensions` picks the
   first one-time offer from Play Billing 8's offer list, with the legacy single offer as fallback.
 - `corePlatformModule(hostBuildConfig)` in `core.common.di` binds the dispatchers, installed-apps,
-  AdMob application ID, clipboard and build-info sources and the apps metadata host.
+  AdMob application ID source, `ClipboardWriter`, `BuildInfo` and the apps metadata host.
   `appToolkitFoundationModules` includes it.
+- `BuildInfo` in `core.common.config`: the host's application ID, version name, version code
+  (`Long`) and debug flag, bound once from `AppToolkitHostBuildConfig` without the GitHub token.
+- `ClipboardWriter` and `SystemClipboardWriter` in `core.common.ui.adapters`.
+- `FaqLocalDataSource` and `FaqRemoteDataSource` are interfaces, with `ResourceFaqLocalDataSource`
+  and `KtorFaqRemoteDataSource` as the defaults. A host replaces either source alone; the FAQ
+  repository keeps its normalization and fallback policy.
+- `OnboardingPages` and `OnboardingPage` in `feature.onboarding.config`.
 - `LegalLinks` in `core.ui.config` configures the URLs used by privacy, startup, diagnostics and FAQ.
 - `StartupPermissions` declares which runtime permissions startup should request. The Toolkit
   checks permission availability and handles the request.
@@ -120,11 +127,10 @@
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
   `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `String.toToken` in `feature.issuereporter.data.extensions`,
   `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
-  `feature.faq.ui.extensions`, `AppVersionInfo` in `feature.faq.ui.models`,
+  `feature.faq.ui.extensions`,
   `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in
   `feature.theme.ui.views`, and `DialogContentSizing` and `dialogContentHeight` in
   `feature.display.ui.models` and `feature.display.ui.extensions`. Update these imports.
-  `faqModule` now binds `AppVersionInfo`.
 - Display-only and theme-only strings moved from `:library:core:ui` to `:library:feature:display`
   and `:library:feature:theme`, and `summary_share_message` moved from `:library:feature:about` to
   `:library:navigation`. Read them through the owning module's `R`.
@@ -144,11 +150,28 @@
   `core.ui.analytics`, launch and context extensions to `core.common.ui.extensions`, constants to
   `core.common.data.constants` or `core.common.ui.constants`, and `AdLoadReporter` to
   `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
-  is internal; use `ClipboardRepository`.
-- Onboarding pages are data. A host binds an `OnboardingPagesDataSource` returning
-  `OnboardingPage.Info` (string and drawable resource ids) and `OnboardingPage.Custom` pages, which
-  the screen reads through `OnboardingPagesRepository` and its ViewModel. Custom pages are drawn by
+  is internal; use `ClipboardWriter`.
+- Onboarding pages are host configuration. A host binds `OnboardingPages` (`feature.onboarding.config`)
+  listing `OnboardingPage.Info` (string and drawable resource ids) and `OnboardingPage.Custom` pages,
+  which `OnboardingViewModel` reads when it is created. Custom pages are drawn by
   the `OnboardingPageContents` the host binds. `DefaultOnboardingIconContainer` takes a `Painter`.
+- `AdsSettingsRepository` moved to `integration.ads.data.repositories` and `OnboardingRepository`
+  to `feature.onboarding.data.repositories`, each beside its implementation. Update these imports.
+  `FakeAdsSettingsRepository` left `:library:core:testing`; tests use their own fake.
+- `BillingRepository` no longer extends `BillingCore` and has no public `close()`. The Koin graph
+  closes the Play Billing client.
+- About, changelog, diagnostics, consent, ads and FAQ read `BuildInfo` in place of
+  `BuildInfoRepository` and `AppVersionInfo`. `DefaultAboutRepository` takes a `toolkitVersion`
+  string in place of the `toolkitVersionProvider` lambda.
+- `DefaultChangelogRepository` takes a `DispatcherProvider` and parses releases on
+  `dispatchers.default`.
+- `SeasonalThemeRepository` writes and `pendingHolidayGreeting` throw `StorageException` when the
+  settings file cannot be read or written, like the other preference repositories.
+
+### Fixed
+
+- A consent request that completed while a newer one started no longer clears the newer request's
+  tracking, which could start a second UMP round trip at the same time.
 
 ### Removed
 
@@ -171,6 +194,12 @@
   `String.normalizeRoute` and `LogTags`, which nothing used.
 - `OnboardingProvider` and `ui.models.OnboardingPage` (`DefaultPage`, `CustomPage`, `isEnabled`).
   See the migration guide.
+- `BuildInfoRepository` and `DefaultBuildInfoRepository`; bind or inject `BuildInfo`.
+  `AppVersionInfo`; FAQ reads `BuildInfo`.
+- `ClipboardRepository` and `DefaultClipboardRepository`; inject `ClipboardWriter`.
+- `BillingCore`; inject `BillingRepository`.
+- `OnboardingPagesDataSource`, `OnboardingPagesRepository` and `DefaultOnboardingPagesRepository`;
+  bind `OnboardingPages`.
 
 ---
 
