@@ -71,7 +71,7 @@ banned names below.
 | `data/adapters/`          | data-layer API or legacy interface bridges                               |
 | `data/extensions/`        | data-layer extensions that are not mappers, formatters, etc.             |
 | `data/constants/`         | data-layer internal constants and keys                                   |
-| `data/config/`            | typed data-access configuration: endpoints, cache and retry settings     |
+| `data/migrations/`        | DataStore and Room migrations of stored data                             |
 | `domain/usecases/`        | use cases                                                                |
 | `domain/models/`          | models only a use case produces, next to that use case                   |
 | `domain/mappers/`         | domain to domain mappings                                                |
@@ -82,8 +82,9 @@ banned names below.
 | `domain/adapters/`        | domain boundary adapters only when justified                             |
 | `domain/extensions/`      | domain-only extensions supporting use cases                              |
 | `domain/constants/`       | business constants belonging to existing use cases                       |
-| `config/`                 | layer-independent typed host configuration (see below)                   |
 | `di/`                     | Koin, Hilt or provider bindings                                          |
+| `di/modules/`             | module values, when `di/` also holds models or constants                 |
+| `di/constants/`           | qualifier names and other binding identifiers                            |
 | `ui/`                     | screens and ViewModels, flat                                             |
 | `ui/contracts/`           | `XEvent` sealed interfaces                                               |
 | `ui/states/`              | `XUiState` classes and the status or phase types they hold               |
@@ -96,7 +97,6 @@ banned names below.
 | `ui/adapters/`            | UI-specific API or component bridges                                     |
 | `ui/extensions/`          | UI-layer extensions that are not mappers, formatters, etc.               |
 | `ui/constants/`           | UI-only constants such as presentation thresholds                        |
-| `ui/config/`              | typed presentation configuration: links, destinations, palettes          |
 | `ui/analytics/`           | feature analytics identifiers and event builders                         |
 | `ui/parsers/`             | encoded presentation content to structured UI content                    |
 | `ui/search/`              | typed settings search providers                                          |
@@ -120,20 +120,20 @@ Never use, **checked**:
 | `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility |
 | `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                |
 
-A `config` package holds typed configuration a host supplies or overrides: immutable values bound
-once (in App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour
-and no state. Place it by the layer that reads it:
+Typed configuration a host supplies or overrides is a model: an immutable value bound once (in
+App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour and no
+state. Place it in the `models` package of the layer that reads it, not in a `config` package:
 
-- `config/` at the module root: values more than one layer reads, such as App Toolkit's
-  `core.common.config.BuildInfo` (version and debug flag read by repositories and screens).
-- `data/config/`: settings only the data layer reads, such as an endpoint, a timeout or a cache
-  lifetime.
-- `ui/config/`: settings only the UI reads, such as App Toolkit's `core.ui.config.LegalLinks`.
+- `data/models/`: values the data layer reads, or several layers read, such as App Toolkit's
+  `core.common.data.models.BuildInfo` (version and debug flag) or
+  `feature.startup.data.models.StartupPermissions`.
+- `ui/models/`: values only the UI reads, such as App Toolkit's `core.ui.models.LegalLinks`.
 
-A `config` package is not a utility package. A function, a mapper, a constant only one class uses,
-or a value the app loads or changes at runtime belongs in its own responsibility's package; data
-that a source loads stays behind a data source and repository. When a host should replace where
-values come from, rather than the values, use a data source instead of a config value.
+Fixed endpoints, timeouts and cache lifetimes the module owns are constants in `data/constants/`.
+A function, a mapper or a value the app loads or changes at runtime belongs in its own
+responsibility's package; data that a source loads stays behind a data source and repository. When
+a host should replace where values come from, rather than the values, use a data source instead of
+a bound value.
 
 A data source sits directly in `data/local/` or `data/remote/`. Several data sources for distinct
 platform sources may each get a subfolder named after the source, such as `data/local/torch/` and
@@ -296,7 +296,8 @@ and its migration use the same key. UI and domain code use semantic values and r
 contracts. App Toolkit checks imports of storage keys and values in UI and domain packages.
 
 Shared blend fractions or other algorithm inputs belong in their owning layer's constants.
-A color-to-color transformation belongs in a mapper. A reducer takes previous state and an
+A color-to-color transformation, such as darkening a color, belongs in a transformer
+(`ui/transformers/`); a mapper converts one type to another, such as a palette id to its palette. A reducer takes previous state and an
 action and returns new state.
 
 Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/`
