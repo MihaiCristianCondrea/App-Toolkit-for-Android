@@ -8,12 +8,14 @@ screen's easter egg unlocks.
 
 ## Owns
 
-- Feature event builders and their bounded keys in `ui/analytics`; screens only report events.
+- Theme settings event builders in `ui/analytics` and greeting event builders in
+  `ui/features/seasonal/analytics`.
 - `ThemeSettingsScreen`, `ThemeSettingsViewModel`, `ThemeSettingsUiState` (whose `preferences` is a
   `Loadable`) and `ThemeSettingsEvent`.
 - `ThemeSettingsScreenContent`, the stateless page with its loading and failure states, in
   `ThemeSettingsScreen.kt`.
-- `WeatherEffectAction`, the weather effect button in the page's app bar, and its dialog.
+- `WeatherEffectAction` in `ui/views` and its `WeatherEffectDialog` in `ui/views/dialogs`.
+  The page registration observes the shared ViewModel and passes the current effect and callback.
 - `themeSettingsScreen()`, the registration of `ThemeSettingsScreen`. The display settings' dark theme
   row opens it by key. The page is `PaneRole.None`: display is itself a detail beside the settings
   list, and a detail opened from a detail would replace it instead of stacking on it.
@@ -21,8 +23,11 @@ screen's easter egg unlocks.
   wallpaper colors and palette.
 - `SeasonalThemeManager`, `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, its state and
   event, and `HolidayGreetingDialog`.
-- `themeSettingsModule`, which registers the built-in qualified palettes and resolves the host's
-  default palette override, falling back to blue.
+- `themeSettingsModule`, which binds the theme settings search provider, `ThemeSettingsViewModel`,
+  `SeasonalThemeOverlayViewModel`, and `SeasonalThemeManager`. Built-in palettes are no longer
+  registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls
+  back to `bluePalette`.
+- `rememberPaletteImageVector` (`ui/views`), the palette icon of the palette row.
 - Localized resources for the page and the seasonal themes.
 
 ## Does not own
@@ -81,11 +86,10 @@ flowchart TD
   they see, and the unlock can add palettes to them, so a placeholder would scroll to the wrong one.
 - **Failures are shown.** A failed read shows the failure screen with Retry, which sends
   `ThemeSettingsEvent.Load`. A failed write shows an error snackbar and leaves the page as it was.
-- **The screen logs, the content renders.** Each tap is a named callback of
-  `ThemeSettingsScreenContent`. `ThemeSettingsScreen` logs its GA4 event (`theme_tab_select`,
-  `theme_palette_select`, `settings_theme_switch`, `theme_toggle_amoled`,
-  `theme_open_display_settings`) and then sends the event, so the content needs no telemetry or
-  `Context` and renders in a preview.
+- `ThemeSettingsScreenContent` emits a `ThemeSettingsAction`. `ThemeSettingsScreen` handles
+  it through `ScreenActionHandler`, logs the matching GA4 event and dispatches a
+  `ThemeSettingsEvent` for interactions that change the ViewModel state. The content can render in
+  a preview without telemetry or a `Context` lookup.
 - **No per-frame allocation in the content.** The theme mode and tab lists are constants, and the
   palette pager's pages are remembered with the values they show as keys.
 - **The overlay shows no failures.** It has nothing to show them on, and a failure only means a
@@ -125,22 +129,28 @@ What people see:
 - Accepting applies the holiday palette. Halloween also enables dark mode, restoring the previous mode
   after the holiday if it has not been changed. When the holiday ends, the palette and wallpaper-colors
   setting they had before come back, unless they picked another palette during the holiday.
-- Snow falls over the app while the Christmas palette is on screen, during the Christmas season.
-  Snow is skipped when animations are turned off system-wide.
+- Snow falls over the app while the Christmas palette is on screen, during
+  the Christmas season, using the AOSP Android 17 `snow_effect.agsl` shader on supported hardware.
+  Older devices and shader failures use Canvas particles in the existing seasonal overlay. The weather
+  frame loop hides rain and snow while the system animator duration scale is zero, including when
+  it changes while the activity is open.
 - Tapping the build version five times on the About screen unlocks the seasonal themes. From then
   on the Christmas and Halloween palettes stay in the palette list all year, snow follows the
   Christmas palette outside the season too, and the theme page's app bar gets a weather effect
   action. Its icon shows the effect in use, and it opens a dialog of radio rows, applied with Done,
   like the display settings' startup page dialog:
   - Automatic, the default: snow with the Christmas palette, as described above.
-  - Snow: snow falls over the app, whatever the palette and the season.
-  - Rain: rain falls over the app, whatever the palette. It gusts, comes and goes in showers,
-    and splashes where it lands. While the Christmas palette is worn during the Christmas season,
-    snow falls instead, and the rain comes back once the season is over.
+  - Snow: snow falls over the app, whatever the palette and the season,
+    using the verbatim AOSP Android 17 `snow_effect.agsl` shader with five parallax depth layers.
+  - Rain: rain falls over the app, whatever the palette, using the
+    verbatim AOSP Android 17 `rain_shower_layer.agsl` shader with falling depth layers and glass
+    droplets that optically refract the UI underneath. While the Christmas palette is worn during
+    the Christmas season, snow falls instead, and the rain comes back once the season is over.
   - Off: nothing falls, and the Christmas palette stays.
 
   The choice is stored with `SeasonalThemeRepository.setWeatherEffect` as a `WeatherEffect`. The
-  action is `WeatherEffectAction`, which shares the page's `ThemeSettingsViewModel`.
+  action appears when `themeSettingsScreen()` observes the unlock on the page's
+  `ThemeSettingsViewModel`.
 
 ## Public contracts
 

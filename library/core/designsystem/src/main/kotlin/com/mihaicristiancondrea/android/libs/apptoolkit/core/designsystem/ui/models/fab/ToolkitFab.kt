@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * A floating action button, described rather than drawn: the Toolkit's scaffolds turn a list of
@@ -27,8 +27,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
  *
  * ```
  * listOf(
- *     ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Search), onClick = ::search, size = FabSize.Small, color = FabColor.Secondary),
- *     ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = ::add, label = "New item", expanded = !scrolled),
+ *     ToolkitFab(IconSource.Vector(Icons.Outlined.Search), onClick = ::search, size = FabSize.Small, color = FabColor.Secondary),
+ *     ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = ::add, label = "New item", expanded = !scrolled),
  * )
  * ```
  *
@@ -46,7 +46,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
  */
 @Immutable
 class ToolkitFab(
-    val icon: ToolkitIcon,
+    val icon: IconSource,
     val onClick: () -> Unit,
     val label: String? = null,
     val contentDescription: String? = label,

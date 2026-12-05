@@ -13,8 +13,8 @@ shell, drawn before its tabs.
 - `StartupScreen`, with `StartupScreenContent` in the same file, `StartupViewModel`, its state
   (`StartupUiState`, `ConsentRequestStatus`) and `StartupEvent`. The screen asks for the
   permissions and consent on resume and hands over with `continueStart(OnboardingScreen)`.
-- `StartupProvider`, the host extension contract: the runtime permissions to ask for.
-- `startupModule(startupProviderFactory)`, which binds the host's provider and the ViewModel.
+- `StartupPermissions`, the fixed host configuration for runtime permission requests.
+- `startupModule`, which binds the empty default configuration and the ViewModel.
 - The startup illustration and animation, and the welcome, agree, learn more and terms strings, in
   every supported locale.
 
@@ -24,12 +24,13 @@ shell, drawn before its tabs.
   `ShellHost(resolveStart = ...)` while its startup flag is set; see [Using it](#using-it).
 - The onboarding pages that follow, owned by [`:library:feature:onboarding`](../onboarding/README.md).
   This module opens `OnboardingScreen` by key and does not depend on it.
-- The host's provider, owned by the app (`:sample:feature:startup` in the sample).
+- The app's permission policy and manifest declarations, owned by the host app.
 - Consent SDK orchestration, owned by `:library:integration:consent`.
 
 ## Depends on
 
-- `:library:core:common` and `:library:core:ui` for shared contracts, error handling and UI.
+- `:library:core:common` and `:library:core:ui` for shared contracts, error handling and UI. The
+  welcome page's privacy policy link comes from `LegalLinks`.
 - [`:library:navigation`](../../navigation/README.md) for the keys, the graph builder and the
   shell navigator.
 - [`:library:integration:consent`](../../integration/consent/README.md) for `ConsentRepository`,
@@ -40,10 +41,17 @@ shell, drawn before its tabs.
 ## Used by
 
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `startupScreen()` from
-  `toolkitScreens()` and `startupModule` from `appToolkitModules`, and `:sample:feature:startup`,
-  which provides the permissions.
+  `toolkitScreens()` and loads `startupModule` through `appToolkitModules`.
+- [`:sample:app`](../../../sample/app/README.md), which declares the notification permission for startup.
 
 ## Using it
+
+Startup requests no runtime permissions by default. To request permissions, declare them in the
+app manifest and bind `StartupPermissions` in an app Koin module loaded after the Toolkit modules.
+
+```kotlin
+single { StartupPermissions(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS)) }
+```
 
 ```kotlin
 ShellHost(
@@ -63,7 +71,7 @@ The screen has no shell under it, so back leaves the app. Continuing replaces it
 flowchart TD
     Host[ShellHost resolveStart] -->|startup flag set| Startup[StartupScreen]
     Host -->|otherwise| Tabs[Shell tabs]
-    Startup --> Permissions[StartupProvider.requiredPermissions, once]
+    Startup -->|first resume| Permissions[Filter and launch the StartupPermissions request]
     Startup -->|each resume: RequestConsent host| VM[StartupViewModel]
     VM --> Consent[ConsentRepository: consent form]
     Consent -->|answer, failure or 15 s timeout| Settled[ConsentRequestStatus.Settled]
@@ -73,14 +81,14 @@ flowchart TD
 
 ## Architectural decisions
 
-- Its own module, not part of onboarding. Asking for permissions and consent is a different job
-  from the onboarding pages, an app can replace one without the other, and the sample keeps the
-  same split (`:sample:feature:startup`).
+- Startup owns permission requests and consent. The host can replace startup and onboarding
+  independently.
 - A start screen, not an activity: consent and permission requests go through
   `LocalActivity.current`.
-- Permissions are requested once per screen instance, saved across the resume the system dialog
-  causes, so a person who declined is not asked again on the spot. The screen owns this, since the
-  launcher is tied to the composition.
+- The screen checks requested permissions against the installed manifest and platform. It skips
+  permissions that are already granted or unavailable on the current Android version. The launcher
+  belongs to the composition. The screen saves the one-time request decision across rotation and
+  the resume after a permission dialog.
 - Consent is asked for on each resume until it has settled. The ViewModel runs the request with
   the `ConsentHost` the screen sends, for that request only, and ignores later requests once
   consent has settled.
@@ -93,7 +101,7 @@ flowchart TD
 
 ## Public contracts
 
-- `startupScreen()`, `startupModule`, `StartupProvider`, and `StartupScreen()`.
+- `startupScreen()`, `startupModule`, `StartupPermissions`, and `StartupScreen()`.
 - `StartupViewModel(consentRepository, telemetryRepository)`, with `StartupUiState`,
   `ConsentRequestStatus` and `StartupEvent`.
 

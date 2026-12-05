@@ -22,7 +22,7 @@ import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ScreenTransition
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ShellTransitions
@@ -36,7 +36,7 @@ import kotlin.reflect.KClass
  */
 class ShellGraphBuilder(
     @param:StringRes private val appTitle: Int,
-    private val appIcon: ToolkitIcon? = null,
+    private val appIcon: IconSource? = null,
     val defaults: NavigationDefaults = NavigationDefaults(),
 ) {
 
@@ -66,8 +66,8 @@ class ShellGraphBuilder(
     inline fun <reified K : NavKey> tab(
         key: K,
         @StringRes label: Int,
-        icon: ToolkitIcon,
-        selectedIcon: ToolkitIcon = icon,
+        icon: IconSource,
+        selectedIcon: IconSource = icon,
         topBar: TopBarStyle? = null,
         contentWidth: ContentWidth = ContentWidth.Default,
         badge: String? = null,

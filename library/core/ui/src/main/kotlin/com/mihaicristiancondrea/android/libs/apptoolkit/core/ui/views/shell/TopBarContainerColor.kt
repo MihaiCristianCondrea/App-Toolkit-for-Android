@@ -27,17 +27,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
-
-/**
- * How far the app bar above is tinted by the content scrolled under it, provided by `PageScaffold`
- * and the shell's tabs. Null outside them, under a bar that does not react to scrolling, and
- * where the bar is see-through over a tinted frame.
- */
-val LocalTopBarTint = staticCompositionLocalOf<(() -> FrameTint)?> { null }
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarTint
 
 /**
  * The colour the app bar above is drawn in right now, for what sits flush under it, such as a tab

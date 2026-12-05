@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Pomoc i opinie</string>
     <string name="settings">Ustawienia</string>
     <string name="share">Udostępnij</string>
+    <string name="summary_share_message">Sprawdź tę niesamowitą aplikację, której używam. Ma kilka naprawdę ciekawych funkcji, które mogą Ci się spodobać. Pobierz ją z Play Store pod adresem: %1$s</string>
     <string name="updates">Aktualizacje</string>
     <string name="shell_navigate_back">Wróć</string>
     <string name="shell_pane_separator">Zmień rozmiar paneli</string>

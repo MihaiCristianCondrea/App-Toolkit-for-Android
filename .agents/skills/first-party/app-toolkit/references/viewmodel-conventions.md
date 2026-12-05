@@ -26,8 +26,7 @@
   only after the write completes.
 
 Put stable operation names in an `XOperationNames` object in `ui/constants/XOperationNames.kt`.
-Keep GA4 event names, parameters and builders in `ui/analytics/` or their shared analytics contract. Inline single-use expressions when their meaning is clear at the call
-site. Keep constants that name a policy, stabilize an identifier, or prevent duplication.
+Keep GA4 event names, parameters and builders in `ui/analytics/` or their shared analytics contract. Follow the [single-use value rule](../../layered-tree-review/references/android-tree-rules.md#single-use-values). Keep constants that name a policy, stabilize an identifier, or prevent duplication.
 
 Use `traceable-code` for named arguments and `writing-style` for documentation placement.
 

@@ -26,7 +26,7 @@ import androidx.compose.runtime.Immutable
  * The field is part of the shell's app bar, so moving to the tab only crossfades the title into
  * the field: the navigation button, the bar and its height stay exactly where they were. The
  * query lives in the shell; the tab reads it from
- * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellSearch]. Back clears a
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellSearch]. Back clears a
  * query before it does anything else.
  */
 @Immutable

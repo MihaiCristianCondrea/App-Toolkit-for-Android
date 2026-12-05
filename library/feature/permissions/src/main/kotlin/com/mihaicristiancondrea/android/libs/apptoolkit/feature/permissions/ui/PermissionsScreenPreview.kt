@@ -21,12 +21,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.providers.permissionsConfig
 
 @Preview(showBackground = true)
 @Composable
-private fun PermissionsContentPreview() {
+private fun PermissionsScreenContentPreview() {
     MaterialTheme {
-        PermissionsContent(
+        PermissionsScreenContent(
             paddingValues = PaddingValues(),
             settingsConfig = permissionsConfig(),
         )

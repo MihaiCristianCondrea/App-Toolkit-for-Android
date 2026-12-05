@@ -23,6 +23,7 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 /** Binds the Play in-app update repository for consuming features. */
-fun updateModule(): Module = module {
-    single<InAppUpdateRepository> { DefaultInAppUpdateRepository() }
-}
+val updateModule: Module
+    get() = module {
+        single<InAppUpdateRepository> { DefaultInAppUpdateRepository() }
+    }

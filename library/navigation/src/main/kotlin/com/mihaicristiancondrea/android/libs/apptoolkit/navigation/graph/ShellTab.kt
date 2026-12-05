@@ -21,12 +21,12 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * A root of the shell, as it appears in the navigation bar, the rail and the permanent drawer.
  *
- * [icon] and [selectedIcon] take any [ToolkitIcon]: an animated vector drawable or a Lottie icon
+ * [icon] and [selectedIcon] take any [IconSource]: an animated vector drawable or a Lottie icon
  * plays when the tab is clicked or becomes selected, as in the Toolkit's other navigation items.
  * Pass the same animated icon for both to play one animation for both states.
  *
@@ -37,8 +37,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 class ShellTab(
     val key: NavKey,
     @param:StringRes val label: Int,
-    val icon: ToolkitIcon,
-    val selectedIcon: ToolkitIcon = icon,
+    val icon: IconSource,
+    val selectedIcon: IconSource = icon,
     val badge: String? = null,
     val badgeText: (@Composable () -> String?)? = null,
     /** When set, the tab's app bar holds a search field in place of the title. */

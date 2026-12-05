@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.AboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.DefaultAboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutViewModel
@@ -27,24 +29,33 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-/** Registers the About repository, ViewModel and settings search provider. */
+/**
+ * Registers the default device info data source, the About repository, ViewModel and settings
+ * search provider.
+ *
+ * A host replaces the device report by binding its own [AboutDeviceInfoDataSource] in a module
+ * loaded after the Toolkit modules.
+ */
 val aboutModule: Module = module {
     single<SettingsSearchProvider>(qualifier = named(name = "about")) { aboutSettingsSearch }
 
-    single<DefaultAboutRepository> {
+    single<AboutDeviceInfoDataSource> {
+        DefaultAboutDeviceInfoDataSource(context = get(), buildInfo = get())
+    }
+
+    single<AboutRepository> {
         DefaultAboutRepository(
             deviceInfoDataSource = get(),
-            buildInfoRepository = get(),
+            buildInfo = get(),
             diagnostics = get(),
             googlePlayServices = get(),
         )
     }
-    single<AboutRepository> { get<DefaultAboutRepository>() }
 
     viewModel {
         AboutViewModel(
             aboutRepository = get(),
-            clipboardRepository = get(),
+            clipboard = get(),
             telemetryRepository = get(),
             seasonalThemes = get(),
         )

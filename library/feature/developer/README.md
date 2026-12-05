@@ -40,8 +40,8 @@ be restarted into a variation. The person's own preferences are display settings
 - `DeveloperOptionItem`, the row of each override, and its option labels.
 - `DeveloperStateLine` in `ui/models` and `DeveloperStateItem` in `ui/views` render live state.
 - Capability filtering and category derivation live in `ui/transformers/`, display labels and stack
-  text in `ui/formatters/`, stable operation names in `ui/constants/`, and the grouped row modifier
-  in `ui/extensions/`.
+  text in `ui/formatters/`, and stable operation names in `ui/constants/`. Rows take their grouped
+  shapes from `PreferenceItemDefaults.segmentedShapes` of `:library:core:ui`.
 - Screen identity (`DEVELOPER_OPTIONS_SCREEN`) and successful option/reset event builders live in
   `ui/analytics/`. Parameters contain bounded option keys, with no host names, stack text or
   selected values.
@@ -122,7 +122,8 @@ flowchart TD
   so a later change to the app's defaults does not move it.
 - The page passes the `ShellHost`'s `LocalShellPreferences` repository to `DeveloperOptionsViewModel`
   as a Koin parameter so state and writes always use the same store. A read failure keeps the last
-  settings visible and offers Try again in the error snackbar when `error.isRetryable` is true.
+  settings visible and offers Try again in the error snackbar when `error.isRetryable` is true,
+  through `toErrorMessage(retryable = ...)`; the screen sends `Load` when `message.isRetry`.
   `Load` restarts observation, replacing the previous collector. `DefaultShellPreferencesRepository`
   translates storage read failures to `StorageException`, so read retries trigger for both the
   default store and custom host repositories.

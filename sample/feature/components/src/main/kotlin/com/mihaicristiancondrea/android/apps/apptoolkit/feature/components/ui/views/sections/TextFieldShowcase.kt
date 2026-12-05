@@ -29,6 +29,9 @@ import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.TextFields
 import androidx.compose.material.icons.outlined.Title
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -46,15 +49,14 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextField
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldMarkdown
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.GroupedItemPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 
 /** Rows the Markdown preview grows to before it scrolls its own content. */
@@ -69,6 +71,7 @@ private const val MARKDOWN_MAX_LINES: Int = 10
  * in the screen: nothing else reads it, and a preview that forgets what was typed in it on rotation
  * would look broken.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun TextFieldShowcase(
     onLogEvent: (String, String?) -> Ga4EventData,
@@ -80,13 +83,14 @@ fun TextFieldShowcase(
     var search: String by rememberSaveable { mutableStateOf(value = "") }
     var outlinedSearch: String by rememberSaveable { mutableStateOf(value = "") }
     var markdown: String by rememberSaveable { mutableStateOf(value = "") }
+    val groupCount = 6
 
     ShowcaseHeader(
         title = stringResource(id = R.string.components_section_text_fields),
         icon = Icons.Outlined.TextFields,
     )
     ShowcaseSection {
-        ShowcaseSurface(position = GroupedItemPosition.FIRST) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 0, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_filled))
             MediumVerticalSpacer()
             GeneralTextField(
@@ -95,14 +99,14 @@ fun TextFieldShowcase(
                 label = stringResource(id = R.string.components_text_field_title_label),
                 placeholder = stringResource(id = R.string.components_text_field_title_placeholder),
                 supportingText = stringResource(id = R.string.components_text_field_support),
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Title),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Title),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_title_label,
                 ),
                 trailingIcon = if (title.isEmpty()) {
                     null
                 } else {
-                    ToolkitIcon.Vector(imageVector = Icons.Rounded.Close)
+                    IconSource.Vector(imageVector = Icons.Rounded.Close)
                 },
                 trailingIconContentDescription = stringResource(
                     id = R.string.components_text_field_clear,
@@ -117,7 +121,7 @@ fun TextFieldShowcase(
             )
         }
 
-        ShowcaseSurface(position = GroupedItemPosition.MIDDLE) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_outlined))
             MediumVerticalSpacer()
             // The error state carries its message, so the two cannot drift apart.
@@ -135,7 +139,7 @@ fun TextFieldShowcase(
                 } else {
                     null
                 },
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Email),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Email),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_email_label,
                 ),
@@ -148,22 +152,22 @@ fun TextFieldShowcase(
             )
         }
 
-        ShowcaseSurface(position = GroupedItemPosition.MIDDLE) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 2, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_grouped))
             MediumVerticalSpacer()
             Column(
                 modifier = Modifier.fillMaxWidth(),
-                verticalArrangement = Arrangement.spacedBy(space = SizeConstants.ExtraTinySize),
+                verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap),
             ) {
                 GeneralTextField(
                     value = name,
                     onValueChange = { name = it },
                     style = GeneralTextFieldStyle.Grouped,
-                    position = GroupedItemPosition.FIRST,
+                    shape = PreferenceItemDefaults.segmentedShapes(index = 0, count = 2).shape,
                     placeholder = stringResource(
                         id = R.string.components_text_field_name_placeholder,
                     ),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Person),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Person),
                     leadingIconContentDescription = stringResource(
                         id = R.string.components_text_field_name_placeholder,
                     ),
@@ -178,11 +182,11 @@ fun TextFieldShowcase(
                     value = note,
                     onValueChange = { note = it },
                     style = GeneralTextFieldStyle.Grouped,
-                    position = GroupedItemPosition.LAST,
+                    shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = 2).shape,
                     placeholder = stringResource(
                         id = R.string.components_text_field_note_placeholder,
                     ),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.AutoMirrored.Outlined.Notes),
+                    leadingIcon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.Notes),
                     leadingIconContentDescription = stringResource(
                         id = R.string.components_text_field_note_placeholder,
                     ),
@@ -195,7 +199,7 @@ fun TextFieldShowcase(
             }
         }
 
-        ShowcaseSurface(position = GroupedItemPosition.MIDDLE) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 3, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_search))
             MediumVerticalSpacer()
             GeneralTextField(
@@ -214,11 +218,11 @@ fun TextFieldShowcase(
                         GeneralButton(
                             onClick = { search = "" },
                             style = GeneralButtonStyle.Text,
-                            icon = ToolkitIcon.Vector(imageVector = Icons.Rounded.Close),
+                            icon = IconSource.Vector(imageVector = Icons.Rounded.Close),
                             contentDescription = stringResource(
                                 id = R.string.components_text_field_clear,
                             ),
-                            iconSize = SizeConstants.ButtonIconSize,
+                            iconSize = ButtonDefaults.IconSize,
                         )
                     }
                 },
@@ -226,7 +230,7 @@ fun TextFieldShowcase(
             )
         }
 
-        ShowcaseSurface(position = GroupedItemPosition.MIDDLE) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 4, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_search_outlined))
             MediumVerticalSpacer()
             GeneralTextField(
@@ -239,7 +243,7 @@ fun TextFieldShowcase(
                 trailingIcon = if (outlinedSearch.isEmpty()) {
                     null
                 } else {
-                    ToolkitIcon.Vector(imageVector = Icons.Rounded.Close)
+                    IconSource.Vector(imageVector = Icons.Rounded.Close)
                 },
                 trailingIconContentDescription = stringResource(
                     id = R.string.components_text_field_clear,
@@ -250,7 +254,7 @@ fun TextFieldShowcase(
             )
         }
 
-        ShowcaseSurface(position = GroupedItemPosition.LAST) {
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 5, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_markdown))
             MediumVerticalSpacer()
             GeneralTextField(
@@ -260,7 +264,7 @@ fun TextFieldShowcase(
                 placeholder = stringResource(
                     id = R.string.components_text_field_markdown_placeholder,
                 ),
-                leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Description),
+                leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Description),
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_markdown,
                 ),

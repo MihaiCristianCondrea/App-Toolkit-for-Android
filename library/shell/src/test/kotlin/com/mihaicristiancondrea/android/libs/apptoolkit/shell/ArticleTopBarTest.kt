@@ -54,17 +54,15 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.AppTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ScaffoldArticleTopBar
@@ -111,7 +109,6 @@ class ArticleTopBarTest {
         ArticleControls.progress = null
         startKoin {
             modules(module {
-                    single<AdsSettingsRepository> { FakeAdsSettingsRepository() }
                     single<DisplayPreferencesRepository> { DefaultDisplayPreferencesRepository(DefaultDisplayPreferencesDataSource(FakePreferencesDataStore())) }
                     single<ThemePreferencesRepository> { DefaultThemePreferencesRepository(DefaultThemePreferencesDataSource(FakePreferencesDataStore())) } })
         }
@@ -255,6 +252,14 @@ class ArticleTopBarTest {
         compose.onNodeWithText("Compact Story page").assertExists()
         compose.onAllNodes(HasProgress).assertCountEquals(1)
         compose.onAllNodesWithText("Story page title").assertCountEquals(0)
+        val backNode = compose.onNodeWithContentDescription("Go back")
+        val touchBounds = backNode.fetchSemanticsNode().touchBoundsInRoot
+        val minTouchPx = with(compose.density) { 48.dp.toPx() }
+        assertTrue(touchBounds.width >= minTouchPx - 0.5f)
+        assertTrue(touchBounds.height >= minTouchPx - 0.5f)
+        val backBounds = backNode.getUnclippedBoundsInRoot()
+        val titleBounds = compose.onNodeWithText("Compact Story page", useUnmergedTree = true).getUnclippedBoundsInRoot()
+        assertTrue("Compact article title overlapped back button: $backBounds vs $titleBounds", titleBounds.left >= backBounds.right)
 
         back()
         compose.onNodeWithText("Story").assertExists()
@@ -343,7 +348,7 @@ internal data object StoriesKey : NavKey
 internal data class StoryDetailKey(val name: String) : NavKey
 
 private val ArticleGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_name) {
-    tab(NewsKey, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+    tab(NewsKey, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
         Links(
             "Story" to StoryKey("Story"),
             "Branded story" to StoryKey("Branded story", branded = true),

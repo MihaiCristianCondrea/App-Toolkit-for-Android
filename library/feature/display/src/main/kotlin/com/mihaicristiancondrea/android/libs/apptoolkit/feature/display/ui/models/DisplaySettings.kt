@@ -18,17 +18,18 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * The stored display preferences the display settings screen shows.
  *
- * @property themeMode One of the `DataStoreNamesConstants.THEME_MODE_*` keys.
+ * @property themeMode The selected [ThemeMode].
  * @property language The stored language tag, empty when the app follows the system.
  * @property startupRoute The route the app opens on, empty while none was chosen.
  */
 @Immutable
 data class DisplaySettings(
-    val themeMode: String,
+    val themeMode: ThemeMode,
     val dynamicColors: Boolean,
     val bouncyButtons: Boolean,
     val showBottomBarLabels: Boolean,

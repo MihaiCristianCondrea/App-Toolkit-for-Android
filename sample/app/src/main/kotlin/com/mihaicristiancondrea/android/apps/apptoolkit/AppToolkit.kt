@@ -24,14 +24,11 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.lifecycleScope
 import com.mihaicristiancondrea.android.apps.apptoolkit.di.initializeKoin
-import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.utils.constants.AdsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.AppToolkitApplication
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.AppThemeConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.ColorPalette
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.ThemePaletteProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.IssueReporterShakeManager
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.IssueReporterShakeManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.SeasonalThemeManager
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AppOpenAdController
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
@@ -48,7 +45,6 @@ class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
 
     override fun onCreate() {
         initializeKoin(context = this)
-        applyDefaultColorPalette()
         // Koin starts first: AppToolkitApplication resolves its dependencies from it in onCreate.
         super<AppToolkitApplication>.onCreate()
         getKoin().get<IssueReporterShakeManager>().install()
@@ -62,23 +58,6 @@ class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
 
     private suspend fun initializeAds() {
         adsCoreManager.initializeAds(appOpenUnitId = AdsConstants.APP_OPEN_UNIT_ID)
-    }
-
-    /**
-     * Applies the host's default palette.
-     *
-     * Holiday palettes are not swapped in here. They are offered by the holiday greeting that
-     * [SeasonalThemeManager] shows, applied only when the person agrees, and taken off again when
-     * the holiday ends.
-     */
-    private fun applyDefaultColorPalette() {
-        applyColorPalette(getKoin().get())
-    }
-
-    private fun applyColorPalette(colorPalette: ColorPalette) {
-        AppThemeConfig.customLightScheme = colorPalette.lightColorScheme
-        AppThemeConfig.customDarkScheme = colorPalette.darkColorScheme
-        ThemePaletteProvider.defaultPalette = colorPalette
     }
 
     override fun onResume(owner: LifecycleOwner) {

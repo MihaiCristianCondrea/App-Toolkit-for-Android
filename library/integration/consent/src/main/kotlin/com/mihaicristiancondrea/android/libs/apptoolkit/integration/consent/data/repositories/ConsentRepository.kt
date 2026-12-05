@@ -22,8 +22,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
 
 /**
- * Requests consent through UMP and applies consent choices to Firebase. Every function is safe to
- * call from the main thread.
+ * Requests consent through UMP and applies consent choices through
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryCollection], so the
+ * bound telemetry implementation enables or disables its SDKs. Every function is safe to call from
+ * the main thread.
  */
 interface ConsentRepository {
 
@@ -42,8 +44,8 @@ interface ConsentRepository {
     )
 
     /**
-     * Reads the stored consent choices and applies them to Firebase services. Unset choices are
-     * granted in release builds and refused in debug builds.
+     * Reads the stored consent choices and applies them through `TelemetryCollection`. Unset choices
+     * are granted in release builds and refused in debug builds.
      *
      * @throws com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
      * when the stored choices cannot be read.
@@ -51,7 +53,7 @@ interface ConsentRepository {
     suspend fun applyInitialConsent()
 
     /**
-     * Applies the provided consent settings to Firebase services.
+     * Applies the provided consent settings through `TelemetryCollection`.
      */
     suspend fun applyConsentSettings(settings: ConsentSettings)
 }

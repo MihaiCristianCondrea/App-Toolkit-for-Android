@@ -25,14 +25,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displ
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
 import org.koin.core.module.Module
 
-/**
- * Settings-related modules owned by the library.
- *
- * Host apps provide `SettingsProvider`, `AboutDeviceInfoDataSource`, `DisplaySettingsProvider`, and
- * `PrivacySettingsProvider` implementations in modules loaded with these reusable toolkit
- * bindings. Some are resolved from composables rather than constructors, so
- * constructor-only Koin verification cannot discover every requirement.
- */
+/** Settings feature bindings composed into the host's Koin graph. */
 fun appToolkitSettingsModules(): List<Module> = listOf(
     settingsModule,
     advancedSettingsModule,

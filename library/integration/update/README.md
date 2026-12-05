@@ -6,28 +6,31 @@ Encapsulates Google Play in-app update checks and update-flow launches behind a 
 
 ## Owns
 
-- `di.updateModule()` binds the Play update repository for the host graph.
+- `di.updateModule` binds the Play update repository for the host graph.
 - `InAppUpdateRepository`, its Play implementation, and host/result models.
 
 ## Does not own
 
-- Changelog retrieval or UI, owned by `:library:feature:about`.
+- Changelog retrieval or UI, owned by [`:library:feature:changelog`](../../feature/changelog/README.md).
 - Host navigation and activity lifecycle beyond the explicit update-host contract.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for shared platform/result contracts.
+- Google Play's app-update library, exposed as `api`.
+- The build file also declares [`:library:core:common`](../../core/common/README.md) as `api`, but
+  no source in this module uses it.
 
 ## Used by
 
-- `:sample` and `:library:apptoolkit`.
-- `:library:feature:about` through its in-app-update use case and changelog flow.
+- `:library:apptoolkit`, which includes `updateModule` in its foundation modules.
+- `:sample:app`, whose `MainViewModel` checks for an update with the `InAppUpdateHost` that
+  `MainActivity` builds.
 
 ## Flow chart
 
 ```mermaid
 flowchart TD
-    Feature[About or changelog flow] -->|check for update| Repo[InAppUpdateRepository]
+    Feature["Host caller, such as the sample's MainViewModel"] -->|check for update| Repo[InAppUpdateRepository]
     Repo --> Manager[Play AppUpdateManager]
     Manager --> Info[AppUpdateInfo]
     Info --> Available{Allowed update available?}
@@ -40,10 +43,10 @@ flowchart TD
 
 ## Architectural decisions
 
-- Update availability and Play flow launch stay behind one repository so About/changelog UI does
-  not import `AppUpdateManager`.
+- Update availability and Play flow launch stay behind one repository so the host's UI does not
+  import `AppUpdateManager`.
 - The host boundary supplies only the lifecycle-capable activity needed by Play; navigation and
-  changelog decisions remain in the consuming feature.
+  changelog decisions remain with the caller.
 - Results are explicit values, allowing callers to distinguish unavailable, not allowed, started,
   and failed outcomes without interpreting SDK callbacks.
 

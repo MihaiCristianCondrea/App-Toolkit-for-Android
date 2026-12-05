@@ -17,28 +17,30 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.lists
 
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItemsIndexed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.isAppInDarkTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItemsIndexed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItemWithDivider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedItemPosition
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsActionNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.formatters.summaryText
@@ -62,18 +64,13 @@ internal fun DisplaySettingsList(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
-    val isSystemDarkTheme: Boolean = isSystemInDarkTheme()
-    val isDarkThemeActive: Boolean = when (settings.themeMode) {
-        DataStoreNamesConstants.THEME_MODE_DARK -> true
-        DataStoreNamesConstants.THEME_MODE_LIGHT -> false
-        else -> isSystemDarkTheme
-    }
+    val isDarkThemeActive: Boolean = isAppInDarkTheme(themeMode = settings.themeMode)
     val themeSummary: String = when (settings.themeMode) {
-        DataStoreNamesConstants.THEME_MODE_DARK, DataStoreNamesConstants.THEME_MODE_LIGHT -> stringResource(
+        ThemeMode.DARK, ThemeMode.LIGHT -> stringResource(
             id = R.string.will_never_turn_on_automatically,
         )
 
-        else -> stringResource(id = R.string.will_turn_on_automatically_by_system)
+        ThemeMode.FOLLOW_SYSTEM -> stringResource(id = R.string.will_turn_on_automatically_by_system)
     }
     val categories: List<Pair<DisplayCategory, List<DisplayRow>>> = remember(rows) {
         rows.groupBy { it.category }.toList()
@@ -82,7 +79,7 @@ internal fun DisplaySettingsList(
     LazyColumn(
         contentPadding = contentPadding,
         modifier = modifier.fillMaxHeight(),
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.ExtraTinySize),
+        verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap),
     ) {
         categories.forEach { (category, categoryRows) ->
             animatedItem(key = "category_${category.name}") {
@@ -92,9 +89,13 @@ internal fun DisplaySettingsList(
                 items = categoryRows,
                 key = { _, row -> "row_${row.name}" },
             ) { index, row ->
-                val rowModifier = Modifier.groupedPreferenceItem(
-                    position = groupedItemPosition(index = index, size = categoryRows.size),
-                    outerRadius = SizeConstants.LargeMediumSize,
+                val rowModifier = Modifier.padding(
+                    horizontal = MaterialTheme.spacing.large,
+                    vertical = if (categoryRows.size == 1) MaterialTheme.spacing.extraTiny else MaterialTheme.spacing.none,
+                )
+                val rowShapes = PreferenceItemDefaults.segmentedShapes(
+                    index = index,
+                    count = categoryRows.size,
                 )
                 when (row) {
                     DisplayRow.DarkTheme -> SwitchPreferenceItemWithDivider(
@@ -102,8 +103,8 @@ internal fun DisplaySettingsList(
                         summary = themeSummary,
                         checked = isDarkThemeActive,
                         onCheckedChange = onDarkThemeChanged,
-                        onSwitchClick = {},
                         onClick = onOpenThemeSettings,
+                        shapes = rowShapes,
                         modifier = rowModifier,
                     )
 
@@ -114,6 +115,7 @@ internal fun DisplaySettingsList(
                         onCheckedChange = { isChecked ->
                             onEvent(DisplaySettingsEvent.DynamicColorsChanged(enabled = isChecked))
                         },
+                        shapes = rowShapes,
                         modifier = rowModifier,
                     )
 
@@ -124,6 +126,7 @@ internal fun DisplaySettingsList(
                         onCheckedChange = { isChecked ->
                             onEvent(DisplaySettingsEvent.BouncyButtonsChanged(enabled = isChecked))
                         },
+                        shapes = rowShapes,
                         modifier = rowModifier,
                     )
 
@@ -131,9 +134,10 @@ internal fun DisplaySettingsList(
                         title = stringResource(id = row.title),
                         summary = row.summaryText(),
                         onClick = onOpenStartupPage,
+                        shapes = rowShapes,
                         ga4Event = displayActionGa4Event(
-                            actionName = DisplayActionNames.OPEN_STARTUP_DIALOG,
-                            preferenceKey = DisplayPreferenceKeys.STARTUP_PAGE,
+                            actionName = DisplaySettingsActionNames.OPEN_STARTUP_DIALOG,
+                            preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
                         ),
                         modifier = rowModifier,
                     )
@@ -145,6 +149,7 @@ internal fun DisplaySettingsList(
                         onCheckedChange = { isChecked ->
                             onEvent(DisplaySettingsEvent.BottomBarLabelsChanged(show = isChecked))
                         },
+                        shapes = rowShapes,
                         modifier = rowModifier,
                     )
 
@@ -152,6 +157,7 @@ internal fun DisplaySettingsList(
                         title = stringResource(id = row.title),
                         summary = row.summaryText(),
                         onClick = onOpenLanguage,
+                        shapes = rowShapes,
                         modifier = rowModifier,
                     )
                 }

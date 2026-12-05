@@ -23,12 +23,6 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
-/** Marks the cell that carries the ad rather than one of the caller's items. */
-internal const val GROUPED_GRID_AD_INDEX: Int = -1
-
-/** Row key of the ad row, stable across the ad loading, failing, and being re-requested. */
-internal const val GROUPED_GRID_AD_ROW_KEY: String = "grouped-grid-ad"
-
 /**
  * Plans the rows of a grid, and which corners of which cells are cut at the group's outer radius.
  *
@@ -36,62 +30,27 @@ internal const val GROUPED_GRID_AD_ROW_KEY: String = "grouped-grid-ad"
  * tested without a device:
  * - Items fill rows of [columns] in order. A last row that is short shares its width between the
  *   cells it does have, so a lone leftover item spans the row.
- * - The ad row, when there is one, sits in the middle of the block and spans the full width: it
- *   splits the rows of cells in half, keeping the larger half above it when there is an odd number
- *   of them. A single row of cells has no middle, so the ad goes under it. The ad is only planned
- *   from [GroupedGridDefaults.MinItemsForAd] items up.
  * - A corner is cut at the outer radius when it is at the outside of the group: the top row's
  *   leading and trailing corners, and the last row's. Every other corner is an inner one. A grid of
  *   one item is its own top and last row, so all four of its corners are outer ones.
- * - A [GroupedGridAdRow.Collapsed] ad row is skipped when deciding which row is last, so a grid
- *   whose ad never arrives is cut exactly like a grid that never asked for one.
  */
 internal fun groupedGridRows(
     itemCount: Int,
     columns: Int,
-    adRow: GroupedGridAdRow,
 ): ImmutableList<GroupedGridRow> {
     if (itemCount <= 0 || columns <= 0) return persistentListOf()
 
-    val plannedRows: List<PlannedRow> = buildList {
-        val itemRows: List<List<Int>> = (0 until itemCount).chunked(size = columns)
-        val carriesAd: Boolean =
-            adRow != GroupedGridAdRow.None && itemCount >= GroupedGridDefaults.MinItemsForAd
-        // Rounded up, so a single row of cells puts the ad underneath rather than on top of itself.
-        val rowsAboveAd: Int = (itemRows.size + 1) / 2
+    val itemRows: List<List<Int>> = (0 until itemCount).chunked(size = columns)
 
-        itemRows.forEachIndexed { rowIndex, indices ->
-            add(
-                PlannedRow(
-                    key = "grouped-grid-row-${indices.first()}",
-                    indices = indices,
-                    collapsed = false,
-                )
-            )
-            if (rowIndex == rowsAboveAd - 1 && carriesAd) {
-                add(
-                    PlannedRow(
-                        key = GROUPED_GRID_AD_ROW_KEY,
-                        indices = listOf(GROUPED_GRID_AD_INDEX),
-                        collapsed = adRow == GroupedGridAdRow.Collapsed,
-                    )
-                )
-            }
-        }
-    }
-
-    val lastVisibleRow: Int = plannedRows.indexOfLast { !it.collapsed }
-
-    return plannedRows.mapIndexed { rowIndex, row ->
+    return itemRows.mapIndexed { rowIndex, indices ->
         val isTopRow: Boolean = rowIndex == 0
-        val isLastRow: Boolean = rowIndex == lastVisibleRow
+        val isLastRow: Boolean = rowIndex == itemRows.lastIndex
 
         GroupedGridRow(
-            key = row.key,
-            collapsed = row.collapsed,
-            cells = row.indices.mapIndexed { cellIndex, itemIndex ->
+            key = "grouped-grid-row-${indices.first()}",
+            cells = indices.mapIndexed { cellIndex, itemIndex ->
                 val isStartCell: Boolean = cellIndex == 0
-                val isEndCell: Boolean = cellIndex == row.indices.lastIndex
+                val isEndCell: Boolean = cellIndex == indices.lastIndex
 
                 GroupedGridCell(
                     itemIndex = itemIndex,
@@ -115,9 +74,3 @@ internal fun GroupedGridCorners.cornerShape(outerRadius: Dp, innerRadius: Dp): R
         bottomStart = if (bottomStart) outerRadius else innerRadius,
         bottomEnd = if (bottomEnd) outerRadius else innerRadius,
     )
-
-private data class PlannedRow(
-    val key: String,
-    val indices: List<Int>,
-    val collapsed: Boolean,
-)

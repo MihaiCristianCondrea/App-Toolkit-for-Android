@@ -7,18 +7,21 @@ details, favorites and install state.
 
 ## Owns
 
-- App interaction event names, parameters, schemas and builders in `ui/analytics`, and the reporting
-  launcher in `ui/utils`.
-- App-card launching through the Toolkit's `InstalledAppsRepository` and `AppLauncher`; the sample
-  keeps its Play Store fallback when a package is absent or cannot be launched.
-- `DeveloperAppsRepository`, `FavoritesRepository` and their `Default` implementations.
-  Installed-package queries use the Toolkit's `InstalledAppsRepository`.
+- App interaction event names, parameters, schemas and builders in `ui/analytics`. `MoreAppsSection`
+  reports the details sheet's Open, Play Store and copy actions through the sheet's callbacks, as it
+  reports the list surfaces' interactions; the sheet itself reports nothing.
+- `ui/adapters/AppActionLauncher`, the bridge to Settings, Play Store, share and installed-app
+  launching. It reuses the Toolkit's `openInstalledApp`, `openPlayStoreForApp` and
+  `startActivitySafely`, and keeps the Play-pinned market intent, the feature's share text and the
+  per-package Settings pages the Toolkit lacks. The package-name copy and its "copied" toast live in
+  `ui/extensions/PackageNameClipboardExtensions.kt`, outside the launcher.
+- App-card launching through the Toolkit's `InstalledAppsRepository` and
+  `Context.openInstalledApp`; the sample keeps its Play Store fallback when a package is absent or
+  cannot be launched.
+- `FavoritesRepository` and its `Default` implementation. Installed-package queries use the
+  Toolkit's `InstalledAppsRepository`, which owns PackageManager access.
 - `FavoritesPreferencesDataSource`, the favorited package names under the `favorite_apps` key of
   the shared settings file.
-- `DeveloperAppsRemoteDataSource`, which owns Ktor requests and DTO decoding, and throws a
-  `NetworkException` for an error status.
-- `DeveloperAppsLocalDataSource`, which persists the last successfully downloaded compact
-  catalogue as an atomic JSON file. PackageManager access belongs to the Toolkit repository.
 - `MoreAppsViewModel`, `MoreAppsUiState`, `MoreAppsEvent`, and `MoreAppsSection` with its
   stateless `MoreAppsSectionContent`, which draws the library's `AppShowcase` and the details sheet.
 - A card tap always opens its details sheet. The card's Open button launches an installed app;
@@ -31,23 +34,27 @@ details, favorites and install state.
 
 ## Does not own
 
+- The catalogue, `DeveloperAppsRepository` with its data sources and the `AppSummary` and
+  `AppDetails` models, owned by [`:sample:core:catalog`](../../core/catalog/README.md).
 - Where the section sits: `:sample:app` passes `MoreAppsSection` as Quick Tools' `footer`, since
   `:sample:feature:tiles` may not depend on this module.
 - The carousel and cards, `AppShowcase` in [`:library:core:ui`](../../../library/core/ui/README.md),
   which owns no data and opens nothing.
-- Widget rendering, owned by [`:sample:widget`](../../widget/README.md), which reads this module's
-  repository.
+- Widget rendering, owned by [`:sample:widget`](../../widget/README.md), which reads the catalogue
+  from `:sample:core:catalog`.
 
 ## Depends on
 
-- `:sample:core:analytics`, `:library:core:datastore` and `:sample:integration:ads`.
-- [`:library:apptoolkit`](../../../library/apptoolkit/README.md) for ad slots, `core.ui.screen`,
-  `networkCall`, `storageCall` and Ktor.
+- [`:sample:core:catalog`](../../core/catalog/README.md) for `DeveloperAppsRepository`,
+  `AppSummary` and `AppDetails`, exported because the ViewModel and UI state name them.
+- `:sample:core:analytics`.
+- [`:library:apptoolkit`](../../../library/apptoolkit/README.md) for `core.ui.screen`, `storageCall`
+  and the settings DataStore.
 
 ## Used by
 
-- `:sample:widget` for the catalogue and favorites, and `:sample:app`, which registers the module
-  and places `MoreAppsSection` at the end of Quick Tools.
+- `:sample:app`, which registers the module and places `MoreAppsSection` at the end of Quick
+  Tools.
 
 ## Flow chart
 
@@ -55,12 +62,8 @@ details, favorites and install state.
 flowchart TD
     QuickTools[Quick Tools footer] --> Section[MoreAppsSection]
     Section -->|MoreAppsEvent| VM[MoreAppsViewModel]
-    VM -->|fetchDeveloperApps| Developer[DeveloperAppsRepository]
-    Developer --> Remote[DeveloperAppsRemoteDataSource]
-    Remote --> Api[Apps metadata API]
-    Api -->|successful compact catalog| Cache[Atomic JSON snapshot]
-    Api -->|NetworkException| Fallback{savedDeveloperApps}
-    Cache --> Fallback
+    VM -->|fetchDeveloperApps| Developer[":sample:core:catalog DeveloperAppsRepository"]
+    Developer -->|NetworkException| Fallback{savedDeveloperApps}
     Fallback -->|saved apps| Stale["Loadable.Ready(stale), silently"]
     Fallback -->|nothing saved| Failed[Loadable.Failed with Retry]
     VM --> Installed[InstalledAppsRepository]
@@ -75,21 +78,17 @@ flowchart TD
 
 ## Architectural decisions
 
-- The remote catalog is authoritative; the atomic JSON snapshot exists for offline/stale fallback
-  and is replaced only after a successful decode.
-- Corrupt snapshots are deleted and treated as misses so malformed cached data cannot create a
-  permanent failure loop.
 - Installed state and favorites have separate repositories because PackageManager and preferences
   are independent sources with different lifetimes.
 - Action and chip models are presentation transformations and remain outside the source-neutral
   repositories.
 - Neither the section nor its details sheet requests an ad or triggers an app-open ad.
-- Package-name copying uses the Toolkit's `ClipboardRepository`, as About does. The Apps toast is
+- Package-name copying uses the Toolkit's `ClipboardWriter`, as About does. The Apps toast is
   shown only when the system does not confirm copies itself, on Android 12L and earlier. Android
   13 and later use only the system confirmation.
-- The repositories return data or throw: `NetworkException` through `networkCall`, and
-  `StorageException` through `storageCall` for the saved catalogue and the favorites. The feature
-  throws no exceptions of its own.
+- The repositories return data or throw: the catalogue throws `NetworkException` and
+  `StorageException`, and `FavoritesRepository` throws `StorageException` through `storageCall`.
+  The feature throws no exceptions of its own.
 - The ViewModel, not the repository, falls back to the saved catalogue. The section is a footer,
   so it shows the saved copy without a message of its own. A failed favorite update keeps the
   section and shows a message.
@@ -107,27 +106,24 @@ opens Android activities on the UI coroutine. A missing or denied lookup keeps t
 
 ## Public contracts
 
-- The three repositories, `MoreAppsViewModel`, `MoreAppsSection`, `AppSummary`/`AppDetails`.
+- `FavoritesRepository`, `MoreAppsViewModel`, `MoreAppsSection`.
 
 ## Internal implementations
 
-- Remote DTO mapping, local cache-model mapping and serialization, and PackageManager inspection.
+- Favorites storage, UI mappers, parsers and validators.
 
 ## Source of truth and failure behavior
 
-The remote endpoint remains authoritative. Each successful compact-catalogue response atomically
-replaces the local JSON snapshot; a failed write is reported to Crashlytics and does not fail the
-fetch. `fetchDeveloperApps` throws when the download fails, and `savedDeveloperApps` reads the
-snapshot without the network, so the section and the widget both stay useful offline. Corrupt
-snapshots are deleted and treated as cache misses.
-
-## Current risks
-
-The module applies the Kotlin serialization plugin because its DTOs are `@Serializable`. Compiling
-without it succeeds and fails only at decode time, so the plugin has to stay even though nothing
-about the source makes the dependency visible.
+`:sample:core:catalog` keeps the remote endpoint authoritative and its JSON snapshot for offline
+use. `fetchDeveloperApps` throws when the download fails, and `savedDeveloperApps` reads the
+snapshot without the network, so the section and the widget both stay useful offline.
 
 ## Migration notes
+
+The catalogue data layer moved to `:sample:core:catalog`, so the widget no longer depends on this
+feature. `DeveloperAppsRepository`, its data sources and the `AppSummary` and `AppDetails` models
+moved from `feature.apps.data` to `core.catalog.data`, and their bindings from `appsModule` to
+`catalogModule`. The cache file path and its serialized names are unchanged.
 
 The Apps page and its drawer link are gone: the catalogue is "More apps" at the end of Quick
 Tools. `AppsListScreen`, `AppsListViewModel`, `AppListUiState`, `HomeEvent`, `AppsListFilter`,

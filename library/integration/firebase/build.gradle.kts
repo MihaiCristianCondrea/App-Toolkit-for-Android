@@ -44,6 +44,7 @@ dependencies {
     api(libs.firebase.crashlytics)
     api(libs.firebase.perf)
     api(libs.firebase.messaging)
+    implementation(libs.firebase.appcheck.playintegrity)
 
     testImplementation(project(":library:core:testing"))
 }

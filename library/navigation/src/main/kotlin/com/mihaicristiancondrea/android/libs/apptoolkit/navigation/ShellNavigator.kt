@@ -25,7 +25,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.listSaver
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.runtime.toMutableStateList
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
@@ -303,16 +302,3 @@ fun rememberShellNavigator(graph: ShellGraph, onExit: () -> Unit, start: NavKey 
         ShellNavigator(graph, pageStack, tabStacks, tabHistory, tabOpenings) { currentOnExit() }
     }
 }
-
-/** The navigator of the shell being drawn. Only available inside `ShellHost`. */
-val LocalShellNavigator = staticCompositionLocalOf<ShellNavigator> {
-    error("ShellNavigator is only available inside ShellHost.")
-}
-
-/** The graph the shell is showing. */
-val LocalShellGraph = staticCompositionLocalOf<ShellGraph> {
-    error("ShellGraph is only available inside ShellHost.")
-}
-
-/** The page being drawn, or null inside the shell's tabs. */
-val LocalPageKey = staticCompositionLocalOf<NavKey?> { null }

@@ -26,14 +26,19 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
   actions there.
 - Host main screen and host route keys, owned by `:sample`.
 - Host identity strings, supplied as overridable defaults by `:library:core:common`.
-- The device report itself, supplied by the host through `AboutDeviceInfoDataSource`.
+- A custom device report. The host may supply one through `AboutDeviceInfoDataSource`.
 - The consent, review and update hosts. Each integration module builds its own from the activity
   (`ConsentHost`, `ReviewHost`, `InAppUpdateHost`).
 
 ## Host requirements
 
-Bind an `AboutDeviceInfoDataSource` that supplies a formatted report suitable for display and
-copying. Its `deviceInfo` property is read on the main thread. A blank report is omitted.
+None are required. `aboutModule` binds `DefaultAboutDeviceInfoDataSource`, which reports the
+manufacturer, model, Android version, API level, supported ABIs, and build type. The build type
+comes from `BuildInfo`, so it describes the host app.
+
+To change the report, bind your own `AboutDeviceInfoDataSource` in a module loaded after the Toolkit
+modules. Koin lets the later binding replace the default. The report should be suitable for display
+and copying. Its `deviceInfo` property is read on the main thread. A blank report is omitted.
 
 ## Depends on
 
@@ -48,7 +53,6 @@ copying. Its `deviceInfo` property is read on the main thread. A blank report is
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `aboutScreen()` from
   `toolkitScreens()`.
 - `:sample:app`, which registers `aboutScreen { AboutScreen() }` before the Toolkit adds its pages.
-- `:sample:feature:about`, which provides the formatted device report.
 
 ## Flow chart
 
@@ -57,15 +61,16 @@ flowchart TD
     Entry["aboutScreen()"] -->|"AboutScreen"| Screen["AboutScreen"]
     Screen --> Host["ScreenHost"]
     Host --> Content["AboutScreenContent"]
-    Content -->|"Version gesture, copy or retry"| VM["AboutViewModel"]
-    Content -->|"Licenses action"| Licenses["LicensesScreen"]
+    Content -->|"AboutItemAction"| Screen
+    Screen -->|"Licenses action"| Licenses["LicensesScreen"]
+    Screen -->|"Load, copy resolved text or unlock"| VM["AboutViewModel"]
     VM -->|"AboutUiState and messages"| Host
     VM --> Repo["AboutRepository / DefaultAboutRepository"]
-    Repo --> Build["BuildInfoRepository"]
+    Repo --> Build["BuildInfo"]
     Repo --> Device["AboutDeviceInfoDataSource"]
     Repo --> Gms["GooglePlayServicesRepository"]
     VM --> Mapper["toAboutItems()"]
-    VM --> Clipboard["ClipboardRepository"]
+    VM --> Clipboard["ClipboardWriter"]
     VM --> Unlock["SeasonalThemeRepository"]
 ```
 
@@ -73,26 +78,26 @@ flowchart TD
 
 - About screen presentation is data-driven: `AboutRepository` returns the raw `AboutInfo` metadata
   and `ui/mappers` turns it into an ordered list of `AboutItem` models (headers and grouped
-  preferences) with titles, summaries, actions, and card positions, so `AboutScreen` remains purely
-  declarative and the data layer stays free of rendering concerns.
-- The clipboard is a platform data source, so `AboutViewModel` writes it through
-  `ClipboardRepository` from `:library:core:common` and holds no `Context`. The write runs on the
+  preferences) with titles, summaries, actions, and card positions. `AboutScreenContent` renders
+  the rows and forwards their actions to `ScreenActionHandler`.
+- The clipboard is a UI platform bridge, so `AboutViewModel` writes it through
+  `ClipboardWriter` from `:library:core:common` and holds no `Context`. The write runs on the
   main dispatcher, where `viewModelScope` already is, because it is a system UI interaction.
 - A successful copy is confirmed in-app only where the system does not confirm it itself
-  (`ClipboardRepository.confirmsCopies`, true from Android 13, which raises its own clipboard
+  (`ClipboardWriter.confirmsCopies`, true from Android 13, which raises its own clipboard
   preview). A failed copy raises no system UI on any version, so it is always reported. A fake
-  repository sets both cases in tests, without a device.
+  writer sets both cases in tests, without a device.
 - `AboutItemAction.CopyToClipboard` carries the label, the exact text, and an optional confirmation
   message, so any row becomes copyable without a new event, and the clipboard receives what the row
   displays rather than a second lookup resolved under a different configuration. Both texts are
   `UiText`, so a row whose value is a string resource copies as readily as one holding a
   formatted value.
-- The build-version row counts taps toward the easter egg. Clipboard actions on other rows copy the
-  displayed value. The licenses row opens `LicensesScreen`.
-- The fifth tap plays konfetti when system animations are enabled and raises
-  `AboutEvent.EasterEggFound`. `AboutViewModel` records the unlock through
-  `SeasonalThemeRepository`, which keeps the holiday palettes and snowfall available all year.
-  Only the first unlock shows a snackbar.
+- The action handler resolves clipboard text in the current screen locale and dispatches
+  `AboutEvent.CopyToClipboard`. It opens the licenses page through the screen's navigator.
+- `TapCelebration` keeps the cumulative build-version tap count across recreation.
+  Every fifth tap sends `AboutEvent.EasterEggFound` and plays confetti if system animations are
+  enabled. The ViewModel persists the unlock through `SeasonalThemeRepository` and shows a
+  snackbar on the first unlock.
 - The page takes its content as a parameter. `aboutScreen(about = ...)` lets an app wrap
   `AboutScreen` (to react to version taps, say) and keep the Toolkit's key and pane role, instead of
   re-declaring the page.
@@ -125,11 +130,11 @@ Verify on a physical device, where the preview appears on every tap, or switch o
 
 - `AboutDeviceInfoDataSource`, `AboutRepository`, `AboutInfo`, `AboutItem`, `AboutItemAction`,
   `AboutItemKey`, `AboutEvent`, `AboutUiState`, `AboutViewModel`, `DefaultAboutRepository`,
-  `AboutScreen`, `aboutScreen()`, and `aboutModule`.
+  `AboutScreen`, `aboutScreen()`, `DefaultAboutDeviceInfoDataSource`, and `aboutModule`.
 
 ## Internal implementations
 
-- Device/build-info mapping, About item assembly with grouped card position calculation
+- The device report formatter (`data/formatters`), device/build-info mapping, About item assembly with grouped card position calculation
   (`ui/mappers`), and clipboard behavior. The GMS integration owns package inspection.
 
 ## Current risks
@@ -149,4 +154,6 @@ through `onEvent(event = AboutEvent.Load)`, preserving the event breadcrumb.
 
 The host device contract is now `data.local.AboutDeviceInfoDataSource`, replacing
 `ui.providers.AboutSettingsProvider`. Hosts update their implementation and Koin binding directly.
-The sample's `AppAboutDeviceInfoDataSource` lives in its own `data/local` package.
+The Toolkit now ships `DefaultAboutDeviceInfoDataSource` as the default binding. The sample's
+`AppAboutDeviceInfoDataSource` and its `:sample:feature:about` module are removed, so hosts that
+copied that class can delete it unless they want a custom report.

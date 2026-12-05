@@ -1,6 +1,6 @@
 package <base>.feature.x.ui.constants
 
 internal object XConstants {
-    /** Caps row titles to keep the catalog list compact. */
-    const val MAX_TITLE_LINES: Int = 2
+    /** Stable key used to read and write the catalog query in SavedStateHandle. */
+    const val SAVED_QUERY_KEY: String = "catalog_query"
 }

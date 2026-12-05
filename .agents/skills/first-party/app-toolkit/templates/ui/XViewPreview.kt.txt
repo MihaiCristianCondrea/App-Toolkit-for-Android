@@ -3,7 +3,7 @@ package <base>.feature.x.ui.views
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import <base>.feature.x.ui.models.XItem
 
 @Preview(showBackground = true)

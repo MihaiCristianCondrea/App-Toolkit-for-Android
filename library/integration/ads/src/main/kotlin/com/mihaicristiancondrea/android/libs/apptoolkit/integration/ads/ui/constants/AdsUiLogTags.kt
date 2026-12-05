@@ -19,5 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.cons
 
 /** Logcat tags for the ads UI layer. */
 internal object AdsUiLogTags {
+    const val AD_BANNER: String = "AdBanner"
+    const val AD_SLOT: String = "AdSlot"
     const val APP_OPEN_AD_CONTROLLER: String = "AppOpenAdController"
 }

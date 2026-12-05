@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Choisissez comment nous personnalisons les publicités en fonction de vos intérêts</string>
     <string name="error_ads_settings_storage">Erreur de stockage.</string>
     <string name="error_ads_consent_failed">Échec du chargement des informations de consentement</string>
+    <string name="sponsored_ad_label_plain">Annonce sponsorisée</string>
 </resources>

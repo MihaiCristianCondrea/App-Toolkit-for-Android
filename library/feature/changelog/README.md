@@ -48,7 +48,7 @@ flowchart TD
     Content -->|"ChangelogEvent.Load on retry"| VM["ChangelogViewModel"]
     VM -->|"ChangelogUiState"| Host
     VM --> UseCase["GetChangelogUseCase"]
-    UseCase --> Build["BuildInfoRepository"]
+    UseCase --> Build["BuildInfo"]
     UseCase --> Repo["ChangelogRepository / DefaultChangelogRepository"]
     Repo --> Remote["ChangelogRemoteDataSource"]
     Remote --> Api["Android App Metadata API"]
@@ -65,8 +65,9 @@ flowchart TD
   use their own text. The sheet shows Retry only when the failure is retryable, and reopening the
   dialog from a failed or empty state automatically dispatches `ChangelogEvent.Load`. `ScreenHost`
   reports visits and load states, and `ifIsActive` keeps a fetch running when a duplicate load is
-  requested. A changelog with no releases is `Loadable.Empty`, shown as no new updates. Neither the
-  ViewModel nor the repository needs a dispatcher: Ktor suspends.
+  requested. A changelog with no releases is `Loadable.Empty`, shown as no new updates. Ktor suspends, so
+  the fetch needs no dispatcher; the repository runs only the CPU-bound Markdown parse on
+  `DispatcherProvider.default`, keeping `getChangelog` main-safe.
 - The package endpoint is authoritative and the legacy URL is a compatibility fallback, used only
   when the package name is blank or the endpoint answers 404, so a host that has not been published
   to the metadata API still shows release notes.

@@ -23,11 +23,13 @@ import androidx.datastore.preferences.core.Preferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import kotlinx.coroutines.flow.flow
 import kotlin.test.assertFailsWith
+import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.preferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultSeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
@@ -53,7 +55,7 @@ class DefaultSeasonalThemeRepositoryTest {
     private val summer = LocalDate.parse("2026-07-14")
 
     private val preferences = FakePreferencesDataStore(
-        preferencesOf(stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_STATIC_PALETTE_ID) to StaticPaletteIds.GOOGLE_BLUE),
+        preferencesOf(stringPreferencesKey(name = "data_store_static_palette_id") to StaticPaletteIds.GOOGLE_BLUE),
     )
     private val seasonal = DefaultSeasonalThemePreferencesDataSource(preferences)
     private val theme = DefaultThemePreferencesDataSource(preferences)
@@ -69,6 +71,27 @@ class DefaultSeasonalThemeRepositoryTest {
 
         val failure = assertFailsWith<StorageException> { repository.state.first() }
         assertEquals(StorageException.Reason.CORRUPT, failure.reason)
+    }
+
+    @Test
+    fun `a failed write surfaces a typed storage failure`() = runTest {
+        val failingStore = object : DataStore<Preferences> by FakePreferencesDataStore() {
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                throw CorruptionException(message = "Invalid preferences")
+        }
+        val repository = DefaultSeasonalThemeRepository(
+            seasonal = DefaultSeasonalThemePreferencesDataSource(dataStore = failingStore),
+        )
+
+        val failure = assertFailsWith<StorageException> {
+            repository.setWeatherEffect(WeatherEffect.Automatic)
+        }
+        assertEquals(StorageException.Reason.CORRUPT, failure.reason)
+        assertFailsWith<StorageException> { repository.unlockSeasonalThemes() }
+        assertFailsWith<StorageException> {
+            repository.answerHolidayGreeting(HolidaySeason.CHRISTMAS, christmasEve, useHolidayTheme = true)
+        }
+        assertFailsWith<StorageException> { repository.restoreThemeAfterHoliday(afterChristmas) }
     }
 
     @Test
@@ -138,23 +161,36 @@ class DefaultSeasonalThemeRepositoryTest {
 
         assertEquals(HolidaySeason.HALLOWEEN, repository.state.first().holidayThemeInUse)
         assertEquals(StaticPaletteIds.HALLOWEEN, theme.staticPaletteId.first())
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, theme.themeMode.first())
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, theme.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
     }
 
     @Test
     fun `halloween restores the prior mode unless the user changes it`() = runTest {
-        theme.saveThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT)
+        theme.saveThemeMode(ThemeMode.LIGHT)
         repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, true)
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, theme.themeMode.first())
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_LIGHT, theme.themeMode.first())
+        assertEquals(ThemeMode.LIGHT, theme.themeMode.first())
 
         repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, true)
-        theme.saveThemeMode(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM)
+        theme.saveThemeMode(ThemeMode.FOLLOW_SYSTEM)
         repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, theme.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
+    }
+
+    @Test
+    fun `halloween restores an unrecognized mode without rewriting it as follow system`() = runTest {
+        val key = stringPreferencesKey(name = "theme_mode")
+        preferences.edit { it[key] = "future_mode" }
+
+        repository.answerHolidayGreeting(HolidaySeason.HALLOWEEN, halloween, useHolidayTheme = true)
+        assertEquals(ThemeMode.DARK, theme.themeMode.first())
+        repository.restoreThemeAfterHoliday(LocalDate.parse("2026-11-03"))
+
+        assertEquals("future_mode", preferences.data.first()[key])
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, theme.themeMode.first())
     }
 
     @Test
@@ -189,7 +225,7 @@ class DefaultSeasonalThemeRepositoryTest {
     fun `a palette choice queued before restoration is preserved`() = runTest {
         repository.answerHolidayGreeting(HolidaySeason.CHRISTMAS, christmasEve, useHolidayTheme = true)
         val release = CompletableDeferred<Unit>()
-        val palette = stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_STATIC_PALETTE_ID)
+        val palette = stringPreferencesKey(name = "data_store_static_palette_id")
         val choice = async(start = CoroutineStart.UNDISPATCHED) {
             preferences.updateData { current ->
                 release.await()

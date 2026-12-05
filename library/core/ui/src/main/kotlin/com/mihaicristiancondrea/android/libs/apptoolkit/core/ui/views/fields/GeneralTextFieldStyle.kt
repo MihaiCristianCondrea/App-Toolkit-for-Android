@@ -22,6 +22,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.text.input.TextFieldValue
 
+/** Chooses the Material field rendered by [GeneralTextField]. */
 enum class GeneralTextFieldStyle {
 
     /** The Material filled field, the platform default. */

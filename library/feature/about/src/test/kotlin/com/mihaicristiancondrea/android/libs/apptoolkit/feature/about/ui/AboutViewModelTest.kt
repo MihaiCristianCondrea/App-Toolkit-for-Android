@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -67,7 +67,7 @@ class AboutViewModelTest {
 
     private val seasonalThemes: SeasonalThemeRepository = mockk(relaxed = true)
 
-    private val clipboard = FakeClipboardRepository()
+    private val clipboard = FakeClipboardWriter()
 
     private fun createViewModel(
         repository: AboutRepository = object : AboutRepository {
@@ -75,7 +75,7 @@ class AboutViewModelTest {
         },
     ): AboutViewModel = AboutViewModel(
         aboutRepository = repository,
-        clipboardRepository = clipboard,
+        clipboard = clipboard,
         telemetryRepository = telemetryRepository,
         seasonalThemes = seasonalThemes,
     )
@@ -389,10 +389,10 @@ class AboutViewModelTest {
         }
 
     /** Records each accepted copy; [accepts] and [confirmsCopies] set how the system behaves. */
-    private class FakeClipboardRepository(
+    private class FakeClipboardWriter(
         var accepts: Boolean = true,
         override var confirmsCopies: Boolean = false,
-    ) : ClipboardRepository {
+    ) : ClipboardWriter {
         val copies: MutableList<Pair<String, String>> = mutableListOf()
 
         override fun copyText(label: String, text: String, isSensitive: Boolean) {

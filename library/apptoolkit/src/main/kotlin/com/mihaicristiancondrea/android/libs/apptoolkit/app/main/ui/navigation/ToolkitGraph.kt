@@ -17,8 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation
 
+import android.content.Intent
 import androidx.annotation.StringRes
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.navigation.advancedSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.navigation.developerOptionsScreen
@@ -37,6 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.navig
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.NavigationDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
 
 /**
  * Builds a [ShellGraph] with the Toolkit's own pages already in it: the settings list and its
@@ -48,25 +50,29 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGr
  * `aboutScreen { ... }`, takes its arguments. The app still decides where each page is offered: in
  * the drawer, the overflow menu or from a screen.
  *
+ * The graph maps [Intent.ACTION_APPLICATION_PREFERENCES] to [SettingsScreen] unless the app's
+ * builder supplies a matching deep link first. The host declares the intent filter on its activity.
+ *
  * [defaults] set the app bar of every destination that names none, the Toolkit's pages included,
  * and the layout policy `ShellHost` uses; see `appToolkitDefaults { }`.
  *
  * ```
  * val graph = toolkitGraph(appTitle = R.string.app_name) {
- *     tab(HomeScreen, R.string.home, ToolkitIcon.Vector(Icons.Outlined.Home)) { HomeScreen() }
- *     drawer { settings(); link(HelpScreen, R.string.help, ToolkitIcon.Vector(Icons.Outlined.Help)) }
+ *     tab(HomeScreen, R.string.home, IconSource.Vector(Icons.Outlined.Home)) { HomeScreen() }
+ *     drawer { settings(); link(HelpScreen, R.string.help, IconSource.Vector(Icons.Outlined.Help)) }
  *     overflow { supportUs() }
  * }
  * ```
  */
 fun toolkitGraph(
     @StringRes appTitle: Int,
-    appIcon: ToolkitIcon? = null,
+    appIcon: IconSource? = null,
     defaults: NavigationDefaults = NavigationDefaults(),
     builder: ShellGraphBuilder.() -> Unit,
 ): ShellGraph = ShellGraphBuilder(appTitle, appIcon, defaults).apply {
     builder()
     toolkitScreens()
+    deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { SettingsScreen } }
 }.build()
 
 /**

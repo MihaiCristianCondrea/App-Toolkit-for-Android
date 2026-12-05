@@ -28,7 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.scene.Scene
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigation
 
 /**
  * One page filling the window, drawn like a window: opaque and clipped to the display's rounded

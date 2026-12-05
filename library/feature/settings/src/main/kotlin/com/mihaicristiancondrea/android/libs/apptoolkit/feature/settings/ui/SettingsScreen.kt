@@ -17,19 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,41 +28,25 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.logGa4Event
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextField
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItemsIndexed
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedItemPosition
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedPreferenceItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SETTINGS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SettingsActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsActionGa4Event
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.contracts.SettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.search.rememberSettingsSearchIndex
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.states.SettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views.SettingsList
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
 import org.koin.compose.viewmodel.koinViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * Host-supplied settings categories with search and navigation. A row's external action gets
@@ -168,144 +142,4 @@ internal fun SettingsScreenContent(
             )
         },
     )
-}
-
-/**
- * The settings rows, grouped by category.
- *
- * With [onQueryChange] set, a search field heads the list, and while [results] is not null the
- * list shows those instead of the categories: every row the search found, host rows and the rows
- * of the settings pages alike, or a line saying none did. Categories with a non-blank title render
- * a [PreferenceCategoryItem] heading; untitled categories are separated by vertical spacing.
- */
-@Composable
-fun SettingsList(
-    paddingValues: PaddingValues,
-    settingsConfig: SettingsConfig,
-    modifier: Modifier = Modifier,
-    onPreferenceClick: (SettingsPreference) -> Unit = {},
-    query: String = "",
-    onQueryChange: ((String) -> Unit)? = null,
-    results: List<SettingsPreference>? = null,
-) {
-    LazyColumn(
-        contentPadding = paddingValues,
-        modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.ExtraTinySize),
-    ) {
-        if (onQueryChange != null) {
-            animatedItem(key = "settings_search") {
-                GeneralTextField(
-                    value = query,
-                    onValueChange = onQueryChange,
-                    style = GeneralTextFieldStyle.SearchOutlined,
-                    placeholder = stringResource(id = R.string.search_settings),
-                    leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Search),
-                    trailingIcon = if (query.isNotEmpty()) {
-                        ToolkitIcon.Vector(imageVector = Icons.Outlined.Close)
-                    } else {
-                        null
-                    },
-                    trailingIconContentDescription = stringResource(id = CoreUiR.string.clear_search),
-                    onTrailingIconClick = { onQueryChange("") },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = SizeConstants.LargeSize)
-                        .padding(top = SizeConstants.MediumSize),
-                )
-            }
-        }
-        if (results != null) {
-            searchResults(results = results, onPreferenceClick = onPreferenceClick)
-            return@LazyColumn
-        }
-        settingsConfig.categories.forEachIndexed { categoryIndex: Int, category: SettingsCategory ->
-            if (category.preferences.isNotEmpty()) {
-                val categoryTitle = category.title?.takeIf { it.isNotBlank() }
-                if (categoryTitle != null) {
-                    animatedItem(key = "settings_category_title_$categoryIndex") {
-                        PreferenceCategoryItem(title = categoryTitle)
-                    }
-                } else {
-                    animatedItem(key = "settings_category_spacing_$categoryIndex") {
-                        LargeVerticalSpacer()
-                    }
-                }
-
-                animatedItemsIndexed(
-                    items = category.preferences,
-                    key = { index: Int, preference: SettingsPreference ->
-                        preference.key?.let { key ->
-                            "settings_preference_${categoryIndex}_$key"
-                        } ?: "settings_preference_${categoryIndex}_$index"
-                    },
-                ) { index: Int, preference: SettingsPreference ->
-                    val position = groupedItemPosition(
-                        index = index,
-                        size = category.preferences.size,
-                    )
-
-                    SettingsPreferenceItem(
-                        icon = preference.icon,
-                        title = preference.title,
-                        summary = preference.summary,
-                        useIconContainer = preference.useIconContainer,
-                        iconColor = preference.iconColor,
-                        iconContainerColor = preference.iconContainerColor,
-                        ga4EventProvider = {
-                            settingsPreferenceTapEvent(preferenceKey = preference.key)
-                        },
-                        onClick = { onPreferenceClick(preference) },
-                        modifier = Modifier.groupedPreferenceItem(
-                            position = position,
-                            outerRadius = SizeConstants.ExtraLargeSize,
-                        ),
-                    )
-                }
-            }
-        }
-    }
-}
-
-/** The rows the search found, as one group, or a line saying there are none. */
-private fun LazyListScope.searchResults(
-    results: List<SettingsPreference>,
-    onPreferenceClick: (SettingsPreference) -> Unit,
-) {
-    animatedItem(key = "settings_search_spacing") { LargeVerticalSpacer() }
-    if (results.isEmpty()) {
-        animatedItem(key = "settings_search_empty") {
-            Text(
-                text = stringResource(id = R.string.no_settings_found),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = SizeConstants.LargeSize),
-            )
-        }
-        return
-    }
-    animatedItemsIndexed(
-        items = results,
-        key = { index: Int, preference: SettingsPreference ->
-            "settings_search_${preference.key ?: index}_$index"
-        },
-    ) { index: Int, preference: SettingsPreference ->
-        SettingsPreferenceItem(
-            icon = preference.icon,
-            title = preference.title,
-            summary = preference.summary,
-            useIconContainer = preference.useIconContainer,
-            iconColor = preference.iconColor,
-            iconContainerColor = preference.iconContainerColor,
-            onClick = { onPreferenceClick(preference) },
-            modifier = Modifier.groupedPreferenceItem(
-                position = groupedItemPosition(index = index, size = results.size),
-                outerRadius = SizeConstants.ExtraLargeSize,
-            ),
-        )
-    }
 }

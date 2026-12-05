@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Naka-off</string>
     <string name="weather_effect_rain">Ulan</string>
     <string name="weather_effect_info">Sa Awtomatiko, bumabagsak ang niyebe habang ginagamit ang Christmas palette. Bumabagsak ang niyebe at ulan sa anumang palette.</string>
+    <string name="color_palette">Paleta ng kulay</string>
+    <string name="screen_and_display_settings">Mga Setting ng Screen at Display.</string>
+    <string name="summary_dark_theme">Ang madilim na tema ay gumagamit ng isang malalim na background upang makabuluhang mapalawak ang iyong buhay ng baterya. Upang maisaaktibo ito, mag -navigate lamang sa manager ng system ng iyong Android at piliin ang iyong ginustong tema sa</string>
+    <string name="theme_mode">Mode ng tema</string>
 </resources>

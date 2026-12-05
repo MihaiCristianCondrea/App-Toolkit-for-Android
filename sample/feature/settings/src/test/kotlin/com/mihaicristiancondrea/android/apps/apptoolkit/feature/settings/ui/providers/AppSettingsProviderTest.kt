@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.pro
 
 import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.constants.SettingsConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openAppNotificationSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openAppNotificationSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdvancedSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
@@ -64,7 +64,7 @@ class AppSettingsProviderTest {
     fun `provideSettingsConfig returns expected configuration`() {
         val context = createContext(defaultStrings)
         val provider = AppSettingsProvider(context)
-        mockkStatic("com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.ContextIntentExtensionsKt")
+        mockkStatic("com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.ContextIntentExtensionsKt")
         every { context.openAppNotificationSettings() } returns true
 
         val config = provider.provideSettingsConfig()
@@ -130,7 +130,7 @@ class AppSettingsProviderTest {
     fun `notifications preference falls back to privacy screen when system settings cannot open`() {
         val context = createContext(defaultStrings)
         val provider = AppSettingsProvider(context)
-        mockkStatic("com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.ContextIntentExtensionsKt")
+        mockkStatic("com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.ContextIntentExtensionsKt")
         every { context.openAppNotificationSettings() } returns false
 
         val config = provider.provideSettingsConfig()

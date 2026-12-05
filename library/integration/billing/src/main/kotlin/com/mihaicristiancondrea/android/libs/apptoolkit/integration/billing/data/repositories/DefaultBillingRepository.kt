@@ -35,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.d
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingRetryConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.primaryOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import kotlinx.coroutines.CoroutineScope
@@ -58,7 +59,7 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Shares one Play Billing client per process and settles outstanding purchases on connection.
  *
- * Use [getInstance] to share the client and its purchase listener.
+ * Koin shares one client and purchase listener through the BillingRepository binding.
  */
 class DefaultBillingRepository internal constructor(
     context: Context,
@@ -112,32 +113,6 @@ class DefaultBillingRepository internal constructor(
     private val billingClient: BillingClient = billingClientFactory(context, this)
 
     companion object {
-        @Volatile
-        private var INSTANCE: DefaultBillingRepository? = null
-
-        /** Returns the singleton backed by the application [context]. */
-        fun getInstance(
-            context: Context,
-            dispatchers: DispatcherProvider,
-            diagnostics: DiagnosticsReporter,
-            externalScope: CoroutineScope,
-        ): DefaultBillingRepository {
-            return INSTANCE ?: synchronized(lock = this) {
-                INSTANCE ?: DefaultBillingRepository(
-                    context = context.applicationContext,
-                    dispatchers = dispatchers,
-                    diagnostics = diagnostics,
-                    externalScope = externalScope,
-                ).also { INSTANCE = it }
-            }
-        }
-
-        private fun clearInstance(closed: DefaultBillingRepository) {
-            synchronized(lock = this) {
-                if (INSTANCE === closed) INSTANCE = null
-            }
-        }
-
         private fun defaultBillingClient(
             context: Context,
             listener: PurchasesUpdatedListener,
@@ -557,11 +532,10 @@ class DefaultBillingRepository internal constructor(
         }
     }
 
-    override fun close() {
+    /** Cancels in-flight work and ends the Play Billing connection. Called by the Koin graph on close. */
+    internal fun close() {
         scope.cancel()
         billingClient.endConnection()
-        // A closed client cannot reconnect, so the next getInstance must build a new repository.
-        clearInstance(closed = this)
     }
 
     private fun emitPurchaseResult(result: PurchaseResult, productIds: List<String> = emptyList()) {
@@ -703,9 +677,7 @@ class DefaultBillingRepository internal constructor(
                 subscriptionOfferDetails?.firstOrNull()?.offerToken?.takeIf { it.isNotBlank() }
 
             else ->
-                oneTimePurchaseOfferDetails?.offerToken?.takeIf { it.isNotBlank() }
-                    ?: oneTimePurchaseOfferDetailsList
-                        ?.firstNotNullOfOrNull { offer -> offer.offerToken?.takeIf { it.isNotBlank() } }
+                primaryOneTimePurchaseOffer()?.offerToken?.takeIf { it.isNotBlank() }
         }
 }
 

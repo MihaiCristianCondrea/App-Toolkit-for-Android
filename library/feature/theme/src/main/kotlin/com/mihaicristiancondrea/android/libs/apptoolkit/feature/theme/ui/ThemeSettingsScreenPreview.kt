@@ -21,7 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.states.ThemeSettingsUiState
 
@@ -37,13 +37,7 @@ private fun ThemeSettingsScreenContentPreview() {
     MaterialTheme {
         ThemeSettingsScreenContent(
             state = ThemeSettingsUiState(preferences = Loadable.Ready(PreviewPreferences)),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
             supportsDynamicColors = false,
         )
     }
@@ -58,13 +52,7 @@ private fun ThemeSettingsScreenContentWallpaperColorsPreview() {
                 preferences = Loadable.Ready(PreviewPreferences.copy(dynamicColors = true)),
                 seasonalThemesUnlocked = true,
             ),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
             supportsDynamicColors = true,
         )
     }
@@ -76,13 +64,7 @@ private fun ThemeSettingsScreenContentLoadingPreview() {
     MaterialTheme {
         ThemeSettingsScreenContent(
             state = ThemeSettingsUiState(),
-            onEvent = {},
-            onPaletteTabSelected = {},
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            onThemeModeSelected = {},
-            onAmoledModeChanged = {},
-            onOpenDisplaySettings = {},
+            onAction = {},
         )
     }
 }

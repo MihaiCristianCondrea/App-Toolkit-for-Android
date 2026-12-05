@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.transformers.themePreferencesState
@@ -35,14 +35,14 @@ class DefaultThemePreferencesRepository(
 
     override val preferencesState: Flow<ThemePreferencesState> = preferences.themePreferencesState()
 
-    override val themeMode: Flow<String> = preferences.themeMode
+    override val themeMode: Flow<ThemeMode> = preferences.themeMode
 
     override val dynamicColors: Flow<Boolean> = preferences.dynamicColors
 
-    override suspend fun selectThemeMode(mode: String): Unit = storageCall {
+    override suspend fun selectThemeMode(mode: ThemeMode): Unit = storageCall {
         preferences.saveThemeMode(mode)
         // Use the persisted AMOLED preference because a screen may hold an older snapshot.
-        if (mode == DataStoreNamesConstants.THEME_MODE_LIGHT && preferences.amoledMode.first()) {
+        if (mode == ThemeMode.LIGHT && preferences.amoledMode.first()) {
             preferences.saveAmoledMode(false)
         }
     }

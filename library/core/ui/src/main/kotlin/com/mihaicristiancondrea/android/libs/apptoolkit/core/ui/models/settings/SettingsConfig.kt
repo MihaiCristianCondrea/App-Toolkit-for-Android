@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings
 
 import androidx.compose.runtime.Immutable
 
+/** Host-defined settings title and ordered categories for the settings screen and search. */
 @Immutable
 data class SettingsConfig(
     val title: String = "Settings",

@@ -25,8 +25,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.painter.Painter
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalArticleTopBarHost
 
 /**
  * Where a screen declares an article app bar: the scaffold around the screen holds one and draws
@@ -103,12 +103,6 @@ class ArticleTopBarHost {
 }
 
 private val NeverCompact: () -> Boolean = { false }
-
-/**
- * The [ArticleTopBarHost] of the scaffold around this point of the composition: a page's frame, a
- * tab screen's entry, or one pane of a list and its detail. Null outside them.
- */
-val LocalArticleTopBarHost = staticCompositionLocalOf<ArticleTopBarHost?> { null }
 
 /**
  * Turns the app bar of the scaffold around this screen into an article bar, as news apps draw over

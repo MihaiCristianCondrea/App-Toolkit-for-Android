@@ -17,36 +17,37 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Star
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.OnboardingUiState
+import kotlinx.collections.immutable.persistentMapOf
 import kotlinx.collections.immutable.persistentListOf
 
 @Preview(showBackground = true)
 @Composable
 private fun OnboardingScreenContentPreview() {
+    val pages = persistentListOf<OnboardingPage>(
+        OnboardingPage.Info(
+            key = "welcome",
+            title = R.string.onboarding_theme_title,
+            description = R.string.onboarding_theme_subtitle,
+            icon = android.R.drawable.ic_dialog_info,
+        ),
+        OnboardingPage.Info(
+            key = "final",
+            title = R.string.onboarding_final_title,
+            description = R.string.onboarding_final_description,
+            icon = android.R.drawable.ic_dialog_info,
+        ),
+    )
     MaterialTheme {
         OnboardingScreenContent(
-            state = OnboardingUiState(),
-            pages = persistentListOf(
-                OnboardingPage.DefaultPage(
-                    key = "welcome",
-                    title = "Welcome",
-                    description = "A short tour of what the app can do.",
-                    imageVector = Icons.Outlined.Star,
-                ),
-                OnboardingPage.DefaultPage(
-                    key = "theme",
-                    title = "Make it yours",
-                    description = "Pick a theme and a palette.",
-                    imageVector = Icons.Outlined.Palette,
-                ),
-            ),
+            state = OnboardingUiState(pages = pages),
+            pages = pages,
+            renderers = persistentMapOf(),
             onEvent = {},
         )
     }

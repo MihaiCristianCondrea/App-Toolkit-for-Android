@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Desactivado</string>
     <string name="weather_effect_rain">Lluvia</string>
     <string name="weather_effect_info">En Automático cae nieve mientras se usa la paleta navideña. La nieve y la lluvia caen con cualquier paleta.</string>
+    <string name="color_palette">Paleta de colores</string>
+    <string name="screen_and_display_settings">Configuración de pantalla y visualización.</string>
+    <string name="summary_dark_theme">El tema oscuro aprovecha un fondo profundo para extender significativamente la duración de su batería. Para activarlo, simplemente navegue al Administrador de sistemas de su Android y seleccione su tema preferido en</string>
+    <string name="theme_mode">Modo de tema</string>
 </resources>

@@ -28,22 +28,23 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R as ComponentsR
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ArticleDemoScreen as ArticleDemoScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.features.article.ArticleDemoScreen as ArticleDemoScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitFooter
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIconReplayMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.BottomAppBarNativeAdBanner
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.BottomAppBarNativeAdBanner
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TabSearch
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
@@ -74,15 +75,15 @@ fun appGraph(
     onShowChangelog: () -> Unit,
 ): ShellGraph = toolkitGraph(
     appTitle = R.string.app_name,
-    appIcon = ToolkitIcon.Resource(R.drawable.app_logo),
+    appIcon = IconSource.Resource(R.drawable.app_logo),
     defaults = AppDefaults.navigation,
 ) {
     tab(
         key = ToolkitTilesScreen,
         label = TilesR.string.tiles_title,
-        icon = ToolkitIcon.AnimatedVector(
+        icon = IconSource.AnimatedVector(
             resId = DesignSystemR.drawable.anim_grid_select,
-            replayMode = ToolkitIconReplayMode.Reverse,
+            replayMode = IconReplayMode.Reverse,
         ),
         // The app bar holds a search field for the tools; the screen filters by its query.
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
@@ -95,23 +96,23 @@ fun appGraph(
         key = NumbersScreen,
         label = TilesR.string.measure_title,
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
-        icon = ToolkitIcon.Vector(Icons.Outlined.Straighten),
-        selectedIcon = ToolkitIcon.Vector(Icons.Filled.Straighten),
+        icon = IconSource.Vector(Icons.Outlined.Straighten),
+        selectedIcon = IconSource.Vector(Icons.Filled.Straighten),
     ) {
         NumbersScreen()
     }
     tab(
         key = PlayScreen,
         label = TilesR.string.play_title,
-        icon = ToolkitIcon.Vector(Icons.Outlined.Casino),
-        selectedIcon = ToolkitIcon.Vector(Icons.Filled.Casino),
+        icon = IconSource.Vector(Icons.Outlined.Casino),
+        selectedIcon = IconSource.Vector(Icons.Filled.Casino),
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
     ) {
         PlayScreen()
     }
     if (showDebugPages) {
         page<ComponentsScreen>(title = { stringResource(ComponentsR.string.components_title) }) {
-            val navigator = com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator.current
+            val navigator = LocalShellNavigator.current
             ComponentsScreen(onOpenArticleDemo = { navigator.navigate(ArticleDemoScreen(it)) })
         }
         page<ArticleDemoScreen>(
@@ -136,7 +137,7 @@ fun appGraph(
             link(
                 key = ComponentsScreen,
                 label = ComponentsR.string.components_title,
-                icon = ToolkitIcon.Vector(Icons.Outlined.Widgets),
+                icon = IconSource.Vector(Icons.Outlined.Widgets),
             )
         }
         toolkitFooter(onShowUpdates = onShowChangelog)

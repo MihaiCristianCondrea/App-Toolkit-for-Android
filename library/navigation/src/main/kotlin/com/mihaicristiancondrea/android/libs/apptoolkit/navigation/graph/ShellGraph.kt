@@ -22,7 +22,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellHomeScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ScreenTransition
@@ -39,7 +39,7 @@ import kotlin.reflect.KClass
 class ShellGraph internal constructor(
     @param:StringRes val appTitle: Int,
     /** The app's mark, shown beside [appTitle] where the navigation names the app. */
-    val appIcon: ToolkitIcon?,
+    val appIcon: IconSource?,
     /** The roots of the shell, in the order they are added. */
     val tabs: List<ShellTab>,
     /** The navigation drawer's entries, top to bottom, the footer last. */
@@ -154,9 +154,9 @@ class ShellGraph internal constructor(
  *
  * ```
  * val graph = shellGraph(appTitle = R.string.app_name) {
- *     tab(HomeScreen, R.string.home, ToolkitIcon.Vector(Icons.Outlined.Home)) { HomeScreen() }
+ *     tab(HomeScreen, R.string.home, IconSource.Vector(Icons.Outlined.Home)) { HomeScreen() }
  *     child<ItemScreen>(title = { it.name }) { ItemScreen(it) }
- *     drawer { settings(); spacer(); link(HelpScreen, R.string.help, ToolkitIcon.Vector(Icons.Outlined.Help)) }
+ *     drawer { settings(); spacer(); link(HelpScreen, R.string.help, IconSource.Vector(Icons.Outlined.Help)) }
  * }
  * ```
  *
@@ -164,7 +164,7 @@ class ShellGraph internal constructor(
  */
 fun shellGraph(
     @StringRes appTitle: Int,
-    appIcon: ToolkitIcon? = null,
+    appIcon: IconSource? = null,
     defaults: NavigationDefaults = NavigationDefaults(),
     builder: ShellGraphBuilder.() -> Unit,
 ): ShellGraph = ShellGraphBuilder(appTitle, appIcon, defaults).apply(builder).build()

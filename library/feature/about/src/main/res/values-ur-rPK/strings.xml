@@ -25,19 +25,14 @@
     <string name="device_info">ڈیوائس کی معلومات</string>
     <string name="device_model">ڈیوائس ماڈل</string>
     <string name="google_play_services_version">Google Play سروسز ورژن</string>
-    <string name="help_and_feedback">مدد اور رائے</string>
     <string name="manufacturer">مینوفیکچرر</string>
     <string name="oss_license_title">اوپن سورس لائسنس</string>
     <string name="release">ریلیز</string>
-    <string name="settings">ترتیبات</string>
     <string name="settings_placeholder_description">کوئی ترتیبات منتخب نہیں ہیں۔ اس کی تفصیلات یہاں دیکھنے کے لیے ایک آپشن منتخب کریں۔</string>
-    <string name="share">شیئر کریں</string>
     <string name="snack_copied_to_clipboard">کلپ بورڈ پر کاپی ہو گیا</string>
     <string name="snack_copy_failed">کلپ بورڈ پر کاپی نہیں ہو سکا</string>
     <string name="snack_device_info_copied">ڈیوائس کی معلومات کلپ بورڈ پر کاپی ہو گئیں</string>
     <string name="snack_device_info_failed">ڈیوائس کی معلومات لوڈ نہیں ہو سکی</string>
     <string name="summary_preference_settings_oss">اوپن سورس سافٹ ویئر کے لیے لائسنس کی تفصیلات</string>
-    <string name="summary_share_message">یہ حیرت انگیز ایپ دیکھیں جو میں استعمال کر رہا ہوں. اس میں کچھ واقعی عمدہ خصوصیات ہیں جو آپ کو دلچسپ لگ سکتی ہیں۔ آپ اسے پلے اسٹور سے یہاں سے ڈاؤن لوڈ کر سکتے ہیں: %1$s</string>
-    <string name="updates">اپ ڈیٹس</string>
     <string name="snack_seasonal_themes_unlocked">موسمی تھیمز اور ڈیولپر کے اختیارات اَن لاک ہو گئے</string>
 </resources>

@@ -20,12 +20,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.shareApp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.shareApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.HelpScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R as AboutR
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
 /**
  * The entries every Toolkit app ends its drawer with, in this order: Settings, Help and feedback,
@@ -34,7 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R as About
  *
  * ```
  * drawer {
- *     link(LibraryRoute, R.string.library, ToolkitIcon.Vector(Icons.Outlined.VideoLibrary))
+ *     link(LibraryRoute, R.string.library, IconSource.Vector(Icons.Outlined.VideoLibrary))
  *     toolkitFooter(onShowUpdates = { showChangelog = true })
  * }
  * ```
@@ -47,16 +47,22 @@ fun DrawerBuilder.toolkitFooter(onShowUpdates: (() -> Unit)?) {
         settings()
         link(
             key = HelpScreen,
-            label = AboutR.string.help_and_feedback,
-            icon = ToolkitIcon.Vector(Icons.AutoMirrored.Outlined.HelpOutline),
+            label = NavigationR.string.help_and_feedback,
+            icon = IconSource.Vector(Icons.AutoMirrored.Outlined.HelpOutline),
         )
         if (onShowUpdates != null) {
-            action(label = AboutR.string.updates, icon = ToolkitIcon.Vector(Icons.AutoMirrored.Outlined.EventNote)) {
+            action(
+                label = NavigationR.string.updates,
+                icon = IconSource.Vector(Icons.AutoMirrored.Outlined.EventNote),
+            ) {
                 onShowUpdates()
             }
         }
-        action(label = AboutR.string.share, icon = ToolkitIcon.AnimatedVector(DesignSystemR.drawable.anim_share)) { context ->
-            context.shareApp(shareMessageFormat = AboutR.string.summary_share_message)
+        action(
+            label = NavigationR.string.share,
+            icon = IconSource.AnimatedVector(DesignSystemR.drawable.anim_share),
+        ) { context ->
+            context.shareApp(shareMessageFormat = NavigationR.string.summary_share_message)
         }
     }
 }

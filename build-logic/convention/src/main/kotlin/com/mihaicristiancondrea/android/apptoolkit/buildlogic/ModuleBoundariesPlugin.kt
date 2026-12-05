@@ -49,7 +49,8 @@ class ModuleBoundariesPlugin : Plugin<Project> {
     private fun registerRepositoryCheck(rootProject: Project) {
         rootProject.tasks.register(CHECK_TASK_NAME) {
             group = "verification"
-            description = "Checks sample and library source ownership, package separation, tree conventions, analytics ownership and placement, and telemetry conventions."
+            description = "Checks dependency, package, Kotlin declaration and telemetry boundaries."
+            dependsOn(rootProject.gradle.includedBuild("declaration-checker").task(":checkDeclarations"))
 
             doLast {
                 val sampleRoot = rootProject.layout.projectDirectory.dir("sample").asFile
@@ -95,7 +96,11 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 .flatMap { configuration -> configuration.dependencies.withType(ProjectDependency::class.java) }
                 .mapTo(mutableSetOf()) { dependency -> dependency.path }
 
-            if (projectPath.startsWith(":sample:core:") || projectPath.startsWith(":sample:integration:")) {
+            // Only the app composes features. Core, integration and other reusable sample modules,
+            // such as the widget, read a capability shared with a feature from a core module.
+            if (projectPath.startsWith(":sample:") && projectPath != ":sample:app" &&
+                !projectPath.startsWith(":sample:feature:")
+            ) {
                 projectDependencies.forEach { dependencyPath ->
                     check(!dependencyPath.startsWith(":sample:feature:")) {
                         "Architecture violation: $projectPath cannot depend on feature module $dependencyPath"
@@ -287,7 +292,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         sourceFiles.filter { "/src/main/" in it.invariantSeparatorsPath }.forEach { file ->
             val module = modulePath(root, file)
             if (!module.startsWith(":${root.name}:feature:") && !module.startsWith(":${root.name}:integration:")) return@forEach
-            if ("/ui/analytics/" in file.invariantSeparatorsPath) return@forEach
+            if (FEATURE_ANALYTICS_PATH_REGEX.containsMatchIn(file.invariantSeparatorsPath)) return@forEach
             ANALYTICS_EVENT_BUILD_REGEX.find(file.readText())?.let { match ->
                 violations += "${file.relativeTo(root)} builds ${match.groupValues[1]} outside ui/analytics; " +
                     "add a builder to the feature's ui/analytics package and call it"
@@ -339,9 +344,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "state" to "use `states`",
             "view" to "use `views`",
             "contract" to "use `contracts`",
-            "util" to "use `utils`",
-            "helper" to "use `utils`",
-            "helpers" to "use `utils`",
+            "util" to "use the declaration's owning responsibility",
+            "utils" to "use the declaration's owning responsibility",
+            "helper" to "use the declaration's owning responsibility",
+            "helpers" to "use the declaration's owning responsibility",
             "base" to "shared screen parts live in `core.ui.screen`",
         )
 
@@ -367,6 +373,8 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         val VAGUE_MAPPER_REGEX = Regex("(?m)^\\s*(?:\\w+\\s+)*fun\\s+(?:<[^>]+>\\s*)?[\\w.<>?, ]+\\.(toDomain|toModel|toData|toUi|toEntity|toDto)\\(")
         val DOMAIN_ROOT_REGEX = Regex("^.*?\\.domain(?=\\.|$)")
+        val FEATURE_ANALYTICS_PATH_REGEX = Regex("/ui/(?:features/[^/]+/)?analytics/")
+
         /** Building an analytics event: a call to its constructor. */
         val ANALYTICS_EVENT_BUILD_REGEX = Regex("\\b(AnalyticsEvent|Ga4EventData)\\(")
 
@@ -377,8 +385,9 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         val ANALYTICS_REFERENCE_REGEX = Regex(
             "com\\.mihaicristiancondrea\\.android\\.libs\\.apptoolkit\\.(" +
                 "core\\.common\\.telemetry\\.(TelemetryRepository|AnalyticsReporter|models)\\b|" +
-                "core\\.common\\.utils\\.extensions\\.analytics\\b|" +
-                "core\\.ui\\.(views|models)\\.analytics\\b)" +
+                "core\\.ui\\.(?:(?:views|models)\\.)?analytics\\b|" +
+                "core\\.ui\\.compositions\\.(LocalTelemetry|ProvideTelemetry|rememberTelemetry)\\b|" +
+                "core\\.ui\\.extensions\\.logGa4Event\\b)" +
                 "|com\\.google\\.firebase\\.analytics\\b",
         )
         val INLINE_SCREEN_NAME_REGEX = Regex("screenName\\s*=\\s*\"")

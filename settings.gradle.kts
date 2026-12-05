@@ -48,22 +48,20 @@ plugins {
 }
 
 includeBuild("dokka-plugins")
+includeBuild("declaration-checker")
 
 rootProject.name = "App-Toolkit-for-Android"
 
 include(":sample:app")
 include(":sample:baselineprofile")
 include(":sample:core:analytics")
-include(":sample:core:apptoolkit")
+include(":sample:core:catalog")
 include(":sample:integration:ads")
 include(":sample:feature:apps")
 include(":sample:feature:components")
 include(":sample:feature:faq")
 include(":sample:feature:onboarding")
 include(":sample:feature:settings")
-include(":sample:feature:startup")
-include(":sample:feature:display")
-include(":sample:feature:about")
 include(":sample:feature:tiles")
 include(":sample:widget")
 include(":library:apptoolkit")

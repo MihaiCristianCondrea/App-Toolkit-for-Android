@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Désactivé</string>
     <string name="weather_effect_rain">Pluie</string>
     <string name="weather_effect_info">En mode Automatique, la neige tombe tant que la palette de Noël est utilisée. La neige et la pluie tombent avec toutes les palettes.</string>
+    <string name="color_palette">Palette de couleurs</string>
+    <string name="screen_and_display_settings">Paramètres d\'écran et d\'affichage.</string>
+    <string name="summary_dark_theme">Le thème sombre exploite un fond profond pour étendre considérablement la durée de vie de votre batterie. Pour l\'activer, accédez simplement au gestionnaire de systèmes de votre Android et sélectionnez votre thème préféré dans</string>
+    <string name="theme_mode">Mode du thème</string>
 </resources>

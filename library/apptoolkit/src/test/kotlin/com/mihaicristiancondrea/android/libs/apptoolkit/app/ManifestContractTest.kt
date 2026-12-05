@@ -21,7 +21,6 @@ import org.junit.jupiter.api.Test
 import java.io.File
 import kotlin.test.assertContains
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
@@ -38,7 +37,8 @@ import kotlin.test.assertTrue
  * Other library modules contribute only the components and permissions they own. `:library:apptoolkit` is the
  * single exception for common application attributes, themes, colors, locale resources and backup
  * rules. The host links the locale resource because Android does not merge `localeConfig` from a
- * library into the final application manifest.
+ * library into the final application manifest. The sample host's side of these contracts is checked
+ * in `:sample:app`.
  */
 class ManifestContractTest {
 
@@ -75,56 +75,19 @@ class ManifestContractTest {
         TOOLKIT_DEFAULT_RESOURCES.forEach { relativePath ->
             assertTrue(File(repositoryRoot, relativePath).isFile)
         }
-        FORMER_SAMPLE_DEFAULT_RESOURCES.forEach { relativePath ->
-            assertFalse(File(repositoryRoot, relativePath).exists())
-        }
-        assertContains(File(repositoryRoot, SAMPLE_MANIFEST).readText(), "android:localeConfig=\"@xml/config_locales\"")
     }
 
     @Test
-    fun `toolkit identity placeholders are overridden by the sample host`() {
+    fun `toolkit identity placeholders have one library definition`() {
         val defaultResources = File(repositoryRoot, TOOLKIT_IDENTITY_RESOURCES).readText()
-        val sampleResources = File(repositoryRoot, SAMPLE_IDENTITY_RESOURCES).readText()
 
         TOOLKIT_IDENTITY_DEFAULTS.forEach { (name, value) ->
             assertEquals(value, untranslatableStringValue(defaultResources, name))
+            assertEquals(listOf(TOOLKIT_IDENTITY_RESOURCES), libraryResourceDefinitions(name))
         }
-        SAMPLE_IDENTITY_OVERRIDES.forEach { (name, value) ->
-            assertEquals(value, untranslatableStringValue(sampleResources, name))
-            assertEquals(
-                listOf(TOOLKIT_IDENTITY_RESOURCES, SAMPLE_IDENTITY_RESOURCES).sorted(),
-                resourceDefinitions(name).sorted(),
-            )
-        }
-        assertEquals(listOf(TOOLKIT_IDENTITY_RESOURCES), resourceDefinitions("copyright"))
     }
 
-    /**
-     * The shell opens the page a deep link maps an intent to, at launch and for the intents a
-     * running activity receives, so the shortcut needs only the mapping in the graph.
-     */
-    @Test
-    fun `settings shortcut enters through the exported sample launcher`() {
-        val shortcut = File(repositoryRoot, SAMPLE_SHORTCUTS).readText()
-        val buildScript = File(repositoryRoot, SAMPLE_BUILD_SCRIPT).readText()
-        val mainActivity = File(repositoryRoot, SAMPLE_MAIN_ACTIVITY_SOURCE).readText()
-        val appGraph = File(repositoryRoot, SAMPLE_APP_GRAPH_SOURCE).readText()
-
-        assertContains(shortcut, "android:action=\"$OPEN_SETTINGS_ACTION\"")
-        assertContains(shortcut, "android:targetClass=\"$SAMPLE_MAIN_ACTIVITY\"")
-        assertContains(shortcut, "android:targetPackage=\"@string/app_package_name\"")
-        assertContains(buildScript, "val releasedApplicationId = \"$SAMPLE_APPLICATION_ID\"")
-        assertContains(buildScript, "applicationId = releasedApplicationId")
-        assertContains(buildScript, "resValue(\"string\", \"app_package_name\", releasedApplicationId)")
-        assertContains(mainActivity, "ShellHost(")
-        assertContains(appGraph, "\"$OPEN_SETTINGS_ACTION\"")
-        assertContains(appGraph, "deepLinks { action(ACTION_OPEN_SETTINGS) { SettingsScreen } }")
-    }
-
-    /**
-     * The entry point opens over the system's settings, never inside the app's own task. The host
-     * no longer declares one, which would give the system two entry points.
-     */
+    /** The entry point opens over the system's settings, never inside the app's own task. */
     @Test
     fun `the permission usage entry point is built in and only the system can open it`() {
         val manifest = File(repositoryRoot, APPTOOLKIT_MANIFEST).readText().replace(XML_COMMENT, "")
@@ -138,7 +101,7 @@ class ManifestContractTest {
         assertContains(entry, "android.intent.action.VIEW_PERMISSION_USAGE_FOR_PERIOD\"")
         assertContains(entry, "android.intent.category.DEFAULT")
         assertContains(entry, "android:taskAffinity=\"\"")
-        assertFalse("VIEW_PERMISSION_USAGE" in File(repositoryRoot, SAMPLE_MANIFEST).readText())
+        assertContains(entry, "android:theme=\"@style/LibraryPermissionUsageTheme\"")
     }
 
     @Test
@@ -172,8 +135,8 @@ class ManifestContractTest {
      * none in its sibling hides which modules actually change the merged host manifest.
      */
     @Test
-    fun `module manifests exist only to contribute entries`() {
-        val offenders = moduleManifests()
+    fun `library module manifests exist only to contribute entries`() {
+        val offenders = libraryManifests()
             .filterNot { manifest ->
                 MANIFEST_CHILD.containsMatchIn(manifest.readText().replace(XML_COMMENT, ""))
             }
@@ -208,15 +171,6 @@ class ManifestContractTest {
         .filterNot { BUILD_DIRECTORY in it.invariantPath() }
         .toList()
 
-    private fun moduleManifests(): List<File> = listOf(LIBRARY_ROOT, SAMPLE_ROOT).flatMap { sourceRoot ->
-        File(repositoryRoot, sourceRoot)
-            .walkTopDown()
-            .onEnter { it.name != "build" && it.name != ".gradle" }
-            .filter { it.isFile && it.name == MANIFEST_FILE }
-            .filter { MAIN_SOURCE_SET in it.invariantPath() }
-            .toList()
-    }
-
     private fun File.invariantPath(): String = path.replace(File.separatorChar, '/')
 
     private fun File.relativePath(): String = relativeTo(repositoryRoot).invariantPath()
@@ -232,45 +186,29 @@ class ManifestContractTest {
             ?.groupValues
             ?.get(1)
 
-    private fun resourceDefinitions(resourceName: String): List<String> =
-        listOf(LIBRARY_ROOT, SAMPLE_ROOT).flatMap { sourceRoot ->
-            File(repositoryRoot, sourceRoot)
-                .walkTopDown()
-                .onEnter { it.name != "build" && it.name != ".gradle" }
-                .filter { file ->
-                    file.isFile &&
-                        file.extension == "xml" &&
-                        MAIN_RESOURCES in file.invariantPath() &&
-                        "<string name=\"$resourceName\"" in file.readText()
-                }
-                .map { it.relativePath() }
-                .toList()
-        }
+    private fun libraryResourceDefinitions(resourceName: String): List<String> =
+        File(repositoryRoot, LIBRARY_ROOT)
+            .walkTopDown()
+            .onEnter { it.name != "build" && it.name != ".gradle" }
+            .filter { file ->
+                file.isFile &&
+                    file.extension == "xml" &&
+                    MAIN_RESOURCES in file.invariantPath() &&
+                    "<string name=\"$resourceName\"" in file.readText()
+            }
+            .map { it.relativePath() }
+            .toList()
 
     private companion object {
         const val LIBRARY_ROOT = "library"
-        const val SAMPLE_ROOT = "sample"
         const val MANIFEST_FILE = "AndroidManifest.xml"
         const val MAIN_SOURCE_SET = "/src/main/"
         const val MAIN_RESOURCES = "/src/main/res/"
         const val BUILD_DIRECTORY = "/build/"
         const val APPTOOLKIT_MANIFEST = "library/apptoolkit/src/main/AndroidManifest.xml"
-        const val SAMPLE_MANIFEST = "sample/app/src/main/AndroidManifest.xml"
         const val INTENT_FILTER = "intent-filter"
         const val UNNAMED_COMPONENT = "<unnamed>"
         const val SETTINGS_FILE = "settings.gradle.kts"
-        const val SAMPLE_SHORTCUTS = "sample/app/src/main/res/xml/shortcuts.xml"
-        const val SAMPLE_BUILD_SCRIPT = "sample/app/build.gradle.kts"
-        const val OPEN_SETTINGS_ACTION = "com.d4rk.android.apps.apptoolkit.action.OPEN_SETTINGS"
-        const val SAMPLE_APPLICATION_ID = "com.d4rk.android.apps.apptoolkit"
-        const val SAMPLE_MAIN_ACTIVITY =
-            "com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainActivity"
-        const val SAMPLE_MAIN_ACTIVITY_SOURCE =
-            "sample/app/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/" +
-                "app/main/ui/MainActivity.kt"
-        const val SAMPLE_APP_GRAPH_SOURCE =
-            "sample/app/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/" +
-                "app/navigation/AppGraph.kt"
 
         val APPTOOLKIT_APPLICATION_ATTRIBUTES = setOf(
             "android:allowBackup",
@@ -295,29 +233,13 @@ class ManifestContractTest {
             "library/apptoolkit/src/main/res/xml/data_extraction_rules.xml",
         )
 
-        val FORMER_SAMPLE_DEFAULT_RESOURCES = listOf(
-            "sample/core/ui/src/main/res/values/themes.xml",
-            "sample/core/ui/src/main/res/values/colors.xml",
-            "sample/core/ui/src/main/res/drawable-anydpi/ic_shortcut_settings_foreground.xml",
-            "sample/app/src/main/res/xml/backup_rules.xml",
-            "sample/app/src/main/res/xml/config_locales.xml",
-            "sample/app/src/main/res/xml/data_extraction_rules.xml",
-        )
-
         const val TOOLKIT_IDENTITY_RESOURCES =
             "library/core/common/src/main/res/values/untranslatable_strings.xml"
-        const val SAMPLE_IDENTITY_RESOURCES =
-            "sample/app/src/main/res/values/untranslatable_strings.xml"
 
         val TOOLKIT_IDENTITY_DEFAULTS = mapOf(
             "app_full_name" to "App Name",
             "app_name" to "App Name",
             "copyright" to "Copyright ©2020-2026, Mihai-Cristian Condrea",
-        )
-
-        val SAMPLE_IDENTITY_OVERRIDES = mapOf(
-            "app_full_name" to "App Toolkit for Android",
-            "app_name" to "App Toolkit",
         )
 
         /** The opening `<application …>` tag only; its children are components, checked separately. */

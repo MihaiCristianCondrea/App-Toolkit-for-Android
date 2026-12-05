@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.sea
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.R
@@ -32,17 +32,17 @@ class AdvancedSettingsSearchTest {
 
     private data object Home : NavKey
 
-    private val graph = shellGraph(appTitle = 0) { tab(Home, 0, ToolkitIcon.Vector(Icons.Outlined.Home)) {} }
+    private val graph = shellGraph(appTitle = 0) { tab(Home, 0, IconSource.Vector(Icons.Outlined.Home)) {} }
 
     @Test
-    fun `only clearing the cache is listed`() {
+    fun `only storage and cache is listed`() {
         assertEquals(
             listOf(
                 SettingsSearchEntry(
-                    title = R.string.clear_cache,
+                    title = R.string.storage_and_cache,
                     section = R.string.advanced,
                     destination = AdvancedSettingsScreen,
-                    summary = R.string.summary_preference_settings_clear_cache,
+                    summary = R.string.summary_preference_settings_storage,
                 ),
             ),
             advancedSettingsSearch.entries(SettingsSearchContext(graph)),

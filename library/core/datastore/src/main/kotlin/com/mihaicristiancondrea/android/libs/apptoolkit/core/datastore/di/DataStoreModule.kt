@@ -41,29 +41,30 @@ import org.koin.dsl.module
  * Binds the shared settings file and the preferences more than one feature reads: theme, seasonal
  * themes and display. Every other module binds its own source over the same `DataStore<Preferences>`.
  */
-fun dataStoreModule(): Module = module {
-    single<DataStore<Preferences>>(
-        qualifier = named(DataStoreQualifiers.SETTINGS),
-        createdAtStart = true,
-    ) { get<Context>().applicationContext.commonDataStore }
+val dataStoreModule: Module
+    get() = module {
+        single<DataStore<Preferences>>(
+            qualifier = named(DataStoreQualifiers.SETTINGS),
+            createdAtStart = true,
+        ) { get<Context>().applicationContext.commonDataStore }
 
-    single<ThemePreferencesDataSource> {
-        DefaultThemePreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
-    }
-    single<SeasonalThemePreferencesDataSource> {
-        DefaultSeasonalThemePreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
-    }
-    single<DisplayPreferencesDataSource> {
-        DefaultDisplayPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
-    }
+        single<ThemePreferencesDataSource> {
+            DefaultThemePreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
+        }
+        single<SeasonalThemePreferencesDataSource> {
+            DefaultSeasonalThemePreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
+        }
+        single<DisplayPreferencesDataSource> {
+            DefaultDisplayPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)))
+        }
 
-    single<ThemePreferencesRepository> {
-        DefaultThemePreferencesRepository(preferences = get())
+        single<ThemePreferencesRepository> {
+            DefaultThemePreferencesRepository(preferences = get())
+        }
+        single<DisplayPreferencesRepository> {
+            DefaultDisplayPreferencesRepository(preferences = get())
+        }
+        single<SeasonalThemeRepository> {
+            DefaultSeasonalThemeRepository(seasonal = get())
+        }
     }
-    single<DisplayPreferencesRepository> {
-        DefaultDisplayPreferencesRepository(preferences = get())
-    }
-    single<SeasonalThemeRepository> {
-        DefaultSeasonalThemeRepository(seasonal = get())
-    }
-}

@@ -20,42 +20,35 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.longPreferencesKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewPreferenceKeys
 
 /** In-app review counters stored in the shared `settings` Preferences DataStore. */
 class DefaultReviewPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ReviewPreferencesDataSource {
 
-    private val sessionCountKey =
-        longPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_SESSION_COUNT)
-    private val reviewPromptedKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_REVIEW_PROMPTED)
-
     override val sessionCount: Flow<Int> = dataStore.data.map { preferences: Preferences ->
-        (preferences[sessionCountKey] ?: 0L).toInt()
+        (preferences[ReviewPreferenceKeys.sessionCount] ?: 0L).toInt()
     }.distinctUntilChanged()
 
     override val hasPromptedReview: Flow<Boolean> = dataStore.data.map { preferences: Preferences ->
-        preferences[reviewPromptedKey] == true
+        preferences[ReviewPreferenceKeys.reviewPrompted] == true
     }.distinctUntilChanged()
 
     override suspend fun incrementSessionCount() {
         dataStore.edit { preferences: MutablePreferences ->
-            val current: Long = preferences[sessionCountKey] ?: 0L
-            preferences[sessionCountKey] = current + 1L
+            val current: Long = preferences[ReviewPreferenceKeys.sessionCount] ?: 0L
+            preferences[ReviewPreferenceKeys.sessionCount] = current + 1L
         }
     }
 
     override suspend fun setHasPromptedReview(value: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[reviewPromptedKey] = value
+            preferences[ReviewPreferenceKeys.reviewPrompted] = value
         }
     }
 }

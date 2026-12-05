@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation
 import androidx.compose.foundation.text.input.TextFieldState
 import androidx.compose.foundation.text.input.setTextAndPlaceCursorAtEnd
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.compositionLocalOf
 
 /**
  * The query typed into a tab's app bar search field. One per searchable tab, kept by the shell so
@@ -41,9 +40,3 @@ class ShellSearch(initialQuery: String = "") {
             if (value != query) textFieldState.setTextAndPlaceCursorAtEnd(value)
         }
 }
-
-/**
- * The search of the tab being drawn, or null for a tab declared without
- * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TabSearch].
- */
-val LocalShellSearch = compositionLocalOf<ShellSearch?> { null }

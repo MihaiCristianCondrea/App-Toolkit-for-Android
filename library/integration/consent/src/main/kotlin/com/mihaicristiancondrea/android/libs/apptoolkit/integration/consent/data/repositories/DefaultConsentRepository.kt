@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryCollection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
@@ -61,7 +61,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class DefaultConsentRepository(
     private val remote: ConsentRemoteDataSource,
     private val local: ConsentPreferencesDataSource,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
     private val diagnostics: DiagnosticsReporter,
     private val collection: TelemetryCollection,
     dispatchers: DispatcherProvider = StandardDispatchers(),
@@ -155,6 +155,10 @@ class DefaultConsentRepository(
      * others. A round trip cancelled with its scope (including when [requestScope] was already
      * cancelled) ends as [ConsentException.Reason.REQUEST_FAILED].
      *
+     * Clearing [inFlightRequest] happens only under [requestMutex] when the round trip ends. A
+     * completed request that is still published is ignored by the next caller, so nothing outside
+     * the mutex can clobber a newer request.
+     *
      * The caller must hold [requestMutex].
      */
     private fun startRequest(
@@ -202,9 +206,6 @@ class DefaultConsentRepository(
                         cause = cause,
                     ),
                 )
-            }
-            if (inFlightRequest === request) {
-                inFlightRequest = null
             }
         }
 
@@ -257,6 +258,6 @@ class DefaultConsentRepository(
 
     /** Reads every choice from one Preferences emission. Unset choices are granted in release only. */
     private suspend fun readPersistedSettings(): ConsentSettings = storageCall {
-        local.settings(default = !buildInfoRepository.isDebugBuild).first()
+        local.settings(default = !buildInfo.isDebugBuild).first()
     }
 }

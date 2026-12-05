@@ -17,39 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
-import kotlinx.coroutines.async
-import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.SupervisorJob
 
-/**
- * The one running count shared by the in-app Counter tool and its Quick Settings tile.
- *
- * The count is persisted because System UI unbinds tile services freely and the process may die
- * between taps. Writes run in this repository's own scope, so a tap is kept even when the tile
- * service that received it is destroyed straight afterwards. Active callers await completion and
- * receive storage failures; cancelling their wait does not cancel an accepted write.
- */
-class CounterRepository(
-    private val preferencesDataSource: ToolkitTilesPreferencesDataSource,
-    dispatchers: DispatcherProvider,
-) {
-    private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
+/** The running count shared by the Counter tool and its Quick Settings tile. */
+interface CounterRepository {
+    val count: Flow<Int>
 
-    val count: Flow<Int> = preferencesDataSource.counterValue
+    suspend fun increment()
 
-    suspend fun increment() {
-        scope.async { storageCall { preferencesDataSource.incrementCounter() } }.await()
-    }
+    suspend fun decrement()
 
-    suspend fun decrement() {
-        scope.async { storageCall { preferencesDataSource.decrementCounter() } }.await()
-    }
-
-    suspend fun reset() {
-        scope.async { storageCall { preferencesDataSource.resetCounter() } }.await()
-    }
+    suspend fun reset()
 }

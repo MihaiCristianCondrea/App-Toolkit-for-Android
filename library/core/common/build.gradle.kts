@@ -52,18 +52,8 @@ dependencies {
     api(libs.androidx.compose.material3)
 
     api(libs.kotlinx.coroutines.android)
-    api(libs.kotlinx.coroutines.play.services)
     api(libs.koin.android)
     api(libs.androidx.multidex)
     api(libs.androidx.lifecycle.runtime.ktx)
     api(libs.androidx.lifecycle.process)
-
-    api(platform(libs.firebase.bom))
-    api(libs.firebase.analytics)
-    api(libs.firebase.appcheck.playintegrity)
-    api(libs.firebase.crashlytics)
-    api(libs.firebase.perf)
-
-    api(libs.google.ads.mobile.sdk)
-
 }

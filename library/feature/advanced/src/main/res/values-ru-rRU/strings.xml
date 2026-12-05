@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Отчёт о баге</string>
-    <string name="cache_cleared_success">Кэш успешно очищен</string>
-    <string name="cache_management">Управление кэшем</string>
-    <string name="clear_cache">Очистить кэш</string>
+    <string name="storage_management">Хранилище</string>
+    <string name="storage_and_cache">Хранилище и кеш</string>
     <string name="error_reporting">Отчёт об ошибках</string>
     <string name="summary_preference_settings_bug_report">Отправьте отчёты об ошибках и запросы на функции на страницу GitHub проекта</string>
-    <string name="summary_preference_settings_clear_cache">Очистить временные данные приложения.</string>
+    <string name="summary_preference_settings_storage">Управляйте хранилищем и кешем приложения в настройках Android.</string>
     <string name="advanced">Дополнительно</string>
     <string name="developer_options">Параметры разработчика</string>
     <string name="summary_preference_settings_developer_options">Проверка стартовой страницы, макета навигации и анимаций</string>

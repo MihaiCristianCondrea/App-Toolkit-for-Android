@@ -17,13 +17,13 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.BillSplitterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ProtractorToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RandomNumberToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.BillSplitterToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ProtractorToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RandomNumberToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.ProtractorToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.contracts.ProtractorToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.RandomNumberToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import org.junit.jupiter.api.Test
@@ -59,7 +59,7 @@ class AdditionalToolsViewModelsTest {
 
     @Test
     fun `bill splitter recalculates clears invalid results and recovers`() {
-        val viewModel = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository())
+        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository())
         viewModel.onEvent(BillSplitterToolEvent.BillChanged("100"))
         viewModel.onEvent(BillSplitterToolEvent.PeopleChanged("2"))
         assertEquals(BigDecimal("57.50"), viewModel.state.value.result?.perPerson)
@@ -79,7 +79,7 @@ class AdditionalToolsViewModelsTest {
 
     @Test
     fun `people controls recalculate support localized input and stop at bounds`() {
-        val viewModel = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository())
+        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository())
         viewModel.onEvent(BillSplitterToolEvent.BillChanged("100"))
         viewModel.onEvent(BillSplitterToolEvent.RemovePerson)
         assertEquals("1", viewModel.state.value.people)

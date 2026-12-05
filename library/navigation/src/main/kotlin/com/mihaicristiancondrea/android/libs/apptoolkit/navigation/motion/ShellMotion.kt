@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
@@ -73,9 +72,4 @@ fun rememberShellMotion(
             )
         }
     }
-}
-
-/** The shell's motion. Only available inside `ShellHost`. */
-val LocalShellMotion = staticCompositionLocalOf<ShellMotion> {
-    error("ShellMotion is only available inside ShellHost.")
 }

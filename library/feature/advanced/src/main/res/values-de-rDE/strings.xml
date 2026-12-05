@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Fehlerbericht</string>
-    <string name="cache_cleared_success">Cache erfolgreich geleert</string>
-    <string name="cache_management">Cache-verwaltung</string>
-    <string name="clear_cache">Cache leeren</string>
+    <string name="storage_management">Speicher</string>
+    <string name="storage_and_cache">Speicher und Cache</string>
     <string name="error_reporting">Fehlerberichte</string>
     <string name="summary_preference_settings_bug_report">Senden Sie Fehlerberichte und Funktionsanfragen an die GitHub-Seite des Projekts</string>
-    <string name="summary_preference_settings_clear_cache">Temporäre Anwendungsdaten löschen.</string>
+    <string name="summary_preference_settings_storage">App-Speicher und Cache in den Android-Einstellungen verwalten.</string>
     <string name="advanced">Erweitert</string>
     <string name="developer_options">Entwickleroptionen</string>
     <string name="summary_preference_settings_developer_options">Startseite, Navigationslayout und Animationen testen</string>

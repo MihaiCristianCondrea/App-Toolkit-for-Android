@@ -17,18 +17,18 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
+import android.Manifest
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.ToolkitTilesScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import org.koin.android.ext.koin.androidContext
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
-import org.koin.core.qualifier.named
 import org.koin.dsl.module
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R as AppsR
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
 
 /**
@@ -39,6 +39,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as Tiles
  * unaware of each other; the drawer and tabs are declared in `appGraph`.
  */
 val appModule: Module = module {
+    single { StartupPermissions(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS)) }
+
     viewModel {
         MainViewModel(
             consentRepository = get(),
@@ -48,17 +50,15 @@ val appModule: Module = module {
         )
     }
 
-    // The startup picker offers the app's top-level destinations, in bottom-bar order. Entries and
-    // values are parallel lists: index N of one describes index N of the other.
-    single<List<String>>(qualifier = named(name = AppToolkitDiConstants.STARTUP_ENTRIES)) {
-        listOf(
-            androidContext().getString(TilesR.string.tiles_title),
-            androidContext().getString(TilesR.string.measure_title),
-            androidContext().getString(TilesR.string.play_title),
+    // The startup page offers the app's top-level destinations, in bottom-bar order. MainActivity
+    // maps the stored route back to a tab with `startKeyFor`.
+    single {
+        StartupDestinations(
+            destinations = listOf(
+                StartupDestination(route = ToolkitTilesScreen.ROUTE_ID, label = TilesR.string.tiles_title),
+                StartupDestination(route = NumbersScreen.ROUTE_ID, label = TilesR.string.measure_title),
+                StartupDestination(route = PlayScreen.ROUTE_ID, label = TilesR.string.play_title),
+            ),
         )
-    }
-
-    single<List<String>>(qualifier = named(name = AppToolkitDiConstants.STARTUP_VALUES)) {
-        listOf(ToolkitTilesScreen.ROUTE_ID, NumbersScreen.ROUTE_ID, PlayScreen.ROUTE_ID)
     }
 }

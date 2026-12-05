@@ -20,14 +20,15 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.featur
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.date.isChristmasSeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isChristmasSeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.SEASONAL_THEME_OVERLAY_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.holidayGreetingAnsweredEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOperationNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.SEASONAL_THEME_OVERLAY_SCREEN_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics.holidayGreetingAnsweredEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.models.SeasonalWeather
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.contracts.SeasonalThemeOverlayEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
 import java.time.LocalDate
@@ -86,7 +87,7 @@ class SeasonalThemeOverlayViewModel(
     /** Looks up the greeting once the restore is done, and also after it failed. */
     private fun restoreThemeAfterHoliday(date: LocalDate) {
         launchReport(
-            action = SeasonalThemeOperationNames.RESTORE_THEME_AFTER_HOLIDAY,
+            action = SeasonalThemeOverlayOperationNames.RESTORE_THEME_AFTER_HOLIDAY,
             onError = { lookUpGreeting(date = date) },
         ) {
             seasonal.restoreThemeAfterHoliday(today = date)
@@ -96,7 +97,7 @@ class SeasonalThemeOverlayViewModel(
 
     /** Shows a due greeting unless another activity's overlay already shows one. */
     private fun lookUpGreeting(date: LocalDate) {
-        launchReport(action = SeasonalThemeOperationNames.PENDING_HOLIDAY_GREETING) {
+        launchReport(action = SeasonalThemeOverlayOperationNames.PENDING_HOLIDAY_GREETING) {
             seasonal.pendingHolidayGreeting(today = date)?.let { season ->
                 if (HolidayGreetingPresence.claim()) {
                     greetingClaimed = true
@@ -120,14 +121,18 @@ class SeasonalThemeOverlayViewModel(
                 WeatherEffect.Off -> false
             }
             val showRain = seasonalState.weatherEffect == WeatherEffect.Rain && unlocked && !holidaySnow
-            Triple(showSnowfall, showRain, themeState.themeMode)
+            SeasonalWeather(
+                showSnowfall = showSnowfall,
+                showRain = showRain,
+                themeMode = themeState.themeMode,
+            )
         }.distinctUntilChanged()
-            .collectReport(action = SeasonalThemeOperationNames.OBSERVE_WEATHER) { (showSnowfall, showRain, themeMode) ->
+            .collectReport(action = SeasonalThemeOverlayOperationNames.OBSERVE_WEATHER) { weather ->
                 setState {
                     copy(
-                        showSnowfall = showSnowfall,
-                        showRain = showRain,
-                        themeMode = themeMode,
+                        showSnowfall = weather.showSnowfall,
+                        showRain = weather.showRain,
+                        themeMode = weather.themeMode,
                     )
                 }
             }
@@ -141,7 +146,7 @@ class SeasonalThemeOverlayViewModel(
             holidayGreetingAnsweredEvent(season = season, useHolidayTheme = useHolidayTheme),
         )
         launchReport(
-            action = SeasonalThemeOperationNames.ANSWER_HOLIDAY_GREETING,
+            action = SeasonalThemeOverlayOperationNames.ANSWER_HOLIDAY_GREETING,
             onError = { releaseGreeting() },
         ) {
             seasonal.answerHolidayGreeting(

@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">आपकी रुचियों के आधार पर विज्ञापन को वैयक्तिकृत करने का तरीका चुनें</string>
     <string name="error_ads_settings_storage">स्टोरेज त्रुटि।</string>
     <string name="error_ads_consent_failed">सहमति की जानकारी लोड करने में विफल</string>
+    <string name="sponsored_ad_label_plain">प्रायोजित विज्ञापन</string>
 </resources>

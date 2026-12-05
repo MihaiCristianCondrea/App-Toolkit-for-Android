@@ -20,13 +20,15 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPages
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
@@ -65,9 +67,11 @@ class OnboardingViewModelTest {
     private fun createViewModel(
         repository: OnboardingRepository = FakeOnboardingRepository(),
         consentRepository: ConsentRepository = FakeConsentRepository(),
+        pages: OnboardingPages = OnboardingPages(pages = emptyList()),
     ): OnboardingViewModel = OnboardingViewModel(
         onboardingRepository = repository,
         consentRepository = consentRepository,
+        pages = pages,
         telemetryRepository = telemetryRepository,
     )
 
@@ -90,6 +94,23 @@ class OnboardingViewModelTest {
             assertEquals(OnboardingCompletion.Pending, state.completion)
             assertFalse(state.isOnboardingCompleted)
             assertTrue("tutorial_begin" in loggedEventNames)
+        }
+
+    @Test
+    fun `the state starts with the pages of the pages repository`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val pages = listOf(
+                OnboardingPage.Info(
+                    key = "welcome",
+                    title = R.string.onboarding_theme_title,
+                    description = R.string.onboarding_theme_subtitle,
+                    icon = android.R.drawable.ic_dialog_info,
+                ),
+                OnboardingPage.Custom(key = "theme"),
+            )
+            val viewModel = createViewModel(pages = OnboardingPages(pages = pages))
+
+            assertEquals(pages, viewModel.state.value.pages)
         }
 
     @Test

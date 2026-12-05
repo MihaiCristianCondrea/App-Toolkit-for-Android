@@ -10,19 +10,19 @@ Wraps Google Play Billing behind a reusable repository and Koin module.
 - The `BillingRepository` contract and its `DefaultBillingRepository` Play Billing implementation.
 - `PurchaseResult`, and `Activity.isValidForBilling`, which a screen checks before launching a
   purchase.
+- One-time offer selection: `ProductDetails.primaryOneTimePurchaseOffer()` picks the offer whose
+  price a screen shows and whose token the repository launches.
 - The Play Billing manifest permission merged into consuming applications.
 
 ## Does not own
 
 - Donation product IDs or support-screen behavior, owned by `:library:feature:support`.
-- Narrow teardown contract `BillingCore`, owned by `:library:core:common`.
+- Billing client teardown policy beyond the Koin graph's `onClose`.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for `BillingCore`, `DispatcherProvider`,
-  and `DiagnosticsReporter`.
-  `BillingRepository` extends `BillingCore`, so the core manager can close billing without seeing
-  the purchase surface.
+- [`:library:core:common`](../../core/common/README.md) for `DispatcherProvider` and
+  `DiagnosticsReporter`.
 
 ## Used by
 
@@ -59,8 +59,8 @@ flowchart TD
 
 ## Architectural decisions
 
-- One process-scoped repository owns the single `BillingClient`, its callback listener, connection
-  retries, and purchase recovery.
+- One repository per Koin graph owns the `BillingClient`, its callback listener, connection retries,
+  and purchase recovery. The Toolkit startup resolves it after App Check.
 - One-time support purchases are consumable donations. Subscriptions are acknowledged instead,
   because a subscription token cannot be consumed and Play refunds one that is not acknowledged
   within three days. `Purchase` does not carry its product type, so the repository remembers the
@@ -79,18 +79,20 @@ flowchart TD
   that do not replay or park coroutines when no UI is collecting.
 - `launchInAppDonationFlow` and `launchSubscriptionFlow` validate `Activity.isValidForBilling()`
   before launching and again on `dispatchers.main` after a reconnect (holding the host `Activity`
-  via `WeakReference`), resolve Play Billing 8/9 offer tokens from both `oneTimePurchaseOfferDetails`
-  and `oneTimePurchaseOfferDetailsList`, and reject missing subscription offer tokens before calling
-  the SDK.
-- `BillingRepository` extends the narrow `BillingCore` teardown contract so common lifecycle code
-  can close billing without depending on Play Billing APIs. `billingModule` also registers
-  `onClose { it?.close() }` so Koin teardown closes the client and scope cleanly.
+  via `WeakReference`), and reject missing subscription offer tokens before calling the SDK.
+- `primaryOneTimePurchaseOffer()` is the only one-time offer selection. It takes the first entry of
+  `oneTimePurchaseOfferDetailsList`, which Play Billing 8 added, and falls back to the deprecated
+  single `oneTimePurchaseOfferDetails`. The in-app launch and the support screen's price and
+  `begin_checkout` value use it, so the price shown always belongs to the offer launched.
+- `BillingRepository` has no `close()`. `billingModule` binds `DefaultBillingRepository` as
+  `BillingRepository` and registers `onClose { it?.close() }`, so Koin teardown closes the client and
+  scope. `close()` is internal to this module.
 
 ## Public contracts
 
-- `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`, and `billingModule`.
-  Consumers inject `BillingRepository`: the implementation is a process-wide singleton behind an
-  internal constructor and `DefaultBillingRepository.getInstance(...)`.
+- `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`,
+  `ProductDetails.primaryOneTimePurchaseOffer()`, and `billingModule`.
+  Consumers inject `BillingRepository`. Koin constructs the default and closes it when the graph closes.
 
 ## Internal implementations
 

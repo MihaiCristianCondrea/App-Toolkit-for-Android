@@ -18,9 +18,11 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.theme
 
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
+/** Localized label, supporting text, and icon for a selectable theme mode. */
 data class ThemeModeChoice(
-    val key: String,
+    val mode: ThemeMode,
     val title: String,
     val description: String,
     val icon: ImageVector,

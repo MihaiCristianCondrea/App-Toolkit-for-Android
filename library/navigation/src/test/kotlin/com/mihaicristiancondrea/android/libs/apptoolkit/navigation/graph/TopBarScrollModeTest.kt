@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -30,7 +30,7 @@ class TopBarScrollModeTest {
     private data object Page : NavKey
     private data object Fallback : NavKey
 
-    private val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+    private val icon = IconSource.Vector(Icons.Outlined.Home)
 
     @Test
     fun `existing registrations keep the bar following the scroll`() {

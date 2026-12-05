@@ -18,7 +18,9 @@ through Gradle `api` dependencies.
   [The drawer's footer](#the-drawers-footer).
 - `PermissionUsageActivity` and `permissionUsageGraph()`: the screen Android opens from the
   information icon beside the app. See [Permission usage](#permission-usage).
-- Host-to-library composition using `AppToolkitHostBuildConfig` and host provider factories.
+- Host-to-library composition using `AppToolkitHostBuildConfig` and overridable host bindings
+  (`LegalLinks`, `StartupPermissions`, `ApplicationStartup`, `StartupDestinations`,
+  `SettingsProvider`, and `OnboardingPages`).
 - Common host defaults contributed through manifest/resource merging: the AppCompat application
   theme, RTL/window behavior, backup and data-extraction rules, locale configuration resource,
   splash resources, shared colors, and host identity fallbacks.
@@ -54,14 +56,14 @@ boundary.
 ```mermaid
 flowchart TD
     Host[Host application] --> Config[AppToolkitHostBuildConfig]
-    Host --> Providers[Startup and settings provider factories]
+    Host --> Extensions[Host config and extension bindings]
     Config --> Modules[appToolkitModules]
-    Providers --> Modules
+    Extensions --> Modules
     Modules --> Foundation[appToolkitFoundationModules]
     Modules --> Settings[appToolkitSettingsModules]
     Modules --> Features[appToolkitFeatureModules]
-    Foundation --> Core[Core repositories and shared services]
-    Settings --> ProviderDefaults[Default host extension bindings]
+    Foundation --> Core[Core repositories, LegalLinks and shared services]
+    Settings --> SettingsVMs[Settings ViewModels and search entries]
     Features --> FeatureVMs[Feature repositories and ViewModels]
     Features --> Integrations[SDK-backed integrations]
     Host --> Graph["toolkitGraph { }"]
@@ -74,10 +76,12 @@ flowchart TD
 
 - This module is a composition boundary, not an implementation layer: constructors, SDK behavior,
   and Koin bindings remain owned by their source modules; this module only assembles their public
-  DI modules.
+  DI modules. The Ktor `HttpClient` is the one binding written here, because
+  `:library:core:network` has no Koin dependency.
 - The all-in-one `appToolkitModules` entry point includes every toolkit-owned binding. A host still
-  supplies the documented settings/startup provider contracts; granular factories remain public
-  for hosts intentionally building a partial graph.
+  supplies its required settings and onboarding extensions (`SettingsProvider`,
+  `OnboardingPages`); granular factories remain public for hosts intentionally building a
+  partial graph.
 - All production child modules are `api` dependencies so a host can configure their public types;
   this convenience intentionally trades away strict implementation hiding.
 - Manifest and resource values are overridable defaults. Product identity and policy remain owned
@@ -118,7 +122,7 @@ their product identity by defining `app_name`, `app_full_name`, and `copyright` 
 ## Internal implementations
 
 - Koin module-list composition and qualifier wiring. Individual feature modules own their DI
-  definitions and default palette registration.
+  definitions.
 
 ## Publishing
 
@@ -177,13 +181,33 @@ which the graph always places after the app's own entries:
 
 ```kotlin
 drawer {
-    link(DownloadsRoute, R.string.downloads, ToolkitIcon.Vector(Icons.Outlined.Download))
+    link(DownloadsRoute, R.string.downloads, IconSource.Vector(Icons.Outlined.Download))
     toolkitFooter(onShowUpdates = { showChangelog = true })
 }
 ```
 
 Pass `null` for `onShowUpdates` to leave Updates out. The developer options are not a drawer entry:
 the advanced settings offer them once the About screen's version easter egg is found.
+
+## Application preferences
+
+To expose the app's settings from Android's App info page, add this separate intent filter to
+the host's exported shell activity:
+
+```xml
+<intent-filter>
+    <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+    <category android:name="android.intent.category.DEFAULT" />
+</intent-filter>
+```
+
+`toolkitGraph { }` maps the action to `SettingsScreen` by default. A host can supply its own
+mapping with `deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { MySettingsKey } }`.
+The host's mapping takes priority if its destination is registered. `ShellHost` handles cold
+and warm launches through the existing intent handling. No separate settings activity or
+permission is needed. The entry's availability and label depend on the Android Settings app.
+Back follows the host's navigation stack, including any page that was open before the intent.
+The action opens ordinary settings only; it is not proof that the caller is the system.
 
 ## Permission usage
 
@@ -192,6 +216,7 @@ information icon beside an app that declares an activity for `VIEW_PERMISSION_US
 `VIEW_PERMISSION_USAGE_FOR_PERIOD`, protected by `START_VIEW_PERMISSION_USAGE`. This module's
 manifest declares `PermissionUsageActivity` for both, so every app built on the Toolkit gets the
 icon without declaring anything. Tapping it opens the privacy page.
+The activity declares its own AppCompat window theme so a host can use a different app theme.
 
 - **Only the system can open it.** `START_VIEW_PERMISSION_USAGE` is held by the permission
   controller alone, which is why the activity may be exported.
@@ -203,7 +228,7 @@ icon without declaring anything. Tapping it opens the privacy page.
   pages only: the privacy page as its start, and the permissions, ads and diagnostics pages it
   links to. Back from the privacy page, gesture or arrow, finishes it.
 - **It uses the Toolkit's pages.** It cannot see the app's graph, so a page the app registered for
-  one of these keys is not used here, though the app's `PrivacySettingsProvider` is. An app that
+  one of these keys is not used here, though it uses the host's `LegalLinks` binding. An app that
   wants its own screen removes this one and declares its own:
 
 ```xml
@@ -219,16 +244,9 @@ icon without declaring anything. Tapping it opens the privacy page.
 
 `RepositoryConventionsTest` runs here rather than in any single feature module, because this is the
 only module that depends on every library module. It scans active production sources in `library`
-and `sample` and fails when a repository breaks the project-wide convention:
-
-- repository contracts and concrete repositories live in `data/repositories`,
-- concrete implementations do not use the ambiguous `Impl` suffix,
-
-It also checks production package/directory alignment and prevents sample storage and Issue Reporter data sources from importing core UI helpers.
-
-The repository-placement check excludes `:library:core:testing`, whose shared test fixtures live
-in `src/main` for consumption through `testImplementation`. Package alignment and repository naming
-checks still cover those fixtures.
+and `sample` and fails when a concrete repository uses the ambiguous `Impl` suffix. It also checks
+production package/directory alignment and prevents Issue Reporter data sources from importing core
+UI helpers. Where a repository lives (`data/repositories`) is checked by `checkModuleBoundaries`.
 
 It replaces a hand-written list of interface/implementation pairs checked with `isAssignableFrom`,
 which the compiler already guaranteed and which had fallen six repositories behind.
@@ -255,8 +273,8 @@ things:
 
 This is not a complete generic-host contract test. Reflection verification sees constructor
 dependencies, but it cannot discover `koinInject()` calls inside composables such as
-`DisplaySettingsProvider` and `PrivacySettingsProvider`. The sample's feature modules provide their
-own settings bindings, while `:sample:core:apptoolkit` supplies the default privacy provider.
+`DisplaySettingsScreen`, which reads the host's `StartupDestinations`. The sample's feature modules
+supply settings and onboarding extensions. `:sample:app` supplies startup permissions and destinations.
 [`:sample:app`](../../sample/app/README.md) connects them and directly tests provider resolution.
 
 Two mechanics are easy to get wrong when editing that test. Koin resolves a definition against its
@@ -269,11 +287,10 @@ constructor parameters listed as externally supplied rather than the check being
 
 ### Host integration: one entry point
 
-`appToolkitModules(hostBuildConfig, startupProviderFactory)` returns every module the toolkit owns,
-`:library:integration:billing` and `:library:integration:firebase` included. A host does not track
-which Gradle module owns those bindings, but it must add implementations of the host provider
-contracts used by the settings/about surfaces. The sample wraps both steps in
-`appToolkitHostModules`.
+`appToolkitModules(hostBuildConfig = hostBuildConfig)` assembles the Toolkit graph, including
+Firebase, Billing and their startup binding. Hosts supply their settings and onboarding extensions.
+Toolkit defaults include `AboutDeviceInfoDataSource` and `LegalLinks`. Hosts can replace them
+by loading their own binding after the Toolkit modules.
 
 Before 3.0.0-pre2 a host assembled the graph from three module-list factories plus the loose
 `firebaseModule` and `billingModule` values. Missing one produced no build error, only a
@@ -286,7 +303,7 @@ definitions loaded after the toolkit replace it:
 ```kotlin
 modules(
     buildList {
-        addAll(appToolkitModules(hostBuildConfig, ::AppStartupProvider))
+        addAll(appToolkitModules(hostBuildConfig = hostBuildConfig))
         add(hostSettingsProvidersModule)  // overrides the toolkit's defaults
         add(appModule)
     }

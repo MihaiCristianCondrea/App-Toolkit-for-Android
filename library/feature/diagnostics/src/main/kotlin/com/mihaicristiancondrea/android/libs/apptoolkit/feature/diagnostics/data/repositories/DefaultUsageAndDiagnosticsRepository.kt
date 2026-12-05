@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
@@ -42,13 +42,13 @@ import kotlinx.coroutines.flow.onStart
  */
 class DefaultUsageAndDiagnosticsRepository(
     private val dataSource: UsageAndDiagnosticsPreferencesDataSource,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
     private val diagnostics: DiagnosticsReporter,
     private val consentRepository: ConsentRepository,
 ) : UsageAndDiagnosticsRepository {
 
     override fun observeSettings(): Flow<UsageAndDiagnosticsSettings> =
-        dataSource.settings(default = !buildInfoRepository.isDebugBuild).map { settings ->
+        dataSource.settings(default = !buildInfo.isDebugBuild).map { settings ->
             UsageAndDiagnosticsSettings(
                 usageAndDiagnostics = settings.usageAndDiagnostics,
                 analyticsConsent = settings.analyticsConsent,
@@ -60,7 +60,7 @@ class DefaultUsageAndDiagnosticsRepository(
             .onStart {
                 diagnostics.logBreadcrumb(
                     message = "Usage diagnostics observe",
-                    attributes = mapOf("defaultEnabled" to (!buildInfoRepository.isDebugBuild).toString()),
+                    attributes = mapOf("defaultEnabled" to (!buildInfo.isDebugBuild).toString()),
                 )
             }
             .catch { failure -> throw failure.toStorageException() ?: failure }
@@ -121,7 +121,7 @@ class DefaultUsageAndDiagnosticsRepository(
         diagnostics.logBreadcrumb(message = message, attributes = attributes)
         storageCall { write() }
         val stored: ConsentSettings = storageCall {
-            dataSource.settings(default = !buildInfoRepository.isDebugBuild).first()
+            dataSource.settings(default = !buildInfo.isDebugBuild).first()
         }
         consentRepository.applyConsentSettings(settings = stored)
     }

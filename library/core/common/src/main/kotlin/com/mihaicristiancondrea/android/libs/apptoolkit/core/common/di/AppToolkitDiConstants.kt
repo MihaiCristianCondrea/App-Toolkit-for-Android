@@ -17,29 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di
 
-/** Named DI qualifiers used across AppToolkit modules. */
+/** Named DI qualifiers shared by the Toolkit modules and their host apps. */
 object AppToolkitDiConstants {
     const val GITHUB_REPOSITORY = "github_repository"
     const val GITHUB_CHANGELOG = "github_changelog"
     const val ANDROID_APPS_METADATA_API_BASE_URL = "android_apps_metadata_api_base_url"
 
-    /** Host-supplied labels for the startup-screen picker, in the same order as [STARTUP_VALUES]. */
-    const val STARTUP_ENTRIES = "startup_entries"
-
-    /** Host-supplied screen identifiers for the startup-screen picker, parallel to [STARTUP_ENTRIES]. */
-    const val STARTUP_VALUES = "startup_values"
-
-    const val DEFAULT_THEME_PALETTE = "default_theme_palette"
-    const val MONOCHROME_THEME_PALETTE = "monochromePalette"
-    const val BLUE_THEME_PALETTE = "bluePalette"
-    const val PURPLE_THEME_PALETTE = "purplePalette"
-    const val ANDROID_THEME_PALETTE = "androidPalette"
-    const val GREEN_THEME_PALETTE = "greenPalette"
-    const val RED_THEME_PALETTE = "redPalette"
-    const val ORANGE_THEME_PALETTE = "orangePalette"
-    const val YELLOW_THEME_PALETTE = "yellowPalette"
-    const val ROSE_THEME_PALETTE = "rosePalette"
-    const val CHRISTMAS_THEME_PALETTE = "christmasPalette"
-    const val HALLOWEEN_THEME_PALETTE = "halloweenPalette"
-    const val SKIN_THEME_PALETTE = "skinPalette"
 }

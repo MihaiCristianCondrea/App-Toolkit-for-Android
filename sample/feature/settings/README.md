@@ -16,7 +16,7 @@ The sample's root settings rows, supplied to the Toolkit's settings page.
   that register the keys the rows open.
 - Startup, display, and About metadata providers, owned by the separate sample features.
 - The About page, which `:sample:app` registers as the Toolkit's own `AboutScreen`.
-- Toolkit module ordering, owned by [`:sample:core:apptoolkit`](../../core/apptoolkit/README.md).
+- Toolkit module ordering, owned by [`:sample:app`](../../app/README.md).
 - The startup-screen choices, composed by `:sample:app`, which is the only module that may name
   every top-level destination.
 
@@ -26,7 +26,7 @@ The sample's root settings rows, supplied to the Toolkit's settings page.
 
 ## Used by
 
-- `:sample:app`, which passes `settingsModule` to `appToolkitHostModules`.
+- `:sample:app`, which loads `settingsModule` after the Toolkit's modules.
 
 ## Flow chart
 

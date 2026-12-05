@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
 import androidx.annotation.StringRes
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 
@@ -53,7 +52,7 @@ internal enum class DisplayRow(
     ),
     StartupPage(
         category = DisplayCategory.Navigation,
-        title = CoreUiR.string.startup_page,
+        title = R.string.startup_page,
         summary = R.string.summary_preference_settings_startup_page,
     ),
     NavigationLabels(

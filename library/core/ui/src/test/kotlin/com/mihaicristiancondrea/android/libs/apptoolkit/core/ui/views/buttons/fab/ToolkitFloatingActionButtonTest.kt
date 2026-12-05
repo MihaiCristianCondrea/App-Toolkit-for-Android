@@ -29,7 +29,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -46,7 +46,7 @@ class ToolkitFloatingActionButtonTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    private val icon = ToolkitIcon.Vector(Icons.Outlined.RateReview)
+    private val icon = IconSource.Vector(Icons.Outlined.RateReview)
 
     private fun announced(): List<String> {
         val config = compose.onNode(hasClickAction()).fetchSemanticsNode().config

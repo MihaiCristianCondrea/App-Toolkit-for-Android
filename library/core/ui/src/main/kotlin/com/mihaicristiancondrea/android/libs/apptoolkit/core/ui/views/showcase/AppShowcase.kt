@@ -20,12 +20,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase
 import androidx.compose.foundation.gestures.snapping.SnapPosition
 import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -33,26 +31,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Apps
-import androidx.compose.material.icons.outlined.Store
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -61,17 +51,13 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.min
-import coil3.compose.AsyncImage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItems
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItems
 import kotlinx.collections.immutable.ImmutableList
 
 /** [AppShowcaseLabels] with the Toolkit's own loading and retry strings. */
@@ -134,14 +120,14 @@ fun AppShowcase(
     onViewAll: () -> Unit,
     onRetry: () -> Unit,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(0.dp),
+    contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         AppShowcaseHeading(labels, icon, onViewAll, Modifier.padding(contentPadding))
         when (state) {
             AppShowcaseState.Loading -> ShowcaseMessage(Modifier.padding(contentPadding)) {
-                ShowcaseProgress()
+                CircularWavyProgressIndicator()
                 Text(labels.loading, style = MaterialTheme.typography.bodyMedium)
             }
             AppShowcaseState.Empty -> ShowcaseMessage(Modifier.padding(contentPadding)) {
@@ -164,11 +150,11 @@ fun AppShowcase(
 @Composable
 private fun AppShowcaseHeading(labels: AppShowcaseLabels, icon: ImageVector, onViewAll: () -> Unit, modifier: Modifier) {
     Row(
-        modifier = modifier.animateVisibility().fillMaxWidth().padding(start = 4.dp),
+        modifier = modifier.animateVisibility().fillMaxWidth().padding(start = MaterialTheme.spacing.extraSmall),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
     ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(size = MaterialTheme.size.small))
         Text(
             text = labels.title,
             style = MaterialTheme.typography.titleMedium,
@@ -183,7 +169,9 @@ private fun AppShowcaseHeading(labels: AppShowcaseLabels, icon: ImageVector, onV
             Icon(
                 Icons.AutoMirrored.Outlined.OpenInNew,
                 contentDescription = null,
-                modifier = Modifier.padding(start = 8.dp).size(18.dp),
+                modifier = Modifier
+                    .padding(start = ButtonDefaults.IconSpacing)
+                    .size(ButtonDefaults.IconSize),
             )
         }
     }
@@ -194,15 +182,9 @@ private fun ShowcaseMessage(modifier: Modifier, content: @Composable androidx.co
     Row(
         modifier = modifier.fillMaxWidth().heightIn(min = 96.dp).semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
         content = content,
     )
-}
-
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-private fun ShowcaseProgress() {
-    CircularWavyProgressIndicator(modifier = Modifier.size(32.dp))
 }
 
 @Composable
@@ -215,116 +197,17 @@ private fun ShowcaseRow(
     onCardsVisibilityChanged: (Boolean) -> Unit,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val gap = 12.dp
-        val cardWidth = showcaseCardWidth(maxWidth, gap)
         val listState = rememberLazyListState()
         LazyRow(
             modifier = Modifier.onVisibilityChanged(minFractionVisible = 0.5f, callback = onCardsVisibilityChanged),
             state = listState,
             contentPadding = contentPadding,
-            horizontalArrangement = Arrangement.spacedBy(gap),
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
             flingBehavior = rememberSnapFlingBehavior(listState, SnapPosition.Start),
         ) {
             animatedItems(apps, key = { it.key }) { app ->
-                ShowcaseAppCard(app, labels, { onAppClick(app) }, { onAppAction(app) }, Modifier.width(cardWidth))
+                ShowcaseAppCard(app, labels, { onAppClick(app) }, { onAppAction(app) }, Modifier.width(showcaseCardWidth(maxWidth, MaterialTheme.spacing.medium)))
             }
-        }
-    }
-}
-
-/**
- * A card's width for a row [available] wide: on a phone, most of the row so the next card peeks
- * in; wider, as many whole cards of at least [MinCardWidth] as fit.
- */
-internal fun showcaseCardWidth(available: Dp, gap: Dp): Dp {
-    if (available < 600.dp) return min(available * 0.86f, 360.dp)
-    val columns = ((available + gap) / (MinCardWidth + gap)).toInt().coerceAtLeast(1)
-    return (available - gap * (columns - 1)) / columns
-}
-
-private val MinCardWidth = 260.dp
-
-/**
- * One app on a filled surface with 28 dp corners, like the surrounding tool widgets.
- * The header keeps the icon beside the name; description and action use the whole card width.
- * Reserved text lines keep every card the same height without clipping large-font content.
- */
-@Composable
-fun ShowcaseAppCard(
-    app: ShowcaseApp,
-    labels: AppShowcaseLabels,
-    onClick: () -> Unit,
-    onAction: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Card(
-        onClick = onClick,
-        modifier = modifier,
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
-    ) {
-        Column(
-            Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Surface(
-                    shape = RoundedCornerShape(18.dp),
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    contentColor = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(64.dp),
-                ) {
-                    Box(contentAlignment = Alignment.Center) {
-                        if (app.iconUrl.isBlank()) {
-                            Icon(Icons.Outlined.Apps, contentDescription = null, modifier = Modifier.size(32.dp))
-                        } else {
-                            AsyncImage(
-                                model = app.iconUrl,
-                                contentDescription = null,
-                                contentScale = ContentScale.Fit,
-                                modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)),
-                            )
-                        }
-                    }
-                }
-                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text(
-                        text = app.name,
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                        minLines = 2,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        text = app.category,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            Text(
-                text = app.description,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                minLines = 2,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            val actionDescription = if (app.installed) labels.openActionDescription(app.name) else labels.storeActionDescription(app.name)
-            GeneralButton(
-                onClick = onAction,
-                modifier = Modifier.fillMaxWidth(),
-                style = GeneralButtonStyle.Tonal,
-                label = if (app.installed) labels.open else labels.store,
-                icon = ToolkitIcon.Vector(if (app.installed) Icons.AutoMirrored.Outlined.OpenInNew else Icons.Outlined.Store),
-                contentDescription = actionDescription,
-            )
         }
     }
 }

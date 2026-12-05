@@ -30,7 +30,7 @@ val privacyModule: Module = module {
     single<SettingsSearchProvider>(qualifier = named(name = "privacy")) { privacySettingsSearch }
     viewModel {
         PrivacyViewModel(
-            provider = get(),
+            legalLinks = get(),
             telemetryRepository = get(),
         )
     }

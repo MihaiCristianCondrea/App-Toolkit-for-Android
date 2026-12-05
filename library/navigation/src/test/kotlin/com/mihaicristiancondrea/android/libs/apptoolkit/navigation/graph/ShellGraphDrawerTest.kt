@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -31,7 +31,7 @@ class ShellGraphDrawerTest {
     private data object Library : NavKey
     private data object Downloads : NavKey
 
-    private val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+    private val icon = IconSource.Vector(Icons.Outlined.Home)
 
     private fun graph(drawer: ShellGraphBuilder.() -> Unit): ShellGraph = ShellGraphBuilder(appTitle = 0).apply {
         tab(Home, 0, icon) {}

@@ -126,7 +126,7 @@ Counter supports inline add, subtract and reset. Tapping the Reaction Test card 
 
 ## Measure tool parity
 
-Measure tools are translated from `sample/feature/tiles/.../ui/views/tools`: Surface Ruler opens full-screen, with edge graduations, draggable bounds, mm/in units and the 30 mm calibration reference. Protractor has its graduated dial and drag/slider input. Counter uses a primary-container oval and single-step controls. Bill Splitter uses 10/15/20% segments and exact cent rounding. Unit Converter includes all app units, both editable directions, and tonal unit menus. Reaction Test has delayed signals, false starts and five-round history.
+Measure tools are translated from `sample/feature/tiles/.../ui/features/<tool>/views`: Surface Ruler opens full-screen, with edge graduations, draggable bounds, mm/in units and the 30 mm calibration reference. Protractor has its graduated dial and drag/slider input. Counter uses a primary-container oval and single-step controls. Bill Splitter uses 10/15/20% segments and exact cent rounding. Unit Converter includes all app units, both editable directions, and tonal unit menus. Reaction Test has delayed signals, false starts and five-round history.
 
 The web ruler uses a simulated 160 dpi baseline adjusted by calibration, not a measured physical display DPI; calibrate against a real ruler before measuring. Calibration stays in prototype state. Browser rendering, haptics, digit transitions and device screenshot parity have not been verified against an Android device.
 

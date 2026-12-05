@@ -25,7 +25,7 @@ import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.logging.CONSENT_LOG_TAG
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.CONSENT_LOG_TAG
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive

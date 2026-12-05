@@ -8,9 +8,9 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 
 - Review repository contract/implementation, review outcome/host models, and `data/local` review sources.
 - Normal and forced in-app-review use cases.
-- Activity extension helpers for the Play review flow, and the install source checks
-  (`installingPackageNameOrNull`, `hasPlayStore`, `isInstalledFromPlayStore`) that decide whether
-  to ask.
+- The `ReviewHost(activity)` factory for the Play review flow, and the `Context` install source
+  checks in `data/extensions` (`installingPackageNameOrNull`, `hasPlayStore`,
+  `isInstalledFromPlayStore`) that decide whether to ask.
 
 ## Does not own
 
@@ -25,9 +25,9 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 
 ## Used by
 
-- `:sample` and `:library:apptoolkit`.
-- `:library:feature:about` for shared application flows.
-- `:library:feature:faq` to request a review after relevant FAQ interactions.
+- `:library:apptoolkit`, which includes `reviewModule`.
+- `:sample:app`, which requests a review once per app session with `RequestInAppReviewUseCase`.
+- `:library:feature:faq`, whose review action calls `ForceInAppReviewUseCase`.
 
 ## Flow chart
 

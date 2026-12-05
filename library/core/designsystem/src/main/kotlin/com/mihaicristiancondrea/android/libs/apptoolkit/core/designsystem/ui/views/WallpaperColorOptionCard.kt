@@ -20,14 +20,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vi
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AcUnit
 import androidx.compose.material3.Icon
@@ -38,59 +37,75 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 
+/**
+ * Selectable palette swatch card showing a [MaterialYouCircleSwatch] and an optional seasonal badge.
+ *
+ * @param colors Swatch colors previewed inside the card.
+ * @param selected Whether this palette option is currently active.
+ * @param onClick Invoked when the user selects this palette option.
+ * @param modifier Modifier applied to the outer [Surface].
+ * @param cardSize Width and height of the card.
+ * @param swatchSize Diameter of the inner [MaterialYouCircleSwatch].
+ * @param shape Outline shape of the card.
+ * @param showSeasonalBadge Whether to display the seasonal indicator badge in the top-end corner.
+ */
 @Composable
 fun WallpaperColorOptionCard(
     colors: WallpaperSwatchColors,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    cardSize: Dp = SizeConstants.SeventyTwoSize,
-    swatchSize: Dp = SizeConstants.FortyFourSize,
-    shape: RoundedCornerShape = RoundedCornerShape(SizeConstants.LargeSize),
+    cardSize: Dp = 72.dp,
+    swatchSize: Dp = 44.dp,
+    shape: Shape = MaterialTheme.shapes.large,
     showSeasonalBadge: Boolean = false,
 ) {
     val borderColor = animateColorAsState(
         targetValue = if (selected) MaterialTheme.colorScheme.primary else Color.Transparent,
-        label = "swatchBorderColor"
+        label = "swatchBorderColor",
     ).value
 
     Surface(
         modifier = modifier
-            .size(cardSize)
+            .size(size = cardSize)
             .bounceClick()
-            .clickable(
+            .selectable(
+                selected = selected,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 role = Role.RadioButton,
-                onClick = onClick
+                onClick = onClick,
             ),
         shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainer,
-        border = BorderStroke(SizeConstants.ExtraTinySize, borderColor),
+        border = BorderStroke(width = 2.dp, color = borderColor),
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             if (showSeasonalBadge) {
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopEnd)
-                        .padding(all = SizeConstants.ExtraTinySize)
+                        .padding(all = MaterialTheme.spacing.extraTiny)
                         .background(
                             color = MaterialTheme.colorScheme.secondaryContainer,
                             shape = CircleShape
                         )
-                        .padding(all = SizeConstants.ExtraTinySize + SizeConstants.ExtraTinySize / 2)
+                        .padding(all = 3.dp)
                 ) {
                     Icon(
                         imageVector = Icons.Outlined.AcUnit,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
-                        modifier = Modifier.size(SizeConstants.LargeSize)
+                        modifier = Modifier.size(size = MaterialTheme.size.extraSmall)
                     )
                 }
             }
@@ -104,7 +119,7 @@ fun WallpaperColorOptionCard(
                     secondary = colors.secondary,
                     tertiary = colors.tertiary,
                     selected = selected,
-                    modifier = Modifier.size(swatchSize)
+                    modifier = Modifier.size(size = swatchSize)
                 )
             }
         }

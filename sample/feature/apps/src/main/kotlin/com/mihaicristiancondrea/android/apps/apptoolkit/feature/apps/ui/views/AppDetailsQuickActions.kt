@@ -39,11 +39,11 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGrid
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGridItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGridMeasurements
@@ -52,7 +52,7 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 /**
- * Groups app-detail actions in an ad-free [GroupedGrid].
+ * Groups app-detail actions in a [GroupedGrid].
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -61,6 +61,8 @@ internal fun AppDetailsQuickActions(
     isFavorite: Boolean,
     isAppInstalled: Boolean?,
     actionLauncher: AppActionLauncher,
+    onPlayStoreClick: () -> Unit,
+    onCopyPackageClick: () -> Unit,
     onFavoriteClick: () -> Unit,
 ) {
     val notificationsLabel: String = stringResource(id = R.string.app_details_notifications)
@@ -76,6 +78,8 @@ internal fun AppDetailsQuickActions(
         isFavorite,
         isAppInstalled,
         actionLauncher,
+        onPlayStoreClick,
+        onCopyPackageClick,
         onFavoriteClick,
         notificationsLabel,
         permissionsLabel,
@@ -90,47 +94,48 @@ internal fun AppDetailsQuickActions(
         listOfNotNull(
             GroupedGridItem(
                 title = notificationsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Notifications),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
             ) {
                 actionLauncher.openNotifications(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = permissionsLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Security),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Security),
             ) {
                 actionLauncher.openPermissions(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = storageLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Storage),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.Storage),
             ) {
                 actionLauncher.openStorage(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = batteryLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.BatteryFull),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.BatteryFull),
             ) {
                 actionLauncher.openBattery(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = favoriteLabel,
                 // Use a visibly outlined star for the unselected state; the bundled Material variant appears filled.
-                icon = ToolkitIcon.Vector(
+                icon = IconSource.Vector(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                 ),
                 onClick = onFavoriteClick,
             ),
             GroupedGridItem(
                 title = playStoreLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.PlayArrow),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.PlayArrow),
             ) {
+                onPlayStoreClick()
                 actionLauncher.openPlayStore(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = copyPackageLabel,
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.ContentCopy),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.ContentCopy),
             ) {
-                actionLauncher.copyPackageName(appInfo.packageName)
+                onCopyPackageClick()
             },
         ).toImmutableList()
     }
@@ -145,12 +150,12 @@ internal fun AppDetailsQuickActions(
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = SizeConstants.LargeSize),
+            .padding(horizontal = MaterialTheme.spacing.large),
     )
     ExtraSmallVerticalSpacer()
     GroupedGrid(
         items = quickActions,
-        modifier = Modifier.padding(horizontal = SizeConstants.LargeSize),
+        modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
         measurements = GroupedGridMeasurements.Small,
         iconShape = badgeShape,
     )

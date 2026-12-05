@@ -36,9 +36,10 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -49,7 +50,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleReadingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
@@ -90,22 +92,35 @@ internal fun ListDetailTopBar(
             ) {
                 // A list standing in for a tab has no way back but the navigation beside it.
                 if (showsBack) {
-                    // This module cannot depend on core UI, so it applies the bounce click locally.
-                    IconButton(
-                        onClick = {
-                            onCloseList()
-                        },
+                    // This module cannot depend on core UI, so it matches top app bar buttons
+                    // locally using native Material 3 small filled tonal icon button defaults.
+                    FilledTonalIconButton(
+                        onClick = { onCloseList() },
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                        ),
+                        shapes = IconButtonDefaults.shapes(
+                            shape = IconButtonDefaults.smallRoundShape,
+                            pressedShape = IconButtonDefaults.smallPressedShape,
+                        ),
                         modifier = Modifier
-                            .padding(start = 4.dp)
+                            .padding(start = MaterialTheme.spacing.medium)
                             .bounceClick(),
                     ) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.shell_navigate_back))
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                            contentDescription = stringResource(R.string.shell_navigate_back),
+                        )
                     }
                 }
                 PaneTitle(
                     title = listChrome?.title?.invoke().orEmpty(),
                     article = listArticle,
-                    modifier = Modifier.padding(start = if (showsBack) 4.dp else 16.dp, end = 16.dp),
+                    modifier = Modifier.padding(
+                        start = if (showsBack) MaterialTheme.spacing.small else MaterialTheme.spacing.large,
+                        end = MaterialTheme.spacing.large,
+                    ),
                     titleModifier = listTitleModifier,
                 )
             }
@@ -124,7 +139,10 @@ internal fun ListDetailTopBar(
                 Row(
                     modifier = Modifier
                         .fillMaxHeight()
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End)),
+                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End))
+                        .padding(
+                            end = if (chrome?.actions != null) MaterialTheme.spacing.extraSmall else MaterialTheme.spacing.none,
+                        ),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     PaneTitle(
@@ -132,7 +150,7 @@ internal fun ListDetailTopBar(
                         article = article,
                         modifier = Modifier
                             .weight(1f)
-                            .padding(start = 8.dp),
+                            .padding(start = MaterialTheme.spacing.small),
                     )
                     chrome?.actions?.invoke(this)
                 }

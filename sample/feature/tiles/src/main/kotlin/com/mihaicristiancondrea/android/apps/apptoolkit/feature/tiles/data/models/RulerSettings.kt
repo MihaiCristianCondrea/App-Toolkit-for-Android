@@ -16,20 +16,6 @@
  */
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models
 
-/** Which scales the ruler draws: centimetres and millimetres, inches, or one along each edge. */
-enum class RulerUnits { Metric, Imperial, Both }
-
-/**
- * A screen edge the ruler is drawn against: the left edge in portrait and the top in landscape for
- * [Start], the right edge or the bottom for [End].
- */
-enum class RulerEdge {
-    Start,
-    End;
-
-    val opposite: RulerEdge get() = if (this == Start) End else Start
-}
-
 /**
  * How the ruler is set up. The simple ruler and the advanced one draw the same scales; advanced only
  * adds the controls that change them.

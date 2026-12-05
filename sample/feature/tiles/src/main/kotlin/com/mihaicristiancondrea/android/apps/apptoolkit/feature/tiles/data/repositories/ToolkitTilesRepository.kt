@@ -49,7 +49,7 @@ interface ToolkitTilesRepository {
     /** Category IDs the user last left expanded, or catalogue defaults on first use. */
     val expandedCategoryIds: Flow<Set<String>>
 
-    /** Persists the complete set of expanded category IDs. */
+    /** Persists the complete set of expanded category IDs; a failed write throws `StorageException`. */
     suspend fun saveExpandedCategoryIds(categoryIds: Set<String>)
 
     /** Re-reads Quick Settings and returns the catalogue with refreshed statuses. */

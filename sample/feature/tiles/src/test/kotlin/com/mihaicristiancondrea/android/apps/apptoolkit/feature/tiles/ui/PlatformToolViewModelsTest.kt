@@ -17,16 +17,21 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.FakeSensorLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.CompassToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.FlashDimmerToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.LevelToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.FlashDimmerToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.LevelToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.contracts.FlashDimmerToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.contracts.LevelToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -48,7 +53,7 @@ class PlatformToolViewModelsTest {
     }
 
     private val telemetryRepository = FakeTelemetryRepository()
-    private val sensors = FakeSensorLocalDataSource()
+    private val sensors = FakeSensorRepository()
 
     private fun operationErrors(): List<AnalyticsEvent> =
         telemetryRepository.loggedEvents.filter { it.name == "vm_op_error" }
@@ -56,7 +61,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `the compass shows readings only while its sensor runs`() {
         val viewModel = CompassToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
 
@@ -75,7 +80,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `closing the level stops its sensor`() {
         val viewModel = LevelToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
 
@@ -93,7 +98,7 @@ class PlatformToolViewModelsTest {
     @Test
     fun `a failing sensor is reported, and starting it again listens again`() {
         val viewModel = CompassToolViewModel(
-            repository = SensorRepository(localDataSource = sensors),
+            repository = sensors,
             telemetryRepository = telemetryRepository,
         )
         sensors.failure = IllegalStateException("sensor")
@@ -115,13 +120,13 @@ class PlatformToolViewModelsTest {
     @Test
     fun `the dimmer stops Morse playback before it changes the torch, and turns it off on close`() {
         val torch = FakeTorchRepository()
-        val morse = MorseRepository(
+        val morse = DefaultMorseRepository(
             torchRepository = torch,
             dispatchers = TestDispatchers(dispatcherExtension.testDispatcher),
         )
         val viewModel = FlashDimmerToolViewModel(
             torchRepository = torch,
-            morseRepository = morse,
+            controlTorch = ControlTorchUseCase(torch = torch, morse = morse),
             telemetryRepository = telemetryRepository,
         )
         runBlocking { morse.start("SOS") }

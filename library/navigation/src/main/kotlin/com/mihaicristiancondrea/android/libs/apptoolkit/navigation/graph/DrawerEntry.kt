@@ -22,7 +22,7 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * One row of the navigation drawer, or of the rail once it holds more than the tabs, or of the
@@ -43,7 +43,7 @@ sealed interface DrawerEntry {
     class Link(
         val key: NavKey,
         @param:StringRes val label: Int,
-        val icon: ToolkitIcon,
+        val icon: IconSource,
         @param:StringRes override val shortLabel: Int? = null,
         val badge: String? = null,
         val badgeText: (@Composable () -> String?)? = null,
@@ -57,7 +57,7 @@ sealed interface DrawerEntry {
     @Immutable
     class Action(
         @param:StringRes val label: Int,
-        val icon: ToolkitIcon,
+        val icon: IconSource,
         val onClick: (Context) -> Unit,
         @param:StringRes override val shortLabel: Int? = null,
     ) : DrawerEntry

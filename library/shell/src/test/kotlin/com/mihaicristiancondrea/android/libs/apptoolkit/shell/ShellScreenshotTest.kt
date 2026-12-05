@@ -63,11 +63,11 @@ import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.AppTheme
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
@@ -79,8 +79,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSett
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
@@ -123,7 +121,6 @@ class ShellScreenshotTest {
     fun setUpKoin() {
         startKoin {
             modules(module {
-                    single<AdsSettingsRepository> { FakeAdsSettingsRepository() }
                     single<DisplayPreferencesRepository> { DefaultDisplayPreferencesRepository(DefaultDisplayPreferencesDataSource(FakePreferencesDataStore())) }
                     single<ThemePreferencesRepository> { DefaultThemePreferencesRepository(DefaultThemePreferencesDataSource(FakePreferencesDataStore())) } })
         }
@@ -535,25 +532,25 @@ internal data class SettingsDetailKey(val name: String) : NavKey
  * a banner. Its labels reuse the Toolkit's own strings.
  */
 private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_name) {
-    tab(HomeKey, CoreUiR.string.search, ToolkitIcon.Vector(Icons.Outlined.Search)) {
+    tab(HomeKey, CoreUiR.string.search, IconSource.Vector(Icons.Outlined.Search)) {
         Rows(prefix = "Item") { name -> ItemKey(name) }
     }
     tab(
         key = UpdatesKey,
         label = NavigationR.string.updates,
-        icon = ToolkitIcon.Vector(Icons.Outlined.Update),
+        icon = IconSource.Vector(Icons.Outlined.Update),
         topBar = TopBarStyle.Large,
         // A column: a small secondary button over the main, extended one.
         fabs = {
             listOf(
                 ToolkitFab(
-                    icon = ToolkitIcon.Vector(Icons.Outlined.Search),
+                    icon = IconSource.Vector(Icons.Outlined.Search),
                     onClick = {},
                     contentDescription = "Search updates",
                     size = FabSize.Small,
                     color = FabColor.Secondary,
                 ),
-                ToolkitFab(icon = ToolkitIcon.Vector(Icons.Outlined.Update), onClick = {}, label = "Check"),
+                ToolkitFab(icon = IconSource.Vector(Icons.Outlined.Update), onClick = {}, label = "Check"),
             )
         },
     ) {
@@ -562,7 +559,7 @@ private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_nam
     child<ItemKey>(title = { it.name }) { key ->
         // One screen declares a button of its own, from inside, as a screen with state would.
         if (key.name == "Item 2") {
-            ScaffoldFabs(listOf(ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Info), onClick = {}, label = "Item action")))
+            ScaffoldFabs(listOf(ToolkitFab(IconSource.Vector(Icons.Outlined.Info), onClick = {}, label = "Item action")))
         }
         Text(key.name, Modifier.padding(16.dp))
     }
@@ -574,10 +571,10 @@ private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_nam
     }
     page<SupportScreen>(title = { "Support" }) { Text("Support", Modifier.padding(16.dp)) }
     drawer {
-        link(SettingsListKey, NavigationR.string.settings, ToolkitIcon.AnimatedVector(DesignSystemR.drawable.anim_settings))
-        link(SupportScreen, NavigationR.string.help_and_feedback, ToolkitIcon.Vector(Icons.AutoMirrored.Outlined.HelpOutline))
+        link(SettingsListKey, NavigationR.string.settings, IconSource.AnimatedVector(DesignSystemR.drawable.anim_settings))
+        link(SupportScreen, NavigationR.string.help_and_feedback, IconSource.Vector(Icons.AutoMirrored.Outlined.HelpOutline))
         spacer()
-        link(SupportScreen, CoreUiR.string.about, ToolkitIcon.Vector(Icons.Outlined.Info))
+        link(SupportScreen, CoreUiR.string.about, IconSource.Vector(Icons.Outlined.Info))
     }
     overflow { supportUs() }
     banner {

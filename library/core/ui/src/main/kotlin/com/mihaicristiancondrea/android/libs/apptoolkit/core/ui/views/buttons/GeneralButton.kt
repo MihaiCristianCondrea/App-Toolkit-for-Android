@@ -31,10 +31,14 @@ import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedIconButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.contentColorFor
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,13 +53,13 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 
 /**
  * Adaptive action button. A nonblank label selects a content button; otherwise [icon] is required.
@@ -64,7 +68,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.
  *
  * Feedback, analytics and icon replay run once per enabled click, before [onClick]. Do not add
  * click feedback at call sites. Null color overrides retain each Material style's defaults,
- * including disabled colors. [iconTint] follows ToolkitIcon tinting rules (Lottie must be tintable).
+ * including disabled colors; when only [containerColor] is provided and matches a theme role,
+ * [contentColor] derives from it. [iconTint] follows IconSource tinting rules (Lottie must be tintable).
  * Elevated icon-only buttons use a compact ElevatedButton with Material elevation and touch target.
  *
  * [measurements] picks one of the five Material 3 Expressive size classes. Container height, shape,
@@ -74,7 +79,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.
  *
  * [iconSize] pins the glyph to one size instead. Left null, the default, it scales with
  * [measurements] (the labelled-button icon size beside a label, the icon-button size when this
- * renders icon-only. Pass [SizeConstants.ButtonIconSize] where an icon should stay the size toolkit
+ * renders icon-only. Pass [ButtonDefaults.IconSize] where an icon should stay the size toolkit
  * icons are drawn at everywhere else, which is what a row of small affordances such as a favourite,
  * share or expand button wants; pass any other [Dp] for a one-off such as a drawer hamburger.
  *
@@ -89,7 +94,7 @@ fun GeneralButton(
     style: GeneralButtonStyle = GeneralButtonStyle.Filled,
     enabled: Boolean = true,
     label: String? = null,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     iconPosition: ButtonIconPosition = ButtonIconPosition.Start,
     contentDescription: String? = label,
     measurements: ButtonMeasurements = ButtonMeasurements.Small,
@@ -128,13 +133,20 @@ fun GeneralButton(
             )
         }
         val image: @Composable () -> Unit = {
-            if (icon != null) IconContent(
-                icon = icon, clickCount = clickCount,
-                contentDescription = if (hasLabel) null else contentDescription,
-                size = iconSize ?: if (hasLabel) measurements.labelIconSize
-                else measurements.iconButtonIconSize,
-                tint = iconTint,
-            )
+            if (icon != null) {
+                val glyphSize = iconSize ?: if (hasLabel) {
+                    measurements.labelIconSize
+                } else {
+                    measurements.iconButtonIconSize
+                }
+                AnimatedIcon(
+                    icon = icon,
+                    clickCount = clickCount,
+                    contentDescription = if (hasLabel) null else contentDescription,
+                    modifier = Modifier.size(size = glyphSize),
+                    tint = iconTint ?: LocalContentColor.current,
+                )
+            }
         }
         if (iconPosition == ButtonIconPosition.Start) image() else text()
         if (hasLabel && icon != null) Spacer(
@@ -142,17 +154,33 @@ fun GeneralButton(
         )
         if (iconPosition == ButtonIconPosition.Start) text() else image()
     }
+    val hasColorOverrides = containerColor != null || contentColor != null
     val container = containerColor ?: Color.Unspecified
-    val foreground = contentColor ?: Color.Unspecified
+    val foreground = contentColor
+        ?: containerColor?.let { MaterialTheme.colorScheme.contentColorFor(backgroundColor = it) }
+        ?: Color.Unspecified
     if (!hasLabel && style != GeneralButtonStyle.Elevated) {
-        val iconButtonModifier = buttonModifier.size(size = measurements.iconButtonContainerSize)
+        // Small icon buttons already enforce their 40dp visual container inside a 48dp touch target.
+        // Applying .size(40.dp) before the Material button would clamp the outer touch target to 40dp.
+        val iconButtonModifier = if (measurements == ButtonMeasurements.Small) {
+            buttonModifier
+        } else {
+            buttonModifier
+                .minimumInteractiveComponentSize()
+                .size(size = measurements.iconButtonContainerSize)
+        }
         val iconButtonShapes = measurements.iconButtonShapes()
-        val colors = when (style) {
+        val defaultColors = when (style) {
             GeneralButtonStyle.Filled -> IconButtonDefaults.filledIconButtonColors()
             GeneralButtonStyle.Tonal -> IconButtonDefaults.filledTonalIconButtonColors()
             GeneralButtonStyle.Outlined -> IconButtonDefaults.outlinedIconButtonColors()
             else -> IconButtonDefaults.iconButtonColors()
-        }.copy(containerColor = container, contentColor = foreground)
+        }
+        val colors = if (hasColorOverrides) {
+            defaultColors.copy(containerColor = container, contentColor = foreground)
+        } else {
+            defaultColors
+        }
         when (style) {
             GeneralButtonStyle.Filled -> FilledIconButton(
                 onClick = click,
@@ -192,13 +220,18 @@ fun GeneralButton(
         }
         return
     }
-    val colors = when (style) {
+    val defaultColors = when (style) {
         GeneralButtonStyle.Filled -> ButtonDefaults.buttonColors()
         GeneralButtonStyle.Tonal -> ButtonDefaults.filledTonalButtonColors()
         GeneralButtonStyle.Outlined -> ButtonDefaults.outlinedButtonColors()
         GeneralButtonStyle.Elevated -> ButtonDefaults.elevatedButtonColors()
         GeneralButtonStyle.Text -> ButtonDefaults.textButtonColors()
-    }.copy(containerColor = container, contentColor = foreground)
+    }
+    val colors = if (hasColorOverrides) {
+        defaultColors.copy(containerColor = container, contentColor = foreground)
+    } else {
+        defaultColors
+    }
     val rowContent: @Composable RowScope.() -> Unit = { content() }
     val sizeShapes = measurements.buttonShapes()
     val resolvedShapes = shape?.let { ButtonDefaults.shapes(shape = it) } ?: sizeShapes
@@ -252,10 +285,12 @@ fun GeneralButton(
             onClick = click,
             shapes = resolvedShapes,
             modifier = if (hasLabel) labelledModifier
-            else buttonModifier.size(size = measurements.iconButtonContainerSize),
+            else buttonModifier
+                .minimumInteractiveComponentSize()
+                .size(size = measurements.iconButtonContainerSize),
             enabled = enabled,
             colors = colors,
-            contentPadding = if (hasLabel) labelledContentPadding else PaddingValues(all = 0.dp),
+            contentPadding = if (hasLabel) labelledContentPadding else PaddingValues(all = MaterialTheme.spacing.none),
             content = rowContent,
         )
     }

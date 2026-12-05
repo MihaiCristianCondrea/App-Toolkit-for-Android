@@ -31,13 +31,14 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalFabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.LocalFabHost
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -150,7 +151,7 @@ class ScreenStateHandlerTest {
                 if (shown) {
                     ScreenHost(
                         screen = TrackedScreen(name = "Cleaner"),
-                        fabs = listOf(ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = {}, label = if (cleaning) "Stop" else "Clean")),
+                        fabs = listOf(ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = {}, label = if (cleaning) "Stop" else "Clean")),
                     ) {}
                 }
             }
@@ -188,7 +189,7 @@ class ScreenStateHandlerTest {
             Column {
                 ScreenStateHandler(
                     state = Loadable.Failed(text("Resource failed")),
-                    icon = ToolkitIcon.Resource(android.R.drawable.ic_dialog_info),
+                    icon = IconSource.Resource(android.R.drawable.ic_dialog_info),
                     showAd = false,
                 ) {}
                 ScreenStateHandler(

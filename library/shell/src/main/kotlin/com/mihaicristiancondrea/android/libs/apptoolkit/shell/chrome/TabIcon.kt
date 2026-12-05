@@ -23,9 +23,10 @@ import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import androidx.compose.material3.MaterialTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellTab
 
 /**
@@ -36,14 +37,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellTa
 @Composable
 internal fun TabIcon(tab: ShellTab, selected: Boolean, clicks: Int) {
     val icon: @Composable () -> Unit = {
-        AnimatedToolkitIcon(
+        AnimatedIcon(
             icon = tab.icon,
             selectedIcon = tab.selectedIcon,
             selected = selected,
             clickCount = clicks,
             contentDescription = null,
             modifier = Modifier
-                .size(SizeConstants.TwentyFourSize)
+                .size(size = MaterialTheme.size.medium)
                 .bounceClick(),
         )
     }

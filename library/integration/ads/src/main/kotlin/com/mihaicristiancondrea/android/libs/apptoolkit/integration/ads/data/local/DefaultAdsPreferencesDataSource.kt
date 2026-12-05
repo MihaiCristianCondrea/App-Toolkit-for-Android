@@ -21,11 +21,10 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.AdsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.AdsDataLogTags
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -57,13 +56,9 @@ class DefaultAdsPreferencesDataSource(
 
     private val scope = CoroutineScope(context = SupervisorJob() + dispatchers.io)
 
-    private val adsKey = booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_ADS)
-    private val reduceAdsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_REDUCE_ADS)
-
     override fun ads(default: Boolean): Flow<Boolean> =
         dataStore.data.map { preferences: Preferences ->
-            preferences[adsKey] ?: default
+            preferences[AdsPreferenceKeys.ads] ?: default
         }.distinctUntilChanged()
 
     override val adsEnabled: StateFlow<Boolean> = ads(default = defaultAdsEnabled)
@@ -99,18 +94,18 @@ class DefaultAdsPreferencesDataSource(
         )
 
     override val reduceAds: Flow<Boolean> = dataStore.data.map { preferences: Preferences ->
-        preferences[reduceAdsKey] ?: false
+        preferences[AdsPreferenceKeys.reduceAds] ?: false
     }.distinctUntilChanged()
 
     override suspend fun saveAds(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[adsKey] = isChecked
+            preferences[AdsPreferenceKeys.ads] = isChecked
         }
     }
 
     override suspend fun saveReduceAds(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[reduceAdsKey] = isChecked
+            preferences[AdsPreferenceKeys.reduceAds] = isChecked
         }
     }
 

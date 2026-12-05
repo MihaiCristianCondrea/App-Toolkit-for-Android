@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph
 
-import androidx.compose.runtime.staticCompositionLocalOf
-
 /** How a destination's app bar answers its content scrolling, whatever its [TopBarStyle]. */
 enum class TopBarScrollMode {
     /** The bar follows its style: it collapses, tints and hides on scroll as the shell's settings say. */
@@ -32,6 +30,3 @@ enum class TopBarScrollMode {
      */
     Static,
 }
-
-/** The [TopBarScrollMode] of the destination around this point, for a page that draws its own `PageScaffold`. */
-val LocalTopBarScrollMode = staticCompositionLocalOf { TopBarScrollMode.Default }

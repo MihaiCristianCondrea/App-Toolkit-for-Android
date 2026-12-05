@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 
@@ -34,7 +34,7 @@ class ShellTabBadgeTest {
             ShellTab(
                 key = Home,
                 label = 0,
-                icon = ToolkitIcon.Vector(Icons.Outlined.Home),
+                icon = IconSource.Vector(Icons.Outlined.Home),
                 badge = "New",
                 badgeText = { "3" },
             )

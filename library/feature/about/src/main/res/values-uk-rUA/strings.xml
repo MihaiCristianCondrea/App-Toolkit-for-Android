@@ -25,19 +25,14 @@
     <string name="device_info">Інформація про пристрій</string>
     <string name="device_model">Модель пристрою</string>
     <string name="google_play_services_version">Версія сервісів Google Play</string>
-    <string name="help_and_feedback">Допомога та зворотній зв\'язок</string>
     <string name="manufacturer">Виробник</string>
     <string name="oss_license_title">Ліцензії з відкритим кодом</string>
     <string name="release">Реліз</string>
-    <string name="settings">Налаштування</string>
     <string name="settings_placeholder_description">Налаштування не вибрано. Виберіть опцію, щоб переглянути її деталі.</string>
-    <string name="share">Поділитися</string>
     <string name="snack_copied_to_clipboard">Скопійовано до буфера обміну</string>
     <string name="snack_copy_failed">Не вдалося скопіювати до буфера обміну</string>
     <string name="snack_device_info_copied">Інформацію про пристрій скопійовано до буфера обміну</string>
     <string name="snack_device_info_failed">Не вдалося завантажити інформацію про пристрій</string>
     <string name="summary_preference_settings_oss">Деталі ліцензій на програмне забезпечення з відкритим кодом</string>
-    <string name="summary_share_message">Перегляньте цей чудовий додаток, яким я користуюся. У ньому є цікаві функції, які можуть вас зацікавити. Ви можете завантажити його з Play Store за посиланням: %1$s</string>
-    <string name="updates">Оновлення</string>
     <string name="snack_seasonal_themes_unlocked">Сезонні теми й параметри розробника розблоковано</string>
 </resources>

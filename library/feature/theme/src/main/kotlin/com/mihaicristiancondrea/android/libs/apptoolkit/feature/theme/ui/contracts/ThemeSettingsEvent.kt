@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * What the user can ask the theme settings ViewModel to do.
@@ -26,8 +27,8 @@ sealed interface ThemeSettingsEvent {
     /** Starts observing the stored appearance, on start and on retry. */
     data object Load : ThemeSettingsEvent
 
-    /** Persists the selected theme mode identifier. */
-    data class SelectThemeMode(val mode: String) : ThemeSettingsEvent
+    /** Persists the selected theme mode. */
+    data class SelectThemeMode(val mode: ThemeMode) : ThemeSettingsEvent
 
     /** Persists whether pure-black AMOLED dark surfaces are enabled. */
     data class SetAmoledMode(val enabled: Boolean) : ThemeSettingsEvent

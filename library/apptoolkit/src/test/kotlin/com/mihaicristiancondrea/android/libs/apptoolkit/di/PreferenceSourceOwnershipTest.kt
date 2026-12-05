@@ -24,10 +24,9 @@ import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -81,10 +80,10 @@ class PreferenceSourceOwnershipTest {
 
             assertEquals(emptyPreferences(), hostStore.data.first())
             val saved = store.data.first()
-            assertEquals(false, saved[booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_ADS)])
-            assertEquals(false, saved[booleanPreferencesKey(DataStoreNamesConstants.DATA_STORE_STARTUP)])
-            assertEquals(1L, saved[longPreferencesKey(DataStoreNamesConstants.DATA_STORE_SESSION_COUNT)])
-            assertEquals("3.0.0", saved[stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_LAST_SEEN_VERSION)])
+            assertEquals(false, saved[booleanPreferencesKey(name = "ads")])
+            assertEquals(false, saved[booleanPreferencesKey(name = "startup")])
+            assertEquals(1L, saved[longPreferencesKey(name = "session_count")])
+            assertEquals("3.0.0", saved[stringPreferencesKey(name = "last_seen_version")])
         } finally {
             graph.close()
         }

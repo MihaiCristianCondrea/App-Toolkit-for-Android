@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Tulong &amp; Feedback</string>
     <string name="settings">Mga Setting</string>
     <string name="share">Ibahagi</string>
+    <string name="summary_share_message">Tingnan itong kamangha-manghang app na ginagamit ko. Mayroon itong ilang mga talagang cool na feature na maaaring makita mong interesante. Maaari mo itong i-download mula sa Play Store sa: %1$s</string>
     <string name="updates">Mga Update</string>
     <string name="shell_navigate_back">Bumalik</string>
     <string name="shell_pane_separator">Baguhin ang laki ng mga pane</string>

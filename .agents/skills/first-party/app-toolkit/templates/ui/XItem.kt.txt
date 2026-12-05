@@ -1,7 +1,7 @@
 package <base>.feature.x.ui.models
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 
 /** A catalog row with a key shared by the lazy list and the host's detail callback. */
 @Immutable

@@ -17,14 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
@@ -81,7 +82,7 @@ class MainViewModel(
     private fun applyInitialConsent() {
         initialConsentJob = initialConsentJob.restart {
             launchReport(
-                action = Actions.APPLY_INITIAL_CONSENT,
+                action = MainOperationNames.APPLY_INITIAL_CONSENT,
                 onError = { error ->
                     breadcrumb(
                         message = "consent_initialization_failed",
@@ -111,7 +112,7 @@ class MainViewModel(
         val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
         consentJob = consentJob.restart {
             launchReport(
-                action = Actions.REQUEST_CONSENT,
+                action = MainOperationNames.REQUEST_CONSENT,
                 extra = hostAttributes,
                 onError = { error ->
                     breadcrumb(
@@ -156,7 +157,7 @@ class MainViewModel(
 
         val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
         reviewJob = reviewJob.restart {
-            launchReport(action = Actions.REQUEST_REVIEW, extra = hostAttributes) {
+            launchReport(action = MainOperationNames.REQUEST_REVIEW, extra = hostAttributes) {
                 val outcome = requestInAppReviewUseCase(host = host)
                 breadcrumb(
                     message = "review_outcome",
@@ -181,19 +182,12 @@ class MainViewModel(
 
         updateJob = updateJob.restart {
             inAppUpdateRepository.requestUpdate(host = host).collectReport(
-                action = Actions.REQUEST_UPDATE,
+                action = MainOperationNames.REQUEST_UPDATE,
                 onError = { isUpdateSettledForSession = true },
             ) { result ->
                 isUpdateSettledForSession = result !is InAppUpdateResult.Started
             }
         }
-    }
-
-    private object Actions {
-        const val APPLY_INITIAL_CONSENT: String = "applyInitialConsent"
-        const val REQUEST_CONSENT: String = "requestConsent"
-        const val REQUEST_REVIEW: String = "requestReview"
-        const val REQUEST_UPDATE: String = "requestInAppUpdate"
     }
 
     private object ExtraKeys {

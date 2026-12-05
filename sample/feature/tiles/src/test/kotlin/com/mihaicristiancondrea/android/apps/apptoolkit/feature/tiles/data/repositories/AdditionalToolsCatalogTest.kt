@@ -20,12 +20,10 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.MeasureTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.PlayTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersCalculateTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersChanceTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersSecondaryTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -72,13 +70,12 @@ class AdditionalToolsCatalogTest {
         assertTrue(PlayTools.any { it.id == bell.id })
 
         assertEquals(
-            listOf(ToolkitTileIds.UNIT_CONVERTER, ToolkitTileIds.BILL_SPLITTER),
-            NumbersCalculateTools.map { it.id },
+            listOf(
+                ToolkitTileIds.RULER, ToolkitTileIds.PROTRACTOR, ToolkitTileIds.UNIT_CONVERTER,
+                ToolkitTileIds.BILL_SPLITTER, ToolkitTileIds.COUNTER, ToolkitTileIds.REACTION_TEST,
+            ),
+            MeasureTools.map { it.id },
         )
-        assertEquals(
-            listOf(ToolkitTileIds.COUNTER, ToolkitTileIds.REACTION_TEST),
-            NumbersChanceTools.map { it.id },
-        )
-        assertTrue(NumbersSecondaryTools.all { it.titleResId != 0 && it.summaryResId != 0 })
+        assertTrue(MeasureTools.all { it.titleResId != 0 && it.summaryResId != 0 })
     }
 }

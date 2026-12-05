@@ -7,10 +7,11 @@ The native Quick Tools, Measure and Play & Decide workspaces, their tool sheets,
 ## Ownership
 
 - `ToolkitTilesRepository` publishes the source-neutral catalogue for all three workspaces and Quick Settings membership. UI mappers own resources, shapes and artwork.
-- Sensor, breathing, torch, Morse, SOS, counter, conversion, bill and ruler repositories retain their existing responsibilities. `WaterEjectRepository` is the entry point to finite speaker playback; `AndroidSpeakerAudioDataSource` owns AudioTrack and audio focus.
-- Dedicated ViewModels own tool state and events. Tools with operation reporting use `LoggedScreenViewModel`. Koin supplies repositories and `SavedStateHandle` where input restoration is needed. No feature depends on another feature.
+- Each repository is an interface beside its implementation: bell, breathing, counter, Morse, ruler, sensor, SOS, torch and water eject. A repository over a single platform source implements the interface itself instead of forwarding to a source class: `AndroidSensorRepository` owns the sensor listeners behind compass and level, and `SpeakerWaterEjectRepository` owns AudioTrack and audio focus for finite speaker playback. The bill splitter and unit converter hold no data, so they are `SplitBillUseCase` and `ConvertUnitUseCase` in `domain/usecases`. `ControlTorchUseCase` coordinates the torch and Morse repositories: every manual torch change (level, preset, cycle, off) stops Morse or SOS playback first. Morse depends on the torch repository, so the rule cannot live there. The Flash Dimmer ViewModel and tile service both use it.
+- Each tool lives in `ui/features/<tool>/`: its sheet entry point and ViewModel, with `contracts`, `states`, `constants` (its `XOperationNames`), `models` and `views` packages as it needs them. Tools with operation reporting use `LoggedScreenViewModel`. Koin supplies repositories and `SavedStateHandle` where input restoration is needed. No feature depends on another feature.
+- A tool sheet takes its ViewModel as a defaulted parameter, which Compose reports as unstable. A sheet is composed once per open tool and never re-invoked with other arguments, so skipping would gain nothing, and the parameter is the tests' seam for a fake.
+- The Numbers, Play and Quick Tools screens in `ui/` compose the tools' views with the tools' ViewModels. Their workspace widgets live in `ui/views/catalog`, and the shapes, tool theme and widget text styles in `ui/styles`. The compass and level clip to the same 8-sided and 16-sided brand SVG paths as the web kit.
 - The app module owns serializable navigation keys and the shell graph. This feature exposes screens without importing app-owned routes.
-- Shared widget geometry lives in `ui/views/catalog`. The compass and level clip to the same 8-sided and 16-sided brand SVG paths as the web kit.
 
 ## Workspaces
 
@@ -67,10 +68,23 @@ Quick Settings service names, request keys and the released application ID remai
 Tool event names, parameters, outcomes and required schemas live in `ui/analytics` beside their
 builders. Feature tests check the schemas using the shared validation rules.
 
+| Event | Parameters | Meaning |
+| --- | --- | --- |
+| `tool_opened` | `tool_id`, `workspace` | A sheet or full-screen tool entered composition. |
+| `tool_used` | `tool_id`, `workspace` (new payloads) | First meaningful use within the feature's use-session. |
+| `tool_cycle_finished` | `tool_id`, `workspace`, `outcome` | Water Eject cycle completed, cancelled or failed. |
+
+These custom events describe tool journeys rather than ecommerce. Existing screen names and other
+event names remain stable. The builders only accept known catalogue IDs and bounded outcomes, and
+deliver through `TelemetryRepository`, preserving centralized collection consent. Operational
+`vm_op_start` and `vm_op_error` remain diagnostics, not successful product outcomes.
+
 The shared tool sheet host emits one custom `tool_opened` event on entry, including full-screen
 ruler and protractor. It replaces Quick Tools' former `view_item` opening signal; Measure and Play
 now have the same coverage. Recomposition does not emit another opening. Restoring an open tool
 is a new visit. Material Colors has its own sheet and emits the same opening event there.
+Quick Tools' historical `view_item` opening series ends when `tool_opened` starts; do not add their
+counts together as separate funnel steps.
 
 `tool_used` retains its once-per-use-session semantics and now includes the bounded `workspace`
 (`quick_tools`, `measure`, `play`). Inline coin, dice and counter actions also count as use;
@@ -86,6 +100,19 @@ the audio cycle returned, not that water was removed. No audio, inputs, readings
 winners, bill amounts or search text are attached to these events.
 
 Consent, transport, destination screen views and ad impressions remain library-owned.
+
+For reporting, register event-scoped dimensions for `tool_id`, `workspace` and `outcome` in GA4
+if they are not already registered. No property configuration or key-event designation is performed
+by the app. Compare opening-to-use and use-to-completion journeys by tool and workspace; inline
+use need not have a preceding sheet opening. Ad revenue remains supplied by the existing integration.
+
+Validate release-like consent on and off, each workspace, reopen/recomposition, inline use, and
+Water Eject completion/Stop/failure in Firebase DebugView on a development device. Enable with
+`adb shell setprop debug.firebase.analytics.app PACKAGE_NAME` using the installed variant's ID;
+disable with `adb shell setprop debug.firebase.analytics.app .none.`.
+
+References: [Firebase DebugView](https://firebase.google.com/docs/analytics/debugview) and
+[custom event parameters](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters).
 
 ## Validation
 

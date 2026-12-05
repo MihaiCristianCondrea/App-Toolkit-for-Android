@@ -24,7 +24,7 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
@@ -47,13 +47,13 @@ private fun SettingsScreenContentPreview() {
                                 preferences = listOf(
                                     SettingsPreference(
                                         key = "notifications",
-                                        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Notifications),
+                                        icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
                                         title = "Notifications",
                                         summary = "Alerts and reminders",
                                     ),
                                     SettingsPreference(
                                         key = "display",
-                                        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Settings),
+                                        icon = IconSource.Vector(imageVector = Icons.Outlined.Settings),
                                         title = "Display",
                                         summary = "Layout and text size",
                                     ),

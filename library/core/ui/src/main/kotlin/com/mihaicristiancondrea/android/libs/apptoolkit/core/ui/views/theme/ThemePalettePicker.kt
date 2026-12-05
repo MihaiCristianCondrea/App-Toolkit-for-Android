@@ -52,21 +52,24 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.colorscheme.applyDynamicVariant
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.date.isChristmasSeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.date.isHalloweenSeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.filterSeasonalStaticPalettes
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DynamicPaletteVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isChristmasSeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isHalloweenSeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.OTHER_PALETTE_PAGE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WALLPAPER_PALETTE_PAGE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.dedupeStaticPaletteIds
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.collections.immutable.ImmutableList
@@ -75,12 +78,6 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-
-/** The [ThemePalettePicker] page of the wallpaper color variants. */
-const val WALLPAPER_PALETTE_PAGE: Int = 0
-
-/** The [ThemePalettePicker] page of the static palettes. */
-const val OTHER_PALETTE_PAGE: Int = 1
 
 private const val DARK_SURFACE_LUMINANCE: Float = 0.5f
 
@@ -113,11 +110,12 @@ fun ThemePalettePicker(
     modifier: Modifier = Modifier,
     onPaletteTabSelected: (page: Int) -> Unit = {},
     supportsDynamicColors: Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S,
-    horizontalPadding: Dp = SizeConstants.LargeSize,
+    horizontalPadding: Dp = MaterialTheme.spacing.large,
 ) {
     val context: Context = LocalContext.current
     val isDynamicColors: Boolean = preferences.dynamicColors
     val staticPaletteId: String = preferences.staticPaletteId
+    val defaultPalette = LocalDefaultThemePalette.current
     val isAppInDarkTheme: Boolean = MaterialTheme.colorScheme.surface.luminance() < DARK_SURFACE_LUMINANCE
 
     val variantSwatches: ImmutableList<WallpaperSwatchColors> =
@@ -135,7 +133,7 @@ fun ThemePalettePicker(
     val isHalloweenSeason: Boolean = remember { LocalDate.now(ZoneId.systemDefault()).isHalloweenSeason }
 
     val staticOptions: ImmutableList<String> =
-        remember(isChristmasSeason, isHalloweenSeason, staticPaletteId, seasonalThemesUnlocked) {
+        remember(isChristmasSeason, isHalloweenSeason, staticPaletteId, seasonalThemesUnlocked, defaultPalette) {
             dedupeStaticPaletteIds(
                 options = filterSeasonalStaticPalettes(
                     baseOptions = StaticPaletteIds.withDefault,
@@ -145,12 +143,13 @@ fun ThemePalettePicker(
                     showAllYear = seasonalThemesUnlocked,
                 ),
                 selectedPaletteId = staticPaletteId,
+                defaultPalette = defaultPalette,
             ).toImmutableList()
         }
 
-    val staticSwatches: ImmutableList<WallpaperSwatchColors> = remember(staticOptions, isAppInDarkTheme) {
+    val staticSwatches: ImmutableList<WallpaperSwatchColors> = remember(staticOptions, isAppInDarkTheme, defaultPalette) {
         staticOptions.map { id ->
-            val palette = paletteById(id)
+            val palette = paletteById(id = id, defaultPalette = defaultPalette)
             (if (isAppInDarkTheme) palette.darkColorScheme else palette.lightColorScheme).toSwatchColors()
         }.toImmutableList()
     }
@@ -215,7 +214,7 @@ fun ThemePalettePicker(
 
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(SizeConstants.LargeSize),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large),
     ) {
         if (supportsDynamicColors) {
             PaletteTabs(
@@ -263,7 +262,7 @@ private fun PaletteTabs(
             ) {
                 Text(
                     text = stringResource(id = title),
-                    modifier = Modifier.padding(vertical = SizeConstants.LargeSize),
+                    modifier = Modifier.padding(vertical = MaterialTheme.spacing.large),
                 )
             }
         }
@@ -282,7 +281,10 @@ private fun DynamicPaletteRow(
     LazyRow(
         state = state,
         contentPadding = contentPadding,
-        horizontalArrangement = PaletteRowArrangement,
+        horizontalArrangement = Arrangement.spacedBy(
+            space = MaterialTheme.spacing.medium,
+            alignment = Alignment.CenterHorizontally,
+        ),
     ) {
         itemsIndexed(items = swatches, key = { index, _ -> index }) { index, colors ->
             WallpaperColorOptionCard(
@@ -312,7 +314,10 @@ private fun StaticPaletteRow(
     LazyRow(
         state = state,
         contentPadding = contentPadding,
-        horizontalArrangement = PaletteRowArrangement,
+        horizontalArrangement = Arrangement.spacedBy(
+            space = MaterialTheme.spacing.medium,
+            alignment = Alignment.CenterHorizontally,
+        ),
     ) {
         itemsIndexed(items = options, key = { _, id -> id }) { index, id ->
             val seasonal: Boolean = (isChristmasSeason && id == StaticPaletteIds.CHRISTMAS) ||
@@ -326,11 +331,6 @@ private fun StaticPaletteRow(
         }
     }
 }
-
-private val PaletteRowArrangement: Arrangement.Horizontal = Arrangement.spacedBy(
-    space = SizeConstants.MediumSize,
-    alignment = Alignment.CenterHorizontally,
-)
 
 /**
  * A row state that opens with [selectedIndex] in view and then centers it, once, so a later pick
@@ -354,18 +354,4 @@ private fun rememberScrolledToSelected(selectedIndex: Int): LazyListState {
         centered = true
     }
     return state
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ThemePalettePickerPreview() {
-    MaterialTheme {
-        ThemePalettePicker(
-            preferences = ThemePreferencesState(dynamicColors = false),
-            seasonalThemesUnlocked = false,
-            onDynamicPaletteSelected = {},
-            onStaticPaletteSelected = { _, _ -> },
-            supportsDynamicColors = false,
-        )
-    }
 }

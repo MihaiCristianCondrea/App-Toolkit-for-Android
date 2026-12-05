@@ -76,8 +76,8 @@ dependencies {
     implementation(project(":library:core:datastore"))
     implementation(libs.androidx.datastore.preferences)
 
-    // Screenshot tests: Robolectric drives a real activity under JUnit 4, so this module, and only
-    // this one, runs the JUnit 4 engine beside JUnit 5.
+    // Screenshot tests: Robolectric drives a real activity under JUnit 4, so this module runs the
+    // JUnit 4 engine beside JUnit 5.
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.ext.junit)
     testImplementation(libs.test.roborazzi)

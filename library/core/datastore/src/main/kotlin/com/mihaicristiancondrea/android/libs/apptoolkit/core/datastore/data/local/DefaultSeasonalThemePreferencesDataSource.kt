@@ -17,16 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.SeasonalPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemePreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants.ThemeModePreferenceValues
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemePreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
@@ -48,48 +48,32 @@ class DefaultSeasonalThemePreferencesDataSource(
         throw error.toStorageException() ?: error
     }
 
-    private val unlockedKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_SEASONAL_THEMES_UNLOCKED)
-    private val weatherEffectKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_SEASONAL_WEATHER_EFFECT)
-    private val lastGreetingKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_LAST_HOLIDAY_GREETING)
-    private val holidaySeasonKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_HOLIDAY_THEME_SEASON)
-    private val previousPaletteKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_HOLIDAY_PREVIOUS_PALETTE_ID)
-    private val previousDynamicColorsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_HOLIDAY_PREVIOUS_DYNAMIC_COLORS)
-
-    private val themeModeKey = stringPreferencesKey(DataStoreNamesConstants.DATA_STORE_THEME_MODE)
-    private val previousThemeModeKey = stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_HOLIDAY_PREVIOUS_THEME_MODE)
-
     override val seasonalThemesUnlocked: Flow<Boolean> = preferencesFlow.map { preferences ->
-        preferences[unlockedKey] == true
+        preferences[SeasonalPreferenceKeys.unlocked] == true
     }.distinctUntilChanged()
 
     override val weatherEffect: Flow<WeatherEffect> = preferencesFlow.map { preferences ->
-        preferences[weatherEffectKey]
+        preferences[SeasonalPreferenceKeys.weatherEffect]
             ?.let { name -> WeatherEffect.entries.firstOrNull { it.name == name } }
             ?: WeatherEffect.Automatic
     }.distinctUntilChanged()
 
     override val lastHolidayGreeting: Flow<String?> = preferencesFlow.map { preferences ->
-        preferences[lastGreetingKey]
+        preferences[SeasonalPreferenceKeys.lastHolidayGreeting]
     }.distinctUntilChanged()
 
     override val holidayThemeSnapshot: Flow<HolidayThemeSnapshot?> =
         preferencesFlow.map { it.readHolidaySnapshot() }.distinctUntilChanged()
 
     override suspend fun saveSeasonalThemesUnlocked(unlocked: Boolean) {
-        dataStore.edit { preferences: MutablePreferences -> preferences[unlockedKey] = unlocked }
+        dataStore.edit { preferences: MutablePreferences -> preferences[SeasonalPreferenceKeys.unlocked] = unlocked }
     }
 
     override suspend fun unlockSeasonalThemes(): Boolean {
         var changed = false
         dataStore.edit { preferences ->
-            if (preferences[unlockedKey] != true) {
-                preferences[unlockedKey] = true
+            if (preferences[SeasonalPreferenceKeys.unlocked] != true) {
+                preferences[SeasonalPreferenceKeys.unlocked] = true
                 changed = true
             }
         }
@@ -97,12 +81,12 @@ class DefaultSeasonalThemePreferencesDataSource(
     }
 
     override suspend fun saveWeatherEffect(effect: WeatherEffect) {
-        dataStore.edit { preferences: MutablePreferences -> preferences[weatherEffectKey] = effect.name }
+        dataStore.edit { preferences: MutablePreferences -> preferences[SeasonalPreferenceKeys.weatherEffect] = effect.name }
     }
 
     override suspend fun saveLastHolidayGreeting(occurrenceKey: String) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[lastGreetingKey] = occurrenceKey
+            preferences[SeasonalPreferenceKeys.lastHolidayGreeting] = occurrenceKey
         }
     }
 
@@ -116,7 +100,7 @@ class DefaultSeasonalThemePreferencesDataSource(
                 paletteId = StaticPaletteIds.sanitize(preferences[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT),
                 dynamicColors = preferences[ThemePreferenceKeys.dynamicColors] != false,
                 snapshot = preferences.readHolidaySnapshot(),
-                themeMode = preferences[themeModeKey] ?: DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+                themeMode = preferences[ThemePreferenceKeys.themeMode] ?: ThemeModePreferenceValues.FOLLOW_SYSTEM,
             )
             val next = transform(current)
             if (next.paletteId != current.paletteId) {
@@ -125,35 +109,35 @@ class DefaultSeasonalThemePreferencesDataSource(
             if (next.dynamicColors != current.dynamicColors) {
                 preferences[ThemePreferenceKeys.dynamicColors] = next.dynamicColors
             }
-            if (next.themeMode != current.themeMode) preferences[themeModeKey] = next.themeMode
+            if (next.themeMode != current.themeMode) preferences[ThemePreferenceKeys.themeMode] = next.themeMode
             if (next.snapshot != current.snapshot) preferences.writeHolidaySnapshot(next.snapshot)
         }
     }
 
     private fun Preferences.readHolidaySnapshot(): HolidayThemeSnapshot? {
-        val season = this[holidaySeasonKey]
+        val season = this[SeasonalPreferenceKeys.holidaySeason]
             ?.let { name -> HolidaySeason.entries.firstOrNull { it.name == name } }
             ?: return null
         return HolidayThemeSnapshot(
             season = season,
-            previousPaletteId = StaticPaletteIds.sanitize(this[previousPaletteKey] ?: StaticPaletteIds.DEFAULT),
-            previousDynamicColors = this[previousDynamicColorsKey] != false,
-            previousThemeMode = this[previousThemeModeKey],
+            previousPaletteId = StaticPaletteIds.sanitize(this[SeasonalPreferenceKeys.previousPaletteId] ?: StaticPaletteIds.DEFAULT),
+            previousDynamicColors = this[SeasonalPreferenceKeys.previousDynamicColors] != false,
+            previousThemeMode = this[SeasonalPreferenceKeys.previousThemeMode],
         )
     }
 
     private fun MutablePreferences.writeHolidaySnapshot(snapshot: HolidayThemeSnapshot?) {
         if (snapshot == null) {
-            remove(holidaySeasonKey)
-            remove(previousPaletteKey)
-            remove(previousDynamicColorsKey)
-            remove(previousThemeModeKey)
+            remove(SeasonalPreferenceKeys.holidaySeason)
+            remove(SeasonalPreferenceKeys.previousPaletteId)
+            remove(SeasonalPreferenceKeys.previousDynamicColors)
+            remove(SeasonalPreferenceKeys.previousThemeMode)
         } else {
-            this[holidaySeasonKey] = snapshot.season.name
-            this[previousPaletteKey] = snapshot.previousPaletteId
-            this[previousDynamicColorsKey] = snapshot.previousDynamicColors
-            if (snapshot.previousThemeMode != null) this[previousThemeModeKey] = snapshot.previousThemeMode
-            else remove(previousThemeModeKey)
+            this[SeasonalPreferenceKeys.holidaySeason] = snapshot.season.name
+            this[SeasonalPreferenceKeys.previousPaletteId] = snapshot.previousPaletteId
+            this[SeasonalPreferenceKeys.previousDynamicColors] = snapshot.previousDynamicColors
+            if (snapshot.previousThemeMode != null) this[SeasonalPreferenceKeys.previousThemeMode] = snapshot.previousThemeMode
+            else remove(SeasonalPreferenceKeys.previousThemeMode)
         }
     }
 }

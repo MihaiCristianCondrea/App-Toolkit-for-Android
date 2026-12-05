@@ -21,7 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutPolicy
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -34,7 +34,7 @@ class NavigationDefaultsTest {
     private data object Player : NavKey
     private data object ToolkitPage : NavKey
 
-    private val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+    private val icon = IconSource.Vector(Icons.Outlined.Home)
 
     private val appDefaults = NavigationDefaults(
         tabTopBarStyle = TopBarStyle.CenterAligned,

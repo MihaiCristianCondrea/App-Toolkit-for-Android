@@ -20,13 +20,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings
 import androidx.compose.runtime.Immutable
 import androidx.navigation3.runtime.NavKey
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * One row of a settings list.
  *
  * @property key Identifies the row for analytics and as the list item key.
- * @property icon Any [ToolkitIcon], the same icon type the shell's navigation takes.
+ * @property icon Any [IconSource], the same icon type the shell's navigation takes.
  * @property destination The page the row opens, such as `DisplaySettingsScreen`. In a list page it
  *   opens beside the list on wide windows when the page is a detail.
  * @property action Something the row does outside the app, such as opening the system's
@@ -36,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 @Immutable
 data class SettingsPreference(
     val key: String? = null,
-    val icon: ToolkitIcon? = null,
+    val icon: IconSource? = null,
     val useIconContainer: Boolean = false,
     val iconColor: Color? = null,
     val iconContainerColor: Color? = null,

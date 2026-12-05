@@ -18,6 +18,10 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
 import android.content.Intent
+import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
@@ -27,7 +31,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.adva
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.utils.extensions.startupValueFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -58,7 +61,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R as AboutR
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
 class AppGraphTest {
 
@@ -91,7 +94,7 @@ class AppGraphTest {
         suspend fun startFor(stored: String): Any {
             val dataStore = mockk<DisplayPreferencesRepository>()
             every { dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID) } returns flowOf(stored)
-            return dataStore.startupValueFlow(ToolkitTilesScreen.ROUTE_ID, ::startKeyFor).first()
+            return startKeyFor(dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID).first())
         }
 
         assertEquals(ToolkitTilesScreen, startFor(LEGACY_APPS_ROUTE_ID))
@@ -148,8 +151,8 @@ class AppGraphTest {
         assertEquals(DrawerEntry.Spacer, drawer[drawer.size - 5])
         assertEquals(SettingsScreen, (footer[0] as DrawerEntry.Link).key)
         assertEquals(HelpScreen, (footer[1] as DrawerEntry.Link).key)
-        assertEquals(AboutR.string.updates, (footer[2] as DrawerEntry.Action).label)
-        assertEquals(AboutR.string.share, (footer[3] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.updates, (footer[2] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.share, (footer[3] as DrawerEntry.Action).label)
         // The debug page comes first, and developer options are reached from Advanced.
         assertEquals(ComponentsScreen, (drawer.first() as DrawerEntry.Link).key)
         assertFalse(DeveloperOptionsScreen in graph().drawerLinks())
@@ -160,7 +163,7 @@ class AppGraphTest {
         var shown = false
         val updates = graph(onShowChangelog = { shown = true }).drawer
             .filterIsInstance<DrawerEntry.Action>()
-            .single { it.label == AboutR.string.updates }
+            .single { it.label == NavigationR.string.updates }
 
         updates.onClick(mockk(relaxed = true))
 
@@ -200,6 +203,25 @@ class AppGraphTest {
     @Test
     fun `the first-launch screens are start screens`() {
         assertTrue(graph().startOptions.containsAll(listOf(StartupScreen, OnboardingScreen)))
+    }
+
+    @Test
+    fun `system application preferences open the settings page`() {
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(SettingsScreen, graph().keyFor(preferences))
+        assertEquals(SettingsScreen, graph(showDebugPages = true).keyFor(preferences))
+    }
+
+    @Test
+    fun `the host can override the system application preferences destination`() {
+        val graph = toolkitGraph(appTitle = android.R.string.ok) {
+            start(SettingsScreen)
+            deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { AboutScreen } }
+        }
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(AboutScreen, graph.keyFor(preferences))
     }
 
     @Test

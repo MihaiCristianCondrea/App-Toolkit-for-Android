@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * What a [ScreenStateHandler] knows when it draws a case other than [Loadable.Ready].
@@ -27,12 +27,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
  * @property contentPadding The padding the content keeps, usually the screen's content padding.
  * @property icon The screen's icon for its empty and failure content.
  * @property onRetry Tries again, or null when trying again does not apply to this case.
- * @property showAd Whether the content may show its native ad.
+ * @property showAd Whether the content may show its ad.
  */
 @Immutable
 data class StateSlot(
     val contentPadding: PaddingValues,
-    val icon: ToolkitIcon,
+    val icon: IconSource,
     val onRetry: (() -> Unit)?,
     val showAd: Boolean,
 )

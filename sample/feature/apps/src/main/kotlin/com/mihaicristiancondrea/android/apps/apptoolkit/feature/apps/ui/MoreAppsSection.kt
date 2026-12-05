@@ -21,6 +21,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -39,31 +40,28 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.copyPackageName
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AnalyticsAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AndroidAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.rememberOpenAppAction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logSelectContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.utils.AppLauncher
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseState
@@ -112,23 +110,10 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
     val installedApps: InstalledAppsRepository = koinInject()
-    val dispatchers: DispatcherProvider = koinInject()
-    val clipboard: ClipboardRepository = koinInject()
-    val launcher = remember(installedApps, dispatchers) { AppLauncher(installedApps, dispatchers) }
+    val clipboard: ClipboardWriter = koinInject()
     // Opens an installed app, and falls back to its store page when it cannot be launched.
-    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(launcher, installedApps::isInstalled)
-    val appActionLauncher = remember(context, clipboard, installedApps) { AndroidAppActionLauncher(context, clipboard, installedApps) }
-    val selectedApp = state.selectedApp
-    val detailsActionLauncher: AppActionLauncher = remember(appActionLauncher, telemetry, selectedApp) {
-        selectedApp?.let { app ->
-            AnalyticsAppActionLauncher(
-                delegate = appActionLauncher,
-                telemetryRepository = telemetry,
-                appInfo = app,
-                source = APP_DETAILS_INTERACTION_SOURCE,
-            )
-        } ?: appActionLauncher
-    }
+    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
+    val detailsActionLauncher = remember(context, installedApps) { AppActionLauncher(context = context, installedApps = installedApps) }
 
     MessageToastHost(messages = messages, onShown = viewModel::messageShown, errorDuration = Toast.LENGTH_SHORT)
 
@@ -155,9 +140,16 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             viewModel.onEvent(MoreAppsEvent.FavoriteToggled(app.packageName))
         },
         detailsActionLauncher = detailsActionLauncher,
+        onDetailsOpenApp = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
+        },
+        onDetailsPlayStore = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInPlayStore)
+        },
+        onDetailsCopyPackage = { app -> context.copyPackageName(clipboard = clipboard, packageName = app.packageName) },
         onCardsVisibilityChanged = { cardsVisible = it },
         modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 16.dp),
+        contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
     )
 }
 
@@ -177,9 +169,12 @@ internal fun MoreAppsSectionContent(
     onDetailsClosed: (AppSummary) -> Unit,
     onFavoriteToggle: (AppSummary) -> Unit,
     detailsActionLauncher: AppActionLauncher,
+    onDetailsOpenApp: (AppSummary) -> Unit,
+    onDetailsPlayStore: (AppSummary) -> Unit,
+    onDetailsCopyPackage: (AppSummary) -> Unit,
     modifier: Modifier = Modifier,
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
-    contentPadding: PaddingValues = PaddingValues(0.dp),
+    contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
 ) {
     val apps = (state.apps as? Loadable.Ready)?.value.orEmpty()
     val summaries = remember(apps) { apps.associateBy { it.packageName } }
@@ -231,6 +226,9 @@ internal fun MoreAppsSectionContent(
                 isAppInstalled = state.selectedAppInstallInfo?.isInstalled,
                 installedVersionInfo = state.selectedAppInstallInfo?.versionInfo,
                 actionLauncher = detailsActionLauncher,
+                onOpenAppClick = { onDetailsOpenApp(app) },
+                onPlayStoreClick = { onDetailsPlayStore(app) },
+                onCopyPackageClick = { onDetailsCopyPackage(app) },
                 onFavoriteClick = { onFavoriteToggle(app) },
                 onRetryDetails = { onEvent(MoreAppsEvent.RetryAppDetails) },
             )

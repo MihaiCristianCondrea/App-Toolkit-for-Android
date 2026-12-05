@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -58,7 +58,7 @@ class ChangelogViewModelTest {
         ChangelogViewModel(
             getChangelogUseCase = GetChangelogUseCase(
                 repository = repository,
-                buildInfoRepository = BuildInfo,
+                buildInfo = buildInfo,
             ),
             telemetryRepository = telemetryRepository,
         )
@@ -177,12 +177,12 @@ class ChangelogViewModelTest {
         )
     }
 
-    private object BuildInfo : BuildInfoRepository {
-        override val appVersion: String = "2.0.0"
-        override val appVersionCode: Int = 20
-        override val packageName: String = "com.example.app"
-        override val isDebugBuild: Boolean = false
-    }
+    private val buildInfo = BuildInfo(
+        applicationId = "com.example.app",
+        versionName = "2.0.0",
+        versionCode = 20L,
+        isDebugBuild = false,
+    )
 
     private class FakeChangelogRepository(
         private val releases: List<ChangelogRelease> = emptyList(),

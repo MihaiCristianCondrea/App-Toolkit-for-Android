@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Ulat ng bug</string>
-    <string name="cache_cleared_success">Matagumpay na na-clear ang cache</string>
-    <string name="cache_management">Pamamahala ng cache</string>
-    <string name="clear_cache">I-clear ang cache</string>
+    <string name="storage_management">Storage</string>
+    <string name="storage_and_cache">Storage at cache</string>
     <string name="error_reporting">Pag-uulat ng error</string>
     <string name="summary_preference_settings_bug_report">Magpadala ng mga ulat ng bug at mga hiling na feature sa pahina ng mga isyu ng GitHub repository ng app</string>
-    <string name="summary_preference_settings_clear_cache">I-clear ang pansamantalang data ng application.</string>
+    <string name="summary_preference_settings_storage">Pamahalaan ang storage at cache ng app sa mga setting ng Android.</string>
     <string name="advanced">Advanced</string>
     <string name="developer_options">Mga opsyon ng developer</string>
     <string name="summary_preference_settings_developer_options">Subukan ang start page, layout ng navigation at mga animation</string>

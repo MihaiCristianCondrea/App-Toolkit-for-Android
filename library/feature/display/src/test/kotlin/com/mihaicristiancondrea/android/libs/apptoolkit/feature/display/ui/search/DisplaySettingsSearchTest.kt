@@ -22,11 +22,12 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -35,7 +36,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellL
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 class DisplaySettingsSearchTest {
 
@@ -43,12 +43,13 @@ class DisplaySettingsSearchTest {
     private data object Second : NavKey
     private data object Third : NavKey
 
-    private val startup = object : DisplaySettingsProvider {
-        override val supportsStartupPage: Boolean = true
-    }
+    private val startup = StartupDestinations(
+        destinations = listOf(StartupDestination(route = "first", label = 1), StartupDestination(route = "second", label = 2)),
+    )
+    private val singleStartup = StartupDestinations(destinations = listOf(StartupDestination(route = "first", label = 1)))
 
     private fun graph(tabs: Int): ShellGraph = shellGraph(appTitle = 0) {
-        val icon = ToolkitIcon.Vector(Icons.Outlined.Home)
+        val icon = IconSource.Vector(Icons.Outlined.Home)
         if (tabs >= 1) tab(First, 0, icon) {}
         if (tabs >= 2) tab(Second, 0, icon) {}
         if (tabs >= 3) tab(Third, 0, icon) {}
@@ -73,11 +74,13 @@ class DisplaySettingsSearchTest {
             context(tabs = 3, policy = ShellLayoutPolicy(railFrom = 0.dp)),
         )
         for (context in contexts) {
-            for (sdkInt in listOf(Build.VERSION_CODES.R, Build.VERSION_CODES.S)) {
-                val page = displayRows(context.capabilities, startup, sdkInt).map { it.title }
-                val search = displaySettingsSearch(startup, sdkInt).entries(context).map { it.title }
+            for (destinations in listOf(null, singleStartup, startup)) {
+                for (sdkInt in listOf(Build.VERSION_CODES.R, Build.VERSION_CODES.S)) {
+                    val page = displayRows(context.capabilities, destinations, sdkInt).map { it.title }
+                    val search = displaySettingsSearch(destinations, sdkInt).entries(context).map { it.title }
 
-                assertEquals(page, search, "${context.capabilities} on $sdkInt")
+                    assertEquals(page, search, "${context.capabilities} with $destinations on $sdkInt")
+                }
             }
         }
     }
@@ -89,7 +92,7 @@ class DisplaySettingsSearchTest {
                 entry(R.string.dark_theme),
                 entry(R.string.dynamic_colors, R.string.summary_preference_settings_dynamic_colors),
                 entry(R.string.bounce_buttons, R.string.summary_preference_settings_bounce_buttons),
-                entry(CoreUiR.string.startup_page, R.string.summary_preference_settings_startup_page),
+                entry(R.string.startup_page, R.string.summary_preference_settings_startup_page),
                 entry(R.string.show_labels_on_bottom_bar, R.string.summary_preference_settings_show_labels_on_bottom_bar),
                 entry(R.string.language, R.string.summary_preference_settings_language),
             ),
@@ -98,8 +101,8 @@ class DisplaySettingsSearchTest {
     }
 
     @Test
-    fun `a page with one tab offers neither the labels nor the startup page`() {
-        val titles = displaySettingsSearch(startup, Build.VERSION_CODES.S).entries(context(tabs = 1)).map { it.title }
+    fun `one tab and one destination offer neither the labels nor the startup page`() {
+        val titles = displaySettingsSearch(singleStartup, Build.VERSION_CODES.S).entries(context(tabs = 1)).map { it.title }
 
         assertEquals(listOf(R.string.dark_theme, R.string.dynamic_colors, R.string.bounce_buttons, R.string.language), titles)
     }

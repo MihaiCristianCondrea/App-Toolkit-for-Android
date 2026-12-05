@@ -25,19 +25,14 @@
     <string name="device_info">Informații despre dispozitiv</string>
     <string name="device_model">Model dispozitiv</string>
     <string name="google_play_services_version">Versiune servicii Google Play</string>
-    <string name="help_and_feedback">Ajutor și feedback</string>
     <string name="manufacturer">Producător</string>
     <string name="oss_license_title">Licențe open source</string>
     <string name="release">Lansare</string>
-    <string name="settings">Setări</string>
     <string name="settings_placeholder_description">Nicio setare selectată. Alege o opțiune pentru a vedea detalii aici.</string>
-    <string name="share">Distribuie</string>
     <string name="snack_copied_to_clipboard">Copiat în clipboard</string>
     <string name="snack_copy_failed">Nu s-a putut copia în clipboard</string>
     <string name="snack_device_info_copied">Informațiile dispozitivului au fost copiate în clipboard</string>
     <string name="snack_device_info_failed">Nu s-a putut încărca informațiile despre dispozitiv</string>
     <string name="summary_preference_settings_oss">Detalii despre licențele software-ului open source</string>
-    <string name="summary_share_message">Verifică această aplicație uimitoare pe care o folosesc. Are câteva funcții interesante. O poți descărca din Play Store la: %1$s</string>
-    <string name="updates">Actualizări</string>
     <string name="snack_seasonal_themes_unlocked">Temele sezoniere și opțiunile pentru dezvoltatori au fost deblocate</string>
 </resources>

@@ -7,7 +7,6 @@ on production runtime classpaths.
 
 ## Owns
 
-- `FakeAdsSettingsRepository`, in-memory settings for tests that render Toolkit UI.
 - `FakePreferencesDataStore`, an in-memory Preferences DataStore for testing the preference data
   sources each module keeps over the shared settings file. Set `readFailure` or `writeFailure` to
   make it fail like a disk error.

@@ -25,7 +25,8 @@ Collects device/report data and submits structured issues to a configured GitHub
 - `IssueReporterRepository` and its default implementation, `IssueReportRejectedException`, the
   device-info data-source contract, the GitHub remote source, the local device source, the request DTO,
   and its mapper.
-- The `GithubToken` Koin qualifier.
+- The `GithubToken` Koin qualifier, and `toToken` (in `data/extensions`), which decodes the host's
+  base64 token for it.
 - The sheet's localized strings, including the texts for each GitHub refusal and each report check.
 
 ## Does not own
@@ -215,6 +216,10 @@ It does not depend on UI models or UI helpers. Device capture remains on the inj
 and unavailable versions still produce a null name and version code -1.
 
 ## Public contracts
+
+The activity launcher and sensor listener live in `ui.adapters`. `ui.states` holds
+`IssueReporterPresence`. The app-scoped shake manager and the Compose suppression
+effect live in `ui.effects`.
 
 - The `single<IssueReporterSheet>` binding in the module's Koin module. A feature that offers a
   bug report resolves it with `getOrNull()` and hides the entry when it is absent.

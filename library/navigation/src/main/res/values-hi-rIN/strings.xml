@@ -18,6 +18,7 @@
     <string name="help_and_feedback">मदद और प्रतिक्रिया</string>
     <string name="settings">सेटिंग्स</string>
     <string name="share">साझा करें</string>
+    <string name="summary_share_message">इस शानदार ऐप को देखें जिसे मैं उपयोग कर रहा हूँ. इसमें कुछ बहुत ही शानदार फीचर्स हैं जो आपको रोचक लग सकते हैं। इसे Play Store से डाउनलोड करें: %1$s</string>
     <string name="updates">अपडेट्स</string>
     <string name="shell_navigate_back">वापस जाओ</string>
     <string name="shell_pane_separator">पैनल का आकार बदलें</string>

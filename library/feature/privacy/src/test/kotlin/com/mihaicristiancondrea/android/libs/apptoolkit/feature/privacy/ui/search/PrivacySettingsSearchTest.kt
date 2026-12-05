@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.sear
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.R
@@ -35,7 +35,7 @@ class PrivacySettingsSearchTest {
     private data object Home : NavKey
 
     private val graph = shellGraph(appTitle = 0) {
-        tab(key = Home, label = 0, icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Home)) {}
+        tab(key = Home, label = 0, icon = IconSource.Vector(imageVector = Icons.Outlined.Home)) {}
     }
 
     @Test

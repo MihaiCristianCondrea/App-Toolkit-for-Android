@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">選擇我們如何根據您的興趣個性化廣告</string>
     <string name="error_ads_settings_storage">儲存空間錯誤。</string>
     <string name="error_ads_consent_failed">無法載入同意資訊</string>
+    <string name="sponsored_ad_label_plain">贊助廣告</string>
 </resources>

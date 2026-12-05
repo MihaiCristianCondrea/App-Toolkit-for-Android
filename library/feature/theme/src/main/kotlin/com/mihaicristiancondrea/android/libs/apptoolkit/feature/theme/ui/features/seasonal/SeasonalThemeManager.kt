@@ -28,7 +28,7 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.ProvideTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 
 /**
@@ -148,12 +148,12 @@ class SeasonalThemeManager(
         return THIRD_PARTY_PREFIXES.any { prefix -> name.startsWith(prefix) }
     }
 
-    private companion object {
+    internal companion object {
         /** Marks the view this manager added, so it is added once per activity. */
-        const val OVERLAY_TAG: String =
+        internal const val OVERLAY_TAG: String =
             "com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.SeasonalOverlay"
 
-        val THIRD_PARTY_PREFIXES: List<String> = listOf(
+        private val THIRD_PARTY_PREFIXES: List<String> = listOf(
             "com.google.android.",
             "com.android.billingclient.",
             "com.google.firebase.",

@@ -23,7 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.AutoAwesome
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -34,13 +34,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.vi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.ShowcaseSurface
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.AnimatedExtendedFloatingActionButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.AnimatedFloatingActionButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.SmallFloatingActionButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.GroupedItemPosition
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
 
 @Composable
 fun FabShowcase(
@@ -54,7 +53,7 @@ fun FabShowcase(
         icon = Icons.Filled.AutoAwesome,
     )
     ShowcaseSection {
-        ShowcaseSurface(position = GroupedItemPosition.SINGLE) {
+        ShowcaseSurface {
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
@@ -64,13 +63,13 @@ fun FabShowcase(
                     onClick = {},
                     visible = true,
                     expanded = true,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Add),
+                    icon = IconSource.Vector(imageVector = Icons.Filled.Add),
                     text = { Text(text = stringResource(id = R.string.components_fab_extended)) },
                     ga4Event = onLogEvent("fab", "extended"),
                 )
                 AnimatedFloatingActionButton(
                     isVisible = true,
-                    icon = ToolkitIcon.Lottie(R.raw.toolkit_add_icon, tintable = true),
+                    icon = IconSource.Lottie(R.raw.toolkit_add_icon, tintable = true),
                     contentDescription = iconContentDescription,
                     onClick = {},
                     ga4Event = onLogEvent("fab", "animated"),
@@ -78,7 +77,7 @@ fun FabShowcase(
                 SmallFloatingActionButton(
                     isVisible = true,
                     isExtended = true,
-                    icon = ToolkitIcon.AnimatedVector(resId = DesignSystemR.drawable.anim_edit),
+                    icon = IconSource.AnimatedVector(resId = DesignSystemR.drawable.anim_edit),
                     contentDescription = iconContentDescription,
                     onClick = {},
                     onLogClick = {

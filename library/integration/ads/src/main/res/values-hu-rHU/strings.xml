@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Válaszd ki, hogyan személyre szabjuk a hirdetéseket az érdeklődési köreid alapján</string>
     <string name="error_ads_settings_storage">Tárhelyhiba.</string>
     <string name="error_ads_consent_failed">Nem sikerült betölteni a hozzájárulási információkat</string>
+    <string name="sponsored_ad_label_plain">Szponzorált hirdetés</string>
 </resources>

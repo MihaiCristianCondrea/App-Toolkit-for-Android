@@ -17,14 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants.ThemeModePreferenceValues
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.date.holidayOccurrenceKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.date.holidaySeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.holidayOccurrenceKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.holidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.SeasonalThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import java.time.LocalDate
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
@@ -32,7 +33,10 @@ import kotlinx.coroutines.flow.first
 
 /**
  * Coordinates holiday palette changes and restoration. An existing snapshot retains the
- * original appearance when switching between holiday themes.
+ * original appearance when switching between holiday themes. Every read and write that does not
+ * go through [state] translates storage failures to
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException]
+ * with `storageCall`.
  */
 class DefaultSeasonalThemeRepository(
     private val seasonal: SeasonalThemePreferencesDataSource,
@@ -46,13 +50,15 @@ class DefaultSeasonalThemeRepository(
         SeasonalThemeState(unlocked = unlocked, holidayThemeInUse = snapshot?.season, weatherEffect = weatherEffect)
     }
 
-    override suspend fun setWeatherEffect(effect: WeatherEffect) = seasonal.saveWeatherEffect(effect)
+    override suspend fun setWeatherEffect(effect: WeatherEffect): Unit = storageCall {
+        seasonal.saveWeatherEffect(effect)
+    }
 
-    override suspend fun unlockSeasonalThemes(): Boolean = seasonal.unlockSeasonalThemes()
+    override suspend fun unlockSeasonalThemes(): Boolean = storageCall { seasonal.unlockSeasonalThemes() }
 
     override suspend fun pendingHolidayGreeting(today: LocalDate): HolidaySeason? {
         val season = today.holidaySeason ?: return null
-        val answered = seasonal.lastHolidayGreeting.first()
+        val answered = storageCall { seasonal.lastHolidayGreeting.first() }
         return season.takeIf { answered != today.holidayOccurrenceKey(season) }
     }
 
@@ -60,16 +66,16 @@ class DefaultSeasonalThemeRepository(
         season: HolidaySeason,
         today: LocalDate,
         useHolidayTheme: Boolean,
-    ) {
+    ): Unit = storageCall {
         if (useHolidayTheme) applyHolidayTheme(season)
         seasonal.saveLastHolidayGreeting(today.holidayOccurrenceKey(season))
     }
 
-    override suspend fun restoreThemeAfterHoliday(today: LocalDate) {
+    override suspend fun restoreThemeAfterHoliday(today: LocalDate): Unit = storageCall {
         seasonal.updateHolidayTheme { current ->
             val snapshot = current.snapshot ?: return@updateHolidayTheme current
             if (today.holidaySeason == snapshot.season) return@updateHolidayTheme current
-            val restoredMode = if (snapshot.previousThemeMode != null && current.themeMode == DataStoreNamesConstants.THEME_MODE_DARK) snapshot.previousThemeMode else current.themeMode
+            val restoredMode = if (snapshot.previousThemeMode != null && current.themeMode == ThemeModePreferenceValues.DARK) snapshot.previousThemeMode else current.themeMode
             if (!current.dynamicColors && current.paletteId == snapshot.season.paletteId) {
                 current.copy(
                     paletteId = snapshot.previousPaletteId,
@@ -86,7 +92,7 @@ class DefaultSeasonalThemeRepository(
     private suspend fun applyHolidayTheme(season: HolidaySeason) {
         seasonal.updateHolidayTheme { current ->
             if (!current.dynamicColors && current.paletteId == season.paletteId &&
-                (season != HolidaySeason.HALLOWEEN || current.themeMode == DataStoreNamesConstants.THEME_MODE_DARK)
+                (season != HolidaySeason.HALLOWEEN || current.themeMode == ThemeModePreferenceValues.DARK)
             ) return@updateHolidayTheme current
             val snapshot = current.snapshot?.copy(
                 season = season,
@@ -101,7 +107,7 @@ class DefaultSeasonalThemeRepository(
             current.copy(
                 paletteId = season.paletteId,
                 dynamicColors = false,
-                themeMode = if (season == HolidaySeason.HALLOWEEN) DataStoreNamesConstants.THEME_MODE_DARK else current.themeMode,
+                themeMode = if (season == HolidaySeason.HALLOWEEN) ThemeModePreferenceValues.DARK else current.themeMode,
                 snapshot = snapshot,
             )
         }

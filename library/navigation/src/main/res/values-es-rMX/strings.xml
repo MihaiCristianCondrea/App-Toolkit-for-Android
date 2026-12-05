@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Ayuda &amp; comentarios</string>
     <string name="settings">Configuración</string>
     <string name="share">Compartir</string>
+    <string name="summary_share_message">Mira esta increíble aplicación que estoy usando. Tiene algunas funciones geniales que podrían interesarte. Puedes descargarla desde Play Store en: %1$s</string>
     <string name="updates">Actualizaciones</string>
     <string name="shell_navigate_back">Regresar</string>
     <string name="shell_pane_separator">Cambiar el tamaño de los paneles</string>

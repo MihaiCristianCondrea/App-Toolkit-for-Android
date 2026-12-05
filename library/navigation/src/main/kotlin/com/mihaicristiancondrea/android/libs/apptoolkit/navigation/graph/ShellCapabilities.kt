@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.isSpecified
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutPolicy
 
 /**
@@ -112,9 +112,4 @@ data class ShellCapabilities(
             hideSingleTabBottomBar = policy.hideSingleTabBottomBar,
         )
     }
-}
-
-/** The capabilities of the app `ShellHost` is drawing. */
-val LocalShellCapabilities = staticCompositionLocalOf<ShellCapabilities> {
-    error("ShellCapabilities is only available inside ShellHost.")
 }

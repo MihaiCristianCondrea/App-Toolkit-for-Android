@@ -29,4 +29,8 @@
     <string name="weather_effect_off">بند</string>
     <string name="weather_effect_rain">بارش</string>
     <string name="weather_effect_info">خودکار پر کرسمس پیلیٹ کے استعمال کے دوران برف گرتی ہے۔ برف اور بارش کسی بھی پیلیٹ کے ساتھ ہوتی ہیں۔</string>
+    <string name="color_palette">رنگ پیلیٹ</string>
+    <string name="screen_and_display_settings">۔ﺕﺎﺒﯿﺗﺮﺗ ﯽﮐ ﮯﻠﭙﺳﮈ ﺭﻭﺍ ﻦﯾﺮﮑﺳﺍ</string>
+    <string name="summary_dark_theme">ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﻮﮐ ﻢﯿﮭﺗ ﯽﺤﯿﺟﺮﺗ ﮯﻨﭘﺍ ﺭﻭﺍ ﮟﯿﺋﺎﺟ ﺮﭘ ﺮﺠﯿﻨﯿﻣ ﻢﭩﺴﺳ ﮯﮐ Android ﮯﻨﭘﺍ ﻑﺮﺻ ،</string>
+    <string name="theme_mode">تھیم موڈ</string>
 </resources>

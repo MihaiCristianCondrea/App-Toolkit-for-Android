@@ -36,13 +36,14 @@ to the target. Standalone Android apps can use the same layout with the AndroidX
   [XViewModel.kt](../templates/ui/XViewModel.kt.txt), [XUiState.kt](../templates/ui/XUiState.kt.txt),
   [XEvent.kt](../templates/ui/XEvent.kt.txt),
   [XOperationNames.kt](../templates/ui/XOperationNames.kt.txt),
-  [XConstants.kt](../templates/ui/XConstants.kt.txt), [XAnalytics.kt](../templates/ui/XAnalytics.kt.txt),
+  [XConstants.kt](../templates/ui/XConstants.kt.txt) for a shared value or stable key,
+  [XAnalytics.kt](../templates/ui/XAnalytics.kt.txt),
   [XNavigation.kt](../templates/ui/XNavigation.kt.txt),
   [XSettingsSearchProvider.kt](../templates/ui/XSettingsSearchProvider.kt.txt),
   [XItem.kt](../templates/ui/XItem.kt.txt), [XUiMappers.kt](../templates/ui/XUiMappers.kt.txt),
   [XView.kt](../templates/ui/XView.kt.txt), [XViewPreview.kt](../templates/ui/XViewPreview.kt.txt).
 - **Tests.** [XViewModelTest.kt](../templates/testing/XViewModelTest.kt.txt),
-  [XRepositoryTest.kt](../templates/testing/XRepositoryTest.kt.txt).
+  [DefaultXRepositoryTest.kt](../templates/testing/DefaultXRepositoryTest.kt.txt).
 
 The full catalog uses a Ktor client configured for JSON, Kotlin serialization, Compose, Koin,
 and the Toolkit UI, navigation and network APIs. The host loads `xModule`, binds the client and

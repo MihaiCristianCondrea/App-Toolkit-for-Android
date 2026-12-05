@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Hindi kailanman awtomatikong mag-o-on</string>
     <string name="will_turn_on_automatically_by_system">Awtomatikong mag-o-on sa pamamagitan ng system</string>
     <string name="display">Display</string>
+    <string name="dialog_info_language">I-personalize ang iyong karanasan gamit ang iyong gustong wika. Anumang pagbabago sa wika na gagawin mo ay agad na magkakabisa, na tinitiyak ang isang tuluy-tuloy na karanasan sa iyong napiling wika</string>
+    <string name="dialog_info_startup">Kino-configure ang paunang screen na ipinapakita sa mga user sa paglunsad ng application. Nakakaimpluwensya ang setting na ito sa unang interaksyon ng user sa app at maaaring iakma sa mga partikular na segment ng user o layunin ng produkto.</string>
+    <string name="dialog_language_subtitle">Piliin ang iyong gustong wika</string>
+    <string name="dialog_startup_subtitle">Piliin ang iyong gustong startup page</string>
+    <string name="select_language_title">Pumili ng wika</string>
+    <string name="startup_page">Startup page</string>
 </resources>

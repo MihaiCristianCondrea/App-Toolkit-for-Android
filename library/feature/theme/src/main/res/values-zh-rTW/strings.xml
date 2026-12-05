@@ -29,4 +29,8 @@
     <string name="weather_effect_off">關閉</string>
     <string name="weather_effect_rain">下雨</string>
     <string name="weather_effect_info">「自動」會在使用聖誕色盤時讓雪花飄落。雪和雨可搭配任何色盤。</string>
+    <string name="color_palette">色彩調色盤</string>
+    <string name="screen_and_display_settings">屏幕和顯示設置。</string>
+    <string name="summary_dark_theme">深色主題利用深厚的背景來顯著延長電池壽命。要激活它，只需導航到您的Android系統管理器，然後在</string>
+    <string name="theme_mode">主題模式</string>
 </resources>

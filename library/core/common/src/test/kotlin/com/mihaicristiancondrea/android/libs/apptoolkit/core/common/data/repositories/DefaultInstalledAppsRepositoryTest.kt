@@ -21,8 +21,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.getVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.isAppInstalled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAppInstalled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import io.mockk.every
 import io.mockk.mockk
@@ -91,7 +91,7 @@ class DefaultInstalledAppsRepositoryTest {
 
     @Test
     fun batchLookupFiltersBlankAndMissingPackages() = runTest {
-        val extensions = "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.PackageManagerExtensionsKt"
+        val extensions = "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.PackageManagerExtensionsKt"
         mockkStatic(extensions)
         try {
             every { context.isAppInstalled("example.installed") } returns true
@@ -109,7 +109,7 @@ class DefaultInstalledAppsRepositoryTest {
 
     @Test
     fun installInfoKeepsTheSharedVersionMetadata() = runTest {
-        val extensions = "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.PackageManagerExtensionsKt"
+        val extensions = "com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.PackageManagerExtensionsKt"
         mockkStatic(extensions)
         try {
             val version = AppVersionMetadata(versionName = "1.2", versionCode = 12)

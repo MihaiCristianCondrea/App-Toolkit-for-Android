@@ -21,7 +21,7 @@ import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.settingsSearchProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
 
@@ -29,11 +29,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplayS
  * The display settings rows the settings search finds: exactly the rows the page shows in this
  * app, from the same `displayRows`.
  *
- * @param startup The host's startup page support, or null when it binds none.
+ * @param startup The places the host can open on, or null when it binds none.
  * @param sdkInt The Android version the rows are for, the device's by default.
  */
 internal fun displaySettingsSearch(
-    startup: DisplaySettingsProvider?,
+    startup: StartupDestinations?,
     sdkInt: Int = Build.VERSION.SDK_INT,
 ): SettingsSearchProvider = settingsSearchProvider(section = R.string.display, destination = DisplaySettingsScreen) {
     displayRows(capabilities = capabilities, startup = startup, sdkInt = sdkInt).forEach { row ->
