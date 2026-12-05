@@ -12,7 +12,6 @@ Capability-specific sources live with their owning features or integrations.
   preferences, retaining the existing reset-to-default behavior.
 - The theme, seasonal-theme and display sources, which several modules read.
 - Theme, display and seasonal-theme repository implementations and bindings.
-- `startupValueFlow`, which maps the stored startup route through a caller-supplied function.
 - Storage error translation through `storageCall` and `toStorageException`.
 - The `DataStore<Preferences>` Koin binding, qualified by `DataStoreQualifiers.SETTINGS`, consumed by feature-owned sources.
 
@@ -63,8 +62,8 @@ instance from the graph using `get(qualifier = named(DataStoreQualifiers.SETTING
 - `commonDataStore` and `dataStoreModule`.
 - Shared preference-source interfaces, and theme, seasonal-theme and display repositories.
 - The graph's `DataStore<Preferences>` binding for sources owned by other modules.
-- `startupValueFlow` maps stored startup identifiers through a caller-supplied function. The caller
-  retains ownership of navigation keys and unknown identifiers.
+- `DisplayPreferencesRepository.startupPage(default)` returns the stored startup route. The host
+  maps it to a navigation key and owns unknown routes.
 
 ## Current risks
 
@@ -77,8 +76,7 @@ Never create another DataStore instance pointing to that file.
 `named(DataStoreQualifiers.SETTINGS)` and keep a source over it
 for your own keys, or use the owning module's repository: `ThemePreferencesRepository`,
 `DisplayPreferencesRepository`, `AdsSettingsRepository`, `OnboardingRepository`. The ads source
-owns its collector, and its Koin binding closes it when the graph closes. `startupValueFlow` is an
-extension of `DisplayPreferencesRepository` in `core.datastore.utils.extensions`.
+owns its collector, and its Koin binding closes it when the graph closes.
 
 `AdsSettingsRepository` and `OnboardingRepository` contracts now live in
 `core.common.data.repositories`. Their implementations remain in the owning integration or feature.

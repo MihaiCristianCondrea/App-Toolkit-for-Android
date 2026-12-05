@@ -15,14 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-plugins {
-    id("com.mihaicristiancondrea.android.apptoolkit.sample-module")
-}
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
-android {
-    namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.feature.display"
-}
+import androidx.annotation.StringRes
+import androidx.compose.runtime.Immutable
 
-dependencies {
-    api(project(":library:feature:display"))
-}
+/**
+ * One place the app can open on.
+ *
+ * @param route The value the startup page setting stores, and the host reads back to pick its
+ * first screen.
+ * @param label The name the startup page dialog shows for it.
+ */
+@Immutable
+data class StartupDestination(
+    val route: String,
+    @param:StringRes val label: Int,
+)

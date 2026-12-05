@@ -15,10 +15,10 @@ it means something in the app. The shell's own variations are developer options,
 - `DisplaySettingsScreenContent`, the stateless list with its loading and failure states.
 - `DisplayRow`, `DisplayCategory` and `displayRows(capabilities, startup, sdkInt)`: which rows the
   page shows in this app, and under which heading.
-- `DisplaySettingsProvider`, the contract a host implements to offer a startup page dialog, and say
-  how many places it offers (`startupPageChoices`).
-- The language and startup selection dialogs, `SelectLanguageAlertDialog` and
-  `SelectStartupScreenAlertDialog`, with `DialogContentSizing` (`ui/models`) and
+- `StartupDestinations` and `StartupDestination` (`ui/models`), the typed list a host binds to say
+  where the app can open: each route with its label.
+- The language and startup selection dialogs, `SelectLanguageAlertDialog` and the internal
+  `SelectStartupScreenAlertDialog`, which renders the host's destinations, with `DialogContentSizing` (`ui/models`) and
   `Modifier.dialogContentHeight` (`ui/extensions`), which size the startup dialog's list.
 - Its rows in the settings search, `displaySettingsSearch(startup, sdkInt)`, a
   `settingsSearchProvider` bound as `display` that lists exactly `displayRows`. And
@@ -38,7 +38,8 @@ it means something in the app. The shell's own variations are developer options,
   offered by [`:library:feature:developer`](../developer/README.md).
 - The theme page the dark theme row opens, owned by [`:library:feature:theme`](../theme/README.md)
   and reached through `ThemeSettingsScreen`.
-- Which startup pages exist, owned by the host's `DisplaySettingsProvider`.
+- Which startup pages exist, bound by the host as `StartupDestinations`, and how a stored route maps
+  to its first screen.
 
 ## Depends on
 
@@ -50,7 +51,7 @@ it means something in the app. The shell's own variations are developer options,
 
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `displaySettingsScreen()` and
   includes `displaySettingsModule`.
-- `:sample:feature:display`, which provides the sample's `DisplaySettingsProvider`.
+- `:sample:app`, which binds the sample's `StartupDestinations`.
 
 ## Rows
 
@@ -59,7 +60,7 @@ it means something in the app. The shell's own variations are developer options,
 | Appearance | Dark theme, opening the theme page | always |
 | | Dynamic colors | Android 12 or later |
 | App behavior | Bounce buttons | always |
-| Navigation | Startup page | the host supports one and offers more than one choice; without `startupPageChoices`, when the app has more than one tab |
+| Navigation | Startup page | the host binds `StartupDestinations` with more than one destination |
 | | Show labels on bottom bar | the app shows more than one tab in a bottom bar on some window (`hasMultipleTabs && usesBottomNavigation`) |
 | Language | Language | always |
 
@@ -72,7 +73,7 @@ Language only.
 flowchart TD
     Host[ShellHost: graph + ShellLayoutPolicy] --> Caps[LocalShellCapabilities]
     Caps --> Rows[displayRows]
-    Provider[DisplaySettingsProvider] --> Rows
+    Destinations[StartupDestinations] --> Rows
     Rows --> Content[DisplaySettingsScreenContent]
     Rows --> Search[displaySettingsSearch]
     Page[displaySettingsScreen: DisplaySettingsScreen] --> Screen[DisplaySettingsScreen]
@@ -82,7 +83,8 @@ flowchart TD
     VM --> Theme[ThemePreferencesRepository]
     Content -->|preference changed| VM
     Screen -->|dark theme row| ThemeRoute[navigate ThemeSettingsScreen]
-    Screen -->|startup page row| Dialog[DisplaySettingsProvider.StartupPageDialog]
+    Destinations --> Dialog
+    Screen -->|startup page row| Dialog[SelectStartupScreenAlertDialog]
     Screen -->|language row| Language[system language settings or SelectLanguageAlertDialog]
     VM -->|failed write| Messages[MessageHost snackbar]
 ```
@@ -94,7 +96,7 @@ flowchart TD
   force or compare the shell's own variations (app bar style, navigation bar style, tint, content
   width, hiding the bars on scroll, transitions, back swipe) are developer options.
 - **One list for the page and its search.** `displayRows` decides the rows from
-  `ShellCapabilities`, the host's `DisplaySettingsProvider` and the Android version. The page draws
+  `ShellCapabilities`, the host's `StartupDestinations` and the Android version. The page draws
   them and `displaySettingsSearch` lists them, so a row can never show without being searchable, or
   be found without showing. Each `DisplayRow` carries its heading, title and searched summary.
 - **Rows follow the app as declared.** Capabilities come from the graph and the layout policy, not
@@ -106,22 +108,22 @@ flowchart TD
   read is `Loadable.Failed` with Retry; a failed write keeps the preferences on screen and shows an
   error message. Every write is its own `launchReport`, so one never cancels another.
 - **The screen owns platform calls and tap events.** Opening the theme page, the system language
-  settings, the host's startup page dialog and the language dialog, and the GA4 events for each,
+  settings, the startup page dialog and the language dialog, and the GA4 events for each,
   stay in `DisplaySettingsScreen`. `DisplaySettingsScreenContent` takes the rows as a value, so it
   renders in a preview.
-- **The host chooses the startup page.** `DisplaySettingsProvider.StartupPageDialog` returns a
-  confirmed route, and the ViewModel stores it.
+- **The host lists the startup pages; the Toolkit renders them.** The host binds one
+  `StartupDestinations`, so the rows, the search and the dialog read the same routes and labels.
+  The dialog returns the confirmed route, and the ViewModel stores it through
+  `DisplayPreferencesRepository`. The host owns no composable for it.
 
 ## Public contracts
 
 - `DisplaySettingsScreen()`, `displaySettingsScreen()`, `DisplaySettingsViewModel`,
-  `DisplaySettingsUiState`, `DisplaySettings`, `DisplaySettingsEvent`, `DisplaySettingsProvider`
-  (`supportsStartupPage`, `startupPageChoices`, `StartupPageDialog`), `SelectLanguageAlertDialog`,
-  `SelectStartupScreenAlertDialog` and `displaySettingsModule`. `DisplaySettingsScreenContent`,
-  `DisplayRow`, `DisplayCategory`, `displayRows` and `displaySettingsSearch` are internal.
+  `DisplaySettingsUiState`, `DisplaySettings`, `DisplaySettingsEvent`, `StartupDestinations`, `StartupDestination`,
+  `SelectLanguageAlertDialog` and `displaySettingsModule`. `DisplaySettingsScreenContent`,
+  `SelectStartupScreenAlertDialog`, `DisplayRow`, `DisplayCategory`, `displayRows` and
+  `displaySettingsSearch` are internal.
 
 ## Current risks
 
-- Hosts must keep the startup page dialog's contract and account for a stored route that is no
-  longer available.
-- A host that does not set `startupPageChoices` gets the tab count as an estimate of its choices.
+- Hosts must map a stored route that is no longer among their destinations to a default screen.

@@ -132,6 +132,10 @@
   that imports one of these SDKs itself declares it.
 - `:library:feature:faq` no longer exports `:library:core:datastore`. `:library:feature:faq` and
   `:library:feature:support` now export `:library:integration:ads`.
+- The startup page is configured with one typed `StartupDestinations` binding (`feature.display.ui.models`)
+  that pairs each route with its label. The display page, its search entry and the startup dialog
+  read the same list, and the Toolkit draws the dialog. The startup page row shows when the host
+  binds more than one destination; it no longer falls back to the tab count.
 
 ### Removed
 
@@ -147,6 +151,9 @@
   `GROUPED_GRID_AD_INDEX` and `GROUPED_GRID_AD_ROW_KEY`.
 - The `sponsored_ad_label` string; ads use `sponsored_ad_label_plain` from
   `:library:integration:ads`.
+- `DisplaySettingsProvider`, `AppToolkitDiConstants.STARTUP_ENTRIES` and `STARTUP_VALUES`. Bind
+  `StartupDestinations` instead. `SelectStartupScreenAlertDialog` and its content are internal.
+- `DisplayPreferencesRepository.startupValueFlow`. Read `startupPage(default)` and map the route.
 
 ---
 

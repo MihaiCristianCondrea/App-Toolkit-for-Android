@@ -50,7 +50,7 @@ import org.koin.core.module.Module
  *         buildList {
  *             addAll(appToolkitModules(hostBuildConfig, ::AppStartupProvider))
  *             // Everything below overrides the toolkit defaults above.
- *             add(hostSettingsProvidersModule)  // your DisplaySettingsProvider, etc.
+ *             add(hostSettingsProvidersModule)  // your SettingsProvider, etc.
  *             add(appModule)
  *         }
  *     )

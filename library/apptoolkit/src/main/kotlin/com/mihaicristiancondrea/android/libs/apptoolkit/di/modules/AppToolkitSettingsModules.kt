@@ -28,10 +28,11 @@ import org.koin.core.module.Module
 /**
  * Settings-related modules owned by the library.
  *
- * Host apps provide `SettingsProvider`, `DisplaySettingsProvider`, and `PrivacySettingsProvider`
- * implementations in modules loaded with these reusable toolkit bindings. The About device report
- * has a default binding, and a host may replace `AboutDeviceInfoDataSource` the same way. Some are resolved from composables rather than constructors, so
- * constructor-only Koin verification cannot discover every requirement.
+ * Host apps provide `SettingsProvider` and `PrivacySettingsProvider` implementations, and the
+ * `StartupDestinations` their startup page offers, in modules loaded with these reusable toolkit
+ * bindings. The About device report has a default binding, and a host may replace
+ * `AboutDeviceInfoDataSource` the same way. Some are resolved from composables rather than
+ * constructors, so constructor-only Koin verification cannot discover every requirement.
  */
 fun appToolkitSettingsModules(): List<Module> = listOf(
     settingsModule,

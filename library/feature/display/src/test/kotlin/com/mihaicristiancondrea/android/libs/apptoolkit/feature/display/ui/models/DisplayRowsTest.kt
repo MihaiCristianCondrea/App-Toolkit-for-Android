@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
 import android.os.Build
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
 import org.junit.jupiter.api.Test
@@ -44,15 +43,14 @@ class DisplayRowsTest {
         hasContentWidthLimit = false,
     )
 
-    private fun startup(supports: Boolean = true, choices: Int? = null) = object : DisplaySettingsProvider {
-        override val supportsStartupPage: Boolean = supports
-        override val startupPageChoices: Int? = choices
-    }
+    private fun startup(choices: Int) = StartupDestinations(
+        destinations = List(choices) { index -> StartupDestination(route = "route_$index", label = index) },
+    )
 
     private fun rows(
         tabs: Int,
         bottomBar: Boolean = true,
-        startup: DisplaySettingsProvider? = startup(choices = 2),
+        startup: StartupDestinations? = startup(choices = 2),
         sdkInt: Int = Build.VERSION_CODES.S,
     ) = displayRows(capabilities(tabs, bottomBar), startup, sdkInt)
 
@@ -62,8 +60,8 @@ class DisplayRowsTest {
     }
 
     @Test
-    fun `app B, one tab, has no navigation labels and keeps the tab fallback for the startup page`() {
-        val rows = rows(tabs = 1, startup = startup(choices = null))
+    fun `app B, one tab and one destination, has neither navigation labels nor a startup page`() {
+        val rows = rows(tabs = 1, startup = startup(choices = 1))
 
         assertFalse(DisplayRow.NavigationLabels in rows)
         assertFalse(DisplayRow.StartupPage in rows)
@@ -71,7 +69,7 @@ class DisplayRowsTest {
 
     @Test
     fun `app C, no tabs, has no navigation heading at all`() {
-        val rows = rows(tabs = 0, startup = startup(choices = null))
+        val rows = rows(tabs = 0, startup = startup(choices = 1))
 
         assertEquals(
             listOf(DisplayRow.DarkTheme, DisplayRow.DynamicColors, DisplayRow.BounceButtons, DisplayRow.Language),
@@ -92,21 +90,15 @@ class DisplayRowsTest {
     }
 
     @Test
-    fun `the startup page follows the host's own count of choices`() {
+    fun `the startup page follows the host's destinations, not its tabs`() {
         assertTrue(DisplayRow.StartupPage in rows(tabs = 1, startup = startup(choices = 3)))
         assertFalse(DisplayRow.StartupPage in rows(tabs = 3, startup = startup(choices = 1)))
-    }
-
-    @Test
-    fun `without a count, the startup page shows when there is more than one tab`() {
-        assertTrue(DisplayRow.StartupPage in rows(tabs = 2, startup = startup(choices = null)))
-        assertFalse(DisplayRow.StartupPage in rows(tabs = 1, startup = startup(choices = null)))
+        assertFalse(DisplayRow.StartupPage in rows(tabs = 3, startup = startup(choices = 0)))
     }
 
     @Test
     fun `app H, a host without a startup page, never shows the row`() {
         assertFalse(DisplayRow.StartupPage in rows(tabs = 3, startup = null))
-        assertFalse(DisplayRow.StartupPage in rows(tabs = 3, startup = startup(supports = false, choices = 3)))
     }
 
     @Test

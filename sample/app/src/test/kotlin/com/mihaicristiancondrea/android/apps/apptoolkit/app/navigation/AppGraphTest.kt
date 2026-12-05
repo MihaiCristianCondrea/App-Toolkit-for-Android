@@ -31,7 +31,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.adva
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.utils.extensions.startupValueFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -95,7 +94,7 @@ class AppGraphTest {
         suspend fun startFor(stored: String): Any {
             val dataStore = mockk<DisplayPreferencesRepository>()
             every { dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID) } returns flowOf(stored)
-            return dataStore.startupValueFlow(ToolkitTilesScreen.ROUTE_ID, ::startKeyFor).first()
+            return startKeyFor(dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID).first())
         }
 
         assertEquals(ToolkitTilesScreen, startFor(LEGACY_APPS_ROUTE_ID))

@@ -26,7 +26,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
@@ -42,9 +43,10 @@ class DisplaySettingsSearchTest {
     private data object Second : NavKey
     private data object Third : NavKey
 
-    private val startup = object : DisplaySettingsProvider {
-        override val supportsStartupPage: Boolean = true
-    }
+    private val startup = StartupDestinations(
+        destinations = listOf(StartupDestination(route = "first", label = 1), StartupDestination(route = "second", label = 2)),
+    )
+    private val singleStartup = StartupDestinations(destinations = listOf(StartupDestination(route = "first", label = 1)))
 
     private fun graph(tabs: Int): ShellGraph = shellGraph(appTitle = 0) {
         val icon = IconSource.Vector(Icons.Outlined.Home)
@@ -72,11 +74,13 @@ class DisplaySettingsSearchTest {
             context(tabs = 3, policy = ShellLayoutPolicy(railFrom = 0.dp)),
         )
         for (context in contexts) {
-            for (sdkInt in listOf(Build.VERSION_CODES.R, Build.VERSION_CODES.S)) {
-                val page = displayRows(context.capabilities, startup, sdkInt).map { it.title }
-                val search = displaySettingsSearch(startup, sdkInt).entries(context).map { it.title }
+            for (destinations in listOf(null, singleStartup, startup)) {
+                for (sdkInt in listOf(Build.VERSION_CODES.R, Build.VERSION_CODES.S)) {
+                    val page = displayRows(context.capabilities, destinations, sdkInt).map { it.title }
+                    val search = displaySettingsSearch(destinations, sdkInt).entries(context).map { it.title }
 
-                assertEquals(page, search, "${context.capabilities} on $sdkInt")
+                    assertEquals(page, search, "${context.capabilities} with $destinations on $sdkInt")
+                }
             }
         }
     }
@@ -97,8 +101,8 @@ class DisplaySettingsSearchTest {
     }
 
     @Test
-    fun `a page with one tab offers neither the labels nor the startup page`() {
-        val titles = displaySettingsSearch(startup, Build.VERSION_CODES.S).entries(context(tabs = 1)).map { it.title }
+    fun `one tab and one destination offer neither the labels nor the startup page`() {
+        val titles = displaySettingsSearch(singleStartup, Build.VERSION_CODES.S).entries(context(tabs = 1)).map { it.title }
 
         assertEquals(listOf(R.string.dark_theme, R.string.dynamic_colors, R.string.bounce_buttons, R.string.language), titles)
     }

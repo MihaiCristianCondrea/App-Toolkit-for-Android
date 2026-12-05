@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.tran
 
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -29,28 +29,22 @@ import kotlinx.collections.immutable.toImmutableList
  * from the window it is drawn in now or the developer options:
  *
  * - dynamic colours from Android 12;
- * - the startup page where the host offers one and has more than one place to start, counting its
- *   tabs while it does not say how many choices it offers;
+ * - the startup page where the host binds more than one [StartupDestinations] entry;
  * - the navigation labels where the app shows more than one tab in a bottom bar on some window,
  *   since the bar always labels the selected tab.
  *
- * @param startup The host's startup page support, or null when it binds none.
+ * @param startup The places the host can open on, or null when it binds none.
  * @param sdkInt The Android version the rows are for, the device's by default.
  */
 internal fun displayRows(
     capabilities: ShellCapabilities,
-    startup: DisplaySettingsProvider?,
+    startup: StartupDestinations?,
     sdkInt: Int = Build.VERSION.SDK_INT,
 ): ImmutableList<DisplayRow> = DisplayRow.entries.filter { row ->
     when (row) {
         DisplayRow.DarkTheme, DisplayRow.BounceButtons, DisplayRow.Language -> true
         DisplayRow.DynamicColors -> sdkInt >= Build.VERSION_CODES.S
-        DisplayRow.StartupPage -> (startup != null) && offersStartupChoice(startup = startup, capabilities = capabilities)
+        DisplayRow.StartupPage -> (startup?.destinations?.size ?: 0) > 1
         DisplayRow.NavigationLabels -> capabilities.hasMultipleTabs && capabilities.usesBottomNavigation
     }
 }.toImmutableList()
-
-private fun offersStartupChoice(
-    startup: DisplaySettingsProvider,
-    capabilities: ShellCapabilities,
-): Boolean = startup.supportsStartupPage && (startup.startupPageChoices?.let { it > 1 } ?: capabilities.hasMultipleTabs)

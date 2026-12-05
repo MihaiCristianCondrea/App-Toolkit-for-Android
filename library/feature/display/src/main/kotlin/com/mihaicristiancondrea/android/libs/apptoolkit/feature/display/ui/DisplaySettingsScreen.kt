@@ -46,10 +46,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contr
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.openLanguageSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.states.DisplaySettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectLanguageAlertDialog
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectStartupScreenAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.lists.DisplaySettingsList
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
@@ -63,12 +64,13 @@ import org.koin.compose.viewmodel.koinViewModel
  * as a page of `ShellHost`, whose capabilities decide which rows mean something in this app; the
  * settings search lists the same rows. The shell's own variations are developer options.
  *
- * Owns [DisplaySettingsViewModel], tracking, messages, the host's startup page dialog, the
- * language dialog and the system language settings, and logs each of their GA4 events.
+ * Owns [DisplaySettingsViewModel], tracking, messages, the startup page dialog over the host's
+ * [StartupDestinations], the language dialog and the system language settings, and logs each of
+ * their GA4 events.
  */
 @Composable
 fun DisplaySettingsScreen() {
-    val provider: DisplaySettingsProvider? = getKoin().getOrNull()
+    val startup: StartupDestinations? = getKoin().getOrNull()
     val navigator = LocalShellNavigator.current
     val telemetry = LocalTelemetry.current
     val viewModel: DisplaySettingsViewModel = koinViewModel()
@@ -80,8 +82,8 @@ fun DisplaySettingsScreen() {
     var showStartupDialog: Boolean by rememberSaveable { mutableStateOf(value = false) }
 
     val capabilities = LocalShellCapabilities.current
-    val rows: ImmutableList<DisplayRow> = remember(capabilities, provider) {
-        displayRows(capabilities = capabilities, startup = provider)
+    val rows: ImmutableList<DisplayRow> = remember(capabilities, startup) {
+        displayRows(capabilities = capabilities, startup = startup)
     }
 
     ScreenHost(screen = DISPLAY_SETTINGS_SCREEN, status = state.settings, viewModel = viewModel) {
@@ -126,8 +128,9 @@ fun DisplaySettingsScreen() {
         )
     }
 
-    if (showStartupDialog && (settings != null) && (provider != null)) {
-        provider.StartupPageDialog(
+    if (showStartupDialog && (settings != null) && (startup != null)) {
+        SelectStartupScreenAlertDialog(
+            destinations = startup.destinations,
             currentRoute = settings.startupRoute,
             onDismiss = { showStartupDialog = false },
         ) { selectedDestination: String ->
