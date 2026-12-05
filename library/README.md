@@ -72,6 +72,8 @@ splash assets, and backup/data-extraction rules.
 
 `ManifestContractTest` in `:library:apptoolkit` keeps application attributes out of every other
 library module, pins the toolkit defaults/resources, and verifies component export declarations.
+`SampleManifestContractTest` in `:sample:app` checks the sample host's side: its locale config link,
+identity overrides and launcher entry points.
 
 ### What a host declares
 

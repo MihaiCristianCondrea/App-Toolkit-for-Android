@@ -30,4 +30,6 @@ dependencies {
     testImplementation(libs.androidx.glance.appwidget.testing)
     implementation(project(":sample:core:catalog"))
     api(project(":library:apptoolkit"))
+    // The receiver and the widget extend Glance types.
+    api(libs.bundles.androidx.glance)
 }

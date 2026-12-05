@@ -41,5 +41,6 @@ dependencies {
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
     api(project(":library:core:datastore"))
-    api(libs.google.play.review.ktx)
+    implementation(libs.google.play.review.ktx)
+    implementation(libs.kotlinx.coroutines.play.services)
 }

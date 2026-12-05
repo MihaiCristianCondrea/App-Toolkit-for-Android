@@ -40,5 +40,7 @@ android {
 dependencies {
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
-    api(libs.google.play.app.update.ktx)
+    // InAppUpdateHost exposes ActivityResultLauncher and IntentSenderRequest.
+    api(libs.androidx.activity)
+    implementation(libs.google.play.app.update.ktx)
 }

@@ -17,29 +17,17 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.telemetryModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.corePlatformModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.api.ApiHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.di.consentModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.di.updateModule
 import org.koin.core.module.Module
-import org.koin.core.qualifier.named
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultBuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultInstalledAppsRepository
 import org.koin.dsl.module
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule
 
 /**
  * Assembles shared providers, networking, and ads, consent, GMS, and update integrations for the
@@ -53,32 +41,17 @@ fun appToolkitFoundationModules(
     defaultAdsEnabled: Boolean = true,
 ): List<Module> =
     listOf(
-        dispatchersModule,
         telemetryModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
+        networkModule(hostBuildConfig = hostBuildConfig),
         consentModule,
-        mainSharedModule(),
         adsIntegrationModule(defaultAdsEnabled = defaultAdsEnabled),
         updateModule,
         googlePlayServicesModule,
     )
 
-private val dispatchersModule: Module
-    get() = module {
-        single<DispatcherProvider> { StandardDispatchers() }
-    }
-
-private fun corePlatformModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
-    single<InstalledAppsRepository> { DefaultInstalledAppsRepository(context = get(), dispatchers = get()) }
-    single<AdMobAppIdDataSource> { ManifestAdMobAppIdDataSource(context = get(), dispatchers = get()) }
-    single<ClipboardRepository> { DefaultClipboardRepository(context = get()) }
+/** `:library:core:network` has no Koin dependency, so the Toolkit graph binds its client here. */
+private fun networkModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
     single { KtorClient.createClient(enableLogging = hostBuildConfig.isDebugBuild) }
-    single<BuildInfoRepository> { DefaultBuildInfoRepository(config = hostBuildConfig) }
-}
-
-private fun mainSharedModule(): Module = module {
-    single<String>(qualifier = named(name = AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL)) {
-        ApiHost.BASE_URL
-    }
 }

@@ -37,6 +37,10 @@ Android utility abstractions shared across the toolkit.
 - `BillingCore`, dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
+- `corePlatformModule(hostBuildConfig)` in `di`, the Koin bindings for this module's defaults:
+  `StandardDispatchers`, the installed-apps, AdMob application ID, clipboard and build-info
+  sources, and the Android Apps metadata API host. `appToolkitFoundationModules` includes it. It
+  is a function, so each call returns a fresh module for its Koin graph.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
@@ -112,7 +116,8 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 ## Public contracts
 
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
-  `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
+  `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
+  `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
 - `AppToolkitHostBuildConfig`, DI qualifiers, common result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.

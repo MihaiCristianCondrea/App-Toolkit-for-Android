@@ -20,8 +20,8 @@ The home-screen app-icons widget.
 
 - `:sample:core:catalog` for `DeveloperAppsRepository` and `AppSummary`. No public type of the
   widget names them, so the dependency is not exported.
-- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for Glance, exported because the
-  receiver and the widget extend Glance types.
+- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for the shared Toolkit types.
+- Glance, declared here and exported because the receiver and the widget extend Glance types.
 - No sample feature module. The build rejects a dependency on one.
 
 ## Used by
