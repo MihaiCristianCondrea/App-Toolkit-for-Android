@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ma
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DynamicPaletteVariant
 
 /**
  * 8 dynamic palette variants (0..7).

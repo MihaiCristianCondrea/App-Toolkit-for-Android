@@ -23,8 +23,8 @@ import android.content.IntentSender
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.getVersionMetadata
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.isAppInstalled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAppInstalled
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 

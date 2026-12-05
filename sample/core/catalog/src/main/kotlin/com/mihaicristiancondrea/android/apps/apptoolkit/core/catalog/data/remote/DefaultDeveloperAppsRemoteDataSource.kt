@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.mappers.toAppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppDetailsResponseDto
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppsListResponseDto
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.api.ApiHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.ApiHost
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.request.get

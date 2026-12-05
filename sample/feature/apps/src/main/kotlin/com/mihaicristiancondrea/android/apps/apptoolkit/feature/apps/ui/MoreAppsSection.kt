@@ -55,9 +55,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.Ap
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logSelectContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost

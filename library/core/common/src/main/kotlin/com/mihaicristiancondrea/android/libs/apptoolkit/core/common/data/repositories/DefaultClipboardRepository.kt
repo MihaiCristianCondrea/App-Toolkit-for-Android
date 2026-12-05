@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.reposi
 import android.content.Context
 import android.os.Build
 import androidx.annotation.ChecksSdkIntAtLeast
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.copyTextToClipboard
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.copyTextToClipboard
 
 /**
  * [ClipboardRepository] backed by the system clipboard service. It keeps only the application

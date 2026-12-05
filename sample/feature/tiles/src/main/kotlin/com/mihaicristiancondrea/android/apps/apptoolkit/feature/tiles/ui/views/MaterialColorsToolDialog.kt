@@ -68,8 +68,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.TileIconBadge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.copyTextToClipboard
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
@@ -78,6 +78,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
 import java.util.Locale
+import org.koin.compose.koinInject
 
 /** Full-height expanded tool that previews the current app and Android Material You palettes. */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -255,6 +256,7 @@ private fun ColorSwatch(
     shape: Shape = MaterialTheme.shapes.small,
 ) {
     val context = LocalContext.current
+    val clipboard: ClipboardRepository = koinInject()
     val hexString = color.toHexString()
     val copiedMessage = stringResource(R.string.tool_material_colors_copied, hexString)
     val visibleColor = color.compositeOver(MaterialTheme.colorScheme.surface)
@@ -262,7 +264,14 @@ private fun ColorSwatch(
     val contentColor = if (visibleColor.luminance() > 0.179f) Color.Black else Color.White
     Surface(
         onClick = {
-            context.copyTextToClipboard(label = name, text = hexString) {
+            // The system confirms copies itself on Android 13+; confirm in-app only where it does not.
+            val copied = try {
+                clipboard.copyText(label = name, text = hexString)
+                true
+            } catch (_: IllegalStateException) {
+                false
+            }
+            if (copied && !clipboard.confirmsCopies) {
                 Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
             }
         },

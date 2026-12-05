@@ -30,7 +30,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppLinkDto
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppScreenshotDto
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppSummaryDto
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.string.sanitizeUrlOrNull
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.validators.sanitizeUrlOrNull
 
 private const val DEFAULT_ICON_URL = "https://c.clc2l.com/t/g/o/google-playstore-Iauj7q.png"
 

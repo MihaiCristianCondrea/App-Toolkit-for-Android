@@ -119,7 +119,7 @@ class MoreAppsSectionTest {
 
     @Test
     fun `a failed catalogue without cached apps contributes no widget`() {
-        show(MoreAppsUiState(apps = Loadable.Failed(com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText.DynamicString("Failed to load apps"))))
+        show(MoreAppsUiState(apps = Loadable.Failed(com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText.DynamicString("Failed to load apps"))))
 
         compose.onNodeWithText("More apps").assertDoesNotExist()
         compose.onNodeWithText("Failed to load apps").assertDoesNotExist()

@@ -66,7 +66,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.isSystemAnimationDisabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellPlayer
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R

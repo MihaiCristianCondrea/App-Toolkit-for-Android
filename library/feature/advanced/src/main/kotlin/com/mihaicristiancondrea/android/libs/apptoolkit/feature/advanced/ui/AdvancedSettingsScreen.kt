@@ -34,7 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openAppStorageSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openAppStorageSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost

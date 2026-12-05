@@ -21,7 +21,7 @@ import android.annotation.SuppressLint
 import android.app.Application
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.packagemanager.getVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getVersionMetadata
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
 import kotlinx.coroutines.withContext
 

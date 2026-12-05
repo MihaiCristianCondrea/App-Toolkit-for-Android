@@ -15,7 +15,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
   and view factories (`NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder` and
   the view builders) in `ui/views`; their models (`AdsConfig`, `NativeAdPresentation`,
   `NativeAdStyle`, `NativeAdPalette`, `NativeAdSlotState`) in `ui/models`; `AdSlotLoadException` and
-  `AdSlotNotRequestedException` in `ui/exceptions`; and `AdLoadReporter` in `ui/utils`.
+  `AdSlotNotRequestedException` in `ui/exceptions`; and `AdLoadReporter` in `ui/analytics`.
 - `LocalAdsEnabled` and `rememberAdsEnabled` in `ui/compositions`, with `LocalNativeAdLoaderClient`
   and `LocalNativeAdViewFactory`. `rememberAdsEnabled` follows `AdsSettingsRepository.adsEnabled`
   unless `LocalAdsEnabled` provides a value, and stays off without a bound repository.
@@ -461,7 +461,7 @@ until an app ships with silent, empty ad slots.
 An empty ad slot is silent by design: the SDK hands the failure to a callback and the UI renders
 nothing. That is right for users and useless for debugging, because no fill, a wrong ad unit id and
 an SDK that was never initialized all look identical from the outside. The toolkit routes every ad
-failure through `AdLoadReporter`, in `ui/utils`, so they can be told apart:
+failure through `AdLoadReporter`, in `ui/analytics`, so they can be told apart:
 
 - **Logcat**, tag `AdSlot`, carries the slot name, the ad unit and the SDK's error code on every
   failure.

@@ -35,6 +35,7 @@ android {
 
     defaultConfig {
         minSdk = versioning.minSdk
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -62,6 +63,8 @@ composeCompiler {
 
 dependencies {
     testImplementation(project(":library:core:testing"))
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.bundles.instrumentationTest)
     // ScreenHost and the settings rows are tested in a real composition: Robolectric drives an
     // activity under JUnit 4, which runs on the vintage engine beside JUnit 5.
     testImplementation(libs.androidx.compose.ui.test.junit4)

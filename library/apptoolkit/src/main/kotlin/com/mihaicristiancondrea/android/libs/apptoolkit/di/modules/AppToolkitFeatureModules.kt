@@ -28,7 +28,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.github.GithubConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.GithubConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.di.changelogModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.di.faqModule

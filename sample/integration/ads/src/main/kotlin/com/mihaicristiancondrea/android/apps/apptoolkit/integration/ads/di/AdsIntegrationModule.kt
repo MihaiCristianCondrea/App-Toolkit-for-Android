@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.utils.constants.AdsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.koin.core.module.Module

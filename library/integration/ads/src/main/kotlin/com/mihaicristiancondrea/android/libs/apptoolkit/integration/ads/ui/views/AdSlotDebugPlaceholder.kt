@@ -38,7 +38,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdSlotFailure
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 
 /**
  * What an empty ad slot looks like on a debug build.

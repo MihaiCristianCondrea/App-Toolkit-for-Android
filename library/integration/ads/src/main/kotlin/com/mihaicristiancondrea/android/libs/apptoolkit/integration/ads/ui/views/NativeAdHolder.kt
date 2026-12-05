@@ -25,7 +25,7 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdSlotFailure
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdSlotState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 
 /**
  * One slot's ad and its request.

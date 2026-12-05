@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.us
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.extensions.toToolDecimalOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolDecimalOrNull
 import java.math.BigDecimal
 import java.math.MathContext
 

@@ -22,9 +22,9 @@ import android.util.Log
 import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.result.runSuspendCatching
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.utils.extensions.hasPlayStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.utils.extensions.isInstalledFromPlayStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.runSuspendCatching
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.extensions.hasPlayStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.extensions.isInstalledFromPlayStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.ReviewPreferencesDataSource
 import kotlinx.coroutines.flow.Flow

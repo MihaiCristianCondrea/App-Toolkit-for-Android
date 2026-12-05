@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 
 /**
  * Host contract supplying the policy and legal URLs opened from `PrivacyScreen`.

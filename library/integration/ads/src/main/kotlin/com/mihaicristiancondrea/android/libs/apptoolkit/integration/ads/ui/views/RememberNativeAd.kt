@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.rem
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.adapters.mainThreadPoster
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalNativeAdLoaderClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdSlotState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import org.koin.compose.koinInject
 
 /**

@@ -32,8 +32,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.M
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logViewItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logViewItemList
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.ImmutableList

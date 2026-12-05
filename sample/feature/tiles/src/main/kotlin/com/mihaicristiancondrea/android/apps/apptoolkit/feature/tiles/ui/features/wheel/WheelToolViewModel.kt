@@ -32,7 +32,7 @@ class WheelToolViewModel(telemetryRepository: TelemetryRepository,
     initialState = WheelToolUiState(), telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.PLAY.name, viewModelName = "WheelToolViewModel",
 ) {
-    private val usage = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker(telemetryRepository, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds.DECISION_WHEEL)
+    private val usage = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker(telemetryRepository, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds.DECISION_WHEEL)
     init { updateChoices(savedStateHandle["choices"] ?: "") }
     override fun handleEvent(event: WheelToolEvent) {
         when (event) {

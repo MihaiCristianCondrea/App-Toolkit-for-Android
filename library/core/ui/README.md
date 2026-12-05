@@ -10,8 +10,10 @@ page frame, state handling, analytics hooks, and shared components.
 - Adaptive window queries in `effects/WindowMediaQueries` (`rememberWindowSizeClass`,
   `rememberWindowWidthSizeClass`) built on Compose 1.13 `derivedMediaQuery`, backed by
   `WindowSizeClassMappers` (`WindowSizeClass`, `Dp`, and `UiMediaScope` mappers in `mappers`) and
-  `AppWindowWidthSizeClass` (in `models/window`), and `WindowItemFit` (in `utils`), which counts the
-  rows that fit the window height.
+  `AppWindowWidthSizeClass` (in `models/window`).
+- `UiText` (in `models`), the text a state holder supplies without retaining a `Context`, and the
+  SDK-free analytics helpers in `analytics`: `SettingsAnalytics` and the GA4 recommended events on
+  `AnalyticsReporter` (`RecommendedAnalyticsEvents`).
 - `Color.darken` (in `mappers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`

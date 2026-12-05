@@ -12,7 +12,7 @@ Android utility abstractions shared across the toolkit.
 - `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
   `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
   Every lookup is main-safe; the repository owns the IO switch and keeps cancellation intact.
-  `Context.openInstalledApp` (in `utils/extensions/context`) launches another installed app using
+  `Context.openInstalledApp` (in `ui/extensions`) launches another installed app using
   the API 33+ token first, then the launcher intent, and returns `AppLaunchResult` (`Launched`,
   `NotInstalled`, `Failed`) without showing UI itself.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
@@ -183,7 +183,7 @@ and `ManifestAdMobAppIdDataSource`. Reading the ID is now suspending so the sour
 switch. Hosts providing a replacement update their binding directly.
 
 `AppInfoHelper` and `core.ui.utils.AppLauncher` are removed. Use `InstalledAppsRepository` for
-data queries and `Context.openInstalledApp` (`utils.extensions.context`) to launch another app and
+data queries and `Context.openInstalledApp` (`ui.extensions`) to launch another app and
 handle `AppLaunchResult` in the caller.
 
 `AppToolkitApplication` sets `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in `onCreate()`

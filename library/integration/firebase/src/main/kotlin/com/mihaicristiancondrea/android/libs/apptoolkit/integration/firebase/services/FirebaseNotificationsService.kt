@@ -20,7 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.se
 import android.util.Log
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.utils.constants.FirebaseLogTags
+
+private const val FIREBASE_NOTIFICATIONS_LOG_TAG: String = "FirebaseNotifications"
 
 /**
  * Default [FirebaseMessagingService] entry point registered by `:library:integration:firebase`.
@@ -33,16 +34,16 @@ class FirebaseNotificationsService : FirebaseMessagingService() {
 
     override fun onRegistered(installationId: String) {
         super.onRegistered(installationId)
-        Log.d(FirebaseLogTags.FIREBASE_NOTIFICATIONS, "FCM installation registered.")
+        Log.d(FIREBASE_NOTIFICATIONS_LOG_TAG, "FCM installation registered.")
     }
 
     override fun onUnregistered(installationId: String) {
         super.onUnregistered(installationId)
-        Log.d(FirebaseLogTags.FIREBASE_NOTIFICATIONS, "FCM installation unregistered.")
+        Log.d(FIREBASE_NOTIFICATIONS_LOG_TAG, "FCM installation unregistered.")
     }
 
     override fun onMessageReceived(message: RemoteMessage) {
         super.onMessageReceived(message)
-        Log.d(FirebaseLogTags.FIREBASE_NOTIFICATIONS, "Received FCM message (dataKeys=${message.data.size}).")
+        Log.d(FIREBASE_NOTIFICATIONS_LOG_TAG, "Received FCM message (dataKeys=${message.data.size}).")
     }
 }

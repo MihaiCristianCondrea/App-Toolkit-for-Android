@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.BillSplit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.extensions.toToolDecimalOrNull
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.extensions.toToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolDecimalOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolLongOrNull
 import java.math.BigDecimal
 import java.math.RoundingMode
 

@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSe
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.DefaultAdsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.utils.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NoDataNativeAdCard
 import org.koin.compose.koinInject
 import org.koin.core.module.Module
