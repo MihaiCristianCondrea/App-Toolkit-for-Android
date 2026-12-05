@@ -155,6 +155,10 @@ class DefaultConsentRepository(
      * others. A round trip cancelled with its scope (including when [requestScope] was already
      * cancelled) ends as [ConsentException.Reason.REQUEST_FAILED].
      *
+     * Clearing [inFlightRequest] happens only under [requestMutex] when the round trip ends. A
+     * completed request that is still published is ignored by the next caller, so nothing outside
+     * the mutex can clobber a newer request.
+     *
      * The caller must hold [requestMutex].
      */
     private fun startRequest(
@@ -202,9 +206,6 @@ class DefaultConsentRepository(
                         cause = cause,
                     ),
                 )
-            }
-            if (inFlightRequest === request) {
-                inFlightRequest = null
             }
         }
 
