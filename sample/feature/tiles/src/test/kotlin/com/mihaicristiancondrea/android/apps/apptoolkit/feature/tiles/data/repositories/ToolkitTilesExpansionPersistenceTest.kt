@@ -20,12 +20,15 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import java.io.IOException
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 
 class ToolkitTilesExpansionPersistenceTest {
 
@@ -54,6 +57,17 @@ class ToolkitTilesExpansionPersistenceTest {
         repository.saveExpandedCategoryIds(setOf("utilities", "system"))
 
         assertEquals(setOf("utilities", "system"), preferencesDataSource.savedIds.value)
+    }
+
+    @Test
+    fun `a failed expansion write reaches the caller as a storage failure`() = runTest {
+        val failing = object : ToolkitTilesPreferencesDataSource by FakeToolkitTilesPreferencesDataSource() {
+            override suspend fun saveExpandedCategoryIds(categoryIds: Set<String>) {
+                throw IOException("disk failure")
+            }
+        }
+
+        assertFailsWith<StorageException> { repository(failing).saveExpandedCategoryIds(setOf("utilities")) }
     }
 
     private fun repository(storedIds: MutableStateFlow<Set<String>?>): ToolkitTilesRepository {

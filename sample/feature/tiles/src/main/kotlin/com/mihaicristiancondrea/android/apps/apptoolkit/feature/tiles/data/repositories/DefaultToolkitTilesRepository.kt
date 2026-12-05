@@ -24,6 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
@@ -67,7 +68,7 @@ class DefaultToolkitTilesRepository(
         }
 
     override suspend fun saveExpandedCategoryIds(categoryIds: Set<String>) {
-        preferencesDataSource.saveExpandedCategoryIds(categoryIds)
+        storageCall { preferencesDataSource.saveExpandedCategoryIds(categoryIds) }
     }
 
     override suspend fun currentTileCategories(): ImmutableList<ToolkitTileCategoryData> {
