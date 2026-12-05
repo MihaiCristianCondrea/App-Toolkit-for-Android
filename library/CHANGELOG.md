@@ -16,12 +16,12 @@
 
 - `NoDataAdContent` in `core.ui.providers`: `NoDataScreen` draws its ad through this Koin-bound
   contract, which `adsIntegrationModule` binds, so `:library:core:ui` has no ads dependency.
-- `ProductDetails.primaryOneTimePurchaseOffer()` in `integration.billing.data.extensions` picks the
+- `ProductDetails.primaryOneTimePurchaseOffer()` in `integration.billing.data.transformers` picks the
   first one-time offer from Play Billing 8's offer list, with the legacy single offer as fallback.
-- `corePlatformModule(hostBuildConfig)` in `core.common.di` binds the dispatchers, installed-apps,
+- `corePlatformModule(hostBuildConfig)` in `core.common.di.modules` binds the dispatchers, installed-apps,
   AdMob application ID source, `ClipboardWriter`, `BuildInfo` and the apps metadata host.
   `appToolkitFoundationModules` includes it.
-- `BuildInfo` in `core.common.config`: the host's application ID, version name, version code
+- `BuildInfo` in `core.common.data.models`: the host's application ID, version name, version code
   (`Long`) and debug flag, bound once from `AppToolkitHostBuildConfig` without the GitHub token.
 - `ClipboardWriter` and `SystemClipboardWriter` in `core.common.ui.adapters`.
 - `FaqLocalDataSource` and `FaqRemoteDataSource` are interfaces, with `ResourceFaqLocalDataSource`
@@ -29,9 +29,17 @@
   repository keeps its normalization and fallback policy.
 - `OnboardingPages` in `feature.onboarding.data.models`, the immutable page snapshot that
   `OnboardingPagesDataSource.pages()` and `OnboardingPagesRepository.pages()` return.
-- `LegalLinks` in `core.ui.config` configures the URLs used by privacy, startup, diagnostics and FAQ.
-- `StartupPermissions` declares which runtime permissions startup should request. The Toolkit
-  checks permission availability and handles the request.
+- `LegalLinks` in `core.ui.models` configures the URLs used by privacy, startup, diagnostics and FAQ.
+- `StartupPermissions` in `feature.startup.data.models` declares which runtime permissions startup
+  should request. `PermissionStatusDataSource` (default `PackageManagerPermissionStatusDataSource`)
+  reads each permission's declaration, grant and protection level, and `StartupPermissionsRepository`
+  keeps the requestable ones. `StartupViewModel` checks once and exposes them as
+  `StartupUiState.permissionRequest`; a host can replace the data source or the repository.
+- `PackageManager.getPackageInfoCompat(packageName, flags)` and `getApplicationInfoCompat` in
+  `core.common.data.extensions` read package and application info through the API 33 flags
+  overloads, falling back to the integer overloads only below API 33.
+- `Modifier.rainfall` and `Modifier.snowfall` take `darkSurface`, the same fallback color choice as
+  the View effects. A change swaps the fallback colors without restarting the effect.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
 
@@ -70,8 +78,8 @@
   `LocalEntranceStyle`, `LocalInsideEntrance`) to `core.ui.compositions`. Error helpers (`toUiText`, `isRetryable`,
   `toFailed`, `toErrorMessage`, `isRetry`) and `toAppWindowWidthSizeClass` moved to
   `core.ui.mappers` (with `Dp` and `UiMediaScope` overloads plus `UiMediaScope.toWindowSizeClass`);
-  `GenericErrorText`, `RetryActionLabel`, `WALLPAPER_PALETTE_PAGE` and `OTHER_PALETTE_PAGE`
-  live in `core.ui.constants`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
+  `WALLPAPER_PALETTE_PAGE` and `OTHER_PALETTE_PAGE` are `ThemePaletteConstants.WALLPAPER_PAGE` and
+  `OTHER_PAGE` in `core.ui.constants`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
   `TopAppBarScrollBehavior.frameTint`/`resetTo`, `TopBarStyle.forArticle`, `TextView.useAppFont`,
   moved to `core.ui.extensions`; `EntranceStyle` and
   `AppWindowWidthSizeClass` moved to `core.ui.models`;
@@ -129,9 +137,10 @@
   integrations through `ApplicationStartup`, which hosts can replace in Koin.
 - The default theme and palette picker share the host's optional `ColorPalette` binding.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
-  `core.designsystem.ui.transformers`, `Color.darken` in `core.ui.mappers`, `decodeBase64Token`
+  `core.designsystem.ui.transformers`, `Color.darken` in `core.ui.transformers`, `decodeBase64Token`
   (replacing `String.toToken`) in `feature.issuereporter.data.transformers`,
-  `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
+  `Boolean.toApiEnvironment` in `feature.faq.data.mappers`, `faqCatalogUrl(baseUrl, isDebugBuild)` in
+  `feature.faq.data.transformers`, `Context.sendEmailToDeveloper` in
   `feature.faq.ui.extensions`,
   `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in
   `feature.theme.ui.views`, and `DialogContentSizing` and `dialogContentHeight` in
@@ -175,6 +184,21 @@
   `dispatchers.default`.
 - `SeasonalThemeRepository` writes and `pendingHolidayGreeting` throw `StorageException` when the
   settings file cannot be read or written, like the other preference repositories.
+- Declarations moved to the package named for their responsibility. Update these imports:
+  - `runSuspendCatching` to `core.common.data.exceptions`; `AppToolkitDiConstants` to
+    `core.common.di.constants`; `corePlatformModule` and `telemetryModule` to `core.common.di.modules`;
+    `AppLaunchResult` to `core.common.ui.models`.
+  - `AdsOptOutMigration` and `commonDataStoreMigrations` to `core.datastore.data.migrations`;
+    `ThemeModePreferenceValues` to `core.datastore.data.constants`.
+  - `orDefaultOnStorageFailure` to `core.designsystem.ui.transformers`; `paletteById` (formerly
+    `ThemePaletteProvider.paletteById`) to `core.designsystem.ui.mappers`.
+  - `TelemetryOnboardingPage` to `feature.diagnostics.ui.features.onboarding`.
+  - The ads views to `integration.ads.ui.views.banners`, `.nativeads`, `.nativeads.templates`,
+    `.settings` and `.debug`.
+- `StartupViewModel` takes a `StartupPermissionsRepository`, and `StartupEvent` adds
+  `CheckPermissions` and `PermissionsRequested`.
+- `AppTheme` no longer sets the deprecated `Window.statusBarColor`. Hosts run edge-to-edge, which
+  keeps the status bar transparent.
 
 ### Fixed
 
@@ -206,6 +230,9 @@
   `AppVersionInfo`; FAQ reads `BuildInfo`.
 - `ClipboardRepository` and `DefaultClipboardRepository`; inject `ClipboardWriter`.
 - `BillingCore`; inject `BillingRepository`.
+- `GenericErrorText` and `RetryActionLabel`. Use `UiText.StringResource(R.string.screen_error_generic)`
+  and `R.string.try_again` from `:library:core:ui`.
+- `ThemePaletteProvider`; call `paletteById` in `core.designsystem.ui.mappers`.
 
 
 ---

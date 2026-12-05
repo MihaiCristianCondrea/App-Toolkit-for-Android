@@ -14,7 +14,7 @@ page frame, state handling, analytics hooks, and shared components.
 - `UiText` (in `models`), the text a state holder supplies without retaining a `Context`, and the
   SDK-free analytics helpers in `analytics`: `SettingsAnalytics` and the GA4 recommended events on
   `AnalyticsReporter` (`RecommendedAnalyticsEvents`).
-- `Color.darken` (in `mappers`), the color step the preference rows use for their icon tint.
+- `Color.darken` (in `transformers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`
   and `MessageHost`. `MessageToastHost` presents the same queue above modal sheets when a
@@ -539,7 +539,7 @@ The file tree, templates and migration guidance are in the
   server, full storage) and the screen's own `fallback` for the rest, bugs included. A screen with
   failures of its own maps them first and passes the rest on.
 - **A retry in a snackbar** comes from `toErrorMessage(fallback, retryable = error.isRetryable)`,
-  which labels the action with `RetryActionLabel` (in `constants`). The screen's `onMessageAction`
+  which labels the action with `R.string.try_again`. The screen's `onMessageAction`
   checks `message.isRetry` and sends the event that runs the operation again, so the ViewModel and
   the screen share one definition of the retry action.
 - **Floating action buttons follow the state** through `ScreenHost(fabs = ...)`, declared once for

@@ -7,7 +7,7 @@ Android utility abstractions shared across the toolkit.
 
 ## Owns
 
-- `config.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
+- `data.models.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
   it once from `AppToolkitHostBuildConfig` and leaves out secrets such as the GitHub token.
 - `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
   `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
@@ -39,7 +39,7 @@ Android utility abstractions shared across the toolkit.
 - Dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
-- `corePlatformModule(hostBuildConfig)` in `di`, the Koin bindings for this module's defaults:
+- `corePlatformModule(hostBuildConfig)` in `di.modules` (with `telemetryModule`), the Koin bindings for this module's defaults:
   `StandardDispatchers`, the installed-apps, AdMob application ID, clipboard and build-info
   sources, and the Android Apps metadata API host. `appToolkitFoundationModules` includes it. It
   is a function, so each call returns a fresh module for its Koin graph.
@@ -128,7 +128,7 @@ missing or hidden package. Version codes are read with `PackageInfoCompat.getLon
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
   `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
   `ApplicationStartup`, `DispatcherProvider`, and provider/helper interfaces.
-- `AppToolkitHostBuildConfig`, `config.BuildInfo`, `ui.adapters.ClipboardWriter`, DI qualifiers, common
+- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, `ui.adapters.ClipboardWriter`, DI qualifiers, common
   result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
