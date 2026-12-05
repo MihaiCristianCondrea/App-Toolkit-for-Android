@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.m
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
 
 /** The custom page renderers a host binds in Koin, one per [OnboardingPage.Custom] key it lists. */
 @Immutable

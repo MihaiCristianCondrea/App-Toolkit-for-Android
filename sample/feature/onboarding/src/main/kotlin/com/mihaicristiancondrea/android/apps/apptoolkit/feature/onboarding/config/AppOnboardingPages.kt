@@ -15,17 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.local
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.config
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.constants.OnboardingKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPages
 
 /** The sample's five onboarding pages: Welcome, Theme, Quick Settings, diagnostics consent, and Finish. */
-class AppOnboardingPagesDataSource : OnboardingPagesDataSource {
-
-    override fun pages(): List<OnboardingPage> = listOf(
+val appOnboardingPages: OnboardingPages = OnboardingPages(
+    pages = listOf(
         OnboardingPage.Info(
             key = OnboardingKeys.WELCOME,
             title = R.string.onboarding_welcome_title,
@@ -41,5 +40,5 @@ class AppOnboardingPagesDataSource : OnboardingPagesDataSource {
         ),
         OnboardingPage.Custom(key = OnboardingKeys.CRASHLYTICS_OPTIONS),
         OnboardingPage.Custom(key = OnboardingKeys.ONBOARDING_COMPLETE),
-    )
-}
+    ),
+)

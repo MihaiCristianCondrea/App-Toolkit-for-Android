@@ -15,17 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.local
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.config
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
-class AppOnboardingPagesDataSourceTest {
+class AppOnboardingPagesTest {
     @Test
     fun `consent is shown after quick settings and before completion`() {
-        val pages = AppOnboardingPagesDataSource().pages()
+        val pages = appOnboardingPages.pages
         val keys = pages.map { page -> page.key }
         assertEquals(listOf("welcome", "theme_options", "quick_settings", "crashlytics_options", "onboarding_complete"), keys)
         assertIs<OnboardingPage.Custom>(pages[3])
@@ -33,7 +33,7 @@ class AppOnboardingPagesDataSourceTest {
 
     @Test
     fun `welcome and quick settings are drawn by the toolkit and the rest are custom`() {
-        val pages = AppOnboardingPagesDataSource().pages()
+        val pages = appOnboardingPages.pages
         assertEquals(
             listOf(true, false, true, false, false),
             pages.map { page -> page is OnboardingPage.Info },

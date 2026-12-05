@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes

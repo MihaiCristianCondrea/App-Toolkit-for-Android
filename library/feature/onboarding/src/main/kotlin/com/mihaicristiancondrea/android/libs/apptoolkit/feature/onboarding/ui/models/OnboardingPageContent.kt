@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.m
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
 
 /** Draws the [OnboardingPage.Custom] page whose key is [key]; [content] receives whether the page is the selected one. */
 @Immutable

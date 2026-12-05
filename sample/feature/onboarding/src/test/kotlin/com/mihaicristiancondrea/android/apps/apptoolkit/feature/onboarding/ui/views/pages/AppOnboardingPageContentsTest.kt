@@ -17,15 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.views.pages
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.local.AppOnboardingPagesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.config.appOnboardingPages
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 class AppOnboardingPageContentsTest {
     @Test
     fun `every custom page has a renderer and no renderer is left over`() {
-        val customKeys = AppOnboardingPagesDataSource().pages()
+        val customKeys = appOnboardingPages.pages
             .filterIsInstance<OnboardingPage.Custom>()
             .map { page -> page.key }
         val rendererKeys = appOnboardingPageContents.contents.map { content -> content.key }

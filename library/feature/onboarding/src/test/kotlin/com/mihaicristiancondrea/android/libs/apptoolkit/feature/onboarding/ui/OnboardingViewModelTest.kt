@@ -27,8 +27,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPages
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
@@ -67,11 +67,11 @@ class OnboardingViewModelTest {
     private fun createViewModel(
         repository: OnboardingRepository = FakeOnboardingRepository(),
         consentRepository: ConsentRepository = FakeConsentRepository(),
-        pagesRepository: OnboardingPagesRepository = FakeOnboardingPagesRepository(),
+        pages: OnboardingPages = OnboardingPages(pages = emptyList()),
     ): OnboardingViewModel = OnboardingViewModel(
         onboardingRepository = repository,
         consentRepository = consentRepository,
-        pagesRepository = pagesRepository,
+        pages = pages,
         telemetryRepository = telemetryRepository,
     )
 
@@ -108,7 +108,7 @@ class OnboardingViewModelTest {
                 ),
                 OnboardingPage.Custom(key = "theme"),
             )
-            val viewModel = createViewModel(pagesRepository = FakeOnboardingPagesRepository(pages = pages))
+            val viewModel = createViewModel(pages = OnboardingPages(pages = pages))
 
             assertEquals(pages, viewModel.state.value.pages)
         }
@@ -379,10 +379,4 @@ class OnboardingViewModelTest {
 
         override suspend fun applyConsentSettings(settings: ConsentSettings) = Unit
     }
-}
-
-private class FakeOnboardingPagesRepository(
-    private val pages: List<OnboardingPage> = emptyList(),
-) : OnboardingPagesRepository {
-    override fun pages(): List<OnboardingPage> = pages
 }
