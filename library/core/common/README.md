@@ -115,11 +115,13 @@ version codes without a UI model. Issue Reporter and the sample installed-app so
 lookup. Unavailable, hidden, or unreadable packages return null. `getVersionMetadata` is a
 blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io` around it.
 
-`PackageManager.getPackageInfoCompat(packageName, flags)` reads a `PackageInfo` through the
-`PackageInfoFlags` overload on API 33 and later. Below API 33 it calls the integer overload, the only
-one those versions have. It is the one place in the Toolkit that calls that deprecated overload:
-`getVersionMetadata`, the Google Play services version lookup and the startup permission check
-all go through it. It throws `PackageManager.NameNotFoundException` for a missing or hidden package.
+`PackageManager.getPackageInfoCompat(packageName, flags)` and
+`PackageManager.getApplicationInfoCompat(packageName, flags)` read through the `*InfoFlags`
+overloads on API 33 and later. Below API 33 they call the integer overloads, the only ones those
+versions have. They are the only places in the Toolkit that call those deprecated overloads:
+`getVersionMetadata`, the AdMob app id data source, the Google Play services version lookup and the
+startup permission check go through them. Both throw `PackageManager.NameNotFoundException` for a
+missing or hidden package. Version codes are read with `PackageInfoCompat.getLongVersionCode`.
 
 ## Public contracts
 

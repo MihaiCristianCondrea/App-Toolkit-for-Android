@@ -30,7 +30,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
@@ -126,8 +125,6 @@ fun AppTheme(content: @Composable () -> Unit) {
         SideEffect {
             // Wrapped contexts may have no Activity; only an Activity-backed view has a window to style.
             val window: Window = (view.context.findActivity() ?: return@SideEffect).window
-            @Suppress("DEPRECATION")
-            window.statusBarColor = Color.Transparent.toArgb()
             WindowCompat.getInsetsController(window, view).isAppearanceLightStatusBars =
                 !isDarkTheme
         }

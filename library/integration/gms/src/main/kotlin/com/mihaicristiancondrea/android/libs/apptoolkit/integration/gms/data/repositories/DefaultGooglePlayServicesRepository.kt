@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.re
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getPackageInfoCompat
 import kotlinx.coroutines.withContext
@@ -39,12 +39,7 @@ class DefaultGooglePlayServicesRepository(
     override suspend fun getVersion(): String? = withContext(dispatchers.io) {
         try {
             val info = packageManager.getPackageInfoCompat(PACKAGE_NAME)
-            @Suppress("DEPRECATION")
-            val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                info.longVersionCode
-            } else {
-                info.versionCode.toLong()
-            }
+            val versionCode = PackageInfoCompat.getLongVersionCode(info)
             info.versionName?.takeIf(String::isNotBlank) ?: versionCode.toString()
         } catch (_: PackageManager.NameNotFoundException) {
             null

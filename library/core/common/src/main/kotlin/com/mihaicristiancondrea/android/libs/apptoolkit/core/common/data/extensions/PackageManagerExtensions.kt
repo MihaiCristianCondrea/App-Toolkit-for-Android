@@ -18,9 +18,11 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions
 
 import android.content.Context
+import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
+import androidx.core.content.pm.PackageInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
 
 /**
@@ -64,6 +66,21 @@ fun PackageManager.getPackageInfoCompat(packageName: String, flags: Int = 0): Pa
     }
 
 /**
+ * Reads [packageName]'s [ApplicationInfo] with the `PackageManager.GET_*` [flags], through the
+ * `ApplicationInfoFlags` overload on API 33 and later, and the integer overload, the only one
+ * earlier versions have, below it.
+ *
+ * @throws PackageManager.NameNotFoundException when the package is not installed or not visible.
+ */
+fun PackageManager.getApplicationInfoCompat(packageName: String, flags: Int = 0): ApplicationInfo =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+        getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(flags.toLong()))
+    } else {
+        @Suppress("DEPRECATION")
+        getApplicationInfo(packageName, flags)
+    }
+
+/**
  * Returns package version metadata, or null when the package is unavailable, hidden, or unreadable.
  * Package visibility rules are the same as for [hasPackageVisible].
  */
@@ -71,11 +88,6 @@ fun PackageManager.getVersionMetadata(packageName: String): AppVersionMetadata? 
     val info = getPackageInfoCompat(packageName)
     AppVersionMetadata(
         versionName = info.versionName,
-        versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            info.longVersionCode
-        } else {
-            @Suppress("DEPRECATION")
-            info.versionCode.toLong()
-        },
+        versionCode = PackageInfoCompat.getLongVersionCode(info),
     )
 }.getOrNull()

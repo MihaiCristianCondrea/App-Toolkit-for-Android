@@ -19,12 +19,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getApplicationInfoCompat
 import kotlinx.coroutines.withContext
 
 /**
@@ -71,17 +71,8 @@ class ManifestAdMobAppIdDataSource(
         return sanitized
     }
 
-    @Suppress("DEPRECATION")
-    private fun readApplicationMetaData(): Bundle? {
-        val packageManager: PackageManager = appContext.packageManager
-        val packageName: String = appContext.packageName
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.getApplicationInfo(
-                packageName,
-                PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()),
-            ).metaData
-        } else {
-            packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData
-        }
-    }
+    private fun readApplicationMetaData(): Bundle? =
+        appContext.packageManager
+            .getApplicationInfoCompat(appContext.packageName, PackageManager.GET_META_DATA)
+            .metaData
 }
