@@ -122,7 +122,7 @@ class MainViewModel(
                             ExtraKeys.ERROR to error::class.java.simpleName,
                         ),
                     )
-                    showMessage(error.toErrorMessage(fallback = ConsentFailedText))
+                    showMessage(error.toErrorMessage(fallback = UiText.StringResource(R.string.error_failed_to_load_consent_info)))
                 },
             ) {
                 breadcrumb(
@@ -196,9 +196,5 @@ class MainViewModel(
         const val STAGE: String = "stage"
         const val ERROR: String = "error"
         const val REASON: String = "reason"
-    }
-
-    private companion object {
-        val ConsentFailedText = UiText.StringResource(R.string.error_failed_to_load_consent_info)
     }
 }

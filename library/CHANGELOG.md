@@ -126,7 +126,8 @@
   integrations through `ApplicationStartup`, which hosts can replace in Koin.
 - The default theme and palette picker share the host's optional `ColorPalette` binding.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
-  `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `String.toToken` in `feature.issuereporter.data.extensions`,
+  `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `decodeBase64Token`
+  (replacing `String.toToken`) in `feature.issuereporter.data.converters`,
   `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
   `feature.faq.ui.extensions`,
   `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in
@@ -149,7 +150,9 @@
 - No Toolkit module has a `utils` package. Each declaration moved to the layer package that owns
   it: `UiText` to `core.ui.models`, `SettingsAnalytics` and the GA4 recommended events to
   `core.ui.analytics`, launch and context extensions to `core.common.ui.extensions`, constants to
-  `core.common.data.constants` or `core.common.ui.constants`, and `AdLoadReporter` to
+  `core.common.data.constants` or `core.common.ui.constants`, `sanitizeStaticPaletteId` and
+  `clampDynamicPaletteVariant` (replacing `StaticPaletteIds.sanitize` and
+  `DynamicPaletteVariant.clamp`) to `core.common.data.transformers`, and `AdLoadReporter` to
   `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
   is internal; use `ClipboardWriter`.
 - Onboarding pages are data. A host binds an `OnboardingPagesDataSource` returning an

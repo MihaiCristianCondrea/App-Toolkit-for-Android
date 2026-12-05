@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.BillSplit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolDecimalOrNull
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolDecimalOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolLongOrNull
 import java.math.BigDecimal
 import java.math.RoundingMode
 
@@ -27,8 +27,8 @@ import java.math.RoundingMode
 class SplitBillUseCase {
     /** Uses two decimal places; each share rounds up so the collected amount covers the bill. */
     operator fun invoke(billInput: String, tipPercent: Int, peopleInput: String, fractionDigits: Int = 2): BillSplit? {
-        val bill = billInput.toToolDecimalOrNull() ?: return null
-        val people = peopleInput.toToolLongOrNull() ?: return null
+        val bill = parseToolDecimalOrNull(input = billInput) ?: return null
+        val people = parseToolLongOrNull(input = peopleInput) ?: return null
         if (bill.signum() < 0 || bill.scale() > fractionDigits || fractionDigits !in 0..2 || people < 1 || tipPercent !in 0..100) return null
         val tip = bill.multiply(BigDecimal(tipPercent)).movePointLeft(2).setScale(fractionDigits, RoundingMode.HALF_UP)
         val total = bill.add(tip).setScale(fractionDigits, RoundingMode.UNNECESSARY)

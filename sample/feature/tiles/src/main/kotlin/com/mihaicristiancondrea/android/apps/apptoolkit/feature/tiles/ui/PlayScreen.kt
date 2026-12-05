@@ -75,7 +75,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.PlayTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
@@ -104,7 +105,7 @@ fun PlayScreen() {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
-    val catalogTools = catalogState.workspaceTools(PlayTools)
+    val catalogTools = catalogState.workspaceTools(toolIds = WorkspaceToolIds.PLAY)
     val coin: CoinFlipToolViewModel = koinViewModel()
     val dice: DiceRollToolViewModel = koinViewModel()
     val random: RandomNumberToolViewModel = koinViewModel()
@@ -130,7 +131,7 @@ fun PlayScreen() {
 internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiState,
     random: RandomNumberToolUiState, wheel: WheelToolUiState, padding: PaddingValues, searchQuery: String = "",
     onFlip: () -> Unit = {}, onRoll: () -> Unit = {},
-    catalogTools: List<ToolkitTile> = PlayTools, onTileAdded: (String) -> Unit = {},
+    catalogTools: List<ToolkitTile> = WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles(), onTileAdded: (String) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {

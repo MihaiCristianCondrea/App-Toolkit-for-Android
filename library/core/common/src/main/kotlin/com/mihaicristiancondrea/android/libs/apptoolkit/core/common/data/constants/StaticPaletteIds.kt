@@ -37,7 +37,11 @@ object StaticPaletteIds {
 
     const val DEFAULT = "default"
 
-    private val supportedOrder = listOf(
+    /**
+     * Supported static palette identifiers in display order, starting with [DEFAULT].
+     */
+    val withDefault: List<String> = listOf(
+        DEFAULT,
         MONOCHROME,
         GOOGLE_BLUE,
         PURPLE,
@@ -51,12 +55,4 @@ object StaticPaletteIds {
         HALLOWEEN,
         SKIN,
     )
-
-    val withDefault: List<String> = listOf(DEFAULT) + supportedOrder
-
-    fun sanitize(id: String): String = when (id) {
-        DEFAULT -> DEFAULT
-        in supportedOrder -> id
-        else -> DEFAULT
-    }
 }

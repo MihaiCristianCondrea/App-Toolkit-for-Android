@@ -24,6 +24,4 @@ object DynamicPaletteVariant {
     const val MIN: Int = 0
     const val MAX: Int = 7
     val indices: IntRange = MIN..MAX
-
-    fun clamp(value: Int): Int = value.coerceIn(MIN, MAX)
 }

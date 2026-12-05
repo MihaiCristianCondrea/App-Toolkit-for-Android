@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.lifecycle.SavedStateHandle
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolLongOrNull
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
@@ -75,8 +75,8 @@ class RandomNumberToolViewModel(
     }
 
     private fun validateRange(): LongRange? {
-        val minimum = currentState.minimum.toToolLongOrNull()
-        val maximum = currentState.maximum.toToolLongOrNull()
+        val minimum = parseToolLongOrNull(input = currentState.minimum)
+        val maximum = parseToolLongOrNull(input = currentState.maximum)
         if (minimum == null || maximum == null || minimum > maximum) {
             setState { copy(invalidInput = true) }
             return null

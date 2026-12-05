@@ -23,8 +23,9 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemePreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DynamicPaletteVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.clampDynamicPaletteVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
@@ -82,10 +83,10 @@ class DefaultThemePreferencesDataSource(
     private fun Preferences.dynamicColors(): Boolean = this[ThemePreferenceKeys.dynamicColors] != false
 
     private fun Preferences.dynamicPaletteVariant(): Int =
-        DynamicPaletteVariant.clamp(this[ThemePreferenceKeys.dynamicPaletteVariant] ?: 0)
+        clampDynamicPaletteVariant(variant = this[ThemePreferenceKeys.dynamicPaletteVariant] ?: 0)
 
     private fun Preferences.staticPaletteId(): String =
-        StaticPaletteIds.sanitize(this[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT)
+        sanitizeStaticPaletteId(id = this[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT)
 
     override suspend fun saveThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences: MutablePreferences ->
@@ -107,12 +108,12 @@ class DefaultThemePreferencesDataSource(
 
     override suspend fun saveDynamicPaletteVariant(variant: Int) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[ThemePreferenceKeys.dynamicPaletteVariant] = DynamicPaletteVariant.clamp(variant)
+            preferences[ThemePreferenceKeys.dynamicPaletteVariant] = clampDynamicPaletteVariant(variant = variant)
         }
     }
 
     override suspend fun saveStaticPaletteId(id: String) {
-        val safe = StaticPaletteIds.sanitize(id)
+        val safe = sanitizeStaticPaletteId(id = id)
         dataStore.edit { preferences: MutablePreferences ->
             preferences[ThemePreferenceKeys.staticPaletteId] = safe
         }
@@ -123,11 +124,11 @@ class DefaultThemePreferencesDataSource(
         dynamicPaletteVariant: Int?,
         staticPaletteId: String?,
     ) {
-        val safePaletteId: String? = staticPaletteId?.let(StaticPaletteIds::sanitize)
+        val safePaletteId: String? = staticPaletteId?.let(::sanitizeStaticPaletteId)
         dataStore.edit { preferences: MutablePreferences ->
             preferences[ThemePreferenceKeys.dynamicColors] = dynamicColors
             dynamicPaletteVariant?.let { variant ->
-                preferences[ThemePreferenceKeys.dynamicPaletteVariant] = DynamicPaletteVariant.clamp(variant)
+                preferences[ThemePreferenceKeys.dynamicPaletteVariant] = clampDynamicPaletteVariant(variant = variant)
             }
             safePaletteId?.let { id -> preferences[ThemePreferenceKeys.staticPaletteId] = id }
         }

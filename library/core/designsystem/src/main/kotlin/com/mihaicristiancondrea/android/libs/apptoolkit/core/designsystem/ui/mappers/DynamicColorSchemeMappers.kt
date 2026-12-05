@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ma
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DynamicPaletteVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.clampDynamicPaletteVariant
 
 /**
  * 8 dynamic palette variants (0..7).
@@ -34,7 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
  * 7 = Fixed-Dim accents (use *FixedDim + on*Fixed for primary/secondary/tertiary when available)
  */
 fun ColorScheme.applyDynamicVariant(variant: Int): ColorScheme =
-    when (DynamicPaletteVariant.clamp(variant)) {
+    when (clampDynamicPaletteVariant(variant = variant)) {
         0 -> this
         1 -> softSwapAccentsWithContainers()
         2 -> rotateForward()

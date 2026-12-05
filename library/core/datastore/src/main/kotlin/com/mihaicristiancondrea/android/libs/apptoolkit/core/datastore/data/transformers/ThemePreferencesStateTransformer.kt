@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.tra
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -38,8 +39,8 @@ internal fun ThemePreferencesDataSource.themePreferencesState(
     staticPaletteIdDefault: String = StaticPaletteIds.DEFAULT,
 ): Flow<ThemePreferencesState> = storedPreferences.map { stored ->
     stored.copy(
-        staticPaletteId = StaticPaletteIds.sanitize(stored.staticPaletteId).ifBlank {
-            StaticPaletteIds.sanitize(staticPaletteIdDefault)
+        staticPaletteId = sanitizeStaticPaletteId(id = stored.staticPaletteId).ifBlank {
+            sanitizeStaticPaletteId(id = staticPaletteIdDefault)
         },
     )
 }

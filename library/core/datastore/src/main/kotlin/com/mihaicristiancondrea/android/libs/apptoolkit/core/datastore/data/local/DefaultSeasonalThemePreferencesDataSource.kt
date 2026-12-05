@@ -26,6 +26,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants.ThemeModePreferenceValues
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemePreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
@@ -97,14 +98,14 @@ class DefaultSeasonalThemePreferencesDataSource(
     override suspend fun updateHolidayTheme(transform: (HolidayThemePreferences) -> HolidayThemePreferences) {
         dataStore.edit { preferences ->
             val current = HolidayThemePreferences(
-                paletteId = StaticPaletteIds.sanitize(preferences[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT),
+                paletteId = sanitizeStaticPaletteId(id = preferences[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT),
                 dynamicColors = preferences[ThemePreferenceKeys.dynamicColors] != false,
                 snapshot = preferences.readHolidaySnapshot(),
                 themeMode = preferences[ThemePreferenceKeys.themeMode] ?: ThemeModePreferenceValues.FOLLOW_SYSTEM,
             )
             val next = transform(current)
             if (next.paletteId != current.paletteId) {
-                preferences[ThemePreferenceKeys.staticPaletteId] = StaticPaletteIds.sanitize(next.paletteId)
+                preferences[ThemePreferenceKeys.staticPaletteId] = sanitizeStaticPaletteId(id = next.paletteId)
             }
             if (next.dynamicColors != current.dynamicColors) {
                 preferences[ThemePreferenceKeys.dynamicColors] = next.dynamicColors
@@ -120,7 +121,7 @@ class DefaultSeasonalThemePreferencesDataSource(
             ?: return null
         return HolidayThemeSnapshot(
             season = season,
-            previousPaletteId = StaticPaletteIds.sanitize(this[SeasonalPreferenceKeys.previousPaletteId] ?: StaticPaletteIds.DEFAULT),
+            previousPaletteId = sanitizeStaticPaletteId(id = this[SeasonalPreferenceKeys.previousPaletteId] ?: StaticPaletteIds.DEFAULT),
             previousDynamicColors = this[SeasonalPreferenceKeys.previousDynamicColors] != false,
             previousThemeMode = this[SeasonalPreferenceKeys.previousThemeMode],
         )

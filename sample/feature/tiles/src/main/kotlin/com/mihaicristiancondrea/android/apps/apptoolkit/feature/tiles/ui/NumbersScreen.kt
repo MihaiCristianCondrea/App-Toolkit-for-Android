@@ -68,7 +68,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contrac
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.MeasureTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.states.BillSplitterToolUiState
@@ -98,7 +99,7 @@ fun NumbersScreen() {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
-    val catalogTools = catalogState.workspaceTools(MeasureTools)
+    val catalogTools = catalogState.workspaceTools(toolIds = WorkspaceToolIds.MEASURE)
     val counter: CounterToolViewModel = koinViewModel()
     val bill: BillSplitterToolViewModel = koinViewModel()
     val converter: UnitConverterToolViewModel = koinViewModel()
@@ -129,7 +130,7 @@ internal fun NumbersScreenContent(
     reaction: ReactionTestToolUiState = ReactionTestToolUiState(), searchQuery: String = "",
     onCounter: (CounterToolEvent) -> Unit = {},
     protractorAngle: Float = 45f,
-    catalogTools: List<ToolkitTile> = MeasureTools,
+    catalogTools: List<ToolkitTile> = WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles(),
     onTileAdded: (String) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {

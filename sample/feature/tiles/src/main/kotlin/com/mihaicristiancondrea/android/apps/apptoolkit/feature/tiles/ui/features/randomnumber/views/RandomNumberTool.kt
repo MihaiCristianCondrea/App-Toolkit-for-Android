@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolLongOrNull
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.digits.AnimatedDigit
 import java.text.NumberFormat
@@ -100,7 +100,7 @@ fun RandomNumberTool(state: RandomNumberToolUiState, onEvent: (RandomNumberToolE
                         }
                     }
                 }
-                Text(stringResource(R.string.tool_random_range, state.minimum.toToolLongOrNull() ?: 1L, state.maximum.toToolLongOrNull() ?: 100L), style = MaterialTheme.typography.bodySmall)
+                Text(stringResource(R.string.tool_random_range, parseToolLongOrNull(input = state.minimum) ?: 1L, parseToolLongOrNull(input = state.maximum) ?: 100L), style = MaterialTheme.typography.bodySmall)
             }
         }
         Text(stringResource(R.string.random_range), style = MaterialTheme.typography.labelLarge)
@@ -110,7 +110,7 @@ fun RandomNumberTool(state: RandomNumberToolUiState, onEvent: (RandomNumberToolE
                 val maximum = maxima[index]
                 SegmentedButton(
                     shape = SegmentedButtonDefaults.itemShape(index, maxima.size),
-                    selected = state.minimum.toToolLongOrNull() == 1L && state.maximum.toToolLongOrNull() == maximum,
+                    selected = parseToolLongOrNull(input = state.minimum) == 1L && parseToolLongOrNull(input = state.maximum) == maximum,
                     onClick = { onEvent(RandomNumberToolEvent.PresetSelected(maximum)) },
                 ) { Text(stringResource(R.string.tool_random_range, 1, maximum)) }
             }

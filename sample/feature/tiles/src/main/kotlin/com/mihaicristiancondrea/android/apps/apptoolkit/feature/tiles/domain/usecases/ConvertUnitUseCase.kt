@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.us
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.extensions.toToolDecimalOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolDecimalOrNull
 import java.math.BigDecimal
 import java.math.MathContext
 
@@ -32,7 +32,7 @@ class ConvertUnitUseCase {
      */
     operator fun invoke(input: String, from: ConversionUnit, to: ConversionUnit): String? {
         require(from.category == to.category)
-        val value = input.toToolDecimalOrNull() ?: return null
+        val value = parseToolDecimalOrNull(input = input) ?: return null
         val base = if (from == ConversionUnit.Fahrenheit) {
             value.subtract(BigDecimal("32")).multiply(BigDecimal("5"))
                 .divide(BigDecimal("9"), MathContext.DECIMAL64).add(BigDecimal("273.15"))

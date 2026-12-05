@@ -17,14 +17,21 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
-internal fun ToolkitTilesUiState.workspaceTools(defaults: List<ToolkitTile>): List<ToolkitTile> {
+/**
+ * Resolves the ordered [ToolkitTile] list for [toolIds], preferring loaded catalog entries and
+ * falling back to default workspace tiles while categories are not ready.
+ */
+internal fun ToolkitTilesUiState.workspaceTools(toolIds: List<String>): ImmutableList<ToolkitTile> {
     val current = when (val loadable = categories) {
         is Loadable.Ready -> loadable.value.flatMap { it.tiles }.associateBy { it.id }
         else -> emptyMap()
     }
-    return defaults.map { current[it.id] ?: it }
+    return toolIds.map { id -> current[id] ?: id.toWorkspaceToolkitTile() }.toImmutableList()
 }

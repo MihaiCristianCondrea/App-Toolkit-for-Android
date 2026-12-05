@@ -25,8 +25,8 @@ Collects device/report data and submits structured issues to a configured GitHub
 - `IssueReporterRepository` and its default implementation, `IssueReportRejectedException`, the
   device-info data-source contract, the GitHub remote source, the local device source, the request DTO,
   and its mapper.
-- The `GithubToken` Koin qualifier, and `toToken` (in `data/extensions`), which decodes the host's
-  base64 token for it.
+- The `GithubToken` Koin qualifier, and `decodeBase64Token` (in `data/converters`), which decodes
+  the host's base64 token for it.
 - The sheet's localized strings, including the texts for each GitHub refusal and each report check.
 
 ## Does not own

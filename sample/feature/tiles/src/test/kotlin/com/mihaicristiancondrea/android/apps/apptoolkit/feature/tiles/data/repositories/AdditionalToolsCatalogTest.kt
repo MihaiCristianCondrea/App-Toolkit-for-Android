@@ -20,9 +20,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.MeasureTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.PlayTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -55,27 +54,30 @@ class AdditionalToolsCatalogTest {
         assertFalse(ToolkitTileIds.COUNTER in catalogIds)
         assertFalse(ToolkitTileIds.DICE_ROLL in catalogIds)
 
-        val protractor = MeasureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
+        val measureTools = WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles()
+        val playTools = WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles()
+
+        val protractor = measureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
         assertNull(protractor.requestKey)
         assertEquals(ToolkitTileStatus.Available, protractor.status)
 
-        val visuals = MeasureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
+        val visuals = measureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
         assertTrue(visuals.titleResId != 0 && visuals.summaryResId != 0)
-        assertFalse(catalogIds.any { id -> PlayTools.any { it.id == id } })
+        assertFalse(catalogIds.any { id -> playTools.any { it.id == id } })
         assertTrue(ToolkitTileIds.WATER_EJECT in catalogIds)
         val bell = categories.single { it.id == "toys" }.tiles.single()
         assertEquals(ToolkitTileIds.BELL, bell.id)
         assertNull(bell.requestKey)
         assertEquals(ToolkitTileStatus.Available, bell.status)
-        assertTrue(PlayTools.any { it.id == bell.id })
+        assertTrue(playTools.any { it.id == bell.id })
 
         assertEquals(
             listOf(
                 ToolkitTileIds.RULER, ToolkitTileIds.PROTRACTOR, ToolkitTileIds.UNIT_CONVERTER,
                 ToolkitTileIds.BILL_SPLITTER, ToolkitTileIds.COUNTER, ToolkitTileIds.REACTION_TEST,
             ),
-            MeasureTools.map { it.id },
+            measureTools.map { it.id },
         )
-        assertTrue(MeasureTools.all { it.titleResId != 0 && it.summaryResId != 0 })
+        assertTrue(measureTools.all { it.titleResId != 0 && it.summaryResId != 0 })
     }
 }
