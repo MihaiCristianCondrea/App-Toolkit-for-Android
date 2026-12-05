@@ -32,7 +32,7 @@ screen of [`:library:feature:startup`](../startup/README.md).
 
 ## Does not own
 
-- The startup screen before it, `StartupProvider` and the permission request, owned by
+- The startup screen before it, `StartupPermissions` and the permission request, owned by
   [`:library:feature:startup`](../startup/README.md), which hands over to `OnboardingScreen` by key.
 - Deciding whether the first launch runs. The app starts on `StartupScreen` from
   `ShellHost(resolveStart = ...)` while its startup flag is set; see [Using it](#using-it).

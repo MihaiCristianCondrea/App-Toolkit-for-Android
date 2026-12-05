@@ -15,14 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.providers
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions
 
-/**
- * The host's answers for the startup screen, the first-launch start screen that hands over to
- * onboarding.
- */
-interface StartupProvider {
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 
-    /** The runtime permissions the startup screen asks for once, such as notifications. */
-    val requiredPermissions: Array<String>
-}
+/** The default static palette shared by the app theme and its palette picker. */
+val LocalDefaultThemePalette = staticCompositionLocalOf<ColorPalette> { bluePalette }

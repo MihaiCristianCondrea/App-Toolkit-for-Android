@@ -22,6 +22,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.Ap
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.di.consentModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule
@@ -30,9 +31,9 @@ import org.koin.core.module.Module
 import org.koin.dsl.module
 
 /**
- * Assembles shared providers, networking, and ads, consent, GMS, and update integrations for the
- * host graph. Preference bindings come once from `:library:core:datastore`, and shared ad
- * reporting is supplied here rather than required from each host.
+ * Assembles shared providers, default legal links, networking, and ads, consent, GMS, and update
+ * integrations for the host graph. Preference bindings come once from `:library:core:datastore`,
+ * and shared ad reporting is supplied here rather than required from each host.
  *
  * @param defaultAdsEnabled Fresh-install ads default; saved preferences take priority.
  */
@@ -44,12 +45,18 @@ fun appToolkitFoundationModules(
         telemetryModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
+        foundationConfigModule(),
         networkModule(hostBuildConfig = hostBuildConfig),
         consentModule,
         adsIntegrationModule(defaultAdsEnabled = defaultAdsEnabled),
         updateModule,
         googlePlayServicesModule,
     )
+
+/** Default [LegalLinks] shared across feature and settings modules; hosts override it by load order. */
+private fun foundationConfigModule(): Module = module {
+    single { LegalLinks() }
+}
 
 /** `:library:core:network` has no Koin dependency, so the Toolkit graph binds its client here. */
 private fun networkModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {

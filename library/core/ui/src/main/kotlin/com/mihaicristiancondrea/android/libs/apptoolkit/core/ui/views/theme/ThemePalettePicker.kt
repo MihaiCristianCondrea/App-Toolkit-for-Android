@@ -61,6 +61,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
@@ -114,6 +115,7 @@ fun ThemePalettePicker(
     val context: Context = LocalContext.current
     val isDynamicColors: Boolean = preferences.dynamicColors
     val staticPaletteId: String = preferences.staticPaletteId
+    val defaultPalette = LocalDefaultThemePalette.current
     val isAppInDarkTheme: Boolean = MaterialTheme.colorScheme.surface.luminance() < DARK_SURFACE_LUMINANCE
 
     val variantSwatches: ImmutableList<WallpaperSwatchColors> =
@@ -131,7 +133,7 @@ fun ThemePalettePicker(
     val isHalloweenSeason: Boolean = remember { LocalDate.now(ZoneId.systemDefault()).isHalloweenSeason }
 
     val staticOptions: ImmutableList<String> =
-        remember(isChristmasSeason, isHalloweenSeason, staticPaletteId, seasonalThemesUnlocked) {
+        remember(isChristmasSeason, isHalloweenSeason, staticPaletteId, seasonalThemesUnlocked, defaultPalette) {
             dedupeStaticPaletteIds(
                 options = filterSeasonalStaticPalettes(
                     baseOptions = StaticPaletteIds.withDefault,
@@ -141,12 +143,13 @@ fun ThemePalettePicker(
                     showAllYear = seasonalThemesUnlocked,
                 ),
                 selectedPaletteId = staticPaletteId,
+                defaultPalette = defaultPalette,
             ).toImmutableList()
         }
 
-    val staticSwatches: ImmutableList<WallpaperSwatchColors> = remember(staticOptions, isAppInDarkTheme) {
+    val staticSwatches: ImmutableList<WallpaperSwatchColors> = remember(staticOptions, isAppInDarkTheme, defaultPalette) {
         staticOptions.map { id ->
-            val palette = paletteById(id)
+            val palette = paletteById(id = id, defaultPalette = defaultPalette)
             (if (isAppInDarkTheme) palette.darkColorScheme else palette.lightColorScheme).toSwatchColors()
         }.toImmutableList()
     }

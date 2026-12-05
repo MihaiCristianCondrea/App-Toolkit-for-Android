@@ -56,8 +56,4 @@ dependencies {
     api(libs.androidx.multidex)
     api(libs.androidx.lifecycle.runtime.ktx)
     api(libs.androidx.lifecycle.process)
-
-    // AppToolkitApplication initializes Firebase and App Check; no Firebase type is in its API.
-    implementation(platform(libs.firebase.bom))
-    implementation(libs.firebase.appcheck.playintegrity)
 }

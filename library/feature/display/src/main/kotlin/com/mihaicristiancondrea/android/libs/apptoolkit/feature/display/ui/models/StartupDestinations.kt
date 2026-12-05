@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
 import androidx.compose.runtime.Immutable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * The places a host app can open on, in the order the startup page dialog lists them.
@@ -29,4 +31,7 @@ import androidx.compose.runtime.Immutable
  * @param destinations Each route with its label.
  */
 @Immutable
-data class StartupDestinations(val destinations: List<StartupDestination>)
+class StartupDestinations(destinations: List<StartupDestination>) {
+    /** The routes and labels in picker order. */
+    val destinations: ImmutableList<StartupDestination> = destinations.toImmutableList()
+}

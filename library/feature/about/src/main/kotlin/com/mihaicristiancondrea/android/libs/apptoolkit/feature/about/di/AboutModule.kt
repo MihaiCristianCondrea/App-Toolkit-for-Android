@@ -43,7 +43,7 @@ val aboutModule: Module = module {
         DefaultAboutDeviceInfoDataSource(context = get(), buildInfoRepository = get())
     }
 
-    single<DefaultAboutRepository> {
+    single<AboutRepository> {
         DefaultAboutRepository(
             deviceInfoDataSource = get(),
             buildInfoRepository = get(),
@@ -51,7 +51,6 @@ val aboutModule: Module = module {
             googlePlayServices = get(),
         )
     }
-    single<AboutRepository> { get<DefaultAboutRepository>() }
 
     viewModel {
         AboutViewModel(

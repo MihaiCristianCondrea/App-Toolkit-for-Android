@@ -11,9 +11,8 @@ libraries with the host's own feature modules.
 - `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
   sends from `onResume`.
 - `sampleAppModules`, the single source of truth used by runtime startup and DI graph tests.
-- `appToolkitHostModules`, which loads the Toolkit's modules before the host's and sets the
-  sample's shake-to-report configuration, and `appToolkitProvidersModule`, which binds the sample's
-  default theme palette and default `PrivacySettingsProvider`.
+- `sampleToolkitModules`, which loads the Toolkit modules with shake-to-report enabled, then adds
+  the sample's settings and onboarding extensions.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps
   feature's "More apps" carousel placed in the Quick Tools footer.
 - Serializable route keys, each in its own file under `app/navigation/` with explicit serialized identities.
@@ -22,10 +21,11 @@ libraries with the host's own feature modules.
   the Toolkit's pages from `toolkitGraph { }`. `startKeyFor` maps the stored start page to its tab.
 - The drawer header's `app_logo`.
 - The sample onboarding pages and their renderers, owned by
-  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Startup and settings providers
-  live in their corresponding sample features. `appModule` binds the `StartupDestinations` the
-  display settings offer: the three tabs with their labels. About uses the Toolkit's default device
-  report. This module passes the feature bindings to `appToolkitHostModules`, after the Toolkit's own modules.
+  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in
+  [`:sample:feature:settings`](../feature/settings/README.md). `appModule` binds the
+  `StartupDestinations` the display settings offer: the three tabs with their labels. About uses
+  the Toolkit's default device report and legal links. `appModule` also opts in to requesting
+  `POST_NOTIFICATIONS` at startup through `StartupPermissions`.
 - Application identity resources: launcher mipmaps and host-specific `xml/` configuration
   (shortcuts and widget provider info), including the shortcut target package generated from the
   released application ID.
@@ -67,7 +67,7 @@ Nothing. This is the application entry point.
 flowchart TD
     Process[Android process] --> App[AppToolkit Application]
     App --> Koin[initializeKoin]
-    Koin --> Adapter[appToolkitHostModules]
+    Koin --> Adapter[sampleToolkitModules]
     Adapter --> AppToolkit[AppToolkit module graph]
     Koin --> HostModules[App-specific data and feature bindings]
     App --> Lifecycle[Process/activity lifecycle]
@@ -110,10 +110,8 @@ The target SDK remains 37 and the minimum SDK remains 26.
   and its `an unavailable consent host is silent and a later resume retries` regression test.
 - The application module is the only place that knows the complete runtime graph, final manifest,
   and destination set; feature modules remain unaware of their siblings.
-- Host-to-toolkit module ordering lives in `appToolkitHostModules`, beside `sampleAppModules`,
-  because it connects the Toolkit with the features' provider modules. Toolkit modules load first,
-  then the host-wide defaults, then the feature provider modules, so Koin's later definitions keep
-  the host's overrides.
+- `sampleToolkitModules` loads the Toolkit defaults before the feature modules.
+  `sampleAppModules` adds the app's settings, startup permissions, and ads overrides afterward.
 - `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch
   start screens while onboarding is not done, the stored start page after. The splash screen stays
   up until `onReady`, so a default tab never flashes before the chosen one, and first launch no
@@ -140,7 +138,7 @@ The target SDK remains 37 and the minimum SDK remains 26.
 ## Public contracts
 
 Not a library. Its integration surface is the host configuration and app-specific modules passed
-through `appToolkitHostModules`, plus the final manifest/resource overrides.
+through `sampleToolkitModules`, plus the final manifest/resource overrides.
 
 The host inherits common application attributes, backup/data-extraction rules, colors and themes
 from `:library:apptoolkit`. Android's manifest and resource merger gives this application higher
@@ -162,7 +160,7 @@ the application-level locale link.
 this module. That is deliberate, it is what keeps the feature modules from depending on each other,
 but it does make this file a merge point.
 
-Reversing the order in `appToolkitHostModules` can replace host choices with Toolkit defaults.
+Reversing the order in `sampleAppModules` can replace host choices with Toolkit defaults.
 `HostKoinGraphTest` verifies constructor dependencies, and `AppToolkitSettingsModuleTest` resolves
 the settings provider bindings that composables request directly.
 

@@ -46,6 +46,8 @@ class AdsSettingsViewModel(
     private val repository: AdsSettingsRepository,
     private val consentRepository: ConsentRepository,
     telemetryRepository: TelemetryRepository,
+    /** Whether the debug-only display ads switch is visible. */
+    val showDisplayAdsSwitch: Boolean = false,
 ) : LoggedScreenViewModel<AdsSettingsUiState, AdsSettingsEvent>(
     initialState = AdsSettingsUiState(),
     telemetryRepository = telemetryRepository,

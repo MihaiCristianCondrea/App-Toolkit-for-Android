@@ -26,7 +26,7 @@ The sample's root settings rows, supplied to the Toolkit's settings page.
 
 ## Used by
 
-- `:sample:app`, which passes `settingsModule` to `appToolkitHostModules`.
+- `:sample:app`, which loads `settingsModule` after the Toolkit's modules.
 
 ## Flow chart
 

@@ -17,15 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.StartupViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.providers.StartupProvider
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-/** Binds the host's [StartupProvider], from [startupProviderFactory], and the startup screen's ViewModel. */
-fun startupModule(startupProviderFactory: () -> StartupProvider): Module = module {
-    single<StartupProvider> { startupProviderFactory() }
+/** Binds the startup ViewModel and an empty [StartupPermissions] configuration for hosts to override. */
+val startupModule: Module = module {
+    single { StartupPermissions() }
 
     viewModel {
         StartupViewModel(

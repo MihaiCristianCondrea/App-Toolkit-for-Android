@@ -21,8 +21,9 @@
 - `corePlatformModule(hostBuildConfig)` in `core.common.di` binds the dispatchers, installed-apps,
   AdMob application ID, clipboard and build-info sources and the apps metadata host.
   `appToolkitFoundationModules` includes it.
-- `rememberPrivacySettingsProvider()` in `core.ui.compositions` returns the app's
-  `PrivacySettingsProvider`, or the default links when none is bound.
+- `LegalLinks` in `core.ui.config` configures the URLs used by privacy, startup, diagnostics and FAQ.
+- `StartupPermissions` declares which runtime permissions startup should request. The Toolkit
+  checks permission availability and handles the request.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
 
@@ -111,8 +112,11 @@
   `data.constants`; and `AdsQualifiers` in `integration.ads.di`. Update these imports.
   `LocalAdsEnabled` is now a `Boolean?` that defaults to `null`, which means "follow the ads
   setting"; provide `true` or `false` to override it.
-- `PrivacySettingsProvider` moved to `core.ui.providers`. Startup, diagnostics and the FAQ menu
-  now open the app's privacy policy and terms links instead of the built-in defaults.
+- `LegalLinks` and `StartupPermissions` replace `PrivacySettingsProvider` and `StartupProvider`.
+  Load host configuration after the Toolkit bindings to override their defaults.
+- Firebase and App Check initialization moved to the Firebase integration. The Toolkit starts
+  integrations through `ApplicationStartup`, which hosts can replace in Koin.
+- The default theme and palette picker share the host's optional `ColorPalette` binding.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
   `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `String.toToken` in `feature.issuereporter.data.extensions`,
   `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in

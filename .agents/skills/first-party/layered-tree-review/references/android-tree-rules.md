@@ -102,13 +102,10 @@ banned names below.
 | `ui/views/`               | child rendering composables                                              |
 | `ui/styles/`              | independent UI style and defaults declarations                           |
 | `ui/effects/`             | independent effects: content wrappers, overlays and composition effects  |
-| `ui/utils/`               | UI-only helpers                                                          |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
 | `workers/`                | WorkManager workers: framework entry points                              |
 | `services/`               | services, tile services and AppFunctions: framework entry points         |
 | `receivers/`              | broadcast receivers: framework entry points                              |
-| `utils/extensions/`       | extensions reused across the module's layers                             |
-| `utils/constants/`        | constants reused across the module's layers                              |
 
 Never use, **checked**:
 
@@ -117,7 +114,7 @@ Never use, **checked**:
 | `presentation`                                                          | `ui`                                                      |
 | `datasource`, `datasources`                                             | the data source directly in `data/local` or `data/remote` |
 | `base`                                                                  | the shared screen parts of the UI layer                   |
-| `helper`, `helpers`, `util`                                             | `utils`                                                   |
+| `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility |
 | `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                |
 
 A data source sits directly in `data/local/` or `data/remote/`. Several data sources for distinct
@@ -250,9 +247,10 @@ those responsibilities.
   validator, or other category gets its own descriptive file in `data/extensions/`,
   `domain/extensions/` (when domain exists), or `ui/extensions/`. This applies even if it has
   one caller. More specialized source ownership can justify a narrower package.
-- A truly layer-neutral extension shared across layers may live in the module's
-  `utils/extensions/`. It must not create an invalid layer dependency. Move it to a core
-  module only when independent modules actually need the same operation.
+- When an operation crosses layers, first identify its owner. Platform queries and source
+  transformations belong to data. Display formatting and effects belong to UI. Navigation,
+  telemetry, startup, and dispatcher contracts belong to their existing responsibility packages.
+  Put a genuinely shared operation in a core module only when independent modules need it.
 ### Single-use values
 
 Write straightforward single-use dimensions and configuration at the call site. For example,
@@ -264,9 +262,9 @@ role fits.
 
 Keep named values for shared contracts, stable identifiers, public configuration, algorithms,
 gestures, physics and simulations. Place names with the owning contract or implementation. Group
-genuinely shared layer constants by concern in the owning layer's `constants/` package. Use
-`utils/constants/` for layer-neutral values shared across layers. Preserve the owner and
-dependency direction when multiple layers need the same value.
+genuinely shared layer constants by concern in the owning layer's `constants/` package. When
+multiple layers use the same value, keep it with its owning contract or operation and preserve
+the dependency direction.
 
 Keep each DataStore filename and typed preference key in its owning module's data layer,
 in `data/constants/` or beside its source. Share a definition when a source
@@ -364,8 +362,8 @@ constants in a named object. Keep independent mappers, formatters and extensions
   and `ui/views/CatalogRowPreview.kt` sits beside `ui/views/CatalogRow.kt`. The preview normally
   renders the stateless content.
 - Keep a feature's endpoint configuration in its owning data package, and feature-specific
-  extensions in the layer that uses them. Reserve module-level utils for code genuinely shared
-  across layers. Use names that identify what the values or functions do.
+  extensions in the layer that uses them. Put shared declarations with the contract or operation
+that owns them. Use names that identify what the values or functions do.
 
 - Give each independent class, interface, object, property, function or composable a file named
   after it or the responsibility it owns. Keep overloads and closely related declarations that

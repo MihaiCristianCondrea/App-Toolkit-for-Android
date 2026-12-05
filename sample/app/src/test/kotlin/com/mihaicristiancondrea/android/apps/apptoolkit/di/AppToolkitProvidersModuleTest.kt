@@ -17,23 +17,35 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
+import android.app.Application
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
 import org.junit.jupiter.api.Test
-import org.koin.core.qualifier.named
 import org.koin.dsl.koinApplication
+import org.koin.dsl.module
+import kotlin.test.assertSame
 
-/**
- * Checks the app's host-wide provider bindings; settings bindings have their own contract tests.
- */
+/** Resolves the startup contract without initializing an Android SDK on the JVM. */
 class AppToolkitProvidersModuleTest {
-
     @Test
-    fun `resolves the default theme palette`() {
-        val koin = koinApplication {
-            modules(appToolkitProvidersModule)
-        }.koin
-
-        koin.get<ColorPalette>(named(AppToolkitDiConstants.DEFAULT_THEME_PALETTE))
+    fun `a host can replace the default application startup`() {
+        val config = AppToolkitHostBuildConfig(
+            applicationId = "com.mihaicristiancondrea.android.apps.apptoolkit",
+            isDebugBuild = true,
+            versionName = "1.0.0",
+            versionCode = 1L,
+            githubToken = "",
+            faqProductId = "app-toolkit",
+        )
+        val startup = ApplicationStartup { _: Application -> }
+        val graph = koinApplication(createEagerInstances = false) {
+            modules(modules = sampleToolkitModules(hostBuildConfig = config))
+            modules(module { single<ApplicationStartup> { startup } })
+        }
+        try {
+            assertSame(startup, graph.koin.get<ApplicationStartup>())
+        } finally {
+            graph.close()
+        }
     }
 }

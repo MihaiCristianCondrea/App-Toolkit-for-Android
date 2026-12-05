@@ -45,7 +45,7 @@ val changelogModule: Module = module {
         )
     }
     single { ChangelogRemoteDataSource(client = get(), diagnostics = get()) }
-    single<DefaultChangelogRepository> {
+    single<ChangelogRepository> {
         DefaultChangelogRepository(
             remoteDataSource = get(),
             apiBaseUrl = get(
@@ -57,7 +57,6 @@ val changelogModule: Module = module {
             diagnostics = get(),
         )
     }
-    single<ChangelogRepository> { get<DefaultChangelogRepository>() }
 
     single<GetChangelogUseCase> {
         GetChangelogUseCase(

@@ -39,9 +39,8 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
@@ -52,6 +51,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.Ap
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
+import org.koin.compose.koinInject
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
@@ -61,7 +61,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  * @param config Version shown in the dialog.
  * @param showDialog Whether the version dialog is currently shown.
  * @param onShowDialogChange Requests a change to the version dialog's visibility.
- * @param style Button style for the overflow trigger; defaults to standard icon button ([GeneralButtonStyle.Text]).
+ * @param style Button style for the overflow trigger.
+ * @param legalLinks Terms of service and privacy policy URLs, resolved from the host graph by default.
  */
 @Composable
 fun FaqScreenMenuActions(
@@ -69,10 +70,10 @@ fun FaqScreenMenuActions(
     showDialog: Boolean,
     onShowDialogChange: (Boolean) -> Unit,
     style: GeneralButtonStyle = GeneralButtonStyle.Text,
+    legalLinks: LegalLinks = koinInject(),
 ) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
-    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     val navigator = LocalShellNavigator.current
     val showMenu = rememberSaveable { mutableStateOf(value = false) }
 
@@ -144,7 +145,7 @@ fun FaqScreenMenuActions(
             onClick = {
                 closeMenu()
                 telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_TERMS_OF_SERVICE))
-                context.openUrl(url = privacySettings.termsOfServiceUrl)
+                context.openUrl(url = legalLinks.termsOfServiceUrl)
             }
         )
 
@@ -154,7 +155,7 @@ fun FaqScreenMenuActions(
             onClick = {
                 closeMenu()
                 telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_PRIVACY_POLICY))
-                context.openUrl(url = privacySettings.privacyPolicyUrl)
+                context.openUrl(url = legalLinks.privacyPolicyUrl)
             }
         )
 

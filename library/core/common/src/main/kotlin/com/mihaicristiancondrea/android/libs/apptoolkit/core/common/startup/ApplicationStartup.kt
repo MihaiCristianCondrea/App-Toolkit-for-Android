@@ -15,14 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-plugins {
-    id("com.mihaicristiancondrea.android.apptoolkit.sample-module")
-}
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup
 
-android {
-    namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.feature.startup"
-}
+import android.app.Application
 
-dependencies {
-    api(project(":library:feature:startup"))
+/** Synchronous integration startup, called on the main thread before the host's asynchronous setup. */
+fun interface ApplicationStartup {
+    /** Initializes the selected integrations in their required order. Failures propagate to the host. */
+    fun initialize(application: Application)
+
+    /** Releases integrations initialized for a process that Android explicitly terminates. */
+    fun onTerminate() {}
 }

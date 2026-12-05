@@ -11,7 +11,8 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
   spacing scale (`Spacing`, `MaterialTheme.spacing`), size scale (`Size`, `MaterialTheme.size`),
   elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette selection under `ui.styles`,
   with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`,
-  `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in `ui.compositions`.
+  `LocalDefaultThemePalette`, `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in
+  `ui.compositions`.
 - Static, seasonal, monochrome, rose, and Material You color definitions, and
   `ColorScheme.applyDynamicVariant` (`ui.mappers`), which turns the wallpaper scheme into the chosen
   dynamic variant.
@@ -81,7 +82,7 @@ flowchart TD
 
 ## Public contracts
 
-- `AppTheme`, `AppThemeConfig`, `ColorPalette`, palette providers/values, theme models, and
+- `AppTheme`, `ColorPalette`, built-in palettes, theme models, and
   selection composables.
 - `Modifier.snowfall`, `SnowfallViewEffect`, and `SnowfallStyle`.
 - `Modifier.rainfall`, `RainfallViewEffect`, and `RainfallStyle`.
@@ -376,8 +377,9 @@ the fixed roles.
 
 `AppTheme` rebuilds its color scheme only when one of its inputs changes, and builds the wallpaper
 schemes only when dynamic colors are on. Light or dark follows the person's explicit choice, or the
-system when they follow it; battery saver does not override an explicit Light. `AppThemeConfig` is
-configuration set before the first composition, not observable state.
+system when they follow it. Battery saver does not override an explicit Light. `AppTheme` reads the
+host's optional `ColorPalette` binding and supplies it to the palette picker. Without a binding,
+`StaticPaletteIds.DEFAULT` uses the blue palette.
 
 Palette swatches show each accent's more colorful variant (role or container), so a light palette
 whose brand color sits in its container still shows that color. The mosaic is one cached drawing

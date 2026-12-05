@@ -24,7 +24,7 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 ## Host requirements
 
 - Use the Toolkit graph and host modules, or register `helpScreen()` and load
-  `faqModule(hostBuildConfig)`. The build config selects the debug or release catalog and
+  `faqModule(hostBuildConfig)` with a `LegalLinks` binding. The build config selects the debug or release catalog and
   provides `faqProductId`, which matches a catalog product ID or key.
 - The FAQ bindings use the host's Ktor client, diagnostics, telemetry and review use case.
   The `ui.navigation.FaqMenuActions` app bar slot resolves `AppVersionInfo`, which `faqModule`
@@ -43,7 +43,7 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 
 - `:library:core:common`, `:library:core:network` and `:library:core:ui`
   for shared configuration, networking and presentation. The menu's terms of service and privacy
-  policy links come from the app's `PrivacySettingsProvider` in `:library:core:ui`.
+  policy links come from the `LegalLinks` binding in `:library:core:ui`.
 - [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig`,
   `AdsQualifiers` and `rememberAdsEnabled`, which `FaqNativeAdCard` and `FaqScreen` use.
 - [`:library:navigation`](../../navigation/README.md) for the destination keys and shell graph.
@@ -62,6 +62,7 @@ flowchart TD
     Entry["helpScreen(): HelpScreen"] --> Screen["FaqScreen"]
     Entry --> Menu["FaqMenuActions / FaqScreenMenuActions"]
     Menu -->|"Licenses action"| Licenses["LicensesScreen"]
+    Links["LegalLinks"] --> Menu
     Screen --> Host["ScreenHost"]
     Host --> Content["FaqScreenContent"]
     Content --> List["FaqList"]

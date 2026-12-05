@@ -344,9 +344,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "state" to "use `states`",
             "view" to "use `views`",
             "contract" to "use `contracts`",
-            "util" to "use `utils`",
-            "helper" to "use `utils`",
-            "helpers" to "use `utils`",
+            "util" to "use the declaration's owning responsibility",
+            "utils" to "use the declaration's owning responsibility",
+            "helper" to "use the declaration's owning responsibility",
+            "helpers" to "use the declaration's owning responsibility",
             "base" to "shared screen parts live in `core.ui.screen`",
         )
 
@@ -384,7 +385,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         val ANALYTICS_REFERENCE_REGEX = Regex(
             "com\\.mihaicristiancondrea\\.android\\.libs\\.apptoolkit\\.(" +
                 "core\\.common\\.telemetry\\.(TelemetryRepository|AnalyticsReporter|models)\\b|" +
-                "core\\.common\\.utils\\.extensions\\.analytics\\b|" +
                 "core\\.ui\\.(?:(?:views|models)\\.)?analytics\\b|" +
                 "core\\.ui\\.compositions\\.(LocalTelemetry|ProvideTelemetry|rememberTelemetry)\\b|" +
                 "core\\.ui\\.extensions\\.logGa4Event\\b)" +

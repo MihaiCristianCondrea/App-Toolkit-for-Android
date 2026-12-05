@@ -35,14 +35,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * Looks up the [ColorPalette] for a static palette id.
  */
 object ThemePaletteProvider {
-    /**
-     * The palette used for the default id and for any id that is not known. The host sets it at
-     * startup, before the first composition.
-     */
-    var defaultPalette: ColorPalette = bluePalette
-
-    /** Returns the palette for [id], one of `StaticPaletteIds`, or [defaultPalette] for any other. */
-    fun paletteById(id: String): ColorPalette = when (id) {
+    /** Returns the built-in palette for [id], or the supplied [defaultPalette]. */
+    fun paletteById(id: String, defaultPalette: ColorPalette = bluePalette): ColorPalette = when (id) {
         StaticPaletteIds.MONOCHROME -> monochromePalette
         StaticPaletteIds.GOOGLE_BLUE -> bluePalette
         StaticPaletteIds.PURPLE -> purplePalette

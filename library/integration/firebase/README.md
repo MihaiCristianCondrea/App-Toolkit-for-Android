@@ -11,7 +11,9 @@ service wiring.
   reporting, with internal consent-status mapping in `data.mappers`.
 - `firebaseModule` Koin bindings. Its `TelemetryRepository` is `FirebaseTelemetryRepository` inside an
   `ObservedTelemetryRepository`, so every event also reaches the app's bound `AnalyticsObserver`s.
-- `services.FirebaseNotificationsService` and the module's Firebase manifest metadata defaults.
+- `startup.FirebaseStartup` initializes Firebase and installs its Play Integrity App Check provider.
+- `services.FirebaseNotificationsService`, the Firebase manifest metadata defaults and the Play
+  Integrity license-check permission.
 
 ## Does not own
 
@@ -74,7 +76,11 @@ flowchart TD
 
 ## Public contracts
 
-- `firebaseModule` and `services.FirebaseNotificationsService` declared in the manifest.
+- `firebaseModule`, `FirebaseStartup`, and `services.FirebaseNotificationsService`.
+
+The default Toolkit startup calls `FirebaseStartup.initialize`, installs the consent crash guard,
+and calls `FirebaseStartup.installAppCheck` before it starts billing or the host's background work.
+Hosts that select a different initialization sequence bind `ApplicationStartup`.
 
 ## Internal implementations
 

@@ -15,18 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants
 
-import androidx.compose.material3.ColorScheme
-
-/**
- * The host's own light and dark schemes for the `default` palette.
- *
- * These are configuration, not state: set them before the first composition, normally in
- * `Application.onCreate`. `AppTheme` reads them when one of its theme inputs changes, so a value
- * assigned while a screen is showing is not picked up until the next theme change.
- */
-object AppThemeConfig {
-    var customLightScheme: ColorScheme? = null
-    var customDarkScheme: ColorScheme? = null
-}
+internal const val CONSENT_LOG_TAG: String = "Consent"

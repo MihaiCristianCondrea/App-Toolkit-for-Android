@@ -46,8 +46,6 @@ import com.airbnb.lottie.compose.LottieConstants
 import com.airbnb.lottie.compose.rememberLottieComposition
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.R
@@ -60,10 +58,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 @Composable
 internal fun StartupWelcome(
     paddingValues: PaddingValues,
+    privacyPolicyUrl: String,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
-    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     val animationsDisabled: Boolean = remember(context) { context.isSystemAnimationDisabled() }
     val layoutDirection = LocalLayoutDirection.current
     val sectionMargin: Dp = MaterialTheme.spacing.extraLargeCompact
@@ -112,7 +110,7 @@ internal fun StartupWelcome(
                 InfoMessageSection(
                     message = stringResource(id = R.string.summary_browse_terms_of_service_and_privacy_policy),
                     learnMoreText = stringResource(id = CoreUiR.string.learn_more),
-                    learnMoreUrl = privacySettings.privacyPolicyUrl,
+                    learnMoreUrl = privacyPolicyUrl,
                 )
             }
         }

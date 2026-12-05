@@ -18,8 +18,13 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models
 
 import androidx.compose.runtime.Immutable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 
 /** The custom page renderers a host binds in Koin, one per [OnboardingPage.Custom] key it lists. */
 @Immutable
-data class OnboardingPageContents(val contents: List<OnboardingPageContent>)
+class OnboardingPageContents(contents: List<OnboardingPageContent>) {
+    /** The renderers in host registration order. */
+    val contents: ImmutableList<OnboardingPageContent> = contents.toImmutableList()
+}

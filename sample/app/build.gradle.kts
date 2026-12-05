@@ -233,7 +233,6 @@ dependencies {
     implementation(project(":sample:feature:faq"))
     implementation(project(":sample:feature:onboarding"))
     implementation(project(":sample:feature:settings"))
-    implementation(project(":sample:feature:startup"))
     implementation(project(":sample:feature:tiles"))
     implementation(project(":sample:widget"))
     // The Toolkit's convenience boundary: it exports every library module the app uses.

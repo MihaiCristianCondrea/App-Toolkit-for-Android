@@ -61,8 +61,8 @@ flowchart TD
 
 ## Architectural decisions
 
-- One process-scoped repository owns the single `BillingClient`, its callback listener, connection
-  retries, and purchase recovery.
+- One repository per Koin graph owns the `BillingClient`, its callback listener, connection retries,
+  and purchase recovery. The Toolkit startup resolves it after App Check.
 - One-time support purchases are consumable donations. Subscriptions are acknowledged instead,
   because a subscription token cannot be consumed and Play refunds one that is not acknowledged
   within three days. `Purchase` does not carry its product type, so the repository remembers the
@@ -94,8 +94,7 @@ flowchart TD
 
 - `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`,
   `ProductDetails.primaryOneTimePurchaseOffer()`, and `billingModule`.
-  Consumers inject `BillingRepository`: the implementation is a process-wide singleton behind an
-  internal constructor and `DefaultBillingRepository.getInstance(...)`.
+  Consumers inject `BillingRepository`. Koin constructs the default and closes it when the graph closes.
 
 ## Internal implementations
 

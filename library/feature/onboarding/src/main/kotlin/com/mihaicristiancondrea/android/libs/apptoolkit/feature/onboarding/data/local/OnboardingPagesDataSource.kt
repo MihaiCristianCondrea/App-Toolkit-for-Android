@@ -20,9 +20,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 
 /**
- * The host's onboarding pages in order. The host binds one. It may be static or read from remote
- * configuration, and it holds no UI.
+ * The host's onboarding pages in order. The ViewModel reads a snapshot when it is created.
+ * Supply bundled data or values already loaded into memory.
  */
 interface OnboardingPagesDataSource {
+    /** Returns the current snapshot without blocking the caller. */
     fun pages(): List<OnboardingPage>
 }

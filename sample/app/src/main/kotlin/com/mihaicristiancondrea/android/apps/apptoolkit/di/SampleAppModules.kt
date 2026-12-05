@@ -21,11 +21,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.di.catalogM
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.di.appsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.di.onboardingModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.di.settingsModule
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.startup.ui.providers.AppStartupProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.di.tilesModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.di.widgetModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitModules
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReporterConfig
 import org.koin.core.module.Module
 
 /** The exact Koin graph started by the sample application. */
@@ -39,10 +40,14 @@ fun sampleAppModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> =
     add(adsIntegrationModule)
 }
 
-/** Connects feature-owned host providers to the Toolkit without core-to-feature dependencies. */
-internal fun sampleToolkitModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> =
-    appToolkitHostModules(
-        hostBuildConfig = hostBuildConfig,
-        startupProviderFactory = ::AppStartupProvider,
-        hostProviderModules = listOf(settingsModule, onboardingModule),
+/** Loads feature-owned extensions after the Toolkit's defaults. */
+internal fun sampleToolkitModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> = buildList {
+    addAll(
+        appToolkitModules(
+            hostBuildConfig = hostBuildConfig,
+            issueReporterConfig = IssueReporterConfig(shakeToReportEnabled = true),
+        ),
     )
+    add(settingsModule)
+    add(onboardingModule)
+}

@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.mappers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItem
@@ -27,9 +27,9 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 /**
- * Builds the ordered privacy entries from the host-supplied [PrivacySettingsProvider].
+ * Builds the ordered privacy entries from the host-supplied [LegalLinks].
  */
-internal fun PrivacySettingsProvider.toPrivacyItems(): ImmutableList<PrivacyItem> {
+internal fun LegalLinks.toPrivacyItems(): ImmutableList<PrivacyItem> {
     val privacyPreferences = listOf(
         PrivacyItem.Preference(
             key = PrivacyItemKey.PRIVACY_POLICY,

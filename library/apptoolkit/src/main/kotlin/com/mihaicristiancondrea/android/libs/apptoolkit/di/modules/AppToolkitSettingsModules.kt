@@ -25,15 +25,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displ
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
 import org.koin.core.module.Module
 
-/**
- * Settings-related modules owned by the library.
- *
- * Host apps provide `SettingsProvider` and `PrivacySettingsProvider` implementations, and the
- * `StartupDestinations` their startup page offers, in modules loaded with these reusable toolkit
- * bindings. The About device report has a default binding, and a host may replace
- * `AboutDeviceInfoDataSource` the same way. Some are resolved from composables rather than
- * constructors, so constructor-only Koin verification cannot discover every requirement.
- */
+/** Settings feature bindings composed into the host's Koin graph. */
 fun appToolkitSettingsModules(): List<Module> = listOf(
     settingsModule,
     advancedSettingsModule,

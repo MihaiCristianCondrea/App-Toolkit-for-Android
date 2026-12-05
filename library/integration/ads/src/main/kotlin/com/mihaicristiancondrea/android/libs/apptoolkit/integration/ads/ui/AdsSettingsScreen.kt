@@ -26,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -39,7 +38,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contr
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.AdsSettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.AdsSettingsList
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -55,7 +53,6 @@ fun AdsSettingsScreen() {
     val viewModel: AdsSettingsViewModel = koinViewModel()
     val state: AdsSettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val telemetry = LocalTelemetry.current
-    val buildInfoRepository: BuildInfoRepository = koinInject()
     val context: Context = LocalContext.current
     val activity = LocalActivity.current
     val consentHost: ConsentHost? = remember(key1 = activity) { activity?.let(::ConsentHost) }
@@ -64,7 +61,7 @@ fun AdsSettingsScreen() {
         AdsSettingsScreenContent(
             state = state,
             onEvent = viewModel::onEvent,
-            showDisplayAdsSwitch = buildInfoRepository.isDebugBuild,
+            showDisplayAdsSwitch = viewModel.showDisplayAdsSwitch,
             onOpenPrivacyForm = {
                 consentHost?.let { host ->
                     viewModel.onEvent(event = AdsSettingsEvent.RequestConsent(host = host))

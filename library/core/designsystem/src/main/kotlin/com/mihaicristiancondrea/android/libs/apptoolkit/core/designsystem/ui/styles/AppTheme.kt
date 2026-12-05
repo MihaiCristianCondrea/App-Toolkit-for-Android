@@ -35,16 +35,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.findActivity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalBouncyAnimationsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.orDefaultOnStorageFailure
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
+import org.koin.compose.getKoin
 import org.koin.compose.koinInject
 
 /**
@@ -59,8 +61,7 @@ private fun resolveColorScheme(
     isDynamicColors: Boolean,
     dynamicPaletteVariant: Int,
     staticPaletteId: String,
-    customLightScheme: ColorScheme?,
-    customDarkScheme: ColorScheme?,
+    defaultPalette: ColorPalette,
     context: Context,
 ): ColorScheme {
     val chosen: ColorScheme = if (isDynamicColors && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -71,13 +72,8 @@ private fun resolveColorScheme(
         }
         dynamic.applyDynamicVariant(variant = dynamicPaletteVariant)
     } else {
-        val selectedPalette: ColorPalette = paletteById(id = staticPaletteId)
-        val useCustomOverride: Boolean = staticPaletteId == StaticPaletteIds.DEFAULT
-        if (isDarkTheme) {
-            (if (useCustomOverride) customDarkScheme else null) ?: selectedPalette.darkColorScheme
-        } else {
-            (if (useCustomOverride) customLightScheme else null) ?: selectedPalette.lightColorScheme
-        }
+        val selectedPalette = paletteById(id = staticPaletteId, defaultPalette = defaultPalette)
+        if (isDarkTheme) selectedPalette.darkColorScheme else selectedPalette.lightColorScheme
     }
 
     return if (isAmoledMode && isDarkTheme) {
@@ -90,8 +86,8 @@ private fun resolveColorScheme(
 /**
  * Applies the stored appearance and provides UI preferences through dynamic composition locals.
  * Preference changes recompose their readers; the color scheme is rebuilt only when its inputs
- * change. Configure [AppThemeConfig] before the first composition. If the stored
- * preferences cannot be read, the defaults apply instead of the app failing.
+ * change. Supply a [ColorPalette] binding to set the host's default palette. The blue palette
+ * applies when none is bound, and unreadable preferences fall back to their defaults.
  */
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
@@ -106,14 +102,12 @@ fun AppTheme(content: @Composable () -> Unit) {
     }.collectAsStateWithLifecycle(initialValue = true)
 
     val isDarkTheme: Boolean = isAppInDarkTheme(themeMode = themePreferences.themeMode)
-    val customLightScheme: ColorScheme? = AppThemeConfig.customLightScheme
-    val customDarkScheme: ColorScheme? = AppThemeConfig.customDarkScheme
+    val defaultPalette = getKoin().getOrNull<ColorPalette>() ?: bluePalette
 
     val colorScheme: ColorScheme = remember(
         isDarkTheme,
         themePreferences,
-        customLightScheme,
-        customDarkScheme,
+        defaultPalette,
         context,
     ) {
         resolveColorScheme(
@@ -122,8 +116,7 @@ fun AppTheme(content: @Composable () -> Unit) {
             isDynamicColors = themePreferences.dynamicColors,
             dynamicPaletteVariant = themePreferences.dynamicPaletteVariant,
             staticPaletteId = themePreferences.staticPaletteId,
-            customLightScheme = customLightScheme,
-            customDarkScheme = customDarkScheme,
+            defaultPalette = defaultPalette,
             context = context,
         )
     }
@@ -141,6 +134,7 @@ fun AppTheme(content: @Composable () -> Unit) {
     }
 
     CompositionLocalProvider(
+        LocalDefaultThemePalette provides defaultPalette,
         LocalBouncyAnimationsEnabled provides bouncyAnimationsEnabled.value,
         LocalShowBottomBarLabels provides showBottomBarLabels.value,
     ) {

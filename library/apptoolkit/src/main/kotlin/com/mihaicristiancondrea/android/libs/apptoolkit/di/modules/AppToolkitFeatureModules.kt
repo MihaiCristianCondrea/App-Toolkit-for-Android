@@ -15,15 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-/*
- * Copyright (©) 2026 Mihai-Cristian Condrea
- *
- * This program is free software: you can redistribute it and/or modify
- * it under the terms of the GNU General Public License as published by
- * the Free Software Foundation, either version 3 of the License, or
- * (at your option) any later version.
- */
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
@@ -38,7 +29,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.licenses.di.lice
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.di.onboardingModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.di.startupModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.providers.StartupProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.di.supportModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.di.reviewModule
 import org.koin.core.module.Module
@@ -51,11 +41,10 @@ import org.koin.dsl.module
  */
 fun appToolkitFeatureModules(
     hostBuildConfig: AppToolkitHostBuildConfig,
-    startupProviderFactory: () -> StartupProvider,
     issueReporterConfig: IssueReporterConfig = IssueReporterConfig(),
 ): List<Module> = listOf(
     appToolkitCoreModule(hostBuildConfig = hostBuildConfig),
-    startupModule(startupProviderFactory = startupProviderFactory),
+    startupModule,
     onboardingModule,
     supportModule,
     faqModule(hostBuildConfig = hostBuildConfig),

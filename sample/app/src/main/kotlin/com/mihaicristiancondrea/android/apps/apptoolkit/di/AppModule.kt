@@ -17,12 +17,14 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
+import android.Manifest
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -37,6 +39,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as Tiles
  * unaware of each other; the drawer and tabs are declared in `appGraph`.
  */
 val appModule: Module = module {
+    single { StartupPermissions(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS)) }
+
     viewModel {
         MainViewModel(
             consentRepository = get(),

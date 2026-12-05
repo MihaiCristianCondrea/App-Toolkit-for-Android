@@ -23,8 +23,10 @@ screen's easter egg unlocks.
   wallpaper colors and palette.
 - `SeasonalThemeManager`, `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, its state and
   event, and `HolidayGreetingDialog`.
-- `themeSettingsModule`, which registers the built-in qualified palettes and resolves the host's
-  default palette override, falling back to blue.
+- `themeSettingsModule`, which binds the theme settings search provider, `ThemeSettingsViewModel`,
+  `SeasonalThemeOverlayViewModel`, and `SeasonalThemeManager`. Built-in palettes are no longer
+  registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls
+  back to `bluePalette`.
 - `rememberPaletteImageVector` (`ui/views`), the palette icon of the palette row.
 - Localized resources for the page and the seasonal themes.
 

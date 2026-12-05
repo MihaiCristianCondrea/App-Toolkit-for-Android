@@ -23,17 +23,4 @@ object AppToolkitDiConstants {
     const val GITHUB_CHANGELOG = "github_changelog"
     const val ANDROID_APPS_METADATA_API_BASE_URL = "android_apps_metadata_api_base_url"
 
-    const val DEFAULT_THEME_PALETTE = "default_theme_palette"
-    const val MONOCHROME_THEME_PALETTE = "monochromePalette"
-    const val BLUE_THEME_PALETTE = "bluePalette"
-    const val PURPLE_THEME_PALETTE = "purplePalette"
-    const val ANDROID_THEME_PALETTE = "androidPalette"
-    const val GREEN_THEME_PALETTE = "greenPalette"
-    const val RED_THEME_PALETTE = "redPalette"
-    const val ORANGE_THEME_PALETTE = "orangePalette"
-    const val YELLOW_THEME_PALETTE = "yellowPalette"
-    const val ROSE_THEME_PALETTE = "rosePalette"
-    const val CHRISTMAS_THEME_PALETTE = "christmasPalette"
-    const val HALLOWEEN_THEME_PALETTE = "halloweenPalette"
-    const val SKIN_THEME_PALETTE = "skinPalette"
 }

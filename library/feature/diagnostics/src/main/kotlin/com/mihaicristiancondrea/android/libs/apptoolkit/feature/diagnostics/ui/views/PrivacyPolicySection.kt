@@ -37,18 +37,17 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
+import org.koin.compose.koinInject
 
-/** Displays the onboarding privacy note and a button that opens the privacy policy. */
+/** Displays the onboarding privacy note and opens [privacyPolicyUrl], which defaults to the host's policy. */
 @Composable
-fun PrivacyPolicySection() {
+fun PrivacyPolicySection(privacyPolicyUrl: String = koinInject<LegalLinks>().privacyPolicyUrl) {
     val context: Context = LocalContext.current
-    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     val appContext = remember(key1 = context) { context.applicationContext }
 
     val errorText: String = stringResource(id = R.string.error)
@@ -72,7 +71,7 @@ fun PrivacyPolicySection() {
         GeneralButton(
             style = GeneralButtonStyle.Outlined,
             onClick = {
-                if (!context.openUrl(url = privacySettings.privacyPolicyUrl)) {
+                if (!context.openUrl(url = privacyPolicyUrl)) {
                     Toast.makeText(appContext, errorText, Toast.LENGTH_SHORT).show()
                 }
             },

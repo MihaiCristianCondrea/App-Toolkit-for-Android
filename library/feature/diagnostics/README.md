@@ -32,7 +32,7 @@ analytics and advertising consents behind it, on a settings page and on an onboa
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:ui`,
   [`:library:navigation`](../../navigation/README.md) and `:library:integration:consent`. The
-  privacy policy links come from the app's `PrivacySettingsProvider` in `:library:core:ui`.
+  privacy policy URLs come from the `LegalLinks` binding in `:library:core:ui`.
 - No other feature module.
 
 ## Used by
@@ -49,6 +49,8 @@ flowchart TD
     Onboarding[TelemetryOnboardingPage] --> VM
     Screen --> VM[UsageAndDiagnosticsViewModel]
     Screen --> Content[UsageAndDiagnosticsScreenContent]
+    Links[LegalLinks] --> Screen
+    Links --> Onboarding
     Content -->|privacy choices row| Dialog[FirebaseConsentDialog]
     Content -->|switch, dialog choices| VM
     VM -->|observeSettings| Repo[UsageAndDiagnosticsRepository]

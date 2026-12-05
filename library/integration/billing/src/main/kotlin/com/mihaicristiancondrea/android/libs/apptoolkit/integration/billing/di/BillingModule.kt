@@ -23,23 +23,23 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.DefaultBillingRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 
-/**
- * Koin module for the billing integration.
- */
-val billingModule: Module = module {
-    single<BillingRepository>(createdAtStart = true) {
-        val dispatchers = get<DispatcherProvider>()
-        DefaultBillingRepository.getInstance(
-            context = get(),
-            dispatchers = dispatchers,
-            diagnostics = get(),
-            externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
-        )
-    } onClose { repository -> repository?.close() }
+/** Owns one Billing client per Koin graph and closes it with the graph. */
+val billingModule: Module
+    get() = module {
+        single<BillingRepository> {
+            val dispatchers = get<DispatcherProvider>()
+            DefaultBillingRepository(
+                context = androidContext().applicationContext,
+                dispatchers = dispatchers,
+                diagnostics = get(),
+                externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
+            )
+        } onClose { repository -> repository?.close() }
 
-    single<BillingCore> { get<BillingRepository>() }
-}
+        single<BillingCore> { get<BillingRepository>() }
+    }

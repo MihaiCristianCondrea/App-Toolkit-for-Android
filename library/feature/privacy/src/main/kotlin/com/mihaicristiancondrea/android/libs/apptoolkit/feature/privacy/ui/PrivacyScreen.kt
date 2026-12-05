@@ -54,8 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.Permissi
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * The privacy and legal rows the host's `PrivacySettingsProvider` supplies: policy links, and the
- * permissions, ads and usage and diagnostics pages.
+ * Shows the configured legal links and opens the permissions, ads, and diagnostics pages.
  *
  * Owns [PrivacyViewModel], tracking and navigation. Each tap reports [PrivacyEvent.ItemClicked],
  * then link rows open in the browser and page rows navigate to their Toolkit key, so an app

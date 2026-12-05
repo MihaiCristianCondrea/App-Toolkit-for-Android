@@ -17,6 +17,8 @@ Platform (UMP).
   `UsageAndDiagnosticsPreferencesDataSource` over the shared `settings` Preferences DataStore, under
   the keys in `data/constants/ConsentPreferenceKeys`.
 - Mapping host availability into consent behavior.
+- `startup.ConsentSdkCrashGuard`, which wraps the process exception handler to swallow the known
+  UMP 4.0.0 empty-error-body metrics-ping crash and report it as a non-fatal.
 
 ## Does not own
 
@@ -85,8 +87,8 @@ flowchart TD
 
 ## Public contracts
 
-- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, and `data.extensions.ConsentHostAvailability`
-  (`ConsentHost.isAlive`, `ConsentHost.canShowConsentForm`).
+- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, `ConsentSdkCrashGuard`, and
+  `data.extensions.ConsentHostAvailability` (`ConsentHost.isAlive`, `ConsentHost.canShowConsentForm`).
 - `ConsentHost(activity)`, which builds the host from the activity a page reads from
   `LocalActivity.current`. It replaced About's `GmsHostFactory`.
 
@@ -130,6 +132,7 @@ coordination:
 - UMP receives an AdMob application ID only when the host-manifest provider resolves a valid value;
   there is no library fallback ID.
 
-[`ConsentSdkCrashGuard`](../../core/common/README.md) narrowly covers any remaining SDK telemetry
-failure. Remove that guard only after the exact empty-body read is verified as fixed in the released
-UMP artifact, preferably by inspecting the artifact rather than relying only on release notes.
+`ConsentSdkCrashGuard` in `startup` wraps the process exception handler after Firebase has installed
+Crashlytics. It reports the known UMP metrics failure as a non-fatal and delegates every other crash
+to the existing handler. The Toolkit enables the guard by default. Hosts opt out with
+`appToolkitModules(installConsentCrashGuard = false, ...)`.

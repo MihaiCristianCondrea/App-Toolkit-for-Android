@@ -38,9 +38,8 @@ page frame, state handling, analytics hooks, and shared components.
 - Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
   Koin and another resolves it, so neither depends on the other. `NoDataAdContent` (in `providers`)
   works the same way for the ad in `NoDataScreen`: `:library:integration:ads` binds it.
-- `PrivacySettingsProvider` (in `providers`), the app's legal URLs, with defaults from `AppLinks`.
-  `rememberPrivacySettingsProvider()` (in `compositions`) returns the bound one, or the defaults when
-  the app binds none, so the privacy, onboarding, diagnostics and FAQ screens open the same links.
+- `LegalLinks` (in `config`) holds the app's legal URLs, with defaults from `AppLinks`. The privacy,
+  startup, diagnostics and FAQ screens share the host graph's binding.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
   `ScaffoldFabs` with `FabHost` (and `LocalFabHost` in `compositions`) let a screen put its own

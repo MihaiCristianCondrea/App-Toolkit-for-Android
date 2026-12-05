@@ -17,7 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 
 /**
  * Returns a list of static palette IDs with duplicate palettes removed.
@@ -29,8 +31,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 fun dedupeStaticPaletteIds(
     options: List<String>,
     selectedPaletteId: String,
+    defaultPalette: ColorPalette = bluePalette,
 ): List<String> {
-    val resolvedPalettes = options.associateWith { paletteById(it) }
+    val resolvedPalettes = options.associateWith { id -> paletteById(id = id, defaultPalette = defaultPalette) }
     val uniqueIds = mutableListOf<String>()
 
     for (id in options) {

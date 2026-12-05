@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataSt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.DefaultAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
@@ -44,7 +45,7 @@ import org.koin.dsl.onClose
  * @param defaultAdsEnabled Used only when storage contains no ads enablement choice.
  */
 fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
-    single<AdsPreferencesDataSource>(createdAtStart = true) {
+    single<AdsPreferencesDataSource> {
         DefaultAdsPreferencesDataSource(
             dataStore = get(qualifier = named(name = DataStoreQualifiers.SETTINGS)),
             dispatchers = get(),
@@ -88,6 +89,7 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
             repository = get(),
             consentRepository = get(),
             telemetryRepository = get(),
+            showDisplayAdsSwitch = get<BuildInfoRepository>().isDebugBuild,
         )
     }
 }

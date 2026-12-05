@@ -27,5 +27,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.
  * feature's page model.
  */
 interface OnboardingPagesRepository {
+    /** Returns the page list in display order without blocking the caller. */
     fun pages(): List<OnboardingPage>
 }

@@ -50,6 +50,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -62,12 +63,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Ex
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.UsageAndDiagnosticsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.contracts.UsageAndDiagnosticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.UsageAndDiagnosticsToggleCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.PrivacyPolicySection
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.states.UsageAndDiagnosticsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.FirebaseConsentDialog
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -85,6 +86,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun TelemetryOnboardingPage(isSelected: Boolean) {
     val viewModel: UsageAndDiagnosticsViewModel = koinViewModel()
+    val privacyPolicyUrl = koinInject<LegalLinks>().privacyPolicyUrl
     val state: UsageAndDiagnosticsUiState by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState: SnackbarHostState = rememberPageSnackbarHostState()
     val drawsOwnHost: Boolean = snackbarHostState !== LocalPageSnackbarHostState.current
@@ -92,6 +94,7 @@ fun TelemetryOnboardingPage(isSelected: Boolean) {
     Box(modifier = Modifier.fillMaxSize()) {
         TelemetryOnboardingPageContent(
             state = state,
+            privacyPolicyUrl = privacyPolicyUrl,
             isSelected = isSelected,
             onEvent = viewModel::onEvent,
         )
@@ -122,6 +125,7 @@ fun TelemetryOnboardingPage(isSelected: Boolean) {
 @Composable
 internal fun TelemetryOnboardingPageContent(
     state: UsageAndDiagnosticsUiState,
+    privacyPolicyUrl: String,
     isSelected: Boolean,
     onEvent: (UsageAndDiagnosticsEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -211,7 +215,7 @@ internal fun TelemetryOnboardingPageContent(
 
             LargeVerticalSpacer()
 
-            PrivacyPolicySection()
+            PrivacyPolicySection(privacyPolicyUrl = privacyPolicyUrl)
         }
     }
 

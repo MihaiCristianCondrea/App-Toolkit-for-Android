@@ -59,7 +59,7 @@ import kotlin.time.Duration.Companion.milliseconds
 /**
  * Shares one Play Billing client per process and settles outstanding purchases on connection.
  *
- * Use [getInstance] to share the client and its purchase listener.
+ * Koin shares one client and purchase listener through the BillingRepository binding.
  */
 class DefaultBillingRepository internal constructor(
     context: Context,
@@ -113,32 +113,6 @@ class DefaultBillingRepository internal constructor(
     private val billingClient: BillingClient = billingClientFactory(context, this)
 
     companion object {
-        @Volatile
-        private var INSTANCE: DefaultBillingRepository? = null
-
-        /** Returns the singleton backed by the application [context]. */
-        fun getInstance(
-            context: Context,
-            dispatchers: DispatcherProvider,
-            diagnostics: DiagnosticsReporter,
-            externalScope: CoroutineScope,
-        ): DefaultBillingRepository {
-            return INSTANCE ?: synchronized(lock = this) {
-                INSTANCE ?: DefaultBillingRepository(
-                    context = context.applicationContext,
-                    dispatchers = dispatchers,
-                    diagnostics = diagnostics,
-                    externalScope = externalScope,
-                ).also { INSTANCE = it }
-            }
-        }
-
-        private fun clearInstance(closed: DefaultBillingRepository) {
-            synchronized(lock = this) {
-                if (INSTANCE === closed) INSTANCE = null
-            }
-        }
-
         private fun defaultBillingClient(
             context: Context,
             listener: PurchasesUpdatedListener,
@@ -561,8 +535,6 @@ class DefaultBillingRepository internal constructor(
     override fun close() {
         scope.cancel()
         billingClient.endConnection()
-        // A closed client cannot reconnect, so the next getInstance must build a new repository.
-        clearInstance(closed = this)
     }
 
     private fun emitPurchaseResult(result: PurchaseResult, productIds: List<String> = emptyList()) {

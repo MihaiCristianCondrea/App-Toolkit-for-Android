@@ -44,7 +44,7 @@ Android utility abstractions shared across the toolkit.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
-- The Play Integrity license-check manifest permission required by the shared App Check setup.
+- `ApplicationStartup`, the synchronous integration startup contract called by `AppToolkitApplication`.
 - The `App Name` placeholders for `app_name` and `app_full_name`, plus the default copyright
   resource used by toolkit UI. A host replaces the name resources with its application identity.
 
@@ -117,7 +117,7 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
   `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
-  `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
+  `ApplicationStartup`, `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
 - `AppToolkitHostBuildConfig`, DI qualifiers, common result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
@@ -126,7 +126,7 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 
 - Public: `StandardDispatchers`, the production `DispatcherProvider`, and `AppToolkitApplication`,
   the base class a host application extends.
-- Internal or small: Android adapters, extensions, and crash guards.
+- Internal or small: Android adapters and extensions.
 
 ## Current risks
 
@@ -154,16 +154,7 @@ publisher account. The current contract deliberately prevents that regression:
 - Hosts should let the `:library:integration:ads` `AppOpenAdController` initialize Mobile Ads; separate initialization with another ID
   can recreate the mismatch.
 
-UMP 4.0.0 can also throw `NoSuchElementException` from `Scanner.next()` on its executor when a
-metrics error response has an empty body. `ConsentSdkCrashGuard` is installed by `AppToolkitApplication`
-immediately after Firebase initialization so it wraps the Crashlytics handler. It suppresses only a
-non-main-thread `NoSuchElementException` whose stack contains both `java.util.Scanner` and
-`com.google.android.gms.internal.consent_sdk`; every other throwable is delegated unchanged. The
-suppressed telemetry failure is recorded through `DiagnosticsReporter.recordNonFatal`.
-
-Hosts may opt out by overriding `installsConsentSdkCrashGuard` with `false`. Do not broaden the
-guard predicate, and do not remove the guard until the affected UMP artifact behavior is verified as
-fixed. `AdMobAppIdDataSourceTest` and `ConsentSdkCrashGuardTest` protect these contracts.
+The consent integration owns its SDK crash guard. See the [consent integration](../../integration/consent/README.md) for its installation and opt-out policy.
 
 ### Ads helpers moved to `:library:integration:ads`
 

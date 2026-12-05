@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
@@ -30,14 +30,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.state
 import kotlinx.coroutines.Job
 
 /**
- * ViewModel for the privacy page: the rows built from [PrivacySettingsProvider].
+ * Builds the privacy rows from [LegalLinks] and reports row interactions.
  *
- * The provider only returns URLs, so this needs no dispatcher. A provider that throws is
- * [Loadable.Failed], reported to telemetry, with a retry. Opening a row's link or page needs a
- * `Context` or the navigator, so the screen does it.
+ * The screen opens URLs and navigates to Toolkit destinations.
  */
 class PrivacyViewModel(
-    private val provider: PrivacySettingsProvider,
+    private val legalLinks: LegalLinks,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<PrivacyUiState, PrivacyEvent>(
     initialState = PrivacyUiState(),
@@ -58,7 +56,7 @@ class PrivacyViewModel(
         }
     }
 
-    /** Builds the privacy rows from the host provider. Duplicate requests share an active load. */
+    /** Builds the privacy rows from the configured links. Duplicate requests share an active load. */
     private fun loadItems() {
         loadJob = loadJob.ifIsActive {
             launchReport(
@@ -66,7 +64,7 @@ class PrivacyViewModel(
                 onError = { error -> setState { copy(items = error.toFailed()) } },
             ) {
                 setState { copy(items = Loadable.Loading) }
-                val items = provider.toPrivacyItems()
+                val items = legalLinks.toPrivacyItems()
                 setState { copy(items = Loadable.Ready(value = items)) }
             }
         }

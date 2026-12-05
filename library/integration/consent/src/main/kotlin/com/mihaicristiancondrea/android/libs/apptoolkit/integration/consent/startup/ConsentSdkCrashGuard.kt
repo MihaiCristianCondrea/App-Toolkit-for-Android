@@ -15,10 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.crash
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.startup
 
 import android.os.Looper
 import android.util.Log
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.CONSENT_LOG_TAG
 
 /**
  * Keeps a known crash inside the User Messaging Platform SDK from killing the host process.

@@ -17,19 +17,19 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
+import android.Manifest
 import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.providers.AppSettingsProvider
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.startup.ui.providers.AppStartupProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.providers.SettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.providers.StartupProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
 import io.mockk.every
 import io.mockk.mockk
 import org.junit.jupiter.api.Test
@@ -38,6 +38,7 @@ import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertSame
 
 /** Resolves the feature-owned settings providers from the app's Toolkit composition. */
 class AppToolkitSettingsModuleTest {
@@ -83,14 +84,31 @@ class AppToolkitSettingsModuleTest {
         try {
             assertIs<AppSettingsProvider>(koin.get<SettingsProvider>())
             assertIs<DefaultAboutDeviceInfoDataSource>(koin.get<AboutDeviceInfoDataSource>())
-            assertIs<AppStartupProvider>(koin.get<StartupProvider>())
-            koin.get<PrivacySettingsProvider>()
+            assertEquals(
+                listOf(Manifest.permission.POST_NOTIFICATIONS),
+                koin.get<StartupPermissions>().permissions,
+            )
+            assertEquals(LegalLinks(), koin.get<LegalLinks>())
             assertEquals(
                 listOf(ToolkitTilesScreen.ROUTE_ID, NumbersScreen.ROUTE_ID, PlayScreen.ROUTE_ID),
                 koin.get<StartupDestinations>().destinations.map { it.route },
             )
         } finally {
             koin.close()
+        }
+    }
+
+    @Test
+    fun `host legal links replace the toolkit default`() {
+        val links = LegalLinks(privacyPolicyUrl = "https://example.com/privacy")
+        val context = koinApplication(createEagerInstances = false) {
+            modules(modules = sampleToolkitModules(hostBuildConfig = hostBuildConfig))
+            modules(module { single { links } })
+        }
+        try {
+            assertSame(links, context.koin.get<LegalLinks>())
+        } finally {
+            context.close()
         }
     }
 }

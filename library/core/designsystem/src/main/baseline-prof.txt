@@ -62,5 +62,3 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors/ColorPalette$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/models/icons/IconSource;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/models/icons/IconSource$**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/AppThemeConfig;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/AppThemeConfig$**;->**(**)**
