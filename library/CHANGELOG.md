@@ -27,7 +27,8 @@
 - `FaqLocalDataSource` and `FaqRemoteDataSource` are interfaces, with `ResourceFaqLocalDataSource`
   and `KtorFaqRemoteDataSource` as the defaults. A host replaces either source alone; the FAQ
   repository keeps its normalization and fallback policy.
-- `OnboardingPages` and `OnboardingPage` in `feature.onboarding.config`.
+- `OnboardingPages` in `feature.onboarding.data.models`, the immutable page snapshot that
+  `OnboardingPagesDataSource.pages()` and `OnboardingPagesRepository.pages()` return.
 - `LegalLinks` in `core.ui.config` configures the URLs used by privacy, startup, diagnostics and FAQ.
 - `StartupPermissions` declares which runtime permissions startup should request. The Toolkit
   checks permission availability and handles the request.
@@ -151,9 +152,10 @@
   `core.common.data.constants` or `core.common.ui.constants`, and `AdLoadReporter` to
   `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
   is internal; use `ClipboardWriter`.
-- Onboarding pages are host configuration. A host binds `OnboardingPages` (`feature.onboarding.config`)
-  listing `OnboardingPage.Info` (string and drawable resource ids) and `OnboardingPage.Custom` pages,
-  which `OnboardingViewModel` reads when it is created. Custom pages are drawn by
+- Onboarding pages are data. A host binds an `OnboardingPagesDataSource` returning an
+  `OnboardingPages` snapshot of `OnboardingPage.Info` (string and drawable resource ids) and
+  `OnboardingPage.Custom` pages, which the screen reads through `OnboardingPagesRepository` and its
+  ViewModel. Custom pages are drawn by
   the `OnboardingPageContents` the host binds. `DefaultOnboardingIconContainer` takes a `Painter`.
 - `AdsSettingsRepository` moved to `integration.ads.data.repositories` and `OnboardingRepository`
   to `feature.onboarding.data.repositories`, each beside its implementation. Update these imports.
@@ -198,8 +200,7 @@
   `AppVersionInfo`; FAQ reads `BuildInfo`.
 - `ClipboardRepository` and `DefaultClipboardRepository`; inject `ClipboardWriter`.
 - `BillingCore`; inject `BillingRepository`.
-- `OnboardingPagesDataSource`, `OnboardingPagesRepository` and `DefaultOnboardingPagesRepository`;
-  bind `OnboardingPages`.
+
 
 ---
 

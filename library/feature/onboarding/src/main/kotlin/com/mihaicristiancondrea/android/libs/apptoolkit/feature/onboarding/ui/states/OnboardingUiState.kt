@@ -18,12 +18,12 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
 /**
- * Everything the onboarding screen renders. The pages come from [OnboardingPages][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPages]
+ * Everything the onboarding screen renders. The pages come from [OnboardingPages][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPages]
  * and are there from the start, so nothing here loads.
  *
  * @property pages The host's pages in order.

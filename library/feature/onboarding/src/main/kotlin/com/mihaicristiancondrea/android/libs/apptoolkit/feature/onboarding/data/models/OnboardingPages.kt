@@ -15,18 +15,18 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models
 
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toPersistentList
 
 /**
- * The host's onboarding pages, in display order.
+ * An immutable snapshot of the host's onboarding pages, in display order.
  *
- * The host binds one instance in a Koin module loaded after the Toolkit modules, built from bundled
- * keys and resource ids. [OnboardingViewModel][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.OnboardingViewModel]
- * reads it when it is created. A page the host does not list is not shown.
+ * [OnboardingPagesDataSource][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource]
+ * returns it and [OnboardingPagesRepository][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository]
+ * serves it to the screen. A page the host does not list is not shown.
  *
  * @param pages Pages in display order.
  */

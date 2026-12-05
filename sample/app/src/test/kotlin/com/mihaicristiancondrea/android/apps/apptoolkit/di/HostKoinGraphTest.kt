@@ -24,7 +24,6 @@ import androidx.compose.material3.ColorScheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.DeveloperOptionsViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.config.OnboardingPages
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
 import io.ktor.client.engine.HttpClientEngine
 import org.junit.jupiter.api.Test
@@ -51,12 +50,10 @@ class HostKoinGraphTest {
 
     /**
      * Config values whose binding builds them from plain values rather than from the graph:
-     * `corePlatformModule` maps `BuildInfo` from the host build config, and the sample binds its
-     * `OnboardingPages` list.
+     * `corePlatformModule` maps `BuildInfo` from the host build config.
      */
     private val configValues = injectedParameters(
         definition<BuildInfo>(String::class, Long::class, Boolean::class),
-        definition<OnboardingPages>(List::class),
     )
     private val hostBuildConfig = AppToolkitHostBuildConfig(
         applicationId = "com.mihaicristiancondrea.android.apps.apptoolkit",
