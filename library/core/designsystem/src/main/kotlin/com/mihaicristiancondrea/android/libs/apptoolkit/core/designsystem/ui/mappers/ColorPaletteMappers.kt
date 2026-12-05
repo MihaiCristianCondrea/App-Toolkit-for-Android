@@ -15,9 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.android.androidPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.green.greenPalette
@@ -31,25 +32,20 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.special.halloween.halloweenPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.special.skin.skinPalette
 
-/**
- * Looks up the [ColorPalette] for a static palette id.
- */
-object ThemePaletteProvider {
-    /** Returns the built-in palette for [id], or the supplied [defaultPalette]. */
-    fun paletteById(id: String, defaultPalette: ColorPalette = bluePalette): ColorPalette = when (id) {
-        StaticPaletteIds.MONOCHROME -> monochromePalette
-        StaticPaletteIds.GOOGLE_BLUE -> bluePalette
-        StaticPaletteIds.PURPLE -> purplePalette
-        StaticPaletteIds.ANDROID -> androidPalette
-        StaticPaletteIds.GREEN -> greenPalette
-        StaticPaletteIds.RED -> redPalette
-        StaticPaletteIds.ORANGE -> orangePalette
-        StaticPaletteIds.YELLOW -> yellowPalette
-        StaticPaletteIds.ROSE -> rosePalette
-        StaticPaletteIds.SKIN -> skinPalette
-        StaticPaletteIds.CHRISTMAS -> christmasPalette
-        StaticPaletteIds.HALLOWEEN -> halloweenPalette
-        StaticPaletteIds.DEFAULT -> defaultPalette
-        else -> defaultPalette
-    }
+/** Returns the built-in palette for [id], or the supplied [defaultPalette]. */
+fun paletteById(id: String, defaultPalette: ColorPalette = bluePalette): ColorPalette = when (id) {
+    StaticPaletteIds.MONOCHROME -> monochromePalette
+    StaticPaletteIds.GOOGLE_BLUE -> bluePalette
+    StaticPaletteIds.PURPLE -> purplePalette
+    StaticPaletteIds.ANDROID -> androidPalette
+    StaticPaletteIds.GREEN -> greenPalette
+    StaticPaletteIds.RED -> redPalette
+    StaticPaletteIds.ORANGE -> orangePalette
+    StaticPaletteIds.YELLOW -> yellowPalette
+    StaticPaletteIds.ROSE -> rosePalette
+    StaticPaletteIds.SKIN -> skinPalette
+    StaticPaletteIds.CHRISTMAS -> christmasPalette
+    StaticPaletteIds.HALLOWEEN -> halloweenPalette
+    StaticPaletteIds.DEFAULT -> defaultPalette
+    else -> defaultPalette
 }

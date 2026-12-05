@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ma
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
@@ -29,7 +28,7 @@ class SelectionBadgeColorTest {
     @Test
     fun `the selection check stands out on every static palette swatch`() {
         val failures = StaticPaletteIds.withDefault.flatMap { id ->
-            val palette = ThemePaletteProvider.paletteById(id)
+            val palette = paletteById(id)
             listOf("light" to palette.lightColorScheme, "dark" to palette.darkColorScheme)
                 .mapNotNull { (mode, scheme) ->
                     val primary = scheme.toSwatchColors().primary

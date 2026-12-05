@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 
 /**

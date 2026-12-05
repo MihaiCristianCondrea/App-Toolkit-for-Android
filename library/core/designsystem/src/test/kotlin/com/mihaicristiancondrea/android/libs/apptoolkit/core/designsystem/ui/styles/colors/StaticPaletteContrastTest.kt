@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.luminance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
 
 /**
  * Guards the static palettes against the contrast failures they used to ship.
@@ -84,7 +85,7 @@ class StaticPaletteContrastTest {
     }
 
     private fun schemes(): List<Pair<String, ColorScheme>> = palettes.flatMap { id ->
-        val palette = ThemePaletteProvider.paletteById(id)
+        val palette = paletteById(id)
         listOf("$id light" to palette.lightColorScheme, "$id dark" to palette.darkColorScheme)
     }
 

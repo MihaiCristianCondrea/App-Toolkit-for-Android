@@ -43,7 +43,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.com
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.orDefaultOnStorageFailure
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.blue.bluePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
 import org.koin.compose.getKoin

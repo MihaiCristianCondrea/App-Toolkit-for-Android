@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ThemePaletteProvider
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
@@ -26,7 +25,7 @@ class WallpaperSwatchColorsMappersTest {
 
     @Test
     fun `a light scheme shows its brand color rather than the darker text tone`() {
-        val android = ThemePaletteProvider.paletteById(StaticPaletteIds.ANDROID).lightColorScheme
+        val android = paletteById(StaticPaletteIds.ANDROID).lightColorScheme
 
         val swatch = android.toSwatchColors()
 
@@ -35,7 +34,7 @@ class WallpaperSwatchColorsMappersTest {
 
     @Test
     fun `a muted role gives way to its more colorful container and back`() {
-        val blue = ThemePaletteProvider.paletteById(StaticPaletteIds.GOOGLE_BLUE).lightColorScheme
+        val blue = paletteById(StaticPaletteIds.GOOGLE_BLUE).lightColorScheme
 
         val swatch = blue.toSwatchColors()
 
@@ -45,7 +44,7 @@ class WallpaperSwatchColorsMappersTest {
 
     @Test
     fun `grays stay gray`() {
-        val mono = ThemePaletteProvider.paletteById(StaticPaletteIds.MONOCHROME).darkColorScheme
+        val mono = paletteById(StaticPaletteIds.MONOCHROME).darkColorScheme
 
         assertEquals(mono.primary, mono.toSwatchColors().primary)
     }

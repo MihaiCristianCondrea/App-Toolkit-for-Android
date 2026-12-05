@@ -17,7 +17,7 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
   `ColorScheme.applyDynamicVariant` (`ui.transformers`), which turns the wallpaper scheme into the chosen
   dynamic variant.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
-  internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
+  internal; hosts take a palette through `paletteById` (`ui.mappers`) or its `*Palette` value.
 - Theme option/swatch composables.
 - `IconSource` and its renderers, the icon slot shared by navigation items and buttons.
 - `ToolkitFab`, `FabSize` and `FabColor`, the description of a floating action button. It lives
