@@ -56,6 +56,9 @@ import androidx.compose.ui.unit.min
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.ShowcaseApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItems
 import kotlinx.collections.immutable.ImmutableList

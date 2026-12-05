@@ -61,8 +61,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseState
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject

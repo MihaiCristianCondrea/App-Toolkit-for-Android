@@ -15,9 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase
 
 import androidx.compose.runtime.Stable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
 
 /**
  * The words an [AppShowcase] uses. The host supplies them, so the section speaks the app's

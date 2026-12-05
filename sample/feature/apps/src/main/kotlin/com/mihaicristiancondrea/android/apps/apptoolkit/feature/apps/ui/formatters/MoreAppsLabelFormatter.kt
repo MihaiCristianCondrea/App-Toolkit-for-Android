@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.formatt
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.appShowcaseLabels
 
 /** The "More apps" section's words for the library's app showcase, in the person's language. */

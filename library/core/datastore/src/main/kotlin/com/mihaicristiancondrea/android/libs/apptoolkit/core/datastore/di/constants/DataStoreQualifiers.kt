@@ -15,16 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants
 
-import androidx.compose.runtime.Immutable
-import kotlinx.collections.immutable.ImmutableList
-
-/** What an [AppShowcase] shows: the apps, or why there are none yet. */
-@Immutable
-sealed interface AppShowcaseState {
-    data object Loading : AppShowcaseState
-    data class Ready(val apps: ImmutableList<ShowcaseApp>) : AppShowcaseState
-    data object Empty : AppShowcaseState
-    data object Failed : AppShowcaseState
+/** Distinguishes the Toolkit file from any DataStore a host registers. */
+object DataStoreQualifiers {
+    const val SETTINGS: String = "app_toolkit_settings"
 }

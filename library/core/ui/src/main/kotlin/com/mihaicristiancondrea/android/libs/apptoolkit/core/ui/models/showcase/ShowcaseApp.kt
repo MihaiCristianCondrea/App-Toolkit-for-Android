@@ -15,9 +15,24 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase
 
-/** Distinguishes the Toolkit file from any DataStore a host registers. */
-object DataStoreQualifiers {
-    const val SETTINGS: String = "app_toolkit_settings"
-}
+import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
+
+/**
+ * One app in an [AppShowcase].
+ *
+ * @property key Stable identity, the package name.
+ * @property installed Whether the app is on this device: its card then opens it, and its action
+ * reads as "open" rather than as the store.
+ */
+@Immutable
+data class ShowcaseApp(
+    val key: String,
+    val name: String,
+    val category: String,
+    val description: String,
+    val iconUrl: String,
+    val installed: Boolean = false,
+)

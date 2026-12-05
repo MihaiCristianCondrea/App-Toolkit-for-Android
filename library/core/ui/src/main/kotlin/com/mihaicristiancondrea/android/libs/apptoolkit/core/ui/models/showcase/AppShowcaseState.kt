@@ -15,24 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.Stable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
+import kotlinx.collections.immutable.ImmutableList
 
-/**
- * One app in an [AppShowcase].
- *
- * @property key Stable identity, the package name.
- * @property installed Whether the app is on this device: its card then opens it, and its action
- * reads as "open" rather than as the store.
- */
+/** What an [AppShowcase] shows: the apps, or why there are none yet. */
 @Immutable
-data class ShowcaseApp(
-    val key: String,
-    val name: String,
-    val category: String,
-    val description: String,
-    val iconUrl: String,
-    val installed: Boolean = false,
-)
+sealed interface AppShowcaseState {
+    data object Loading : AppShowcaseState
+    data class Ready(val apps: ImmutableList<ShowcaseApp>) : AppShowcaseState
+    data object Empty : AppShowcaseState
+    data object Failed : AppShowcaseState
+}

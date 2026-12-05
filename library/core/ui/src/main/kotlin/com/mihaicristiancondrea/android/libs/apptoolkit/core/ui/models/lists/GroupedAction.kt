@@ -15,10 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.lists
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.GroupedActionList
 
 /**
  * One row of a [GroupedActionList]: what to show, and what to do when it is tapped.

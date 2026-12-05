@@ -143,8 +143,9 @@ flowchart TD
 - `GeneralTextField` is the text-input entry point; see [GeneralTextField](#generaltextfield).
 - `AppShowcase` (`views.showcase`) is a stateless "more apps" carousel: a titled row of filled
   app cards with a "View all" action, snapping horizontally. It takes `ShowcaseApp` items, an
-  `AppShowcaseState` (`Loading`, `Ready`, `Empty`, `Failed`) and `AppShowcaseLabels` built with
-  `appShowcaseLabels(...)`; the host fetches the apps and handles `onAppClick`, `onAppAction`
+  `AppShowcaseState` (`Loading`, `Ready`, `Empty`, `Failed`) and `AppShowcaseLabels` (all in
+  `models.showcase`, with `appShowcaseLabels(...)` in `views.showcase`); the host fetches the apps
+  and handles `onAppClick`, `onAppAction`
   (open when `installed`, store otherwise), `onViewAll` and `onRetry`. Its GeneralButton actions
   use Tonal style without colour overrides. Optional `onCardsVisibilityChanged` reports whether
   at least half the cards row is visible; hosts own lifecycle, dwell time and telemetry. Cards are `min(86%, 360dp)`

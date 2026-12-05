@@ -49,6 +49,9 @@
 
 ### Changed
 
+- `DataStoreQualifiers` moved to `core.datastore.di.constants`, `GroupedAction` moved to
+  `core.ui.models.lists`, and `ShowcaseApp`, `AppShowcaseLabels` and `AppShowcaseState` moved
+  to `core.ui.models.showcase`.
 - Import the issue reporter launcher and shake detector from `ui.adapters`, sheet presence
   from `ui.states`, and the shake manager from `ui.effects`. The app-open ad controller
   moved to `integration.ads.ui.effects`.
