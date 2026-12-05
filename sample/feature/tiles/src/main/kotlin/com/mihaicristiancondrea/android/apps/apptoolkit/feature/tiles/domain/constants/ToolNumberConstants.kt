@@ -17,8 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants
 
-/**
- * Longest trimmed numeric input a tool accepts. Longer input is rejected rather than parsed, so a
- * pasted or runaway value cannot reach the calculation.
- */
-internal const val MAX_TOOL_NUMBER_INPUT_LENGTH: Int = 64
+internal object ToolNumberConstants {
+    /**
+     * Longest trimmed numeric input a tool accepts. Longer input is rejected rather than parsed, so a
+     * pasted or runaway value cannot reach the calculation.
+     */
+    const val MAX_INPUT_LENGTH: Int = 64
+}

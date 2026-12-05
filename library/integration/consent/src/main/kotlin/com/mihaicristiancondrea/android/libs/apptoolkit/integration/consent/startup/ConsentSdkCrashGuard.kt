@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.sta
 
 import android.os.Looper
 import android.util.Log
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.CONSENT_LOG_TAG
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
 
 /**
  * Keeps a known crash inside the User Messaging Platform SDK from killing the host process.
@@ -96,7 +96,7 @@ object ConsentSdkCrashGuard {
             }
 
             Log.w(
-                CONSENT_LOG_TAG,
+                ConsentLogTags.CONSENT,
                 "Swallowed a UMP metrics-ping crash on thread '${thread.name}'.",
                 throwable,
             )

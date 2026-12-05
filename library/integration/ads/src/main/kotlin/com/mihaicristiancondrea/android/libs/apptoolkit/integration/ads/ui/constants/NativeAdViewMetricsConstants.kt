@@ -17,65 +17,67 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants
 
-const val ICON_CORNER_RADIUS_DP: Int = 12
+internal object NativeAdViewMetricsConstants {
+    const val ICON_CORNER_RADIUS_DP: Int = 12
 
-const val LABEL_CORNER_RADIUS_DP: Int = 8
+    const val LABEL_CORNER_RADIUS_DP: Int = 8
 
-const val MEDIA_CORNER_RADIUS_DP: Int = 20
+    const val MEDIA_CORNER_RADIUS_DP: Int = 20
 
-/**
- * Aspect ratio of media in the Featured presentation.
- */
-const val MEDIA_ASPECT_RATIO: Float = 16f / 9f
+    /**
+     * Aspect ratio of media in the Featured presentation.
+     */
+    const val MEDIA_ASPECT_RATIO: Float = 16f / 9f
 
-const val CTA_CORNER_RADIUS_DP: Int = 20
+    const val CTA_CORNER_RADIUS_DP: Int = 20
 
-const val CTA_HORIZONTAL_PADDING_DP: Int = 20
+    const val CTA_HORIZONTAL_PADDING_DP: Int = 20
 
-const val CTA_TEXT_HORIZONTAL_PADDING_DP: Int = 12
+    const val CTA_TEXT_HORIZONTAL_PADDING_DP: Int = 12
 
-const val CTA_VERTICAL_PADDING_DP: Int = 8
+    const val CTA_VERTICAL_PADDING_DP: Int = 8
 
-const val CARD_PADDING_DP: Int = 8
+    const val CARD_PADDING_DP: Int = 8
 
-const val BAR_HORIZONTAL_PADDING_DP: Int = 16
+    const val BAR_HORIZONTAL_PADDING_DP: Int = 16
 
-const val BAR_VERTICAL_PADDING_DP: Int = 12
+    const val BAR_VERTICAL_PADDING_DP: Int = 12
 
-const val SPACING_DP: Int = 16
+    const val SPACING_DP: Int = 16
 
-const val SMALL_SPACING_DP: Int = 8
+    const val SMALL_SPACING_DP: Int = 8
 
-const val LABEL_HORIZONTAL_PADDING_DP: Int = 8
+    const val LABEL_HORIZONTAL_PADDING_DP: Int = 8
 
-const val LABEL_VERTICAL_PADDING_DP: Int = 4
+    const val LABEL_VERTICAL_PADDING_DP: Int = 4
 
-const val GRID_ROW_LABEL_SPACING_DP: Int = 6
+    const val GRID_ROW_LABEL_SPACING_DP: Int = 6
 
-const val GRID_ROW_BODY_TEXT_SIZE_SP: Float = 12f
+    const val GRID_ROW_BODY_TEXT_SIZE_SP: Float = 12f
 
-const val COMPACT_ICON_SIZE_DP: Int = 48
+    const val COMPACT_ICON_SIZE_DP: Int = 48
 
-const val BAR_ICON_SIZE_DP: Int = 32
+    const val BAR_ICON_SIZE_DP: Int = 32
 
-const val GRID_ICON_SIZE_DP: Int = 56
+    const val GRID_ICON_SIZE_DP: Int = 56
 
-const val ICON_PADDING_DP: Int = 4
+    const val ICON_PADDING_DP: Int = 4
 
-const val LABEL_TEXT_SIZE_SP: Float = 11f
+    const val LABEL_TEXT_SIZE_SP: Float = 11f
 
-const val ADVERTISER_TEXT_SIZE_SP: Float = 12f
+    const val ADVERTISER_TEXT_SIZE_SP: Float = 12f
 
-const val BODY_TEXT_SIZE_SP: Float = 14f
+    const val BODY_TEXT_SIZE_SP: Float = 14f
 
-const val HEADLINE_TEXT_SIZE_SP: Float = 16f
+    const val HEADLINE_TEXT_SIZE_SP: Float = 16f
 
-const val CTA_TEXT_SIZE_SP: Float = 14f
+    const val CTA_TEXT_SIZE_SP: Float = 14f
 
-internal const val COMPACT_TEXT_GAP_DP: Int = 2
+    const val COMPACT_TEXT_GAP_DP: Int = 2
 
-internal const val COMPACT_LINE_HEIGHT_SP: Float = 24f
+    const val COMPACT_LINE_HEIGHT_SP: Float = 24f
 
-internal const val COMPACT_LETTER_SPACING_EM: Float = 0.03125f
+    const val COMPACT_LETTER_SPACING_EM: Float = 0.03125f
 
-internal const val INSET_ICON_CORNER_FRACTION: Float = 0.25f
+    const val INSET_ICON_CORNER_FRACTION: Float = 0.25f
+}

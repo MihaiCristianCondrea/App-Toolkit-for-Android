@@ -24,7 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.exceptions.IssueReportRejectedException
@@ -480,7 +479,7 @@ class IssueReporterViewModelTest {
 
             viewModel.onEvent(IssueReporterEvent.RequestDeviceInfo)
             advance()
-            assertEquals(Loadable.Failed(message = GenericErrorText), viewModel.state.value.deviceInfo)
+            assertEquals(Loadable.Failed(message = UiText.StringResource(CoreUiR.string.screen_error_generic)), viewModel.state.value.deviceInfo)
 
             repository.captureFailure = null
             viewModel.onEvent(IssueReporterEvent.RequestDeviceInfo)

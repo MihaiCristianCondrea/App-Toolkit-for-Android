@@ -23,8 +23,8 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.SETTINGS_DATA_STORE_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.migrations.commonDataStoreMigrations
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.DataStoreNames
 
 /**
  * The toolkit's single `settings` Preferences DataStore file, shared by the preference data
@@ -40,7 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.migr
  * catch, so one damaged file would crash the app on every launch until its data was cleared.
  */
 val Context.commonDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = SETTINGS_DATA_STORE_NAME,
+    name = DataStoreNames.SETTINGS,
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
     produceMigrations = { commonDataStoreMigrations() },
 )

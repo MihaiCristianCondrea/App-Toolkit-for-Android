@@ -30,14 +30,6 @@ import androidx.core.view.isVisible
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_CORNER_RADIUS_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_HORIZONTAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_TEXT_HORIZONTAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_VERTICAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.ICON_CORNER_RADIUS_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.INSET_ICON_CORNER_FRACTION
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.LABEL_CORNER_RADIUS_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.MEDIA_CORNER_RADIUS_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
@@ -46,6 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 
 /**
  * Strong references to the views a native ad binds to, so binding never needs `findViewById`.
@@ -93,7 +86,7 @@ class NativeAdViewHolder(
         } else {
             roundedDrawable(
                 color = palette.surfaceVariant,
-                radiusPx = label.context.dp(value = LABEL_CORNER_RADIUS_DP),
+                radiusPx = label.context.dp(value = NativeAdViewMetricsConstants.LABEL_CORNER_RADIUS_DP),
             )
         }
         headline.setTextColor(style.headlineColor.orArgb(fallback = palette.onSurface))
@@ -135,7 +128,7 @@ class NativeAdViewHolder(
             icon?.let { iconView ->
                 if (hasInsetInCustomBadge) {
                     iconView.outlineProvider = proportionalRoundedOutline(
-                        cornerFraction = INSET_ICON_CORNER_FRACTION,
+                        cornerFraction = NativeAdViewMetricsConstants.INSET_ICON_CORNER_FRACTION,
                     )
                     iconView.clipToOutline = true
                 } else {
@@ -154,7 +147,7 @@ class NativeAdViewHolder(
                 roundedDrawable(
                     color = badgeColor,
                     radiusPx = frame.context.dp(
-                        value = style.badgeCornerRadiusDp ?: ICON_CORNER_RADIUS_DP,
+                        value = style.badgeCornerRadiusDp ?: NativeAdViewMetricsConstants.ICON_CORNER_RADIUS_DP,
                     ),
                 )
             }
@@ -162,7 +155,7 @@ class NativeAdViewHolder(
         mediaFrame?.let { frame ->
             frame.background = roundedDrawable(
                 color = palette.surfaceVariant,
-                radiusPx = frame.context.dp(value = MEDIA_CORNER_RADIUS_DP),
+                radiusPx = frame.context.dp(value = NativeAdViewMetricsConstants.MEDIA_CORNER_RADIUS_DP),
             )
         }
         callToAction?.let { cta ->
@@ -170,14 +163,14 @@ class NativeAdViewHolder(
                 NativeAdCallToActionStyle.Filled -> {
                     cta.background = roundedDrawable(
                         color = palette.secondaryContainer,
-                        radiusPx = cta.context.dp(value = CTA_CORNER_RADIUS_DP),
+                        radiusPx = cta.context.dp(value = NativeAdViewMetricsConstants.CTA_CORNER_RADIUS_DP),
                     )
                     cta.setTextColor(palette.onSecondaryContainer)
                     cta.setPadding(
-                        cta.context.dp(CTA_HORIZONTAL_PADDING_DP),
-                        cta.context.dp(CTA_VERTICAL_PADDING_DP),
-                        cta.context.dp(CTA_HORIZONTAL_PADDING_DP),
-                        cta.context.dp(CTA_VERTICAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_HORIZONTAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_HORIZONTAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
                     )
                 }
 
@@ -186,10 +179,10 @@ class NativeAdViewHolder(
                     cta.background = null
                     cta.setTextColor(palette.primary)
                     cta.setPadding(
-                        cta.context.dp(CTA_TEXT_HORIZONTAL_PADDING_DP),
-                        cta.context.dp(CTA_VERTICAL_PADDING_DP),
-                        cta.context.dp(CTA_TEXT_HORIZONTAL_PADDING_DP),
-                        cta.context.dp(CTA_VERTICAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_TEXT_HORIZONTAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_TEXT_HORIZONTAL_PADDING_DP),
+                        cta.context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
                     )
                 }
             }

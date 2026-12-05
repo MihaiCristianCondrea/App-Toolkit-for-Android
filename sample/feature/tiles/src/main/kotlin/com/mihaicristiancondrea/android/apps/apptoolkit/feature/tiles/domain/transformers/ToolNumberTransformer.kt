@@ -17,15 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.MAX_TOOL_NUMBER_INPUT_LENGTH
 import java.math.BigDecimal
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.ToolNumberConstants
 
 /**
  * Reads localized decimal tool input as a [BigDecimal].
  *
  * Grouping separators are not supported. Dot, comma and the Arabic decimal mark separate the
  * fraction, Unicode digits and the Unicode minus sign are accepted, and input longer than
- * [MAX_TOOL_NUMBER_INPUT_LENGTH] trimmed characters returns null.
+ * [ToolNumberConstants.MAX_INPUT_LENGTH] trimmed characters returns null.
  */
 internal fun toToolDecimalOrNull(input: String): BigDecimal? {
     val number = normalizeToolNumber(input = input) ?: return null
@@ -35,7 +35,7 @@ internal fun toToolDecimalOrNull(input: String): BigDecimal? {
 
 /**
  * Reads localized integer tool input as a [Long], returning null when it is not an integer, does
- * not fit a [Long] or is longer than [MAX_TOOL_NUMBER_INPUT_LENGTH] trimmed characters.
+ * not fit a [Long] or is longer than [ToolNumberConstants.MAX_INPUT_LENGTH] trimmed characters.
  */
 internal fun toToolLongOrNull(input: String): Long? =
     normalizeToolNumber(input = input)?.toLongOrNull()
@@ -46,7 +46,7 @@ internal fun toToolLongOrNull(input: String): Long? =
  */
 private fun normalizeToolNumber(input: String): String? {
     val trimmed = input.trim()
-    if (trimmed.length > MAX_TOOL_NUMBER_INPUT_LENGTH) return null
+    if (trimmed.length > ToolNumberConstants.MAX_INPUT_LENGTH) return null
     return buildString {
         for (character in trimmed) {
             when {

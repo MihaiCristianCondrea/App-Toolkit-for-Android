@@ -17,5 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants
 
-/** Filename stem of the toolkit's shared preferences file. */
-internal const val SETTINGS_DATA_STORE_NAME: String = "settings"
+internal object DataStoreNames {
+    /** Filename stem of the toolkit's shared preferences file. */
+    const val SETTINGS: String = "settings"
+}

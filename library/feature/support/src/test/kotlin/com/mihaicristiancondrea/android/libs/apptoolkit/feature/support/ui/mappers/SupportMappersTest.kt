@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mapp
 
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
@@ -99,7 +98,7 @@ class SupportMappersTest {
             PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE,
             PurchaseResult.Failed.Reason.UNKNOWN,
         ).forEach { reason ->
-            assertEquals(GenericErrorText, reason.toUiText())
+            assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), reason.toUiText())
         }
     }
 }

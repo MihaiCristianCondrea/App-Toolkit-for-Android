@@ -14,7 +14,13 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants
+/** Durations of the shared Toolkit content transitions, in milliseconds. */
+object TransitionConstants {
+    /** Fade and scale of the select-all chip icon. */
+    const val SELECT_ALL_DURATION_MILLIS: Int = 300
 
-internal const val CONSENT_LOG_TAG: String = "Consent"
+    /** Slide and fade of each changing digit in an animated number. */
+    const val ANIMATED_DIGIT_DURATION_MILLIS: Int = 400
+}

@@ -21,8 +21,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.excepti
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.RetryActionLabel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -63,7 +61,7 @@ class ScreenErrorMappersTest {
 
     @Test
     fun `without a fallback the generic text is used`() {
-        assertEquals(GenericErrorText, IllegalStateException("bug").toUiText())
+        assertEquals(UiText.StringResource(R.string.screen_error_generic), IllegalStateException("bug").toUiText())
     }
 
     @Test
@@ -88,7 +86,7 @@ class ScreenErrorMappersTest {
     fun `a retryable error message offers the retry action`() {
         val message = StorageException(StorageException.Reason.BUSY).toErrorMessage(fallback, retryable = true)
 
-        assertEquals(RetryActionLabel, message.actionLabel)
+        assertEquals(UiText.StringResource(R.string.try_again), message.actionLabel)
         assertTrue(message.isRetry)
         assertFalse(UiMessage(text = fallback, actionLabel = UiText.DynamicString("Undo")).isRetry)
     }

@@ -27,25 +27,17 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.ADVERTISER_TEXT_SIZE_SP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.BODY_TEXT_SIZE_SP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_HORIZONTAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_TEXT_SIZE_SP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_VERTICAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.HEADLINE_TEXT_SIZE_SP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.LABEL_HORIZONTAL_PADDING_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.LABEL_TEXT_SIZE_SP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.LABEL_VERTICAL_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 
 fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
     useAppFont(weight = NativeAdFontWeights.MEDIUM)
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, LABEL_TEXT_SIZE_SP)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.LABEL_TEXT_SIZE_SP)
     isAllCaps = true
-    val horizontalPadding = context.dp(value = LABEL_HORIZONTAL_PADDING_DP)
-    val verticalPadding = context.dp(value = LABEL_VERTICAL_PADDING_DP)
+    val horizontalPadding = context.dp(value = NativeAdViewMetricsConstants.LABEL_HORIZONTAL_PADDING_DP)
+    val verticalPadding = context.dp(value = NativeAdViewMetricsConstants.LABEL_VERTICAL_PADDING_DP)
     setPadding(
         horizontalPadding,
         verticalPadding,
@@ -65,7 +57,7 @@ fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
  * than here, so one placement can differ without every factory restating the default.
  */
 fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).apply {
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_TEXT_SIZE_SP)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.HEADLINE_TEXT_SIZE_SP)
     useAppFont(weight = NativeAdFontWeights.BOLD)
     this.maxLines = maxLines
     ellipsize = TextUtils.TruncateAt.END
@@ -77,7 +69,7 @@ fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).
 
 fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).apply {
     useAppFont()
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, BODY_TEXT_SIZE_SP)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.BODY_TEXT_SIZE_SP)
     this.maxLines = maxLines
     ellipsize = TextUtils.TruncateAt.END
     layoutParams = LinearLayout.LayoutParams(
@@ -88,7 +80,7 @@ fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).appl
 
 fun advertiserView(context: Context): TextView = TextView(context).apply {
     useAppFont()
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, ADVERTISER_TEXT_SIZE_SP)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.ADVERTISER_TEXT_SIZE_SP)
     maxLines = 1
     ellipsize = TextUtils.TruncateAt.END
     layoutParams = LinearLayout.LayoutParams(
@@ -106,14 +98,14 @@ fun advertiserView(context: Context): TextView = TextView(context).apply {
  */
 fun callToActionView(context: Context): TextView = TextView(context).apply {
     useAppFont(weight = NativeAdFontWeights.MEDIUM)
-    setTextSize(TypedValue.COMPLEX_UNIT_SP, CTA_TEXT_SIZE_SP)
+    setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.CTA_TEXT_SIZE_SP)
     maxLines = 1
     gravity = Gravity.CENTER
     setPadding(
-        context.dp(CTA_HORIZONTAL_PADDING_DP),
-        context.dp(CTA_VERTICAL_PADDING_DP),
-        context.dp(CTA_HORIZONTAL_PADDING_DP),
-        context.dp(CTA_VERTICAL_PADDING_DP),
+        context.dp(NativeAdViewMetricsConstants.CTA_HORIZONTAL_PADDING_DP),
+        context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
+        context.dp(NativeAdViewMetricsConstants.CTA_HORIZONTAL_PADDING_DP),
+        context.dp(NativeAdViewMetricsConstants.CTA_VERTICAL_PADDING_DP),
     )
     layoutParams = LinearLayout.LayoutParams(
         ViewGroup.LayoutParams.WRAP_CONTENT,

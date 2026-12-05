@@ -25,8 +25,8 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.ICON_CORNER_RADIUS_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 
 /**
  * Icon container. The icon itself is the registered `iconView`; the frame carries the rounded
@@ -35,7 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exten
 fun iconFrameView(
     context: Context,
     sizeDp: Int,
-    radiusDp: Int = ICON_CORNER_RADIUS_DP,
+    radiusDp: Int = NativeAdViewMetricsConstants.ICON_CORNER_RADIUS_DP,
     paddingDp: Int = 0,
 ): LinearLayout = LinearLayout(context).apply {
     val size: Int = context.dp(sizeDp)

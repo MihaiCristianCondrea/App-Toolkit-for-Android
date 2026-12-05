@@ -21,8 +21,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.excepti
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.RetryActionLabel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 
@@ -43,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
  * }
  * ```
  */
-fun Throwable.toUiText(fallback: UiText = GenericErrorText): UiText = when (this) {
+fun Throwable.toUiText(fallback: UiText = UiText.StringResource(R.string.screen_error_generic)): UiText = when (this) {
     is NetworkException -> when (reason) {
         NetworkException.Reason.NO_INTERNET -> UiText.StringResource(R.string.screen_error_no_internet)
         NetworkException.Reason.CONNECTION -> UiText.StringResource(R.string.screen_error_connection)
@@ -86,23 +84,30 @@ val Throwable.isRetryable: Boolean
  * and a retry when [retryable].
  */
 fun Throwable.toFailed(
-    fallback: UiText = GenericErrorText,
+    fallback: UiText = UiText.StringResource(R.string.screen_error_generic),
     retryable: Boolean = isRetryable,
 ): Loadable.Failed = Loadable.Failed(message = toUiText(fallback), retryable = retryable)
 
 /**
  * This failure as an error [UiMessage]: [toUiText] with [fallback]. With [retryable], the message
- * offers [RetryActionLabel], and the screen runs the operation again when [UiMessage.isRetry].
+ * offers the "Try again" action (`R.string.try_again`), and the screen runs the operation again
+ * when [UiMessage.isRetry].
  */
-fun Throwable.toErrorMessage(fallback: UiText = GenericErrorText, retryable: Boolean = false): UiMessage =
-    UiMessage(text = toUiText(fallback), isError = true, actionLabel = RetryActionLabel.takeIf { retryable })
+fun Throwable.toErrorMessage(
+    fallback: UiText = UiText.StringResource(R.string.screen_error_generic),
+    retryable: Boolean = false,
+): UiMessage = UiMessage(
+    text = toUiText(fallback),
+    isError = true,
+    actionLabel = UiText.StringResource(R.string.try_again).takeIf { retryable },
+)
 
 /**
  * Whether this message's action runs the failed operation again, as one built by
  * [toErrorMessage] with `retryable` does.
  */
 val UiMessage.isRetry: Boolean
-    get() = actionLabel == RetryActionLabel
+    get() = actionLabel == UiText.StringResource(R.string.try_again)
 
 private val NonRetryableNetworkReasons: Set<NetworkException.Reason> = setOf(
     NetworkException.Reason.CLIENT,

@@ -21,7 +21,6 @@ import android.app.Activity
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -47,6 +46,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * ViewModel for the support page: the donation options, and the purchase of one.
@@ -126,7 +126,7 @@ class SupportViewModel(
             action = SupportOperationNames.OBSERVE_PURCHASE_RESULT,
             onError = { error ->
                 endBillingLaunch()
-                showMessage(error.toErrorMessage(fallback = GenericErrorText))
+                showMessage(error.toErrorMessage(fallback = UiText.StringResource(CoreUiR.string.screen_error_generic)))
             },
         ) { event ->
             val activeProduct: String? = checkoutProductId
@@ -191,7 +191,7 @@ class SupportViewModel(
                 onError = { error ->
                     reportDonationResult(outcome = SupportAnalytics.Outcomes.FAILED)
                     setState { copy(isBillingInProgress = false) }
-                    showMessage(error.toErrorMessage(fallback = GenericErrorText))
+                    showMessage(error.toErrorMessage(fallback = UiText.StringResource(CoreUiR.string.screen_error_generic)))
                 },
             ) {
                 billingRepository.launchInAppDonationFlow(

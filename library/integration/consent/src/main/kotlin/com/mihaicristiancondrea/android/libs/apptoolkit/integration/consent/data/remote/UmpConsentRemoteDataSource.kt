@@ -25,7 +25,6 @@ import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.CONSENT_LOG_TAG
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
@@ -35,6 +34,7 @@ import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
 
 /**
  * UMP-backed implementation of [ConsentRemoteDataSource].
@@ -195,9 +195,9 @@ class UmpConsentRemoteDataSource(
         cause: Throwable? = null,
     ): ConsentException {
         if (reason == ConsentException.Reason.HOST_UNAVAILABLE) {
-            Log.w(CONSENT_LOG_TAG, message, cause)
+            Log.w(ConsentLogTags.CONSENT, message, cause)
         } else {
-            Log.e(CONSENT_LOG_TAG, message, cause)
+            Log.e(ConsentLogTags.CONSENT, message, cause)
         }
         return ConsentException(reason = reason, message = message, cause = cause)
     }
@@ -216,7 +216,7 @@ class UmpConsentRemoteDataSource(
             builder.setAdMobAppId(appId)
         } else {
             Log.w(
-                CONSENT_LOG_TAG,
+                ConsentLogTags.CONSENT,
                 "Requesting consent without an AdMob app id: the host app declares no valid " +
                         "${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data."
             )

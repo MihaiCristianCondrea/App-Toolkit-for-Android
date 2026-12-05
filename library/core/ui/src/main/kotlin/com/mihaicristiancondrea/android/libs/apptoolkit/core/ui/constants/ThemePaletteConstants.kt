@@ -17,8 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
-/** The `ThemePalettePicker` page of the wallpaper color variants. */
-const val WALLPAPER_PALETTE_PAGE: Int = 0
+object ThemePaletteConstants {
+    /** The `ThemePalettePicker` page of the wallpaper color variants. */
+    const val WALLPAPER_PAGE: Int = 0
 
-/** The `ThemePalettePicker` page of the static palettes. */
-const val OTHER_PALETTE_PAGE: Int = 1
+    /** The `ThemePalettePicker` page of the static palettes. */
+    const val OTHER_PAGE: Int = 1
+}

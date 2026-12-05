@@ -67,8 +67,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.OTHER_PALETTE_PAGE
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WALLPAPER_PALETTE_PAGE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.dedupeStaticPaletteIds
 import java.time.LocalDate
 import java.time.ZoneId
@@ -78,6 +76,7 @@ import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
 
 private const val DARK_SURFACE_LUMINANCE: Float = 0.5f
 
@@ -97,8 +96,8 @@ private val PaletteTabTitles: ImmutableList<Int> = persistentListOf(R.string.wal
  *
  * @param onStaticPaletteSelected Called with the palette id and whether it is a holiday palette in
  * its season.
- * @param onPaletteTabSelected Called with the page a tab opens, [WALLPAPER_PALETTE_PAGE] or
- * [OTHER_PALETTE_PAGE], for a caller that logs it.
+ * @param onPaletteTabSelected Called with the page a tab opens, [ThemePaletteConstants.WALLPAPER_PAGE] or
+ * [ThemePaletteConstants.OTHER_PAGE], for a caller that logs it.
  * @param horizontalPadding Inset of the tabs and of the rows' first and last swatch.
  */
 @Composable
@@ -162,7 +161,7 @@ fun ThemePalettePicker(
     )
     val rowPadding = PaddingValues(horizontal = horizontalPadding)
 
-    val initialPage: Int = if (supportsDynamicColors && isDynamicColors) WALLPAPER_PALETTE_PAGE else OTHER_PALETTE_PAGE
+    val initialPage: Int = if (supportsDynamicColors && isDynamicColors) ThemePaletteConstants.WALLPAPER_PAGE else ThemePaletteConstants.OTHER_PAGE
     val pagerState: PagerState = rememberPagerState(
         initialPage = initialPage,
         pageCount = { PaletteTabTitles.size },

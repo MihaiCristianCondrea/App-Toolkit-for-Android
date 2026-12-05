@@ -25,8 +25,6 @@ import android.view.View
 import android.widget.ImageView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_ICON_SIZE_DP
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.SPACING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdBadgeShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPalette
@@ -39,6 +37,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])
@@ -125,8 +124,8 @@ class NativeAdBadgeTest {
         )
         holder.root.layout(0, 0, holder.root.measuredWidth, holder.root.measuredHeight)
 
-        val expectedPadding: Int = context.dp(SPACING_DP)
-        val expectedTextStart: Int = expectedPadding + context.dp(COMPACT_ICON_SIZE_DP) + expectedPadding
+        val expectedPadding: Int = context.dp(NativeAdViewMetricsConstants.SPACING_DP)
+        val expectedTextStart: Int = expectedPadding + context.dp(NativeAdViewMetricsConstants.COMPACT_ICON_SIZE_DP) + expectedPadding
 
         assertEquals(expectedPadding, holder.root.paddingLeft)
         assertEquals(expectedPadding, holder.root.paddingTop)

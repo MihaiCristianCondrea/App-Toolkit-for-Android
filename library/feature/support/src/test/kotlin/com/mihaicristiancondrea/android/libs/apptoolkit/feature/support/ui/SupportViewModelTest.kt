@@ -26,7 +26,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
@@ -222,7 +221,7 @@ class SupportViewModelTest {
 
             assertTrue(viewModel.readyOptions().isNotEmpty())
             val message = viewModel.onlyMessage()
-            assertEquals(GenericErrorText, message.text)
+            assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), message.text)
             assertTrue(message.isError)
         }
 
@@ -402,7 +401,7 @@ class SupportViewModelTest {
             viewModel.donateLow()
 
             assertFalse(viewModel.state.value.isBillingInProgress)
-            assertEquals(GenericErrorText, viewModel.onlyMessage().text)
+            assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), viewModel.onlyMessage().text)
             assertTrue(viewModel.readyOptions().isNotEmpty())
             val result = events("donation_result").single()
             assertEquals(AnalyticsValue.Str("failed"), result.params["outcome"])

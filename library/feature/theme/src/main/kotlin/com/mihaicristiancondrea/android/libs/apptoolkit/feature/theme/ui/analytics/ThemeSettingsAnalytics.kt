@@ -21,7 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.mo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WALLPAPER_PALETTE_PAGE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
 
 internal const val THEME_SCREEN_NAME: String = "Theme"
 
@@ -42,7 +42,7 @@ private fun themeEvent(name: String, vararg params: Pair<String, String>): Analy
 
 internal fun paletteTabSelectEvent(page: Int): AnalyticsEvent = themeEvent(
     "theme_tab_select",
-    "tab" to (if (page == WALLPAPER_PALETTE_PAGE) "wallpaper" else "other"),
+    "tab" to (if (page == ThemePaletteConstants.WALLPAPER_PAGE) "wallpaper" else "other"),
 )
 
 internal fun dynamicPaletteSelectEvent(variant: Int): AnalyticsEvent = themeEvent(

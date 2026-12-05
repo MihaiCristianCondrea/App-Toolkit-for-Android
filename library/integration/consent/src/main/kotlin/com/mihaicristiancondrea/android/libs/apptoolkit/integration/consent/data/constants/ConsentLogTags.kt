@@ -15,17 +15,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-
-/**
- * The text every screen shows for a failure it has nothing more specific to say about.
- */
-val GenericErrorText: UiText = UiText.StringResource(R.string.screen_error_generic)
-
-/**
- * The action label of a message whose action runs the failed operation again.
- */
-val RetryActionLabel: UiText = UiText.StringResource(R.string.try_again)
+internal object ConsentLogTags {
+    const val CONSENT: String = "Consent"
+}

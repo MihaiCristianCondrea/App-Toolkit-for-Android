@@ -156,7 +156,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
     }
 
     private companion object {
-        val PREFERENCE_STORAGE_NAMES = setOf("SETTINGS_DATA_STORE_NAME", "ThemeModePreferenceValues")
+        val PREFERENCE_STORAGE_NAMES = setOf("DataStoreNames", "ThemeModePreferenceValues")
         const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
         val ENTRY_POINT_SUFFIXES = listOf("Screen", "Dialog", "Sheet")
         val PREVIEW_NAMES = setOf(
