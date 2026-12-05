@@ -41,6 +41,8 @@
 - `MaterialTheme.size` and `MaterialTheme.elevation` beside `MaterialTheme.spacing`, backed by the
   shared `DimensionConstants` (`Level0`..`Level72`) in `core.designsystem.ui.constants`.
 - `CelebrationConfetti` in `core.ui.effects`.
+- `PackageInfo.toAppVersionMetadata()` in `core.common.data.mappers`, which `getVersionMetadata`
+  and the Google Play services version lookup share.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
 

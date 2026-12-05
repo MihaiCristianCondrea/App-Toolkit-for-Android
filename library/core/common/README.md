@@ -125,7 +125,10 @@ overloads on API 33 and later. Below API 33 they call the integer overloads, the
 versions have. They are the only places in the Toolkit that call those deprecated overloads:
 `getVersionMetadata`, the AdMob app id data source, the Google Play services version lookup and the
 startup permission check go through them. Both throw `PackageManager.NameNotFoundException` for a
-missing or hidden package. Version codes are read with `PackageInfoCompat.getLongVersionCode`.
+missing or hidden package. `PackageInfo.toAppVersionMetadata()` (`data/mappers`) reads the version
+name and the long version code with `PackageInfoCompat.getLongVersionCode`. `getVersionMetadata`
+and the Google Play services lookup both use it; the Play services lookup catches only
+`NameNotFoundException`, so a denied lookup is not reported as a missing package.
 
 ## Public contracts
 

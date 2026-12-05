@@ -21,7 +21,7 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.core.content.pm.PackageInfoCompat
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.mappers.toAppVersionMetadata
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
 
 /**
@@ -69,9 +69,5 @@ fun PackageManager.getApplicationInfoCompat(packageName: String, flags: Int = 0)
  * Package visibility rules are the same as for [hasPackageVisible].
  */
 fun PackageManager.getVersionMetadata(packageName: String): AppVersionMetadata? = runCatching {
-    val info = getPackageInfoCompat(packageName)
-    AppVersionMetadata(
-        versionName = info.versionName,
-        versionCode = PackageInfoCompat.getLongVersionCode(info),
-    )
+    getPackageInfoCompat(packageName).toAppVersionMetadata()
 }.getOrNull()
