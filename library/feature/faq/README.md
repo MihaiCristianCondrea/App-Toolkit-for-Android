@@ -10,8 +10,11 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 - `helpScreen()`, which registers the `HelpScreen` key with `FaqScreen` and `FaqMenuActions`.
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for question loading and review requests.
 - Catalog lookup, question mapping and normalization, and the bundled resource fallback.
+- The `FaqLocalDataSource` and `FaqRemoteDataSource` contracts, with `ResourceFaqLocalDataSource` and
+  `KtorFaqRemoteDataSource` as their defaults.
 - The question list, contact card, feedback sheet and optional native ad row.
-- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog, and `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
+- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog, and
+  `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
 
 ## Does not own
 
@@ -72,9 +75,9 @@ flowchart TD
     Screen -->|"FaqEvent: Load, RequestReview, StoreListingOpened"| VM["FaqViewModel"]
     VM -->|"FaqUiState: questions and pending listing"| Screen
     VM --> Repo["FaqRepository / DefaultFaqRepository"]
-    Repo --> Remote["FaqRemoteDataSource"]
+    Repo --> Remote["FaqRemoteDataSource / KtorFaqRemoteDataSource"]
     Remote -->|"Catalog and product question sources"| Catalog["FAQ HTTP endpoints"]
-    Repo -->|"Bundled fallback"| Local["FaqLocalDataSource"]
+    Repo -->|"Bundled fallback"| Local["FaqLocalDataSource / ResourceFaqLocalDataSource"]
     Local --> Resources["Host string resources"]
     VM --> Review["ForceInAppReviewUseCase"]
     Review --> Prompt["In-app review integration"]
@@ -90,6 +93,10 @@ flowchart TD
   failures are skipped so remaining sources still load. If the catalog fetch or every configured
   question source fails and bundled content is unavailable, the repository propagates the failure.
   A successful read with no usable content shows the empty state.
+- `FaqRepository` owns normalization, the remote-then-local fallback and the partial-failure policy.
+  The two sources are interfaces bound separately in `faqModule`, so a host that wants another
+  backend or bundled set binds its own `FaqRemoteDataSource` or `FaqLocalDataSource` after the
+  Toolkit modules and keeps that policy. The remote catalog DTOs stay the remote contract.
 - Ktor calls suspend and the fallback reads packaged strings. The repository is safe to call
   from the main thread.
 - The first load and Retry use `FaqEvent.Load`. Duplicate requests retain the active load.
@@ -109,7 +116,8 @@ flowchart TD
   host integration. The shared `HelpScreen` key lives in `:library:navigation`.
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for the screen state and interactions.
 - `FaqRepository`, `DefaultFaqRepository`, `FaqItem` and `FaqId` for question loading.
-  The local and remote data sources and the remote catalog DTOs are also public.
+  `FaqLocalDataSource` and `FaqRemoteDataSource` are public, replaceable contracts, with their
+  defaults and the remote catalog DTOs.
 - `FaqEndpointConstants` and `faqCatalogUrl` for catalog URLs. See the
   [3.0.0 migration guide](../../../docs/migration/3.0.0.md) for former import paths.
 - `QuestionCard`, `ContactUsCard` and `FaqNativeAdCard` for standalone row rendering.

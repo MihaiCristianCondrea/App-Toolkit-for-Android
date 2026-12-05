@@ -32,7 +32,7 @@ every supported locale.
 flowchart TD
     Strings[Sample question and answer strings] --> Merge[Resource merge]
     Placeholders[Library placeholder slots] --> Merge
-    Merge --> Local[FaqLocalDataSource]
+    Merge --> Local[ResourceFaqLocalDataSource]
     Local --> Help[Help screen]
 ```
 
