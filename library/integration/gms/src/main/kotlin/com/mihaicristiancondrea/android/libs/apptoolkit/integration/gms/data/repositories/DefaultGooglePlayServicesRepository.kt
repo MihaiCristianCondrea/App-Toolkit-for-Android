@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getPackageInfoCompat
 import kotlinx.coroutines.withContext
 
 /**
@@ -37,12 +38,7 @@ class DefaultGooglePlayServicesRepository(
 
     override suspend fun getVersion(): String? = withContext(dispatchers.io) {
         try {
-            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                packageManager.getPackageInfo(PACKAGE_NAME, PackageManager.PackageInfoFlags.of(0))
-            } else {
-                @Suppress("DEPRECATION")
-                packageManager.getPackageInfo(PACKAGE_NAME, 0)
-            }
+            val info = packageManager.getPackageInfoCompat(PACKAGE_NAME)
             @Suppress("DEPRECATION")
             val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
                 info.longVersionCode

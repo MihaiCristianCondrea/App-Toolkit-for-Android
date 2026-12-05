@@ -17,19 +17,34 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.local.PackageManagerPermissionStatusDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.local.PermissionStatusDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.repositories.DefaultStartupPermissionsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.repositories.StartupPermissionsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.StartupViewModel
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-/** Binds the startup ViewModel and an empty [StartupPermissions] configuration for hosts to override. */
+/**
+ * Binds the startup ViewModel, the permission check behind it, and an empty [StartupPermissions]
+ * configuration for hosts to override. A host can also replace [PermissionStatusDataSource].
+ */
 val startupModule: Module = module {
     single { StartupPermissions() }
+    single<PermissionStatusDataSource> {
+        PackageManagerPermissionStatusDataSource(context = androidContext(), dispatchers = get())
+    }
+    single<StartupPermissionsRepository> {
+        DefaultStartupPermissionsRepository(configuration = get(), dataSource = get())
+    }
 
     viewModel {
         StartupViewModel(
             consentRepository = get(),
+            startupPermissionsRepository = get(),
             telemetryRepository = get(),
         )
     }

@@ -14,7 +14,12 @@ shell, drawn before its tabs.
   (`StartupUiState`, `ConsentRequestStatus`) and `StartupEvent`. The screen asks for the
   permissions and consent on resume and hands over with `continueStart(OnboardingScreen)`.
 - `StartupPermissions`, the fixed host configuration for runtime permission requests.
-- `startupModule`, which binds the empty default configuration and the ViewModel.
+- The permission check behind the request: `PermissionStatusDataSource` with its
+  `PackageManagerPermissionStatusDataSource` default, which reads `PermissionStatus` values, and
+  `StartupPermissionsRepository` with `DefaultStartupPermissionsRepository`, which filters the
+  configuration by them.
+- `startupModule`, which binds the empty default configuration, the permission data source and
+  repository, and the ViewModel.
 - The startup illustration and animation, and the welcome, agree, learn more and terms strings, in
   every supported locale.
 
@@ -85,10 +90,16 @@ flowchart TD
   independently.
 - A start screen, not an activity: consent and permission requests go through
   `LocalActivity.current`.
-- The screen checks requested permissions against the installed manifest and platform. It skips
-  permissions that are already granted or unavailable on the current Android version. The launcher
-  belongs to the composition. The screen saves the one-time request decision across rotation and
-  the resume after a permission dialog.
+- The permission check is data, not a UI effect. `PackageManagerPermissionStatusDataSource` reads
+  each configured permission's declaration, grant and protection level on `dispatchers.io`, with
+  no deprecated API (it reads the manifest through `getPackageInfoCompat` from `:library:core:common`).
+  `DefaultStartupPermissionsRepository` keeps the permissions that are declared, not granted and
+  runtime permissions on the device, in request order. A host can bind its own
+  `PermissionStatusDataSource` or `StartupPermissionsRepository`.
+- The ViewModel runs the check once, on the first `CheckPermissions`, and puts the result in
+  `StartupUiState.permissionRequest`. The launcher belongs to the composition: the screen launches
+  the request and answers `PermissionsRequested`, which clears it. Rotation and the resume after a
+  permission dialog do not ask again, because the ViewModel outlives them.
 - Consent is asked for on each resume until it has settled. The ViewModel runs the request with
   the `ConsentHost` the screen sends, for that request only, and ignores later requests once
   consent has settled.
@@ -102,8 +113,10 @@ flowchart TD
 ## Public contracts
 
 - `startupScreen()`, `startupModule`, `StartupPermissions`, and `StartupScreen()`.
-- `StartupViewModel(consentRepository, telemetryRepository)`, with `StartupUiState`,
-  `ConsentRequestStatus` and `StartupEvent`.
+- `StartupViewModel(consentRepository, startupPermissionsRepository, telemetryRepository)`, with
+  `StartupUiState`, `ConsentRequestStatus` and `StartupEvent`.
+- `PermissionStatusDataSource`, `PackageManagerPermissionStatusDataSource`, `PermissionStatus`,
+  `StartupPermissionsRepository` and `DefaultStartupPermissionsRepository`.
 
 ## Internal implementations
 

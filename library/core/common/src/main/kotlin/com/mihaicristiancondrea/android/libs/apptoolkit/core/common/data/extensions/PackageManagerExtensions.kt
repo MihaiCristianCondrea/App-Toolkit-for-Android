@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions
 
 import android.content.Context
+import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
@@ -45,12 +46,21 @@ fun PackageManager.isAppInstalled(packageName: String): Boolean =
 fun Context.isAppInstalled(packageName: String): Boolean =
     packageManager.isAppInstalled(packageName)
 
-internal fun PackageManager.getPackageInfoCompat(packageName: String) =
+/**
+ * Reads [packageName]'s [PackageInfo] with the `PackageManager.GET_*` [flags], through the
+ * `PackageInfoFlags` overload on API 33 and later.
+ *
+ * The integer overload is deprecated from API 33 but is the only one on earlier versions, so
+ * it is called here and nowhere else.
+ *
+ * @throws PackageManager.NameNotFoundException when the package is not installed or not visible.
+ */
+fun PackageManager.getPackageInfoCompat(packageName: String, flags: Int = 0): PackageInfo =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(0L))
+        getPackageInfo(packageName, PackageManager.PackageInfoFlags.of(flags.toLong()))
     } else {
         @Suppress("DEPRECATION")
-        getPackageInfo(packageName, 0)
+        getPackageInfo(packageName, flags)
     }
 
 /**

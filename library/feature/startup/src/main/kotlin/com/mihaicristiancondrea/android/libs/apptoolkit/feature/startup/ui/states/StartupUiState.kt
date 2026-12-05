@@ -18,14 +18,19 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states
 
 import androidx.compose.runtime.Immutable
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Everything the startup screen renders.
  *
  * @property consent Where the consent request stands. The welcome page and its Agree button show
  * once it is [ConsentRequestStatus.Settled].
+ * @property permissionRequest Startup permissions the screen should request now, in request
+ * order. Empty when there is nothing to request or the request has been made.
  */
 @Immutable
 data class StartupUiState(
     val consent: ConsentRequestStatus = ConsentRequestStatus.Pending,
+    val permissionRequest: ImmutableList<String> = persistentListOf(),
 )

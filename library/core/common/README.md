@@ -115,6 +115,12 @@ version codes without a UI model. Issue Reporter and the sample installed-app so
 lookup. Unavailable, hidden, or unreadable packages return null. `getVersionMetadata` is a
 blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io` around it.
 
+`PackageManager.getPackageInfoCompat(packageName, flags)` reads a `PackageInfo` through the
+`PackageInfoFlags` overload on API 33 and later. Below API 33 it calls the integer overload, the only
+one those versions have. It is the one place in the Toolkit that calls that deprecated overload:
+`getVersionMetadata`, the Google Play services version lookup and the startup permission check
+all go through it. It throws `PackageManager.NameNotFoundException` for a missing or hidden package.
+
 ## Public contracts
 
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,

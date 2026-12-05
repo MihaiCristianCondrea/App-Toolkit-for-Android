@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.repositories.StartupPermissionsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts.StartupEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.ConsentRequestStatus
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
@@ -52,8 +53,14 @@ class StartupViewModelTest {
         override val activity: Activity get() = error("The fake consent repository never reads the activity")
     }
 
-    private fun createViewModel(consentRepository: ConsentRepository): StartupViewModel =
-        StartupViewModel(consentRepository = consentRepository, telemetryRepository = telemetryRepository)
+    private fun createViewModel(
+        consentRepository: ConsentRepository,
+        permissionsRepository: StartupPermissionsRepository = FakeStartupPermissionsRepository { emptyList() },
+    ): StartupViewModel = StartupViewModel(
+        consentRepository = consentRepository,
+        startupPermissionsRepository = permissionsRepository,
+        telemetryRepository = telemetryRepository,
+    )
 
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
@@ -178,6 +185,49 @@ class StartupViewModelTest {
 
         assertEquals(0, repository.requests)
         assertEquals(ConsentRequestStatus.Settled, viewModel.state.value.consent)
+    }
+
+    @Test
+    fun `requestable permissions are offered once and cleared after the request`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val permissions = FakeStartupPermissionsRepository { listOf("camera", "microphone") }
+            val viewModel = createViewModel(FakeConsentRepository { }, permissions)
+
+            viewModel.onEvent(StartupEvent.CheckPermissions)
+            advance()
+
+            assertEquals(listOf("camera", "microphone"), viewModel.state.value.permissionRequest)
+
+            viewModel.onEvent(StartupEvent.PermissionsRequested)
+            viewModel.onEvent(StartupEvent.CheckPermissions)
+            advance()
+
+            assertEquals(emptyList(), viewModel.state.value.permissionRequest)
+            assertEquals(1, permissions.checks)
+        }
+
+    @Test
+    fun `a failed permission check requests nothing and is reported`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val permissions = FakeStartupPermissionsRepository { throw IllegalStateException("package manager") }
+            val viewModel = createViewModel(FakeConsentRepository { }, permissions)
+
+            viewModel.onEvent(StartupEvent.CheckPermissions)
+            advance()
+
+            assertEquals(emptyList(), viewModel.state.value.permissionRequest)
+            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+        }
+
+    private class FakeStartupPermissionsRepository(
+        private val answer: suspend () -> List<String>,
+    ) : StartupPermissionsRepository {
+        var checks: Int = 0
+
+        override suspend fun requestablePermissions(): List<String> {
+            checks += 1
+            return answer()
+        }
     }
 
     private class FakeConsentRepository(
