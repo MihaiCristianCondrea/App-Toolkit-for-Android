@@ -35,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.SnowfallStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.SnowfallViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.isAppInDarkTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.contracts.SeasonalThemeOverlayEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views.HolidayGreetingDialog
@@ -66,18 +67,22 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     val rainStyle: RainfallStyle = remember { RainfallStyle() }
 
     val weatherTargetView: View? = rememberWeatherTargetView()
+    // The overlay composes no app theme, so the weather reads light from dark from the theme mode.
+    val darkSurface: Boolean = isAppInDarkTheme(themeMode = state.themeMode)
     Box(modifier = modifier.fillMaxSize()) {
         when {
             state.showRain -> RainfallViewEffect(
                 targetView = weatherTargetView,
                 style = rainStyle,
                 enabled = true,
+                darkSurface = darkSurface,
             )
 
             state.showSnowfall -> SnowfallViewEffect(
                 targetView = weatherTargetView,
                 style = snowStyle,
                 enabled = true,
+                darkSurface = darkSurface,
             )
         }
     }

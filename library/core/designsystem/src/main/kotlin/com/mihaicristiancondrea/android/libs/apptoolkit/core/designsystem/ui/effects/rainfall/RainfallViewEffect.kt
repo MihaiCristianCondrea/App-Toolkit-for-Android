@@ -19,9 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ef
 
 import android.os.Build
 import android.view.View
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.rainfallFallback
@@ -42,12 +44,15 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
  * @param targetView The optional host content view to refract with the AOSP rain shader.
  * @param style Intensity and speed parameters mapped to the rain shader uniforms.
  * @param enabled When false, removes any active rain render effect and stops frame updates.
+ * @param darkSurface Whether the surface under the effect is dark. The Canvas fallback picks
+ *   drop colors that stand apart from it; the AOSP shader path refracts the content and ignores it.
  */
 @Composable
 fun RainfallViewEffect(
     targetView: View?,
     style: RainfallStyle = RainfallStyle(),
     enabled: Boolean = true,
+    darkSurface: Boolean = isSystemInDarkTheme(),
 ) {
     if (!enabled || !style.hasRain) return
     val useFallback = if (targetView == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
@@ -72,6 +77,9 @@ fun RainfallViewEffect(
         )
     }
     if (useFallback) {
-        Box(modifier = Modifier.fillMaxSize().rainfallFallback(style = style))
+        // A new tone needs new particles: the fallback reads its colors when it is created.
+        key(darkSurface) {
+            Box(modifier = Modifier.fillMaxSize().rainfallFallback(style = style, darkSurface = darkSurface))
+        }
     }
 }

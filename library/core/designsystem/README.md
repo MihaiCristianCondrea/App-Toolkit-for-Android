@@ -415,11 +415,14 @@ AGSL shader assets (Apache 2.0):
 On Android 13 and above, a hardware-accelerated canvas records the element into a `GraphicsLayer`
 and runs the shader as a `RenderEffect` so rain droplets refract and snowflakes composite against
 the content underneath. Older API levels, software canvases and shader failures use the Canvas particle fallback in
-`ui.effects.rainfall.fallback` or `ui.effects.snowfall.fallback`. `SnowfallViewEffect(targetView, style, enabled)` and
-`RainfallViewEffect(targetView, style, enabled)` apply the same AOSP `RenderEffect`s directly to
+`ui.effects.rainfall.fallback` or `ui.effects.snowfall.fallback`. `SnowfallViewEffect(targetView, style, enabled, darkSurface)` and
+`RainfallViewEffect(targetView, style, enabled, darkSurface)` apply the same AOSP `RenderEffect`s directly to
 an Android `View` when the weather layer sits outside the target hierarchy, such as
 `SeasonalThemeOverlay` over an activity's content view. They draw a Canvas overlay only if the
-View shader cannot run. A working shader never draws the fallback over it.
+View shader cannot run. A working shader never draws the fallback over it. `darkSurface`
+(default: the system dark theme) picks fallback particles that stand apart from the surface: pale
+rain and white snow on dark surfaces, slate-blue rain and blue-grey snow on light ones. The
+`rainfall()` and `snowfall()` modifiers draw the dark-surface colors.
 
 Both weather paths stay out of hit testing, pause with Compose's frame clock, and hide the effect
 when the system motion duration scale is zero.

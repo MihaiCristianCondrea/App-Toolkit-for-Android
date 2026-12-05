@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vi
 
 import android.os.Build
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
@@ -57,13 +58,18 @@ fun Modifier.rainfall(
     enabled: Boolean = true,
 ): Modifier = this then RainfallElement(style = style, enabled = enabled)
 
-internal fun Modifier.rainfallFallback(style: RainfallStyle): Modifier =
-    this then RainfallElement(style = style, enabled = true, fallbackOnly = true)
+/**
+ * Draws only the Canvas rain fallback. [darkSurface] picks drop colors that stand apart from the
+ * surface underneath: pale on dark surfaces, deeper slate-blue on light ones.
+ */
+internal fun Modifier.rainfallFallback(style: RainfallStyle, darkSurface: Boolean): Modifier =
+    this then RainfallElement(style = style, enabled = true, fallbackOnly = true, darkSurface = darkSurface)
 
 private data class RainfallElement(
     val style: RainfallStyle,
     val enabled: Boolean,
     val fallbackOnly: Boolean = false,
+    val darkSurface: Boolean = true,
 ) : ModifierNodeElement<AospWeatherRenderNode<RainfallStyle>>() {
 
     override fun create(): AospWeatherRenderNode<RainfallStyle> = AospWeatherRenderNode(
@@ -73,7 +79,16 @@ private data class RainfallElement(
         timeSpeed = RainfallStyle::speed,
         fallbackSpeed = RainfallStyle::speed,
         createFallback = { rainStyle ->
-            RainfallSimulation(style = RainfallFallbackStyle(density = rainStyle.intensity))
+            RainfallSimulation(
+                style = if (darkSurface) {
+                    RainfallFallbackStyle(density = rainStyle.intensity)
+                } else {
+                    RainfallFallbackStyle(
+                        density = rainStyle.intensity,
+                        colors = listOf(Color(0xFF5E7A99), Color(0xFF7890AD)),
+                    )
+                },
+            )
         },
         fallbackOnly = fallbackOnly,
         loadShader = { assets ->

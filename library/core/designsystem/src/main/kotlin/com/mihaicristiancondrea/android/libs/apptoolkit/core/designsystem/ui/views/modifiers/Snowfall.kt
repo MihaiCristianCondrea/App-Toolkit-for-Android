@@ -58,13 +58,18 @@ fun Modifier.snowfall(
     enabled: Boolean = true,
 ): Modifier = this then SnowfallElement(style = style, enabled = enabled)
 
-internal fun Modifier.snowfallFallback(style: SnowfallStyle): Modifier =
-    this then SnowfallElement(style = style, enabled = true, fallbackOnly = true)
+/**
+ * Draws only the Canvas snow fallback. [darkSurface] picks flake colors that stand apart from the
+ * surface underneath: white on dark surfaces, cold blue-grey on light ones.
+ */
+internal fun Modifier.snowfallFallback(style: SnowfallStyle, darkSurface: Boolean): Modifier =
+    this then SnowfallElement(style = style, enabled = true, fallbackOnly = true, darkSurface = darkSurface)
 
 private data class SnowfallElement(
     val style: SnowfallStyle,
     val enabled: Boolean,
     val fallbackOnly: Boolean = false,
+    val darkSurface: Boolean = true,
 ) : ModifierNodeElement<AospWeatherRenderNode<SnowfallStyle>>() {
 
     override fun create(): AospWeatherRenderNode<SnowfallStyle> = AospWeatherRenderNode(
@@ -77,7 +82,11 @@ private data class SnowfallElement(
             SnowfallSimulation(
                 style = SnowfallFallbackStyle(
                     density = snowStyle.intensity,
-                    colors = listOf(Color(0xFFDCE9F5), Color.White),
+                    colors = if (darkSurface) {
+                        listOf(Color(0xFFDCE9F5), Color.White)
+                    } else {
+                        listOf(Color(0xFF8FAACB), Color(0xFFA9C0DB))
+                    },
                 ),
             )
         },

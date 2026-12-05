@@ -43,6 +43,9 @@
 - Rain and snow restore their Canvas particle fallback on Android 12 and earlier, software
   canvases, or shader failure. The seasonal overlay uses the same fallback without drawing
   particles over a working AOSP shader. The public weather styles remain unchanged.
+- The Canvas weather fallback is legible on light themes again. `RainfallViewEffect` and
+  `SnowfallViewEffect` take `darkSurface` (default: the system dark theme), and the seasonal
+  overlay passes the app's theme mode, as before the AOSP shaders.
 - Advanced settings opens Android's Storage & cache page, with App info as the fallback.
   The Toolkit no longer deletes cache files. The preference tap key is now `storage_and_cache`.
 - About's build-version row uses `AboutItemAction.VersionTap`. Handle this case in exhaustive

@@ -53,6 +53,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import androidx.compose.ui.graphics.luminance
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -175,6 +176,24 @@ class RainfallOverlayRenderTest {
         assertFalse(hasRain(background = background))
     }
 
+    @Test
+    fun `Canvas fallback draws darker drops over a light surface`() {
+        val darkSurface = mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            Box(modifier = Modifier.fillMaxSize().background(Color.White).testTag(SURFACE)) {
+                RainfallViewEffect(targetView = null, darkSurface = darkSurface.value)
+            }
+        }
+        compose.mainClock.advanceTimeBy(160L)
+        val darkestForDarkSurface = darkestLuminance()
+
+        compose.runOnIdle { darkSurface.value = false }
+        compose.mainClock.advanceTimeBy(160L)
+
+        assertTrue(darkestLuminance() < darkestForDarkSurface)
+    }
+
     private var taps = 0
 
     private fun showRain(background: Color) {
@@ -211,6 +230,17 @@ class RainfallOverlayRenderTest {
             }
         }
         return false
+    }
+
+    private fun darkestLuminance(): Float {
+        val pixels = compose.onNodeWithTag(SURFACE).captureToImage().toPixelMap()
+        var darkest = 1f
+        for (y in 0 until pixels.height) {
+            for (x in 0 until pixels.width) {
+                darkest = minOf(darkest, pixels[x, y].luminance())
+            }
+        }
+        return darkest
     }
 
     private companion object {
