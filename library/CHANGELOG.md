@@ -16,8 +16,6 @@
 
 - `NoDataAdContent` in `core.ui.providers`: `NoDataScreen` draws its ad through this Koin-bound
   contract, which `adsIntegrationModule` binds, so `:library:core:ui` has no ads dependency.
-- `ProductDetails.primaryOneTimePurchaseOffer()` in `integration.billing.data.transformers` picks the
-  first one-time offer from Play Billing 8's offer list, with the legacy single offer as fallback.
 - `corePlatformModule(hostBuildConfig)` in `core.common.di.modules` binds the dispatchers, installed-apps,
   AdMob application ID source, `ClipboardWriter`, `BuildInfo` and the apps metadata host.
   `appToolkitFoundationModules` includes it.
@@ -35,11 +33,14 @@
   reads each permission's declaration, grant and protection level, and `StartupPermissionsRepository`
   keeps the requestable ones. `StartupViewModel` checks once and exposes them as
   `StartupUiState.permissionRequest`; a host can replace the data source or the repository.
-- `PackageManager.getPackageInfoCompat(packageName, flags)` and `getApplicationInfoCompat` in
-  `core.common.data.extensions` read package and application info through the API 33 flags
-  overloads, falling back to the integer overloads only below API 33.
-- `Modifier.rainfall` and `Modifier.snowfall` take `darkSurface`, the same fallback color choice as
-  the View effects. A change swaps the fallback colors without restarting the effect.
+- `PackageManager.getPackageInfoCompat(packageName, flags)`, now public, and
+  `getApplicationInfoCompat` in `core.common.data.extensions` read package and application info
+  through the API 33 flags overloads, falling back to the integer overloads only below API 33.
+- `RainfallViewEffect` and `SnowfallViewEffect` (`core.designsystem.ui.effects.rainfall` and
+  `.snowfall`) apply the weather effects to an Android `View`, such as an activity's content view.
+- `MaterialTheme.size` and `MaterialTheme.elevation` beside `MaterialTheme.spacing`, backed by the
+  shared `DimensionConstants` (`Level0`..`Level72`) in `core.designsystem.ui.constants`.
+- `CelebrationConfetti` in `core.ui.views.effects`.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
 
@@ -48,33 +49,34 @@
 - Import the issue reporter launcher and shake detector from `ui.adapters`, sheet presence
   from `ui.states`, and the shake manager from `ui.effects`. The app-open ad controller
   moved to `integration.ads.ui.effects`.
-- Rain and snow restore their Canvas particle fallback on Android 12 and earlier, software
-  canvases, or shader failure. The seasonal overlay uses the same fallback without drawing
-  particles over a working AOSP shader. The public weather styles remain unchanged.
-- The Canvas weather fallback is legible on light themes again. `RainfallViewEffect` and
-  `SnowfallViewEffect` take `darkSurface` (default: the system dark theme), and the seasonal
-  overlay passes the app's theme mode, as before the AOSP shaders.
+- Rain and snow run the AOSP Android 17 weather shaders on Android 13 and later hardware canvases:
+  rain refracts the content under it with streaks and sliding glass droplets, and snow composites
+  parallax flakes over it. Older versions, software canvases and shader failures draw the Canvas
+  particle simulation instead, never on top of a working shader. The public weather styles are
+  unchanged. `rainfall()`, `snowfall()` and the View effects take `darkSurface` so the Canvas
+  fallback stays legible on light surfaces; the View effects default to the system dark theme and
+  the seasonal overlay passes the app's theme mode. Rain and snow follow the system animation
+  setting while the screen is open.
 - Advanced settings opens Android's Storage & cache page, with App info as the fallback.
   The Toolkit no longer deletes cache files. The preference tap key is now `storage_and_cache`.
 - About's build-version row uses `AboutItemAction.VersionTap`. Handle this case in exhaustive
   `when` expressions over `AboutItemAction`.
 - `SettingsList` moved to `com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views`,
   beside `SettingsDetailPlaceholder`. Update its import.
-- Icon slots use `IconSource`, with `IconReplayMode` and `IconLoopTrigger` in `ui.models.icons`.
+- Icon slots use `IconSource`, with `IconReplayMode` and `IconLoopTrigger` in
+  `core.designsystem.ui.models.icons`.
   Render a source with `IconFromSource` or drive playback with `AnimatedIcon` in `ui.views.icons`.
   Custom renderers use `resolveIconSource` and `shouldLoopIcon` in `ui.transformers`.
 - Snackbar customization uses `MessageSnackbar`, `MessageSnackbarStyle`, and `MessageSnackbarColors`.
   Import `MessageSnackbarDefaults` from `core.ui.styles.snackbar`.
 - Import `FinalOnboardingKonfettiState` from `feature.onboarding.ui.states`.
 - In `:library:core:designsystem`, the `ui.style` package is now `ui.styles` (the palette color
-  values in `ui.styles.colors.*` stay `internal`), `filterSeasonalStaticPalettes` moved to
-  `ui.transformers`, and `SpacingDefaults`, `SizeDefaults` and `ElevationDefaults` were replaced by
-  the shared `DimensionConstants` (`Level0`..`Level72`) in `ui.constants`. `MaterialTheme.spacing`,
-  `MaterialTheme.size` and `MaterialTheme.elevation` are unchanged at call sites. Also,
-  `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, `bounceClick`,
-  `rainfall`, and `snowfall` moved to `ui.views.modifiers`, and its `CompositionLocal`s
-  (`LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`, `LocalSpacing`,
-  `LocalSize`, `LocalElevation`) moved to `ui.compositions`. Update these imports.
+  values in `ui.styles.colors.*` stay `internal`), `filterSeasonalStaticPalettes` moved from `ui`
+  to `ui.transformers`, `MotionTempo` moved to `ui.models`, `motionScheme()` moved to
+  `ui.mappers`, `bounceClick` moved to `ui.views.modifiers`, `rainfall` and `snowfall` moved from
+  `ui.effects.rainfall` and `ui.effects.snowfall` to `ui.views.modifiers`, and
+  `LocalBouncyAnimationsEnabled` and `LocalShowBottomBarLabels` moved to `ui.compositions`, beside
+  the new `LocalSpacing`, `LocalSize` and `LocalElevation`. Update these imports.
 - `:library:core:ui` moved its `CompositionLocal`s (`LocalTelemetry`, `LocalContentPadding`,
   `LocalPageSnackbarHostState`, `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`,
   `LocalTopBarTint`, `LocalHideTopBarOnScroll`, `LocalFabHost`, `LocalScreenStates`,
@@ -86,7 +88,7 @@
   `OTHER_PAGE` in `core.ui.constants`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
   `TopAppBarScrollBehavior.frameTint`/`resetTo`, `TopBarStyle.forArticle`, `TextView.useAppFont`,
   moved to `core.ui.extensions`; `EntranceStyle` and
-  `AppWindowWidthSizeClass` moved to `core.ui.models`;
+  `AppWindowWidthSizeClass` moved to `core.ui.models.window`;
   `MarkdownEdit` and `MarkdownFormatAction` moved to `core.ui.models.markdown`;
   `dedupeStaticPaletteIds` moved to `core.ui.transformers`; `isAmoledAllowed` moved to
   `core.ui.validators`; `rememberWindowSizeClass` and `rememberWindowWidthSizeClass` moved to
@@ -94,8 +96,8 @@
   `core.ui.utils.WindowSizeClassUtils` and `rememberWindowAdaptiveInfo`); `DropdownMenuBox` moved
   to `core.ui.views.dropdowns`; `animatedItem`/`animatedItems`/`animatedItemsIndexed` moved to
   `core.ui.views.lists`;
-  `CelebrationConfetti` moved back to `core.ui.views.effects`; `core.ui.utils.AppLauncher` was
-  replaced by `Context.openInstalledApp` and `AppLaunchResult` in `:library:core:common`; and the
+  `core.ui.utils.AppLauncher` was replaced by `Context.openInstalledApp` (`core.common.ui.extensions`)
+  and `AppLaunchResult` (`core.common.ui.models`) in `:library:core:common`; and the
   redundant `core.ui.providers.IssueReporterSheet` typealias was removed. Update these imports.
 - `AppToolkitApplication` enables `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in
   `onCreate()` (opt out by overriding `enablesMediaQueryIntegration = false`) so root Compose views
@@ -111,9 +113,6 @@
 
 - Theme settings dispatches typed UI actions and separates its weather control and greeting views
   from the destination wiring.
-- Rain has softly lit streaks, depth-dependent gusts, directional splashes, and slow foreground
-  droplets with trails. The effect uses batched AGSL on Android 13 and later with a Canvas fallback.
-  Rain and snow respond to the system's animation setting while the screen is open.
 - Theme pickers, appearance repositories and their callers use the `ThemeMode` enum. DataStore
   keeps the existing values and keys.
 - Toolkit preference keys live in their owning modules' data layers. Use the owning repository
@@ -123,16 +122,20 @@
 - The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 
-- Ad code moved to `:library:integration:ads`. The ad views, `AdLoadReporter` and
-  `rememberAdsEnabled()` live in `integration.ads.ui.views`, `ui.analytics` and `ui.compositions`; the
+- Ad code moved to `:library:integration:ads`. The ad views live in `integration.ads.ui.views`
+  by kind: `banners` (`AdBanner`), `nativeads` (`NativeAdSlot`, `BottomAppBarNativeAdBanner`,
+  `NoDataNativeAdCard`, `NativeAdCache` and `rememberNativeAd`), `nativeads.templates`
+  (`NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder` and the View builders),
+  and `debug` (`AdSlotDebugPlaceholder`). `AdLoadReporter` and `rememberAdsEnabled()` live in
+  `ui.analytics` and `ui.compositions`; the
   native-ad models (`AdSlotFailure`, `NativeAdBadgeShape`, `rememberNativeAdBadgeShape`,
   `NativeAdCallToActionStyle`, `NativeAdPalette`, `nativeAdPalette`, `NativeAdPresentation`,
   `NativeAdSlotState`, `NativeAdStyle`) in `ui.models`; `AdSlotLoadException` and
   `AdSlotNotRequestedException` in `ui.exceptions`; `NativeAdFontWeights` in `ui.constants`; the
   native-ad layout helpers (`dp`, `withTopMargin`, `centerHorizontally`) in `ui.extensions`;
   `LocalNativeAdLoaderClient`, `LocalNativeAdViewFactory` and `LocalAdsEnabled` in
-  `ui.compositions`; `AdsSdkState` in `data.remote`; `AdUnitIds` and `DebugAdsConstants` in
-  `data.constants`; and `AdsQualifiers` in `integration.ads.di`. Update these imports.
+  `ui.compositions`; `AdsSdkState` in `data.remote`; `bannerAdUnitId`, `nativeAdUnitId` and
+  `DebugAdsConstants` in `data.constants`; and `AdsQualifiers` in `integration.ads.di`. Update these imports.
   `LocalAdsEnabled` is now a `Boolean?` that defaults to `null`, which means "follow the ads
   setting"; provide `true` or `false` to override it.
 - `LegalLinks` and `StartupPermissions` replace `PrivacySettingsProvider` and `StartupProvider`.
@@ -175,7 +178,8 @@
   `OnboardingPages` snapshot of `OnboardingPage.Info` (string and drawable resource ids) and
   `OnboardingPage.Custom` pages, which the screen reads through `OnboardingPagesRepository` and its
   ViewModel. Custom pages are drawn by
-  the `OnboardingPageContents` the host binds. `DefaultOnboardingIconContainer` takes a `Painter`.
+  the `OnboardingPageContents` the host binds. `DefaultOnboardingIconContainer` moved to
+  `feature.onboarding.ui.views.pages` and takes a `Painter`.
 - `AdsSettingsRepository` moved to `integration.ads.data.repositories` and `OnboardingRepository`
   to `feature.onboarding.data.repositories`, each beside its implementation. Update these imports.
   `FakeAdsSettingsRepository` left `:library:core:testing`; tests use their own fake.
@@ -188,17 +192,22 @@
   `dispatchers.default`.
 - `SeasonalThemeRepository` writes and `pendingHolidayGreeting` throw `StorageException` when the
   settings file cannot be read or written, like the other preference repositories.
-- Declarations moved to the package named for their responsibility. Update these imports:
-  - `runSuspendCatching` to `core.common.data.exceptions`; `AppToolkitDiConstants` to
-    `core.common.di.constants`; `corePlatformModule` and `telemetryModule` to `core.common.di.modules`;
-    `AppLaunchResult` to `core.common.ui.models`.
-  - `AdsOptOutMigration` and `commonDataStoreMigrations` to `core.datastore.data.migrations`;
-    `ThemeModePreferenceValues` to `core.datastore.data.constants`.
-  - `orDefaultOnStorageFailure` to `core.designsystem.ui.transformers`; `paletteById` (formerly
-    `ThemePaletteProvider.paletteById`) to `core.designsystem.ui.mappers`.
-  - `TelemetryOnboardingPage` to `feature.diagnostics.ui.features.onboarding`.
-  - The ads views to `integration.ads.ui.views.banners`, `.nativeads`, `.nativeads.templates`,
-    `.settings` and `.debug`.
+- More declarations moved to the package named for their responsibility. Update these imports:
+  `runSuspendCatching` to `core.common.data.exceptions`; `AppToolkitDiConstants` to
+  `core.common.di.constants`; `telemetryModule` to `core.common.di.modules`; `AdsOptOutMigration`
+  and `commonDataStoreMigrations` from `core.datastore.data.local` to
+  `core.datastore.data.migrations`; `orDefaultOnStorageFailure` from `core.designsystem.ui.style`
+  to `core.designsystem.ui.transformers`; `ThemePaletteProvider.paletteById` to the top-level
+  `paletteById` in `core.designsystem.ui.mappers`.
+- `ProductDetails.primaryOneTimePurchaseOffer()` moved from `feature.support.ui.extensions` to
+  `integration.billing.data.transformers`. It picks the first one-time offer from Play Billing 8's
+  offer list, with the legacy single offer as fallback.
+- Top app bars use Material 3 Expressive tonal buttons for navigation and dialog close, and
+  `ShellTopAppBar`, `LargeTopAppBarWithScaffold` and `TopAppBarScaffold` use two-row large bars
+  whose headline wraps under font scaling. Titles use rounded Google Sans Flex, app bar icons use
+  Material Rounded, and `SearchTopAppBar` shows a leading search icon.
+- Compact native ads keep AdChoices inside the card's rounded corners, center the badge, match
+  `bodyLarge` text metrics and clip inset advertiser icons to the badge shape.
 - `StartupViewModel` takes a `StartupPermissionsRepository`, and `StartupEvent` adds
   `CheckPermissions` and `PermissionsRequested`.
 - `AppTheme` no longer sets the deprecated `Window.statusBarColor`. Hosts run edge-to-edge, which
@@ -219,23 +228,25 @@
   as its GA4 screen class.
 - `PermissionsConstants` and its `REQUEST_CODE_NOTIFICATION_PERMISSION`, which nothing used.
   Request the notification permission with the Activity Result API, as the startup screen does.
-- `GroupedGrid`'s unused `adUnitId` parameter, its sponsored row, `GroupedGridConstants`,
-  `GROUPED_GRID_AD_INDEX` and `GROUPED_GRID_AD_ROW_KEY`.
+- `GroupedGrid`'s unused `adUnitId` parameter, its sponsored row, `GROUPED_GRID_AD_INDEX` and
+  `GROUPED_GRID_AD_ROW_KEY`.
 - The `sponsored_ad_label` string; ads use `sponsored_ad_label_plain` from
   `:library:integration:ads`.
 - `DisplaySettingsProvider`, `AppToolkitDiConstants.STARTUP_ENTRIES` and `STARTUP_VALUES`. Bind
   `StartupDestinations` instead. `SelectStartupScreenAlertDialog` and its content are internal.
 - `DisplayPreferencesRepository.startupValueFlow`. Read `startupPage(default)` and map the route.
 - `WindowItemFit`, `Context.hasPostNotificationsPermissions`, `PackageManager.canResolveActivityCompat`,
-  `String.normalizeRoute` and `LogTags`, which nothing used.
+  and `String.normalizeRoute`, which nothing used.
 - `OnboardingProvider` and `ui.models.OnboardingPage` (`DefaultPage`, `CustomPage`, `isEnabled`).
   See the migration guide.
 - `BuildInfoRepository` and `DefaultBuildInfoRepository`; bind or inject `BuildInfo`.
   `AppVersionInfo`; FAQ reads `BuildInfo`.
 - `ClipboardRepository` and `DefaultClipboardRepository`; inject `ClipboardWriter`.
 - `BillingCore`; inject `BillingRepository`.
-- `GenericErrorText` and `RetryActionLabel`. Use `UiText.StringResource(R.string.screen_error_generic)`
-  and `R.string.try_again` from `:library:core:ui`.
+- `GenericErrorText` (`core.ui.screen`). Use `UiText.StringResource(R.string.screen_error_generic)`
+  from `:library:core:ui`.
+- `SizeConstants` and `NavigationBarsVerticalSpacer`. Use Material defaults, `MaterialTheme.spacing`
+  and `MaterialTheme.size`, or explicit `dp` values; the migration guide maps every constant.
 - `ThemePaletteProvider`; call `paletteById` in `core.designsystem.ui.mappers`.
 
 
