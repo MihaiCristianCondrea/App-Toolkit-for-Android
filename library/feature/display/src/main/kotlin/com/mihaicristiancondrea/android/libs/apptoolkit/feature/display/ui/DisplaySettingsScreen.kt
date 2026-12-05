@@ -133,16 +133,17 @@ fun DisplaySettingsScreen() {
             destinations = startup.destinations,
             currentRoute = settings.startupRoute,
             onDismiss = { showStartupDialog = false },
-        ) { selectedDestination: String ->
-            viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
-            telemetry.logEvent(
-                event = displayActionEvent(
-                    actionName = DisplaySettingsActionNames.CHANGE_STARTUP_DESTINATION,
-                    preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
-                    value = selectedDestination,
-                ),
-            )
-        }
+            onStartupSelected = { selectedDestination: String ->
+                viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
+                telemetry.logEvent(
+                    event = displayActionEvent(
+                        actionName = DisplaySettingsActionNames.CHANGE_STARTUP_DESTINATION,
+                        preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
+                        value = selectedDestination,
+                    ),
+                )
+            },
+        )
     }
 
     if (showLanguageDialog && (settings != null)) {
