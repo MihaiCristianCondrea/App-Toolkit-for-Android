@@ -55,7 +55,7 @@ val aboutModule: Module = module {
     viewModel {
         AboutViewModel(
             aboutRepository = get(),
-            clipboardRepository = get(),
+            clipboard = get(),
             telemetryRepository = get(),
             seasonalThemes = get(),
         )

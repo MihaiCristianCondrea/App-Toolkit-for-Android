@@ -21,7 +21,7 @@ import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.validators.isProbablyValidPackageName
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
 
 /**
  * Copies [packageName] and shows the "copied" toast, unless the system already confirms copies.
@@ -31,17 +31,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.reposit
  * @throws IllegalStateException when the clipboard rejects the write; no toast is shown then.
  */
 internal fun Context.copyPackageName(
-    clipboardRepository: ClipboardRepository,
+    clipboard: ClipboardWriter,
     packageName: String,
 ): Boolean {
     if (!packageName.isProbablyValidPackageName()) return false
 
-    clipboardRepository.copyText(
+    clipboard.copyText(
         label = getString(R.string.app_details_package_name_clip_label),
         text = packageName,
     )
 
-    if (!clipboardRepository.confirmsCopies) {
+    if (!clipboard.confirmsCopies) {
         Toast.makeText(
             this,
             getString(R.string.app_details_package_name_copied),

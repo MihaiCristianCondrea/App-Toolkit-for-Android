@@ -15,16 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters
 
 /**
- * The system clipboard, as the data layer exposes it.
+ * Writes text to the system clipboard for UI actions.
  *
- * The clipboard is a platform data source, so a ViewModel reaches it through this repository
- * rather than through a `Context`. The platform's own rules, such as whether the system confirms a
- * copy, live here too, so callers never check `Build.VERSION`.
+ * A ViewModel or composable reaches the clipboard through this adapter rather than through a
+ * `Context`. The platform's own rules, such as whether the system confirms a copy, live here too,
+ * so callers never check `Build.VERSION`. A host replaces it by binding its own [ClipboardWriter]
+ * in a module loaded after the Toolkit modules.
  */
-interface ClipboardRepository {
+interface ClipboardWriter {
 
     /**
      * Whether the system shows its own confirmation for every copy, as Android 13 and later do.

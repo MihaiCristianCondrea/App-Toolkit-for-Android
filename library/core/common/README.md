@@ -19,8 +19,10 @@ Android utility abstractions shared across the toolkit.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
   manifest contract and its cached, main-safe platform implementation.
 - Analytics and billing value models, and the application-facing theme preference model.
-- `ClipboardRepository` and its system-backed `DefaultClipboardRepository`, so a ViewModel copies
-  text without holding a `Context`. It also says whether the system confirms copies itself.
+- `ui.adapters.ClipboardWriter` and its `SystemClipboardWriter`, the UI bridge to the system
+  clipboard, so a ViewModel copies text without holding a `Context`. It holds no application data. It
+  also says whether the system confirms copies itself. A host replaces it by binding its own
+  `ClipboardWriter` after the Toolkit modules.
 - The failures the data layer throws: `NetworkException` and `StorageException`, each with a
   `reason`. Translating into them belongs to `:library:core:network` and `:library:core:datastore`,
   and the text a screen shows for them to `:library:core:ui`.
@@ -119,7 +121,8 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 - `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
   `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
   `ApplicationStartup`, `DispatcherProvider`, and provider/helper interfaces.
-- `AppToolkitHostBuildConfig`, DI qualifiers, common result/value models, and stable constants.
+- `AppToolkitHostBuildConfig`, `config.BuildInfo`, `ui.adapters.ClipboardWriter`, DI qualifiers, common
+  result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
 

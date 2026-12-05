@@ -69,7 +69,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.TileIconBadge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
@@ -256,7 +256,7 @@ private fun ColorSwatch(
     shape: Shape = MaterialTheme.shapes.small,
 ) {
     val context = LocalContext.current
-    val clipboard: ClipboardRepository = koinInject()
+    val clipboard: ClipboardWriter = koinInject()
     val hexString = color.toHexString()
     val copiedMessage = stringResource(R.string.tool_material_colors_copied, hexString)
     val visibleColor = color.compositeOver(MaterialTheme.colorScheme.surface)

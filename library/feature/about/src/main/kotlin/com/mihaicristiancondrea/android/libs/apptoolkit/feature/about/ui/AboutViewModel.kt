@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logUnlockAchievement
@@ -44,7 +44,7 @@ import kotlinx.coroutines.Job
  */
 class AboutViewModel(
     private val aboutRepository: AboutRepository,
-    private val clipboardRepository: ClipboardRepository,
+    private val clipboard: ClipboardWriter,
     telemetryRepository: TelemetryRepository,
     private val seasonalThemes: SeasonalThemeRepository,
 ) : LoggedScreenViewModel<AboutUiState, AboutEvent>(
@@ -114,8 +114,8 @@ class AboutViewModel(
                 )
             },
         ) {
-            clipboardRepository.copyText(label = label, text = text)
-            if (!clipboardRepository.confirmsCopies) {
+            clipboard.copyText(label = label, text = text)
+            if (!clipboard.confirmsCopies) {
                 showMessage(
                     message = UiMessage(
                         text = successMessage ?: UiText.StringResource(resourceId = R.string.snack_copied_to_clipboard),

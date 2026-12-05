@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters
 
 import android.content.ClipData
 import android.content.ClipDescription
@@ -24,15 +24,32 @@ import android.content.Context
 import android.os.Build
 import android.os.PersistableBundle
 import android.util.Log
+import androidx.annotation.ChecksSdkIntAtLeast
 
-internal const val CLIPBOARD_HELPER_LOG_TAG: String = "ClipboardHelper"
+private const val CLIPBOARD_HELPER_LOG_TAG: String = "ClipboardHelper"
 
 /**
- * Copies [text] to the clipboard.
- *
- * - Android 13+ shows system UI confirmation; avoid duplicate in-app snackbars there.
- * - If [isSensitive] is true, the clipboard preview is obfuscated on Android 13+.
- * - [onCopyFallback] is invoked only on API 32 and lower where in-app feedback is still needed.
+ * [ClipboardWriter] backed by the system clipboard service. It keeps only the application
+ * [Context], so it is safe to hold for the lifetime of the process.
+ */
+class SystemClipboardWriter(context: Context) : ClipboardWriter {
+
+    private val appContext: Context = context.applicationContext
+
+    @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
+    override val confirmsCopies: Boolean
+        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+
+    override fun copyText(label: String, text: String, isSensitive: Boolean) {
+        val copied: Boolean =
+            appContext.copyTextToClipboard(label = label, text = text, isSensitive = isSensitive)
+        check(copied) { "Clipboard rejected the copy for \"$label\"" }
+    }
+}
+
+/**
+ * Copies [text] to the clipboard. If [isSensitive] is true, the clipboard preview is obfuscated on
+ * Android 13 and later.
  *
  * The write is deliberately not read back to confirm it. `ClipboardService` allows
  * `OP_WRITE_CLIPBOARD` without window focus ("Writing is allowed without focus.") but gates
@@ -42,11 +59,10 @@ internal const val CLIPBOARD_HELPER_LOG_TAG: String = "ClipboardHelper"
  *
  * @return true when the clipboard accepted the write, false when the service is missing or threw.
  */
-internal fun Context.copyTextToClipboard(
+private fun Context.copyTextToClipboard(
     label: String,
     text: String,
-    isSensitive: Boolean = false,
-    onCopyFallback: () -> Unit = {},
+    isSensitive: Boolean,
 ): Boolean {
     val clipboard = getSystemService(ClipboardManager::class.java)
     if (clipboard == null) {
@@ -71,9 +87,6 @@ internal fun Context.copyTextToClipboard(
 
     return runCatching {
         clipboard.setPrimaryClip(clip)
-        if (Build.VERSION.SDK_INT <= Build.VERSION_CODES.S_V2) {
-            onCopyFallback()
-        }
         true
     }.getOrElse { t ->
         Log.w(CLIPBOARD_HELPER_LOG_TAG, "Failed to write clipboard", t)
