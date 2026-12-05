@@ -59,8 +59,9 @@ internal class AospWeatherRenderNode<S : Any>(
     private val hasEffect: (S) -> Boolean,
     private val timeSpeed: (S) -> Float,
     private val fallbackSpeed: (S) -> Float,
-    private val createFallback: (S) -> ParticleSimulation,
+    private val createFallback: (style: S, darkSurface: Boolean) -> ParticleSimulation,
     private var fallbackOnly: Boolean,
+    private var darkSurface: Boolean,
     private val loadShader: (AssetManager) -> RuntimeShader?,
     private val updateUniforms: RuntimeShader.(
         widthPx: Float,
@@ -100,10 +101,11 @@ internal class AospWeatherRenderNode<S : Any>(
         fallback = null
     }
 
-    fun update(style: S, enabled: Boolean, fallbackOnly: Boolean) {
+    fun update(style: S, enabled: Boolean, fallbackOnly: Boolean, darkSurface: Boolean) {
         this.fallbackOnly = fallbackOnly
-        if (style != this.style) {
+        if (style != this.style || darkSurface != this.darkSurface) {
             this.style = style
+            this.darkSurface = darkSurface
             fallback = null
         }
         if (enabled != this.enabled) {
@@ -151,7 +153,7 @@ internal class AospWeatherRenderNode<S : Any>(
         }
 
         drawContent()
-        val simulation = fallback ?: createFallback(style).also { fallback = it }
+        val simulation = fallback ?: createFallback(style, darkSurface).also { fallback = it }
         simulation.resize(
             widthPx = size.width.roundToInt(),
             heightPx = size.height.roundToInt(),

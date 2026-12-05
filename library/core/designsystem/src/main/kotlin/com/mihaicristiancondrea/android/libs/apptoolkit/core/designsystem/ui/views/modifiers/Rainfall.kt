@@ -52,11 +52,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  *
  * @param style Intensity and speed parameters for the AOSP shader.
  * @param enabled When false nothing is drawn and no frames are requested.
+ * @param darkSurface Whether the surface under the effect is dark. The
+ * Canvas fallback draws pale drops on dark surfaces and deeper slate-blue ones on light ones.
+ * A modifier cannot read the theme, so pass the content's own, such as `isSystemInDarkTheme()`,
+ * which the View effects use by default. A change swaps the fallback colors and keeps the effect
+ * running.
  */
 fun Modifier.rainfall(
     style: RainfallStyle = RainfallStyle(),
     enabled: Boolean = true,
-): Modifier = this then RainfallElement(style = style, enabled = enabled)
+    darkSurface: Boolean = true,
+): Modifier = this then RainfallElement(style = style, enabled = enabled, darkSurface = darkSurface)
 
 /**
  * Draws only the Canvas rain fallback. [darkSurface] picks drop colors that stand apart from the
@@ -78,9 +84,9 @@ private data class RainfallElement(
         hasEffect = RainfallStyle::hasRain,
         timeSpeed = RainfallStyle::speed,
         fallbackSpeed = RainfallStyle::speed,
-        createFallback = { rainStyle ->
+        createFallback = { rainStyle, onDarkSurface ->
             RainfallSimulation(
-                style = if (darkSurface) {
+                style = if (onDarkSurface) {
                     RainfallFallbackStyle(density = rainStyle.intensity)
                 } else {
                     RainfallFallbackStyle(
@@ -91,6 +97,7 @@ private data class RainfallElement(
             )
         },
         fallbackOnly = fallbackOnly,
+        darkSurface = darkSurface,
         loadShader = { assets ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 loadAospRainShader(assets = assets)
@@ -112,12 +119,13 @@ private data class RainfallElement(
     )
 
     override fun update(node: AospWeatherRenderNode<RainfallStyle>) {
-        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly)
+        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly, darkSurface = darkSurface)
     }
 
     override fun InspectorInfo.inspectableProperties() {
         name = "rainfall"
         properties["style"] = style
         properties["enabled"] = enabled
+        properties["darkSurface"] = darkSurface
     }
 }

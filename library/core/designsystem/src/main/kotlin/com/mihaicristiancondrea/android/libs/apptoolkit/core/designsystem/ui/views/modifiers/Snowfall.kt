@@ -52,11 +52,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
  *
  * @param style Intensity and speed parameters for the AOSP shader.
  * @param enabled When false nothing is drawn and no frames are requested.
+ * @param darkSurface Whether the surface under the effect is dark. The
+ * Canvas fallback draws white flakes on dark surfaces and cold blue-grey ones on light ones.
+ * A modifier cannot read the theme, so pass the content's own, such as `isSystemInDarkTheme()`,
+ * which the View effects use by default. A change swaps the fallback colors and keeps the effect
+ * running.
  */
 fun Modifier.snowfall(
     style: SnowfallStyle = SnowfallStyle(),
     enabled: Boolean = true,
-): Modifier = this then SnowfallElement(style = style, enabled = enabled)
+    darkSurface: Boolean = true,
+): Modifier = this then SnowfallElement(style = style, enabled = enabled, darkSurface = darkSurface)
 
 /**
  * Draws only the Canvas snow fallback. [darkSurface] picks flake colors that stand apart from the
@@ -78,11 +84,11 @@ private data class SnowfallElement(
         hasEffect = SnowfallStyle::hasSnow,
         timeSpeed = SnowfallStyle::effectiveSpeed,
         fallbackSpeed = SnowfallStyle::speed,
-        createFallback = { snowStyle ->
+        createFallback = { snowStyle, onDarkSurface ->
             SnowfallSimulation(
                 style = SnowfallFallbackStyle(
                     density = snowStyle.intensity,
-                    colors = if (darkSurface) {
+                    colors = if (onDarkSurface) {
                         listOf(Color(0xFFDCE9F5), Color.White)
                     } else {
                         listOf(Color(0xFF8FAACB), Color(0xFFA9C0DB))
@@ -91,6 +97,7 @@ private data class SnowfallElement(
             )
         },
         fallbackOnly = fallbackOnly,
+        darkSurface = darkSurface,
         loadShader = { assets ->
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 loadAospSnowShader(assets = assets)
@@ -112,12 +119,13 @@ private data class SnowfallElement(
     )
 
     override fun update(node: AospWeatherRenderNode<SnowfallStyle>) {
-        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly)
+        node.update(style = style, enabled = enabled, fallbackOnly = fallbackOnly, darkSurface = darkSurface)
     }
 
     override fun InspectorInfo.inspectableProperties() {
         name = "snowfall"
         properties["style"] = style
         properties["enabled"] = enabled
+        properties["darkSurface"] = darkSurface
     }
 }

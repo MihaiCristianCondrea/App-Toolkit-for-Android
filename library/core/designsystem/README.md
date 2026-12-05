@@ -422,7 +422,11 @@ an Android `View` when the weather layer sits outside the target hierarchy, such
 View shader cannot run. A working shader never draws the fallback over it. `darkSurface`
 (default: the system dark theme) picks fallback particles that stand apart from the surface: pale
 rain and white snow on dark surfaces, slate-blue rain and blue-grey snow on light ones. The
-`rainfall()` and `snowfall()` modifiers draw the dark-surface colors.
+`rainfall(style, enabled, darkSurface)` and `snowfall(style, enabled, darkSurface)` modifiers take
+the same `darkSurface` choice. A modifier cannot read the theme, so it defaults to `true` (the
+dark-surface colors) and the caller passes its content's theme, for example
+`Modifier.rainfall(darkSurface = isSystemInDarkTheme())`. Changing it swaps the fallback colors
+without restarting the effect.
 
 Both weather paths stay out of hit testing, pause with Compose's frame clock, and hide the effect
 when the system motion duration scale is zero.

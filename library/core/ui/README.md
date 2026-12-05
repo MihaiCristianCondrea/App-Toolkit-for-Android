@@ -157,8 +157,8 @@ flowchart TD
   `rememberPageSnackbarHostState`; see [Page frame](#page-frame).
 - `SettingsConfig`, `SettingsCategory` and `SettingsPreference`. A row opens its `destination` key
   unless its `action` returns `true`. Its `icon` is an `IconSource`, so a row can show an animated,
-  Lottie or drawable icon as the navigation does; the `ImageVector` constructor is deprecated.
-  `PreferenceItem` and `SettingsPreferenceItem` take either. Preference rows (`SettingsPreferenceItem`,
+  Lottie or drawable icon as the navigation does. Wrap an `ImageVector` in `IconSource.Vector`.
+  `PreferenceItem` and `SettingsPreferenceItem` take an `IconSource` or an `ImageVector`. Preference rows (`SettingsPreferenceItem`,
   `SwitchPreferenceItem`, `CheckBoxPreferenceItem`, `RadioButtonPreferenceItem`,
   `SwitchPreferenceItemWithDivider`) render through Material 3 `SegmentedListItem` with
   `PreferenceItemDefaults.segmentedShapes(index, count, outerShape, innerShape)` and

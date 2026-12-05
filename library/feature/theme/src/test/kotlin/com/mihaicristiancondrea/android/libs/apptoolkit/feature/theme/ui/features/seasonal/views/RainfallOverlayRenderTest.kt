@@ -194,6 +194,28 @@ class RainfallOverlayRenderTest {
         assertTrue(darkestLuminance() < darkestForDarkSurface)
     }
 
+    @Test
+    fun `the rainfall modifier draws darker drops when the surface turns light`() {
+        val darkSurface = mutableStateOf(true)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.White)
+                    .testTag(SURFACE)
+                    .rainfall(darkSurface = darkSurface.value),
+            )
+        }
+        compose.mainClock.advanceTimeBy(160L)
+        val darkestForDarkSurface = darkestLuminance()
+
+        compose.runOnIdle { darkSurface.value = false }
+        compose.mainClock.advanceTimeBy(160L)
+
+        assertTrue(darkestLuminance() < darkestForDarkSurface)
+    }
+
     private var taps = 0
 
     private fun showRain(background: Color) {
