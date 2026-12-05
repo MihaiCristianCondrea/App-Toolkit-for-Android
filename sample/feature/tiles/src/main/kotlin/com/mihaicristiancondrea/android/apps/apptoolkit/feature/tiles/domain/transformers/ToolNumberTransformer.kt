@@ -15,32 +15,38 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.MAX_TOOL_NUMBER_INPUT_LENGTH
 import java.math.BigDecimal
 
 /**
- * Parses localized numeric tool input into a [BigDecimal].
+ * Reads localized decimal tool input as a [BigDecimal].
  *
- * Grouping separators are unsupported; dot, comma and Arabic decimal marks represent a fraction,
- * Unicode digits are normalized to ASCII, and inputs longer than 64 trimmed characters return null.
+ * Grouping separators are not supported. Dot, comma and the Arabic decimal mark separate the
+ * fraction, Unicode digits and the Unicode minus sign are accepted, and input longer than
+ * [MAX_TOOL_NUMBER_INPUT_LENGTH] trimmed characters returns null.
  */
-internal fun parseToolDecimalOrNull(input: String): BigDecimal? {
+internal fun toToolDecimalOrNull(input: String): BigDecimal? {
     val number = normalizeToolNumber(input = input) ?: return null
-    if (!DECIMAL.matches(number)) return null
+    if (!DECIMAL_NUMBER.matches(number)) return null
     return number.toBigDecimalOrNull()
 }
 
 /**
- * Parses localized integer tool input into a [Long], returning null when invalid or longer than
- * 64 trimmed characters.
+ * Reads localized integer tool input as a [Long], returning null when it is not an integer, does
+ * not fit a [Long] or is longer than [MAX_TOOL_NUMBER_INPUT_LENGTH] trimmed characters.
  */
-internal fun parseToolLongOrNull(input: String): Long? =
+internal fun toToolLongOrNull(input: String): Long? =
     normalizeToolNumber(input = input)?.toLongOrNull()
 
+/**
+ * Rewrites trimmed input in ASCII digits, `.` as the decimal mark and `-` as the minus sign, or
+ * returns null when it is too long.
+ */
 private fun normalizeToolNumber(input: String): String? {
     val trimmed = input.trim()
-    if (trimmed.length > 64) return null
+    if (trimmed.length > MAX_TOOL_NUMBER_INPUT_LENGTH) return null
     return buildString {
         for (character in trimmed) {
             when {
@@ -53,4 +59,4 @@ private fun normalizeToolNumber(input: String): String? {
     }
 }
 
-private val DECIMAL = Regex("[-+]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)")
+private val DECIMAL_NUMBER = Regex("[-+]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)")

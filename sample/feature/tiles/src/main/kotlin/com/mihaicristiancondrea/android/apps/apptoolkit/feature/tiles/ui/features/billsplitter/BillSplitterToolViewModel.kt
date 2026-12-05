@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers.toToolLongOrNull
 
 class BillSplitterToolViewModel(
     private val splitBill: SplitBillUseCase,
@@ -75,7 +75,7 @@ class BillSplitterToolViewModel(
     }
 
     private fun changePeople(delta: Int) {
-        val people = parseToolLongOrNull(input = currentState.people) ?: return
+        val people = toToolLongOrNull(input = currentState.people) ?: return
         if (people < 1 || (delta < 0 && people == 1L) || (delta > 0 && people == Long.MAX_VALUE)) return
         setState { copy(people = (people + delta).toString()) }
         recalculate()

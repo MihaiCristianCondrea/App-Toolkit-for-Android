@@ -55,7 +55,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.states.BillSplitterToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.parsers.parseToolLongOrNull
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers.toToolLongOrNull
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import java.text.NumberFormat
 
@@ -64,7 +64,7 @@ fun BillSplitterTool(state: BillSplitterToolUiState, onEvent: (BillSplitterToolE
     val locale = LocalConfiguration.current.locales[0]
     val money: (java.math.BigDecimal) -> String = { formatBillAmount(it, state.currency, locale) }
     var currenciesOpen by remember { mutableStateOf(false) }
-    val people = parseToolLongOrNull(input = state.people)
+    val people = toToolLongOrNull(input = state.people)
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small), verticalAlignment = Alignment.CenterVertically) {
             OutlinedTextField(value = state.bill, onValueChange = { onEvent(BillSplitterToolEvent.BillChanged(it)) },
