@@ -158,6 +158,7 @@ class KotlinDeclarationPlacementTest {
         assertEquals(1, violations.size)
         assertTrue(violations.single().contains(":6 declare `otherModule` as a `val otherModule: Module`"))
         assertTrue(check("feature/demo/src/main/DemoModule.kt", source.replace(".di", ".ui")).isEmpty())
+        assertEquals(1, check("feature/demo/src/main/DemoModule.kt", source.replace(".di", ".di.modules")).size)
     }
 
     @Test

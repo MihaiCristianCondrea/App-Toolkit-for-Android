@@ -89,8 +89,9 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             ) {
                 add("$relativePath:${lineNumber(file, declaration.textOffset)} `$symbol` must declare a direct supertype whose name ends with `Repository`")
             }
-            // A Koin module is a typed property, so every caller loads the same definitions.
-            if (packageSegments.lastOrNull() == "di" && declaration is KtNamedFunction &&
+            // A Koin module is a typed property, so every caller loads the same definitions. This covers
+            // `di` and its subpackages, such as `di/modules`.
+            if ("di" in packageSegments && declaration is KtNamedFunction &&
                 declaration.receiverTypeReference == null && declaration.valueParameters.isEmpty() &&
                 declaration.typeReference?.text == "Module" && declaration.annotationEntries.none { it.shortName?.asString() == "Deprecated" }
             ) {

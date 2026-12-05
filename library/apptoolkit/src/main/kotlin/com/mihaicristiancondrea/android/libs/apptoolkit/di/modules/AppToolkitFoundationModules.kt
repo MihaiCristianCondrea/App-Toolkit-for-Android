@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
@@ -45,7 +45,7 @@ fun appToolkitFoundationModules(
         telemetryModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
-        foundationConfigModule(),
+        legalLinksModule,
         networkModule(hostBuildConfig = hostBuildConfig),
         consentModule,
         adsIntegrationModule(defaultAdsEnabled = defaultAdsEnabled),
@@ -54,7 +54,7 @@ fun appToolkitFoundationModules(
     )
 
 /** Default [LegalLinks] shared across feature and settings modules; hosts override it by load order. */
-private fun foundationConfigModule(): Module = module {
+private val legalLinksModule: Module = module {
     single { LegalLinks() }
 }
 
