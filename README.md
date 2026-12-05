@@ -191,7 +191,9 @@ exports in the same Gradle run.
 Mermaid diagrams render in the browser using jsDelivr.
 
 Android CI runs the same command and publishes the [documentation site](https://mihaicristiancondrea.github.io/App-Toolkit-for-Android/)
-on pushes to `develop`. The docs job also uploads the `library-api-reference` artifact.
+on pushes to `master`, so it documents released code. A manual run of the workflow generates the
+reference on any branch and publishes it only from `master`. The docs job also uploads the
+`library-api-reference` artifact.
 
 ## Contributing
 
