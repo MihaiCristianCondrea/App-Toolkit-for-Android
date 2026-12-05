@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.NavigationDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutPolicy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
 
 /**
  * The navigation defaults an app may choose in `appToolkitDefaults { navigation { } }`: the app bar

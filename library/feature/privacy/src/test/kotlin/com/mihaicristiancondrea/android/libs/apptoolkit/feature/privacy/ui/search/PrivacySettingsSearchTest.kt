@@ -23,10 +23,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.shellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DiagnosticsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.PermissionsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DiagnosticsSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PermissionsScreen
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

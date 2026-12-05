@@ -20,10 +20,10 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.pro
 import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.constants.SettingsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openAppNotificationSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AboutScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdvancedSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.PrivacySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AboutScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdvancedSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DisplaySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic

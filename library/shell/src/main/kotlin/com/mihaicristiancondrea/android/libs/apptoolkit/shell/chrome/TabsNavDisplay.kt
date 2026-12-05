@@ -38,21 +38,21 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ContentWidthBox
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavDisplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellMotion
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalTopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ScreenTransition
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ShellMotion
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.ListDetailSceneStrategy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.ShellEntryInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.topShellInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavDisplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.ShellMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.ListDetailSceneStrategy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellEntryInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.topShellInfo
 import kotlinx.collections.immutable.ImmutableList
 
 /**

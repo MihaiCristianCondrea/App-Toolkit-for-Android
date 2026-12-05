@@ -51,8 +51,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePrefere
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.shellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
 import kotlinx.serialization.Serializable
 import org.junit.After

@@ -11,23 +11,36 @@ it in the activity; this module has no chrome of its own.
 
 ## Owns
 
-- The graph and its builder DSL: `ShellGraph`, `ShellGraphBuilder`, `DrawerBuilder`,
-  `DeepLinkBuilder`, `Destination`, `DestinationKind`, `ShellTab`, `DrawerEntry`, `PaneRole`,
-  `TopBarStyle`, `TopBarScrollMode`, `ContentWidth` and `ShellPlayer`, in the `graph` package, and
-  `shellGraph { }`.
-- `ShellNavigator`, `rememberShellNavigator`, `ShellHomeScreen`, `ShellNavDisplay`,
-  `ShellBackHandler` and `ShellSearch`, in the root package.
-- The page and list-detail scenes and their strategies, in `scenes`.
-- `ScreenTransition`, `ShellTransitions`, the tab transitions and `CrossActivityBackMotion`, in
-  `motion`.
-- `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` and `rememberShellLayoutInfo`, in
-  `layout`.
-- `ShellCapabilities`, in `graph`: what the app's declared graph and layout policy can show.
-- The article app bar a screen declares, in `layout`: `ArticleTopBarHost`, `ScaffoldArticleTopBar`,
-  the compact title and reading progress line every bar draws for it (`ArticleTopBarTitle`,
-  `ArticleReadingProgress`), and `readingProgress()` for `ScrollState` and `LazyListState`. It is
-  here, not in `:library:core:ui`, because the list-detail scene draws it too.
-- Shared `CompositionLocal` contracts, in `compositions` (one file each): `LocalPageKey`,
+Every source file is under the `ui` package:
+
+- The graph and its builder DSL: `ShellGraph`, `shellGraph { }`, `ShellGraphBuilder`,
+  `DrawerBuilder` and `DeepLinkBuilder`, in `ui.navigation`, with the Toolkit's keys in
+  `ui.navigation.keys`.
+- The values the graph and the layout describe, in `ui.models`: `Destination`, `DestinationKind`,
+  `ShellTab`, `TabSearch`, `DrawerEntry`, `PaneRole`, `TopBarStyle`, `TopBarScrollMode`,
+  `ContentWidth`, `ShellPlayer`, `NavigationDefaults`, `ShellCapabilities` (what the app's declared
+  graph and layout policy can show), `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` with
+  `rememberShellLayoutInfo`, `BesideNavigation`, `FrameTint`, `ShellEntryInfo`, `PageChrome`,
+  `ScreenTransition`, `TabTransitionStyle` and `ShellTransitions`.
+- `ShellNavigator`, `rememberShellNavigator` and `ShellNavDisplay`, in the `ui` package itself.
+- The page and list-detail scenes and their strategies, in `ui.views.scenes`; the article title and
+  reading progress line, and the list-detail app bar, in `ui.views.topbars`; and the title and
+  content-width modifiers, in `ui.views.modifiers`.
+- The motion: `ShellMotion`, the tab, screen, fade and activity transitions and
+  `CrossActivityBackMotion`, in `ui.styles.motion`, and the shared page card shape in `ui.styles`.
+- State holders, in `ui.states`: `ShellSearch`, `ArticleTopBarHost` and `FrameScrollTint`.
+- Composition effects, in `ui.effects`: `ShellBackHandler`, `ScaffoldArticleTopBar`,
+  `FollowScrollWithFrameTint`, `isTopLevelPage` and `rememberDeviceCornerShape`.
+- Extensions, in `ui.extensions`: `readingProgress()` for `ScrollState` and `LazyListState`, the
+  shell metadata read from a `NavEntry`, and the motion helpers for `Rect`.
+- Fixed sizes and timings, in `ui.constants`: `ArticleTopBarConstants` (public
+  `READING_PROGRESS_HEIGHT`), and the internal `ListDetailConstants`, `ShellMotionConstants` and
+  `ActivityMotionConstants`.
+- The article app bar a screen declares: `ArticleTopBarHost`, `ScaffoldArticleTopBar`, the compact
+  title and reading progress line every bar draws for it (`ArticleTopBarTitle`,
+  `ArticleReadingProgress`), and `readingProgress()`. It is here, not in `:library:core:ui`,
+  because the list-detail scene draws it too.
+- Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalPageKey`,
   `LocalShellGraph`, `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`,
   `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`,
   `LocalBesideNavigationTransitions`, `LocalShellLayout`, `LocalShellMotion`, and `LocalPaneRole`.
@@ -221,7 +234,7 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 - `ShellNavDisplay`, `ShellBackHandler`, `ShellHomeScreen`, the scenes and their strategies,
   `ScreenTransition`, `ShellTransitions`, `ShellMotion` with its tab and screen transitions, and
   `ShellLayoutPolicy`. `CrossActivityBackMotion`, `PageScene` and `PageSurface` are internal.
-- All 12 navigation `CompositionLocal`s live in `navigation.compositions` (one declaration file
+- All 12 navigation `CompositionLocal`s live in `ui.compositions` (one declaration file
   each): `LocalShellNavigator`, `LocalShellGraph`, `LocalPageKey`, `LocalShellSearch`,
   `LocalShellCapabilities`, `LocalPaneRole`, `LocalShellLayout`, `LocalShellMotion`,
   `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`, and
@@ -239,7 +252,8 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
   one loses a restored back stack that held it.
 - `ScaffoldArticleTopBar`, `ArticleTopBarHost` (`isDeclared`, `isCompact`, `hasProgress`,
   `progress()`, `title`, `brand`, `brandContentDescription`), `LocalArticleTopBarHost`,
-  `ArticleTopBarTitle`, `ArticleReadingProgress`, `ReadingProgressHeight` and `readingProgress()`.
+  `ArticleTopBarTitle`, `ArticleReadingProgress`, `ArticleTopBarConstants.READING_PROGRESS_HEIGHT`
+  and `readingProgress()`.
 
 ## Capabilities
 

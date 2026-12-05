@@ -67,10 +67,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.lerp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellPlayer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellPlayer
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.compositions.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 

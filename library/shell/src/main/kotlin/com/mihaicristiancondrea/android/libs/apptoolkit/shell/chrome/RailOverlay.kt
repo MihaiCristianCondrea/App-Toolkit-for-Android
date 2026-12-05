@@ -34,7 +34,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
 
 @Composable
 internal fun RailOverlay(open: Boolean, onDismiss: () -> Unit, rail: @Composable () -> Unit) {

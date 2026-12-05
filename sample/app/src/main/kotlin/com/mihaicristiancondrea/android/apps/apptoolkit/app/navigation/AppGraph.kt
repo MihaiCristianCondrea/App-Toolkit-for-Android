@@ -44,11 +44,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.BottomAppBarNativeAdBanner
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TabSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
 

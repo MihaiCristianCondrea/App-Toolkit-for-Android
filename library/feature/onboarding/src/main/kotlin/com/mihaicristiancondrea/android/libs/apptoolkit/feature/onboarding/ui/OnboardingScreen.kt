@@ -74,8 +74,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.st
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.controls.OnboardingFooter
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.pages.DefaultOnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableMap

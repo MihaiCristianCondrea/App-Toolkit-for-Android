@@ -47,9 +47,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contrac
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.states.AboutUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.effects.TapCelebration
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.LicensesScreen
 import kotlinx.collections.immutable.ImmutableList
 import org.koin.compose.viewmodel.koinViewModel
 

@@ -19,9 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.size
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /**
  * The tab to draw as selected, or [NoTab]. A tab reads as selected while its root is on screen: not

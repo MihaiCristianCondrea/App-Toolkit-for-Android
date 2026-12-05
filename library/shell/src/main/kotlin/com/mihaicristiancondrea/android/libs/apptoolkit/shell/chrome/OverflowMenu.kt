@@ -40,7 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 

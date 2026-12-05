@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings
 
 import androidx.annotation.StringRes
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /**
  * The rows of one settings page, as [settingsSearchProvider] declares them: each row takes the

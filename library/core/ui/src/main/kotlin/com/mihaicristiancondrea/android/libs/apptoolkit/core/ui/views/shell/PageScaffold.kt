@@ -30,17 +30,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalPageKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalPaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalTopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ContentCardShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.besideNavigationTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.isTopLevelPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalContentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalFabHost
@@ -80,11 +80,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FollowScrollWithFrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
 
 /**
  * The frame of a page: an app bar with a back button, and a body under it.

@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.DefaultShellPreferencesRepository
 import java.io.File
 import kotlinx.coroutines.CoroutineScope

@@ -52,9 +52,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.trans
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectLanguageAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectStartupScreenAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.lists.DisplaySettingsList
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
 import kotlinx.collections.immutable.ImmutableList
 import org.koin.compose.getKoin
 import org.koin.compose.viewmodel.koinViewModel

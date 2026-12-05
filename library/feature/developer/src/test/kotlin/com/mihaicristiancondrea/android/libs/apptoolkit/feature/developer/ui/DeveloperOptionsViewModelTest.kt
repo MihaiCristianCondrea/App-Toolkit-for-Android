@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedD
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.developerOptionsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings

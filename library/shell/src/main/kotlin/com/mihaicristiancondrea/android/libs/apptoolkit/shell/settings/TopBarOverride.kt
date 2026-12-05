@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
 
 /** Replaces every destination's own app bar style, to try one style across the whole app. */
 enum class TopBarOverride(val style: TopBarStyle?) {

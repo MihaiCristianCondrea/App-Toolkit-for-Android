@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.tran
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 

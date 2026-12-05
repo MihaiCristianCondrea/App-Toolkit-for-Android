@@ -21,7 +21,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.runtime.Composable
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
 
 /** The drawer's entries before its [DrawerEntry.Spacer], and the pinned footer after it. */
 internal fun List<DrawerEntry>.splitAtSpacer(): Pair<List<DrawerEntry>, List<DrawerEntry>> {

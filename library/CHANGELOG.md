@@ -212,6 +212,12 @@
   `CheckPermissions` and `PermissionsRequested`.
 - `AppTheme` no longer sets the deprecated `Window.statusBarColor`. Hosts run edge-to-edge, which
   keeps the status bar transparent.
+- `:library:navigation` keeps every source file under `navigation.ui`: the graph builders in
+  `ui.navigation`, the keys in `ui.navigation.keys`, graph and layout values in `ui.models`, state
+  holders in `ui.states`, effects in `ui.effects`, scenes, app bar pieces and modifiers under
+  `ui.views`, motion in `ui.styles.motion` and the `CompositionLocal`s in `ui.compositions`.
+  `ReadingProgressHeight` is `ArticleTopBarConstants.READING_PROGRESS_HEIGHT`. The shell's
+  `CompositionLocal`s moved to `shell.ui.compositions`. The migration guide maps each import.
 
 ### Fixed
 

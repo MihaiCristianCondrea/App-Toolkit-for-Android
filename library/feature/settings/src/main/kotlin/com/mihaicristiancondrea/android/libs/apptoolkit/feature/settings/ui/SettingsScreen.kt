@@ -44,8 +44,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.cont
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.search.rememberSettingsSearchIndex
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.states.SettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views.SettingsList
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
 import org.koin.compose.viewmodel.koinViewModel
 
 /**

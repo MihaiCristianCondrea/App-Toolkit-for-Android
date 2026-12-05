@@ -21,7 +21,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 
 /**
  * What the tab screens declare into the shell's scaffold, by screen entry: their floating action

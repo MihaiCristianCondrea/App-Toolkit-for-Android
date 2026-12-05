@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
 
 /**
  * The receiver of [appToolkitDefaults]. Anything a block leaves out keeps the Toolkit's default;

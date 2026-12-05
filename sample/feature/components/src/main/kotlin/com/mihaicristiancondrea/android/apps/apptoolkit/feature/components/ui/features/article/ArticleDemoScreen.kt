@@ -39,8 +39,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHos
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItems
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ScaffoldArticleTopBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.readingProgress
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ScaffoldArticleTopBar
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.readingProgress
 
 /**
  * A made-up article that turns its page's app bar into an article bar. The bar shows only its

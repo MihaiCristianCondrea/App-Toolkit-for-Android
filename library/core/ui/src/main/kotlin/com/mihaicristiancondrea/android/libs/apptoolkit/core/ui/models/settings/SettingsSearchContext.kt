@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /**
  * What a [SettingsSearchProvider] decides its rows from: the app's graph and what its declared

@@ -22,8 +22,8 @@ import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.shareApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.HelpScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.DrawerBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.HelpScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 

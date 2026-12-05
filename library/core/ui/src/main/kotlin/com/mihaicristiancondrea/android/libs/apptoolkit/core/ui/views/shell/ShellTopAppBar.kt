@@ -61,10 +61,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forAr
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleReadingProgress
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarTitle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleTopBarTitle
 
 /**
  * Returns the scroll behaviour that suits [style]: large bars collapse until the content is back

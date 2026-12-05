@@ -31,11 +31,11 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - The chrome, in `chrome`: app bar (with the search field of searchable tabs and the overflow
   menu), navigation bar, rail, expanded rail, modal and permanent drawers with the app's header,
   banner slot, docked on the bottom navigation bar and nowhere else, docked player, and the inner
-  display. `ShellChromeController` (in `chrome`) and `LocalShellChrome` (in `compositions`) let a
+  display. `ShellChromeController` (in `chrome`) and `LocalShellChrome` (in `ui.compositions`) let a
   page's own frame open the navigation: a screen reads `LocalShellChrome.current`, shows a menu
   button when `showsMenuButton` is true and calls `openNavigation()` from it. The shell creates the
   controller; an app cannot construct one.
-- Shared `CompositionLocal` contracts, in `compositions` (one file each): `LocalShellChrome`,
+- Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalShellChrome`,
   `LocalShellFrame`, `LocalShellSnackbarHost`, `LocalShellPreferences`, and `LocalShellSettings`.
 - The shell's developer overrides: `ShellSettings` in `settings`, repositories in
   `data/repositories`, and the DataStore delegate in `data/local`.

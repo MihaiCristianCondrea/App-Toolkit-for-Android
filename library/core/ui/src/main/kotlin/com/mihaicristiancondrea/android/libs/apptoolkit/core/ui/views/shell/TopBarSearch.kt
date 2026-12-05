@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
 
 /** A search field for [ShellTopAppBar]'s title slot. */
 @Immutable

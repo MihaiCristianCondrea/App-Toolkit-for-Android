@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
 
 /**
  * How far the app bar above is tinted by the content scrolled under it, provided by `PageScaffold`
