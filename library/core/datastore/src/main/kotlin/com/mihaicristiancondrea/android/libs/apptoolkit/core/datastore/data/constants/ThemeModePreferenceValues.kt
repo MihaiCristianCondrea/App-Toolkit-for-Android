@@ -15,16 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants
 
-/** Outcome of attempting to launch another installed app. */
-sealed interface AppLaunchResult {
-    /** The target app was started. */
-    data object Launched : AppLaunchResult
-
-    /** The package name is blank, hidden by package visibility, or has no launchable activity. */
-    data object NotInstalled : AppLaunchResult
-
-    /** A launch target existed, but starting it threw [cause]. */
-    data class Failed(val cause: Throwable) : AppLaunchResult
+/** String values already stored in the theme preference and holiday snapshots. */
+internal object ThemeModePreferenceValues {
+    const val FOLLOW_SYSTEM: String = "follow_system"
+    const val LIGHT: String = "light_mode"
+    const val DARK: String = "dark_mode"
 }

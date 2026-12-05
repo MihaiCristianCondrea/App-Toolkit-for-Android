@@ -21,7 +21,7 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.content.IntentSender
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppLaunchResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.models.AppLaunchResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify

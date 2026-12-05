@@ -15,21 +15,17 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers
 
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.toArgb
-import androidx.core.graphics.ColorUtils
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 
 /**
- * Darkens the color by a given [factor].
- *
- * @param factor The factor to darken the color by (0.0 to 1.0).
- * @return The darkened color.
+ * Replaces a [StorageException] from the upstream with [default] and then completes, so a failed
+ * read of stored preferences falls back to defaults. Other failures still propagate.
  */
-fun Color.darken(factor: Float = 0.5f): Color {
-    val hsl = FloatArray(3)
-    ColorUtils.colorToHSL(this.toArgb(), hsl)
-    hsl[2] *= factor
-    return Color(ColorUtils.HSLToColor(hsl))
-}
+internal fun <T> Flow<T>.orDefaultOnStorageFailure(default: T): Flow<T> =
+    catch { error ->
+        if (error is StorageException) emit(value = default) else throw error
+    }

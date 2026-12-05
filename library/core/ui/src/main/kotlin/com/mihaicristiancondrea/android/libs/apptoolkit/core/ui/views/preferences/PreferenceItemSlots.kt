@@ -36,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.darken
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.darken
 
 @Composable
 internal fun PreferenceTitleText(text: String) {

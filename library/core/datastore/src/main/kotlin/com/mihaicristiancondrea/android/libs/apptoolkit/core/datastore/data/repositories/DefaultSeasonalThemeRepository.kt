@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants.ThemeModePreferenceValues
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemeModePreferenceValues
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState

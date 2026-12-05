@@ -21,7 +21,7 @@ import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.primaryOneTimePurchaseOffer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toPersistentMap

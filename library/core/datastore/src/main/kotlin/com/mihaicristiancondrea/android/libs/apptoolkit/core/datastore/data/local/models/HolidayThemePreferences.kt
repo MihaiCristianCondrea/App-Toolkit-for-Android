@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants.ThemeModePreferenceValues
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemeModePreferenceValues
 
 /** The appearance fields and holiday snapshot that must change in one storage transaction. */
 data class HolidayThemePreferences(

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers
 
 import com.android.billingclient.api.ProductDetails
 import io.mockk.every
@@ -24,7 +24,7 @@ import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 
-class ProductDetailsOfferExtensionsTest {
+class ProductDetailsOfferTransformerTest {
 
     @Test
     fun `prefers the first offer of the list over the legacy offer`() {

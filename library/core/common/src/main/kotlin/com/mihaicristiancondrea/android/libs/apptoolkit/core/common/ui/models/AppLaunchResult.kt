@@ -15,17 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
+/** Outcome of attempting to launch another installed app. */
+sealed interface AppLaunchResult {
+    /** The target app was started. */
+    data object Launched : AppLaunchResult
 
-/**
- * Replaces a [StorageException] from the upstream with [default] and then completes, so a failed
- * read of stored preferences falls back to defaults. Other failures still propagate.
- */
-internal fun <T> Flow<T>.orDefaultOnStorageFailure(default: T): Flow<T> =
-    catch { error ->
-        if (error is StorageException) emit(value = default) else throw error
-    }
+    /** The package name is blank, hidden by package visibility, or has no launchable activity. */
+    data object NotInstalled : AppLaunchResult
+
+    /** A launch target existed, but starting it threw [cause]. */
+    data class Failed(val cause: Throwable) : AppLaunchResult
+}

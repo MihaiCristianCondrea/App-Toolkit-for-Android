@@ -15,11 +15,21 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers
 
-/** String values already stored in the theme preference and holiday snapshots. */
-internal object ThemeModePreferenceValues {
-    const val FOLLOW_SYSTEM: String = "follow_system"
-    const val LIGHT: String = "light_mode"
-    const val DARK: String = "dark_mode"
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.core.graphics.ColorUtils
+
+/**
+ * Darkens the color by a given [factor].
+ *
+ * @param factor The factor to darken the color by (0.0 to 1.0).
+ * @return The darkened color.
+ */
+fun Color.darken(factor: Float = 0.5f): Color {
+    val hsl = FloatArray(3)
+    ColorUtils.colorToHSL(this.toArgb(), hsl)
+    hsl[2] *= factor
+    return Color(ColorUtils.HSLToColor(hsl))
 }

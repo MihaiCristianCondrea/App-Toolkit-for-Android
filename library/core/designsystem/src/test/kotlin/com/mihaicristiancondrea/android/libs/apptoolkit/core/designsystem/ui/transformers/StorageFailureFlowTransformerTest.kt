@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import kotlin.test.assertEquals
@@ -25,7 +25,7 @@ import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 
-class StorageFailureFlowExtensionsTest {
+class StorageFailureFlowTransformerTest {
 
     @Test
     fun `a storage failure falls back to the default`() = runTest {

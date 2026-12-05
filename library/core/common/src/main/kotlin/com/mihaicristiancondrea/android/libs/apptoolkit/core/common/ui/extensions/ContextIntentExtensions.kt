@@ -24,7 +24,7 @@ import android.provider.Settings
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppLaunchResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.models.AppLaunchResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import kotlinx.coroutines.CancellationException

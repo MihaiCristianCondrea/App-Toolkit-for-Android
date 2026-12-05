@@ -22,7 +22,7 @@ import androidx.compose.runtime.remember
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.orDefaultOnStorageFailure
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.orDefaultOnStorageFailure
 import kotlinx.coroutines.flow.Flow
 import org.koin.compose.koinInject
 

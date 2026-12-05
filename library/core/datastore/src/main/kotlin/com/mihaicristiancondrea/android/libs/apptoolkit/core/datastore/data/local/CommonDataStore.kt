@@ -24,6 +24,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.SETTINGS_DATA_STORE_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.migrations.commonDataStoreMigrations
 
 /**
  * The toolkit's single `settings` Preferences DataStore file, shared by the preference data

@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.views.pages
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.constants.OnboardingKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.TelemetryOnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.features.onboarding.TelemetryOnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.ThemeOnboardingPageTab
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContents

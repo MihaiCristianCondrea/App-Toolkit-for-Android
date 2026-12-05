@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers
 
 import com.android.billingclient.api.ProductDetails
 
