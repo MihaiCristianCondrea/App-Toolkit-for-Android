@@ -17,14 +17,20 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+
+/** The components showcase. */
+val COMPONENTS_SCREEN: TrackedScreen = TrackedScreen(name = "Components", className = "ComponentsScreen")
+
+/** The article app bar demo the showcase opens. */
+val ARTICLE_DEMO_SCREEN: TrackedScreen = TrackedScreen(name = "ArticleDemo", className = "ArticleDemoScreen")
 
 /** Builds the click event a component showcase logs for [component] and its optional [variant]. */
 internal fun componentClickEvent(component: String, variant: String? = null): Ga4EventData {
     val params = buildMap {
-        put(ComponentsGa4Contract.SCREEN, AnalyticsValue.Str(AppScreenTracking.Screens.COMPONENTS.name))
+        put(ComponentsGa4Contract.SCREEN, AnalyticsValue.Str(COMPONENTS_SCREEN.name))
         put(ComponentsGa4Contract.COMPONENT, AnalyticsValue.Str(component))
         variant?.let { put(ComponentsGa4Contract.VARIANT, AnalyticsValue.Str(it)) }
     }

@@ -85,7 +85,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.views.CounterControls
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.NUMBERS_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
@@ -119,7 +119,7 @@ fun NumbersScreen() {
         adUnitId = nativeAdUnitIdForBuild(AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = AppScreenTracking.Screens.NUMBERS) {
+    ScreenHost(screen = NUMBERS_SCREEN) {
         NumbersScreenContent(count, contentPadding(), split, conversion, reflex,
             searchQuery = query, overviewAd = overviewAd, onCounter = counter::onEvent, protractorAngle = angle.angle,
             catalogTools = catalogTools, onTileAdded = { catalogViewModel.onEvent(ToolkitTilesEvent.TileAdded(it)) })

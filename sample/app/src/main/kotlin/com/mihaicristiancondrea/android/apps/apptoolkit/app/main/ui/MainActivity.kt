@@ -45,7 +45,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.startKeyF
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.AppDefaults
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost

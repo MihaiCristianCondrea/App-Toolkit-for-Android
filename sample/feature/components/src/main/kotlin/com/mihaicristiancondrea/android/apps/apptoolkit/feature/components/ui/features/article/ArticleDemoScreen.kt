@@ -32,7 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.ARTICLE_DEMO_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -49,7 +49,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions
  */
 @Composable
 fun ArticleDemoScreen(branded: Boolean) {
-    ScreenHost(screen = AppScreenTracking.Screens.ARTICLE_DEMO) {
+    ScreenHost(screen = ARTICLE_DEMO_SCREEN) {
         ArticleDemoScreenContent(branded = branded, contentPadding = contentPadding())
     }
 }

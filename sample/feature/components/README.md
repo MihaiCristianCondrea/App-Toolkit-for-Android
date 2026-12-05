@@ -7,8 +7,11 @@ The components showcase, a debug-only page for checking the Toolkit's components
 ## Owns
 
 - `ComponentsScreen` and its analytics contract and event builder in `ui/analytics`.
-  `ComponentsScreen` (navigation key) belongs to app/navigation.
+  `ComponentsScreen` (navigation key) belongs to `:sample:core:navigation`.
 - Localized strings for the component showcase.
+- The showcase's building blocks in `ui/views/showcase` (`ShowcaseHeader`, `ShowcaseSection`,
+  `ShowcaseSurface`) and one section per component family in `ui/views/showcase/sections`.
+- `COMPONENTS_SCREEN` and `ARTICLE_DEMO_SCREEN`, the screens it reports, in `ui/analytics`.
 - The article app bar demo: `ArticleBarShowcase` opens `ArticleDemoScreen`, a made-up article
   in `ui/features/article/`, a parent-owned destination. It declares `ScaffoldArticleTopBar`, without a brand or with
   `components_article_brand`, a multicoloured vector mark drawn for this sample.
@@ -70,5 +73,6 @@ flowchart TD
 preference were removed with the About unlock. An install that had unlocked the page keeps the
 stale preference, which nothing reads.
 
-Navigation keys and the complete graph live in `:sample:app` under `app/navigation`.
+Navigation keys live in `:sample:core:navigation`, and the complete graph lives in `:sample:app`
+under `app/navigation`.
 Features expose callbacks rather than importing app-owned route keys.

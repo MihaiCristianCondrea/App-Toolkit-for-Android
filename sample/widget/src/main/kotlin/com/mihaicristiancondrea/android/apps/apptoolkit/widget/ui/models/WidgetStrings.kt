@@ -1,5 +1,5 @@
 /*
- * Copyright (Â©) 2026 Mihai-Cristian Condrea
+ * Copyright (©) 2026 Mihai-Cristian Condrea
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,21 +17,12 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.models
 
-import android.content.Context
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 
+/** The widget's text, resolved before rendering because Glance draws outside the app's resources. */
 @Immutable
 internal data class WidgetStrings(
     val title: String,
     val errorMessage: String,
     val retryLabel: String,
-) {
-    companion object {
-        fun from(context: Context): WidgetStrings = WidgetStrings(
-            title = context.getString(R.string.widget_apps_title),
-            errorMessage = context.getString(R.string.widget_apps_error_message),
-            retryLabel = context.getString(R.string.widget_apps_error_retry),
-        )
-    }
-}
+)

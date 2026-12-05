@@ -39,15 +39,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.copyPackageName
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.formatters.moreAppsLabels
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
@@ -63,9 +62,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.appShowcaseLabels
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -234,21 +231,4 @@ internal fun MoreAppsSectionContent(
             )
         }
     }
-}
-
-@Composable
-private fun moreAppsLabels(): AppShowcaseLabels {
-    val storeDescription = stringResource(R.string.more_apps_details_action_description)
-    val openDescription = stringResource(R.string.more_apps_open_action_description)
-    return appShowcaseLabels(
-        title = stringResource(R.string.more_apps_title),
-        viewAll = stringResource(R.string.more_apps_view_all),
-        viewAllDescription = stringResource(R.string.more_apps_view_all_description),
-        store = stringResource(R.string.more_apps_open_details),
-        open = stringResource(R.string.more_apps_open),
-        empty = stringResource(R.string.more_apps_empty),
-        failed = stringResource(R.string.error_failed_to_load_apps),
-        storeActionDescription = { name -> storeDescription.format(name) },
-        openActionDescription = { name -> openDescription.format(name) },
-    )
 }

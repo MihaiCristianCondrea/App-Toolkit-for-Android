@@ -33,20 +33,20 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.COMPONENTS_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.componentClickEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.AnimationShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.ArticleBarShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.DividerShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.ButtonShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.FabShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.FilterShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.GridShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.InputShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.LayoutShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.PreferenceShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.TextFieldShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.AnimationShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ArticleBarShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.DividerShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ButtonShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FabShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FilterShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.GridShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.InputShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.LayoutShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.PreferenceShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.TextFieldShowcase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
@@ -65,7 +65,7 @@ fun ComponentsScreen(
     paddingValues: PaddingValues = contentPadding(),
     onOpenArticleDemo: (Boolean) -> Unit = {},
 ) {
-    ScreenHost(screen = AppScreenTracking.Screens.COMPONENTS) {
+    ScreenHost(screen = COMPONENTS_SCREEN) {
         ComponentsScreenContent(contentPadding = paddingValues, onOpenArticleDemo = onOpenArticleDemo)
     }
 }

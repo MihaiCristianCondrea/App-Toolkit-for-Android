@@ -9,16 +9,18 @@ libraries with the host's own feature modules.
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
 - `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
-  sends from `onResume`.
-- `sampleAppModules`, the single source of truth used by runtime startup and DI graph tests.
-- `sampleToolkitModules`, which loads the Toolkit modules with shake-to-report enabled, then adds
+  sends from `onResume`, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under.
+- `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI
+  graph tests. `initializeKoin` stays in `di`.
+- `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds
   the sample's settings and onboarding extensions.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps
   feature's "More apps" carousel placed in the Quick Tools footer.
-- Serializable route keys, each in its own file under `app/navigation/` with explicit serialized identities.
 - `appGraph`, the one declaration that names every host feature: the Quick Tools, Measure and Play & Decide tabs, the
   app-only tools pages, the components page, the drawer, the overflow menu and the settings shortcut's deep link, on top of
-  the Toolkit's pages from `toolkitGraph { }`. `startKeyFor` maps the stored start page to its tab.
+  the Toolkit's pages from `toolkitGraph { }`. It registers the route keys of
+  [`:sample:core:navigation`](../core/navigation/README.md). `startKeyFor` maps the stored start
+  page to its tab, and `AppDefaults` holds the sample's shell and navigation defaults.
 - The drawer header's `app_logo`.
 - The sample onboarding pages and their renderers, owned by
   [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in
@@ -182,7 +184,10 @@ feature modules leaves rather than a chain:
 
 - The old `MainScreen` imported the app's entry builders, which would have made the shell depend on
   every feature it renders. In 3.0.0 the shell became `:library:shell` and the graph moved here as
-  `appGraph`; `:sample:core:shell` and `:sample:core:navigation` were removed.
+  `appGraph`; `:sample:core:shell` and the first `:sample:core:navigation` were removed. In
+  3.0.0-rc2 the route keys moved to a new `:sample:core:navigation` that holds keys only, matching
+  `:library:navigation`; the graph stays here. The keys keep their explicit `@SerialName`s, so
+  saved back stacks restore.
 - `APPS_LIST_AD_FREQUENCY` was a `buildConfigField` here, which no library module can read. It
   became `AdsConstants.APPS_LIST_AD_FREQUENCY`, and was removed with the Apps page's grid ads when
   that page became "More apps" at the end of Quick Tools.
@@ -195,5 +200,10 @@ Pass-through use cases were removed throughout. Where one wrapped a data source 
 repository, a repository was introduced instead of deleting it outright, so no ViewModel ends up
 holding `AppPreferencesDataSource` directly.
 
-Navigation keys and the complete graph live in `:sample:app` under `app/navigation`.
-Features expose callbacks rather than importing app-owned route keys.
+Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete
+graph lives in `:sample:app` under `app/navigation`. Features expose callbacks rather than
+importing route keys.
+
+`MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component
+`.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an
+`<activity-alias>`.

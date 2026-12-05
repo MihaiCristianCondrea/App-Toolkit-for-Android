@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.toImmutableList
@@ -30,7 +30,7 @@ class WheelToolViewModel(telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(), private val choose: (Int) -> Int = { Random.nextInt(it) },
 ) : LoggedScreenViewModel<WheelToolUiState, WheelToolEvent>(
     initialState = WheelToolUiState(), telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.PLAY.name, viewModelName = "WheelToolViewModel",
+    screenName = PLAY_SCREEN.name, viewModelName = "WheelToolViewModel",
 ) {
     private val usage = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker(telemetryRepository, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds.DECISION_WHEEL)
     init { updateChoices(savedStateHandle["choices"] ?: "") }

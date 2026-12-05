@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.lifecycle.SavedStateHandle
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers.toToolLongOrNull
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.NUMBERS_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
@@ -37,7 +37,7 @@ class RandomNumberToolViewModel(
 ) : LoggedScreenViewModel<RandomNumberToolUiState, RandomNumberToolEvent>(
     initialState = RandomNumberToolUiState(minimum = savedStateHandle["minimum"] ?: "1", maximum = savedStateHandle["maximum"] ?: "100", result = savedStateHandle["result"]),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.NUMBERS.name,
+    screenName = NUMBERS_SCREEN.name,
     viewModelName = "RandomNumberToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.RANDOM_NUMBER)

@@ -83,6 +83,8 @@ flowchart TD
   and reuses the Toolkit's `InstalledAppsRepository` for launcher lookup.
 - `ui/mappers/WidgetAppMappers`: loaded data to render entries and launch/store destinations.
 - Render models in `ui/models/`, state in `ui/states/`, receiver in `receivers/`.
+- `Context.widgetStrings()` in `ui/formatters/`: the title and error text, resolved before Glance
+  renders.
 - Glance unit tests for standalone state content and retry presentation.
 
 ## Current risks

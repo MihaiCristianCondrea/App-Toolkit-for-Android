@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
@@ -51,7 +51,7 @@ class MainViewModel(
 ) : LoggedScreenViewModel<MainUiState, MainEvent>(
     initialState = MainUiState,
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.MAIN.name,
+    screenName = MAIN_SCREEN.name,
     viewModelName = "MainViewModel",
 ) {
 

@@ -159,7 +159,6 @@ internal fun ToolkitTilesScreenContent(
         ) { ready ->
             ToolkitTilesCatalog(
                 categories = ready.value,
-                state = state,
                 contentPadding = contentPadding,
                 onEvent = onEvent,
                 searchQuery = searchQuery,

@@ -39,5 +39,4 @@ sealed interface ToolkitTilesEvent {
     /** Android confirmed the tile behind [componentName] is in Quick Settings. */
     data class TileAdded(val componentName: String) : ToolkitTilesEvent
     data class TileSetupClicked(val tileId: String) : ToolkitTilesEvent
-    data class AdStatusChanged(val adId: String, val isLoaded: Boolean) : ToolkitTilesEvent
 }

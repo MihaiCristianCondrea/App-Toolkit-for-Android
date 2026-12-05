@@ -97,6 +97,7 @@ integration, and widget modules. Reusable modules never depend back on the app.
 | App         | `:sample:app`           | Android packaging, startup, the complete DI graph and Toolkit module order, navigation aggregation, and cross-feature bridges. |
 | Core        | `:sample:core:*`        | Neutral contracts and capabilities reused by multiple features.                                       |
 | Core        | `:sample:core:catalog`  | The developer-app catalogue that the apps feature and the widget both read.                           |
+| Core        | `:sample:core:navigation` | The sample's route keys and their persisted identities, read by the app's graph.                  |
 | Feature     | `:sample:feature:*`     | A user-facing vertical slice, including its routes, state, data ownership, and DI bindings.           |
 | Integration | `:sample:integration:*` | Host configuration for an external or reusable SDK boundary.                                          |
 | Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access. It reads the catalogue from core.   |
@@ -119,8 +120,9 @@ New feature modules use the `com.mihaicristiancondrea.android.apptoolkit.sample-
 plugin and depend only on the core, integration, and library modules they need. Features never
 depend on sibling features.
 
-A feature owns and exports its route key, route identifier, screen, and Koin module. It does not
-register itself. `:sample:app` declares the graph (tabs, pages, drawer and overflow entries),
+A feature owns and exports its screen and Koin module. Route keys and their route identifiers live
+in `:sample:core:navigation`, as the library's keys live in `:library:navigation`. A feature does
+not register itself. `:sample:app` declares the graph (tabs, pages, drawer and overflow entries),
 startup choices, and cross-feature adapters because it is the only module allowed to see the whole
 feature set. Route identifiers are declared once and referenced through their route constants.
 
@@ -132,7 +134,8 @@ The build enforces these boundaries:
 - Kotlin packages cannot be split across sample modules.
 - App composition packages cannot be imported from reusable sample modules.
 - Core modules cannot import feature implementations.
-- Analytics screen names come from `AppScreenTracking`, not inline literals.
+- Analytics screen names come from `TrackedScreen` declarations, not inline literals. A screen one
+  feature owns is declared in its `ui/analytics`; `AppScreenTracking` keeps the shared ones.
 - A feature builds its analytics events only in its own `ui/analytics` package.
 
 The library has rules of its own: shared library modules (core, integration, navigation and shell)

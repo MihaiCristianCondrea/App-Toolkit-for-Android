@@ -227,6 +227,7 @@ dependencies {
     testImplementation(project(":library:core:testing"))
     implementation(project(":sample:core:analytics"))
     implementation(project(":sample:core:catalog"))
+    implementation(project(":sample:core:navigation"))
     implementation(project(":sample:integration:ads"))
     implementation(project(":sample:feature:apps"))
     implementation(project(":sample:feature:components"))

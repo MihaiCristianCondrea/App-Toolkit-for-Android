@@ -76,13 +76,6 @@ class ToolkitTilesViewModel(
             is ToolkitTilesEvent.TileAdded ->
                 toolkitTilesRepository.recordTileMembership(event.componentName, added = true)
             is ToolkitTilesEvent.TileSetupClicked -> handleTileSetup(event.tileId)
-            is ToolkitTilesEvent.AdStatusChanged -> updateAdStatus(event.adId, event.isLoaded)
-        }
-    }
-
-    private fun updateAdStatus(adId: String, isLoaded: Boolean) {
-        setState {
-            copy(loadedAdIds = loadedAdIds.mutate { if (isLoaded) it.add(adId) else it.remove(adId) })
         }
     }
 

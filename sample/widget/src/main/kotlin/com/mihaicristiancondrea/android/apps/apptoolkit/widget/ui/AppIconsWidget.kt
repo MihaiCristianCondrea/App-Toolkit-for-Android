@@ -1,5 +1,5 @@
 /*
- * Copyright (Â©) 2026 Mihai-Cristian Condrea
+ * Copyright (©) 2026 Mihai-Cristian Condrea
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -56,6 +56,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.widget.data.repositories
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.extensions.appWidgetClickAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.mappers.toWidgetAppEntry
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.models.WidgetAppEntry
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.formatters.widgetStrings
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.models.WidgetStrings
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.states.AppIconsWidgetState
 import kotlinx.collections.immutable.ImmutableList
@@ -141,7 +142,7 @@ class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.widget_app_icons
 @Composable
 internal fun AppIconsWidgetContent(state: AppIconsWidgetState) {
     GlanceTheme {
-        val strings = WidgetStrings.from(LocalContext.current)
+        val strings = LocalContext.current.widgetStrings()
         when (state) {
             AppIconsWidgetState.Loading -> WidgetMessage(strings.title)
             AppIconsWidgetState.Empty -> WidgetMessage(strings.errorMessage)

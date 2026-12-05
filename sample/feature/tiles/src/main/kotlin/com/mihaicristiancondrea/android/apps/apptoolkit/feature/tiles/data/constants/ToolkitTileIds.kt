@@ -37,4 +37,7 @@ object ToolkitTileIds {
     const val BILL_SPLITTER = "bill_splitter"
     const val RANDOM_NUMBER = "random_number"
     const val MATERIAL_COLORS = "material_colors"
+
+    /** The tools that need the camera torch, hidden on a device without one. */
+    val TORCH_TOOLS: Set<String> = setOf(FLASH_DIMMER, MORSE, SOS)
 }

@@ -154,18 +154,6 @@ class ToolkitTilesViewModelTest {
         assertEquals(1, viewModel.messages.value.size)
     }
 
-    @Test
-    fun `a loaded ad is remembered until it unloads`() {
-        val viewModel = createViewModel(FakeToolkitTilesRepository())
-        advance()
-
-        viewModel.onEvent(ToolkitTilesEvent.AdStatusChanged(adId = "ad_trailing", isLoaded = true))
-        assertEquals(setOf("ad_trailing"), viewModel.state.value.loadedAdIds)
-
-        viewModel.onEvent(ToolkitTilesEvent.AdStatusChanged(adId = "ad_trailing", isLoaded = false))
-        assertTrue(viewModel.state.value.loadedAdIds.isEmpty())
-    }
-
     private class FakeToolkitTilesRepository(
         expanded: Set<String> = emptySet(),
         var failure: Throwable? = null,

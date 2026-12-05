@@ -48,7 +48,6 @@ internal fun rememberOverviewNativeAd(
         CompositionLocalProvider(LocalNativeAdViewFactory provides factory) {
             QuickToolsNativeAdCard(
                 adUnitId = adUnitId,
-                initiallyLoaded = true,
                 cache = cache,
                 cacheKey = placementKey,
             )

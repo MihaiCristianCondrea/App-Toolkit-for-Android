@@ -36,6 +36,5 @@ data class ToolkitTilesUiState(
     val categories: Loadable<ImmutableList<ToolkitTileCategory>> = Loadable.Loading,
     val selectedFilter: ToolkitTilesFilter = ToolkitTilesFilter.All,
     val expandedCategoryIds: PersistentSet<String> = persistentSetOf(),
-    val loadedAdIds: PersistentSet<String> = persistentSetOf(),
     val pendingTileRequest: String? = null,
 )

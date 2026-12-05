@@ -19,23 +19,13 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
 
-/** Single source of truth for sample-app screen telemetry identifiers. */
+/**
+ * Screen telemetry identifiers that more than one sample feature reports under. A screen that one
+ * feature owns is declared in that feature's `ui/analytics` package.
+ */
 object AppScreenTracking {
     object Screens {
-        val MAIN = TrackedScreen(name = "Main", className = "MainScreen")
+        /** The Tiles tab, shared by the tiles feature and the "More apps" section it hosts. */
         val TOOLKIT_TILES = TrackedScreen(name = "ToolkitTiles", className = "ToolkitTilesScreen")
-        val PLAY = TrackedScreen(name = "Play", className = "PlayScreen")
-        val NUMBERS = TrackedScreen(name = "Numbers", className = "NumbersScreen")
-        val COMPONENTS = TrackedScreen(name = "Components", className = "ComponentsScreen")
-        val ARTICLE_DEMO = TrackedScreen(name = "ArticleDemo", className = "ArticleDemoScreen")
-
-        val all: List<TrackedScreen> = listOf(
-            MAIN,
-            TOOLKIT_TILES,
-            NUMBERS,
-            PLAY,
-            COMPONENTS,
-            ARTICLE_DEMO,
-        )
     }
 }

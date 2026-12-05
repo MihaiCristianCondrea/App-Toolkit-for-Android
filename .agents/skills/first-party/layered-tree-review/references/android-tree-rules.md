@@ -23,11 +23,17 @@ feature-name/
 └── ui/
 ```
 
-`workers/`, `services/` and `receivers/` hold framework entry points: classes the system creates
-and calls, the way it opens a screen. Like a screen, an entry point asks the data and domain layers
-for the work and reports what came of it, product analytics included. It holds no business logic
-and no storage of its own. A class that only wraps a platform API for a repository, such as a
-WorkManager scheduler or a cleanup engine, is a data source and stays in `data/`.
+`workers/`, `services/` and `receivers/` hold Android component entry points: classes the system
+creates and calls, the way it opens a screen. An entry point receives the callback and delegates.
+It asks the data and domain layers for the work through injected repositories or use cases,
+publishes the result through its component's own API (a tile's state, a notification, a widget
+update, a `Result`), and may report what came of it, product analytics included. It holds no
+business logic, storage, network or database access of its own, and builds no repository or
+client. Callback plumbing shared by entry points of one kind, such as a base tile service, stays
+beside them. A class that only wraps a platform API for a repository, such as a WorkManager
+scheduler or a cleanup engine, is a data source and stays in `data/`. The same rules hold for a
+Quick Settings tile, a messaging service such as `FirebaseMessagingService`, a WorkManager worker
+and a broadcast receiver.
 
 A core or integration module uses the same layer packages when it has layers. A module that only
 holds a shared vocabulary, such as analytics event names, may keep flat `models/` and `contracts/`
@@ -106,9 +112,9 @@ banned names below.
 | `ui/styles/`              | independent UI style and defaults declarations                           |
 | `ui/effects/`             | independent effects: content wrappers, overlays and composition effects  |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
-| `workers/`                | WorkManager workers: framework entry points                              |
-| `services/`               | services, tile services and AppFunctions: framework entry points         |
-| `receivers/`              | broadcast receivers: framework entry points                              |
+| `workers/`                | WorkManager workers: entry points that delegate to data or domain        |
+| `services/`               | services, tiles, messaging and AppFunctions: delegating entry points     |
+| `receivers/`              | broadcast receivers: entry points that delegate to data or domain        |
 
 Never use, **checked**:
 
@@ -170,8 +176,8 @@ Classify by responsibility first and Kotlin syntax second.
 | Style or effect      | `ui/styles/` or `ui/effects/`                                   | dedicated file named after the style or effect |
 | Preview              | sibling `XPreview.kt`                                           | name the file after the destination or view that owns the preview |
 | DI bindings         | `di/`                                                            | a `val xModule: Module`. The checker flags non-deprecated functions in `di` that lack a receiver or parameters and explicitly spell the return type `Module`.                                                                                                                |
-| Worker              | `workers/`                                                       | an entry point; may report analytics on its outcome                                                                                                                                        |
-| Service or receiver | `services/` or `receivers/`                                      | an entry point; may report analytics on its outcome                                                                                                                                        |
+| Worker              | `workers/`                                                       | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                            |
+| Service or receiver | `services/` or `receivers/`                                      | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                            |
 | Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                              |
 
 A destination file named `XScreen.kt` contains the entry point and its `XScreenContent`.

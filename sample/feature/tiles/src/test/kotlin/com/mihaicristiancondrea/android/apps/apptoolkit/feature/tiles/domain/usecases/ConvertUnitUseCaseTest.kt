@@ -61,4 +61,16 @@ class ConvertUnitUseCaseTest {
             assertNull(convertUnit(input, ConversionUnit.Metre, ConversionUnit.Centimetre), input)
         }
     }
+
+    @Test
+    fun `unit conversion converts exact SI, Fahrenheit, and rejects below absolute zero`() {
+        val convertUnit = ConvertUnitUseCase()
+
+        assertEquals("100", convertUnit("1", ConversionUnit.Metre, ConversionUnit.Centimetre))
+        assertEquals("32", convertUnit("0", ConversionUnit.Celsius, ConversionUnit.Fahrenheit))
+        assertEquals("100", convertUnit("212", ConversionUnit.Fahrenheit, ConversionUnit.Celsius))
+        assertEquals("1000", convertUnit("1,0", ConversionUnit.Kilobyte, ConversionUnit.Byte))
+        assertNull(convertUnit("-300", ConversionUnit.Celsius, ConversionUnit.Kelvin))
+        assertNull(convertUnit("abc", ConversionUnit.Metre, ConversionUnit.Foot))
+    }
 }

@@ -35,8 +35,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTilesListItem
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.search
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
@@ -44,13 +42,13 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.a
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 @Composable
 internal fun ToolkitTilesCatalog(
-    categories: ImmutableList<ToolkitTileCategory>, state: ToolkitTilesUiState,
+    categories: ImmutableList<ToolkitTileCategory>,
     contentPadding: PaddingValues, onEvent: (ToolkitTilesEvent) -> Unit, searchQuery: String,
     live: () -> LiveToolsUiState, onFlashLevel: (Int) -> Unit,
     footer: @Composable () -> Unit,
@@ -67,12 +65,9 @@ internal fun ToolkitTilesCatalog(
     val adAfterCategoryId = remember(filtered) {
         filtered.lastOrNull { it.id == "sensors" || it.id == "system" }?.id
     }
-    val ad = remember {
-        ToolkitTilesListItem.Ad(
-            "ad_trailing",
-            nativeAdUnitIdForBuild(AdsConstants.QUICK_TOOLS_NATIVE_AD_UNIT_ID),
-        )
-    }
+    val adUnitId = remember { nativeAdUnitIdForBuild(AdsConstants.QUICK_TOOLS_NATIVE_AD_UNIT_ID) }
+    // The slot draws nothing until an ad is bound, and the cache keeps that ad while a search hides it.
+    val adCache = rememberNativeAdCache()
     fun open(tile: ToolkitTile) {
         selectedId = tile.id
     }
@@ -92,15 +87,10 @@ internal fun ToolkitTilesCatalog(
                         QuickToolsWidgets(category.tiles, live, ::open, onFlashLevel)
                     }
                 }
-                if (category.id == adAfterCategoryId && showAds && searchQuery.isBlank() && ad.id in state.loadedAdIds) {
-                    QuickToolsNativeAdCard(adUnitId = ad.adUnitId,
-                        initiallyLoaded = true,
-                        onStatusChanged = { onEvent(ToolkitTilesEvent.AdStatusChanged(ad.id, it)) })
+                if (category.id == adAfterCategoryId && showAds && searchQuery.isBlank()) {
+                    QuickToolsNativeAdCard(adUnitId = adUnitId, cache = adCache, cacheKey = "quick_tools")
                 }
             }
-        }
-        if (adAfterCategoryId != null && showAds && searchQuery.isBlank() && ad.id !in state.loadedAdIds) {
-            HiddenAdPreloaders(adItems = persistentListOf(ad), onEvent = onEvent)
         }
     }
     val tile = remember(categories, selectedId) {

@@ -110,7 +110,9 @@ opens Android activities on the UI coroutine. A missing or denied lookup keeps t
 
 ## Internal implementations
 
-- Favorites storage, UI mappers, parsers and validators.
+- Favorites storage, UI mappers, validators, `moreAppsLabels` in `ui/formatters` (the section's
+  words for the library's `AppShowcase`) and `String.toDisplayRatio` in `ui/transformers` (a
+  screenshot's `width:height` text as a ratio).
 
 ## Source of truth and failure behavior
 
@@ -142,7 +144,8 @@ returns `DataState`: its calls are `suspend` and throw, and `AppErrors` and `Hom
 `AppsListScreen()` takes no parameters; it pads by `contentPadding()` and reads the window size
 class itself. The ViewModel no longer takes a `DispatcherProvider`.
 
-Navigation keys and the complete graph live in `:sample:app` under `app/navigation`.
+Navigation keys live in `:sample:core:navigation`, and the complete graph lives in `:sample:app`
+under `app/navigation`.
 Features expose callbacks rather than importing app-owned route keys.
 
 
