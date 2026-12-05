@@ -10,7 +10,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
 import kotlinx.coroutines.test.runTest
@@ -29,7 +29,7 @@ class GetChangelogUseCaseTest {
         val repository = FakeChangelogRepository(releases = expected)
         val useCase = GetChangelogUseCase(
             repository = repository,
-            buildInfoRepository = buildInfo(version = "2.0.0"),
+            buildInfo = buildInfo(version = "2.0.0"),
         )
 
         assertEquals(expected, useCase())
@@ -41,7 +41,7 @@ class GetChangelogUseCaseTest {
     fun `empty release list remains empty for the localized no updates state`() = runTest {
         val useCase = GetChangelogUseCase(
             repository = FakeChangelogRepository(releases = emptyList()),
-            buildInfoRepository = buildInfo(version = "2.0.0"),
+            buildInfo = buildInfo(version = "2.0.0"),
         )
 
         assertEquals(emptyList(), useCase())
@@ -52,18 +52,18 @@ class GetChangelogUseCaseTest {
         val failure = NetworkException(reason = NetworkException.Reason.SERVER)
         val useCase = GetChangelogUseCase(
             repository = FakeChangelogRepository(failure = failure),
-            buildInfoRepository = buildInfo(version = "2.0.0"),
+            buildInfo = buildInfo(version = "2.0.0"),
         )
 
         assertSame(failure, runCatching { useCase() }.exceptionOrNull())
     }
 
-    private fun buildInfo(version: String): BuildInfoRepository = object : BuildInfoRepository {
-        override val appVersion: String = version
-        override val appVersionCode: Int = 20
-        override val packageName: String = "com.example.app"
-        override val isDebugBuild: Boolean = false
-    }
+    private fun buildInfo(version: String): BuildInfo = BuildInfo(
+        applicationId = "com.example.app",
+        versionName = version,
+        versionCode = 20L,
+        isDebugBuild = false,
+    )
 }
 
 private class FakeChangelogRepository(

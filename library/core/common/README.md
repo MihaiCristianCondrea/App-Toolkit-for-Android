@@ -8,7 +8,8 @@ Android utility abstractions shared across the toolkit.
 ## Owns
 
 - `AdsSettingsRepository` and `OnboardingRepository`, SDK-neutral contracts consumed across modules.
-- `BuildInfoRepository` and its `DefaultBuildInfoRepository`, backed by the host build configuration.
+- `config.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
+  it once from `AppToolkitHostBuildConfig` and leaves out secrets such as the GitHub token.
 - `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
   `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
   Every lookup is main-safe; the repository owns the IO switch and keeps cancellation intact.
@@ -166,8 +167,8 @@ application ID contracts stay here.
 
 ## Data API migration
 
-`BuildInfoProvider` is replaced by `data.repositories.BuildInfoRepository`; its properties still
-represent the host's fixed build values, with no platform I/O. The Toolkit graph supplies the default.
+`BuildInfoProvider` is replaced by the `config.BuildInfo` value; its properties still represent the
+host's fixed build values, with no platform I/O. The Toolkit graph supplies the default.
 
 `AdMobAppIdProvider` and its manifest implementation are replaced by `data.local.AdMobAppIdDataSource`
 and `ManifestAdMobAppIdDataSource`. Reading the ID is now suspending so the source can own the IO

@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
 
 import android.util.Log
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotLoadException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotNotRequestedException
@@ -32,7 +33,15 @@ import org.junit.jupiter.api.Test
 
 class AdLoadReporterTest {
     private val telemetry = mockk<DiagnosticsReporter>(relaxed = true)
-    private val reporter = AdLoadReporter(telemetry, mockk(relaxed = true))
+    private val reporter = AdLoadReporter(
+        diagnostics = telemetry,
+        buildInfo = BuildInfo(
+            applicationId = "com.example.app",
+            versionName = "1.0.0",
+            versionCode = 1L,
+            isDebugBuild = false,
+        ),
+    )
 
     @BeforeEach
     fun setUp() {

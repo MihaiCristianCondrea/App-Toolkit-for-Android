@@ -34,7 +34,7 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
 
 None are required. `aboutModule` binds `DefaultAboutDeviceInfoDataSource`, which reports the
 manufacturer, model, Android version, API level, supported ABIs, and build type. The build type
-comes from `BuildInfoRepository`, so it describes the host app.
+comes from `BuildInfo`, so it describes the host app.
 
 To change the report, bind your own `AboutDeviceInfoDataSource` in a module loaded after the Toolkit
 modules. Koin lets the later binding replace the default. The report should be suitable for display
@@ -66,7 +66,7 @@ flowchart TD
     Screen -->|"Load, copy resolved text or unlock"| VM["AboutViewModel"]
     VM -->|"AboutUiState and messages"| Host
     VM --> Repo["AboutRepository / DefaultAboutRepository"]
-    Repo --> Build["BuildInfoRepository"]
+    Repo --> Build["BuildInfo"]
     Repo --> Device["AboutDeviceInfoDataSource"]
     Repo --> Gms["GooglePlayServicesRepository"]
     VM --> Mapper["toAboutItems()"]

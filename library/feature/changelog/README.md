@@ -48,7 +48,7 @@ flowchart TD
     Content -->|"ChangelogEvent.Load on retry"| VM["ChangelogViewModel"]
     VM -->|"ChangelogUiState"| Host
     VM --> UseCase["GetChangelogUseCase"]
-    UseCase --> Build["BuildInfoRepository"]
+    UseCase --> Build["BuildInfo"]
     UseCase --> Repo["ChangelogRepository / DefaultChangelogRepository"]
     Repo --> Remote["ChangelogRemoteDataSource"]
     Remote --> Api["Android App Metadata API"]

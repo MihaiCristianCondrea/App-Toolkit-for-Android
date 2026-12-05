@@ -17,14 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
 
 /** Loads the host application's parsed changelog releases with the installed release marked. */
 class GetChangelogUseCase(
     private val repository: ChangelogRepository,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
 ) {
     /**
      * Returns parsed releases in document order for the installed host package and version.
@@ -32,7 +32,7 @@ class GetChangelogUseCase(
      * Network failures from the repository propagate to the caller.
      */
     suspend operator fun invoke(): List<ChangelogRelease> = repository.getChangelog(
-        packageName = buildInfoRepository.packageName,
-        currentVersion = buildInfoRepository.appVersion,
+        packageName = buildInfo.applicationId,
+        currentVersion = buildInfo.versionName,
     )
 }

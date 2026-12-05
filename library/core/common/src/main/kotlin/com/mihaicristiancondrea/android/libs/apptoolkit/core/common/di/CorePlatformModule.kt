@@ -17,16 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultBuildInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultInstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.mappers.toBuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.ApiHost
 import org.koin.core.module.Module
@@ -35,20 +35,20 @@ import org.koin.dsl.module
 
 /**
  * Binds this module's default implementations: [StandardDispatchers] as the [DispatcherProvider],
- * the installed-apps, AdMob application ID, clipboard and build-info sources, and the Android Apps
+ * the installed-apps, AdMob application ID, clipboard and [BuildInfo] values, and the Android Apps
  * metadata API host under [AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL].
  *
  * `appToolkitFoundationModules` includes it. Each call returns a fresh module, so separate Koin
  * graphs never share definitions.
  *
- * @param hostBuildConfig The host's build values behind [BuildInfoRepository].
+ * @param hostBuildConfig The host's build values behind [BuildInfo].
  */
 fun corePlatformModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
     single<DispatcherProvider> { StandardDispatchers() }
     single<InstalledAppsRepository> { DefaultInstalledAppsRepository(context = get(), dispatchers = get()) }
     single<AdMobAppIdDataSource> { ManifestAdMobAppIdDataSource(context = get(), dispatchers = get()) }
     single<ClipboardRepository> { DefaultClipboardRepository(context = get()) }
-    single<BuildInfoRepository> { DefaultBuildInfoRepository(config = hostBuildConfig) }
+    single<BuildInfo> { hostBuildConfig.toBuildInfo() }
     single<String>(qualifier = named(name = AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL)) {
         ApiHost.BASE_URL
     }

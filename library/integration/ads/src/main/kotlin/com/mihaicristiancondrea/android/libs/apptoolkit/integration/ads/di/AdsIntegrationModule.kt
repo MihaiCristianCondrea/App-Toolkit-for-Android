@@ -21,7 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataSt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.DefaultAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
@@ -71,7 +71,7 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
         )
     }
 
-    single { AdLoadReporter(diagnostics = get(), buildInfoRepository = get()) }
+    single { AdLoadReporter(diagnostics = get(), buildInfo = get()) }
 
     single<NoDataAdContent> {
         NoDataAdContent { modifier ->
@@ -89,7 +89,7 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
             repository = get(),
             consentRepository = get(),
             telemetryRepository = get(),
-            showDisplayAdsSwitch = get<BuildInfoRepository>().isDebugBuild,
+            showDisplayAdsSwitch = get<BuildInfo>().isDebugBuild,
         )
     }
 }

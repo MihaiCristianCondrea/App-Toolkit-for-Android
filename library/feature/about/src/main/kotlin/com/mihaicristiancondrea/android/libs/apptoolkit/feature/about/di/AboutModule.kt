@@ -40,13 +40,13 @@ val aboutModule: Module = module {
     single<SettingsSearchProvider>(qualifier = named(name = "about")) { aboutSettingsSearch }
 
     single<AboutDeviceInfoDataSource> {
-        DefaultAboutDeviceInfoDataSource(context = get(), buildInfoRepository = get())
+        DefaultAboutDeviceInfoDataSource(context = get(), buildInfo = get())
     }
 
     single<AboutRepository> {
         DefaultAboutRepository(
             deviceInfoDataSource = get(),
-            buildInfoRepository = get(),
+            buildInfo = get(),
             diagnostics = get(),
             googlePlayServices = get(),
         )

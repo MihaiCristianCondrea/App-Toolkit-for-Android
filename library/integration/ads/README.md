@@ -484,7 +484,7 @@ callers want.
 On a debug build, `NativeAdSlot` draws `AdSlotDebugPlaceholder` where an empty slot would be: the
 slot name, whether the request came back without an ad or was never made, and the SDK's own words.
 Release renders nothing, exactly as before. The switch is `AdLoadReporter.showsDebugPlaceholder`,
-which reads `BuildInfoRepository.isDebugBuild`, so the placeholder cannot reach a release build.
+which reads `BuildInfo.isDebugBuild`, so the placeholder cannot reach a release build.
 
 A host drawing its own ad view can use the same placeholder:
 

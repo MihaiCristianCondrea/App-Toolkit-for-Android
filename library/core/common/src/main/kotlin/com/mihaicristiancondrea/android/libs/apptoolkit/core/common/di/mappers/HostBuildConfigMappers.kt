@@ -15,18 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.mappers
 
-import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 
-/**
- * Data class representing the version information of an application.
- *
- * @property versionName The user-visible version string (e.g., "1.0.0"). Can be null if not defined.
- * @property versionCode The internal version number used to determine whether one version is more recent than another.
- */
-@Immutable
-data class AppVersionInfo(
-    val versionName: String?,
-    val versionCode: Long,
+/** Maps the host's build values to the [BuildInfo] features read, without the GitHub token. */
+internal fun AppToolkitHostBuildConfig.toBuildInfo(): BuildInfo = BuildInfo(
+    applicationId = applicationId,
+    versionName = versionName,
+    versionCode = versionCode,
+    isDebugBuild = isDebugBuild,
 )

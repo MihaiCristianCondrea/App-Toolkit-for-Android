@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
@@ -43,25 +43,25 @@ class DefaultAboutRepositoryTest {
         override val deviceInfo: String = "device-info"
     }
 
-    private val buildInfoRepository = object : BuildInfoRepository {
-        override val appVersion: String = "1.0"
-        override val appVersionCode: Int = 1
-        override val packageName: String = "pkg"
-        override val isDebugBuild: Boolean = false
-    }
+    private val buildInfo = BuildInfo(
+        applicationId = "pkg",
+        versionName = "1.0",
+        versionCode = 1L,
+        isDebugBuild = false,
+    )
 
     private fun repository(
         googlePlayServices: GooglePlayServicesRepository = mockk {
             coEvery { getVersion() } returns "24.01.12"
         },
-        toolkitVersionProvider: () -> String = { "3.0.0-test" },
+        toolkitVersion: String = "3.0.0-test",
     ): DefaultAboutRepository =
         DefaultAboutRepository(
             deviceInfoDataSource = deviceInfoDataSource,
-            buildInfoRepository = buildInfoRepository,
+            buildInfo = buildInfo,
             diagnostics = mockk<TelemetryRepository>(relaxed = true),
             googlePlayServices = googlePlayServices,
-            toolkitVersionProvider = toolkitVersionProvider,
+            toolkitVersion = toolkitVersion,
         )
 
     @Test
@@ -99,7 +99,7 @@ class DefaultAboutRepositoryTest {
     @Test
     fun `getAboutInfo reports a blank toolkit version as supplied`() =
         runTest(dispatcherExtension.testDispatcher) {
-            val repo = repository(toolkitVersionProvider = { "" })
+            val repo = repository(toolkitVersion = "")
 
             val result: AboutInfo = repo.getAboutInfo()
 

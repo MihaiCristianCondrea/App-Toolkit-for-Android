@@ -15,16 +15,21 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-
-/** Reads the host's fixed build values without depending on its generated BuildConfig class. */
-class DefaultBuildInfoRepository(
-    private val config: AppToolkitHostBuildConfig,
-) : BuildInfoRepository {
-    override val appVersion: String get() = config.versionName
-    override val appVersionCode: Int get() = config.versionCode.toInt()
-    override val packageName: String get() = config.applicationId
-    override val isDebugBuild: Boolean get() = config.isDebugBuild
-}
+/**
+ * The host application's build identity.
+ * `corePlatformModule` binds one instance from `AppToolkitHostBuildConfig`. It leaves out secrets
+ * such as the GitHub token, so features can read it freely. Bind your own instance to override it.
+ *
+ * @property applicationId The host's application ID.
+ * @property versionName The user-visible version.
+ * @property versionCode The internal version number.
+ * @property isDebugBuild Whether the host is a debug build.
+ */
+data class BuildInfo(
+    val applicationId: String,
+    val versionName: String,
+    val versionCode: Long,
+    val isDebugBuild: Boolean,
+)

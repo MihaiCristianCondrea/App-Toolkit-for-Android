@@ -53,7 +53,7 @@ val consentModule: Module
             DefaultConsentRepository(
                 remote = get(),
                 local = get(),
-                buildInfoRepository = get(),
+                buildInfo = get(),
                 diagnostics = get(),
                 collection = get(),
                 dispatchers = get(),

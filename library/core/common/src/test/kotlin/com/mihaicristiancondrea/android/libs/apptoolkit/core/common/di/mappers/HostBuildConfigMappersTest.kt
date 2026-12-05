@@ -15,28 +15,33 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.mappers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
-class DefaultBuildInfoRepositoryTest {
+class HostBuildConfigMappersTest {
     @Test
-    fun exposesTheHostBuildRatherThanLibraryBuildValues() {
-        val repository = DefaultBuildInfoRepository(
-            AppToolkitHostBuildConfig(
+    fun mapsTheHostBuildRatherThanLibraryBuildValues() {
+        val buildInfo = AppToolkitHostBuildConfig(
+            applicationId = "example.host",
+            isDebugBuild = true,
+            versionName = "5.2",
+            versionCode = 52,
+            githubToken = "",
+            faqProductId = "",
+        ).toBuildInfo()
+
+        assertEquals(
+            BuildInfo(
                 applicationId = "example.host",
-                isDebugBuild = true,
                 versionName = "5.2",
-                versionCode = 52,
-                githubToken = "",
-                faqProductId = "",
+                versionCode = 52L,
+                isDebugBuild = true,
             ),
+            buildInfo,
         )
-        assertEquals("example.host", repository.packageName)
-        assertEquals("5.2", repository.appVersion)
-        assertEquals(52, repository.appVersionCode)
-        assertEquals(true, repository.isDebugBuild)
     }
 }

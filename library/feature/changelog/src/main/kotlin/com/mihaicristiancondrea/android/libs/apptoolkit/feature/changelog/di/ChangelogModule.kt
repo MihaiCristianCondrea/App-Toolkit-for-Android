@@ -61,7 +61,7 @@ val changelogModule: Module = module {
     single<GetChangelogUseCase> {
         GetChangelogUseCase(
             repository = get(),
-            buildInfoRepository = get(),
+            buildInfo = get(),
         )
     }
 

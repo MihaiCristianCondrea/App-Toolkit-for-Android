@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
@@ -113,13 +113,12 @@ private class FakeUsageAndDiagnosticsPreferencesDataSource :
     }
 }
 
-private class FakeBuildInfoRepository(
-    override val isDebugBuild: Boolean = false,
-) : BuildInfoRepository {
-    override val appVersion: String = ""
-    override val appVersionCode: Int = 0
-    override val packageName: String = ""
-}
+private fun buildInfo(isDebugBuild: Boolean = false): BuildInfo = BuildInfo(
+    applicationId = "",
+    versionName = "",
+    versionCode = 0L,
+    isDebugBuild = isDebugBuild,
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultUsageAndDiagnosticsRepositoryTest {
@@ -138,7 +137,7 @@ class DefaultUsageAndDiagnosticsRepositoryTest {
             val dataSource = FakeUsageAndDiagnosticsPreferencesDataSource()
             val repository = DefaultUsageAndDiagnosticsRepository(
                 dataSource = dataSource,
-                buildInfoRepository = FakeBuildInfoRepository(),
+                buildInfo = buildInfo(),
                 diagnostics = mockk<DiagnosticsReporter>(relaxed = true),
                 consentRepository = consentRepository,
             )
@@ -158,7 +157,7 @@ class DefaultUsageAndDiagnosticsRepositoryTest {
             val diagnostics = mockk<DiagnosticsReporter>(relaxed = true)
             val repository = DefaultUsageAndDiagnosticsRepository(
                 dataSource = FakeUsageAndDiagnosticsPreferencesDataSource(),
-                buildInfoRepository = FakeBuildInfoRepository(),
+                buildInfo = buildInfo(),
                 diagnostics = diagnostics,
                 consentRepository = consentRepository,
             )
@@ -196,7 +195,7 @@ class DefaultUsageAndDiagnosticsRepositoryTest {
             val debugSource = FakeUsageAndDiagnosticsPreferencesDataSource()
             DefaultUsageAndDiagnosticsRepository(
                 dataSource = debugSource,
-                buildInfoRepository = FakeBuildInfoRepository(isDebugBuild = true),
+                buildInfo = buildInfo(isDebugBuild = true),
                 diagnostics = mockk(relaxed = true),
                 consentRepository = consentRepository,
             ).observeSettings().first()
@@ -205,7 +204,7 @@ class DefaultUsageAndDiagnosticsRepositoryTest {
             val releaseSource = FakeUsageAndDiagnosticsPreferencesDataSource()
             DefaultUsageAndDiagnosticsRepository(
                 dataSource = releaseSource,
-                buildInfoRepository = FakeBuildInfoRepository(isDebugBuild = false),
+                buildInfo = buildInfo(isDebugBuild = false),
                 diagnostics = mockk(relaxed = true),
                 consentRepository = consentRepository,
             ).observeSettings().first()
@@ -218,7 +217,7 @@ class DefaultUsageAndDiagnosticsRepositoryTest {
             val dataSource = FakeUsageAndDiagnosticsPreferencesDataSource()
             val repository = DefaultUsageAndDiagnosticsRepository(
                 dataSource = dataSource,
-                buildInfoRepository = FakeBuildInfoRepository(),
+                buildInfo = buildInfo(),
                 diagnostics = mockk(relaxed = true),
                 consentRepository = consentRepository,
             )

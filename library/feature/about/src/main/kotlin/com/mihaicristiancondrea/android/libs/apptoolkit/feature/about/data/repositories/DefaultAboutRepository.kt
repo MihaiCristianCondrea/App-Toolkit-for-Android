@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.BuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
@@ -27,14 +27,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.rep
 /**
  * Combines host build information, the host device report and the installed Play services version.
  *
- * @param toolkitVersionProvider Supplies the published Toolkit version displayed by About.
+ * @param toolkitVersion The published Toolkit version displayed by About.
  */
 class DefaultAboutRepository(
     private val deviceInfoDataSource: AboutDeviceInfoDataSource,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
     private val diagnostics: DiagnosticsReporter,
     private val googlePlayServices: GooglePlayServicesRepository,
-    private val toolkitVersionProvider: () -> String = { BuildConfig.APP_TOOLKIT_VERSION },
+    private val toolkitVersion: String = BuildConfig.APP_TOOLKIT_VERSION,
 ) : AboutRepository {
 
     override suspend fun getAboutInfo(): AboutInfo {
@@ -43,9 +43,9 @@ class DefaultAboutRepository(
             attributes = mapOf("source" to "AboutRepository"),
         )
         return AboutInfo(
-            appVersion = buildInfoRepository.appVersion,
-            appVersionCode = buildInfoRepository.appVersionCode,
-            appToolkitVersion = toolkitVersionProvider(),
+            appVersion = buildInfo.versionName,
+            appVersionCode = buildInfo.versionCode.toInt(),
+            appToolkitVersion = toolkitVersion,
             googlePlayServicesVersion = googlePlayServices.getVersion(),
             deviceInfo = deviceInfoDataSource.deviceInfo,
         )

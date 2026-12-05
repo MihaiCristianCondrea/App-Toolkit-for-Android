@@ -36,6 +36,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
@@ -47,7 +48,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.AppVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
@@ -58,7 +58,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 /**
  * Displays the help overflow actions and version dialog.
  *
- * @param config Version shown in the dialog.
+ * @param buildInfo Host build whose version the dialog shows.
  * @param showDialog Whether the version dialog is currently shown.
  * @param onShowDialogChange Requests a change to the version dialog's visibility.
  * @param style Button style for the overflow trigger.
@@ -66,7 +66,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  */
 @Composable
 fun FaqScreenMenuActions(
-    config: AppVersionInfo,
+    buildInfo: BuildInfo,
     showDialog: Boolean,
     onShowDialogChange: (Boolean) -> Unit,
     style: GeneralButtonStyle = GeneralButtonStyle.Text,
@@ -175,7 +175,7 @@ fun FaqScreenMenuActions(
             onDismiss = { onShowDialogChange(false) },
             copyrightString = CommonR.string.copyright,
             appName = CommonR.string.app_full_name,
-            versionName = config.versionName.orEmpty(),
+            versionName = buildInfo.versionName,
             versionString = R.string.version
         )
     }

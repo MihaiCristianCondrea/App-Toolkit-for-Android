@@ -11,8 +11,7 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for question loading and review requests.
 - Catalog lookup, question mapping and normalization, and the bundled resource fallback.
 - The question list, contact card, feedback sheet and optional native ad row.
-- `AppVersionInfo` (`ui/models`) and `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's
-  version dialog, and `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
+- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog, and `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
 
 ## Does not own
 
@@ -27,7 +26,7 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
   `faqModule(hostBuildConfig)` with a `LegalLinks` binding. The build config selects the debug or release catalog and
   provides `faqProductId`, which matches a catalog product ID or key.
 - The FAQ bindings use the host's Ktor client, diagnostics, telemetry and review use case.
-  The `ui.navigation.FaqMenuActions` app bar slot resolves `AppVersionInfo`, which `faqModule`
+  The `ui.navigation.FaqMenuActions` app bar slot resolves `BuildInfo`, which `corePlatformModule`
   binds from the build config, and saves the version
   dialog's visibility. `FaqScreenMenuActions` takes both from its caller.
 - Bind `AdsConfig` under `AdsQualifiers.HELP_NATIVE_AD`. Set `bannerAdUnitId` to a blank string

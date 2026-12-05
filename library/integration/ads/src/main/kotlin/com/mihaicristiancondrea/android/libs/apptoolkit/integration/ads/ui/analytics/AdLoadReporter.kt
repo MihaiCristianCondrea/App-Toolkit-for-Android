@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
 
 import android.util.Log
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotLoadException
@@ -38,11 +38,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.excep
  * an issue on every scroll.
  *
  * @property diagnostics where breadcrumbs and non-fatals go.
- * @property buildInfoRepository used to decide how loudly to report; debug builds get more.
+ * @property buildInfo used to decide how loudly to report; debug builds get more.
  */
 class AdLoadReporter(
     private val diagnostics: DiagnosticsReporter,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
 ) {
 
     /**
@@ -112,7 +112,7 @@ class AdLoadReporter(
     }
 
     /** True when an empty slot should explain itself on screen. Debug builds only. */
-    val showsDebugPlaceholder: Boolean get() = buildInfoRepository.isDebugBuild
+    val showsDebugPlaceholder: Boolean get() = buildInfo.isDebugBuild
 
     private companion object {
 

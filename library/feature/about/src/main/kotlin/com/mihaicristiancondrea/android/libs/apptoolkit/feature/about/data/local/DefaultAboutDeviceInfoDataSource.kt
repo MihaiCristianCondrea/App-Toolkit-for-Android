@@ -19,20 +19,20 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.loca
 
 import android.content.Context
 import android.os.Build
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.formatters.formatAboutDeviceReport
 
 /**
  * Default [AboutDeviceInfoDataSource] that reports the manufacturer, model, Android version, API
  * level, supported ABIs and build type of the running device.
  *
- * The build type comes from [buildInfoRepository], which describes the host application and not
+ * The build type comes from [buildInfo], which describes the host application and not
  * this library module. A host that wants a different report binds its own
  * [AboutDeviceInfoDataSource] after the Toolkit modules, and that binding replaces this one.
  */
 class DefaultAboutDeviceInfoDataSource(
     private val context: Context,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
 ) : AboutDeviceInfoDataSource {
     override val deviceInfo: String
         get() = formatAboutDeviceReport(
@@ -42,6 +42,6 @@ class DefaultAboutDeviceInfoDataSource(
             androidVersion = Build.VERSION.RELEASE,
             apiLevel = Build.VERSION.SDK_INT,
             supportedAbis = Build.SUPPORTED_ABIS,
-            isDebugBuild = buildInfoRepository.isDebugBuild,
+            isDebugBuild = buildInfo.isDebugBuild,
         )
 }
