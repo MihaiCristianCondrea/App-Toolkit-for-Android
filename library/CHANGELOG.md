@@ -14,6 +14,18 @@
 - `toErrorMessage(fallback, retryable)` adds the shared Try again action to an error message, and
   `UiMessage.isRetry` tells a screen's `onMessageAction` that the action is that retry.
 
+- `NoDataAdContent` in `core.ui.providers`: `NoDataScreen` draws its ad through this Koin-bound
+  contract, which `adsIntegrationModule` binds, so `:library:core:ui` has no ads dependency.
+- `ProductDetails.primaryOneTimePurchaseOffer()` in `integration.billing.data.extensions` picks the
+  first one-time offer from Play Billing 8's offer list, with the legacy single offer as fallback.
+- `corePlatformModule(hostBuildConfig)` in `core.common.di` binds the dispatchers, installed-apps,
+  AdMob application ID, clipboard and build-info sources and the apps metadata host.
+  `appToolkitFoundationModules` includes it.
+- `rememberPrivacySettingsProvider()` in `core.ui.compositions` returns the app's
+  `PrivacySettingsProvider`, or the default links when none is bound.
+- `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
+  `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
+
 ### Changed
 
 - Import the issue reporter launcher and shake detector from `ui.adapters`, sheet presence
@@ -37,33 +49,27 @@
 - In `:library:core:designsystem`,
   `MotionTempo` moved to `ui.models`, `motionScheme()` moved to `ui.mappers`, `bounceClick`,
   `rainfall`, and `snowfall` moved to `ui.views.modifiers`, and its `CompositionLocal`s
-  (`LocalAdsEnabled`, `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`, `LocalSpacing`,
+  (`LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`, `LocalSpacing`,
   `LocalSize`, `LocalElevation`) moved to `ui.compositions`. Update these imports.
 - `:library:core:ui` moved its `CompositionLocal`s (`LocalTelemetry`, `LocalContentPadding`,
   `LocalPageSnackbarHostState`, `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`,
   `LocalTopBarTint`, `LocalHideTopBarOnScroll`, `LocalFabHost`, `LocalScreenStates`,
   `LocalScreenEntrance`, `LocalScreenOpening`, `LocalEntranceCue`, `LocalEntranceReplay`,
-  `LocalEntranceStyle`, `LocalInsideEntrance`, `LocalNativeAdLoaderClient`,
-  `LocalNativeAdViewFactory`) to `core.ui.compositions`. Error helpers (`toUiText`, `isRetryable`,
+  `LocalEntranceStyle`, `LocalInsideEntrance`) to `core.ui.compositions`. Error helpers (`toUiText`, `isRetryable`,
   `toFailed`, `toErrorMessage`, `isRetry`) and `toAppWindowWidthSizeClass` moved to
   `core.ui.mappers` (with `Dp` and `UiMediaScope` overloads plus `UiMediaScope.toWindowSizeClass`);
-  `GenericErrorText`, `RetryActionLabel`, `WALLPAPER_PALETTE_PAGE`, `OTHER_PALETTE_PAGE`,
-  `GROUPED_GRID_AD_INDEX`, `GROUPED_GRID_AD_ROW_KEY`, and `NativeAdFontWeights` live in
-  `core.ui.constants`; `AdSlotLoadException` and `AdSlotNotRequestedException` moved to
-  `core.ui.exceptions`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
+  `GenericErrorText`, `RetryActionLabel`, `WALLPAPER_PALETTE_PAGE` and `OTHER_PALETTE_PAGE`
+  live in `core.ui.constants`; `logGa4Event`, `persistChanges`, `PaddingValues.plus`/`withoutBottom`,
   `TopAppBarScrollBehavior.frameTint`/`resetTo`, `TopBarStyle.forArticle`, `TextView.useAppFont`,
-  and native-ad view layout helpers moved to `core.ui.extensions`; `EntranceStyle`,
-  `DialogContentSizing`, and `AppWindowWidthSizeClass` moved to `core.ui.models`; native-ad
-  data/style/palette/state types (`AdSlotFailure`, `NativeAdBadgeShape`,
-  `rememberNativeAdBadgeShape`, `NativeAdCallToActionStyle`, `NativeAdPalette`, `nativeAdPalette`,
-  `NativeAdPresentation`, `NativeAdSlotState`, `NativeAdStyle`) moved to `core.ui.models.ads`;
+  moved to `core.ui.extensions`; `EntranceStyle` and
+  `AppWindowWidthSizeClass` moved to `core.ui.models`;
   `MarkdownEdit` and `MarkdownFormatAction` moved to `core.ui.models.markdown`;
   `dedupeStaticPaletteIds` moved to `core.ui.transformers`; `isAmoledAllowed` moved to
   `core.ui.validators`; `rememberWindowSizeClass` and `rememberWindowWidthSizeClass` moved to
   `core.ui.effects` (`WindowMediaQueries.kt`) backed by Compose `derivedMediaQuery` (replacing
   `core.ui.utils.WindowSizeClassUtils` and `rememberWindowAdaptiveInfo`); `DropdownMenuBox` moved
   to `core.ui.views.dropdowns`; `animatedItem`/`animatedItems`/`animatedItemsIndexed` moved to
-  `core.ui.views.lists`; `dialogContentHeight` moved to `core.ui.views.modifiers`;
+  `core.ui.views.lists`;
   `CelebrationConfetti` moved back to `core.ui.views.effects`; `core.ui.utils.AppLauncher` was
   replaced by `Context.openInstalledApp` and `AppLaunchResult` in `:library:core:common`; and the
   redundant `core.ui.providers.IssueReporterSheet` typealias was removed. Update these imports.
@@ -93,6 +99,40 @@
 - The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 
+- Ad code moved to `:library:integration:ads`. The ad views, `AdLoadReporter` and
+  `rememberAdsEnabled()` live in `integration.ads.ui.views`, `ui.utils` and `ui.compositions`; the
+  native-ad models (`AdSlotFailure`, `NativeAdBadgeShape`, `rememberNativeAdBadgeShape`,
+  `NativeAdCallToActionStyle`, `NativeAdPalette`, `nativeAdPalette`, `NativeAdPresentation`,
+  `NativeAdSlotState`, `NativeAdStyle`) in `ui.models`; `AdSlotLoadException` and
+  `AdSlotNotRequestedException` in `ui.exceptions`; `NativeAdFontWeights` in `ui.constants`; the
+  native-ad layout helpers (`dp`, `withTopMargin`, `centerHorizontally`) in `ui.extensions`;
+  `LocalNativeAdLoaderClient`, `LocalNativeAdViewFactory` and `LocalAdsEnabled` in
+  `ui.compositions`; `AdsSdkState` in `data.remote`; `AdUnitIds` and `DebugAdsConstants` in
+  `data.constants`; and `AdsQualifiers` in `integration.ads.di`. Update these imports.
+  `LocalAdsEnabled` is now a `Boolean?` that defaults to `null`, which means "follow the ads
+  setting"; provide `true` or `false` to override it.
+- `PrivacySettingsProvider` moved to `core.ui.providers`. Startup, diagnostics and the FAQ menu
+  now open the app's privacy policy and terms links instead of the built-in defaults.
+- Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
+  `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `WindowItemFit` in
+  `core.ui.utils`, `String.toToken` in `feature.issuereporter.data.extensions`,
+  `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
+  `feature.faq.ui.extensions`, `AppVersionInfo` in `feature.faq.ui.models`,
+  `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in
+  `feature.theme.ui.views`, and `DialogContentSizing` and `dialogContentHeight` in
+  `feature.display.ui.models` and `feature.display.ui.extensions`. Update these imports.
+  `faqModule` now binds `AppVersionInfo`.
+- Display-only and theme-only strings moved from `:library:core:ui` to `:library:feature:display`
+  and `:library:feature:theme`, and `summary_share_message` moved from `:library:feature:about` to
+  `:library:navigation`. Read them through the owning module's `R`.
+- Published dependencies are narrower. `:library:apptoolkit` re-exports Toolkit modules but no
+  longer SDK bundles (Firebase, UMP, Play, Glance, ConstraintLayout, Markwon, AboutLibraries,
+  Compose Markdown); `:library:core:common` no longer exports Firebase Analytics, Crashlytics,
+  Performance or Play Services coroutines; review and update keep their Play SDKs internal. A host
+  that imports one of these SDKs itself declares it.
+- `:library:feature:faq` no longer exports `:library:core:datastore`. `:library:feature:faq` and
+  `:library:feature:support` now export `:library:integration:ads`.
+
 ### Removed
 
 - `CacheRepository`, `DefaultCacheRepository`, `CacheClearStatus`,
@@ -103,6 +143,10 @@
   as its GA4 screen class.
 - `PermissionsConstants` and its `REQUEST_CODE_NOTIFICATION_PERMISSION`, which nothing used.
   Request the notification permission with the Activity Result API, as the startup screen does.
+- `GroupedGrid`'s unused `adUnitId` parameter, its sponsored row, `GroupedGridConstants`,
+  `GROUPED_GRID_AD_INDEX` and `GROUPED_GRID_AD_ROW_KEY`.
+- The `sponsored_ad_label` string; ads use `sponsored_ad_label_plain` from
+  `:library:integration:ads`.
 
 ---
 
