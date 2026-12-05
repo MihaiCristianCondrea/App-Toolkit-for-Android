@@ -71,6 +71,7 @@ banned names below.
 | `data/adapters/`          | data-layer API or legacy interface bridges                               |
 | `data/extensions/`        | data-layer extensions that are not mappers, formatters, etc.             |
 | `data/constants/`         | data-layer internal constants and keys                                   |
+| `data/config/`            | typed data-access configuration: endpoints, cache and retry settings     |
 | `domain/usecases/`        | use cases                                                                |
 | `domain/models/`          | models only a use case produces, next to that use case                   |
 | `domain/mappers/`         | domain to domain mappings                                                |
@@ -81,6 +82,7 @@ banned names below.
 | `domain/adapters/`        | domain boundary adapters only when justified                             |
 | `domain/extensions/`      | domain-only extensions supporting use cases                              |
 | `domain/constants/`       | business constants belonging to existing use cases                       |
+| `config/`                 | layer-independent typed host configuration (see below)                   |
 | `di/`                     | Koin, Hilt or provider bindings                                          |
 | `ui/`                     | screens and ViewModels, flat                                             |
 | `ui/contracts/`           | `XEvent` sealed interfaces                                               |
@@ -94,6 +96,7 @@ banned names below.
 | `ui/adapters/`            | UI-specific API or component bridges                                     |
 | `ui/extensions/`          | UI-layer extensions that are not mappers, formatters, etc.               |
 | `ui/constants/`           | UI-only constants such as presentation thresholds                        |
+| `ui/config/`              | typed presentation configuration: links, destinations, palettes          |
 | `ui/analytics/`           | feature analytics identifiers and event builders                         |
 | `ui/parsers/`             | encoded presentation content to structured UI content                    |
 | `ui/search/`              | typed settings search providers                                          |
@@ -116,6 +119,21 @@ Never use, **checked**:
 | `base`                                                                  | the shared screen parts of the UI layer                   |
 | `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility |
 | `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                |
+
+A `config` package holds typed configuration a host supplies or overrides: immutable values bound
+once (in App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour
+and no state. Place it by the layer that reads it:
+
+- `config/` at the module root: values more than one layer reads, such as App Toolkit's
+  `core.common.config.BuildInfo` (version and debug flag read by repositories and screens).
+- `data/config/`: settings only the data layer reads, such as an endpoint, a timeout or a cache
+  lifetime.
+- `ui/config/`: settings only the UI reads, such as App Toolkit's `core.ui.config.LegalLinks`.
+
+A `config` package is not a utility package. A function, a mapper, a constant only one class uses,
+or a value the app loads or changes at runtime belongs in its own responsibility's package; data
+that a source loads stays behind a data source and repository. When a host should replace where
+values come from, rather than the values, use a data source instead of a config value.
 
 A data source sits directly in `data/local/` or `data/remote/`. Several data sources for distinct
 platform sources may each get a subfolder named after the source, such as `data/local/torch/` and

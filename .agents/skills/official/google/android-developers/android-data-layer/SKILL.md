@@ -255,9 +255,11 @@ Prefer injecting dispatchers when doing so improves testability.
 - Wrap DataStore failures with `storageCall { }`, and a DataStore flow with
   `catch { throw it.toStorageException() ?: it }`; that is the data layer's job, not a dispatcher
   switch.
-- `DefaultCacheRepository` (file deletes), `DefaultAboutRepository` (a `PackageManager` lookup) and
-  `AdsCoreManager.ensureAdsSdkInitialized` are the reference switches;
-  `DefaultAdsSettingsRepository` and `DefaultBillingRepository` are the reference non-switches.
+- `DefaultInstalledAppsRepository` (`PackageManager` lookups on `dispatchers.io`),
+  `DefaultChangelogRepository` (markdown parsing on `dispatchers.default`) and
+  `AppOpenAdController.ensureAdsSdkInitialized` (Mobile Ads initialization on `dispatchers.io`) are
+  the reference switches; `DefaultAdsSettingsRepository` and `DefaultBillingRepository` are the
+  reference non-switches.
 
 ## Long-running work
 
