@@ -15,15 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultInstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants.AppToolkitDiConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.mappers.toBuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter

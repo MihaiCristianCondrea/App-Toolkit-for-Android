@@ -36,11 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle

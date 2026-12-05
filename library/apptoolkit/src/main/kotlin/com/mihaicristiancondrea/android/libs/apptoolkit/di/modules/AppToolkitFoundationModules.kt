@@ -17,12 +17,12 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.corePlatformModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.telemetryModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.di.consentModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule

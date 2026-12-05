@@ -36,14 +36,14 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.StateContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.AnimatedExtendedFloatingActionButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.LoadingScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TopAppBarScaffold
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.analytics.STARTUP_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts.StartupEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.effects.pendingStartupPermissions

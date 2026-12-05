@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.NumbersSc
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel

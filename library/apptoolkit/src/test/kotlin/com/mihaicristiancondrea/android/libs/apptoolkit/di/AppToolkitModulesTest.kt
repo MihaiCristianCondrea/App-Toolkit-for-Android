@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di
 import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.config.LegalLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitFeatureModules
 import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitFoundationModules
 import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitModules

@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models
 
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList

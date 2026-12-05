@@ -23,7 +23,7 @@ import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.effects.pendingStartupPermissions
 import io.mockk.every
 import io.mockk.mockk

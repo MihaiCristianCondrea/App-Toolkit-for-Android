@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.StartupViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel

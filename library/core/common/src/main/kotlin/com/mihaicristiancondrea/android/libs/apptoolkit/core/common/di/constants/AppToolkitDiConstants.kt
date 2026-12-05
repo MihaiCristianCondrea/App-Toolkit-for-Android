@@ -15,21 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.config
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants
 
-/**
- * The host application's build identity.
- * `corePlatformModule` binds one instance from `AppToolkitHostBuildConfig`. It leaves out secrets
- * such as the GitHub token, so features can read it freely. Bind your own instance to override it.
- *
- * @property applicationId The host's application ID.
- * @property versionName The user-visible version.
- * @property versionCode The internal version number.
- * @property isDebugBuild Whether the host is a debug build.
- */
-data class BuildInfo(
-    val applicationId: String,
-    val versionName: String,
-    val versionCode: Long,
-    val isDebugBuild: Boolean,
-)
+/** Named DI qualifiers shared by the Toolkit modules and their host apps. */
+object AppToolkitDiConstants {
+    const val GITHUB_REPOSITORY = "github_repository"
+    const val GITHUB_CHANGELOG = "github_changelog"
+    const val ANDROID_APPS_METADATA_API_BASE_URL = "android_apps_metadata_api_base_url"
+
+}

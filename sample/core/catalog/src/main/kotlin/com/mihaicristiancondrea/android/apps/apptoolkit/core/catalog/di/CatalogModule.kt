@@ -23,7 +23,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.DeveloperAppsRemoteDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DefaultDeveloperAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants.AppToolkitDiConstants
 import kotlinx.serialization.json.Json
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module

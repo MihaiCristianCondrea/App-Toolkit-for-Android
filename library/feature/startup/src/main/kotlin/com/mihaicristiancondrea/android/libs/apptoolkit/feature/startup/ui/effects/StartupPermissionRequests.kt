@@ -23,7 +23,7 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import androidx.core.content.pm.PermissionInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.config.StartupPermissions
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import kotlinx.coroutines.withContext
 
 /** Filters the startup request against the installed manifest and the current platform. */
