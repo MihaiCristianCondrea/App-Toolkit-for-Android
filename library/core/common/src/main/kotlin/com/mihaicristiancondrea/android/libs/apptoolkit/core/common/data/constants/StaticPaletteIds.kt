@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants
 
+import java.util.Collections
+
 /**
  * Supported static palette identifiers.
  */
@@ -39,8 +41,11 @@ object StaticPaletteIds {
 
     /**
      * Supported static palette identifiers in display order, starting with [DEFAULT].
+     *
+     * Read-only at runtime as well as in its type, because palette normalization reads it: a cast
+     * to a mutable list cannot change which stored ids are kept.
      */
-    val withDefault: List<String> = listOf(
+    val withDefault: List<String> = Collections.unmodifiableList(listOf(
         DEFAULT,
         MONOCHROME,
         GOOGLE_BLUE,
@@ -54,5 +59,5 @@ object StaticPaletteIds {
         CHRISTMAS,
         HALLOWEEN,
         SKIN,
-    )
+    ))
 }

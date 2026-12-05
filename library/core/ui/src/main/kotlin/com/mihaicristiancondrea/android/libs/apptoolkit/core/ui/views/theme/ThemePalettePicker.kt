@@ -58,7 +58,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isChristmasSeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isHalloweenSeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.applyDynamicVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette

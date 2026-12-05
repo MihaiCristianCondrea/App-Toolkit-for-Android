@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
+import org.junit.jupiter.api.assertThrows
 
 class StaticPaletteTransformerTest {
 
@@ -36,5 +37,25 @@ class StaticPaletteTransformerTest {
             { assertEquals(StaticPaletteIds.DEFAULT, sanitizeStaticPaletteId(id = "unknown")) },
             { assertEquals(StaticPaletteIds.DEFAULT, sanitizeStaticPaletteId(id = "BLUE")) },
         )
+    }
+
+    @Test
+    fun `supported ids keep their persisted values and display order`() {
+        assertEquals(
+            listOf(
+                "default", "monochrome", "blue", "purple", "android", "green", "red", "orange",
+                "yellow", "rose", "christmas", "halloween", "skin",
+            ),
+            StaticPaletteIds.withDefault,
+        )
+    }
+
+    @Test
+    fun `supported ids cannot be changed through a mutable cast`() {
+        @Suppress("UNCHECKED_CAST")
+        val mutable = StaticPaletteIds.withDefault as MutableList<String>
+
+        assertThrows<UnsupportedOperationException> { mutable[1] = "unknown" }
+        assertEquals(StaticPaletteIds.DEFAULT, sanitizeStaticPaletteId(id = "unknown"))
     }
 }

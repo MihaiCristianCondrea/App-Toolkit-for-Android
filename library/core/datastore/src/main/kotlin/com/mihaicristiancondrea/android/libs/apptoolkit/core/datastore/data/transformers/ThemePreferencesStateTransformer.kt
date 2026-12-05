@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.transformers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
 import kotlinx.coroutines.flow.Flow
@@ -29,18 +28,13 @@ import kotlinx.coroutines.flow.map
  *
  * The first emission is the stored state, so a collector never sees placeholder defaults
  * that it could act on, such as the theme page scrolling its palette row to the selection. The
- * source supplies the decoded theme selection. [staticPaletteIdDefault] replaces a blank
- * palette id.
+ * source supplies the decoded theme selection, and an unsupported static palette id becomes the
+ * default palette.
  *
  * It follows [ThemePreferencesDataSource.storedPreferences], so with the Toolkit's data source a
  * write that changes several values, such as a palette choice, arrives as one state.
  */
-internal fun ThemePreferencesDataSource.themePreferencesState(
-    staticPaletteIdDefault: String = StaticPaletteIds.DEFAULT,
-): Flow<ThemePreferencesState> = storedPreferences.map { stored ->
-    stored.copy(
-        staticPaletteId = sanitizeStaticPaletteId(id = stored.staticPaletteId).ifBlank {
-            sanitizeStaticPaletteId(id = staticPaletteIdDefault)
-        },
-    )
-}
+internal fun ThemePreferencesDataSource.themePreferencesState(): Flow<ThemePreferencesState> =
+    storedPreferences.map { stored ->
+        stored.copy(staticPaletteId = sanitizeStaticPaletteId(id = stored.staticPaletteId))
+    }
