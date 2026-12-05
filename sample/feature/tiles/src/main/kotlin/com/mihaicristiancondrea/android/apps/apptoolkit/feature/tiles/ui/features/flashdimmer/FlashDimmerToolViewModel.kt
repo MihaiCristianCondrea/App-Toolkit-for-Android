@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.constants.FlashDimmerToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
@@ -30,12 +30,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.Te
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
 /**
- * Sets the torch strength. Any change stops Morse or SOS playback first, so the two never fight
- * over the torch, and closing the sheet turns the torch off.
+ * Sets the torch strength through [ControlTorchUseCase], which stops Morse or SOS playback first,
+ * and turns the torch off when the sheet closes.
  */
 class FlashDimmerToolViewModel(
     private val torchRepository: TorchRepository,
-    private val morseRepository: MorseRepository,
+    private val controlTorch: ControlTorchUseCase,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<FlashDimmerToolUiState, FlashDimmerToolEvent>(
     initialState = FlashDimmerToolUiState(torch = torchRepository.state.value),
@@ -67,8 +67,7 @@ class FlashDimmerToolViewModel(
     private fun setLevel(level: Int) {
         controlJob = controlJob.restart {
             launchReport(action = FlashDimmerToolOperationNames.SET_LEVEL) {
-                morseRepository.stop()
-                torchRepository.setLevel(level)
+                controlTorch.setLevel(level)
                 usage.markUsed()
             }
         }
@@ -77,8 +76,7 @@ class FlashDimmerToolViewModel(
     private fun applyPreset(preset: TorchPreset) {
         controlJob = controlJob.restart {
             launchReport(action = FlashDimmerToolOperationNames.APPLY_PRESET) {
-                morseRepository.stop()
-                torchRepository.applyPreset(preset)
+                controlTorch.applyPreset(preset)
                 usage.markUsed()
             }
         }
@@ -88,8 +86,7 @@ class FlashDimmerToolViewModel(
         controlJob?.cancel()
         usage.endSession()
         controlJob = launchReport(action = FlashDimmerToolOperationNames.TURN_OFF) {
-            morseRepository.stop()
-            torchRepository.turnOff()
+            controlTorch.turnOff()
         }
     }
 }

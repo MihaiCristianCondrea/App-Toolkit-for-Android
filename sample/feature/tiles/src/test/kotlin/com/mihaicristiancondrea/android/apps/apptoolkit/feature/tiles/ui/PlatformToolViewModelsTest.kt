@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
@@ -125,7 +126,7 @@ class PlatformToolViewModelsTest {
         )
         val viewModel = FlashDimmerToolViewModel(
             torchRepository = torch,
-            morseRepository = morse,
+            controlTorch = ControlTorchUseCase(torch = torch, morse = morse),
             telemetryRepository = telemetryRepository,
         )
         runBlocking { morse.start("SOS") }

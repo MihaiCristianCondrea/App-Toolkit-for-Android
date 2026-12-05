@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services
 
 import android.service.quicksettings.Tile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
 import org.koin.core.component.inject
@@ -36,7 +36,7 @@ import org.koin.core.component.KoinComponent
 class FlashDimmerTileService : TrackedTileService(), KoinComponent {
 
     private val torchRepository: TorchRepository by inject()
-    private val morseRepository: MorseRepository by inject()
+    private val controlTorch: ControlTorchUseCase by inject()
 
     override fun onStartListening() {
         super.onStartListening()
@@ -46,8 +46,7 @@ class FlashDimmerTileService : TrackedTileService(), KoinComponent {
     override fun onClick() {
         super.onClick()
         launchTileAction("cycleTorchPreset") {
-            morseRepository.stop()
-            torchRepository.cyclePreset()
+            controlTorch.cyclePreset()
             renderTorchState(torchRepository.state.value)
         }
     }

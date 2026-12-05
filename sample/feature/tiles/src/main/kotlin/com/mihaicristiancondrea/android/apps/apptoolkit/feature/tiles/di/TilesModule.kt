@@ -37,6 +37,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
@@ -119,6 +120,7 @@ val tilesModule: Module = module {
         )
     }
     single { SplitBillUseCase() }
+    factory { ControlTorchUseCase(torch = get(), morse = get()) }
     viewModel { ProtractorToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
     viewModel { BillSplitterToolViewModel(splitBill = get(), telemetryRepository = get(), savedStateHandle = get()) }
     viewModel { RandomNumberToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
@@ -150,7 +152,7 @@ val tilesModule: Module = module {
     viewModel {
         FlashDimmerToolViewModel(
             torchRepository = get(),
-            morseRepository = get(),
+            controlTorch = get(),
             telemetryRepository = get(),
         )
     }
