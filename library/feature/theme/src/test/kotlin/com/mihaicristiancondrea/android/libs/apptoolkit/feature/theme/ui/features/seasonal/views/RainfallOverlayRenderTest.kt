@@ -194,6 +194,9 @@ class RainfallOverlayRenderTest {
         assertTrue(darkestLuminance() < darkestForDarkSurface)
     }
 
+    // API 28 has no RuntimeShader, so the public modifier draws the Canvas fallback, which
+    // is the only path that colors by surface. On API 33+ the AGSL shader refracts the content.
+    @Config(sdk = [28])
     @Test
     fun `the rainfall modifier draws darker drops when the surface turns light`() {
         val darkSurface = mutableStateOf(true)
