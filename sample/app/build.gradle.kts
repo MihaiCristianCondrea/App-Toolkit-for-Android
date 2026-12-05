@@ -204,6 +204,24 @@ android {
     }
 }
 
+// SampleManifestContractTest reads these files, so a change to them must rerun the test task.
+tasks.withType<Test>().configureEach {
+    inputs.files(
+        rootProject.fileTree(rootProject.layout.projectDirectory) {
+            include("library/**/src/main/res/values*/**/*.xml")
+            include("sample/**/src/main/AndroidManifest.xml")
+            include("sample/**/src/main/res/values*/**/*.xml")
+            include("sample/app/build.gradle.kts")
+            include("sample/app/src/main/res/xml/**/*.xml")
+            include("sample/app/src/main/kotlin/**/MainActivity.kt")
+            include("sample/app/src/main/kotlin/**/AppGraph.kt")
+            exclude("**/build/**")
+        }
+    )
+        .withPropertyName("sampleManifestContracts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
     baselineProfile(project(":sample:baselineprofile"))
     testImplementation(project(":library:core:testing"))
@@ -217,7 +235,6 @@ dependencies {
     implementation(project(":sample:feature:settings"))
     implementation(project(":sample:feature:startup"))
     implementation(project(":sample:feature:display"))
-    implementation(project(":sample:feature:about"))
     implementation(project(":sample:feature:tiles"))
     implementation(project(":sample:widget"))
     // The Toolkit's convenience boundary: it exports every library module the app uses.

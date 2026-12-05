@@ -26,14 +26,19 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
   actions there.
 - Host main screen and host route keys, owned by `:sample`.
 - Host identity strings, supplied as overridable defaults by `:library:core:common`.
-- The device report itself, supplied by the host through `AboutDeviceInfoDataSource`.
+- A custom device report. The host may supply one through `AboutDeviceInfoDataSource`.
 - The consent, review and update hosts. Each integration module builds its own from the activity
   (`ConsentHost`, `ReviewHost`, `InAppUpdateHost`).
 
 ## Host requirements
 
-Bind an `AboutDeviceInfoDataSource` that supplies a formatted report suitable for display and
-copying. Its `deviceInfo` property is read on the main thread. A blank report is omitted.
+None are required. `aboutModule` binds `DefaultAboutDeviceInfoDataSource`, which reports the
+manufacturer, model, Android version, API level, supported ABIs, and build type. The build type
+comes from `BuildInfoRepository`, so it describes the host app.
+
+To change the report, bind your own `AboutDeviceInfoDataSource` in a module loaded after the Toolkit
+modules. Koin lets the later binding replace the default. The report should be suitable for display
+and copying. Its `deviceInfo` property is read on the main thread. A blank report is omitted.
 
 ## Depends on
 
@@ -48,7 +53,6 @@ copying. Its `deviceInfo` property is read on the main thread. A blank report is
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `aboutScreen()` from
   `toolkitScreens()`.
 - `:sample:app`, which registers `aboutScreen { AboutScreen() }` before the Toolkit adds its pages.
-- `:sample:feature:about`, which provides the formatted device report.
 
 ## Flow chart
 
@@ -126,11 +130,11 @@ Verify on a physical device, where the preview appears on every tap, or switch o
 
 - `AboutDeviceInfoDataSource`, `AboutRepository`, `AboutInfo`, `AboutItem`, `AboutItemAction`,
   `AboutItemKey`, `AboutEvent`, `AboutUiState`, `AboutViewModel`, `DefaultAboutRepository`,
-  `AboutScreen`, `aboutScreen()`, and `aboutModule`.
+  `AboutScreen`, `aboutScreen()`, `DefaultAboutDeviceInfoDataSource`, and `aboutModule`.
 
 ## Internal implementations
 
-- Device/build-info mapping, About item assembly with grouped card position calculation
+- The device report formatter (`data/formatters`), device/build-info mapping, About item assembly with grouped card position calculation
   (`ui/mappers`), and clipboard behavior. The GMS integration owns package inspection.
 
 ## Current risks
@@ -150,4 +154,6 @@ through `onEvent(event = AboutEvent.Load)`, preserving the event breadcrumb.
 
 The host device contract is now `data.local.AboutDeviceInfoDataSource`, replacing
 `ui.providers.AboutSettingsProvider`. Hosts update their implementation and Koin binding directly.
-The sample's `AppAboutDeviceInfoDataSource` lives in its own `data/local` package.
+The Toolkit now ships `DefaultAboutDeviceInfoDataSource` as the default binding. The sample's
+`AppAboutDeviceInfoDataSource` and its `:sample:feature:about` module are removed, so hosts that
+copied that class can delete it unless they want a custom report.

@@ -15,23 +15,24 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.about.data.local
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local
 
 import android.content.Context
 import android.os.Build
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.about.data.formatters.formatAboutDeviceReport
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.formatters.formatAboutDeviceReport
 
 /**
- * Supplies sample build and device metadata for the reusable About screen.
+ * Default [AboutDeviceInfoDataSource] that reports the manufacturer, model, Android version, API
+ * level, supported ABIs and build type of the running device.
  *
- * Build type comes from [hostBuildConfig], not this library module's `BuildConfig`, so the label
- * describes the final application variant.
+ * The build type comes from [buildInfoRepository], which describes the host application and not
+ * this library module. A host that wants a different report binds its own
+ * [AboutDeviceInfoDataSource] after the Toolkit modules, and that binding replaces this one.
  */
-class AppAboutDeviceInfoDataSource(
-    val context: Context,
-    private val hostBuildConfig: AppToolkitHostBuildConfig,
+class DefaultAboutDeviceInfoDataSource(
+    private val context: Context,
+    private val buildInfoRepository: BuildInfoRepository,
 ) : AboutDeviceInfoDataSource {
     override val deviceInfo: String
         get() = formatAboutDeviceReport(
@@ -41,6 +42,6 @@ class AppAboutDeviceInfoDataSource(
             androidVersion = Build.VERSION.RELEASE,
             apiLevel = Build.VERSION.SDK_INT,
             supportedAbis = Build.SUPPORTED_ABIS,
-            isDebugBuild = hostBuildConfig.isDebugBuild,
+            isDebugBuild = buildInfoRepository.isDebugBuild,
         )
 }

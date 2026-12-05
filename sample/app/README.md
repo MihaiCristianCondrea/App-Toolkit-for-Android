@@ -22,9 +22,9 @@ libraries with the host's own feature modules.
   the Toolkit's pages from `toolkitGraph { }`. `startKeyFor` maps the stored start page to its tab.
 - The drawer header's `app_logo`.
 - The sample onboarding provider, owned by
-  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Startup, settings, display, and
-  About metadata providers live in their corresponding sample features. This module passes their
-  bindings to `appToolkitHostModules`, after the Toolkit's own modules.
+  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Startup, settings, and display
+  providers live in their corresponding sample features. About uses the Toolkit's default device
+  report. This module passes the feature bindings to `appToolkitHostModules`, after the Toolkit's own modules.
 - Application identity resources: launcher mipmaps and host-specific `xml/` configuration
   (shortcuts and widget provider info), including the shortcut target package generated from the
   released application ID.

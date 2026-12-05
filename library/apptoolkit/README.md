@@ -74,7 +74,8 @@ flowchart TD
 
 - This module is a composition boundary, not an implementation layer: constructors, SDK behavior,
   and Koin bindings remain owned by their source modules; this module only assembles their public
-  DI modules.
+  DI modules. The Ktor `HttpClient` is the one binding written here, because
+  `:library:core:network` has no Koin dependency.
 - The all-in-one `appToolkitModules` entry point includes every toolkit-owned binding. A host still
   supplies the documented settings/startup provider contracts; granular factories remain public
   for hosts intentionally building a partial graph.
@@ -240,16 +241,9 @@ The activity declares its own AppCompat window theme so a host can use a differe
 
 `RepositoryConventionsTest` runs here rather than in any single feature module, because this is the
 only module that depends on every library module. It scans active production sources in `library`
-and `sample` and fails when a repository breaks the project-wide convention:
-
-- repository contracts and concrete repositories live in `data/repositories`,
-- concrete implementations do not use the ambiguous `Impl` suffix,
-
-It also checks production package/directory alignment and prevents sample storage and Issue Reporter data sources from importing core UI helpers.
-
-The repository-placement check excludes `:library:core:testing`, whose shared test fixtures live
-in `src/main` for consumption through `testImplementation`. Package alignment and repository naming
-checks still cover those fixtures.
+and `sample` and fails when a concrete repository uses the ambiguous `Impl` suffix. It also checks
+production package/directory alignment and prevents Issue Reporter data sources from importing core
+UI helpers. Where a repository lives (`data/repositories`) is checked by `checkModuleBoundaries`.
 
 It replaces a hand-written list of interface/implementation pairs checked with `isAssignableFrom`,
 which the compiler already guaranteed and which had fallen six repositories behind.
@@ -293,7 +287,8 @@ constructor parameters listed as externally supplied rather than the check being
 `appToolkitModules(hostBuildConfig, startupProviderFactory)` returns every module the toolkit owns,
 `:library:integration:billing` and `:library:integration:firebase` included. A host does not track
 which Gradle module owns those bindings, but it must add implementations of the host provider
-contracts used by the settings/about surfaces. The sample wraps both steps in
+contracts used by the settings surfaces. About needs none, because `aboutModule` binds a default
+`AboutDeviceInfoDataSource` that a host can replace. The sample wraps both steps in
 `appToolkitHostModules`.
 
 Before 3.0.0-pre2 a host assembled the graph from three module-list factories plus the loose

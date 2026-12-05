@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.di
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.di.catalogModule
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.di.appsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.display.di.displayModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.di.onboardingModule
@@ -47,5 +46,5 @@ internal fun sampleToolkitModules(hostBuildConfig: AppToolkitHostBuildConfig): L
     appToolkitHostModules(
         hostBuildConfig = hostBuildConfig,
         startupProviderFactory = ::AppStartupProvider,
-        hostProviderModules = listOf(settingsModule, displayModule, aboutModule(hostBuildConfig)),
+        hostProviderModules = listOf(settingsModule, displayModule),
     )
