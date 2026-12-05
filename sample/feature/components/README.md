@@ -10,7 +10,7 @@ The components showcase, a debug-only page for checking the Toolkit's components
   `ComponentsScreen` (navigation key) belongs to app/navigation.
 - Localized strings for the component showcase.
 - The article app bar demo: `ArticleBarShowcase` opens `ArticleDemoScreen`, a made-up article
-  (`ArticleDemoScreen`) that declares `ScaffoldArticleTopBar`, without a brand or with
+  in `ui/features/article/`, a parent-owned destination. It declares `ScaffoldArticleTopBar`, without a brand or with
   `components_article_brand`, a multicoloured vector mark drawn for this sample.
 - The `GeneralTextField` gallery: one card per variant, including the error state and the Markdown
   editor. The text typed into it is the showcase's own scratch state and stays inside the section.

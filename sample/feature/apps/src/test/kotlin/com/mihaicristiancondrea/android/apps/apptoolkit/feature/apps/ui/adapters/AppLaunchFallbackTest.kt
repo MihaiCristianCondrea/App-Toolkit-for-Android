@@ -22,7 +22,6 @@ import android.content.Intent
 import android.content.IntentSender
 import android.provider.Settings
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
@@ -42,7 +41,7 @@ import org.robolectric.annotation.Config
 class AppLaunchFallbackTest {
     private val context = mockk<Context>(relaxed = true)
     private val installedApps = mockk<InstalledAppsRepository>()
-    private val launcher = AndroidAppActionLauncher(context, mockk<ClipboardRepository>(), installedApps)
+    private val launcher = AppActionLauncher(context = context, installedApps = installedApps)
 
     @Test
     fun unavailableLaunchersFallBackToAppSettings() = runTest {

@@ -17,29 +17,137 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters
 
+import android.content.Context
+import android.content.Intent
 import android.provider.Settings
 import androidx.compose.runtime.Stable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
+import androidx.core.net.toUri
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.AppActionLauncherConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.asExternalActivityIntent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.toPackageUri
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.validators.isProbablyValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppLaunchResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openInstalledApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openPlayStoreForApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.startActivitySafely
 
 /**
- * Launches Android and external app surfaces for a selected catalog app.
+ * Bridges a selected catalog app to public Android Settings pages, the Play Store, the share sheet
+ * and the installed app's launcher.
  *
- * The launcher intentionally opens public Android Settings pages instead of trying to mutate
- * settings directly. That keeps the app detail sheet reliable across Android releases and OEM
- * skins while still giving users fast access to notifications, permissions, storage, battery,
- * sharing, and store pages.
+ * It opens public Settings pages instead of mutating settings, so the app detail sheet stays
+ * reliable across Android releases and OEM skins. Every action returns `false` for an implausible
+ * package name and never throws for an activity that cannot be started.
  */
 @Stable
-interface AppActionLauncher {
-    suspend fun openApp(packageName: String): Boolean
-    fun openAppInfo(packageName: String): Boolean
-    fun openNotifications(packageName: String): Boolean
-    fun openPermissions(packageName: String): Boolean
-    fun openStorage(packageName: String): Boolean
-    fun openBattery(packageName: String): Boolean
-    fun openPlayStore(packageName: String): Boolean
-    fun shareApp(packageName: String, appName: String): Boolean
-    fun copyPackageName(packageName: String): Boolean
-    fun openUrl(url: String): Boolean
+class AppActionLauncher(
+    private val context: Context,
+    private val installedApps: InstalledAppsRepository,
+) {
 
+    /** Launches the installed app, falling back to its App info page. */
+    suspend fun openApp(packageName: String): Boolean {
+        if (!packageName.isProbablyValidPackageName()) return false
+
+        val result = context.openInstalledApp(installedApps = installedApps, packageName = packageName)
+        return result is AppLaunchResult.Launched || openAppInfo(packageName)
+    }
+
+    fun openAppInfo(packageName: String): Boolean {
+        if (!packageName.isProbablyValidPackageName()) return false
+
+        return startFirstAvailable(
+            Intent(
+                Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                packageName.toPackageUri(),
+            ),
+            Intent(Settings.ACTION_APPLICATION_SETTINGS),
+            Intent(Settings.ACTION_MANAGE_APPLICATIONS_SETTINGS),
+            Intent(Settings.ACTION_SETTINGS),
+        )
+    }
+
+    fun openNotifications(packageName: String): Boolean {
+        if (!packageName.isProbablyValidPackageName()) return false
+
+        val notificationIntent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
+            putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
+
+            // OEM/old Settings compatibility. Harmless if ignored.
+            putExtra(AppActionLauncherConstants.LEGACY_EXTRA_APP_PACKAGE, packageName)
+            putExtra(AppActionLauncherConstants.LEGACY_PROVIDER_EXTRA_APP_PACKAGE, packageName)
+        }
+
+        return startFirstAvailable(notificationIntent, appInfoIntent(packageName))
+    }
+
+    /**
+     * Opens app info because the permission subpage has no stable public intent across OEMs.
+     */
+    fun openPermissions(packageName: String): Boolean = openAppInfo(packageName)
+
+    /**
+     * Opens app info because the per-app storage subpage has no stable public intent.
+     * Storage-volume access targets a different screen.
+     */
+    fun openStorage(packageName: String): Boolean = openAppInfo(packageName)
+
+    /**
+     * Opens app info because the per-app battery subpage has no stable public intent.
+     * Battery-saver and optimization actions target broader settings.
+     */
+    fun openBattery(packageName: String): Boolean = openAppInfo(packageName)
+
+    /** Opens the Play Store app on the listing first, then the Toolkit's market and web fallbacks. */
+    fun openPlayStore(packageName: String): Boolean {
+        if (!packageName.isProbablyValidPackageName()) return false
+
+        val playStoreListing = Intent(
+            Intent.ACTION_VIEW,
+            "${AppLinks.MARKET_APP_PAGE}$packageName".toUri(),
+        ).apply {
+            setPackage(AppActionLauncherConstants.PLAY_STORE_PACKAGE_NAME)
+        }
+
+        return startFirstAvailable(playStoreListing) || context.openPlayStoreForApp(packageName)
+    }
+
+    /** Shares the listing with this feature's own subject and text, which the Toolkit's share lacks. */
+    fun shareApp(packageName: String, appName: String): Boolean {
+        if (!packageName.isProbablyValidPackageName()) return false
+
+        val playStoreUrl = "${AppLinks.PLAY_STORE_APP}$packageName"
+
+        val sendIntent = Intent(Intent.ACTION_SEND).apply {
+            type = "text/plain"
+            putExtra(Intent.EXTRA_SUBJECT, appName)
+            putExtra(
+                Intent.EXTRA_TEXT,
+                context.getString(R.string.app_details_share_text, appName, playStoreUrl),
+            )
+        }
+
+        val chooser = Intent.createChooser(
+            sendIntent,
+            context.getString(R.string.app_details_share_title),
+        )
+
+        return startFirstAvailable(chooser)
+    }
+
+    private fun appInfoIntent(packageName: String): Intent {
+        return Intent(
+            Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+            packageName.toPackageUri(),
+        )
+    }
+
+    private fun startFirstAvailable(vararg intents: Intent): Boolean {
+        return intents.any { intent ->
+            context.startActivitySafely(intent = intent.asExternalActivityIntent())
+        }
+    }
 }

@@ -61,6 +61,8 @@ internal fun AppDetailsQuickActions(
     isFavorite: Boolean,
     isAppInstalled: Boolean?,
     actionLauncher: AppActionLauncher,
+    onPlayStoreClick: () -> Unit,
+    onCopyPackageClick: () -> Unit,
     onFavoriteClick: () -> Unit,
 ) {
     val notificationsLabel: String = stringResource(id = R.string.app_details_notifications)
@@ -76,6 +78,8 @@ internal fun AppDetailsQuickActions(
         isFavorite,
         isAppInstalled,
         actionLauncher,
+        onPlayStoreClick,
+        onCopyPackageClick,
         onFavoriteClick,
         notificationsLabel,
         permissionsLabel,
@@ -124,13 +128,14 @@ internal fun AppDetailsQuickActions(
                 title = playStoreLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.PlayArrow),
             ) {
+                onPlayStoreClick()
                 actionLauncher.openPlayStore(appInfo.packageName)
             }.takeIf { installed },
             GroupedGridItem(
                 title = copyPackageLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.ContentCopy),
             ) {
-                actionLauncher.copyPackageName(appInfo.packageName)
+                onCopyPackageClick()
             },
         ).toImmutableList()
     }

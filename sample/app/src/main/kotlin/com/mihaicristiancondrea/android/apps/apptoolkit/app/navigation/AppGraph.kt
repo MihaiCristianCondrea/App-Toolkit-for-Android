@@ -28,8 +28,8 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R as ComponentsR
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ArticleDemoScreen as ArticleDemoScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.features.article.ArticleDemoScreen as ArticleDemoScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen

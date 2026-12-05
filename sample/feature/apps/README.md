@@ -7,8 +7,14 @@ details, favorites and install state.
 
 ## Owns
 
-- App interaction event names, parameters, schemas and builders in `ui/analytics`, and the reporting
-  launcher in `ui/utils`.
+- App interaction event names, parameters, schemas and builders in `ui/analytics`. `MoreAppsSection`
+  reports the details sheet's Open, Play Store and copy actions through the sheet's callbacks, as it
+  reports the list surfaces' interactions; the sheet itself reports nothing.
+- `ui/adapters/AppActionLauncher`, the bridge to Settings, Play Store, share and installed-app
+  launching. It reuses the Toolkit's `openInstalledApp`, `openPlayStoreForApp` and
+  `startActivitySafely`, and keeps the Play-pinned market intent, the feature's share text and the
+  per-package Settings pages the Toolkit lacks. The package-name copy and its "copied" toast live in
+  `ui/extensions/PackageNameClipboardExtensions.kt`, outside the launcher.
 - App-card launching through the Toolkit's `InstalledAppsRepository` and
   `Context.openInstalledApp`; the sample keeps its Play Store fallback when a package is absent or
   cannot be launched.

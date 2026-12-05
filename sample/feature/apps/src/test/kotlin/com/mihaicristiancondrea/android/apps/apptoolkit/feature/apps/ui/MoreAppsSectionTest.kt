@@ -71,6 +71,9 @@ class MoreAppsSectionTest {
                     onDetailsClosed = {},
                     onFavoriteToggle = {},
                     detailsActionLauncher = mockk<AppActionLauncher>(relaxed = true),
+                    onDetailsOpenApp = {},
+                    onDetailsPlayStore = {},
+                    onDetailsCopyPackage = {},
                 )
             }
             }

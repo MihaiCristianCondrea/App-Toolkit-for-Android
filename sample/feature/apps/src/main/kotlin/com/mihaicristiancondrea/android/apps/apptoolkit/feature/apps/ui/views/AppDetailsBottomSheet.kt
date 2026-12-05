@@ -101,6 +101,9 @@ fun AppDetailsBottomSheet(
     isAppInstalled: Boolean?,
     installedVersionInfo: AppVersionMetadata?,
     actionLauncher: AppActionLauncher,
+    onOpenAppClick: () -> Unit,
+    onPlayStoreClick: () -> Unit,
+    onCopyPackageClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     onRetryDetails: () -> Unit,
     modifier: Modifier = Modifier,
@@ -120,6 +123,8 @@ fun AppDetailsBottomSheet(
             appInfo = appInfo,
             isAppInstalled = isAppInstalled,
             actionLauncher = actionLauncher,
+            onOpenAppClick = onOpenAppClick,
+            onPlayStoreClick = onPlayStoreClick,
         )
         LargeVerticalSpacer()
         AppMetadataChips(
@@ -134,6 +139,8 @@ fun AppDetailsBottomSheet(
             isFavorite = isFavorite,
             isAppInstalled = isAppInstalled,
             actionLauncher = actionLauncher,
+            onPlayStoreClick = onPlayStoreClick,
+            onCopyPackageClick = onCopyPackageClick,
             onFavoriteClick = onFavoriteClick,
         )
 
@@ -254,6 +261,8 @@ private fun AppDetailsActions(
     appInfo: AppSummary,
     isAppInstalled: Boolean?,
     actionLauncher: AppActionLauncher,
+    onOpenAppClick: () -> Unit,
+    onPlayStoreClick: () -> Unit,
 ) {
     val scope = rememberCoroutineScope()
     Row(
@@ -273,7 +282,10 @@ private fun AppDetailsActions(
                     modifier = Modifier.weight(1f),
                 )
                 GeneralButton(
-                    onClick = { scope.launch { actionLauncher.openApp(appInfo.packageName) } },
+                    onClick = {
+                        onOpenAppClick()
+                        scope.launch { actionLauncher.openApp(appInfo.packageName) }
+                    },
                     icon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.OpenInNew),
                     label = stringResource(id = R.string.app_details_open_app),
                     modifier = Modifier.weight(1f),
@@ -292,7 +304,10 @@ private fun AppDetailsActions(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
-                        ) { actionLauncher.openPlayStore(appInfo.packageName) },
+                        ) {
+                            onPlayStoreClick()
+                            actionLauncher.openPlayStore(appInfo.packageName)
+                        },
                 )
             }
 

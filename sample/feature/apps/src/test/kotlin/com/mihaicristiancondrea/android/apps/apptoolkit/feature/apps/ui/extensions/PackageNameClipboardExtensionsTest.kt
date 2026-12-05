@@ -15,13 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions
 
 import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -35,10 +34,9 @@ import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 
-class AndroidAppActionLauncherTest {
+class PackageNameClipboardExtensionsTest {
 
     private val context = mockk<Context>()
-    private val installedApps = mockk<InstalledAppsRepository>()
     private val toast = mockk<Toast>(relaxed = true)
 
     @BeforeEach
@@ -57,9 +55,8 @@ class AndroidAppActionLauncherTest {
     @Test
     fun `a successful copy uses only the system confirmation when available`() {
         val clipboard = FakeClipboardRepository(confirmsCopies = true)
-        val launcher = AndroidAppActionLauncher(context = context, clipboardRepository = clipboard, installedApps = installedApps)
 
-        assertTrue(launcher.copyPackageName("com.example.app"))
+        assertTrue(context.copyPackageName(clipboardRepository = clipboard, packageName = "com.example.app"))
 
         assertEquals(listOf("Package name" to "com.example.app"), clipboard.entries)
         verify(exactly = 0) { Toast.makeText(context, any<CharSequence>(), any()) }
@@ -69,9 +66,8 @@ class AndroidAppActionLauncherTest {
     @Test
     fun `a successful copy shows one toast when the system does not confirm it`() {
         val clipboard = FakeClipboardRepository(confirmsCopies = false)
-        val launcher = AndroidAppActionLauncher(context = context, clipboardRepository = clipboard, installedApps = installedApps)
 
-        assertTrue(launcher.copyPackageName("com.example.app"))
+        assertTrue(context.copyPackageName(clipboardRepository = clipboard, packageName = "com.example.app"))
 
         assertEquals(listOf("Package name" to "com.example.app"), clipboard.entries)
         verify(exactly = 1) { Toast.makeText(context, "Package name copied", Toast.LENGTH_SHORT) }
@@ -81,9 +77,8 @@ class AndroidAppActionLauncherTest {
     @Test
     fun `an invalid package is not copied or confirmed`() {
         val clipboard = FakeClipboardRepository(confirmsCopies = false)
-        val launcher = AndroidAppActionLauncher(context = context, clipboardRepository = clipboard, installedApps = installedApps)
 
-        assertFalse(launcher.copyPackageName(""))
+        assertFalse(context.copyPackageName(clipboardRepository = clipboard, packageName = ""))
 
         assertTrue(clipboard.entries.isEmpty())
         verify(exactly = 0) { Toast.makeText(context, any<CharSequence>(), any()) }
@@ -95,9 +90,8 @@ class AndroidAppActionLauncherTest {
             confirmsCopies = false,
             failure = IllegalStateException("Clipboard rejected the write"),
         )
-        val launcher = AndroidAppActionLauncher(context = context, clipboardRepository = clipboard, installedApps = installedApps)
 
-        assertFailsWith<IllegalStateException> { launcher.copyPackageName("com.example.app") }
+        assertFailsWith<IllegalStateException> { context.copyPackageName(clipboardRepository = clipboard, packageName = "com.example.app") }
 
         assertTrue(clipboard.entries.isEmpty())
         verify(exactly = 0) { Toast.makeText(context, any<CharSequence>(), any()) }

@@ -46,11 +46,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.copyPackageName
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AnalyticsAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AndroidAppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
@@ -114,18 +113,7 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
     val clipboard: ClipboardRepository = koinInject()
     // Opens an installed app, and falls back to its store page when it cannot be launched.
     val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
-    val appActionLauncher = remember(context, clipboard, installedApps) { AndroidAppActionLauncher(context, clipboard, installedApps) }
-    val selectedApp = state.selectedApp
-    val detailsActionLauncher: AppActionLauncher = remember(appActionLauncher, telemetry, selectedApp) {
-        selectedApp?.let { app ->
-            AnalyticsAppActionLauncher(
-                delegate = appActionLauncher,
-                telemetryRepository = telemetry,
-                appInfo = app,
-                source = APP_DETAILS_INTERACTION_SOURCE,
-            )
-        } ?: appActionLauncher
-    }
+    val detailsActionLauncher = remember(context, installedApps) { AppActionLauncher(context = context, installedApps = installedApps) }
 
     MessageToastHost(messages = messages, onShown = viewModel::messageShown, errorDuration = Toast.LENGTH_SHORT)
 
@@ -152,6 +140,13 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             viewModel.onEvent(MoreAppsEvent.FavoriteToggled(app.packageName))
         },
         detailsActionLauncher = detailsActionLauncher,
+        onDetailsOpenApp = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
+        },
+        onDetailsPlayStore = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInPlayStore)
+        },
+        onDetailsCopyPackage = { app -> context.copyPackageName(clipboardRepository = clipboard, packageName = app.packageName) },
         onCardsVisibilityChanged = { cardsVisible = it },
         modifier = modifier,
         contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
@@ -174,6 +169,9 @@ internal fun MoreAppsSectionContent(
     onDetailsClosed: (AppSummary) -> Unit,
     onFavoriteToggle: (AppSummary) -> Unit,
     detailsActionLauncher: AppActionLauncher,
+    onDetailsOpenApp: (AppSummary) -> Unit,
+    onDetailsPlayStore: (AppSummary) -> Unit,
+    onDetailsCopyPackage: (AppSummary) -> Unit,
     modifier: Modifier = Modifier,
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
@@ -228,6 +226,9 @@ internal fun MoreAppsSectionContent(
                 isAppInstalled = state.selectedAppInstallInfo?.isInstalled,
                 installedVersionInfo = state.selectedAppInstallInfo?.versionInfo,
                 actionLauncher = detailsActionLauncher,
+                onOpenAppClick = { onDetailsOpenApp(app) },
+                onPlayStoreClick = { onDetailsPlayStore(app) },
+                onCopyPackageClick = { onDetailsCopyPackage(app) },
                 onFavoriteClick = { onFavoriteToggle(app) },
                 onRetryDetails = { onEvent(MoreAppsEvent.RetryAppDetails) },
             )
