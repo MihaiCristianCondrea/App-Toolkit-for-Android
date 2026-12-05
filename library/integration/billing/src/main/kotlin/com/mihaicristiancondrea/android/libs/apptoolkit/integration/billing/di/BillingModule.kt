@@ -39,5 +39,5 @@ val billingModule: Module
                 diagnostics = get(),
                 externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
             )
-        } bind BillingRepository::class onClose { repository -> repository?.close() }
+        } onClose { repository -> repository?.close() } bind BillingRepository::class
     }
