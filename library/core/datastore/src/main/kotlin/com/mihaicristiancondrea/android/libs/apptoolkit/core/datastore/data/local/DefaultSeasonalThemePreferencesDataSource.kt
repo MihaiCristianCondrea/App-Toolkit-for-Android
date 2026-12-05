@@ -25,6 +25,7 @@ import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemePreferences
@@ -93,11 +94,12 @@ class DefaultSeasonalThemePreferencesDataSource(
     }
 
     override suspend fun saveHolidayThemeSnapshot(snapshot: HolidayThemeSnapshot?) {
-        dataStore.edit { it.writeHolidaySnapshot(snapshot) }
+        dataStore.edit { preferences -> preferences.writeHolidaySnapshot(snapshot, preferences.storedThemeModes()) }
     }
 
     override suspend fun updateHolidayTheme(transform: (HolidayThemePreferences) -> HolidayThemePreferences) {
         dataStore.edit { preferences ->
+            val storedModes = preferences.storedThemeModes()
             val current = HolidayThemePreferences(
                 paletteId = sanitizeStaticPaletteId(id = preferences[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT),
                 dynamicColors = preferences[ThemePreferenceKeys.dynamicColors] != false,
@@ -112,9 +114,9 @@ class DefaultSeasonalThemePreferencesDataSource(
                 preferences[ThemePreferenceKeys.dynamicColors] = next.dynamicColors
             }
             if (next.themeMode != current.themeMode) {
-                preferences[ThemePreferenceKeys.themeMode] = next.themeMode.toPreferenceValue()
+                preferences[ThemePreferenceKeys.themeMode] = next.themeMode.toStoredValue(storedModes)
             }
-            if (next.snapshot != current.snapshot) preferences.writeHolidaySnapshot(next.snapshot)
+            if (next.snapshot != current.snapshot) preferences.writeHolidaySnapshot(next.snapshot, storedModes)
         }
     }
 
@@ -130,7 +132,24 @@ class DefaultSeasonalThemePreferencesDataSource(
         )
     }
 
-    private fun MutablePreferences.writeHolidaySnapshot(snapshot: HolidayThemeSnapshot?) {
+    /** The theme mode values as stored, before decoding, in the order [toStoredValue] prefers them. */
+    private fun Preferences.storedThemeModes(): List<String> = listOfNotNull(
+        this[SeasonalPreferenceKeys.previousThemeMode],
+        this[ThemePreferenceKeys.themeMode],
+    )
+
+    /**
+     * Encodes this mode, keeping a stored value that already decodes to it. A value this version
+     * does not recognize, such as one written by a newer version, decodes to
+     * [ThemeMode.FOLLOW_SYSTEM]; a holiday must put it back as it was rather than rewrite it.
+     */
+    private fun ThemeMode.toStoredValue(storedModes: List<String>): String =
+        storedModes.firstOrNull { stored -> stored.toThemeMode() == this } ?: toPreferenceValue()
+
+    private fun MutablePreferences.writeHolidaySnapshot(
+        snapshot: HolidayThemeSnapshot?,
+        storedModes: List<String>,
+    ) {
         if (snapshot == null) {
             remove(SeasonalPreferenceKeys.holidaySeason)
             remove(SeasonalPreferenceKeys.previousPaletteId)
@@ -142,7 +161,7 @@ class DefaultSeasonalThemePreferencesDataSource(
             this[SeasonalPreferenceKeys.previousDynamicColors] = snapshot.previousDynamicColors
             val previousThemeMode = snapshot.previousThemeMode
             if (previousThemeMode != null) {
-                this[SeasonalPreferenceKeys.previousThemeMode] = previousThemeMode.toPreferenceValue()
+                this[SeasonalPreferenceKeys.previousThemeMode] = previousThemeMode.toStoredValue(storedModes)
             } else {
                 remove(SeasonalPreferenceKeys.previousThemeMode)
             }
