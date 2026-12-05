@@ -15,15 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.providers
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models
 
-import android.content.Context
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPage
+import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 
-/**
- * The host's onboarding pages. Finishing onboarding enters the shell; the host has nothing to do.
- */
-interface OnboardingProvider {
-    fun getOnboardingPages(context: Context): List<OnboardingPage>
-}
-
+/** The custom page renderers a host binds in Koin, one per [OnboardingPage.Custom] key it lists. */
+@Immutable
+data class OnboardingPageContents(val contents: List<OnboardingPageContent>)

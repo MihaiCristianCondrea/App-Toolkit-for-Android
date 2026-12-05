@@ -15,13 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories
 
-/** Stable page identifiers for the sample app's onboarding flow. */
-object OnboardingKeys {
-    const val WELCOME: String = "welcome"
-    const val THEME_OPTIONS: String = "theme_options"
-    const val QUICK_SETTINGS: String = "quick_settings"
-    const val CRASHLYTICS_OPTIONS: String = "crashlytics_options"
-    const val ONBOARDING_COMPLETE: String = "onboarding_complete"
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+
+/** Returns the pages of [OnboardingPagesDataSource] unchanged. */
+class DefaultOnboardingPagesRepository(
+    private val dataSource: OnboardingPagesDataSource,
+) : OnboardingPagesRepository {
+
+    override fun pages(): List<OnboardingPage> = dataSource.pages()
 }

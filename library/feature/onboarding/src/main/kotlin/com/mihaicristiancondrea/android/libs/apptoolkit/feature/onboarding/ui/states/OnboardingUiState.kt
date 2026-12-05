@@ -18,11 +18,15 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
 
 /**
- * Everything the onboarding screen renders. The pages come from the host's provider and are there
- * from the start, so nothing here loads.
+ * Everything the onboarding screen renders. The pages come from [OnboardingPagesRepository][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository]
+ * and are there from the start, so nothing here loads.
  *
+ * @property pages The host's pages in order.
  * @property currentTabIndex The page the pager last settled on, where it opens again.
  * @property isOnboardingCompleted Whether the stored flag says onboarding is done. The screen does
  * not navigate on it: it is already true when onboarding is opened again from the developer options.
@@ -30,6 +34,7 @@ import androidx.compose.runtime.Immutable
  */
 @Immutable
 data class OnboardingUiState(
+    val pages: ImmutableList<OnboardingPage> = persistentListOf(),
     val currentTabIndex: Int = 0,
     val isOnboardingCompleted: Boolean = false,
     val completion: OnboardingCompletion = OnboardingCompletion.Pending,

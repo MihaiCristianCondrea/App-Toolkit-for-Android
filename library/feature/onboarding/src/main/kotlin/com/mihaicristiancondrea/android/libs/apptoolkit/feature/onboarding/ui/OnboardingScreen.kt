@@ -49,7 +49,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -63,12 +62,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.ONBOARDING_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingStepDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPage
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.providers.OnboardingProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContents
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.OnboardingCompletion
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.OnboardingUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.views.controls.OnboardingFooter
@@ -77,15 +77,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.toImmutableList
+import kotlinx.collections.immutable.ImmutableMap
+import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import org.koin.compose.koinInject
+import org.koin.compose.getKoin
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * The onboarding start screen: the host's pages from [OnboardingProvider], with Skip, Back and
- * Next. There is no shell under it, so back on the first page leaves the app.
+ * The onboarding start screen: the host's pages from [OnboardingUiState.pages], with Skip, Back and
+ * Next. Custom pages are drawn by the [OnboardingPageContents] the host binds. There is no shell
+ * under it, so back on the first page leaves the app.
  *
  * Consent is requested on every resume. Once completion is saved the screen enters the shell for
  * good. A page's own ViewModel shows its messages through this screen's snackbar host.
@@ -94,15 +96,11 @@ import org.koin.compose.viewmodel.koinViewModel
 fun OnboardingScreen() {
     val viewModel: OnboardingViewModel = koinViewModel()
     val state: OnboardingUiState by viewModel.state.collectAsStateWithLifecycle()
-    val onboardingProvider: OnboardingProvider = koinInject()
-    val context = LocalContext.current
     val activity = LocalActivity.current
     val navigator = LocalShellNavigator.current
-    val pages: ImmutableList<OnboardingPage> = remember(onboardingProvider, context) {
-        onboardingProvider
-            .getOnboardingPages(context = context)
-            .filter { page -> page.isEnabled }
-            .toImmutableList()
+    val contents: OnboardingPageContents? = getKoin().getOrNull()
+    val renderers: ImmutableMap<String, OnboardingPageContent> = remember(contents) {
+        contents?.contents.orEmpty().associateBy { it.key }.toImmutableMap()
     }
     val snackbarHostState: SnackbarHostState = remember { SnackbarHostState() }
 
@@ -122,7 +120,8 @@ fun OnboardingScreen() {
     ScreenHost(screen = ONBOARDING_SCREEN, status = state.completion) {
         OnboardingScreenContent(
             state = state,
-            pages = pages,
+            pages = state.pages,
+            renderers = renderers,
             onEvent = viewModel::onEvent,
             snackbarHostState = snackbarHostState,
         )
@@ -140,6 +139,8 @@ fun OnboardingScreen() {
  * through [onEvent]. On a large window each page keeps a readable width, centred, instead of
  * stretching across it.
  *
+ * @param renderers The host's renderers for [OnboardingPage.Custom] pages, by page key. A custom
+ * page without one draws nothing.
  * @param onEvent Receives the events [OnboardingViewModel] handles.
  * @param snackbarHostState The host the scaffold draws, provided to the pages as
  * [LocalPageSnackbarHostState] so their messages show here too.
@@ -149,6 +150,7 @@ fun OnboardingScreen() {
 internal fun OnboardingScreenContent(
     state: OnboardingUiState,
     pages: ImmutableList<OnboardingPage>,
+    renderers: ImmutableMap<String, OnboardingPageContent>,
     onEvent: (OnboardingEvent) -> Unit,
     modifier: Modifier = Modifier,
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
@@ -262,8 +264,9 @@ internal fun OnboardingScreenContent(
                             .widthIn(max = 640.dp),
                     ) {
                         when (val page = pages[pageIndex]) {
-                            is OnboardingPage.DefaultPage -> DefaultOnboardingPage(page = page)
-                            is OnboardingPage.CustomPage -> page.content(pageIndex == pagerState.currentPage)
+                            is OnboardingPage.Info -> DefaultOnboardingPage(page = page)
+                            is OnboardingPage.Custom ->
+                                renderers[page.key]?.content?.invoke(pageIndex == pagerState.currentPage)
                         }
                     }
                 }

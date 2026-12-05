@@ -37,7 +37,6 @@ fun sampleAppModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> =
     add(appsModule)
     add(widgetModule)
     add(adsIntegrationModule)
-    add(onboardingModule)
 }
 
 /** Connects feature-owned host providers to the Toolkit without core-to-feature dependencies. */
@@ -45,5 +44,5 @@ internal fun sampleToolkitModules(hostBuildConfig: AppToolkitHostBuildConfig): L
     appToolkitHostModules(
         hostBuildConfig = hostBuildConfig,
         startupProviderFactory = ::AppStartupProvider,
-        hostProviderModules = listOf(settingsModule),
+        hostProviderModules = listOf(settingsModule, onboardingModule),
     )

@@ -14,17 +14,21 @@ screen of [`:library:feature:startup`](../startup/README.md).
   state (`OnboardingUiState`, `OnboardingCompletion`) and `OnboardingEvent`. The screen asks for
   consent on each resume and calls `enterShell()` once completion is saved.
 - `onboardingModule`, which binds `OnboardingPreferencesDataSource`, `OnboardingRepository`,
-  `OnboardingViewModel`, and `OnboardingThemeViewModel`.
+  `OnboardingPagesRepository`, `OnboardingViewModel`, and `OnboardingThemeViewModel`.
 - `ui/features/theme` (`ThemeOnboardingPageTab`, `OnboardingThemeViewModel`,
   `OnboardingThemeUiState`, `OnboardingThemeEvent`, and `AmoledModeToggleCard`): the theme page
   reads the stored theme preferences and the seasonal unlock, and saves each choice through
   `ThemePreferencesRepository`. Its theme mode and palette choices are `ThemeModePicker` and
   `ThemePalettePicker` from `:library:core:ui`, the same ones the theme settings page shows; only
   the title, subtitle and AMOLED card are this page's own.
-- The `OnboardingProvider` host extension contract.
+- The host extension contracts. `OnboardingPagesDataSource` is the data side: the pages in order as
+  `OnboardingPage` values (`Info` with a key and string and drawable resource ids, or `Custom` with
+  a key). `OnboardingPageContents` is the UI side: one `OnboardingPageContent` per custom page key.
+- `OnboardingPagesRepository` and `DefaultOnboardingPagesRepository`, which the ViewModel reads the
+  pages through. It is separate from `OnboardingRepository` because that contract lives in
+  `:library:core:common`, which must not carry this feature's page model.
 - `DefaultOnboardingRepository` and the onboarding preference sources in `data/local`.
-- Page models, controls, and the default
-  and finish pages.
+- Controls and the default and finish pages.
 
 ## Does not own
 
@@ -32,11 +36,11 @@ screen of [`:library:feature:startup`](../startup/README.md).
   [`:library:feature:startup`](../startup/README.md), which hands over to `OnboardingScreen` by key.
 - Deciding whether the first launch runs. The app starts on `StartupScreen` from
   `ShellHost(resolveStart = ...)` while its startup flag is set; see [Using it](#using-it).
-- Host-specific onboarding provider implementations, owned by `:sample:feature:onboarding`.
+- Host-specific page lists and custom page renderers, owned by `:sample:feature:onboarding`.
 - Consent SDK orchestration, owned by `:library:integration:consent`.
 - The diagnostics page and the privacy choices dialog it opens, owned by
   [`:library:feature:diagnostics`](../diagnostics/README.md) (`TelemetryOnboardingPage`) along with
-  the state they read and write. A host lists it among its pages through `OnboardingProvider`.
+  the state they read and write. A host lists it as a custom page and binds it in an `OnboardingPageContent`.
 - Theme implementation and settings repositories, owned by core design system and DataStore.
 
 ## Depends on
@@ -68,12 +72,18 @@ The startup screen hands over to onboarding. Neither has the shell under it, so 
 leaves the app. Finishing onboarding writes completion and enters the shell on its start tab; the
 next launch then resolves past `StartupScreen`.
 
-The host binds `OnboardingProvider`, as `:sample:feature:onboarding` does. `onboardingModule`
-supplies the preference source, repository, and ViewModel bindings:
+The host binds `OnboardingPagesDataSource` for the data (keys, string and drawable resource ids)
+and, when it lists custom pages, `OnboardingPageContents` for their UI, as
+`:sample:feature:onboarding` does. `onboardingModule` supplies the preference source, repositories,
+and ViewModel bindings. The screen reads the pages through `OnboardingPagesRepository` and
+`OnboardingViewModel`:
 
 ```kotlin
-single<OnboardingProvider> { AppOnboardingProvider() }
+single<OnboardingPagesDataSource> { AppOnboardingPagesDataSource() }
+single { appOnboardingPageContents }
 ```
+
+A custom page without a renderer for its key draws nothing.
 
 ## Flow chart
 
@@ -84,10 +94,13 @@ flowchart TD
     Startup -->|continueStart| Screen[OnboardingScreen]
     Screen -->|each resume: RequestConsent host| VM[OnboardingViewModel]
     VM --> Consent[ConsentRepository]
-    Screen --> Pages[Provider-defined ordered pages]
-    Pages --> Theme[ThemeOnboardingPageTab: OnboardingThemeViewModel]
+    VM --> PagesRepo[OnboardingPagesRepository]
+    PagesRepo --> PagesSource[Host OnboardingPagesDataSource]
+    Screen -->|state.pages| Pages[Ordered pages]
+    Pages -->|Custom key| Contents[Host OnboardingPageContents]
+    Contents --> Theme[ThemeOnboardingPageTab: OnboardingThemeViewModel]
     Theme --> ThemeRepo[ThemePreferencesRepository]
-    Pages --> Diagnostics[TelemetryOnboardingPage from feature:diagnostics]
+    Contents --> Diagnostics[TelemetryOnboardingPage from feature:diagnostics]
     Screen -->|Skip or Finish: CompleteOnboarding| VM
     VM --> Completion[OnboardingRepository]
     Completion --> Store[Preferences DataStore]
@@ -125,7 +138,7 @@ flowchart TD
   saving and `error` after a failed save.
 - The screen provides its snackbar host as `LocalPageSnackbarHostState`, so a page's own ViewModel
   (the theme page, the diagnostics page) shows its messages above the footer.
-- The host supplies page/routing extension points, but toolkit state holders persist confirmed
+- The host supplies page data and renderers, but toolkit state holders persist confirmed
   choices. Presentation callbacks do not write DataStore directly.
 - Theme and consent pages use their owning repositories/ViewModels so onboarding does not become a
   second implementation of settings behavior. The theme page shows the Toolkit's default theme
@@ -143,12 +156,13 @@ flowchart TD
 - `onboardingScreen()` and `onboardingModule`.
 - `OnboardingScreen()`, `ThemeOnboardingPageTab()`, `DefaultOnboardingPage`,
   `FinishOnboardingPage(isSelected = true)`, and `OnboardingFooter(..., enabled = true)`.
-- `OnboardingViewModel(onboardingRepository, consentRepository, telemetryRepository)`, bound by
+- `OnboardingViewModel(onboardingRepository, consentRepository, pagesRepository, telemetryRepository)`, bound by
   `onboardingModule`, with `OnboardingUiState`, `OnboardingCompletion` and `OnboardingEvent`.
 - `OnboardingThemeViewModel`, `OnboardingThemeUiState`, `OnboardingThemeEvent`,
   `ThemeOnboardingPageTab`, and `AmoledModeToggleCard` in `ui/features/theme`.
-- `OnboardingProvider`, `OnboardingPage` (with `key` and `isEnabled` properties),
-  `OnboardingRepository` and `DefaultOnboardingRepository`, whose `setOnboardingCompleted()` throws
+- `OnboardingPagesDataSource`, `OnboardingPage` (`Info`, `Custom`; no `isEnabled`, a data source
+  omits a page), `OnboardingPageContents`, `OnboardingPageContent`, `OnboardingPagesRepository`,
+  `DefaultOnboardingPagesRepository`, `OnboardingRepository` and `DefaultOnboardingRepository`, whose `setOnboardingCompleted()` throws
   `StorageException` when the write fails.
 
 ## Internal implementations

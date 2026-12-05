@@ -25,7 +25,7 @@ analytics and advertising consents behind it, on a settings page and on an onboa
   (`UsageAndDiagnosticsPreferencesDataSource`).
 - The consent SDK calls, owned by `:library:integration:consent` (`ConsentRepository`).
 - The onboarding flow and its pager, owned by [`:library:feature:onboarding`](../onboarding/README.md);
-  a host lists `TelemetryOnboardingPage` in its `OnboardingProvider`.
+  a host lists it as a custom `OnboardingPage` and binds it in an `OnboardingPageContent`.
 - The privacy page that opens this one, owned by [`:library:feature:privacy`](../privacy/README.md).
 
 ## Depends on

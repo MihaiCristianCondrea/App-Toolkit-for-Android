@@ -72,9 +72,9 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The usage and diagnostics page of onboarding: the reporting toggle, the privacy choices dialog
- * and the privacy policy link. An app adds it as an `OnboardingPage.CustomPage` from its
- * `OnboardingProvider`; it lives here, with the settings it edits, so onboarding does not depend
- * on this feature.
+ * and the privacy policy link. An app lists an `OnboardingPage.Custom` page for it and draws it
+ * from the `OnboardingPageContent` it binds for that key. It lives here, with the settings it edits,
+ * so onboarding does not depend on this feature.
  *
  * A failed write shows as a snackbar at the bottom of the page, or through the page frame's host
  * when there is one.

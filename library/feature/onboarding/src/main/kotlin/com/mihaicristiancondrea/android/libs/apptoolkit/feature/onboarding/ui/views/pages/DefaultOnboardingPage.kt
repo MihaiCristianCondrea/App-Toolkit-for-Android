@@ -28,14 +28,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 
 /** Renders a standard onboarding [page] with a centered icon, title, and description. */
 @Composable
-fun DefaultOnboardingPage(page: OnboardingPage.DefaultPage) {
+fun DefaultOnboardingPage(page: OnboardingPage.Info) {
     val scrollState = rememberScrollState()
     Column(
         modifier = Modifier
@@ -45,16 +47,16 @@ fun DefaultOnboardingPage(page: OnboardingPage.DefaultPage) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {
-        DefaultOnboardingIconContainer(imageVector = page.imageVector)
+        DefaultOnboardingIconContainer(painter = painterResource(id = page.icon))
 
         Text(
-            text = page.title,
+            text = stringResource(id = page.title),
             style = MaterialTheme.typography.headlineLarge,
             textAlign = TextAlign.Center,
         )
         LargeVerticalSpacer()
         Text(
-            text = page.description,
+            text = stringResource(id = page.description),
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             modifier = Modifier.padding(horizontal = MaterialTheme.spacing.extraLargeIncreased),

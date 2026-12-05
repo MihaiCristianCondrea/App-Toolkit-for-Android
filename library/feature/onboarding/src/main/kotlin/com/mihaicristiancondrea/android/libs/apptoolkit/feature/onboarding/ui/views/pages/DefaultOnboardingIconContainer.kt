@@ -27,14 +27,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
-/** Displays [imageVector] centered inside an expressive decorative indicator container. */
+/** Displays [painter] centered inside an expressive decorative indicator container. */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun DefaultOnboardingIconContainer(imageVector: ImageVector) {
+fun DefaultOnboardingIconContainer(painter: Painter) {
     Box(
         contentAlignment = Alignment.Center,
     ) {
@@ -47,7 +47,7 @@ fun DefaultOnboardingIconContainer(imageVector: ImageVector) {
             contentAlignment = Alignment.Center,
         ) {
             Icon(
-                imageVector = imageVector,
+                painter = painter,
                 contentDescription = null,
                 modifier = Modifier.size(size = 80.dp),
                 tint = MaterialTheme.colorScheme.onSecondary,

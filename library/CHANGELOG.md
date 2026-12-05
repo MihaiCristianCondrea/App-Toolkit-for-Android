@@ -141,6 +141,10 @@
   `core.common.data.constants` or `core.common.ui.constants`, and `AdLoadReporter` to
   `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
   is internal; use `ClipboardRepository`.
+- Onboarding pages are data. A host binds an `OnboardingPagesDataSource` returning
+  `OnboardingPage.Info` (string and drawable resource ids) and `OnboardingPage.Custom` pages, which
+  the screen reads through `OnboardingPagesRepository` and its ViewModel. Custom pages are drawn by
+  the `OnboardingPageContents` the host binds. `DefaultOnboardingIconContainer` takes a `Painter`.
 
 ### Removed
 
@@ -161,6 +165,8 @@
 - `DisplayPreferencesRepository.startupValueFlow`. Read `startupPage(default)` and map the route.
 - `WindowItemFit`, `Context.hasPostNotificationsPermissions`, `PackageManager.canResolveActivityCompat`,
   `String.normalizeRoute` and `LogTags`, which nothing used.
+- `OnboardingProvider` and `ui.models.OnboardingPage` (`DefaultPage`, `CustomPage`, `isEnabled`).
+  See the migration guide.
 
 ---
 

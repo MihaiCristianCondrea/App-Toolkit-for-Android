@@ -48,8 +48,8 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The theme page of onboarding: the theme mode, AMOLED, and a wallpaper or static palette. An app
- * adds it as an `OnboardingPage.CustomPage` from its `OnboardingProvider`. A failed write shows
- * through the onboarding screen's snackbar host.
+ * lists it as an `OnboardingPage.Custom` and binds this composable in an `OnboardingPageContent`.
+ * A failed write shows through the onboarding screen's snackbar host.
  */
 @Composable
 fun ThemeOnboardingPageTab() {

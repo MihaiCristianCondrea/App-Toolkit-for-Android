@@ -20,10 +20,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.ONBOARDING_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
@@ -39,22 +40,24 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.st
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.OnboardingUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 
 /**
- * ViewModel for the onboarding screen: the selected page, the consent request, and saving
- * completion.
+ * ViewModel for the onboarding screen: the host's pages, the selected page, the consent request,
+ * and saving completion.
  *
- * Both repositories are main-safe, so it needs no dispatcher. Finishing is the only way out of
+ * The pages are read once from [pagesRepository] into the initial state. Both completion repositories are main-safe, so it needs no dispatcher. Finishing is the only way out of
  * onboarding, so a failed save shows an error message instead of leaving a button that seems to
  * do nothing.
  */
 class OnboardingViewModel(
     private val onboardingRepository: OnboardingRepository,
     private val consentRepository: ConsentRepository,
+    pagesRepository: OnboardingPagesRepository,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<OnboardingUiState, OnboardingEvent>(
-    initialState = OnboardingUiState(),
+    initialState = OnboardingUiState(pages = pagesRepository.pages().toImmutableList()),
     telemetryRepository = telemetryRepository,
     screenName = ONBOARDING_SCREEN_NAME,
     viewModelName = "OnboardingViewModel",
