@@ -47061,8 +47061,8 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/ads/AdSlotFailur
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/ads/AdSlotFailure;->$values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/ads/AdSlotFailure;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/ads/AdSlotFailure;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/ads/AdSlotFailure;-><init>(Ljava/lang/String;I)V
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/providers/NoDataAdContentKt;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/providers/NoDataAdContentKt;->rememberAdsEnabled(Landroidx/compose/runtime/Composer;I)Z
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/ads/ui/compositions/RememberAdsEnabledKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/ads/ui/compositions/RememberAdsEnabledKt;->rememberAdsEnabled(Landroidx/compose/runtime/Composer;I)Z
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/ads/ui/views/BottomAppBarNativeAdBannerKt;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/ads/ui/views/BottomAppBarNativeAdBannerKt;->$r8$lambda$zH9jDZQEIzau4qRdfYDqjIhI09A(Z)Lkotlin/Unit;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/ads/ui/views/BottomAppBarNativeAdBannerKt;->BottomAppBarNativeAdBanner$lambda$0$0(Z)Lkotlin/Unit;
