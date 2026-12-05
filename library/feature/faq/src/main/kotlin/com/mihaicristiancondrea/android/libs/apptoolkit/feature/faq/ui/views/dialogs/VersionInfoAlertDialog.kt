@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dialogs
 
 import android.content.Context
 import androidx.compose.foundation.layout.Column

@@ -34,10 +34,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
@@ -47,6 +48,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 @Composable
 fun PrivacyPolicySection() {
     val context: Context = LocalContext.current
+    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     val appContext = remember(key1 = context) { context.applicationContext }
 
     val errorText: String = stringResource(id = R.string.error)
@@ -70,7 +72,7 @@ fun PrivacyPolicySection() {
         GeneralButton(
             style = GeneralButtonStyle.Outlined,
             onClick = {
-                if (!context.openUrl(url = AppLinks.PRIVACY_POLICY)) {
+                if (!context.openUrl(url = privacySettings.privacyPolicyUrl)) {
                     Toast.makeText(appContext, errorText, Toast.LENGTH_SHORT).show()
                 }
             },

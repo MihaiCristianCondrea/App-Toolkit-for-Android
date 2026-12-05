@@ -18,13 +18,15 @@ it means something in the app. The shell's own variations are developer options,
 - `DisplaySettingsProvider`, the contract a host implements to offer a startup page dialog, and say
   how many places it offers (`startupPageChoices`).
 - The language and startup selection dialogs, `SelectLanguageAlertDialog` and
-  `SelectStartupScreenAlertDialog`.
+  `SelectStartupScreenAlertDialog`, with `DialogContentSizing` (`ui/models`) and
+  `Modifier.dialogContentHeight` (`ui/extensions`), which size the startup dialog's list.
 - Its rows in the settings search, `displaySettingsSearch(startup, sdkInt)`, a
   `settingsSearchProvider` bound as `display` that lists exactly `displayRows`. And
   `displaySettingsModule`.
 - `displaySettingsScreen()`, the registration of `DisplaySettingsScreen` as a detail of the settings
   list.
-- Localized display settings resources.
+- Localized display settings resources, including the language names and the language picker's
+  entries and values.
 
 ## Does not own
 

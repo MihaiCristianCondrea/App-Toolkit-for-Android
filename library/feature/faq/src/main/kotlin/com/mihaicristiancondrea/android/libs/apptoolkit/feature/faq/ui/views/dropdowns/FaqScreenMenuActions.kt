@@ -19,13 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dr
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.PrivacyTip
 import androidx.compose.material.icons.outlined.Science
 import androidx.compose.material.icons.outlined.Shop
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -39,15 +39,17 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.AppVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.AppVersionInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
@@ -70,6 +72,7 @@ fun FaqScreenMenuActions(
 ) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
+    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     val navigator = LocalShellNavigator.current
     val showMenu = rememberSaveable { mutableStateOf(value = false) }
 
@@ -141,7 +144,7 @@ fun FaqScreenMenuActions(
             onClick = {
                 closeMenu()
                 telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_TERMS_OF_SERVICE))
-                context.openUrl(url = AppLinks.TERMS_OF_SERVICE)
+                context.openUrl(url = privacySettings.termsOfServiceUrl)
             }
         )
 
@@ -151,7 +154,7 @@ fun FaqScreenMenuActions(
             onClick = {
                 closeMenu()
                 telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_PRIVACY_POLICY))
-                context.openUrl(url = AppLinks.PRIVACY_POLICY)
+                context.openUrl(url = privacySettings.privacyPolicyUrl)
             }
         )
 

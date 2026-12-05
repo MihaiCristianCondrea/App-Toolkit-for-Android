@@ -29,8 +29,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberPrivacySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.PrivacySettingsProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItem
@@ -54,6 +55,7 @@ internal fun UsageAndDiagnosticsList(
     contentPadding: PaddingValues,
     modifier: Modifier = Modifier,
 ) {
+    val privacySettings: PrivacySettingsProvider = rememberPrivacySettingsProvider()
     LazyColumn(
         contentPadding = contentPadding,
         modifier = modifier.fillMaxSize(),
@@ -97,7 +99,7 @@ internal fun UsageAndDiagnosticsList(
                     .padding(horizontal = MaterialTheme.spacing.extraLargeCompact),
                 message = stringResource(id = R.string.summary_usage_and_diagnostics),
                 learnMoreText = stringResource(id = CoreUiR.string.learn_more),
-                learnMoreUrl = AppLinks.PRIVACY_POLICY,
+                learnMoreUrl = privacySettings.privacyPolicyUrl,
             )
         }
     }

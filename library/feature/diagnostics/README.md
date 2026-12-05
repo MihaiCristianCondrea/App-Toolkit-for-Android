@@ -31,7 +31,8 @@ analytics and advertising consents behind it, on a settings page and on an onboa
 ## Depends on
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:ui`,
-  [`:library:navigation`](../../navigation/README.md) and `:library:integration:consent`.
+  [`:library:navigation`](../../navigation/README.md) and `:library:integration:consent`. The
+  privacy policy links come from the app's `PrivacySettingsProvider` in `:library:core:ui`.
 - No other feature module.
 
 ## Used by

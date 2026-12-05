@@ -15,13 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.boolean
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.extensions
+
+import kotlin.io.encoding.Base64
 
 /**
- * Maps a debug flag to the corresponding API environment name.
+ * Decodes a base64 string into UTF-8 text, returning an empty string on failure.
  */
-fun Boolean.toApiEnvironment(): String =
-    if (this) DEBUG_API_ENVIRONMENT else RELEASE_API_ENVIRONMENT
-
-private const val DEBUG_API_ENVIRONMENT: String = "debug"
-private const val RELEASE_API_ENVIRONMENT: String = "release"
+fun String.toToken(): String =
+    runCatching { String(bytes = Base64.decode(source = this), charset = Charsets.UTF_8) }
+        .getOrDefault(defaultValue = "")

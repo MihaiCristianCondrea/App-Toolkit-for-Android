@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">จะไม่มีการเปิดใช้งานอัตโนมัติ</string>
     <string name="will_turn_on_automatically_by_system">ระบบจะเปิดใช้งานโดยอัตโนมัติ</string>
     <string name="display">หน้าจอ</string>
+    <string name="dialog_info_language">ปรับแต่งประสบการณ์ของคุณด้วยภาษาที่คุณต้องการ</string>
+    <string name="dialog_info_startup">กำหนดหน้าจอแรกที่จะแสดงเมื่อเปิดแอปครั้งแรก</string>
+    <string name="dialog_language_subtitle">เลือกภาษาที่คุณต้องการ</string>
+    <string name="dialog_startup_subtitle">เลือกหน้าจอเริ่มต้นที่คุณต้องการ</string>
+    <string name="select_language_title">เลือกภาษา</string>
+    <string name="startup_page">หน้าจอเริ่มต้น</string>
 </resources>

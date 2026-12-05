@@ -29,7 +29,8 @@ shell, drawn before its tabs.
 
 ## Depends on
 
-- `:library:core:common` and `:library:core:ui` for shared contracts, error handling and UI.
+- `:library:core:common` and `:library:core:ui` for shared contracts, error handling and UI. The
+  welcome page's privacy policy link comes from the app's `PrivacySettingsProvider`.
 - [`:library:navigation`](../../navigation/README.md) for the keys, the graph builder and the
   shell navigator.
 - [`:library:integration:consent`](../../integration/consent/README.md) for `ConsentRepository`,

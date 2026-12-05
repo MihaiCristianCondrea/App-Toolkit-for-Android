@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">لن يتم تشغيله تلقائيًا أبدًا</string>
     <string name="will_turn_on_automatically_by_system">سيتم تشغيله تلقائيًا بواسطة النظام</string>
     <string name="display">العرض</string>
+    <string name="dialog_info_language">خصص تجربتك بلغتك المفضلة. أي تغييرات لغة تجريها تدخل حيز التنفيذ على الفور، مما يضمن تجربة سلسة بلغتك المختارة</string>
+    <string name="dialog_info_startup">يقوم بتكوين الشاشة الأولية المقدمة للمستخدمين عند تشغيل التطبيق. يؤثر هذا الإعداد على التفاعل الأول للمستخدم مع التطبيق ويمكن تخصيصه لشرائح مستخدمين محددة أو أهداف المنتج.</string>
+    <string name="dialog_language_subtitle">اختر لغتك المفضلة</string>
+    <string name="dialog_startup_subtitle">اختر صفحة البدء المفضلة لديك</string>
+    <string name="select_language_title">اختر اللغة</string>
+    <string name="startup_page">صفحة البدء</string>
 </resources>

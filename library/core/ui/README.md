@@ -10,7 +10,9 @@ page frame, state handling, analytics hooks, and shared components.
 - Adaptive window queries in `effects/WindowMediaQueries` (`rememberWindowSizeClass`,
   `rememberWindowWidthSizeClass`) built on Compose 1.13 `derivedMediaQuery`, backed by
   `WindowSizeClassMappers` (`WindowSizeClass`, `Dp`, and `UiMediaScope` mappers in `mappers`) and
-  `AppWindowWidthSizeClass` (in `models/window`).
+  `AppWindowWidthSizeClass` (in `models/window`), and `WindowItemFit` (in `utils`), which counts the
+  rows that fit the window height.
+- `Color.darken` (in `mappers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`
   and `MessageHost`. `MessageToastHost` presents the same queue above modal sheets when a
@@ -34,6 +36,9 @@ page frame, state handling, analytics hooks, and shared components.
 - Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
   Koin and another resolves it, so neither depends on the other. `NoDataAdContent` (in `providers`)
   works the same way for the ad in `NoDataScreen`: `:library:integration:ads` binds it.
+- `PrivacySettingsProvider` (in `providers`), the app's legal URLs, with defaults from `AppLinks`.
+  `rememberPrivacySettingsProvider()` (in `compositions`) returns the bound one, or the defaults when
+  the app binds none, so the privacy, onboarding, diagnostics and FAQ screens open the same links.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
   `ScaffoldFabs` with `FabHost` (and `LocalFabHost` in `compositions`) let a screen put its own
@@ -56,7 +61,6 @@ page frame, state handling, analytics hooks, and shared components.
   the filter toggle that sits inside that field.
 - `GeneralTextField` and the Markdown authoring behind it: the length-preserving highlighter, the
   formatting bar, and the source edits it applies.
-- Render models such as `AppVersionInfo`.
 - The shared theme-mode preview composables used by both the onboarding and settings theme UI.
 - The single adaptive `GeneralButton` and FAB icon slots accept `IconSource`, including bundled Lottie icons.
   FAB ImageVector/custom-content overloads remain compatible; rendering and playback are delegated
@@ -588,8 +592,8 @@ UI dependency.
 
 ## Current risks
 
-Feature-specific theme, onboarding-preview, and display-dialog code lives in this generic core
-module.
+The theme pickers and theme-mode previews serve two features (theme settings and onboarding), so they
+live in this generic core module.
 
 Ad rendering moved to [`:library:integration:ads`](../../integration/ads/README.md). Do not add ad
 code back here: a screen in this module that needs an ad takes it through a contract such as

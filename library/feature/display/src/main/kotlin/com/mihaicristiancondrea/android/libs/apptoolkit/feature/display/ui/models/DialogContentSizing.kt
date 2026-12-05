@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
 
 import androidx.compose.runtime.Immutable
 

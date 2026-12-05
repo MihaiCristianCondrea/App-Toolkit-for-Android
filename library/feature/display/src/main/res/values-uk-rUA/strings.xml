@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Ніколи не буде ввімкнено автоматично</string>
     <string name="will_turn_on_automatically_by_system">Автоматично увімкнеться системою</string>
     <string name="display">Екран</string>
+    <string name="dialog_info_language">Персоналізуйте свій досвід, використовуючи бажану мову</string>
+    <string name="dialog_info_startup">Налаштуйте початковий екран, який буде відображатися при запуску додатка.</string>
+    <string name="dialog_language_subtitle">Виберіть бажану мову</string>
+    <string name="dialog_startup_subtitle">Виберіть бажану початкову сторінку</string>
+    <string name="select_language_title">Виберіть мову</string>
+    <string name="startup_page">Початкова сторінка</string>
 </resources>

@@ -23,12 +23,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSettingsScreen
 
 /**
- * The theme page's rows the settings search finds. Their labels are the ones the page draws, from
- * `:library:core:ui`; only the page's own title lives in this module.
+ * The theme page's rows the settings search finds. Their labels are the ones the page draws. The
+ * AMOLED label, shared with onboarding, and the wallpaper colors label, shared with the palette
+ * picker, come from `:library:core:ui`; the rest live in this module.
  */
 internal val themeSettingsSearch = settingsSearchProvider(section = R.string.dark_theme, destination = ThemeSettingsScreen) {
-    preference(CoreUiR.string.theme_mode, summary = CoreUiR.string.summary_dark_theme)
+    preference(R.string.theme_mode, summary = R.string.summary_dark_theme)
     preference(CoreUiR.string.amoled_mode)
     preference(CoreUiR.string.wallpaper_colors)
-    preference(CoreUiR.string.color_palette)
+    preference(R.string.color_palette)
 }

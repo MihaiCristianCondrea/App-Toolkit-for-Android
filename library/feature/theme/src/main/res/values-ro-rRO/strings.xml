@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Dezactivat</string>
     <string name="weather_effect_rain">Ploaie</string>
     <string name="weather_effect_info">Pe Automat ninge cât timp este folosită paleta de Crăciun. Zăpada și ploaia cad cu orice paletă.</string>
+    <string name="color_palette">Paletă de culori</string>
+    <string name="screen_and_display_settings">Setări de ecran și afișare.</string>
+    <string name="summary_dark_theme">Tema întunecată folosește un fundal profund pentru a -ți extinde semnificativ durata de viață a bateriei. Pentru a -l activa, pur și simplu navigați la managerul de sistem Android și selectați tema preferată în</string>
+    <string name="theme_mode">Mod temă</string>
 </resources>

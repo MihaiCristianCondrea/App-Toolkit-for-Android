@@ -35,7 +35,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellL
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 class DisplaySettingsSearchTest {
 
@@ -89,7 +88,7 @@ class DisplaySettingsSearchTest {
                 entry(R.string.dark_theme),
                 entry(R.string.dynamic_colors, R.string.summary_preference_settings_dynamic_colors),
                 entry(R.string.bounce_buttons, R.string.summary_preference_settings_bounce_buttons),
-                entry(CoreUiR.string.startup_page, R.string.summary_preference_settings_startup_page),
+                entry(R.string.startup_page, R.string.summary_preference_settings_startup_page),
                 entry(R.string.show_labels_on_bottom_bar, R.string.summary_preference_settings_show_labels_on_bottom_bar),
                 entry(R.string.language, R.string.summary_preference_settings_language),
             ),

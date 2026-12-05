@@ -25,6 +25,7 @@ screen's easter egg unlocks.
   event, and `HolidayGreetingDialog`.
 - `themeSettingsModule`, which registers the built-in qualified palettes and resolves the host's
   default palette override, falling back to blue.
+- `rememberPaletteImageVector` (`ui/views`), the palette icon of the palette row.
 - Localized resources for the page and the seasonal themes.
 
 ## Does not own

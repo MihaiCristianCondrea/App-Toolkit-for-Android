@@ -36,14 +36,15 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.DialogContentSizing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.BasicAlertDialog
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.dialogContentHeight
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.RadioButtonPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.dialogContentHeight
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DialogContentSizing
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import org.koin.compose.koinInject
@@ -87,7 +88,7 @@ fun SelectStartupScreenAlertDialog(
         },
         icon = Icons.Outlined.Home,
         showDismissButton = false,
-        confirmButtonText = stringResource(id = R.string.done_button_content_description),
+        confirmButtonText = stringResource(id = CoreUiR.string.done_button_content_description),
         title = stringResource(id = R.string.startup_page),
         content = {
             SelectStartupScreenAlertDialogContent(

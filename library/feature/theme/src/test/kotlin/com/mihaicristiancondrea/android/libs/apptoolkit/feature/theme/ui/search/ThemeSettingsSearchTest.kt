@@ -42,10 +42,10 @@ class ThemeSettingsSearchTest {
 
         assertEquals(
             listOf(
-                entry(CoreUiR.string.theme_mode, CoreUiR.string.summary_dark_theme),
+                entry(R.string.theme_mode, R.string.summary_dark_theme),
                 entry(CoreUiR.string.amoled_mode),
                 entry(CoreUiR.string.wallpaper_colors),
-                entry(CoreUiR.string.color_palette),
+                entry(R.string.color_palette),
             ),
             themeSettingsSearch.entries(SettingsSearchContext(graph)),
         )

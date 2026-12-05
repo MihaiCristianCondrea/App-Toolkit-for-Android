@@ -14,7 +14,6 @@ and the strings that name them.
   and usage and diagnostics, each naming the page it opens instead of the privacy page.
 - `PrivacyViewModel`, `PrivacyUiState` (whose `items` is a `Loadable`), `PrivacyEvent` and
   `PrivacyItem`.
-- `PrivacySettingsProvider`, the host contract supplying the legal URLs.
 - `privacySettingsScreen()`, the registration of `PrivacySettingsScreen` as a detail of the settings
   list.
 - Being the page Android's permission manager and privacy dashboard open from the information icon
@@ -30,6 +29,9 @@ and the strings that name them.
 - The settings list whose row opens this page, owned by
   [`:library:feature:settings`](../settings/README.md).
 - Consent collection, owned by `:library:integration:consent`.
+- `PrivacySettingsProvider`, the app's contract for the legal URLs, owned by
+  [`:library:core:ui`](../../core/ui/README.md) so onboarding, diagnostics and the FAQ read the same
+  links.
 
 ## Depends on
 
@@ -78,7 +80,7 @@ flowchart TD
 
 ## Public contracts
 
-- `PrivacySettingsProvider`, `PrivacyScreen`, `PrivacyViewModel`, `PrivacyUiState`,
+- `PrivacyScreen`, `PrivacyViewModel`, `PrivacyUiState`,
   `PrivacyItem`, `PrivacyItemKey`, `PrivacyItemAction`, `PrivacyEvent`, `privacySettingsScreen()`
   and `privacyModule`. `PrivacyScreenContent` is internal.
 

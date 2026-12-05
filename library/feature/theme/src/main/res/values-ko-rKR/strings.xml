@@ -29,4 +29,8 @@
     <string name="weather_effect_off">사용 안함</string>
     <string name="weather_effect_rain">비</string>
     <string name="weather_effect_info">자동으로 설정하면 크리스마스 팔레트를 사용하는 동안 눈이 내립니다. 눈과 비는 모든 팔레트에서 내립니다.</string>
+    <string name="color_palette">색상 팔레트</string>
+    <string name="screen_and_display_settings">화면 및 디스플레이 설정.</string>
+    <string name="summary_dark_theme">다크 테마는 깊은 배경을 활용하여 배터리 수명을 크게 연장합니다. 활성화하려면 Android의 시스템 관리자로 이동하여 선호하는 테마를 선택하십시오.</string>
+    <string name="theme_mode">테마 모드</string>
 </resources>

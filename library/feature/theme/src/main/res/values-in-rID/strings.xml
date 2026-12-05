@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Nonaktif</string>
     <string name="weather_effect_rain">Hujan</string>
     <string name="weather_effect_info">Otomatis membuat salju turun selama palet Natal digunakan. Salju dan hujan turun dengan palet apa pun.</string>
+    <string name="color_palette">Palet warna</string>
+    <string name="screen_and_display_settings">Layar dan Tampilan Pengaturan.</string>
+    <string name="summary_dark_theme">Tema gelap memanfaatkan latar belakang yang dalam untuk secara signifikan memperpanjang masa pakai baterai Anda. Untuk mengaktifkannya, cukup arahkan ke manajer sistem Android Anda dan pilih tema pilihan Anda</string>
+    <string name="theme_mode">Mode tema</string>
 </resources>

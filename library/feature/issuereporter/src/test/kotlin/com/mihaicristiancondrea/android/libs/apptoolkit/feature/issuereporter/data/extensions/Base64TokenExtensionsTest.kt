@@ -15,20 +15,19 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.boolean
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.extensions
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.boolean.toApiEnvironment
+import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
-import kotlin.test.assertEquals
 
-class BooleanExtensionsTest {
+class Base64TokenExtensionsTest {
 
     @Test
-    fun `toApiEnvironment maps debug flag to environment`() {
+    fun `toToken decodes valid base64 and returns empty on invalid input`() {
         assertAll(
-            { assertEquals("debug", true.toApiEnvironment()) },
-            { assertEquals("release", false.toApiEnvironment()) },
+            { assertEquals("github-token", "Z2l0aHViLXRva2Vu".toToken()) },
+            { assertEquals("", "not-base64%%%".toToken()) },
         )
     }
 }

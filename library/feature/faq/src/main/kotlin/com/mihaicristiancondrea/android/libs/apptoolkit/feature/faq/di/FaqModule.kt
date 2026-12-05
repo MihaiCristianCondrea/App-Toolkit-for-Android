@@ -25,17 +25,25 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.DefaultFaqRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.FaqRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.FaqViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.AppVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
 /**
- * Registers the FAQ sources, repository and ViewModel for the host.
+ * Registers the FAQ sources, repository, ViewModel and [AppVersionInfo] for the host.
  *
- * @param hostBuildConfig Selects the catalog environment and identifies the host's catalog product.
+ * @param hostBuildConfig Selects the catalog environment, identifies the host's catalog product and
+ * supplies the version the app bar's version dialog shows.
  */
 fun faqModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
+    single<AppVersionInfo> {
+        AppVersionInfo(
+            versionName = hostBuildConfig.versionName,
+            versionCode = hostBuildConfig.versionCode,
+        )
+    }
     single<FaqLocalDataSource> { FaqLocalDataSource(context = get()) }
     single<FaqRemoteDataSource> { FaqRemoteDataSource(client = get()) }
     single<FaqRepository> {

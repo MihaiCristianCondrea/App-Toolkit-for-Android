@@ -15,14 +15,19 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
 
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.DialogContentSizing
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.api.assertAll
+import kotlin.test.assertEquals
 
-/** Applies [sizing] to a dialog body. */
-fun Modifier.dialogContentHeight(sizing: DialogContentSizing): Modifier = when (sizing) {
-    is DialogContentSizing.WrapContent -> this
-    is DialogContentSizing.FractionOfScreen -> this.fillMaxHeight(fraction = sizing.fraction)
+class ApiEnvironmentExtensionsTest {
+
+    @Test
+    fun `toApiEnvironment maps debug flag to environment`() {
+        assertAll(
+            { assertEquals("debug", true.toApiEnvironment()) },
+            { assertEquals("release", false.toApiEnvironment()) },
+        )
+    }
 }

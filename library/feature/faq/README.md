@@ -11,6 +11,8 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for question loading and review requests.
 - Catalog lookup, question mapping and normalization, and the bundled resource fallback.
 - The question list, contact card, feedback sheet and optional native ad row.
+- `AppVersionInfo` (`ui/models`) and `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's
+  version dialog, and `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
 
 ## Does not own
 
@@ -25,7 +27,8 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
   `faqModule(hostBuildConfig)`. The build config selects the debug or release catalog and
   provides `faqProductId`, which matches a catalog product ID or key.
 - The FAQ bindings use the host's Ktor client, diagnostics, telemetry and review use case.
-  The `ui.navigation.FaqMenuActions` app bar slot resolves `AppVersionInfo` and saves the version
+  The `ui.navigation.FaqMenuActions` app bar slot resolves `AppVersionInfo`, which `faqModule`
+  binds from the build config, and saves the version
   dialog's visibility. `FaqScreenMenuActions` takes both from its caller.
 - Bind `AdsConfig` under `AdsQualifiers.HELP_NATIVE_AD`. Set `bannerAdUnitId` to a blank string
   to omit the ad row. The screen requires the binding even when ads are disabled. See
@@ -38,8 +41,9 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 
 ## Depends on
 
-- `:library:core:common`, `:library:core:datastore`, `:library:core:network` and `:library:core:ui`
-  for shared configuration, preferences, networking and presentation.
+- `:library:core:common`, `:library:core:network` and `:library:core:ui`
+  for shared configuration, networking and presentation. The menu's terms of service and privacy
+  policy links come from the app's `PrivacySettingsProvider` in `:library:core:ui`.
 - [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig`,
   `AdsQualifiers` and `rememberAdsEnabled`, which `FaqNativeAdCard` and `FaqScreen` use.
 - [`:library:navigation`](../../navigation/README.md) for the destination keys and shell graph.

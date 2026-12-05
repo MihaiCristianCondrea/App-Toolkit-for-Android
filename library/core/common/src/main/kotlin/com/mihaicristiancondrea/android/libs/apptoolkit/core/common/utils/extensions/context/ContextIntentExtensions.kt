@@ -170,28 +170,6 @@ fun Context.openAppNotificationSettings(): Boolean {
 }
 
 /**
- * Composes an email to the developer using ACTION_SENDTO (mailto:).
- */
-fun Context.sendEmailToDeveloper(
-    @StringRes applicationNameRes: Int,
-): Boolean {
-    val developerEmail = AppLinks.CONTACT_EMAIL
-    val appName = getString(applicationNameRes)
-
-    val subject = getString(R.string.feedback_for, appName)
-    val body = getString(R.string.dear_developer) + "\n\n"
-
-    val mailtoUri: Uri = "mailto:$developerEmail".toUri().buildUpon()
-        .appendQueryParameter("subject", subject)
-        .appendQueryParameter("body", body)
-        .build()
-
-    val sendTo = Intent(Intent.ACTION_SENDTO, mailtoUri)
-    val chooser = Intent.createChooser(sendTo, getString(R.string.send_email_using))
-    return startActivitySafely(chooser)
-}
-
-/**
  * Shares a Play Store link for [packageName] using ACTION_SEND.
  */
 fun Context.shareApp(

@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.extensions
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.boolean.toApiEnvironment
-
 /**
  * Appends the build environment and catalog filename to a base URL without a trailing slash.
  *

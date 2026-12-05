@@ -12,7 +12,9 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
   elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette selection under `ui.styles`,
   with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`,
   `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in `ui.compositions`.
-- Static, seasonal, monochrome, rose, and Material You color definitions.
+- Static, seasonal, monochrome, rose, and Material You color definitions, and
+  `ColorScheme.applyDynamicVariant` (`ui.mappers`), which turns the wallpaper scheme into the chosen
+  dynamic variant.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
   internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
 - Theme option/swatch composables.

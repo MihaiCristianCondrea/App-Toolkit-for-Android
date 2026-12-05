@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Av</string>
     <string name="weather_effect_rain">Regn</string>
     <string name="weather_effect_info">Med Automatiskt faller snö medan julpaletten används. Snö och regn faller med alla paletter.</string>
+    <string name="color_palette">Färgpalett</string>
+    <string name="screen_and_display_settings">Skärm- och visningsinställningar.</string>
+    <string name="summary_dark_theme">Dark Theme utnyttjar en djup bakgrund för att avsevärt förlänga batteritiden. För att aktivera det, navigera bara till din Androids systemhanterare och välj ditt föredragna tema i</string>
+    <string name="theme_mode">Temaläge</string>
 </resources>
