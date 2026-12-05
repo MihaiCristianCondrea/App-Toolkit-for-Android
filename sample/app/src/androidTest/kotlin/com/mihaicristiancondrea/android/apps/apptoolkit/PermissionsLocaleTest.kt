@@ -24,7 +24,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.hasScrollAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.platform.app.InstrumentationRegistry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.PermissionsScreen
 import org.junit.Assert.assertNotEquals
@@ -58,10 +61,15 @@ class PermissionsLocaleTest {
                 MaterialTheme { PermissionsScreen() }
             }
         }
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodes(hasScrollAction()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText(englishLabel))
         compose.onNodeWithText(englishLabel).assertExists()
 
         compose.runOnIdle { currentContext.value = romanian }
 
+        compose.onNode(hasScrollAction()).performScrollToNode(hasText(romanianLabel))
         compose.onNodeWithText(romanianLabel).assertExists()
         compose.onNodeWithText(englishLabel).assertDoesNotExist()
     }

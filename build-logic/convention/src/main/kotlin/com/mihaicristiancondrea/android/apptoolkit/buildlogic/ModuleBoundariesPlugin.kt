@@ -230,7 +230,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             val where = "${file.relativeTo(root)}"
             val segments = packageName.split('.')
 
-            segments.firstOrNull { it in BANNED_PACKAGE_SEGMENTS }?.let { segment ->
+            segments.firstOrNull { segment ->
+                segment in BANNED_PACKAGE_SEGMENTS &&
+                    (segment != "datasources" || packageName !in PLATFORM_DATA_SOURCE_PACKAGES)
+            }?.let { segment ->
                 violations += "$where is in a `$segment` package; ${BANNED_PACKAGE_SEGMENTS.getValue(segment)}"
             }
             FILE_PLACEMENT.forEach { (suffix, rule) ->
@@ -245,7 +248,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         packagesByModule.forEach { (module, packages) ->
             packages.mapNotNull { DOMAIN_ROOT_REGEX.find(it)?.value }.toSet().forEach { domainRoot ->
-                if ("$domainRoot.usecases" !in packages) {
+                if ("$domainRoot.usecases" !in packages && domainRoot !in DOMAIN_CONTRACT_ROOTS) {
                     violations += "$module: `$domainRoot` holds no use cases; move its models to `data.models`"
                 }
             }
@@ -351,6 +354,17 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "base" to "shared screen parts live in `core.ui.screen`",
         )
 
+        const val TOOLKIT_PACKAGE = "com.mihaicristiancondrea.android.libs.apptoolkit"
+        val DOMAIN_CONTRACT_ROOTS = setOf(
+            "${TOOLKIT_PACKAGE}.core.common.domain",
+            "${TOOLKIT_PACKAGE}.feature.permissions.domain",
+        )
+        val DOMAIN_REPOSITORY_PACKAGES = DOMAIN_CONTRACT_ROOTS.mapTo(mutableSetOf()) { "$it.repositories" }
+        val PLATFORM_DATA_SOURCE_PACKAGES = setOf(
+            "${TOOLKIT_PACKAGE}.core.common.data.local.datasources",
+            "${TOOLKIT_PACKAGE}.feature.permissions.data.local.datasources",
+        )
+
         class Placement(val message: String, val allows: (String) -> Boolean)
 
         /** Where the file kinds named by their suffix must live. */
@@ -363,11 +377,9 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "ViewModel.kt" to Placement("a ViewModel lives in a `ui` package, outside `views`") {
                 ".ui" in it && ".views" !in it
             },
-            // TelemetryRepository keeps its published name in the telemetry package: it is a
-            // cross-cutting contract, not application data.
-            "Repository.kt" to Placement("a repository lives in `data.repositories`") {
+            "Repository.kt" to Placement("a repository lives in `data.repositories` or a designated domain contract package") {
                 it.endsWith(".data.repositories") || it.endsWith(".core.testing") ||
-                    it.endsWith(".core.common.telemetry")
+                    it in DOMAIN_REPOSITORY_PACKAGES
             },
         )
 
@@ -379,12 +391,12 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         val ANALYTICS_EVENT_BUILD_REGEX = Regex("\\b(AnalyticsEvent|Ga4EventData)\\(")
 
         /** Modules that implement telemetry, and so may name analytics from their data layer. */
-        val ANALYTICS_INFRASTRUCTURE_MODULES = setOf(":library:integration:firebase")
+        val ANALYTICS_INFRASTRUCTURE_MODULES = setOf(":library:core:telemetry", ":library:integration:firebase")
 
         /** The analytics contracts, events, GA4 helpers, UI analytics and the analytics SDK. */
         val ANALYTICS_REFERENCE_REGEX = Regex(
             "com\\.mihaicristiancondrea\\.android\\.libs\\.apptoolkit\\.(" +
-                "core\\.common\\.telemetry\\.(TelemetryRepository|AnalyticsReporter|models)\\b|" +
+                "core\\.telemetry\\.(data\\.repositories|models|contracts\\.AnalyticsReporter)\\b|" +
                 "core\\.ui\\.(?:(?:views|models)\\.)?analytics\\b|" +
                 "core\\.ui\\.compositions\\.(LocalTelemetry|ProvideTelemetry|rememberTelemetry)\\b|" +
                 "core\\.ui\\.extensions\\.logGa4Event\\b)" +

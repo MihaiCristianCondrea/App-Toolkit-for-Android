@@ -22,6 +22,7 @@
     <string name="foreground_service">포그라운드 서비스 [FOREGROUND_SERVICE]</string>
     <string name="internet">인터넷 [INTERNET]</string>
     <string name="normal">일반</string>
+    <string name="other_permissions">기타 권한</string>
     <string name="permissions">권한</string>
     <string name="post_notifications">알림 게시 [POST_NOTIFICATIONS]</string>
     <string name="runtime">런타임</string>

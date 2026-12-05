@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensi
 import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
@@ -54,7 +54,7 @@ class PackageNameClipboardExtensionsTest {
 
     @Test
     fun `a successful copy uses only the system confirmation when available`() {
-        val clipboard = FakeClipboardWriter(confirmsCopies = true)
+        val clipboard = FakeClipboardRepository(confirmsCopies = true)
 
         assertTrue(context.copyPackageName(clipboard = clipboard, packageName = "com.example.app"))
 
@@ -65,7 +65,7 @@ class PackageNameClipboardExtensionsTest {
 
     @Test
     fun `a successful copy shows one toast when the system does not confirm it`() {
-        val clipboard = FakeClipboardWriter(confirmsCopies = false)
+        val clipboard = FakeClipboardRepository(confirmsCopies = false)
 
         assertTrue(context.copyPackageName(clipboard = clipboard, packageName = "com.example.app"))
 
@@ -76,7 +76,7 @@ class PackageNameClipboardExtensionsTest {
 
     @Test
     fun `an invalid package is not copied or confirmed`() {
-        val clipboard = FakeClipboardWriter(confirmsCopies = false)
+        val clipboard = FakeClipboardRepository(confirmsCopies = false)
 
         assertFalse(context.copyPackageName(clipboard = clipboard, packageName = ""))
 
@@ -86,7 +86,7 @@ class PackageNameClipboardExtensionsTest {
 
     @Test
     fun `a rejected copy never shows a success toast`() {
-        val clipboard = FakeClipboardWriter(
+        val clipboard = FakeClipboardRepository(
             confirmsCopies = false,
             failure = IllegalStateException("Clipboard rejected the write"),
         )
@@ -97,10 +97,10 @@ class PackageNameClipboardExtensionsTest {
         verify(exactly = 0) { Toast.makeText(context, any<CharSequence>(), any()) }
     }
 
-    private class FakeClipboardWriter(
+    private class FakeClipboardRepository(
         override val confirmsCopies: Boolean,
         private val failure: Throwable? = null,
-    ) : ClipboardWriter {
+    ) : ClipboardRepository {
         val entries = mutableListOf<Pair<String, String>>()
 
         override fun copyText(label: String, text: String, isSensitive: Boolean) {

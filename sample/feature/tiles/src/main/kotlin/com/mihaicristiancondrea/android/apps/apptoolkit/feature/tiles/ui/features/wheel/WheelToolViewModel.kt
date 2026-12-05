@@ -21,7 +21,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.random.Random

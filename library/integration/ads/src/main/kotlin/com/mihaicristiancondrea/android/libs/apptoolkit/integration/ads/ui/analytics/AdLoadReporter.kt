@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.anal
 
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotLoadException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotNotRequestedException

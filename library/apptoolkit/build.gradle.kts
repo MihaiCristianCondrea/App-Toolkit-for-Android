@@ -94,6 +94,7 @@ dependencies {
     testRuntimeOnly(dependencyNotation = libs.test.junit.vintage.engine)
     // Internal modules
     api(project(":library:core:common"))
+    api(project(":library:core:telemetry"))
     api(project(":library:integration:gms"))
     api(project(":library:core:datastore"))
     api(project(":library:core:network"))

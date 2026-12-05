@@ -22,6 +22,7 @@
     <string name="foreground_service">Serviciu în prim-plan [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Alte permisiuni</string>
     <string name="permissions">Permisiuni</string>
     <string name="post_notifications">Afișează notificări [POST_NOTIFICATIONS]</string>
     <string name="runtime">Timp de rulare</string>

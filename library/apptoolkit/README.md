@@ -35,7 +35,7 @@ through Gradle `api` dependencies.
 
 ## Depends on
 
-- `:library:core:common`, `:library:core:datastore`, `:library:core:network`, `:library:core:ui`,
+- `:library:core:common`, `:library:core:telemetry`, `:library:core:datastore`, `:library:core:network`, `:library:core:ui`,
   `:library:core:designsystem`, `:library:navigation` and `:library:shell` to assemble common
   infrastructure, UI contracts and the shell.
 - Every `:library:feature` module to provision toolkit ViewModels and repositories and to call each

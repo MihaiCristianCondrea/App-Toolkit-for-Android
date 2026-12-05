@@ -31,7 +31,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable

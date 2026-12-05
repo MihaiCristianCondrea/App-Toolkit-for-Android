@@ -17,7 +17,7 @@ service wiring.
 
 ## Does not own
 
-- The SDK-neutral `TelemetryRepository` contract, owned by `:library:core:common`.
+- The SDK-neutral `TelemetryRepository` contract, owned by `:library:core:telemetry`.
 - User consent decisions and the stored consent and diagnostics choices, owned by
   [`:library:integration:consent`](../consent/README.md), which applies them through
   `TelemetryCollection`. [`:library:feature:diagnostics`](../../feature/diagnostics/README.md) is the
@@ -25,8 +25,9 @@ service wiring.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for the `TelemetryRepository` contract and shared
+- [`:library:core:telemetry`](../../core/telemetry/README.md) for the `TelemetryRepository` contract and
   analytics values.
+- [`:library:core:common`](../../core/common/README.md) for shared platform APIs.
 
 Firebase Analytics, Crashlytics, Performance, and Messaging materially define this module.
 
@@ -52,7 +53,7 @@ flowchart TD
 
 ## Architectural decisions
 
-- Features depend on the SDK-neutral contracts in `core.common.telemetry`; only this module imports
+- Features depend on the SDK-neutral contracts in `core.telemetry`; only this module imports
   concrete Firebase products for telemetry. `FirebaseTelemetryRepository` implements all of them as
   one `TelemetryRepository`, bound once, and `telemetryModule` hands the same instance out as
   `AnalyticsReporter`, `DiagnosticsReporter` and `TelemetryCollection`, so Firebase is set up once.

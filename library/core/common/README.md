@@ -3,7 +3,7 @@
 ## Purpose
 
 Holds low-level contracts, domain result types, host configuration, dispatchers, constants, and
-Android utility abstractions shared across the toolkit.
+Android platform services shared across the toolkit.
 
 ## Owns
 
@@ -21,32 +21,20 @@ Android utility abstractions shared across the toolkit.
   `data/transformers` trims and checks a raw value.
 - `ApiHost` and `GithubConstants` in `data/constants`, and the URL builders in `data/transformers`:
   `appsUrl`, `appDetailsUrl` and `appChangelogUrl` for the metadata API, and `githubChangelogUrl`.
-- Analytics and billing value models, and the application-facing theme preference model.
-- `ui.adapters.ClipboardWriter` and its `SystemClipboardWriter`, the UI bridge to the system
-  clipboard, so a ViewModel copies text without holding a `Context`. It holds no application data. It
-  also says whether the system confirms copies itself. A host replaces it by binding its own
-  `ClipboardWriter` after the Toolkit modules.
+- Billing value models and the application-facing theme preference model.
+- `ClipboardRepository` writes text through `DefaultClipboardRepository` and the system-backed
+  `ClipboardLocalDataSource`. The source applies Android's sensitive preview flag and reports
+  whether Android shows its own copy confirmation. Bind a replacement repository after the
+  Toolkit modules to override it.
 - The failures the data layer throws: `NetworkException` and `StorageException`, each with a
   `reason`. Translating into them belongs to `:library:core:network` and `:library:core:datastore`,
   and the text a screen shows for them to `:library:core:ui`.
-- The vendor-neutral telemetry contracts in `core.common.telemetry`, split by responsibility:
-  `AnalyticsReporter` (GA4 events, screen views, user properties), `DiagnosticsReporter`
-  (breadcrumbs and non-fatal reports) and `TelemetryCollection` (the consent-driven collection
-  switches). `TelemetryRepository` is all three, for the UI layer; `telemetryModule` binds the
-  three to the app's one `TelemetryRepository`. The analytics models are in `telemetry.models`,
-  with `TrackedScreen`, the stable name and class of a screen that `ScreenHost` reports.
-- `AnalyticsObserver`, the app's on-device listener to its own analytics, and
-  `ObservedTelemetryRepository`, which hands every event and screen view to the observers after the
-  app's `TelemetryRepository` reports it. An app learns from it what the person does, such as which
-  tools they open and finish, to order its own suggestions. Observers see events whatever the
-  analytics consent, so what they receive must never leave the device.
 - Dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
-- `corePlatformModule(hostBuildConfig)` in `di.modules` (with `telemetryModule`), the Koin bindings for this module's defaults:
+- Koin bindings in `di.modules`. `corePlatformModule(hostBuildConfig)` and `clipboardModule` bind
   `StandardDispatchers`, the installed-apps, AdMob application ID, clipboard and build-info
-  sources, and the Android Apps metadata API host. `appToolkitFoundationModules` includes it. It
-  is a function, so each call returns a fresh module for its Koin graph.
+  sources, and the Android Apps metadata API host. `appToolkitFoundationModules` includes both.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
@@ -59,11 +47,12 @@ Android utility abstractions shared across the toolkit.
 - DataStore implementations, owned by [`:library:core:datastore`](../datastore/README.md).
 - HTTP clients and network error mapping, owned by [`:library:core:network`](../network/README.md).
 - Compose state and components, owned by [`:library:core:ui`](../ui/README.md).
+- Telemetry contracts, owned by [`:library:core:telemetry`](../telemetry/README.md).
 - Firebase and Billing SDK implementations, owned by their integration modules.
 
 ## Depends on
 
-No internal Gradle modules. This is the bottom shared runtime dependency for most toolkit modules.
+[`:library:core:telemetry`](../telemetry/README.md) for startup diagnostics.
 
 ## Used by
 
@@ -88,22 +77,14 @@ flowchart TD
     Helpers --> Contracts
     Dispatchers[DispatcherProvider] --> Consumers[Core, feature, integration, and navigation modules]
     Contracts --> Consumers
-    Models[Theme / analytics / billing values] --> Consumers
+    Models[Theme and billing values] --> Consumers
     Consumers --> Implementations[Datastore, Firebase, Billing, UI implementations]
     Implementations -. implement .-> Contracts
 ```
 
 ## Architectural decisions
 
-- **Analytics belong to the UI layer; diagnostics belong everywhere.** Code under `data/` and
-  `domain/` takes `DiagnosticsReporter`, and `TelemetryCollection` where it applies consent, never
-  `AnalyticsReporter` or `TelemetryRepository`. A repository returns its outcome, and the screen or
-  ViewModel that asked reports the product event. Breadcrumbs and non-fatal reports stay in
-  repositories, because a background failure that never reaches a screen still has to be seen.
-  `checkModuleBoundaries` enforces this, with `:library:integration:firebase` as the one module
-  allowed to name analytics from its data layer, because it implements them.
-
-- `common` is the lowest shared production boundary, so it defines narrow SDK-neutral contracts
+- `common` defines narrow SDK-neutral contracts
   while concrete Firebase, Billing, persistence, and UI implementations live above it.
 - Android helpers remain behind small interfaces when tests or host substitution need a boundary;
   pure constants and extensions stay concrete.
@@ -124,7 +105,7 @@ blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io`
 overloads on API 33 and later. Below API 33 they call the integer overloads, the only ones those
 versions have. They are the only places in the Toolkit that call those deprecated overloads:
 `getVersionMetadata`, the AdMob app id data source, the Google Play services version lookup and the
-startup permission check go through them. Both throw `PackageManager.NameNotFoundException` for a
+startup permission check go through them. The Permissions page also uses the package lookup. Both throw `PackageManager.NameNotFoundException` for a
 missing or hidden package. `PackageInfo.toAppVersionMetadata()` (`data/mappers`) reads the version
 name and the long version code with `PackageInfoCompat.getLongVersionCode`. `getVersionMetadata`
 and the Google Play services lookup both use it; the Play services lookup catches only
@@ -132,10 +113,9 @@ and the Google Play services lookup both use it; the Play services lookup catche
 
 ## Public contracts
 
-- `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
-  `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `corePlatformModule`,
-  `ApplicationStartup`, `DispatcherProvider`, and provider/helper interfaces.
-- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, `ui.adapters.ClipboardWriter`, DI qualifiers, common
+- `corePlatformModule`, `clipboardModule`, `ApplicationStartup`, `DispatcherProvider`,
+  and provider interfaces.
+- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, `domain.repositories.ClipboardRepository`, DI qualifiers, common
   result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
@@ -149,7 +129,7 @@ and the Google Play services lookup both use it; the Play services lookup catche
 ## Current risks
 
 The module has a broad surface spanning domain values, Android helpers, DI metadata, ads, billing,
-and Firebase contracts. That breadth makes it easy for unrelated concerns to accumulate in the
+and platform services. That breadth makes it easy for unrelated concerns to accumulate in the
 lowest-level dependency.
 
 ## Migration notes

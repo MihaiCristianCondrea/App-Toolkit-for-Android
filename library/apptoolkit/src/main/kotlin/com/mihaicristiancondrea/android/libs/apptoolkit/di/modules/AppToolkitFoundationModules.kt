@@ -18,8 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.clipboardModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.telemetryModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.di.modules.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
@@ -43,6 +44,7 @@ fun appToolkitFoundationModules(
 ): List<Module> =
     listOf(
         telemetryModule,
+        clipboardModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
         legalLinksModule,

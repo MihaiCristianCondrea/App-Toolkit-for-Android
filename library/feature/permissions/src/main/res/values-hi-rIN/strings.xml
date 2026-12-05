@@ -22,6 +22,7 @@
     <string name="foreground_service">अग्रभूमि सेवा [FOREGROUND_SERVICE]</string>
     <string name="internet">इंटरनेट [INTERNET]</string>
     <string name="normal">सामान्य</string>
+    <string name="other_permissions">अन्य अनुमतियाँ</string>
     <string name="permissions">अनुमतियाँ</string>
     <string name="post_notifications">सूचनाएं पोस्ट करें [POST_NOTIFICATIONS]</string>
     <string name="runtime">रनटाइम</string>

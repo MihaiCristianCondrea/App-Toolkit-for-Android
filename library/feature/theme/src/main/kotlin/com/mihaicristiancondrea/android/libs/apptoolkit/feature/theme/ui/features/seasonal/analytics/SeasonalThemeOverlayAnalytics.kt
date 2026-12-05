@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 internal const val SEASONAL_THEME_OVERLAY_SCREEN_NAME: String = "SeasonalThemeOverlay"
 

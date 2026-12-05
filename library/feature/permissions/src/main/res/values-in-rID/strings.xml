@@ -22,6 +22,7 @@
     <string name="foreground_service">Layanan latar depan [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Izin lainnya</string>
     <string name="permissions">Izin</string>
     <string name="post_notifications">Posting notifikasi [POST_NOTIFICATIONS]</string>
     <string name="runtime">Runtime</string>

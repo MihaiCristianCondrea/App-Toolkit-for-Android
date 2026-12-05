@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
 /** The main activity's screen, the one its ViewModel reports operations under. */
 val MAIN_SCREEN: TrackedScreen = TrackedScreen(name = "Main", className = "MainScreen")

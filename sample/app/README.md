@@ -98,10 +98,10 @@ The target SDK remains 37 and the minimum SDK remains 26.
 
 - Host apps should use the Toolkit's shared ads preference rather than seeding a local enabled
   value. It starts disabled until persisted storage answers and retries transient read failures.
-  The Permissions page is now static Compose UI: keep `permissionsScreen()`/`PermissionsScreen()`,
-  and remove manual `permissionsModule` registration and references to its former loading ViewModel.
-  The standard `appToolkitModules` graph already reflects this change. Shell defaults use
-  `BackEdgeStyle.System`; explicit developer choices remain in effect until reset.
+- The Permissions page reads the host's installed manifest. Keep `permissionsScreen()` and
+  `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`.
+  The standard `appToolkitModules` graph installs it.
+- Shell defaults use `BackEdgeStyle.System`. Explicit developer choices remain in effect until reset.
 - Automatic consent requests run once per ViewModel session. If `requestConsent` throws
   `ConsentException` with `Reason.HOST_UNAVAILABLE`, clear the session guard and record a breadcrumb
   inside the `launchReport` block, then return without an error message or nonfatal report. The next

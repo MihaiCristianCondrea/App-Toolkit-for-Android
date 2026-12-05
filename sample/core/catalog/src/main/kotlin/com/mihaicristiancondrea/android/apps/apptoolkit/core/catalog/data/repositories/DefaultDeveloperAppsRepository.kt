@@ -21,7 +21,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.local.
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.DeveloperAppsRemoteDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.runSuspendCatching
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.networkCall

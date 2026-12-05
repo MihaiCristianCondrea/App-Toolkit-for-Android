@@ -22,6 +22,7 @@
     <string name="foreground_service">Serbisyo sa foreground [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Iba pang pahintulot</string>
     <string name="permissions">Mga Pahintulot</string>
     <string name="post_notifications">Mag-post ng mga notipikasyon [POST_NOTIFICATIONS]</string>
     <string name="runtime">Runtime</string>

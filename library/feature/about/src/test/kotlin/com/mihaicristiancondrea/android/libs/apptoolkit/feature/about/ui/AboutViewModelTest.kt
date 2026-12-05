@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -67,7 +67,7 @@ class AboutViewModelTest {
 
     private val seasonalThemes: SeasonalThemeRepository = mockk(relaxed = true)
 
-    private val clipboard = FakeClipboardWriter()
+    private val clipboard = FakeClipboardRepository()
 
     private fun createViewModel(
         repository: AboutRepository = object : AboutRepository {
@@ -389,10 +389,10 @@ class AboutViewModelTest {
         }
 
     /** Records each accepted copy; [accepts] and [confirmsCopies] set how the system behaves. */
-    private class FakeClipboardWriter(
+    private class FakeClipboardRepository(
         var accepts: Boolean = true,
         override var confirmsCopies: Boolean = false,
-    ) : ClipboardWriter {
+    ) : ClipboardRepository {
         val copies: MutableList<Pair<String, String>> = mutableListOf()
 
         override fun copyText(label: String, text: String, isSensitive: Boolean) {

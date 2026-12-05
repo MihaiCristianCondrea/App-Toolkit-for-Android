@@ -22,6 +22,7 @@
     <string name="foreground_service">フォアグラウンドサービス [FOREGROUND_SERVICE]</string>
     <string name="internet">インターネット [INTERNET]</string>
     <string name="normal">通常</string>
+    <string name="other_permissions">その他の権限</string>
     <string name="permissions">権限</string>
     <string name="post_notifications">通知の投稿 [POST_NOTIFICATIONS]</string>
     <string name="runtime">ランタイム</string>

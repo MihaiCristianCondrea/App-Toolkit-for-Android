@@ -23,7 +23,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 
 /**
  * Requests consent through UMP and applies consent choices through
- * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryCollection], so the
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.TelemetryCollection], so the
  * bound telemetry implementation enables or disables its SDKs. Every function is safe to call from
  * the main thread.
  */

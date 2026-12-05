@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
 /** The Numbers tab and the tools it opens. */
 val NUMBERS_SCREEN: TrackedScreen = TrackedScreen(name = "Numbers", className = "NumbersScreen")

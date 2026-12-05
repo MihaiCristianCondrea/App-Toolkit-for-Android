@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /**
  * Logs app-card interactions from app list style screens in a consistent GA4 format.

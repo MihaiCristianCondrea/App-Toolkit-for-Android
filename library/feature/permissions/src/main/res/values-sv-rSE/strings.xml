@@ -22,6 +22,7 @@
     <string name="foreground_service">Förgrundstjänst [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Andra behörigheter</string>
     <string name="permissions">Behörigheter</string>
     <string name="post_notifications">Skicka aviseringar [POST_NOTIFICATIONS]</string>
     <string name="runtime">Körningstid</string>

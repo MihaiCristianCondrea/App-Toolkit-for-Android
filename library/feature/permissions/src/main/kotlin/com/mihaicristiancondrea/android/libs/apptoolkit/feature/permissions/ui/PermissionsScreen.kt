@@ -25,10 +25,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItemsIndexed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
@@ -36,17 +39,30 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.analytics.PERMISSIONS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.providers.permissionsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.contracts.PermissionsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.mappers.toPermissionSettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.viewmodels.PermissionsViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
-/** Describes permissions. Text resolves against the current UI locale on every configuration change. */
+/** Describes the permissions in the host application's installed manifest. */
 @Composable
 fun PermissionsScreen() {
-    // A fixed catalogue: nothing loads, so the screen reports its visits and no status.
+    val viewModel: PermissionsViewModel = koinViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
     ScreenHost(screen = PERMISSIONS_SCREEN) {
-        PermissionsScreenContent(
-            paddingValues = contentPadding(),
-            settingsConfig = permissionsConfig(),
-        )
+        val padding = contentPadding()
+        ScreenStateHandler(
+            state = state.permissions,
+            contentPadding = padding,
+            onRetry = { viewModel.onEvent(event = PermissionsEvent.Load) },
+            showAd = false,
+        ) { ready ->
+            PermissionsScreenContent(
+                paddingValues = padding,
+                settingsConfig = ready.value.toPermissionSettingsConfig(),
+            )
+        }
     }
 }
 

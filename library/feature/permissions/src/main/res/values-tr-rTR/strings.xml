@@ -22,6 +22,7 @@
     <string name="foreground_service">Ön plan hizmeti [FOREGROUND_SERVICE]</string>
     <string name="internet">İnternet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Diğer izinler</string>
     <string name="permissions">İzinler</string>
     <string name="post_notifications">Bildirim gönder [POST_NOTIFICATIONS]</string>
     <string name="runtime">Çalışma zamanı</string>

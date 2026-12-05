@@ -17,11 +17,12 @@
 - `NoDataAdContent` in `core.ui.providers`: `NoDataScreen` draws its ad through this Koin-bound
   contract, which `adsIntegrationModule` binds, so `:library:core:ui` has no ads dependency.
 - `corePlatformModule(hostBuildConfig)` in `core.common.di.modules` binds the dispatchers, installed-apps,
-  AdMob application ID source, `ClipboardWriter`, `BuildInfo` and the apps metadata host.
+  AdMob application ID source, `BuildInfo` and the apps metadata host.
   `appToolkitFoundationModules` includes it.
 - `BuildInfo` in `core.common.data.models`: the host's application ID, version name, version code
   (`Long`) and debug flag, bound once from `AppToolkitHostBuildConfig` without the GitHub token.
-- `ClipboardWriter` and `SystemClipboardWriter` in `core.common.ui.adapters`.
+- `clipboardModule` binds the system-backed `ClipboardRepository` in
+  `core.common.domain.repositories`. The Toolkit foundation includes it.
 - `FaqLocalDataSource` and `FaqRemoteDataSource` are interfaces, with `ResourceFaqLocalDataSource`
   and `KtorFaqRemoteDataSource` as the defaults. A host replaces either source alone; the FAQ
   repository keeps its normalization and fallback policy.
@@ -121,7 +122,12 @@
   or data source in place of `DataStoreNamesConstants`.
 - The permission usage activity theme is now `LibraryPermissionUsageTheme`.
 - Load `dataStoreModule`, `consentModule` and `updateModule` as properties in Koin setup.
-- The permission catalogue renderer is now `PermissionsScreenContent`. Import `FaqMenuActions`
+- The Permissions page lists the permissions in the host's installed manifest, including
+  those merged from dependencies. Load `permissionsModule` in manually assembled graphs.
+  `PermissionsScreenContent` still renders a host-supplied catalogue.
+- Vendor-neutral telemetry moved to `:library:core:telemetry`. Update `core.common.telemetry`
+  imports and import `telemetryModule` from `core.telemetry.di.modules`.
+- Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 
 - Ad code moved to `:library:integration:ads`. The ad views live in `integration.ads.ui.views`
@@ -175,7 +181,7 @@
   `clampDynamicPaletteVariant` (replacing `StaticPaletteIds.sanitize` and
   `DynamicPaletteVariant.clamp`) to `core.common.data.transformers`, and `AdLoadReporter` to
   `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
-  is internal; use `ClipboardWriter`.
+  is internal; use `ClipboardRepository`.
 - Onboarding pages are data. A host binds an `OnboardingPagesDataSource` returning an
   `OnboardingPages` snapshot of `OnboardingPage.Info` (string and drawable resource ids) and
   `OnboardingPage.Custom` pages, which the screen reads through `OnboardingPagesRepository` and its
@@ -274,7 +280,8 @@
   See the migration guide.
 - `BuildInfoRepository` and `DefaultBuildInfoRepository`; bind or inject `BuildInfo`.
   `AppVersionInfo`; FAQ reads `BuildInfo`.
-- `ClipboardRepository` and `DefaultClipboardRepository`; inject `ClipboardWriter`.
+- The old `core.common.data.repositories.ClipboardRepository` and its public default.
+  Inject `core.common.domain.repositories.ClipboardRepository`.
 - `BillingCore`; inject `BillingRepository`.
 - `GenericErrorText` (`core.ui.screen`). Use `UiText.StringResource(R.string.screen_error_generic)`
   from `:library:core:ui`.

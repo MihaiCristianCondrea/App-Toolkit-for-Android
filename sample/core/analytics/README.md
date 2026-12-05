@@ -25,7 +25,7 @@ Firebase transport or Compose tracking APIs.
 
 ## Depends on
 
-- [`:library:core:common`](../../../library/core/common/README.md) for `TrackedScreen`, the
+- [`:library:core:telemetry`](../../../library/core/telemetry/README.md) for `TrackedScreen`, the
   library's UI-free screen descriptor that `ScreenHost` reports.
 - Compose runtime only because all sample library modules currently apply the shared Compose
   convention plugin.

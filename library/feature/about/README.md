@@ -70,7 +70,7 @@ flowchart TD
     Repo --> Device["AboutDeviceInfoDataSource"]
     Repo --> Gms["GooglePlayServicesRepository"]
     VM --> Mapper["toAboutItems()"]
-    VM --> Clipboard["ClipboardWriter"]
+    VM --> Clipboard["ClipboardRepository"]
     VM --> Unlock["SeasonalThemeRepository"]
 ```
 
@@ -81,10 +81,10 @@ flowchart TD
   preferences) with titles, summaries, actions, and card positions. `AboutScreenContent` renders
   the rows and forwards their actions to `ScreenActionHandler`.
 - The clipboard is a UI platform bridge, so `AboutViewModel` writes it through
-  `ClipboardWriter` from `:library:core:common` and holds no `Context`. The write runs on the
+  `ClipboardRepository` from `:library:core:common` and holds no `Context`. The write runs on the
   main dispatcher, where `viewModelScope` already is, because it is a system UI interaction.
 - A successful copy is confirmed in-app only where the system does not confirm it itself
-  (`ClipboardWriter.confirmsCopies`, true from Android 13, which raises its own clipboard
+  (`ClipboardRepository.confirmsCopies`, true from Android 13, which raises its own clipboard
   preview). A failed copy raises no system UI on any version, so it is always reported. A fake
   writer sets both cases in tests, without a device.
 - `AboutItemAction.CopyToClipboard` carries the label, the exact text, and an optional confirmation

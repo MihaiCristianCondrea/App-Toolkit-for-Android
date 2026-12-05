@@ -39,6 +39,7 @@ android {
 
 dependencies {
     api(project(":library:core:common"))
+    api(project(":library:core:telemetry"))
     api(platform(libs.firebase.bom))
     api(libs.firebase.analytics)
     api(libs.firebase.crashlytics)

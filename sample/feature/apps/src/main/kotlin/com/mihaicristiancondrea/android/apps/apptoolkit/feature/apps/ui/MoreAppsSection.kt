@@ -52,7 +52,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.M
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
@@ -107,7 +107,7 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
     val installedApps: InstalledAppsRepository = koinInject()
-    val clipboard: ClipboardWriter = koinInject()
+    val clipboard: ClipboardRepository = koinInject()
     // Opens an installed app, and falls back to its store page when it cannot be launched.
     val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
     val detailsActionLauncher = remember(context, installedApps) { AppActionLauncher(context = context, installedApps = installedApps) }

@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.adapters.ClipboardWriter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logUnlockAchievement
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
@@ -44,7 +44,7 @@ import kotlinx.coroutines.Job
  */
 class AboutViewModel(
     private val aboutRepository: AboutRepository,
-    private val clipboard: ClipboardWriter,
+    private val clipboard: ClipboardRepository,
     telemetryRepository: TelemetryRepository,
     private val seasonalThemes: SeasonalThemeRepository,
 ) : LoggedScreenViewModel<AboutUiState, AboutEvent>(
