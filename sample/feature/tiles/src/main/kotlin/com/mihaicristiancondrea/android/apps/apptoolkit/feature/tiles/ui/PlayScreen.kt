@@ -105,7 +105,9 @@ fun PlayScreen() {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
-    val catalogTools = catalogState.workspaceTools(toolIds = WorkspaceToolIds.PLAY)
+    val catalogTools = androidx.compose.runtime.remember(catalogState.categories) {
+        catalogState.workspaceTools(toolIds = WorkspaceToolIds.PLAY)
+    }
     val coin: CoinFlipToolViewModel = koinViewModel()
     val dice: DiceRollToolViewModel = koinViewModel()
     val random: RandomNumberToolViewModel = koinViewModel()
@@ -131,7 +133,7 @@ fun PlayScreen() {
 internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiState,
     random: RandomNumberToolUiState, wheel: WheelToolUiState, padding: PaddingValues, searchQuery: String = "",
     onFlip: () -> Unit = {}, onRoll: () -> Unit = {},
-    catalogTools: List<ToolkitTile> = WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles(), onTileAdded: (String) -> Unit = {},
+    catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles() }, onTileAdded: (String) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {

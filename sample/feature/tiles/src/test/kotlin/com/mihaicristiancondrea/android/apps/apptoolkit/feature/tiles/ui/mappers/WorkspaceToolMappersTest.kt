@@ -46,6 +46,7 @@ class WorkspaceToolMappersTest {
                 )
             },
             { assertTrue(measureTools.all { it.status == ToolkitTileStatus.Available }) },
+            { assertTrue(measureTools.all { it.titleResId != 0 && it.summaryResId != 0 }) },
             {
                 assertEquals(
                     mapOf(
@@ -80,6 +81,7 @@ class WorkspaceToolMappersTest {
                 )
             },
             { assertTrue(playTools.all { it.status == ToolkitTileStatus.Available }) },
+            { assertTrue(playTools.all { it.titleResId != 0 && it.summaryResId != 0 }) },
             {
                 assertEquals(
                     mapOf(

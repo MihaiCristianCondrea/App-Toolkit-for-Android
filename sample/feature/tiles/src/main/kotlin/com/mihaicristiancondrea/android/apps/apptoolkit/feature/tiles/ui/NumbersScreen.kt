@@ -99,7 +99,9 @@ fun NumbersScreen() {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
-    val catalogTools = catalogState.workspaceTools(toolIds = WorkspaceToolIds.MEASURE)
+    val catalogTools = androidx.compose.runtime.remember(catalogState.categories) {
+        catalogState.workspaceTools(toolIds = WorkspaceToolIds.MEASURE)
+    }
     val counter: CounterToolViewModel = koinViewModel()
     val bill: BillSplitterToolViewModel = koinViewModel()
     val converter: UnitConverterToolViewModel = koinViewModel()
@@ -130,7 +132,7 @@ internal fun NumbersScreenContent(
     reaction: ReactionTestToolUiState = ReactionTestToolUiState(), searchQuery: String = "",
     onCounter: (CounterToolEvent) -> Unit = {},
     protractorAngle: Float = 45f,
-    catalogTools: List<ToolkitTile> = WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles(),
+    catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles() },
     onTileAdded: (String) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
