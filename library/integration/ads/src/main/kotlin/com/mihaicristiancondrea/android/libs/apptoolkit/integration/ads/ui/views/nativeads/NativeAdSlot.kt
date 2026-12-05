@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -35,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.nativeAdPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.debug.AdSlotDebugPlaceholder
 import org.koin.compose.koinInject
 
 /**

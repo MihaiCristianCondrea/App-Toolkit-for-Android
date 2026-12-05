@@ -10,10 +10,16 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 - `di.adsIntegrationModule()` binds the ads manager, settings repository, ViewModel, `AdLoadReporter`,
   and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts
   supply their placement configuration and foundation providers.
-- The ad rendering primitives: `NativeAdSlot`, `AdBanner`, `BottomAppBarNativeAdBanner`,
-  `NoDataNativeAdCard`, `rememberNativeAd`, `rememberNativeAdState`, `NativeAdCache`, the renderer
-  and view factories (`NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder` and
-  the view builders) in `ui/views`; their models (`AdsConfig`, `NativeAdPresentation`,
+- The ad rendering primitives, in `ui/views` by kind:
+  - `banners`: `AdBanner`.
+  - `nativeads`: `NativeAdSlot`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`,
+    `rememberNativeAd`, `rememberNativeAdState`, `NativeAdCache` and the renderer.
+  - `nativeads/templates`: the Android View templates a host can reuse in its own factory:
+    `NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder`, the view and
+    drawable builders, and `AspectRatioFrameLayout`.
+  - `settings`: the ads settings list. `debug`: `AdSlotDebugPlaceholder`.
+
+  Their models (`AdsConfig`, `NativeAdPresentation`,
   `NativeAdStyle`, `NativeAdPalette`, `NativeAdSlotState`) in `ui/models`; `AdSlotLoadException` and
   `AdSlotNotRequestedException` in `ui/exceptions`; and `AdLoadReporter` in `ui/analytics`.
 - `LocalAdsEnabled` and `rememberAdsEnabled` in `ui/compositions`, with `LocalNativeAdLoaderClient`
@@ -383,7 +389,7 @@ The toolkit owns *primitives*; a feature owns its *placements*. The rule:
 
 | Kind                                                    | Lives in                                | Example                          |
 |---------------------------------------------------------|-----------------------------------------|----------------------------------|
-| Loading, lifecycle, view tree, palette, disclosure       | this module, `ui/views`                 | `NativeAdSlot`, `NativeAdRenderer` |
+| Loading, lifecycle, view tree, palette, disclosure       | this module, `ui/views/nativeads`       | `NativeAdSlot`, `NativeAdRenderer` |
 | A shape an ad can take                                   | `NativeAdPresentation`                   | `Featured`, `Compact`, `GridRow`  |
 | A card only one screen draws                             | that feature's own `ui/views/ads`        | `FaqNativeAdCard`                 |
 | A card only the sample draws                             | the sample feature's `ui/views/ads`      | `QuickToolsNativeAdCard`          |
@@ -554,7 +560,7 @@ asset. Your instinct was right: written in Compose, still based on Android views
 ### What this library does instead, and why
 
 The toolkit builds the view tree in Kotlin once per `NativeAdPresentation` and skips the per-asset
-`ComposeView` layer entirely. See `NativeAdRenderer` in `ui/views`.
+`ComposeView` layer entirely. See `NativeAdRenderer` in `ui/views/nativeads`.
 
 |                  | Google's sample                        | This toolkit                            |
 |------------------|----------------------------------------|-----------------------------------------|

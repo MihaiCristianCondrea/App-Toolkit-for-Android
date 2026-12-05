@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.DefaultNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.DefaultNativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewFactory
 
 /**
  * The [NativeAdViewFactory] used to build native ad views below this point in the composition.

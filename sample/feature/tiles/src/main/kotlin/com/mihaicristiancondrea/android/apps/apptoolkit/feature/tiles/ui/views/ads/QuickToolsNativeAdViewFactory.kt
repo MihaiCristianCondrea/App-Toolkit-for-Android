@@ -31,17 +31,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exten
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.withTopMargin
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.DefaultNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewHolder
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.advertiserView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.bodyView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.callToActionView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.headlineView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.iconFrameView
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeAdRoot
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.roundedDrawable
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.sponsoredLabelView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.DefaultNativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewFactory
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewHolder
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.advertiserView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.bodyView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.callToActionView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.headlineView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.iconFrameView
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.nativeAdRoot
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.roundedDrawable
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.sponsoredLabelView
 
 /**
  * The Quick Tools ad as the marketing kit draws it (`.qt-ad` in marketing/ui/src/kit/kit.css): a

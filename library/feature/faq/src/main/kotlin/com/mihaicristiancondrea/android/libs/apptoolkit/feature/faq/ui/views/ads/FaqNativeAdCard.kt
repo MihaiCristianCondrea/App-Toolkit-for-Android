@@ -32,7 +32,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.rememberNativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdSlot
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdSlot
 
 /**
  * Displays a compact native ad styled for the FAQ question and support cards.

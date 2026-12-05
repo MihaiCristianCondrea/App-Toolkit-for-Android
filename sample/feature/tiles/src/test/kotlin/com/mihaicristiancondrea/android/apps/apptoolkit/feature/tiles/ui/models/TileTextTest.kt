@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.VisibleTileText
 import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
 

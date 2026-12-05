@@ -41,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as D
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.BottomAppBarNativeAdBanner
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.BottomAppBarNativeAdBanner
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.compositions.LocalShellNavigator

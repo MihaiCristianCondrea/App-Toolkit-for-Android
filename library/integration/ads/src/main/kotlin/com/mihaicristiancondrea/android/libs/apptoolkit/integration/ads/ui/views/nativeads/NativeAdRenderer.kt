@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -32,6 +32,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewHolder
 
 /**
  * Renders [nativeAd] inside a programmatically built [NativeAdView].

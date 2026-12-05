@@ -18,7 +18,7 @@
 @file:JvmName("NativeAdViewBuildersKt")
 @file:JvmMultifileClass
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates
 
 import android.content.Context
 import android.view.Gravity

@@ -36,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analy
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsLearnMoreEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.AdsSettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.AdsSettingsList
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.settings.AdsSettingsList
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import org.koin.compose.viewmodel.koinViewModel
 

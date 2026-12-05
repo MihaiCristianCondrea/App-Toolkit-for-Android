@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates
 
 import android.content.Context
 import android.graphics.Path

@@ -142,7 +142,7 @@ class RedesignVisualTest {
                             advertiser.text = "Advertiser"; callToAction?.text = "Install"
                             icon?.setImageDrawable(android.graphics.drawable.ColorDrawable(0xFF3366CC.toInt()))
                         }.root
-                }, update = { view -> (view.tag as com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdViewHolder).applyPalette(palette, style) })
+                }, update = { view -> (view.tag as com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewHolder).applyPalette(palette, style) })
             }
         } } }
         compose.waitForIdle()

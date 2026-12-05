@@ -33,8 +33,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.rememberNativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdCache
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdSlot
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdSlot
 
 /**
  * The Quick Tools ad, laid out by [QuickToolsNativeAdViewFactory] as the marketing kit draws it: a

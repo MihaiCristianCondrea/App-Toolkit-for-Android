@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.NativeAdLoaderClient
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdLoaderClient
 
 /**
  * The [NativeAdLoaderClient] used by every `NativeAdSlot` below this point in the composition.

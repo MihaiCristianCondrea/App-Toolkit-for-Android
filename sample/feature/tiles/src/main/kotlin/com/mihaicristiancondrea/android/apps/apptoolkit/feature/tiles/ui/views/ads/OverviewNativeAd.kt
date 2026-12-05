@@ -22,8 +22,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalNativeAdViewFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.rememberAdsEnabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.rememberNativeAdCache
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.rememberNativeAdState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdState
 
 /** Load once per screen and expose a slot only after an ad is ready, leaving no empty spacing. */
 @Composable
