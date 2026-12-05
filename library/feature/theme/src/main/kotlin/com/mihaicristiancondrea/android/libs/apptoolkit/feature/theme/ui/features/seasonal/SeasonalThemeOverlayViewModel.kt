@@ -35,6 +35,7 @@ import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.HolidayGreetingPresence
 
 /**
  * Decides what the app-wide seasonal overlay shows in one activity: snow or rain, and the holiday

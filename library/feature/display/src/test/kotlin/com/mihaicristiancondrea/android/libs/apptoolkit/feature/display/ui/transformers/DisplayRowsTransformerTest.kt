@@ -15,17 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayCategory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import android.os.Build
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class DisplayRowsTest {
+class DisplayRowsTransformerTest {
 
     private fun capabilities(
         tabs: Int,

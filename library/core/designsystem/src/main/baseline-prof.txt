@@ -8,11 +8,11 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/IsAppInDarkThemeKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/IsAppInDarkThemeKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/ComposableSingletons$IsAppInDarkThemeKt**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/RememberThemePreferencesStateKt;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/RememberThemePreferencesStateKt$**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/ComposableSingletons$RememberThemePreferencesStateKt**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/extensions/StorageFailureFlowExtensionsKt;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/extensions/StorageFailureFlowExtensionsKt$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/RememberThemePreferencesStateKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/RememberThemePreferencesStateKt$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/ComposableSingletons$RememberThemePreferencesStateKt**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/transformers/StorageFailureFlowTransformerKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/transformers/StorageFailureFlowTransformerKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalBouncyAnimationsEnabledKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalBouncyAnimationsEnabledKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/compositions/LocalShowBottomBarLabelsKt;->**(**)**
@@ -56,8 +56,8 @@ HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/views/
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/views/modifiers/SnowfallElement;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/snowfall/AospSnowShaderKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/effects/snowfall/SnowfallViewEffectKt;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors/ThemePaletteProvider;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors/ThemePaletteProvider$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/mappers/ColorPaletteMappersKt;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/mappers/ColorPaletteMappersKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors/ColorPalette;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors/ColorPalette$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/models/icons/IconSource;->**(**)**

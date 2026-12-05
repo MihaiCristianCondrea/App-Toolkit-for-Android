@@ -15,14 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AnimationSpeed
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals

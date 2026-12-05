@@ -40,6 +40,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.feature
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views.HolidayGreetingDialog
 import org.koin.compose.viewmodel.koinViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayConstants.OVERLAY_TAG
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeManager
 
 /**
  * The seasonal layer drawn over one activity: the weather effect (snow while the Christmas palette
@@ -137,14 +139,14 @@ private fun rememberWeatherTargetView(): View? {
 
 private fun findHostContentView(fromView: View): View? {
     var current: View? = fromView
-    while (current != null && current.tag != SeasonalThemeManager.OVERLAY_TAG) {
+    while (current != null && current.tag != OVERLAY_TAG) {
         current = current.parent as? View
     }
     val overlayRoot: View = current ?: return null
     val contentContainer: ViewGroup = overlayRoot.parent as? ViewGroup ?: return null
     for (index in 0 until contentContainer.childCount) {
         val child: View = contentContainer.getChildAt(index)
-        if (child !== overlayRoot && child.tag != SeasonalThemeManager.OVERLAY_TAG) {
+        if (child !== overlayRoot && child.tag != OVERLAY_TAG) {
             return child
         }
     }

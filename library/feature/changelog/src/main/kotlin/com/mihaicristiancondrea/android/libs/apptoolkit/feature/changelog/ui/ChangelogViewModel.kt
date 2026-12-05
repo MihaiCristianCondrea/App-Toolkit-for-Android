@@ -17,13 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases.GetChangelogUseCase
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.analytics.CHANGELOG_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.constants.ChangelogOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.contracts.ChangelogEvent
@@ -31,9 +32,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.sta
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 
-/** Loads parsed changelog releases on creation and retries through [ChangelogEvent.Load]. */
+/**
+ * Loads the host app's parsed changelog releases on creation and retries through
+ * [ChangelogEvent.Load]. [buildInfo] names the package and marks its current version.
+ */
 class ChangelogViewModel(
-    private val getChangelogUseCase: GetChangelogUseCase,
+    private val changelogRepository: ChangelogRepository,
+    private val buildInfo: BuildInfo,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<ChangelogUiState, ChangelogEvent>(
     initialState = ChangelogUiState(),
@@ -69,7 +74,10 @@ class ChangelogViewModel(
                 },
             ) {
                 setState { copy(releases = Loadable.Loading) }
-                val releases = getChangelogUseCase()
+                val releases = changelogRepository.getChangelog(
+                    packageName = buildInfo.applicationId,
+                    currentVersion = buildInfo.versionName,
+                )
                 setState {
                     copy(
                         releases = if (releases.isEmpty()) {

@@ -38,6 +38,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.HolidayGreetingPresence
 
 class SeasonalThemeOverlayViewModelTest {
 

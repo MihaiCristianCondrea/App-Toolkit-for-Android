@@ -21,8 +21,11 @@ screen's easter egg unlocks.
   list, and a detail opened from a detail would replace it instead of stacking on it.
 - Its rows in the settings search, a `settingsSearchProvider` bound as `theme`: theme mode, AMOLED,
   wallpaper colors and palette.
-- `SeasonalThemeManager`, `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, its state and
-  event, and `HolidayGreetingDialog`.
+- `SeasonalThemeManager` (`ui/features/seasonal/effects`), `SeasonalThemeOverlay`,
+  `SeasonalThemeOverlayViewModel`, its state and event, and `HolidayGreetingDialog`. It mirrors
+  shake-to-report: the manager is an effect, `HolidayGreetingPresence` (`seasonal/states`) keeps
+  one greeting on screen across activities, and `SeasonalThemeOverlayConstants`
+  (`seasonal/constants`) holds the overlay tag and the SDK activity prefixes it skips.
 - `themeSettingsModule`, which binds the theme settings search provider, `ThemeSettingsViewModel`,
   `SeasonalThemeOverlayViewModel`, and `SeasonalThemeManager`. Built-in palettes are no longer
   registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls

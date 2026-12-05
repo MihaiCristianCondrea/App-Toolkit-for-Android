@@ -5,11 +5,11 @@
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeOverlayKt;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeOverlayKt$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/ComposableSingletons$SeasonalThemeOverlayKt**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeManager;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeManager$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/SeasonalThemeManager;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/SeasonalThemeManager$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeOverlayViewModel;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/SeasonalThemeOverlayViewModel$**;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/HolidayGreetingPresence;->**(**)**
-HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/HolidayGreetingPresence$**;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/states/HolidayGreetingPresence;->**(**)**
+HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/states/HolidayGreetingPresence$**;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/states/SeasonalThemeOverlayUiState;->**(**)**
 HSPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/states/SeasonalThemeOverlayUiState$**;->**(**)**

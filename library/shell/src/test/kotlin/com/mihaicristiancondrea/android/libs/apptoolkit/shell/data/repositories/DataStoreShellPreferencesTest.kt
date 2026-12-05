@@ -15,13 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.DefaultShellPreferencesRepository
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers

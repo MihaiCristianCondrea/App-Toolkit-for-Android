@@ -153,6 +153,6 @@ flowchart TD
   `DeveloperOptionsViewModel`, `DeveloperOptionsTransformer`, `DeveloperOptionItem`,
   `DeveloperOptionLabelFormatter`, and `DeveloperAnalytics` together so no override is silently
   omitted.
-- `DeveloperOptionsViewModelTest`, `DeveloperOptionsTest`, `DeveloperAnalyticsTest`, and
+- `DeveloperOptionsViewModelTest`, `DeveloperOptionsTransformerTest`, `DeveloperAnalyticsTest`, and
   `NavigationStackFormatterTest` cover state transitions, capability filtering, analytics
   vocabulary, and stack formatting.

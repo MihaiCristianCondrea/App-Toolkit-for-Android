@@ -26,7 +26,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases.GetChangelogUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.contracts.ChangelogEvent
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CompletableDeferred
@@ -56,10 +55,8 @@ class ChangelogViewModelTest {
 
     private fun createViewModel(repository: ChangelogRepository): ChangelogViewModel =
         ChangelogViewModel(
-            getChangelogUseCase = GetChangelogUseCase(
-                repository = repository,
-                buildInfo = buildInfo,
-            ),
+            changelogRepository = repository,
+            buildInfo = buildInfo,
             telemetryRepository = telemetryRepository,
         )
 
@@ -78,6 +75,17 @@ class ChangelogViewModelTest {
                 Loadable.Ready(value = persistentListOf(*sampleReleases.toTypedArray())),
                 viewModel.state.value.releases,
             )
+        }
+
+    @Test
+    fun `the full release list is requested with the host package and version`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val repository = FakeChangelogRepository(releases = sampleReleases)
+            createViewModel(repository)
+            advance()
+
+            assertEquals("com.example.app", repository.requestedPackage)
+            assertEquals("2.0.0", repository.requestedVersion)
         }
 
     @Test
@@ -188,10 +196,15 @@ class ChangelogViewModelTest {
         private val releases: List<ChangelogRelease> = emptyList(),
         var failure: Throwable? = null,
     ) : ChangelogRepository {
+        var requestedPackage: String? = null
+        var requestedVersion: String? = null
+
         override suspend fun getChangelog(
             packageName: String,
             currentVersion: String,
         ): List<ChangelogRelease> {
+            requestedPackage = packageName
+            requestedVersion = currentVersion
             failure?.let { throw it }
             return releases
         }

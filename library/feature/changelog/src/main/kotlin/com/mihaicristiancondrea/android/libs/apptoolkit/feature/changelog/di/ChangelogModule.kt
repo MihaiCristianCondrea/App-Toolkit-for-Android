@@ -24,7 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.l
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.ChangelogRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.DefaultChangelogRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases.GetChangelogUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -60,16 +59,10 @@ val changelogModule: Module = module {
         )
     }
 
-    single<GetChangelogUseCase> {
-        GetChangelogUseCase(
-            repository = get(),
-            buildInfo = get(),
-        )
-    }
-
     viewModel {
         ChangelogViewModel(
-            getChangelogUseCase = get(),
+            changelogRepository = get(),
+            buildInfo = get(),
             telemetryRepository = get(),
         )
     }

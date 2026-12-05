@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states
 
 import java.util.concurrent.atomic.AtomicBoolean
 

@@ -40,7 +40,7 @@
   `.snowfall`) apply the weather effects to an Android `View`, such as an activity's content view.
 - `MaterialTheme.size` and `MaterialTheme.elevation` beside `MaterialTheme.spacing`, backed by the
   shared `DimensionConstants` (`Level0`..`Level72`) in `core.designsystem.ui.constants`.
-- `CelebrationConfetti` in `core.ui.views.effects`.
+- `CelebrationConfetti` in `core.ui.effects`.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
 
@@ -90,7 +90,7 @@
   moved to `core.ui.extensions`; `EntranceStyle` and
   `AppWindowWidthSizeClass` moved to `core.ui.models.window`;
   `MarkdownEdit` and `MarkdownFormatAction` moved to `core.ui.models.markdown`;
-  `dedupeStaticPaletteIds` moved to `core.ui.transformers`; `isAmoledAllowed` moved to
+  `dedupeStaticPaletteIds` moved to `core.designsystem.ui.transformers`; `isAmoledAllowed` moved to
   `core.ui.validators`; `rememberWindowSizeClass` and `rememberWindowWidthSizeClass` moved to
   `core.ui.effects` (`WindowMediaQueries.kt`) backed by Compose `derivedMediaQuery` (replacing
   `core.ui.utils.WindowSizeClassUtils` and `rememberWindowAdaptiveInfo`); `DropdownMenuBox` moved
@@ -105,10 +105,10 @@
 - `:library:navigation` moved all 12 of its `CompositionLocal`s (`LocalPageKey`, `LocalShellGraph`,
   `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`, `LocalTopBarScrollMode`,
   `LocalArticleTopBarHost`, `LocalBesideNavigation`, `LocalBesideNavigationTransitions`,
-  `LocalShellLayout`, `LocalShellMotion`, `LocalPaneRole`) to `navigation.compositions`. Update
+  `LocalShellLayout`, `LocalShellMotion`, `LocalPaneRole`) to `navigation.ui.compositions`. Update
   these imports.
 - `:library:shell` moved all 5 of its `CompositionLocal`s (`LocalShellChrome`, `LocalShellFrame`,
-  `LocalShellSnackbarHost`, `LocalShellPreferences`, `LocalShellSettings`) to `shell.compositions`.
+  `LocalShellSnackbarHost`, `LocalShellPreferences`, `LocalShellSettings`) to `shell.ui.compositions`.
   Update these imports.
 
 - Theme settings dispatches typed UI actions and separates its weather control and greeting views
@@ -230,6 +230,8 @@
   `integration.ads.ui.effects`, `DonationProductIds` to `feature.support.data.constants` and
   `Modifier.dialogContentHeight` to `feature.display.ui.views.modifiers`. `MarkdownResponse` and
   `CreateIssueRequest` are `MarkdownResponseDto` and `CreateIssueRequestDto`.
+- `SeasonalThemeManager` moved to `feature.theme.ui.features.seasonal.effects`, beside the overlay
+  it installs, as `IssueReporterShakeManager` sits in the issue reporter's `ui.effects`.
 - `HolidayThemePreferences.themeMode` and `HolidayThemeSnapshot.previousThemeMode` are `ThemeMode`
   values. Stored values are unchanged.
 - `AppToolkitApplication` no longer implements `Application.ActivityLifecycleCallbacks` or
@@ -278,6 +280,8 @@
   and `MaterialTheme.size`, or explicit `dp` values; the migration guide maps every constant.
 - `ThemePaletteProvider`; call `paletteById` in `core.designsystem.ui.mappers`.
 - `PackageManager.isAppInstalled` and `Context.isAppInstalled`; call `hasPackageVisible`.
+- `GetChangelogUseCase`, which only passed `BuildInfo` to the repository. `ChangelogViewModel`
+  takes `ChangelogRepository` and `BuildInfo` and calls `getChangelog` itself.
 
 
 ---

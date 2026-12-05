@@ -26,7 +26,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class DeveloperOptionsTest {
+class DeveloperOptionsTransformerTest {
 
     private fun capabilities(
         tabs: Int,

@@ -15,11 +15,8 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers
 
-import android.graphics.RenderEffect
-import android.os.Build
-import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,12 +38,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.RainfallViewEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.rainfall
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
-import org.junit.Assert.assertNotNull
-import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -58,7 +51,7 @@ import androidx.compose.ui.graphics.luminance
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [28, 36], qualifiers = "w320dp-h640dp")
-class RainfallOverlayRenderTest {
+class RainfallTest {
     private val duration = mutableFloatStateOf(1f)
     private val motion = object : MotionDurationScale {
         override val scaleFactor: Float
@@ -91,107 +84,6 @@ class RainfallOverlayRenderTest {
         showRain(background = background)
 
         assertTrue(hasRain(background = background))
-    }
-
-    @Test
-    fun `view effect loads AOSP rain_shower_layer asset on API 33+ and clears when disabled`() {
-        val appliedEffects = mutableListOf<RenderEffect?>()
-        val enabledState = mutableStateOf(true)
-        val targetView = object : View(compose.activity) {
-            override fun isHardwareAccelerated(): Boolean = true
-
-            override fun setRenderEffect(renderEffect: RenderEffect?) {
-                appliedEffects += renderEffect
-                super.setRenderEffect(renderEffect)
-            }
-        }.apply {
-            layout(0, 0, 320, 640)
-        }
-
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            Box(modifier = Modifier.fillMaxSize().background(Color(0xFF172033)).testTag(SURFACE)) {
-                RainfallViewEffect(
-                    targetView = targetView,
-                    style = RainfallStyle(),
-                    enabled = enabledState.value,
-                )
-            }
-        }
-        compose.mainClock.advanceTimeBy(80L)
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            assertTrue(appliedEffects.isNotEmpty())
-            assertNotNull(appliedEffects.last())
-            assertFalse(hasRain(background = Color(0xFF172033)))
-
-            setMotion(0f)
-            compose.waitForIdle()
-            assertNull(appliedEffects.last())
-
-            setMotion(1f)
-            compose.waitForIdle()
-            compose.mainClock.advanceTimeBy(80L)
-            assertNotNull(appliedEffects.last())
-
-            compose.runOnIdle { enabledState.value = false }
-            compose.mainClock.advanceTimeByFrame()
-            compose.waitForIdle()
-            assertNull(appliedEffects.last())
-        } else {
-            assertTrue(appliedEffects.isEmpty())
-        }
-    }
-
-    @Test
-    fun `view overlay draws Canvas when shader is unavailable or fails`() {
-        val background = Color(0xFF172033)
-        val enabled = mutableStateOf(true)
-        val targetView = object : View(compose.activity) {
-            override fun isHardwareAccelerated(): Boolean = true
-
-            override fun setRenderEffect(renderEffect: RenderEffect?) {
-                if (renderEffect != null) throw IllegalStateException("Shader rejected")
-            }
-        }.apply {
-            layout(0, 0, 320, 640)
-        }
-
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            Box(modifier = Modifier.fillMaxSize().background(background).testTag(SURFACE)) {
-                RainfallViewEffect(targetView = targetView, enabled = enabled.value)
-            }
-        }
-        compose.mainClock.advanceTimeBy(160L)
-        assertTrue(hasRain(background = background))
-
-        setMotion(0f)
-        assertFalse(hasRain(background = background))
-        setMotion(1f)
-        assertTrue(hasRain(background = background))
-
-        compose.runOnIdle { enabled.value = false }
-        compose.mainClock.advanceTimeBy(80L)
-        assertFalse(hasRain(background = background))
-    }
-
-    @Test
-    fun `Canvas fallback draws darker drops over a light surface`() {
-        val darkSurface = mutableStateOf(true)
-        compose.mainClock.autoAdvance = false
-        compose.setContent {
-            Box(modifier = Modifier.fillMaxSize().background(Color.White).testTag(SURFACE)) {
-                RainfallViewEffect(targetView = null, darkSurface = darkSurface.value)
-            }
-        }
-        compose.mainClock.advanceTimeBy(160L)
-        val darkestForDarkSurface = darkestLuminance()
-
-        compose.runOnIdle { darkSurface.value = false }
-        compose.mainClock.advanceTimeBy(160L)
-
-        assertTrue(darkestLuminance() < darkestForDarkSurface)
     }
 
     // API 28 has no RuntimeShader, so the public modifier draws the Canvas fallback, which

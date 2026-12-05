@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects
 
 import android.app.Activity
 import android.app.Application
@@ -30,6 +30,9 @@ import androidx.lifecycle.setViewTreeViewModelStoreOwner
 import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.SeasonalThemeOverlay
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayConstants.OVERLAY_TAG
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayConstants.THIRD_PARTY_ACTIVITY_PREFIXES
 
 /**
  * Puts [SeasonalThemeOverlay] over every activity of the app: snow with the Christmas palette, and
@@ -145,18 +148,6 @@ class SeasonalThemeManager(
 
     private fun isThirdPartyActivity(activity: Activity): Boolean {
         val name: String = activity.javaClass.name
-        return THIRD_PARTY_PREFIXES.any { prefix -> name.startsWith(prefix) }
-    }
-
-    internal companion object {
-        /** Marks the view this manager added, so it is added once per activity. */
-        internal const val OVERLAY_TAG: String =
-            "com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.SeasonalOverlay"
-
-        private val THIRD_PARTY_PREFIXES: List<String> = listOf(
-            "com.google.android.",
-            "com.android.billingclient.",
-            "com.google.firebase.",
-        )
+        return THIRD_PARTY_ACTIVITY_PREFIXES.any { prefix -> name.startsWith(prefix) }
     }
 }
