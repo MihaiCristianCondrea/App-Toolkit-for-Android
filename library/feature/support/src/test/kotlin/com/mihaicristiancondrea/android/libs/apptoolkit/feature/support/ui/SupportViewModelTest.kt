@@ -544,7 +544,5 @@ class SupportViewModelTest {
         }
 
         override fun launchSubscriptionFlow(activity: Activity, details: ProductDetails, offerToken: String?) = Unit
-
-        override fun close() = Unit
     }
 }
