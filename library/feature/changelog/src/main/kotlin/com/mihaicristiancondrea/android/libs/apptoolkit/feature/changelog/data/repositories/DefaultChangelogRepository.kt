@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.ApiHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.mappers.toNetworkException
@@ -25,17 +26,21 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.r
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.mappers.toChangelogReleases
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownResponse
 import io.ktor.http.HttpStatusCode
+import kotlinx.coroutines.withContext
 
 /**
  * Reads the package-specific changelog from the Android App Metadata API and maps it into releases.
  *
  * @param legacyChangelogUrl Compatibility URL used for a blank package or HTTP 404.
+ * @param dispatchers supplies the default dispatcher that runs the CPU-bound Markdown parse, so
+ * [getChangelog] is main-safe.
  */
 class DefaultChangelogRepository(
     private val remoteDataSource: ChangelogRemoteDataSource,
     private val apiBaseUrl: String,
     private val legacyChangelogUrl: String,
     private val diagnostics: DiagnosticsReporter,
+    private val dispatchers: DispatcherProvider,
 ) : ChangelogRepository {
 
     override suspend fun getChangelog(
@@ -43,7 +48,9 @@ class DefaultChangelogRepository(
         currentVersion: String,
     ): List<ChangelogRelease> {
         val markdown = fetchChangelogMarkdown(packageName = packageName)
-        return markdown.toChangelogReleases(currentVersion = currentVersion)
+        return withContext(dispatchers.default) {
+            markdown.toChangelogReleases(currentVersion = currentVersion)
+        }
     }
 
     private suspend fun fetchChangelogMarkdown(packageName: String): String {

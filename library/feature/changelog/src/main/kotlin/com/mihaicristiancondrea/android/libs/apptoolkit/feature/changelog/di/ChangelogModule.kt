@@ -34,7 +34,8 @@ import org.koin.dsl.module
 /**
  * Registers changelog loading and host storage bindings.
  *
- * The host supplies the API base URL, legacy Markdown URL, settings DataStore and telemetry.
+ * The host supplies the API base URL, legacy Markdown URL, settings DataStore, telemetry and the
+ * `DispatcherProvider` that runs the Markdown parse off the caller's thread.
  */
 val changelogModule: Module = module {
     single<ChangelogPreferencesDataSource> {
@@ -55,6 +56,7 @@ val changelogModule: Module = module {
                 qualifier = named(name = AppToolkitDiConstants.GITHUB_CHANGELOG),
             ),
             diagnostics = get(),
+            dispatchers = get(),
         )
     }
 
