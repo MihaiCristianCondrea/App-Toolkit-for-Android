@@ -38,8 +38,8 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for `AdsSettingsRepository`,
-  `AdMobAppIdDataSource`, and the diagnostics and build info contracts.
+- [`:library:core:common`](../../core/common/README.md) for `AdMobAppIdDataSource` and the
+  diagnostics and build info contracts.
 - [`:library:core:datastore`](../../core/datastore/README.md) for persisted ads enablement.
 - [`:library:core:ui`](../../core/ui/README.md) for screen contracts, reusable Compose UI, and the
   `NoDataAdContent` contract this module binds.
@@ -736,7 +736,7 @@ workarounds or describing it as fixed in consuming apps.
 
 The ads integration owns `AdsPreferencesDataSource` and `DefaultAdsPreferencesDataSource` in
 `data/local`. `adsIntegrationModule` creates one source over the shared settings file and closes
-its collector when Koin closes. `AdsSettingsRepository` is a core common contract implemented here.
+its collector when Koin closes. `AdsSettingsRepository` (`data.repositories`) is declared and implemented here.
 UI and `AppOpenAdController` read its shared `adsEnabled` state; settings use cold reads so storage
 failures can reach the screen. A pending or failed read keeps shared ads disabled. IO failures log
 a breadcrumb and retry with delays capped at 30 seconds; unexpected failures record a non-fatal

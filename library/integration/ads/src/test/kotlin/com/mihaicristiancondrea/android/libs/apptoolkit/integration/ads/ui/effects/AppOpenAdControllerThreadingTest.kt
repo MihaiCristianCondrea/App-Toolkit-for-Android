@@ -22,7 +22,7 @@ import android.content.Context
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.FakeAdsSettingsRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject

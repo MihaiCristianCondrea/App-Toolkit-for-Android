@@ -182,9 +182,9 @@ flowchart TD
 ## Preference ownership
 
 The onboarding module registers its own `data/local` source over the shared settings file and
-`DefaultOnboardingRepository`. The `OnboardingRepository` interface lives in
-`core.common.data.repositories`, allowing host core code to observe completion without importing
-the feature. Hosts no longer duplicate these bindings in their own onboarding module.
+`DefaultOnboardingRepository`. The `OnboardingRepository` interface lives here, in
+`data.repositories`, beside its only implementation. A host reads completion through
+`:library:apptoolkit`, which exports this module. Hosts no longer duplicate these bindings in their own onboarding module.
 
 ## Migration notes
 

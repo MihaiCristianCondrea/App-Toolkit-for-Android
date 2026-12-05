@@ -80,7 +80,7 @@ for your own keys, or use the owning module's repository: `ThemePreferencesRepos
 `DisplayPreferencesRepository`, `AdsSettingsRepository`, `OnboardingRepository`. The ads source
 owns its collector, and its Koin binding closes it when the graph closes.
 
-`AdsSettingsRepository` and `OnboardingRepository` contracts now live in
-`core.common.data.repositories`. Their implementations remain in the owning integration or feature.
-The full Toolkit graph supplies their bindings. Custom graphs must supply these repositories,
+`AdsSettingsRepository` lives in `:library:integration:ads` and `OnboardingRepository` in
+`:library:feature:onboarding`, each beside its implementation. The full Toolkit graph supplies
+their bindings. Custom graphs must supply these repositories,
 including the appearance repositories consumed by `AppTheme`.

@@ -7,7 +7,6 @@ Android utility abstractions shared across the toolkit.
 
 ## Owns
 
-- `AdsSettingsRepository` and `OnboardingRepository`, SDK-neutral contracts consumed across modules.
 - `config.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
   it once from `AppToolkitHostBuildConfig` and leaves out secrets such as the GitHub token.
 - `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
@@ -165,8 +164,8 @@ The consent integration owns its SDK crash guard. See the [consent integration](
 `utils.ads.AdsSdkState`, `utils.constants.ads.DebugAdsConstants`, the `bannerAdUnitId` and
 `nativeAdUnitId` selectors, and `AdsQualifiers` moved to `:library:integration:ads`. This module no
 longer declares the Mobile Ads SDK; a module that compiles against SDK types depends on
-`:library:integration:ads` or declares the SDK itself. `AdsSettingsRepository` and the AdMob
-application ID contracts stay here.
+`:library:integration:ads` or declares the SDK itself. The AdMob application ID contracts stay
+here; `AdsSettingsRepository` moved to `:library:integration:ads` with its implementation.
 
 ## Data API migration
 

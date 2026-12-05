@@ -15,12 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories
 
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Abstraction for onboarding-related data operations.
+ * Whether the person has finished onboarding. The host observes it to choose its first screen.
+ * `onboardingModule` binds the default over the shared settings file; a host replaces it by
+ * binding its own in a module loaded after the Toolkit modules.
  */
 interface OnboardingRepository {
     /** Emits whether onboarding is done, and again each time that changes. */

@@ -15,13 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.testing
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 
-/** In-memory ad settings for tests that render Toolkit UI without the ads integration. */
+/** In-memory ad settings for screen tests that do not need stored preferences. */
 class FakeAdsSettingsRepository(enabled: Boolean = true, reduced: Boolean = false) : AdsSettingsRepository {
     override val adsEnabled = MutableStateFlow(enabled)
     private val reduceAds = MutableStateFlow(reduced)
