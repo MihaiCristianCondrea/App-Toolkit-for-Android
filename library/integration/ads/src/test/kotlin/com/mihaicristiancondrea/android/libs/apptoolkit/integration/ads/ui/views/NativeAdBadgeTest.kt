@@ -20,10 +20,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.view
 import android.content.Context
 import android.graphics.Path
 import android.graphics.drawable.ShapeDrawable
+import android.graphics.Rect
 import android.view.View
 import android.widget.ImageView
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_ICON_SIZE_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.SPACING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdBadgeShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPalette
@@ -69,6 +72,7 @@ class NativeAdBadgeTest {
         assertEquals(frame.height - inset, icon.bottom)
         assertEquals(ImageView.ScaleType.FIT_CENTER, icon.scaleType)
         assertFalse(frame.clipToOutline)
+        assertTrue(icon.clipToOutline)
         assertTrue(frame.background is ShapeDrawable)
         assertSame(icon, holder.root.iconView)
     }
@@ -86,6 +90,7 @@ class NativeAdBadgeTest {
         assertEquals(0, frame.paddingTop)
         assertEquals(ImageView.ScaleType.CENTER_CROP, icon.scaleType)
         assertTrue(frame.clipToOutline)
+        assertFalse(icon.clipToOutline)
     }
 
     @Test
@@ -101,5 +106,56 @@ class NativeAdBadgeTest {
 
         assertEquals(context.dp(12), requireNotNull(holder.iconFrame).paddingLeft)
         assertEquals(ImageView.ScaleType.FIT_CENTER, requireNotNull(holder.icon).scaleType)
+        assertTrue(requireNotNull(holder.icon).clipToOutline)
     }
+
+    @Test
+    fun compact_presentation_aligns_icon_and_text_with_standard_card_spacing() {
+        val holder = DefaultNativeAdViewFactory().createViewHolder(context, NativeAdPresentation.Compact)
+        holder.applyPalette(palette, NativeAdStyle(badgeShape = badge, iconInsetDp = 10))
+        holder.label.text = "SPONSORED AD"
+        holder.headline.text = "Test Ad: Google Ads"
+        holder.body?.text = "Stay up to date with your ads on the go."
+        holder.callToAction?.text = "Install"
+
+        val widthPx: Int = context.dp(360)
+        holder.root.measure(
+            View.MeasureSpec.makeMeasureSpec(widthPx, View.MeasureSpec.EXACTLY),
+            View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED),
+        )
+        holder.root.layout(0, 0, holder.root.measuredWidth, holder.root.measuredHeight)
+
+        val expectedPadding: Int = context.dp(SPACING_DP)
+        val expectedTextStart: Int = expectedPadding + context.dp(COMPACT_ICON_SIZE_DP) + expectedPadding
+
+        assertEquals(expectedPadding, holder.root.paddingLeft)
+        assertEquals(expectedPadding, holder.root.paddingTop)
+        assertEquals(expectedPadding, holder.root.paddingRight)
+        assertEquals(expectedPadding, holder.root.paddingBottom)
+
+        val iconFrame = requireNotNull(holder.iconFrame)
+        val iconBounds = holder.root.boundsOf(child = iconFrame)
+        val labelBounds = holder.root.boundsOf(child = holder.label)
+        val headlineBounds = holder.root.boundsOf(child = holder.headline)
+        val overlayBounds = holder.root.boundsOf(child = holder.root.overlayFrame)
+
+        assertEquals(expectedPadding, iconBounds.left)
+        assertEquals(expectedTextStart, labelBounds.left)
+        assertEquals(0, holder.label.paddingLeft)
+        assertEquals(null, holder.label.background)
+        assertEquals(expectedTextStart, headlineBounds.left)
+        assertEquals(holder.headline.textSize, requireNotNull(holder.body).textSize, 0.01f)
+        assertTrue(
+            "Icon should be vertically centered inside the card",
+            kotlin.math.abs((iconBounds.top + iconBounds.bottom) - holder.root.height) <= 2,
+        )
+        assertEquals(expectedPadding, overlayBounds.top)
+        assertEquals(holder.root.width - expectedPadding, overlayBounds.right)
+    }
+}
+
+private fun View.boundsOf(child: View): Rect {
+    val rect = Rect(0, 0, child.width, child.height)
+    (this as android.view.ViewGroup).offsetDescendantRectToMyCoords(child, rect)
+    return rect
 }

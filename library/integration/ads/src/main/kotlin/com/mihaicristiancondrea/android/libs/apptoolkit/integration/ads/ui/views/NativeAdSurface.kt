@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.isSpecified
 
 /**
  * Compose container for a loaded native ad. Composed only after an ad is available to avoid
@@ -48,10 +49,16 @@ internal fun NativeAdSurface(
         return
     }
 
+    val colors = if (containerColor.isSpecified) {
+        CardDefaults.cardColors(containerColor = containerColor)
+    } else {
+        CardDefaults.cardColors()
+    }
+
     Card(
         modifier = modifier,
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = containerColor),
+        colors = colors,
     ) {
         content()
     }

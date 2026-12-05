@@ -35,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.const
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_TEXT_HORIZONTAL_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CTA_VERTICAL_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.ICON_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.INSET_ICON_CORNER_FRACTION
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.LABEL_CORNER_RADIUS_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.MEDIA_CORNER_RADIUS_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
@@ -74,6 +75,8 @@ class NativeAdViewHolder(
     }
     private val initialIconScaleType = icon?.scaleType
     private val initialIconClipToOutline = iconFrame?.clipToOutline ?: false
+    private val initialIconViewClipToOutline = icon?.clipToOutline ?: false
+    private val initialIconViewOutlineProvider = icon?.outlineProvider
 
     init {
         root.tag = this
@@ -81,8 +84,11 @@ class NativeAdViewHolder(
 
     fun applyPalette(palette: NativeAdPalette, style: NativeAdStyle = NativeAdStyle()) {
         label.setTextColor(palette.primary)
-        // The shallow bar strip has no room for the disclosure chip used by card presentations.
-        label.background = if (presentation is NativeAdPresentation.BarRow) {
+        // BarRow has no room for a chip, and Compact renders the disclosure flush with the headline.
+        label.background = if (
+            presentation is NativeAdPresentation.BarRow ||
+            presentation is NativeAdPresentation.Compact
+        ) {
             null
         } else {
             roundedDrawable(
@@ -123,6 +129,20 @@ class NativeAdViewHolder(
             }
             // A rounded outline would cut off parts of an arbitrary badge silhouette.
             frame.clipToOutline = badgeShape == null && initialIconClipToOutline
+
+            val hasInsetInCustomBadge: Boolean =
+                badgeShape != null && (frame.paddingLeft > 0 || frame.paddingTop > 0)
+            icon?.let { iconView ->
+                if (hasInsetInCustomBadge) {
+                    iconView.outlineProvider = proportionalRoundedOutline(
+                        cornerFraction = INSET_ICON_CORNER_FRACTION,
+                    )
+                    iconView.clipToOutline = true
+                } else {
+                    iconView.clipToOutline = initialIconViewClipToOutline
+                    iconView.outlineProvider = initialIconViewOutlineProvider
+                }
+            }
 
             frame.background = if (badgeShape != null) {
                 pathDrawable(

@@ -26,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdCallToActionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
@@ -51,16 +52,24 @@ fun FaqNativeAdCard(
     containerColor: Color = Color.Unspecified,
     onAdLoaded: (Boolean) -> Unit = {},
 ) {
+    // Match the default content color Card provides to ContactUsCard across dynamic and static
+    // palettes (where dynamic surfaceVariant aliases surfaceContainerHighest).
+    val contentColor: Color = if (containerColor.isSpecified) {
+        CardDefaults.cardColors(containerColor = containerColor).contentColor
+    } else {
+        CardDefaults.cardColors().contentColor
+    }
     val style = NativeAdStyle(
         badgeShape = rememberNativeAdBadgeShape(
             shape = MaterialShapes.Cookie12Sided.toShape(),
             size = 48.dp,
         ),
         badgeColor = MaterialTheme.colorScheme.primaryContainer,
-        iconInsetDp = 12,
-        headlineTextSizeSp = MaterialTheme.typography.titleMedium.fontSize.value,
-        headlineBold = false,
-        bodyTextSizeSp = MaterialTheme.typography.bodyMedium.fontSize.value,
+        iconInsetDp = 10,
+        headlineTextSizeSp = MaterialTheme.typography.bodyLarge.fontSize.value,
+        headlineColor = contentColor,
+        bodyTextSizeSp = MaterialTheme.typography.bodyLarge.fontSize.value,
+        bodyColor = contentColor,
         callToAction = NativeAdCallToActionStyle.Text,
     )
 

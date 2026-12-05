@@ -46,3 +46,15 @@ fun roundedOutline(radiusPx: Int): ViewOutlineProvider = object : ViewOutlinePro
         outline.setRoundRect(0, 0, view.width, view.height, radiusPx.toFloat())
     }
 }
+
+/**
+ * Clips a view to a rounded rectangle whose corner radius scales with the shorter side, so inset
+ * advertiser bitmaps soften sharp corners proportionally across badge sizes.
+ */
+internal fun proportionalRoundedOutline(cornerFraction: Float): ViewOutlineProvider =
+    object : ViewOutlineProvider() {
+        override fun getOutline(view: View, outline: Outline) {
+            val radius: Float = minOf(view.width, view.height) * cornerFraction
+            outline.setRoundRect(0, 0, view.width, view.height, radius)
+        }
+    }

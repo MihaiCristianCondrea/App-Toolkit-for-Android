@@ -18,10 +18,14 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertIsDisplayed
@@ -114,5 +118,25 @@ class NativeAdPlacementTest {
 
         compose.onNodeWithText(compose.activity.getString(R.string.sponsored_ad_label_plain))
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun default_ad_surface_preserves_material_card_content_color_under_dynamic_scheme() {
+        var surfaceContentColor = Color.Unspecified
+        var expectedCardContentColor = Color.Unspecified
+
+        compose.setContent {
+            val scheme = dynamicLightColorScheme(compose.activity)
+            MaterialTheme(colorScheme = scheme) {
+                expectedCardContentColor = CardDefaults.cardColors().contentColor
+                NativeAdSurface {
+                    surfaceContentColor = LocalContentColor.current
+                }
+            }
+        }
+
+        compose.runOnIdle {
+            assertEquals(expectedCardContentColor, surfaceContentColor)
+        }
     }
 }

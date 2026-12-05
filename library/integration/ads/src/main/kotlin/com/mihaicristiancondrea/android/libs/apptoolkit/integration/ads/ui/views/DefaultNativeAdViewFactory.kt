@@ -24,22 +24,29 @@ import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Space
+import androidx.core.widget.TextViewCompat
 import com.google.android.libraries.ads.mobile.sdk.nativead.MediaView
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.BAR_HORIZONTAL_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.BAR_ICON_SIZE_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.BAR_VERTICAL_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.CARD_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_ICON_SIZE_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_LETTER_SPACING_EM
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_LINE_HEIGHT_SP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.COMPACT_TEXT_GAP_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.GRID_ICON_SIZE_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.GRID_ROW_BODY_TEXT_SIZE_SP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.GRID_ROW_LABEL_SPACING_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.HEADLINE_TEXT_SIZE_SP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.ICON_PADDING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.MEDIA_ASPECT_RATIO
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.MEDIA_CORNER_RADIUS_DP
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.SMALL_SPACING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.SPACING_DP
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.centerHorizontally
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.withTopMargin
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
 
@@ -143,47 +150,86 @@ private fun createFeatured(context: Context): NativeAdViewHolder {
 }
 
 private fun createCompact(context: Context): NativeAdViewHolder {
-    val root = nativeAdRoot(context = context)
-    val content = verticalContent(context = context, padding = context.dp(CARD_PADDING_DP))
-    val label = sponsoredLabelView(context = context)
+    val padding: Int = context.dp(value = SPACING_DP)
+    // Apply card padding on NativeAdView itself so AdMob's top-end AdChoices overlay stays inside
+    // the 16dp inset and clears large rounded corners on segmented cards.
+    val root = nativeAdRoot(context = context).apply {
+        setPadding(padding, padding, padding, padding)
+    }
+    val content = LinearLayout(context).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+        )
+    }
 
-    val row = LinearLayout(context).apply {
+    val iconFrame = iconFrameView(context = context, sizeDp = COMPACT_ICON_SIZE_DP)
+    val icon = iconFrame.getChildAt(0) as ImageView
+
+    val details = LinearLayout(context).apply {
+        orientation = LinearLayout.VERTICAL
+        layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
+            .apply {
+                marginStart = context.dp(value = SPACING_DP)
+            }
+    }
+
+    // Render the disclosure label flush with the headline column instead of an indented chip whose
+    // surfaceVariant fill blends into the Material Card container.
+    val label = sponsoredLabelView(context = context).apply {
+        setPadding(0, 0, 0, 0)
+        includeFontPadding = false
+    }
+
+    val bodyRow = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         layoutParams = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.MATCH_PARENT,
             ViewGroup.LayoutParams.WRAP_CONTENT,
-        ).apply { topMargin = context.dp(SMALL_SPACING_DP) }
+        ).apply {
+            topMargin = context.dp(value = COMPACT_TEXT_GAP_DP)
+        }
     }
-    val iconFrame = iconFrameView(context = context, sizeDp = COMPACT_ICON_SIZE_DP)
-    val icon = iconFrame.getChildAt(0) as ImageView
 
     val texts = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
             .apply {
-                marginStart = context.dp(SPACING_DP)
-                marginEnd = context.dp(SMALL_SPACING_DP)
+                marginEnd = context.dp(value = SMALL_SPACING_DP)
             }
     }
-    // Limit text height so Compact ads fit between Help question rows.
-    val headline = headlineView(context = context, maxLines = 1)
-    val body = bodyView(context = context, maxLines = 2)
-        .withTopMargin(context.dp(ICON_PADDING_DP))
+    // Match Compose bodyLarge metrics (16sp, 24sp line height, 0.5sp tracking) used by support rows.
+    val headline = headlineView(context = context, maxLines = 1).apply {
+        useAppFont(weight = NativeAdFontWeights.SEMI_BOLD)
+        includeFontPadding = false
+        letterSpacing = COMPACT_LETTER_SPACING_EM
+        TextViewCompat.setLineHeight(this, TypedValue.COMPLEX_UNIT_SP, COMPACT_LINE_HEIGHT_SP)
+    }
+    val body = bodyView(context = context, maxLines = 2).apply {
+        setTextSize(TypedValue.COMPLEX_UNIT_SP, HEADLINE_TEXT_SIZE_SP)
+        includeFontPadding = false
+        letterSpacing = COMPACT_LETTER_SPACING_EM
+        TextViewCompat.setLineHeight(this, TypedValue.COMPLEX_UNIT_SP, COMPACT_LINE_HEIGHT_SP)
+    }
     val advertiser = advertiserView(context = context)
-        .withTopMargin(context.dp(ICON_PADDING_DP))
+        .withTopMargin(margin = context.dp(value = COMPACT_TEXT_GAP_DP))
     texts.addView(headline)
     texts.addView(body)
     texts.addView(advertiser)
 
     val callToAction = callToActionView(context = context)
 
-    row.addView(iconFrame)
-    row.addView(texts)
-    row.addView(callToAction)
+    bodyRow.addView(texts)
+    bodyRow.addView(callToAction)
 
-    content.addView(label)
-    content.addView(row)
+    details.addView(label)
+    details.addView(bodyRow)
+
+    content.addView(iconFrame)
+    content.addView(details)
     root.addView(content)
 
     return NativeAdViewHolder(

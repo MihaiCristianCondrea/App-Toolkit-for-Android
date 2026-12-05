@@ -233,6 +233,7 @@ are text buttons should not have a filled pill. `NativeAdStyle` sets those, per 
 view tree of your own:
 
 ```kotlin
+val contentColor = CardDefaults.cardColors().contentColor
 NativeAdSlot(
     adUnitId = adUnitId,
     presentation = NativeAdPresentation.Compact,
@@ -242,10 +243,11 @@ NativeAdSlot(
             size = 48.dp,
         ),
         badgeColor = MaterialTheme.colorScheme.primaryContainer,
-        iconInsetDp = 12,
-        headlineTextSizeSp = MaterialTheme.typography.titleMedium.fontSize.value,
-        headlineBold = false,
-        bodyTextSizeSp = MaterialTheme.typography.bodyMedium.fontSize.value,
+        iconInsetDp = 10,
+        headlineTextSizeSp = MaterialTheme.typography.bodyLarge.fontSize.value,
+        headlineColor = contentColor,
+        bodyTextSizeSp = MaterialTheme.typography.bodyLarge.fontSize.value,
+        bodyColor = contentColor,
         callToAction = NativeAdCallToActionStyle.Text,
     ),
 )
@@ -266,10 +268,11 @@ one property and everything else stays as the presentation built it. And **a sty
 views that already exist**, in the same pass as the palette, so changing one repaints the ad instead
 of rebuilding it and losing the loaded ad.
 
-`iconInsetDp` fits the full advertiser icon inside the badge without cropping it. Help uses a 12dp
-inset inside its 48dp badge, matching the contact card's centred icon. When the override is removed,
-the renderer restores the presentation's original inset and image scaling without replacing the
-registered icon view.
+`iconInsetDp` fits the full advertiser icon inside the badge with proportionally rounded corners so
+opaque square bitmaps do not show sharp corners over a custom silhouette. Help uses a 10dp inset
+inside its 48dp badge, matching the contact card's centred badge. When the override is removed, the
+renderer restores the presentation's original inset, outline clipping, and image scaling without
+replacing the registered icon view.
 
 A style keeps the presentation's view hierarchy, order, and outer badge size. A 44dp badge instead
 of a 48dp one, or a disclosure chip somewhere else, requires Level 2.

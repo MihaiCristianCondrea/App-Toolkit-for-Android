@@ -71,3 +71,11 @@ const val BODY_TEXT_SIZE_SP: Float = 14f
 const val HEADLINE_TEXT_SIZE_SP: Float = 16f
 
 const val CTA_TEXT_SIZE_SP: Float = 14f
+
+internal const val COMPACT_TEXT_GAP_DP: Int = 2
+
+internal const val COMPACT_LINE_HEIGHT_SP: Float = 24f
+
+internal const val COMPACT_LETTER_SPACING_EM: Float = 0.03125f
+
+internal const val INSET_ICON_CORNER_FRACTION: Float = 0.25f
