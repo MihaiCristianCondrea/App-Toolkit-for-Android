@@ -100,7 +100,7 @@
   from `feature.faq.ui.navigation` when registering a custom help page.
 
 - Ad code moved to `:library:integration:ads`. The ad views, `AdLoadReporter` and
-  `rememberAdsEnabled()` live in `integration.ads.ui.views`, `ui.utils` and `ui.compositions`; the
+  `rememberAdsEnabled()` live in `integration.ads.ui.views`, `ui.analytics` and `ui.compositions`; the
   native-ad models (`AdSlotFailure`, `NativeAdBadgeShape`, `rememberNativeAdBadgeShape`,
   `NativeAdCallToActionStyle`, `NativeAdPalette`, `nativeAdPalette`, `NativeAdPresentation`,
   `NativeAdSlotState`, `NativeAdStyle`) in `ui.models`; `AdSlotLoadException` and
@@ -114,8 +114,7 @@
 - `PrivacySettingsProvider` moved to `core.ui.providers`. Startup, diagnostics and the FAQ menu
   now open the app's privacy policy and terms links instead of the built-in defaults.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
-  `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `WindowItemFit` in
-  `core.ui.utils`, `String.toToken` in `feature.issuereporter.data.extensions`,
+  `core.designsystem.ui.mappers`, `Color.darken` in `core.ui.mappers`, `String.toToken` in `feature.issuereporter.data.extensions`,
   `Boolean.toApiEnvironment` in `feature.faq.data.extensions`, `Context.sendEmailToDeveloper` in
   `feature.faq.ui.extensions`, `AppVersionInfo` in `feature.faq.ui.models`,
   `VersionInfoAlertDialog` in `feature.faq.ui.views.dialogs`, `rememberPaletteImageVector` in
@@ -136,6 +135,12 @@
   that pairs each route with its label. The display page, its search entry and the startup dialog
   read the same list, and the Toolkit draws the dialog. The startup page row shows when the host
   binds more than one destination; it no longer falls back to the tab count.
+- No Toolkit module has a `utils` package. Each declaration moved to the layer package that owns
+  it: `UiText` to `core.ui.models`, `SettingsAnalytics` and the GA4 recommended events to
+  `core.ui.analytics`, launch and context extensions to `core.common.ui.extensions`, constants to
+  `core.common.data.constants` or `core.common.ui.constants`, and `AdLoadReporter` to
+  `integration.ads.ui.analytics`. The migration guide lists every move. `Context.copyTextToClipboard`
+  is internal; use `ClipboardRepository`.
 
 ### Removed
 
@@ -154,6 +159,8 @@
 - `DisplaySettingsProvider`, `AppToolkitDiConstants.STARTUP_ENTRIES` and `STARTUP_VALUES`. Bind
   `StartupDestinations` instead. `SelectStartupScreenAlertDialog` and its content are internal.
 - `DisplayPreferencesRepository.startupValueFlow`. Read `startupPage(default)` and map the route.
+- `WindowItemFit`, `Context.hasPostNotificationsPermissions`, `PackageManager.canResolveActivityCompat`,
+  `String.normalizeRoute` and `LogTags`, which nothing used.
 
 ---
 
