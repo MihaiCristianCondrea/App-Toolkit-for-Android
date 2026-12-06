@@ -38,7 +38,7 @@ inputs are available. Adding clamps, catches or changing value classes would be 
 
 ## References
 
-* [Resolved AAR audit, October 17](../../aar-audit-2026-10-17.md): the resolved Kotlin stdlib has
+* Resolved AAR audit, October 17 (removed in `fb5dd507a`): the resolved Kotlin stdlib has
   no such class; Compose UI has a helper with this name in a different package. This is a lead,
   not proof that this report duplicates the Compose layout crash.
 * [`docs/crashes/README.md`](../../README.md)

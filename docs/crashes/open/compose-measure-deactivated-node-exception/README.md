@@ -80,7 +80,7 @@ swallowing was applied based on those matches.
 
 ## References
 
-* [Resolved AAR audit, October 17](../../aar-audit-2026-10-17.md): `1.13.0-beta01` contains verified
+* Resolved AAR audit, October 17 (removed in `fb5dd507a`): `1.13.0-beta01` contains verified
   queue cleanup absent from `1.12.1`. This is an upstream fix candidate, pending an aligned upgrade
   and runtime validation. The beta also requires compile SDK 37.2.
 * [`docs/crashes/README.md`](../../README.md)

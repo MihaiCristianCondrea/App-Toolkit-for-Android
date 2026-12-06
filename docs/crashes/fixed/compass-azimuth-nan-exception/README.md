@@ -17,7 +17,8 @@ If `orientation[0]` evaluates to `Float.NaN` (which can occur under specific dev
 ## Failure Details
 
 * **Exception:** `java.lang.IllegalArgumentException: Cannot round NaN value.`
-* **Location:** `com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.AndroidSensorLocalDataSource$getCompassAzimuth$1$listener$1.onSensorChanged` ([AndroidSensorLocalDataSource.kt:81](../../../../sample/feature/tiles/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/feature/tiles/data/local/sensors/AndroidSensorLocalDataSource.kt#L81))
+* **Location:** `com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors.AndroidSensorLocalDataSource$getCompassAzimuth$1$listener$1.onSensorChanged` (`AndroidSensorLocalDataSource.kt:81`). The listeners are now in
+  [`AndroidSensorRepository.kt`](../../../../sample/feature/tiles/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/feature/tiles/data/repositories/AndroidSensorRepository.kt).
 * **Stack Trace Summary:**
   ```text
   Fatal Exception: java.lang.IllegalArgumentException: Cannot round NaN value.
@@ -29,8 +30,8 @@ If `orientation[0]` evaluates to `Float.NaN` (which can occur under specific dev
 ## Affected Area
 
 * **Module:** `:sample:feature:tiles`
-* **File:** `AndroidSensorLocalDataSource.kt`
-* **Class:** `AndroidSensorLocalDataSource`
+* **File:** `AndroidSensorLocalDataSource.kt`, now `data/repositories/AndroidSensorRepository.kt`
+* **Class:** `AndroidSensorLocalDataSource`, now `AndroidSensorRepository`
 
 ## Root Cause Analysis
 
