@@ -15,49 +15,50 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
+package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R as ComponentsR
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.features.article.ArticleDemoScreen as ArticleDemoScreenContent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitFooter
-import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.BottomAppBarNativeAdBanner
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigation.aboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation.settingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.BottomAppBarNativeAdBanner
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TabSearch
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.toolkitFooter
+import com.mihaicristiancondrea.android.libs.apptoolkit.ui.navigation.toolkitGraph
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R as ComponentsR
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.features.article.ArticleDemoScreen as ArticleDemoScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 
 /** The launcher shortcut's action: it opens the settings page. */
 const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.action.OPEN_SETTINGS"
@@ -65,13 +66,12 @@ const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.actio
 /**
  * The sample's whole navigation: three tabs, the drawer, the overflow menu, the debug pages (the
  * components page and its article bar demo), the optional bottom banner and the intents it answers.
- * The demo registers a
- * small bar, the one an article draws anyway, so it does not open large for its first frame.
- * `toolkitGraph` adds the Toolkit's own pages (settings, help, support, the first-launch start
- * screens and the rest).
+ * The demo registers a small bar, the one an article draws anyway, so it does not open large for
+ * its first frame. `toolkitGraph` adds the Toolkit's own pages (settings, help, support, the
+ * first-launch start screens and the rest).
  *
- * Routes and the graph belong to `:sample:app` under app/navigation. Features expose callbacks
- * rather than importing app route keys.
+ * Route keys live in `:sample:core:navigation`, and the graph belongs to `:sample:app` under
+ * `ui/navigation`. Features expose callbacks rather than importing app route keys.
  *
  * @param showDebugPages Whether the drawer offers the debug pages, the components showcase: in debug
  * builds.
@@ -156,15 +156,13 @@ fun appGraph(
 
 /**
  * The tab a launch opens on, from the startup page chosen in the display settings, which stores
- * the tab's [NumbersScreen.ROUTE_ID], [PlayScreen.ROUTE_ID] or [ToolkitTilesScreen.ROUTE_ID]. An install
- * that stored the removed Apps page, [LEGACY_APPS_ROUTE_ID], opens Quick Tools, where its apps now are.
+ * the tab's [NumbersScreen.ROUTE_ID], [PlayScreen.ROUTE_ID] or [ToolkitTilesScreen.ROUTE_ID]. An
+ * install that stored the removed Apps page, [AppNavigationConstants.LEGACY_APPS_ROUTE_ID], opens
+ * Quick Tools, where its apps now are.
  */
 fun startKeyFor(route: String): NavKey = when (route) {
     PlayScreen.ROUTE_ID -> PlayScreen
     NumbersScreen.ROUTE_ID -> NumbersScreen
-    LEGACY_APPS_ROUTE_ID -> ToolkitTilesScreen
+    AppNavigationConstants.LEGACY_APPS_ROUTE_ID -> ToolkitTilesScreen
     else -> ToolkitTilesScreen
 }
-
-/** The startup-page value of the Apps page that "More apps" in Quick Tools replaced. */
-internal const val LEGACY_APPS_ROUTE_ID: String = "apps_list"

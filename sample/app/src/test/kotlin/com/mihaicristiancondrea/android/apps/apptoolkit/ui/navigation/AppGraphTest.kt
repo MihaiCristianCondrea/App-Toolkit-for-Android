@@ -15,42 +15,43 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
+package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
+import android.content.Intent
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
-import android.content.Intent
-import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.advancedSettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DeveloperOptionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AboutScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdvancedSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DeveloperOptionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DiagnosticsSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DisplaySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.HelpScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.LicensesScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PermissionsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SupportScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.ui.navigation.toolkitGraph
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
@@ -60,8 +61,8 @@ import org.junit.jupiter.api.Test
 import org.koin.dsl.koinApplication
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
-import kotlin.test.assertNull
 import kotlin.test.assertNotNull
+import kotlin.test.assertNull
 import kotlin.test.assertTrue
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
@@ -99,7 +100,7 @@ class AppGraphTest {
             return startKeyFor(dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID).first())
         }
 
-        assertEquals(ToolkitTilesScreen, startFor(LEGACY_APPS_ROUTE_ID))
+        assertEquals(ToolkitTilesScreen, startFor(AppNavigationConstants.LEGACY_APPS_ROUTE_ID))
         assertEquals(PlayScreen, startFor(PlayScreen.ROUTE_ID))
         assertEquals(NumbersScreen, startFor(NumbersScreen.ROUTE_ID))
         assertEquals(ToolkitTilesScreen, startFor(ToolkitTilesScreen.ROUTE_ID))

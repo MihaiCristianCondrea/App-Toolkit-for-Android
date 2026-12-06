@@ -18,9 +18,11 @@ libraries with the host's own feature modules.
   feature's "More apps" carousel placed in the Quick Tools footer.
 - `appGraph`, the one declaration that names every host feature: the Quick Tools, Measure and Play & Decide tabs, the
   app-only tools pages, the components page, the drawer, the overflow menu and the settings shortcut's deep link, on top of
-  the Toolkit's pages from `toolkitGraph { }`. It registers the route keys of
-  [`:sample:core:navigation`](../core/navigation/README.md). `startKeyFor` maps the stored start
-  page to its tab, and `AppDefaults` holds the sample's shell and navigation defaults.
+  the Toolkit's pages from `toolkitGraph { }`. It lives in `ui/navigation` alongside `AppDefaults`
+  (shell and navigation defaults) and `ui/navigation/constants/AppNavigationConstants.kt`
+  (`LEGACY_APPS_ROUTE_ID`). It registers the route keys of
+  [`:sample:core:navigation`](../core/navigation/README.md), and `startKeyFor` maps the stored
+  start page to its tab.
 - The drawer header's `app_logo`.
 - The sample onboarding pages and their renderers, owned by
   [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in
@@ -206,8 +208,8 @@ repository, a repository was introduced instead of deleting it outright, so no V
 holding `AppPreferencesDataSource` directly.
 
 Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete
-graph lives in `:sample:app` under `app/navigation`. Features expose callbacks rather than
-importing route keys.
+graph, defaults and navigation constants live in `:sample:app` under `ui/navigation`. Features
+expose callbacks rather than importing route keys.
 
 `MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component
 `.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an

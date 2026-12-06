@@ -14,8 +14,6 @@ through Gradle `api` dependencies.
   granular lists `appToolkitModules` composes.
 - `toolkitGraph { }` and `ShellGraphBuilder.toolkitScreens()`, which register the Toolkit's pages in
   an app's shell graph. See [Navigation](#navigation).
-- `toolkitFooter(onShowUpdates)`, the drawer footer every Toolkit app ends with. See
-  [The drawer's footer](#the-drawers-footer).
 - `PermissionUsageActivity` and `permissionUsageGraph()`: the screen Android opens from the
   information icon beside the app. See [Permission usage](#permission-usage).
 - Host-to-library composition using `AppToolkitHostBuildConfig` and overridable host bindings
@@ -137,7 +135,7 @@ modules they compose.
 
 ## Navigation
 
-`toolkitGraph { }` lives in `app.main.ui.navigation`. It runs the app's builder first and then
+`toolkitGraph { }` lives in `ui.navigation`. It runs the app's builder first and then
 `toolkitScreens()`, which calls each feature's own registration. Every registration uses
 `pageIfAbsent`, so a key the app registered itself keeps the app's page. None of them names a
 `topBar`, so `toolkitGraph(defaults = ...)` sets the app bar of every Toolkit page along with the
@@ -177,8 +175,9 @@ destinations.
 ### The drawer's footer
 
 Every Toolkit app ends its drawer the same way: Settings, Help and feedback, Updates and Share, in
-that order, pinned to the bottom. `toolkitFooter(onShowUpdates)` adds them to the drawer's footer,
-which the graph always places after the app's own entries:
+that order, pinned to the bottom. `toolkitFooter(onShowUpdates)` lives in
+[`:library:navigation`](../navigation/README.md) (`navigation.ui.navigation`) and adds them to the
+drawer's footer, which the graph always places after the app's own entries:
 
 ```kotlin
 drawer {

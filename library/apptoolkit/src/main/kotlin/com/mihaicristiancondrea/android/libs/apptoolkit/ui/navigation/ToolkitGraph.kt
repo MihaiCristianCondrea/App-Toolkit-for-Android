@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation
+package com.mihaicristiancondrea.android.libs.apptoolkit.ui.navigation
 
 import android.content.Intent
 import androidx.annotation.StringRes
@@ -28,10 +28,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.navig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.navigation.helpScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.licenses.ui.navigation.licensesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.navigation.onboardingScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.navigation.startupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.navigation.permissionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.navigation.privacySettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation.settingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.navigation.startupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.navigation.supportScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.navigation.themeSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.navigation.adsSettingsScreen

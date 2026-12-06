@@ -174,7 +174,7 @@ class SampleManifestContractTest {
                 "app/main/ui/MainActivity.kt"
         const val SAMPLE_APP_GRAPH_SOURCE =
             "sample/app/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/" +
-                "app/navigation/AppGraph.kt"
+                "ui/navigation/AppGraph.kt"
 
         val FORMER_SAMPLE_DEFAULT_RESOURCES = listOf(
             "sample/core/ui/src/main/res/values/themes.xml",

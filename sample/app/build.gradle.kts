@@ -234,6 +234,7 @@ dependencies {
     implementation(project(":sample:feature:components"))
     implementation(project(":sample:feature:faq"))
     implementation(project(":sample:feature:onboarding"))
+    implementation(project(":sample:feature:privacy"))
     implementation(project(":sample:feature:settings"))
     implementation(project(":sample:feature:tiles"))
     implementation(project(":sample:widget"))

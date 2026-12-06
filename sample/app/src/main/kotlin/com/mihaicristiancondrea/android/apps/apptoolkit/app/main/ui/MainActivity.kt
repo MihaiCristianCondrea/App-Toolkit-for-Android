@@ -40,11 +40,11 @@ import androidx.compose.runtime.setValue
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.appGraph
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.startKeyFor
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.AppDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.appGraph
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.startKeyFor
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.AppDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost

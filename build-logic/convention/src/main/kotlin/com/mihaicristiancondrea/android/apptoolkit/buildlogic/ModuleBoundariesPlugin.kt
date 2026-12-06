@@ -374,7 +374,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         val PACKAGE_REGEX = Regex("(?m)^package\\s+([A-Za-z0-9_.]+)")
         val APP_OWNED_IMPORT_REGEX = Regex(
-            "(?m)^import\\s+com\\.mihaicristiancondrea\\.android\\.apps\\.apptoolkit\\.app\\.(main|integration|navigation)(\\.|$)",
+            "(?m)^import\\s+com\\.mihaicristiancondrea\\.android\\.apps\\.apptoolkit\\.(?:app\\.(?:main|integration|navigation)|ui\\.navigation)(\\.|$)",
         )
 
         /** Package names outside the tree's vocabulary, with the name to use instead. */

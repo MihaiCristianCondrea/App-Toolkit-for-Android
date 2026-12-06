@@ -14,8 +14,8 @@ it in the activity; this module has no chrome of its own.
 Every source file is under the `ui` package:
 
 - The graph and its builder DSL: `ShellGraph`, `shellGraph { }`, `ShellGraphBuilder`,
-  `DrawerBuilder` and `DeepLinkBuilder`, in `ui.navigation`, with the Toolkit's keys in
-  `ui.navigation.keys`.
+  `DrawerBuilder`, `DrawerBuilder.toolkitFooter(onShowUpdates)` and `DeepLinkBuilder`, in
+  `ui.navigation`, with the Toolkit's keys in `ui.navigation.keys`.
 - The values the graph and the layout describe, in `ui.models`, grouped by what they describe:
   - `destinations`: `Destination`, `DestinationKind`, `PaneRole` and `ContentWidth`.
   - `entries`: `ShellEntryInfo` and `PageChrome`, the metadata attached to each back stack entry.
@@ -160,7 +160,7 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
   than into the app.
 - **The drawer ends with its footer.** Entries given to `footer { }` come after every other entry,
   pinned to the bottom edge, whichever `drawer { }` call adds them and in whatever order. The
-  Toolkit's Settings, Help, Updates and Share go there (`toolkitFooter` in `:library:apptoolkit`),
+  Toolkit's Settings, Help, Updates and Share go there (`toolkitFooter` in `ui.navigation`),
   so they are always last, below anything the app lists.
 - **Floating action buttons are described, not drawn.** A tab, child or page lists them with
   `fabs = { listOf(ToolkitFab(...)) }`, read in composition so they follow state; the shell draws
