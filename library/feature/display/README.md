@@ -20,8 +20,11 @@ it means something in the app. The shell's own variations are developer options,
 - The language and startup selection dialogs, `SelectLanguageAlertDialog` and the internal
   `SelectStartupScreenAlertDialog`, which renders the host's destinations, with `DialogContentSizing` (`ui/models`) and
   `Modifier.dialogContentHeight` (`ui/views/modifiers`), which size the startup dialog's list.
-- Its rows in the settings search, `displaySettingsSearch(startup, sdkInt)`, a
-  `settingsSearchProvider` bound as `display` that lists exactly `displayRows`. And
+- The page's rows, `DisplayRow` and `DisplayCategory` in `data/models`, and `displayRows` in
+  `data/transformers`, which picks the rows that mean something in this app from its capabilities,
+  its startup destination count and the Android version.
+- Its rows in the settings search, `DisplaySettingsSearchDataSource` in `data/local`, a
+  `SettingsSearchDataSource` bound as `display` that lists exactly `displayRows`. And
   `displaySettingsModule`.
 - `displaySettingsScreen()`, the registration of `DisplaySettingsScreen` as a detail of the settings
   list.
@@ -45,7 +48,8 @@ it means something in the app. The shell's own variations are developer options,
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:ui` and
   [`:library:navigation`](../../navigation/README.md) for the keys, the graph and the capabilities.
-- No other feature module, and not `:library:shell`.
+- `:library:feature:settings`, the shared settings capability, for `SettingsSearchDataSource`. No
+  other feature module, and not `:library:shell`.
 
 ## Used by
 

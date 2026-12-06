@@ -23,67 +23,111 @@ import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SETTINGS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SettingsActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsActionGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.contracts.SettingsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.search.rememberSettingsSearchIndex
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.mappers.toSettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchEnvironment
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mappers.toSettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreferenceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.states.SettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views.SettingsList
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
- * Host-supplied settings categories with search and navigation. A row's external action gets
- * first chance to handle a click; otherwise its destination opens, beside the list on wide
- * windows or over it on phones.
+ * The host's root settings with search and navigation. A row's action gets first chance to
+ * handle a click; otherwise its destination opens, beside the list on wide windows or over it on
+ * phones.
  *
- * Owns [SettingsViewModel], tracking, and a saved search query. Loading on each composition
- * entry refreshes row summaries. The query remains with the list while a result opens beside
- * it; Back clears it before leaving the page.
+ * The rows come from the host's `SettingsLocalDataSource`; this screen adds what only the UI
+ * knows. An app passes its own styles and action handler by registering the screen itself:
+ *
+ * ```
+ * settingsScreen { SettingsScreen(preferenceStyles = appStyles, onAction = { key -> handle(key) }) }
+ * ```
+ *
+ * Owns [SettingsViewModel] and tracking. Loading on each composition entry refreshes row
+ * summaries. The query remains with the list while a result opens beside it; Back clears it before
+ * leaving the page.
+ *
+ * @param preferenceStyles The icon and colors of each root row, by the row's key.
+ * @param onAction Runs a row's action by its key, returning whether it handled the click. When it
+ *   did not, the row opens its destination instead.
  */
 @Composable
-fun SettingsScreen() {
+fun SettingsScreen(
+    preferenceStyles: Map<String, SettingsPreferenceStyle> = emptyMap(),
+    onAction: (String) -> Boolean = { false },
+) {
     val viewModel: SettingsViewModel = koinViewModel()
     val state: SettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val navigator = LocalShellNavigator.current
     val telemetry = LocalTelemetry.current
+    val graph = LocalShellGraph.current
+    val capabilities = LocalShellCapabilities.current
+    val resources = LocalResources.current
+    val configuration = LocalConfiguration.current
+    val currentOnAction by rememberUpdatedState(newValue = onAction)
 
     LaunchedEffect(key1 = Unit) {
         viewModel.onEvent(event = SettingsEvent.Load)
     }
-
-    var query by rememberSaveable { mutableStateOf(value = "") }
-    val config: SettingsConfig? = (state.config as? Loadable.Ready)?.value
-    val results: List<SettingsPreference>? = config?.let { loaded ->
-        val index = rememberSettingsSearchIndex(config = loaded)
-        remember(key1 = index, key2 = query) {
-            if (query.isBlank()) null else index.matching(query = query)
-        }
+    LaunchedEffect(graph, capabilities, resources, configuration) {
+        viewModel.onEvent(
+            event = SettingsEvent.SetSearchEnvironment(
+                environment = SettingsSearchEnvironment(
+                    capabilities = capabilities,
+                    isRegistered = graph::contains,
+                    resources = resources,
+                ),
+            ),
+        )
     }
-    ShellBackHandler(enabled = config != null && query.isNotEmpty()) { query = "" }
 
-    ScreenHost(screen = SETTINGS_SCREEN, status = state.config) {
+    val catalog = (state.catalog as? Loadable.Ready)?.value
+    val config: SettingsConfig? = remember(catalog, preferenceStyles, resources, configuration) {
+        catalog?.toSettingsConfig(
+            resources = resources,
+            styles = preferenceStyles,
+            onAction = { key -> currentOnAction(key) },
+        )
+    }
+    val results: List<SettingsPreference>? = remember(state.results, config) {
+        val rootPreferences = config?.categories.orEmpty()
+            .flatMap { it.preferences }
+            .mapNotNull { preference -> preference.key?.let { key -> key to preference } }
+            .toMap()
+        state.results?.mapNotNull { result -> result.toSettingsPreference(rootPreferences = rootPreferences) }
+    }
+    ShellBackHandler(enabled = config != null && state.query.isNotEmpty()) {
+        viewModel.onEvent(event = SettingsEvent.SetQuery(query = ""))
+    }
+
+    ScreenHost(screen = SETTINGS_SCREEN, status = state.catalog) {
         SettingsScreenContent(
-            state = state,
+            config = state.catalog.withConfig(config = config),
             contentPadding = contentPadding(),
-            query = query,
-            onQueryChange = { query = it },
+            query = state.query,
+            onQueryChange = { query -> viewModel.onEvent(event = SettingsEvent.SetQuery(query = query)) },
             results = results,
             onPreferenceClick = { preference ->
                 if (preference.action?.invoke() != true) {
@@ -108,6 +152,7 @@ fun SettingsScreen() {
  * The empty and failure states keep the settings icon and always offer a retry, which
  * [SettingsScreen] logs before it reloads.
  *
+ * @param config The rows to draw, or the state that stands in for them.
  * @param query The search query; [onQueryChange] edits it.
  * @param results The rows the search found, or null while there is no query.
  * @param onPreferenceClick A row was tapped.
@@ -115,7 +160,7 @@ fun SettingsScreen() {
  */
 @Composable
 internal fun SettingsScreenContent(
-    state: SettingsUiState,
+    config: Loadable<SettingsConfig>,
     contentPadding: PaddingValues,
     query: String,
     onQueryChange: (String) -> Unit,
@@ -125,7 +170,7 @@ internal fun SettingsScreenContent(
     modifier: Modifier = Modifier,
 ) {
     ScreenStateHandler(
-        state = state.config,
+        state = config,
         modifier = modifier,
         contentPadding = contentPadding,
         onRetry = onRetry,
@@ -142,4 +187,17 @@ internal fun SettingsScreenContent(
             )
         },
     )
+}
+
+/** This state with [config], the rows the loaded catalog draws, in place of the catalog. */
+private fun Loadable<*>.withConfig(config: SettingsConfig?): Loadable<SettingsConfig> = when (this) {
+    is Loadable.Ready -> if (config != null) {
+        Loadable.Ready(value = config, refreshing = refreshing, stale = stale)
+    } else {
+        Loadable.Loading
+    }
+
+    is Loadable.Empty -> this
+    is Loadable.Failed -> this
+    Loadable.Loading -> Loadable.Loading
 }

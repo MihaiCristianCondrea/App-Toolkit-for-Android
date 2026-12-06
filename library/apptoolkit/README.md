@@ -20,7 +20,7 @@ through Gradle `api` dependencies.
   information icon beside the app. See [Permission usage](#permission-usage).
 - Host-to-library composition using `AppToolkitHostBuildConfig` and overridable host bindings
   (`LegalLinks`, `StartupPermissions`, `ApplicationStartup`, `StartupDestinations`,
-  `SettingsProvider`, and `OnboardingPagesDataSource`).
+  `SettingsLocalDataSource`, `SettingsSearchDataSource`, and `OnboardingPagesDataSource`).
 - Common host defaults contributed through manifest/resource merging: the AppCompat application
   theme, RTL/window behavior, backup and data-extraction rules, locale configuration resource,
   splash resources, shared colors, and host identity fallbacks.
@@ -79,8 +79,9 @@ flowchart TD
   DI modules. The Ktor `HttpClient` is the one binding written here, because
   `:library:core:network` has no Koin dependency.
 - The all-in-one `appToolkitModules` entry point includes every toolkit-owned binding. A host still
-  supplies its required settings and onboarding extensions (`SettingsProvider`,
-  `OnboardingPagesDataSource`); granular factories remain public for hosts intentionally building a
+  supplies its required settings and onboarding extensions (`SettingsLocalDataSource`,
+  `OnboardingPagesDataSource`) and may add or replace settings search rows with named
+  `SettingsSearchDataSource` bindings; granular factories remain public for hosts intentionally building a
   partial graph.
 - All production child modules are `api` dependencies so a host can configure their public types;
   this convenience intentionally trades away strict implementation hiding.
@@ -304,7 +305,7 @@ definitions loaded after the toolkit replace it:
 modules(
     buildList {
         addAll(appToolkitModules(hostBuildConfig = hostBuildConfig))
-        add(hostSettingsProvidersModule)  // overrides the toolkit's defaults
+        add(hostSettingsModule)  // overrides the toolkit's defaults, such as a named search data source
         add(appModule)
     }
 )

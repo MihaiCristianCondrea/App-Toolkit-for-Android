@@ -76,6 +76,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 checkAnalyticsOwnership(libraryRoot, librarySourceFiles, violations)
                 checkFeatureAnalyticsPlacement(sampleRoot, sourceFiles, violations)
                 checkFeatureAnalyticsPlacement(libraryRoot, librarySourceFiles, violations)
+                checkFeatureCapabilityUse(libraryRoot, librarySourceFiles, violations)
 
                 if (violations.isNotEmpty()) {
                     throw GradleException(
@@ -128,6 +129,11 @@ class ModuleBoundariesPlugin : Plugin<Project> {
      * The library's rules: shared modules never reach up into features or the assembly module, the
      * library never depends on the sample, and features do not depend on each other: a feature
      * opens another's page by key, and `:library:apptoolkit` is the one module that knows them all.
+     *
+     * The exception is a shared feature capability in [SHARED_FEATURE_CAPABILITIES], such as the
+     * settings module, whose contracts other features implement. A feature may depend on one
+     * explicitly; the capability itself depends on no feature, so no cycle can form.
+     * [checkFeatureCapabilityUse] reports a dependency on one that the feature does not use.
      */
     private fun enforceLibraryDependencies(target: Project) {
         target.afterEvaluate {
@@ -150,7 +156,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                     }
                 }
                 if (projectPath.startsWith(":library:feature:") && dependencyPath.startsWith(":library:feature:")) {
-                    check(dependencyPath == projectPath) {
+                    check(projectPath !in SHARED_FEATURE_CAPABILITIES || dependencyPath == projectPath) {
+                        "Architecture violation: shared feature capability $projectPath cannot depend on feature $dependencyPath"
+                    }
+                    check(dependencyPath == projectPath || dependencyPath in SHARED_FEATURE_CAPABILITIES) {
                         "Architecture violation: $projectPath cannot depend on sibling feature $dependencyPath"
                     }
                 }
@@ -230,6 +239,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             val where = "${file.relativeTo(root)}"
             val segments = packageName.split('.')
 
+            if (UI_SEARCH_PACKAGE_REGEX.containsMatchIn(packageName)) {
+                violations += "$where is in a `ui.search` package; settings search is the settings feature's " +
+                    "`ui.features.search` subfeature, and a page's searchable rows are a `data.local` data source"
+            }
             segments.firstOrNull { segment ->
                 segment in BANNED_PACKAGE_SEGMENTS &&
                     (segment != "datasources" || packageName !in PLATFORM_DATA_SOURCE_PACKAGES)
@@ -303,6 +316,35 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         }
     }
 
+    /**
+     * A feature that depends on a shared feature capability must use it: some main source file of
+     * the feature imports the capability's package. Otherwise the dependency is unnecessary.
+     */
+    private fun checkFeatureCapabilityUse(
+        libraryRoot: File,
+        sourceFiles: Set<File>,
+        violations: MutableList<String>,
+    ) {
+        val mainFilesByModule = sourceFiles
+            .filter { "/src/main/" in it.invariantSeparatorsPath }
+            .groupBy { modulePath(libraryRoot, it) }
+        libraryRoot.resolve("feature").listFiles(File::isDirectory).orEmpty().forEach { moduleDir ->
+            val buildFile = moduleDir.resolve("build.gradle.kts").takeIf(File::isFile) ?: return@forEach
+            val module = ":library:feature:${moduleDir.name}"
+            PROJECT_DEPENDENCY_REGEX.findAll(buildFile.readText())
+                .map { it.groupValues[1] }
+                .filter { it != module }
+                .mapNotNull { dependency -> SHARED_FEATURE_CAPABILITIES[dependency]?.let { dependency to it } }
+                .forEach { (dependency, packageName) ->
+                    val importRegex = Regex("(?m)^import\\s+${Regex.escape(packageName)}\\.")
+                    val used = mainFilesByModule[module].orEmpty().any { importRegex.containsMatchIn(it.readText()) }
+                    if (!used) {
+                        violations += "$module depends on $dependency but no main source imports $packageName; remove the dependency"
+                    }
+                }
+        }
+    }
+
     private fun checkScreenTracking(
         sampleRoot: File,
         sourceFiles: Set<File>,
@@ -354,12 +396,24 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "base" to "shared screen parts live in `core.ui.screen`",
         )
 
+        val UI_SEARCH_PACKAGE_REGEX = Regex("\\.ui\\.search(\\.|$)")
+        val PROJECT_DEPENDENCY_REGEX = Regex("project\\(\"(:[^\"]+)\"\\)")
+
         const val TOOLKIT_PACKAGE = "com.mihaicristiancondrea.android.libs.apptoolkit"
         val DOMAIN_CONTRACT_ROOTS = setOf(
             "${TOOLKIT_PACKAGE}.core.common.domain",
             "${TOOLKIT_PACKAGE}.feature.permissions.domain",
         )
         val DOMAIN_REPOSITORY_PACKAGES = DOMAIN_CONTRACT_ROOTS.mapTo(mutableSetOf()) { "$it.repositories" }
+        /**
+         * Library features that other features may depend on, with their root package: shared
+         * capabilities whose contracts other features implement, such as the settings search data
+         * sources each settings page registers.
+         */
+        val SHARED_FEATURE_CAPABILITIES = mapOf(
+            ":library:feature:settings" to "${TOOLKIT_PACKAGE}.feature.settings",
+        )
+
         val PLATFORM_DATA_SOURCE_PACKAGES = setOf(
             "${TOOLKIT_PACKAGE}.core.common.data.local.datasources",
             "${TOOLKIT_PACKAGE}.feature.permissions.data.local.datasources",
@@ -376,6 +430,9 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             },
             "ViewModel.kt" to Placement("a ViewModel lives in a `ui` package, outside `views`") {
                 ".ui" in it && ".views" !in it
+            },
+            "DataSource.kt" to Placement("a data source lives in `data.local` or `data.remote`") {
+                ".data.local" in it || ".data.remote" in it
             },
             "Repository.kt" to Placement("a repository lives in `data.repositories` or a designated domain contract package") {
                 it.endsWith(".data.repositories") || it.endsWith(".core.testing") ||

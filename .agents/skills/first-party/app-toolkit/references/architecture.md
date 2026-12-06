@@ -10,6 +10,11 @@ it already has.
 - Features own their screens and feature behavior. Keep sibling features independent. Use shared
   route keys for navigation and an existing shared contract for cross-feature capabilities. The
   assembly layer connects the implementations.
+- A feature may depend explicitly on a shared feature capability, a feature whose contracts other
+  features implement. In App Toolkit, `:library:feature:settings` is one: a settings page binds
+  its searchable rows as a `SettingsSearchDataSource` in `data/local/`. Depend on a capability
+  only from sources that use it. A capability depends on no feature, so no cycle forms.
+  `checkModuleBoundaries` enforces both rules and flags a capability dependency no source uses.
 - The app module assembles the consumer's dependencies, graph and host providers. Reusable Toolkit
   code stays independent of sample and product code. Give each Kotlin package one module owner.
 

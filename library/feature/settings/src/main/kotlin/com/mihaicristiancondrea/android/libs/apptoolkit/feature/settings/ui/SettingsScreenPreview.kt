@@ -25,11 +25,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsCategory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.states.SettingsUiState
 
 // Only the loaded and loading states have previews: the empty and failure states draw
 // `NoDataScreen`, which resolves its ad unit through Koin.
@@ -38,25 +37,22 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.stat
 private fun SettingsScreenContentPreview() {
     MaterialTheme {
         SettingsScreenContent(
-            state = SettingsUiState(
-                config = Loadable.Ready(
-                    value = SettingsConfig(
-                        title = "Settings",
-                        categories = listOf(
-                            SettingsCategory(
-                                preferences = listOf(
-                                    SettingsPreference(
-                                        key = "notifications",
-                                        icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
-                                        title = "Notifications",
-                                        summary = "Alerts and reminders",
-                                    ),
-                                    SettingsPreference(
-                                        key = "display",
-                                        icon = IconSource.Vector(imageVector = Icons.Outlined.Settings),
-                                        title = "Display",
-                                        summary = "Layout and text size",
-                                    ),
+            config = Loadable.Ready(
+                value = SettingsConfig(
+                    categories = listOf(
+                        SettingsCategory(
+                            preferences = listOf(
+                                SettingsPreference(
+                                    key = "notifications",
+                                    icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
+                                    title = "Notifications",
+                                    summary = "Alerts and reminders",
+                                ),
+                                SettingsPreference(
+                                    key = "display",
+                                    icon = IconSource.Vector(imageVector = Icons.Outlined.Settings),
+                                    title = "Display",
+                                    summary = "Layout and text size",
                                 ),
                             ),
                         ),
@@ -78,7 +74,7 @@ private fun SettingsScreenContentPreview() {
 private fun SettingsScreenContentLoadingPreview() {
     MaterialTheme {
         SettingsScreenContent(
-            state = SettingsUiState(config = Loadable.Loading),
+            config = Loadable.Loading,
             contentPadding = PaddingValues(),
             query = "",
             onQueryChange = {},

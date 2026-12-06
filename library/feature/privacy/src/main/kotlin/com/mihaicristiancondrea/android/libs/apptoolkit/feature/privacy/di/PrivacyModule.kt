@@ -17,17 +17,17 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.PrivacyViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.search.privacySettingsSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.data.local.PrivacySettingsSearchDataSource
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-/** Koin module binding [PrivacyViewModel] and the privacy settings search provider. */
+/** Koin module binding [PrivacyViewModel] and the privacy settings search data source. */
 val privacyModule: Module = module {
-    single<SettingsSearchProvider>(qualifier = named(name = "privacy")) { privacySettingsSearch }
+    single<SettingsSearchDataSource>(qualifier = named(name = "privacy")) { PrivacySettingsSearchDataSource() }
     viewModel {
         PrivacyViewModel(
             legalLinks = get(),

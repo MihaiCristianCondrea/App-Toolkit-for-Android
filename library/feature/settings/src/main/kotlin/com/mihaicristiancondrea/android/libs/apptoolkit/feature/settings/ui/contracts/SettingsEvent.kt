@@ -17,8 +17,19 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.contracts
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchEnvironment
+
 /** What the settings list asks its ViewModel to do. */
 sealed interface SettingsEvent {
     /** Loads the host's settings, each time the list is shown and on retry. */
     data object Load : SettingsEvent
+
+    /** Searches the settings for [query]; a blank query shows the categories again. */
+    data class SetQuery(val query: String) : SettingsEvent
+
+    /**
+     * The screen's graph, capabilities or resources changed, such as after a locale change, so
+     * the search rebuilds its rows from [environment] on the next search.
+     */
+    data class SetSearchEnvironment(val environment: SettingsSearchEnvironment) : SettingsEvent
 }

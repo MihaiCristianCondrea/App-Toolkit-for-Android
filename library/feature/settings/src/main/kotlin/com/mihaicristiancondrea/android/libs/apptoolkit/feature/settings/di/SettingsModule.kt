@@ -17,17 +17,33 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.repositories.DefaultSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.repositories.SettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.SettingsViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 
-/** Koin module binding [SettingsViewModel]. */
+/**
+ * Binds [SettingsRepository] and [SettingsViewModel].
+ *
+ * The repository reads the host's [SettingsLocalDataSource], which each app binds, and every
+ * [SettingsSearchDataSource] bound under a name of its own, such as `named("privacy")`.
+ */
 val settingsModule: Module = module {
+    single<SettingsRepository> {
+        DefaultSettingsRepository(
+            localDataSource = get(),
+            searchDataSources = getAll(),
+        )
+    }
     viewModel {
         SettingsViewModel(
-            settingsProvider = get(),
+            settingsRepository = get(),
             telemetryRepository = get(),
+            savedStateHandle = get(),
         )
     }
 }

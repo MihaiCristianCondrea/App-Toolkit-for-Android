@@ -20,9 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.
 import android.Manifest
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsCategory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.models.PermissionTextResources
@@ -52,7 +52,7 @@ internal fun List<Permission>.toPermissionSettingsConfig(): SettingsConfig {
             },
         )
     }
-    return SettingsConfig(title = stringResource(id = R.string.permissions), categories = categories)
+    return SettingsConfig(categories = categories)
 }
 
 private fun permissionTextResources(name: String): PermissionTextResources? = when (name) {

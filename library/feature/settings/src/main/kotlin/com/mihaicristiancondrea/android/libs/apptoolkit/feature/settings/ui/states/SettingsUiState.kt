@@ -18,16 +18,21 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.states
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsCatalog
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchResult
 
 /**
  * What the settings list renders.
  *
- * @property config The categories the host's `SettingsProvider` describes. Empty, with a message,
- * when the provider lists no category.
+ * @property catalog The host's root settings. Empty, with a message, when they list no row.
+ * @property query The search query, kept across process death.
+ * @property results The rows the search found, or null while there is no query or nothing to
+ *   search yet.
  */
 @Immutable
 data class SettingsUiState(
-    val config: Loadable<SettingsConfig> = Loadable.Loading,
+    val catalog: Loadable<SettingsCatalog> = Loadable.Loading,
+    val query: String = "",
+    val results: List<SettingsSearchResult>? = null,
 )

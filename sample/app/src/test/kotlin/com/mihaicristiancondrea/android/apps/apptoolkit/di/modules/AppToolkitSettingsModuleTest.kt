@@ -22,13 +22,13 @@ import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.providers.AppSettingsProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.local.AppSettingsLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.providers.SettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import io.mockk.every
 import io.mockk.mockk
@@ -82,7 +82,7 @@ class AppToolkitSettingsModuleTest {
         // null off-device.
         val koin = koin()
         try {
-            assertIs<AppSettingsProvider>(koin.get<SettingsProvider>())
+            assertIs<AppSettingsLocalDataSource>(koin.get<SettingsLocalDataSource>())
             assertIs<DefaultAboutDeviceInfoDataSource>(koin.get<AboutDeviceInfoDataSource>())
             assertEquals(
                 listOf(Manifest.permission.POST_NOTIFICATIONS),

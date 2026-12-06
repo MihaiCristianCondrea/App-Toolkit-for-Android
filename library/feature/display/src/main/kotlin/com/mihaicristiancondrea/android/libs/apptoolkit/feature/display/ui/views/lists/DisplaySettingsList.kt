@@ -44,8 +44,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analy
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.formatters.summaryText
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayCategory
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayCategory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
 import kotlinx.collections.immutable.ImmutableList
 

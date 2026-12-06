@@ -27,6 +27,8 @@ To render a host-built catalogue, pass a `SettingsConfig` to `PermissionsScreenC
 - `:library:core:common` for the package lookup and dispatcher.
 - `:library:core:telemetry` and `:library:core:ui` for screen reporting and rendering.
 - `:library:navigation` for the destination key and registration.
+- `:library:feature:settings`, the shared settings capability, for the `SettingsConfig` rows the
+  catalogue is drawn as.
 
 ## Flow chart
 

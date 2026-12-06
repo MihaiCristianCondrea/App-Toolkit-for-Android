@@ -89,6 +89,11 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             ) {
                 add("$relativePath:${lineNumber(file, declaration.textOffset)} `$symbol` must declare a direct supertype whose name ends with `Repository`")
             }
+            // A data source is the data layer's boundary to one source, so it lives where its source
+            // does: `data.local` for storage, resources and platform state, `data.remote` for the network.
+            if (declaration is KtClassOrObject && symbol.endsWith("DataSource") && !isDataSourcePackage(packageSegments)) {
+                add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` to a `data.local` or `data.remote` package")
+            }
             // A Koin module is a typed property, so every caller loads the same definitions. This covers
             // `di` and its subpackages, such as `di/modules`.
             if ("di" in packageSegments && declaration is KtNamedFunction &&
@@ -112,6 +117,9 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             }
         }
     }
+
+    private fun isDataSourcePackage(segments: List<String>): Boolean =
+        segments.windowed(size = 2).any { (layer, source) -> layer == "data" && source in setOf("local", "remote") }
 
     private fun isDataSourceRepresentationImport(segments: List<String>): Boolean =
         segments.windowed(size = 3).any { (layer, source, responsibility) ->

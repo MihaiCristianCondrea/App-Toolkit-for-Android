@@ -31,10 +31,8 @@ page frame, state handling, analytics hooks, and shared components.
 - The shell's page frame, in `views/shell`: `PageScaffold`, `ShellTopAppBar` and
   `rememberTopBarScrollBehavior`, the app bar's search field, `contentPadding`, `ContentWidthBox`,
   the pane placeholders, and `rememberPageSnackbarHostState`. See [Page frame](#page-frame).
-- The settings models, in `models/settings`: `SettingsConfig`, `SettingsCategory` and
-  `SettingsPreference`, whose rows carry a `destination` key and an optional app `action`. They
-  live here, not in the settings feature, so the features that describe settings (permissions, the
-  app's provider) need no dependency on that feature.
+- The generic preference composables, in `views/preferences`. The settings models and the
+  settings search contracts belong to [`:library:feature:settings`](../../feature/settings/README.md).
 - Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
   Koin and another resolves it, so neither depends on the other. `NoDataAdContent` (in `providers`)
   works the same way for the ad in `NoDataScreen`: `:library:integration:ads` binds it.
@@ -156,10 +154,9 @@ flowchart TD
 - `PageScaffold`, `ShellTopAppBar`, `LocalContentPadding` and `contentPadding`, `ContentWidthBox`,
   `PanePlaceholder`, `ListPlaceholder`, `LocalPageSnackbarHostState` and
   `rememberPageSnackbarHostState`; see [Page frame](#page-frame).
-- `SettingsConfig`, `SettingsCategory` and `SettingsPreference`. A row opens its `destination` key
-  unless its `action` returns `true`. Its `icon` is an `IconSource`, so a row can show an animated,
-  Lottie or drawable icon as the navigation does. Wrap an `ImageVector` in `IconSource.Vector`.
-  `PreferenceItem` and `SettingsPreferenceItem` take an `IconSource` or an `ImageVector`. Preference rows (`SettingsPreferenceItem`,
+- `PreferenceItem` and `SettingsPreferenceItem` take an `IconSource` or an `ImageVector`, so a row
+  can show an animated, Lottie or drawable icon as the navigation does. Wrap an `ImageVector` in
+  `IconSource.Vector`. Preference rows (`SettingsPreferenceItem`,
   `SwitchPreferenceItem`, `CheckBoxPreferenceItem`, `RadioButtonPreferenceItem`,
   `SwitchPreferenceItemWithDivider`) render through Material 3 `SegmentedListItem` with
   `PreferenceItemDefaults.segmentedShapes(index, count, outerShape, innerShape)` and
@@ -168,16 +165,6 @@ flowchart TD
   rounds every corner with the outer shape, and the other interaction states keep the resting
   corners. The colors keep a checked or selected row on its resting container.
   Rows pad their content by `MaterialTheme.spacing.large` on every side.
-- `SettingsSearchEntry` and `SettingsSearchProvider`, the settings search's contract: each settings
-  page's module binds a provider in Koin listing its rows (title, the page they live on, the key
-  they open), and the settings list collects them all with `getAll`, depending on none of the
-  pages. A provider's one input is a `SettingsSearchContext`, the app's `ShellGraph` and
-  `ShellCapabilities`, to leave out rows the app does not show under the same rules as the page.
-  `settingsSearchProvider(section, destination) { preference(...) }` builds one through
-  `SettingsSearchScope`, which reads `capabilities` and `graph`, with the page's section and
-  destination given once, and `unregisteredDestinations(context)` lets a test catch rows whose page
-  the graph does not register.
-  See [Settings search](../../feature/settings/README.md#settings-search).
 - `IssueReporterSheet`, a `fun interface` whose `Show(onDismissRequest)` draws the issue reporter.
   Resolve it with `getKoin().getOrNull()`: it is absent when the issue reporter is not installed.
 - `NoDataAdContent`, a `fun interface` whose `Content(modifier)` draws the ad of `NoDataScreen`.

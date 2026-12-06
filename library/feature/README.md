@@ -30,7 +30,9 @@ Grouping for the 16 feature modules, each described in its own README:
 - [`permissions`](permissions/README.md): a localized explanation of the permissions a host uses.
 - [`privacy`](privacy/README.md): the privacy and legal page with policy links and the
   destinations reached from it.
-- [`settings`](settings/README.md): the settings list built from the host's `SettingsProvider`.
+- [`settings`](settings/README.md): the settings list and search, built from the host's
+  `SettingsLocalDataSource` and every page's `SettingsSearchDataSource`. The one shared feature
+  capability other features may depend on.
 - [`startup`](startup/README.md): the first start screen, asking for runtime permissions and the
   consent form before onboarding.
 - [`support`](support/README.md): the donation page and its purchases through the billing
@@ -92,17 +94,21 @@ flowchart TD
     Reporter[issuereporter] -->|binds| Sheet
     About -->|"records the unlock"| Seasonal[":library:core:datastore SeasonalThemeRepository"]
     Theme -->|reads the unlock| Seasonal
-    Searchable["about, advanced, display, privacy, theme"] -->|contribute| Search[":library:core:ui SettingsSearchProvider"]
-    Settings -->|indexes| Search
+    Searchable["about, advanced, display, privacy, theme"] -->|"bind a SettingsSearchDataSource"| Settings
+    Permissions[permissions] -->|"draws SettingsConfig"| Settings
 ```
 
 ## Architectural decisions
 
 - Each child owns its current UI/data/domain slice; the parent contributes no runtime code.
-- Features never depend on each other: `ModuleBoundariesPlugin` rejects a `:library:feature:*`
+- Features do not depend on each other: `ModuleBoundariesPlugin` rejects a `:library:feature:*`
   dependency on a sibling. A feature reaches a sibling's page through a `:library:navigation` key
   and shares behavior through a contract owned by a core module, so each feature builds and ships
   on its own. New shared contracts should stay with their true owner.
+- The exception is a shared feature capability, listed in the plugin's
+  `SHARED_FEATURE_CAPABILITIES`: today only `:library:feature:settings`, whose data source contracts
+  the settings pages implement. A feature may depend on it explicitly. The capability depends on no
+  feature, so no cycle can form, and the plugin flags a dependency on it that no main source uses.
 - Destination aggregation remains in `:library:apptoolkit` so this parent never becomes a service
   locator or umbrella dependency.
 
@@ -118,5 +124,6 @@ There is no implementation; this is an implicit Gradle hierarchy node.
 
 Features are coupled through shared navigation keys and core contracts instead of Gradle edges.
 Renaming or removing a key in `:library:navigation`, or changing a shared contract such as
-`IssueReporterSheet`, `SeasonalThemeRepository` or `SettingsSearchProvider`, ripples into every
-feature that opens or implements it, and no feature build file shows that link.
+`IssueReporterSheet` or `SeasonalThemeRepository`, ripples into every feature that opens or
+implements it, and no feature build file shows that link. A change to `SettingsSearchDataSource`
+does show: each contributing feature declares its dependency on `:library:feature:settings`.

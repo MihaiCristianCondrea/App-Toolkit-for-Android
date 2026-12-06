@@ -13,7 +13,8 @@ options entry once it is unlocked.
 - `AdvancedSettingsViewModel`, `AdvancedSettingsUiState` and `AdvancedSettingsEvent`.
 - `advancedSettingsScreen()`, the registration of `AdvancedSettingsScreen` as a detail of the settings
   list, and `advancedSettingsModule`.
-- Its Storage & cache row in the settings search, a `settingsSearchProvider` bound as `advanced`.
+- Its Storage & cache row in the settings search, `AdvancedSettingsSearchDataSource` in
+  `data/local`, a `SettingsSearchDataSource` bound as `advanced`.
 - The page's localized strings.
 
 ## Does not own
@@ -38,6 +39,7 @@ to enable bug reporting. With no sheet binding, Advanced Settings omits the bug 
 - [`:library:core:datastore`](../../core/datastore/README.md) for `SeasonalThemeRepository`, which
   stores the developer options unlock.
 - [`:library:navigation`](../../navigation/README.md) for the route keys and shell graph builder.
+- `:library:feature:settings`, the shared settings capability, for `SettingsSearchDataSource`.
 
 ## Used by
 

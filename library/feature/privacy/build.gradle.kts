@@ -64,4 +64,5 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     api(project(":library:core:common"))
     api(project(":library:core:ui"))
+    implementation(project(":library:feature:settings"))
 }

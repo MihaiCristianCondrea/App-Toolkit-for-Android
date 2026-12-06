@@ -62,7 +62,7 @@ banned names below.
 | `data/models/`            | application models the repositories return                               |
 | `data/mappers/`           | mappings shared by several data sources                                  |
 | `data/exceptions/`        | the module's own failures                                                |
-| `data/local/`             | local data sources: DataStore, Room, files, platform APIs                |
+| `data/local/`             | local data sources: DataStore, Room, files, platform APIs, resources     |
 | `data/local/models/`      | entities and stored representations                                      |
 | `data/local/mappers/`     | entity to application model                                              |
 | `data/remote/`            | remote data sources: Ktor, Retrofit, SDK clients                         |
@@ -105,7 +105,6 @@ banned names below.
 | `ui/constants/`           | UI-only constants such as presentation thresholds                        |
 | `ui/analytics/`           | feature analytics identifiers and event builders                         |
 | `ui/parsers/`             | encoded presentation content to structured UI content                    |
-| `ui/search/`              | typed settings search providers                                          |
 | `ui/navigation/`          | keys and page registration                                               |
 | `ui/providers/`           | host-supplied content contracts                                          |
 | `ui/views/`               | child rendering composables                                              |
@@ -122,6 +121,7 @@ Never use, **checked**:
 | ----------------------------------------------------------------------- | --------------------------------------------------------- |
 | `presentation`                                                          | `ui`                                                      |
 | `datasource`, `datasources`                                             | the data source directly in `data/local` or `data/remote` |
+| `ui/search`                                                             | a `data/local/` settings search data source; the search UI is the settings feature's `ui/features/search/` |
 | `base`                                                                  | the shared screen parts of the UI layer                   |
 | `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility |
 | `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                |
@@ -155,7 +155,7 @@ Classify by responsibility first and Kotlin syntax second.
 | Entity              | `data/local/models/`                                             |                                                                                                                                                                                            |
 | Application model   | `data/models/`                                                   | never `domain/models/` without a use case                                                                                                                                                  |
 | Repository          | `data/repositories/`                                             | **checked** (`*Repository.kt`), interface and implementation. The checker recognizes direct supertype names ending in `Repository`. It cannot verify that the supertype is an interface. App Toolkit's `TelemetryRepository` family stays in `core.common.telemetry`, a cross-cutting contract the UI reports through |
-| Data source         | `data/local/` or `data/remote/`                                  | no `datasource` package, **checked**                                                                                                                                                       |
+| Data source         | `data/local/` or `data/remote/`                                  | no `datasource` package, **checked**; a declaration named `*DataSource` outside them is **checked**. Root settings and settings search rows are local data sources                          |
 | Use case            | `domain/usecases/`                                               | **checked** (`*UseCase.kt`)                                                                                                                                                                |
 | Domain package      | `domain/`                                                        | exists only with a use case, **checked**                                                                                                                                                   |
 | Mapper              | `mappers/` next to the boundary                                  | see the mapper table                                                                                                                                                                       |
@@ -350,7 +350,6 @@ feature/
     ├── parsers/
     ├── providers/
     ├── reducers/
-    ├── search/
     ├── states/
     ├── transformers/
     ├── validators/
@@ -378,7 +377,7 @@ feature/
 | Formatter                    | `XFormatter.kt`                          | Functions                                              |
 | Parser                       | `XParser.kt`                             | Functions or a stateful class when parsing needs state |
 | Validator                    | `XValidator.kt`                          | Functions returning a validation result                |
-| Settings search              | `XSettingsSearchProvider.kt`             | Typed property or factory function                     |
+| Settings search rows         | `data/local/XSettingsSearchDataSource.kt` | Class implementing `SettingsSearchDataSource`         |
 | Navigation registration      | `XNavigation.kt`                         | Graph builder extension functions                      |
 | DI                           | `XModule.kt`                             | Typed module property                                  |
 | Use case                     | `XUseCase.kt`                            | Class                                                  |
@@ -424,6 +423,12 @@ Use `ui/features/<name>/` only when all of these are true:
 2. It is a registered destination or has its own ViewModel, lifecycle, or equivalent state holder.
 3. It is not useful enough to justify a standalone module.
 4. A separate module would add dependency or module overhead for nothing.
+
+App Toolkit's settings search is one such subfeature: `ui/features/search/` in
+`:library:feature:settings` holds the search index, its mappers, models and text transformer. The
+index is its own state holder, built on the first search and rebuilt when the locale changes,
+although `SettingsViewModel` drives it. The rows it searches come from data sources, not from the
+search UI.
 
 Keep a nested destination's entry point and screen content in the same file. Put its destination-only
 analytics in its own `analytics/` package and its child composables in `views/`. Stateful UI

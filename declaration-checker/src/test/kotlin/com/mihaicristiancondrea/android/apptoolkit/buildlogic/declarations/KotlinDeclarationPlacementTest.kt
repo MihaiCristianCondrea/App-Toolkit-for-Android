@@ -142,6 +142,27 @@ class KotlinDeclarationPlacementTest {
     }
 
     @Test
+    fun `data sources live in the local or remote data layer`() {
+        val source = """
+            package toolkit.feature.demo.ui.search
+            interface DemoSettingsSearchDataSource
+            internal class DefaultDemoDataSource : DemoSettingsSearchDataSource
+            val demoDataSource = 1
+        """.trimIndent()
+
+        val path = "feature/demo/src/main/DemoDataSource.kt"
+        val violations = check(path, source)
+
+        assertEquals(2, violations.size)
+        assertTrue(violations[0].contains(":2 move `DemoSettingsSearchDataSource` to a `data.local` or `data.remote` package"))
+        assertTrue(violations[1].contains(":3 move `DefaultDemoDataSource`"))
+        assertTrue(check(path, source.replace(".ui.search", ".data.local")).isEmpty())
+        assertTrue(check(path, source.replace(".ui.search", ".data.remote")).isEmpty())
+        assertTrue(check(path, source.replace(".ui.search", ".core.common.data.local.datasources")).isEmpty())
+        assertEquals(2, check(path, source.replace(".ui.search", ".data.repositories")).size)
+    }
+
+    @Test
     fun `parameterless Koin module function should be a property`() {
         val source = """
             package toolkit.feature.demo.di

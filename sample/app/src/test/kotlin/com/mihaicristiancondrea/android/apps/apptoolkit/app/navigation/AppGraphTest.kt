@@ -28,9 +28,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.Numbers
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.unregisteredDestinations
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.advancedSettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
@@ -198,11 +198,12 @@ class AppGraphTest {
         val koin = koinApplication {
             modules(displaySettingsModule, themeSettingsModule, privacyModule, aboutModule, advancedSettingsModule)
         }.koin
-        val providers = koin.getAll<SettingsSearchProvider>()
-        val context = SettingsSearchContext(graph())
+        val graph = graph()
+        val dataSources = koin.getAll<SettingsSearchDataSource>()
+        val context = SettingsSearchContext(capabilities = ShellCapabilities.of(graph))
 
-        assertEquals(5, providers.size)
-        assertEquals(emptyList(), providers.flatMap { it.unregisteredDestinations(context) })
+        assertEquals(5, dataSources.size)
+        assertEquals(emptyList(), dataSources.flatMap { it.searchEntries(context) }.map { it.destination }.filterNot(graph::contains))
     }
 
     @Test

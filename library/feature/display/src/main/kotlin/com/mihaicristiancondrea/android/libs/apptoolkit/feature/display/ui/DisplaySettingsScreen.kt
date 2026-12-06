@@ -44,11 +44,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analy
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayThemeModeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.openLanguageSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.states.DisplaySettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectLanguageAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectStartupScreenAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.lists.DisplaySettingsList
@@ -83,7 +83,7 @@ fun DisplaySettingsScreen() {
 
     val capabilities = LocalShellCapabilities.current
     val rows: ImmutableList<DisplayRow> = remember(capabilities, startup) {
-        displayRows(capabilities = capabilities, startup = startup)
+        displayRows(capabilities = capabilities, startupDestinationCount = startup?.destinations?.size ?: 0)
     }
 
     ScreenHost(screen = DISPLAY_SETTINGS_SCREEN, status = state.settings, viewModel = viewModel) {

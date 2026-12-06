@@ -46,6 +46,16 @@
   and the Google Play services version lookup share.
 - `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
   `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
+- `SettingsRepository` and `DefaultSettingsRepository` in `feature.settings.data.repositories`
+  serve the root settings and the settings search rows. The root rows come from the host's
+  `SettingsLocalDataSource`; search rows come from every `SettingsSearchDataSource` bound in Koin.
+- `SettingsCatalog`, `SettingsCatalogCategory`, `SettingsCatalogEntry` and `SettingsText` describe
+  root settings rows without icons, colors or click handlers. An entry names its action by key.
+- `SettingsScreen(preferenceStyles, onAction)` draws each row with the host's icon and colors and
+  hands action keys to the host. `settingsScreen(settings)` registers the host's own wrapper.
+- `checkModuleBoundaries` lets a feature depend on `:library:feature:settings`, a shared
+  capability, and reports the dependency when the feature never imports it. The declaration check
+  keeps `*DataSource` classes in `data.local` or `data.remote`.
 
 ### Changed
 
@@ -249,6 +259,19 @@
   `LifecycleObserver`, whose callbacks were empty.
 - `AppTheme` sets the navigation bar's icon contrast from the resolved theme, as it does the status
   bar's.
+- The settings models moved from `core.ui.models.settings` to `:library:feature:settings`:
+  `SettingsPreference`, `SettingsCategory` and `SettingsConfig` to `feature.settings.ui.models`, and
+  `SettingsSearchEntry` to `feature.settings.data.models`. The search normalizer is internal to
+  `feature.settings.ui.features.search`.
+- About, Advanced, Display, Privacy and Theme contribute their search rows as
+  `SettingsSearchDataSource` bindings named `about`, `advanced`, `display`, `privacy` and `theme`.
+  Bind another data source under a new name to add rows, or under one of these names to replace
+  them.
+- `SettingsViewModel` loads the root rows and the search rows from `SettingsRepository`. It builds
+  the search index on the first query, rebuilds it when the locale or the registered pages change,
+  and drops rows whose page the graph does not register. A row that also has an action stays and
+  runs the action.
+- `DisplayRow`, `DisplayCategory` and `displayRows` moved to `feature.display.data`.
 
 ### Fixed
 
@@ -294,7 +317,12 @@
 - `PackageManager.isAppInstalled` and `Context.isAppInstalled`; call `hasPackageVisible`.
 - `GetChangelogUseCase`, which only passed `BuildInfo` to the repository. `ChangelogViewModel`
   takes `ChangelogRepository` and `BuildInfo` and calls `getChangelog` itself.
-
+- `SettingsProvider`, `SettingsSearchProvider`, `SettingsSearchScope`, `SettingsSearchDsl`,
+  `settingsSearchProvider`, `SettingsSearchProvider.unregisteredDestinations` and
+  `SettingsConfig.title`. Bind a `SettingsLocalDataSource` for the root rows and a qualified
+  `SettingsSearchDataSource` for search rows; the migration guide maps each step.
+- `SettingsSearchContext.graph`. A search data source reads `capabilities`; the settings page drops
+  rows whose page the graph does not register.
 
 ---
 

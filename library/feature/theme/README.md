@@ -19,14 +19,14 @@ screen's easter egg unlocks.
 - `themeSettingsScreen()`, the registration of `ThemeSettingsScreen`. The display settings' dark theme
   row opens it by key. The page is `PaneRole.None`: display is itself a detail beside the settings
   list, and a detail opened from a detail would replace it instead of stacking on it.
-- Its rows in the settings search, a `settingsSearchProvider` bound as `theme`: theme mode, AMOLED,
-  wallpaper colors and palette.
+- Its rows in the settings search, `ThemeSettingsSearchDataSource` in `data/local`, a
+  `SettingsSearchDataSource` bound as `theme`: theme mode, AMOLED, wallpaper colors and palette.
 - `SeasonalThemeManager` (`ui/features/seasonal/effects`), `SeasonalThemeOverlay`,
   `SeasonalThemeOverlayViewModel`, its state and event, and `HolidayGreetingDialog`. It mirrors
   shake-to-report: the manager is an effect, `HolidayGreetingPresence` (`seasonal/states`) keeps
   one greeting on screen across activities, and `SeasonalThemeOverlayConstants`
   (`seasonal/constants`) holds the overlay tag and the SDK activity prefixes it skips.
-- `themeSettingsModule`, which binds the theme settings search provider, `ThemeSettingsViewModel`,
+- `themeSettingsModule`, which binds the theme settings search data source, `ThemeSettingsViewModel`,
   `SeasonalThemeOverlayViewModel`, and `SeasonalThemeManager`. Built-in palettes are no longer
   registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls
   back to `bluePalette`.
@@ -49,8 +49,9 @@ screen's easter egg unlocks.
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:ui`,
   `:library:core:designsystem` and [`:library:navigation`](../../navigation/README.md).
-- No other feature module. Only the ui and di layers are needed; there is no duplicate data layer
-  or pass-through domain layer.
+- `:library:feature:settings`, the shared settings capability, for `SettingsSearchDataSource`.
+- No other feature module. Its data layer is the settings search data source alone; there is no
+  duplicate preferences layer or pass-through domain layer.
 
 ## Used by
 

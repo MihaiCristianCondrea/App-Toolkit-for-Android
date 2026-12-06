@@ -17,13 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.AboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.DefaultAboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.search.aboutSettingsSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutSettingsSearchDataSource
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
@@ -31,13 +31,13 @@ import org.koin.dsl.module
 
 /**
  * Registers the default device info data source, the About repository, ViewModel and settings
- * search provider.
+ * search data source.
  *
  * A host replaces the device report by binding its own [AboutDeviceInfoDataSource] in a module
  * loaded after the Toolkit modules.
  */
 val aboutModule: Module = module {
-    single<SettingsSearchProvider>(qualifier = named(name = "about")) { aboutSettingsSearch }
+    single<SettingsSearchDataSource>(qualifier = named(name = "about")) { AboutSettingsSearchDataSource() }
 
     single<AboutDeviceInfoDataSource> {
         DefaultAboutDeviceInfoDataSource(context = get(), buildInfo = get())

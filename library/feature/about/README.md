@@ -9,8 +9,9 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
 
 - About information presentation (host application, App Toolkit, and Google Play services versions,
   and the host-formatted device report).
-- Its rows in the settings search, a `settingsSearchProvider` bound as `about`: app info, device
-  info and the open-source licenses, which opens the licenses page.
+- Its rows in the settings search, `AboutSettingsSearchDataSource` in `data/local`, a
+  `SettingsSearchDataSource` bound as `about`: app info, device info and the open-source licenses,
+  which opens the licenses page.
 - Tap-to-copy for About entries, including the clipboard write and its in-app confirmation.
 - The version-tap easter egg: konfetti on the fifth tap, and the seasonal themes unlock it records.
 - `aboutScreen()`, the registration of `AboutScreen` (a detail of the settings list).
@@ -47,6 +48,7 @@ and copying. Its `deviceInfo` property is read on the main thread. A blank repor
   stores the easter egg unlock.
 - [`:library:navigation`](../../navigation/README.md) for the keys and the graph builder.
 - `:library:integration:gms` for the main-safe `GooglePlayServicesRepository`.
+- `:library:feature:settings`, the shared settings capability, for `SettingsSearchDataSource`.
 
 ## Used by
 
