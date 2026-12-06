@@ -24,6 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.holidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.SeasonalThemePreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import java.time.LocalDate
@@ -33,19 +34,18 @@ import kotlinx.coroutines.flow.first
 
 /**
  * Coordinates holiday palette changes and restoration. An existing snapshot retains the
- * original appearance when switching between holiday themes. Every read and write that does not
- * go through [state] translates storage failures to
- * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException]
- * with `storageCall`.
+ * original appearance when switching between holiday themes. Read streams and suspend calls
+ * translate storage failures to
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException].
  */
 class DefaultSeasonalThemeRepository(
     private val seasonal: SeasonalThemePreferencesDataSource,
 ) : SeasonalThemeRepository {
 
     override val state: Flow<SeasonalThemeState> = combine(
-        seasonal.seasonalThemesUnlocked,
-        seasonal.holidayThemeSnapshot,
-        seasonal.weatherEffect,
+        seasonal.seasonalThemesUnlocked.asStorageFlow(),
+        seasonal.holidayThemeSnapshot.asStorageFlow(),
+        seasonal.weatherEffect.asStorageFlow(),
     ) { unlocked, snapshot, weatherEffect ->
         SeasonalThemeState(unlocked = unlocked, holidayThemeInUse = snapshot?.season, weatherEffect = weatherEffect)
     }

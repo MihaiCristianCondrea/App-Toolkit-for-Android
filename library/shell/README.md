@@ -63,8 +63,8 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - [`:library:navigation`](../navigation/README.md) and [`:library:core:ui`](../core/ui/README.md),
   both as `api`: an app writes its graph and pages against them.
 - [`:library:core:datastore`](../core/datastore/README.md) and
-  [`:library:core:common`](../core/common/README.md), as `implementation`, for `storageCall` and
-  `StorageException` in the settings store.
+  [`:library:core:common`](../core/common/README.md), as `implementation`, for `storageCall`,
+  `asStorageFlow` and `StorageException` in the settings store.
 - DataStore Preferences, for the shell's settings store.
 - `LocalShowBottomBarLabels`, read for the navigation bar's labels. It is owned by
   [`:library:core:designsystem`](../core/designsystem/README.md) and provided by `AppTheme`.

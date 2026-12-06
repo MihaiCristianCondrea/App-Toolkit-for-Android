@@ -22,11 +22,15 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import io.mockk.mockk
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
-import java.io.IOException
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 
@@ -69,6 +73,30 @@ class ToolkitTilesExpansionPersistenceTest {
 
         assertFailsWith<StorageException> { repository(failing).saveExpandedCategoryIds(setOf("utilities")) }
     }
+
+    @Test
+    fun `a failed expansion read becomes a StorageException while cancellation and programming errors pass through`() =
+        runTest {
+            val ioFailing = object : ToolkitTilesPreferencesDataSource by FakeToolkitTilesPreferencesDataSource() {
+                override val expandedCategoryIds: Flow<Set<String>?> = flow { throw IOException("read failed") }
+            }
+            val ioFailure = assertFailsWith<StorageException> { repository(ioFailing).expandedCategoryIds.first() }
+            assertEquals(StorageException.Reason.FAILED, ioFailure.reason)
+
+            val cancelled = object : ToolkitTilesPreferencesDataSource by FakeToolkitTilesPreferencesDataSource() {
+                override val expandedCategoryIds: Flow<Set<String>?> = flow {
+                    throw CancellationException("cancelled")
+                }
+            }
+            assertFailsWith<CancellationException> { repository(cancelled).expandedCategoryIds.collect() }
+
+            val buggy = object : ToolkitTilesPreferencesDataSource by FakeToolkitTilesPreferencesDataSource() {
+                override val expandedCategoryIds: Flow<Set<String>?> = flow {
+                    throw IllegalStateException("bug")
+                }
+            }
+            assertFailsWith<IllegalStateException> { repository(buggy).expandedCategoryIds.first() }
+        }
 
     private fun repository(storedIds: MutableStateFlow<Set<String>?>): ToolkitTilesRepository {
         return repository(FakeToolkitTilesPreferencesDataSource(storedIds))

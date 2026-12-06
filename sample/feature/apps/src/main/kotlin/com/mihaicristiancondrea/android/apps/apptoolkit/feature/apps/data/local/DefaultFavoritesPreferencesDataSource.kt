@@ -21,16 +21,22 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** Keeps the favorites in [dataStore] under the apps list's own key. */
+/**
+ * Keeps the favorites in [dataStore] under the apps list's own key. A failed read is thrown to
+ * the collector as a [StorageException].
+ */
 class DefaultFavoritesPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : FavoritesPreferencesDataSource {
 
     override val favoriteApps: Flow<Set<String>> = dataStore.data
+        .asStorageFlow()
         .map { preferences -> preferences[Keys.favoriteApps].orEmpty() }
         .distinctUntilChanged()
 

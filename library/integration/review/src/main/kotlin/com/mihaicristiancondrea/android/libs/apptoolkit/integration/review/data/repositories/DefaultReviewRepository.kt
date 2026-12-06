@@ -22,7 +22,10 @@ import android.util.Log
 import com.google.android.play.core.review.ReviewInfo
 import com.google.android.play.core.review.ReviewManagerFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.runSuspendCatching
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.extensions.hasPlayStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.extensions.isInstalledFromPlayStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewLogTags
@@ -39,20 +42,22 @@ import kotlinx.coroutines.withContext
  * thread whatever dispatcher the caller is on; awaiting the Play task suspends rather than blocks,
  * so nothing is held up by that. The availability check reads the package manager, which is binder
  * IPC, so that one goes to IO.
+ *
+ * Persisted review preference reads and writes report storage failures as [StorageException].
  */
 class DefaultReviewRepository(
     private val preferences: ReviewPreferencesDataSource,
     private val dispatchers: DispatcherProvider,
 ) : ReviewRepository {
-    override fun sessionCount(): Flow<Int> = preferences.sessionCount
+    override fun sessionCount(): Flow<Int> = preferences.sessionCount.asStorageFlow()
 
-    override fun hasPromptedReview(): Flow<Boolean> = preferences.hasPromptedReview
+    override fun hasPromptedReview(): Flow<Boolean> = preferences.hasPromptedReview.asStorageFlow()
 
-    override suspend fun incrementSessionCount() {
+    override suspend fun incrementSessionCount(): Unit = storageCall {
         preferences.incrementSessionCount()
     }
 
-    override suspend fun setHasPromptedReview(value: Boolean) {
+    override suspend fun setHasPromptedReview(value: Boolean): Unit = storageCall {
         preferences.setHasPromptedReview(value = value)
     }
 

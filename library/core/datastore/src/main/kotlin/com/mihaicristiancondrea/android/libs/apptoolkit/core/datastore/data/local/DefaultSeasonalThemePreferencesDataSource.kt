@@ -31,10 +31,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemePreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models.HolidayThemeSnapshot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toThemeMode
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -47,9 +45,7 @@ class DefaultSeasonalThemePreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : SeasonalThemePreferencesDataSource {
 
-    private val preferencesFlow = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
     override val seasonalThemesUnlocked: Flow<Boolean> = preferencesFlow.map { preferences ->
         preferences[SeasonalPreferenceKeys.unlocked] == true

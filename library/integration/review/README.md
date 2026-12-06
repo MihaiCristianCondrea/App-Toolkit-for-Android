@@ -71,10 +71,14 @@ flowchart TD
   implementation.
 - Activity access is represented by `ReviewHost`; the repository does not retain a feature screen
   or assume a global activity.
+- Persisted review preference reads and writes translate storage failures to `StorageException`
+  through `asStorageFlow` and `storageCall`, while leaving cancellation and programming errors
+  unchanged.
 
 ## Public contracts
 
-- `ReviewRepository`, review use cases, `ReviewHost`, and `ReviewOutcome`.
+- `ReviewRepository`, review use cases, `ReviewHost`, and `ReviewOutcome`. Persisted preference
+  reads and writes on `DefaultReviewRepository` report storage failures as `StorageException`.
 - `ReviewHost(activity)`, which builds the host from the activity a page reads from
   `LocalActivity.current`. It replaced About's `GmsHostFactory`.
 

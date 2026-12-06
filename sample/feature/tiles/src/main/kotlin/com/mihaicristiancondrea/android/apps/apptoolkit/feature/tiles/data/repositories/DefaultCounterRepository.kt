@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.coroutines.async
 import kotlinx.coroutines.CoroutineScope
@@ -39,7 +40,7 @@ class DefaultCounterRepository(
 ) : CounterRepository {
     private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
 
-    override val count: Flow<Int> = preferencesDataSource.counterValue
+    override val count: Flow<Int> = preferencesDataSource.counterValue.asStorageFlow()
 
     override suspend fun increment() {
         scope.async { storageCall { preferencesDataSource.incrementCounter() } }.await()

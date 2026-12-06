@@ -17,16 +17,19 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPreferencesDataSource
-import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
  * Persists and observes onboarding completion in [OnboardingPreferencesDataSource].
  *
- * [setOnboardingCompleted] wraps storage failures as [StorageException][com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException].
+ * Both [observeOnboardingCompletion] and [setOnboardingCompleted] report storage failures as
+ * [StorageException].
  */
 class DefaultOnboardingRepository(
     private val preferences: OnboardingPreferencesDataSource,
@@ -34,6 +37,7 @@ class DefaultOnboardingRepository(
 
     override fun observeOnboardingCompletion(): Flow<Boolean> =
         preferences.startup
+            .asStorageFlow()
             .map { isFirstTime -> !isFirstTime }
             .distinctUntilChanged()
 

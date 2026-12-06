@@ -18,10 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.local.FavoritesPreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
-import kotlinx.coroutines.flow.catch
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.onStart
 
@@ -35,13 +34,13 @@ class DefaultFavoritesRepository(
 ) : FavoritesRepository {
 
     override fun observeFavorites(): Flow<Set<String>> = preferences.favoriteApps
+        .asStorageFlow()
         .onStart {
             diagnostics.logBreadcrumb(
                 message = "Favorites observe",
                 attributes = mapOf("source" to "DefaultFavoritesRepository"),
             )
         }
-        .catch { failure -> throw failure.toStorageException() ?: failure }
 
     override suspend fun toggleFavorite(packageName: String) {
         diagnostics.logBreadcrumb(

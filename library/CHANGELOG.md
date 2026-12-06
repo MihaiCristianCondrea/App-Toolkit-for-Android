@@ -62,8 +62,15 @@
 - `InAppUpdateResult.HostUnavailable` distinguishes a temporarily unavailable host activity from
   Play Core and launch failures (`InAppUpdateResult.Failed`), so callers can leave the update check
   eligible for a later activity resume.
+- `Flow<T>.asStorageFlow()` in `core.datastore.data.local` (`StorageCalls.kt`) shares the
+  `storageCall` exception mapping for storage streams, preserving coroutine cancellation, existing
+  `StorageException` instances, and programming errors.
 
 ### Changed
+
+- Standardized storage exception translation across preference data sources and repositories using
+  `asStorageFlow()` and `storageCall`, including Onboarding reads and Play Review reads and writes,
+  while keeping intentional fallback and recovery behavior in Ads, Theme, Shell, and Issue Reporter.
 
 - Package helpers, installed-app APIs and clipboard contracts moved from `core.common` to
   `core.system`. Update imports and keep binding overrides against the relocated interfaces.

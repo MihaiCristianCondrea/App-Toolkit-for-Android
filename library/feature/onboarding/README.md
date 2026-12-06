@@ -162,8 +162,9 @@ flowchart TD
   `ThemeOnboardingPageTab`, and `AmoledModeToggleCard` in `ui/features/theme`.
 - `OnboardingPagesDataSource`, `OnboardingPages`, `OnboardingPage` (`Info`, `Custom`; no
   `isEnabled`, a data source omits a page), `OnboardingPageContents`, `OnboardingPageContent`, `OnboardingPagesRepository`,
-  `DefaultOnboardingPagesRepository`, `OnboardingRepository` and `DefaultOnboardingRepository`, whose `setOnboardingCompleted()` throws
-  `StorageException` when the write fails.
+  `DefaultOnboardingPagesRepository`, `OnboardingRepository` and `DefaultOnboardingRepository`,
+  whose `observeOnboardingCompletion()` and `setOnboardingCompleted()` report storage failures as
+  `StorageException`.
 
 ## Internal implementations
 

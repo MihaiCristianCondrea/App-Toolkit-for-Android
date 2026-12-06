@@ -24,6 +24,8 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.preferencesOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
@@ -95,6 +97,33 @@ class ShellPreferencesStorageFailureTest {
 
         assertEquals(ShellSettings(hideTopBarOnScroll = true), first.lastKnown)
         assertNull(second.lastKnown)
+    }
+
+    @Test
+    fun `cancellation and programming errors pass through without replacing last known settings`() = runTest {
+        val chosen = booleanPreferencesKey("hide_top_bar_on_scroll")
+        val cancelledStore = object : DataStore<Preferences> {
+            override val data = flow {
+                emit(preferencesOf(chosen to true))
+                throw CancellationException("cancelled")
+            }
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                emptyPreferences()
+        }
+        val cancelledRepo = DefaultShellPreferencesRepository(cancelledStore, ShellSettings())
+
+        assertFailsWith<CancellationException> { cancelledRepo.settings.collect() }
+        assertEquals(ShellSettings(hideTopBarOnScroll = true), cancelledRepo.lastKnown)
+
+        val bugStore = object : DataStore<Preferences> {
+            override val data = flow<Preferences> { throw IllegalStateException("bug") }
+            override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
+                emptyPreferences()
+        }
+        val bugRepo = DefaultShellPreferencesRepository(bugStore, ShellSettings())
+
+        assertFailsWith<IllegalStateException> { bugRepo.settings.toList() }
+        assertNull(bugRepo.lastKnown)
     }
 
     private class FakeStore(preferences: Preferences) : DataStore<Preferences> {

@@ -19,14 +19,15 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.coroutines.flow.Flow
 
 /** The ruler's calibration and set-up, kept across launches. */
 class DefaultRulerRepository(private val preferences: ToolkitTilesPreferencesDataSource) : RulerRepository {
-    override val scale: Flow<Float> = preferences.rulerScale
+    override val scale: Flow<Float> = preferences.rulerScale.asStorageFlow()
 
-    override val settings: Flow<RulerSettings> = preferences.rulerSettings
+    override val settings: Flow<RulerSettings> = preferences.rulerSettings.asStorageFlow()
 
     override suspend fun saveScale(scale: Float) {
         storageCall { preferences.saveRulerScale(scale) }

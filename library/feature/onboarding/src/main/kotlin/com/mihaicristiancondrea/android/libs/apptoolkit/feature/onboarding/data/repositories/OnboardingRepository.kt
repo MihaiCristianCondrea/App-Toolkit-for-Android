@@ -25,7 +25,10 @@ import kotlinx.coroutines.flow.Flow
  * binding its own in a module loaded after the Toolkit modules.
  */
 interface OnboardingRepository {
-    /** Emits whether onboarding is done, and again each time that changes. */
+    /**
+     * Emits whether onboarding is done, and again each time that changes. A failed read throws
+     * `StorageException`.
+     */
     fun observeOnboardingCompletion(): Flow<Boolean>
 
     /** Stores that onboarding is done. A failed write throws `StorageException`. */

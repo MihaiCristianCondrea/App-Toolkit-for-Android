@@ -31,8 +31,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toThemeMode
 import kotlinx.coroutines.flow.Flow
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -44,9 +42,7 @@ class DefaultThemePreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ThemePreferencesDataSource {
 
-    private val preferencesFlow: Flow<Preferences> = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
     override val themeMode: Flow<ThemeMode> =
         preferencesFlow.map { preferences: Preferences -> preferences.themeMode() }.distinctUntilChanged()

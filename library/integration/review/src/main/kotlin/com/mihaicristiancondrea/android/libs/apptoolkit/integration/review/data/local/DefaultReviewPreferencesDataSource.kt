@@ -21,21 +21,28 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewPreferenceKeys
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewPreferenceKeys
 
-/** In-app review counters stored in the shared `settings` Preferences DataStore. */
+/**
+ * In-app review counters stored in the shared `settings` Preferences DataStore. A failed read is
+ * thrown to the collector as a [StorageException].
+ */
 class DefaultReviewPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ReviewPreferencesDataSource {
 
-    override val sessionCount: Flow<Int> = dataStore.data.map { preferences: Preferences ->
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
+
+    override val sessionCount: Flow<Int> = preferencesFlow.map { preferences: Preferences ->
         (preferences[ReviewPreferenceKeys.sessionCount] ?: 0L).toInt()
     }.distinctUntilChanged()
 
-    override val hasPromptedReview: Flow<Boolean> = dataStore.data.map { preferences: Preferences ->
+    override val hasPromptedReview: Flow<Boolean> = preferencesFlow.map { preferences: Preferences ->
         preferences[ReviewPreferenceKeys.reviewPrompted] == true
     }.distinctUntilChanged()
 

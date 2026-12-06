@@ -21,9 +21,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import kotlinx.coroutines.flow.Flow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -31,13 +33,16 @@ import kotlinx.coroutines.flow.map
  * Consent and diagnostics preferences stored in the shared `settings` Preferences DataStore.
  *
  * Implements both contracts because they overlap on the usage-and-diagnostics toggle: the consent
- * feature reads it alongside the ad consents, the diagnostics feature also writes it.
+ * feature reads it alongside the ad consents, the diagnostics feature also writes it. A failed
+ * read is thrown to the collector as a [StorageException].
  */
 class DefaultUsageAndDiagnosticsPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : UsageAndDiagnosticsPreferencesDataSource {
 
-    override fun settings(default: Boolean): Flow<ConsentSettings> = dataStore.data.map { preferences ->
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
+
+    override fun settings(default: Boolean): Flow<ConsentSettings> = preferencesFlow.map { preferences ->
         ConsentSettings(
             usageAndDiagnostics = preferences[ConsentPreferenceKeys.usageAndDiagnostics] ?: default,
             analyticsConsent = preferences[ConsentPreferenceKeys.analyticsConsent] ?: default,
@@ -48,7 +53,7 @@ class DefaultUsageAndDiagnosticsPreferencesDataSource(
     }.distinctUntilChanged()
 
     private fun booleanFlow(key: Preferences.Key<Boolean>, default: Boolean): Flow<Boolean> =
-        dataStore.data.map { preferences: Preferences ->
+        preferencesFlow.map { preferences: Preferences ->
             preferences[key] ?: default
         }.distinctUntilChanged()
 

@@ -12,7 +12,7 @@ Capability-specific sources live with their owning features or integrations.
   preferences, retaining the existing reset-to-default behavior.
 - The theme, seasonal-theme and display sources, which several modules read.
 - Theme, display and seasonal-theme repository implementations and bindings.
-- Storage error translation through `storageCall` and `toStorageException`.
+- Storage error translation through `storageCall`, `asStorageFlow` and `toStorageException`.
 - The `DataStore<Preferences>` Koin binding, qualified by `DataStoreQualifiers.SETTINGS`, consumed by feature-owned sources.
 
 ## Does not own
@@ -55,9 +55,12 @@ instance from the graph using `get(qualifier = named(DataStoreQualifiers.SETTING
   keys with `updateHolidayTheme`, so a concurrent user choice survives restoration.
   Halloween also enables dark mode and restores the previous mode after the holiday if it remains dark.
   Existing snapshots, occurrence keys and weather-effect values persist. Seasonal unlocking also
-  checks and writes in one source transaction, so only one concurrent caller announces the unlock. Its mutations and the greeting read translate
-  storage failures to `StorageException` through `storageCall`, like the theme and display
-  repositories.
+  checks and writes in one source transaction, so only one concurrent caller announces the unlock.
+  Its read stream (`state`), mutations and greeting read translate storage failures to
+  `StorageException` through `asStorageFlow` and `storageCall`, like the theme and display
+  repositories. Apply `asStorageFlow()` directly to storage flows before business transformations
+  or side effects so cancellation, existing `StorageException` instances, and programming errors
+  pass through unchanged.
 
 ## Public contracts
 

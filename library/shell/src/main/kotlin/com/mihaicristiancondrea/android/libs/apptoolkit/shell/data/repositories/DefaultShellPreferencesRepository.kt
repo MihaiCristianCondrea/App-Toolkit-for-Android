@@ -25,7 +25,7 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceReplay
@@ -40,7 +40,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.Navigatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 
@@ -64,12 +63,12 @@ internal class DefaultShellPreferencesRepository(
     @Volatile
     private var lastRead: ShellSettings? = null
 
-    // Storage failures are translated after successful reads update lastRead, so a failed read
-    // never replaces the last known settings.
+    // Storage failures are translated before mapping into ShellSettings and updating lastRead,
+    // so a failed read never replaces the last known settings.
     override val settings: Flow<ShellSettings> = dataStore.data
+        .asStorageFlow()
         .map { it.read() }
         .onEach { lastRead = it }
-        .catch { throwable -> throw throwable.toStorageException() ?: throwable }
 
     override val lastKnown: ShellSettings? get() = lastRead
 

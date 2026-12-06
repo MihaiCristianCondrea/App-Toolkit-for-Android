@@ -20,13 +20,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.rep
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.transformers.themePreferencesState
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 
 /**
- * Reads and writes the appearance through the preference store. Writes throw
+ * Reads and writes the appearance through the preference store. Read and write failures throw
  * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException] when the store fails.
  */
 class DefaultThemePreferencesRepository(
@@ -35,9 +36,9 @@ class DefaultThemePreferencesRepository(
 
     override val preferencesState: Flow<ThemePreferencesState> = preferences.themePreferencesState()
 
-    override val themeMode: Flow<ThemeMode> = preferences.themeMode
+    override val themeMode: Flow<ThemeMode> = preferences.themeMode.asStorageFlow()
 
-    override val dynamicColors: Flow<Boolean> = preferences.dynamicColors
+    override val dynamicColors: Flow<Boolean> = preferences.dynamicColors.asStorageFlow()
 
     override suspend fun selectThemeMode(mode: ThemeMode): Unit = storageCall {
         preferences.saveThemeMode(mode)

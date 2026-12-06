@@ -23,6 +23,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.transformers.filterUnavailableTorchTools
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
@@ -59,11 +60,13 @@ class DefaultToolkitTilesRepository(
     }
 
     override val expandedCategoryIds: Flow<Set<String>> =
-        preferencesDataSource.expandedCategoryIds.map { persistedIds ->
-            persistedIds ?: ToolkitTileCatalogue.CATEGORIES
-                .filter(ToolkitTileCategoryData::initiallyExpanded)
-                .mapTo(mutableSetOf(), ToolkitTileCategoryData::id)
-        }
+        preferencesDataSource.expandedCategoryIds
+            .asStorageFlow()
+            .map { persistedIds ->
+                persistedIds ?: ToolkitTileCatalogue.CATEGORIES
+                    .filter(ToolkitTileCategoryData::initiallyExpanded)
+                    .mapTo(mutableSetOf(), ToolkitTileCategoryData::id)
+            }
 
     override suspend fun saveExpandedCategoryIds(categoryIds: Set<String>) {
         storageCall { preferencesDataSource.saveExpandedCategoryIds(categoryIds) }

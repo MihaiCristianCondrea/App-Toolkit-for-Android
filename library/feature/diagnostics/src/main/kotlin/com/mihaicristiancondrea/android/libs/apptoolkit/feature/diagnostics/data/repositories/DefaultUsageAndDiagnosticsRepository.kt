@@ -20,14 +20,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.dat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.UsageAndDiagnosticsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onStart
@@ -48,22 +47,23 @@ class DefaultUsageAndDiagnosticsRepository(
 ) : UsageAndDiagnosticsRepository {
 
     override fun observeSettings(): Flow<UsageAndDiagnosticsSettings> =
-        dataSource.settings(default = !buildInfo.isDebugBuild).map { settings ->
-            UsageAndDiagnosticsSettings(
-                usageAndDiagnostics = settings.usageAndDiagnostics,
-                analyticsConsent = settings.analyticsConsent,
-                adStorageConsent = settings.adStorageConsent,
-                adUserDataConsent = settings.adUserDataConsent,
-                adPersonalizationConsent = settings.adPersonalizationConsent,
-            )
-        }
+        dataSource.settings(default = !buildInfo.isDebugBuild)
+            .asStorageFlow()
+            .map { settings ->
+                UsageAndDiagnosticsSettings(
+                    usageAndDiagnostics = settings.usageAndDiagnostics,
+                    analyticsConsent = settings.analyticsConsent,
+                    adStorageConsent = settings.adStorageConsent,
+                    adUserDataConsent = settings.adUserDataConsent,
+                    adPersonalizationConsent = settings.adPersonalizationConsent,
+                )
+            }
             .onStart {
                 diagnostics.logBreadcrumb(
                     message = "Usage diagnostics observe",
                     attributes = mapOf("defaultEnabled" to (!buildInfo.isDebugBuild).toString()),
                 )
             }
-            .catch { failure -> throw failure.toStorageException() ?: failure }
 
     override suspend fun setUsageAndDiagnostics(enabled: Boolean) =
         save(

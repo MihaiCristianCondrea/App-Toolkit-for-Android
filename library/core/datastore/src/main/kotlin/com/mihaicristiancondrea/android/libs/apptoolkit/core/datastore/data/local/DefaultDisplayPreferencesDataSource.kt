@@ -24,8 +24,6 @@ import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.DisplayPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import kotlinx.coroutines.flow.Flow
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -37,9 +35,7 @@ class DefaultDisplayPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : DisplayPreferencesDataSource {
 
-    private val preferencesFlow: Flow<Preferences> = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
     override val showBottomBarLabels: Flow<Boolean> =
         preferencesFlow.map { preferences: Preferences ->

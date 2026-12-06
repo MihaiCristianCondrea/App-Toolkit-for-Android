@@ -18,14 +18,13 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.onStart
 
 /**
  * Reads and writes the ad preferences in [AdsPreferencesDataSource], with the store's own default, which
@@ -40,13 +39,13 @@ class DefaultAdsSettingsRepository(
 
     override fun observeAdsEnabled(): Flow<Boolean> =
         preferences.ads(default = preferences.defaultAdsEnabled)
+            .asStorageFlow()
             .onStart {
                 diagnostics.logBreadcrumb(
                     message = "Ads settings observe",
                     attributes = mapOf("defaultAdsEnabled" to preferences.defaultAdsEnabled.toString()),
                 )
             }
-            .asStorageFlow()
 
     override fun observeReduceAds(): Flow<Boolean> = preferences.reduceAds.asStorageFlow()
 
@@ -71,11 +70,4 @@ class DefaultAdsSettingsRepository(
         )
         storageCall { save() }
     }
-
-    /**
-     * Rethrows a storage failure of this flow as a [StorageException], the flow counterpart of
-     * [storageCall]. Cancellation and other failures pass through unchanged.
-     */
-    private fun Flow<Boolean>.asStorageFlow(): Flow<Boolean> =
-        catch { failure -> throw failure.toStorageException() ?: failure }
 }
