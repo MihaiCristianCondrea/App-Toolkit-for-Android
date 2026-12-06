@@ -47,8 +47,7 @@ import org.koin.compose.koinInject
  * the disclosure label live in one place.
  *
  * Behaviour worth knowing:
- * - Nothing is rendered until an ad is actually bound. The container used to be drawn up front,
- *   which left an empty bordered card behind whenever the load failed.
+ * - Nothing is rendered until an ad is bound, so a failed load leaves no empty card behind.
  * - [onAdLoaded] reports `true` once an ad is bound and `false` when there is none, so hosts can
  *   collapse the slot together with its spacing instead of leaving a gap.
  * - The user's ads preference and a blank [adUnitId] both suppress the request entirely.

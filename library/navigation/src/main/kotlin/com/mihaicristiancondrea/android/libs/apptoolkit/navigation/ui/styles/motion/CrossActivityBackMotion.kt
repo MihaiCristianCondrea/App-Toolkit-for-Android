@@ -201,7 +201,7 @@ internal class CrossActivityBackMotion internal constructor(
     /** The entering page's rectangle, in pixels of the display. Read while drawing. */
     fun enteringRect(): Rect = rawEnteringRect().mirroredIf(mirrored)
 
-    // The rectangles as AOSP computes them; a mirrored gesture flips them about the centre.
+    /** The rectangles as AOSP computes them; a mirrored gesture flips them about the centre. */
     private fun rawClosingRect(): Rect = when (phase) {
         Phase.Idle -> full()
         Phase.Gesture -> {

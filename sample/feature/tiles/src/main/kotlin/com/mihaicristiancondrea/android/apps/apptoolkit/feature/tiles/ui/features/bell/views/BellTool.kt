@@ -353,10 +353,10 @@ private val OuterWaveRing = BellWaveRingSpec(
     endStrokeDp = 1.5f,
 )
 
-// Outer ring draws first so the brighter inner wavefront stays sharp in front.
+/** Outer ring draws first so the brighter inner wavefront stays sharp in front. */
 private val BellWaveRings = listOf(OuterWaveRing, InnerWaveRing)
 
-// The dominant impacts in bell_strike.mp3, measured from the start of the edited recording.
+/** The dominant impacts in bell_strike.mp3, measured from the start of the edited recording. */
 private val BellImpacts = listOf(
     BellImpact(6, 20f), BellImpact(100, -23f), BellImpact(240, 21f),
     BellImpact(380, -17f), BellImpact(540, 15f), BellImpact(840, -12f),

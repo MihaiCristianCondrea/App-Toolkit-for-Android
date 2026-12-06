@@ -23,7 +23,7 @@ import java.time.Month
 import java.time.MonthDay
 
 /**
- * Returns whether the current date falls within the Christmas season.
+ * Whether this date falls within the Christmas season.
  *
  * The season starts on December 24th and continues through January 7th to
  * accommodate regions that celebrate Christmas later (e.g., Georgian Christmas
@@ -36,7 +36,7 @@ val LocalDate.isChristmasSeason: Boolean
     )
 
 /**
- * Returns whether the current date falls within the Halloween season.
+ * Whether this date falls within the Halloween season.
  *
  * The season covers October 31st through November 2nd.
  */

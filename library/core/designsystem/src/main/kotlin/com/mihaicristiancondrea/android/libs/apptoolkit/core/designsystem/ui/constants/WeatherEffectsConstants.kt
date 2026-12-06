@@ -29,7 +29,7 @@ internal object WeatherEffectsConstants {
     const val MEDIUM_WIDTH_BREAKPOINT_DP: Float = 840f
     const val MAX_FRAME_DELTA_SECONDS: Float = 0.1f
 
-    // Matches AOSP SnowEffect's default steady-state snowSpeed (0.8f).
+    /** Matches AOSP SnowEffect's default steady-state snowSpeed (0.8f). */
     const val AOSP_SNOW_BASE_SPEED: Float = 0.8f
     const val SNOW_GRID_COLUMNS_BASE: Float = 7f
     const val SNOW_GRID_ROWS_BASE: Float = 2f

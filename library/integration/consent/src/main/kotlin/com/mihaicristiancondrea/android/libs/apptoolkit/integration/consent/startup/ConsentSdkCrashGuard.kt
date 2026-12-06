@@ -35,7 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
  *
  * The stream is null-checked, the *body* is not, so an empty error body makes `Scanner.next()` throw
  * [NoSuchElementException]. The ping runs on the SDK's own `ThreadPoolExecutor`, so no `catch` in
- * `UmpConsentRemoteDataSource`, `DefaultConsentRepository`, or `RequestConsentUseCase` can ever see it:
+ * `UmpConsentRemoteDataSource` or `DefaultConsentRepository` can ever see it:
  * an uncaught throwable on a plain executor thread reaches the default uncaught-exception handler
  * and takes the process down. 4.0.0 is the newest published version, so there is no upgrade that
  * fixes the read.

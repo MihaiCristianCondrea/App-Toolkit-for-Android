@@ -28,6 +28,6 @@ internal object SeasonalPreferenceKeys {
     val holidaySeason = stringPreferencesKey(name = "seasonal_holiday_theme_season")
     val previousPaletteId = stringPreferencesKey(name = "seasonal_holiday_previous_palette_id")
     val previousDynamicColors = booleanPreferencesKey(name = "seasonal_holiday_previous_dynamic_colors")
-    // The existing snapshot key has no seasonal prefix.
+    /** The theme mode saved before a holiday. Its key predates the `seasonal_` prefix. */
     val previousThemeMode = stringPreferencesKey(name = "holiday_previous_theme_mode")
 }

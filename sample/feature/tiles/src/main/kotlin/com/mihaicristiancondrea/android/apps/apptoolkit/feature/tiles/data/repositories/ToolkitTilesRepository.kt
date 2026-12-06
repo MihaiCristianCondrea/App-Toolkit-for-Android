@@ -25,11 +25,8 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Owns the Toolkit Tiles catalogue and the Quick Settings state each tile is shown with.
  *
- * The catalogue used to live in `GetToolkitTilesUseCase` and the status pass in
- * `SyncToolkitTileStatusesUseCase`. Neither was a use case: one was a hardcoded data set in the
- * domain layer, the other read this repositories and mapped over the result. Both are data-layer
- * work, and keeping them apart meant a caller could load the catalogue and forget to apply
- * statuses, which is what [tileCategories] now does for them.
+ * [tileCategories] returns the catalogue with each tile's status already applied, so a caller
+ * cannot load the catalogue and forget the statuses.
  */
 interface ToolkitTilesRepository {
 

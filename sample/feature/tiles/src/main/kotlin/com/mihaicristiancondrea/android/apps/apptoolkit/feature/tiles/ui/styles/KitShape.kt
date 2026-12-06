@@ -39,7 +39,7 @@ import kotlin.math.sin
  * counted. Keep the formulas identical to the kit's when either changes.
  */
 internal class KitShape private constructor(private val radius: (Double) -> Double) : Shape {
-    // The outline on a unit box, computed once per shape.
+    /** The outline on a unit box, computed once per shape. */
     private val points: List<Offset> by lazy {
         val raw = List(SAMPLES) { index ->
             val t = index.toDouble() / SAMPLES * 2 * PI

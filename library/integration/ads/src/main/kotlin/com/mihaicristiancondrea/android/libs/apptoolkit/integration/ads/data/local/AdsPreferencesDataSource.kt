@@ -23,9 +23,9 @@ import kotlinx.coroutines.flow.StateFlow
 /**
  * Persisted ads preference.
  *
- * [adsEnabled] is the value both the SDK initializer and the ad views must read; sampling the
- * preference separately with a different default is what previously let views request ads the SDK
- * had never been initialized for.
+ * [adsEnabled] is the value both the SDK initializer and the ad views must read. A view that read
+ * the preference separately, with a different default, could request ads the SDK was never
+ * initialized for.
  */
 interface AdsPreferencesDataSource {
     val defaultAdsEnabled: Boolean

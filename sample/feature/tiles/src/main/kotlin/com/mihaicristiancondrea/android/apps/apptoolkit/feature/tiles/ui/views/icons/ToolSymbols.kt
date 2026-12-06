@@ -93,7 +93,10 @@ internal object ToolSymbols {
     }
 }
 
-// Symbols are drawn on a 960 unit grid whose origin is the bottom left, hence the group shifted down.
+/**
+ * Builds the symbol [name] from [path], drawn on a 960-unit grid whose origin is the bottom left,
+ * hence the group shifted down.
+ */
 private fun symbol(name: String, path: String): ImageVector = ImageVector.Builder(
     name = name,
     defaultWidth = 24.dp,

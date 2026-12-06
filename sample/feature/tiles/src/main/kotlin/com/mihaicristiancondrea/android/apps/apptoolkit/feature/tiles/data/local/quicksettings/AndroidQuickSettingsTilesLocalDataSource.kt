@@ -53,8 +53,10 @@ class AndroidQuickSettingsTilesLocalDataSource(
     override val supportsAddTileRequest: Boolean
         get() = sdkIntProvider() >= Build.VERSION_CODES.TIRAMISU
 
-    // Single-concurrency IO dispatcher serializes membership writes in FIFO order and guarantees
-    // reads in activeTileComponents() observe all previously enqueued writes.
+    /**
+     * Runs one storage task at a time on the IO dispatcher, so membership writes apply in order and
+     * [activeTileComponents] sees every write enqueued before it.
+     */
     @OptIn(ExperimentalCoroutinesApi::class)
     private val storageDispatcher = dispatchers.io.limitedParallelism(1)
     private val storageScope = CoroutineScope(SupervisorJob() + storageDispatcher)

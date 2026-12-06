@@ -101,7 +101,7 @@ class DefaultBreathingRepository(
         }
     }
 
-    // Internal: the Quick Tools Breathe card shows the same rhythm the exercise runs.
+    /** The exercise timing, internal so the Quick Tools Breathe card shows the same rhythm. */
     internal companion object {
         const val DURATION_PREPARING = 1000L
         const val FRAME_RATE_MS = 32L

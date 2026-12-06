@@ -111,8 +111,8 @@ internal class ScreenVisitTracker(private val screen: TrackedScreen) {
         )
     }
 
+    /** The screen_state event and its parameters. Dashboards read these names, so they never change. */
     private companion object {
-        // Dashboards read these names; they are the ones the screen_state event has always used.
         const val SCREEN_STATE_EVENT: String = "screen_state"
         const val SCREEN_PARAM: String = "screen"
         const val STATE_PARAM: String = "state"
