@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.constants
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.constants
 
 /**
  * The keys of the sample's settings rows, for analytics, as list item keys and to match each row

@@ -22,10 +22,11 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAd
 
 /**
- * The single seam between [rememberNativeAd] and the Google Mobile Ads SDK.
+ * The single seam between
+ * [rememberNativeAd][com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAd]
+ * and the Google Mobile Ads SDK.
  *
  * Loading is the only part of the native ad stack that talks to the network, so isolating it behind
  * a one-method interface lets tests and screenshot tooling drive the renderer with a canned

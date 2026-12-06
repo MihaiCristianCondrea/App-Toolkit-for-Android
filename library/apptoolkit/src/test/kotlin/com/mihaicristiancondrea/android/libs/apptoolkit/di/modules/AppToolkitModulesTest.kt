@@ -15,15 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.di
+package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
 import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitFeatureModules
-import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitFoundationModules
-import com.mihaicristiancondrea.android.libs.apptoolkit.di.modules.appToolkitModules
 import org.junit.jupiter.api.Test
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module

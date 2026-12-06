@@ -13,7 +13,8 @@ settings screen.
 - `AppSettingsScreen` in `ui`, which draws the Toolkit's `SettingsScreen` with the sample's icon and
   colors for each row and handles the notifications action by opening the system's notification
   settings. When that page is missing, the row opens the Toolkit's privacy page instead.
-- `SettingsConstants`, the stable keys of those rows and of the notifications action.
+- `SettingsConstants` in `data/constants`, the stable keys of those rows and of the notifications
+  action, which the data source defines and `AppSettingsScreen` matches.
 
 ## Does not own
 
