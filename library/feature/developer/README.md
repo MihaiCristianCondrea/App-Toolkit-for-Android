@@ -54,7 +54,7 @@ be restarted into a variation. The person's own preferences are display settings
 
 - The settings it edits, owned by [`:library:shell`](../../shell/README.md) (`ShellSettings`,
   `ShellPreferencesRepository`).
-- What the app's shell can show, `ShellCapabilities`, owned by
+- What the app's shell can show, `ShellCapabilitiesUiModel`, owned by
   [`:library:navigation`](../../navigation/README.md) and provided by `ShellHost`.
 - Adding the page to a graph, done by `toolkitScreens()` in
   [`:library:apptoolkit`](../../apptoolkit/README.md). An app replaces the page by registering
@@ -140,7 +140,7 @@ flowchart TD
 
 ## Internal implementations
 
-- `DeveloperOptionsTransformer.kt` filters applicable options by `ShellCapabilities`, groups them
+- `DeveloperOptionsTransformer.kt` filters applicable options by `ShellCapabilitiesUiModel`, groups them
   by `DeveloperCategory`, and normalizes single-accessory selections.
 - `DeveloperOptionLabelFormatter.kt` and `NavigationStackFormatter.kt` format display labels and
   readable navigation stack traces.

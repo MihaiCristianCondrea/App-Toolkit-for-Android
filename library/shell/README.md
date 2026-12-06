@@ -328,8 +328,8 @@ Koin with the theme and display repositories `AppTheme` reads, over `FakePrefere
   Before 3.0.0-pre25 a choice equal to the Toolkit's default was not saved, so those people follow
   the app's defaults now.
 - **Capabilities are computed once.** `ShellHost` builds `ShellCapabilities` from the graph and
-  `layoutPolicy` and provides them as `LocalShellCapabilities`, for the settings pages and the
-  settings search.
+  `layoutPolicy`, maps them to `ShellCapabilitiesUiModel`, and provides that model through
+  `LocalShellCapabilities`.
 - **A tab is selected only while it shows.** No navigation item is highlighted while a child
   covers its tab.
 - **Short windows get small bars.** A large app bar becomes a small one below

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -24,7 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperStateLine
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.navigation.developerOptionsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DeveloperOptionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
@@ -53,7 +54,7 @@ private fun DeveloperOptionsScreenContentPreview() {
                 layoutReachesBottomBar = false,
                 layoutReachesWideNavigation = false,
                 hasContentWidthLimit = false,
-            ),
+            ).toShellCapabilitiesUiModel(),
             liveState = persistentListOf(
                 DeveloperStateLine(title = "Window", summary = "Phone"),
             ),

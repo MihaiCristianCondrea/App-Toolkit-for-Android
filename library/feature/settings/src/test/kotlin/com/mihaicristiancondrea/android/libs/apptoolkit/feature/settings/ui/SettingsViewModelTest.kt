@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import android.content.res.Resources
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.NavKey
@@ -35,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.re
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.contracts.SettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchEnvironment
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchResult
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -87,7 +88,7 @@ class SettingsViewModelTest {
             layoutReachesBottomBar = true,
             layoutReachesWideNavigation = false,
             hasContentWidthLimit = false,
-        ),
+        ).toShellCapabilitiesUiModel(),
         isRegistered = { it != Missing },
         resources = mockk<Resources> { every { getString(any()) } answers { strings.getValue(firstArg()) } },
     )

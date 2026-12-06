@@ -16,6 +16,7 @@
  */
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.data.local
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
@@ -23,7 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DiagnosticsSettingsScreen
@@ -67,7 +67,7 @@ class PrivacySettingsSearchDataSourceTest {
                     destination = DiagnosticsSettingsScreen,
                 ),
             ),
-            PrivacySettingsSearchDataSource().searchEntries(context = SettingsSearchContext(capabilities = ShellCapabilities.of(graph))),
+            PrivacySettingsSearchDataSource().searchEntries(context = SettingsSearchContext(capabilities = graph.toShellCapabilities())),
         )
     }
 }

@@ -199,8 +199,8 @@ same title and destination appear once, the first data source's.
 ### Conditional rows
 
 `searchEntries` receives a `SettingsSearchContext` whose `capabilities` are the app's
-`ShellCapabilities`, read from the same `ShellHost` local the settings pages read: what the
-declared graph and layout policy can show, such as `hasMultipleTabs`, `usesBottomNavigation` or
+`ShellCapabilities`. The ViewModel maps the presentation model from `LocalShellCapabilities`
+before it calls the repository. This gives search the same declared facts the page reads, such as `hasMultipleTabs`, `usesBottomNavigation` or
 `hasAccessories`. Leave rows out with plain Kotlin, under the same conditions the page shows them:
 
 ```kotlin
@@ -242,7 +242,7 @@ your data sources in a unit test against the graph your app builds:
 @Test
 fun `every settings search result opens a registered page`() {
     val graph = appGraph()
-    val context = SettingsSearchContext(ShellCapabilities.of(graph, appLayoutPolicy))
+    val context = SettingsSearchContext(capabilities = graph.toShellCapabilities(policy = appLayoutPolicy))
     val destinations = ReaderSettingsSearchDataSource().searchEntries(context).map { it.destination }
     assertEquals(emptyList(), destinations.filterNot(graph::contains))
 }

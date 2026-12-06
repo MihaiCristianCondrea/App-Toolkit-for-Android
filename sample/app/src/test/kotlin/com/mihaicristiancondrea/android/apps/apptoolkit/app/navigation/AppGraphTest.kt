@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
@@ -30,7 +31,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.Toolkit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.advancedSettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
@@ -200,7 +200,7 @@ class AppGraphTest {
         }.koin
         val graph = graph()
         val dataSources = koin.getAll<SettingsSearchDataSource>()
-        val context = SettingsSearchContext(capabilities = ShellCapabilities.of(graph))
+        val context = SettingsSearchContext(capabilities = graph.toShellCapabilities())
 
         assertEquals(5, dataSources.size)
         assertEquals(emptyList(), dataSources.flatMap { it.searchEntries(context) }.map { it.destination }.filterNot(graph::contains))

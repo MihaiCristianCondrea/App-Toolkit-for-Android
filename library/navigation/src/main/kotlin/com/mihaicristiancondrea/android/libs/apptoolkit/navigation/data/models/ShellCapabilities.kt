@@ -15,22 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
-
-import androidx.compose.runtime.Immutable
-import androidx.compose.ui.unit.isSpecified
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models
 
 /**
- * What the app's declared shell can do: facts read from its [ShellGraph] and [ShellLayoutPolicy]
- * alone, so a setting can tell whether it has anything to change in this app.
- *
- * They describe the app, not the window it is drawn in now, and not the developer options: an app
- * whose policy shows a bottom bar on phones [usesBottomNavigation] while a tablet draws a rail, or
- * while a forced layout does.
- *
- * Build it with [of]; inside the shell, read [LocalShellCapabilities].
+ * Capabilities declared by the host shell. They describe the graph and layout policy
+ * across supported windows.
  *
  * @property tabCount How many tabs the graph declares.
  * @property startOptionCount How many places the app can start: its tabs, then its start screens.
@@ -44,7 +33,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
  * @property hasContentWidthLimit Whether the layout policy limits how wide content grows.
  * @property hideSingleTabBottomBar Whether the host omits a single tab's bottom bar.
  */
-@Immutable
 data class ShellCapabilities(
     val tabCount: Int,
     val startOptionCount: Int,
@@ -96,20 +84,4 @@ data class ShellCapabilities(
     /** Whether the app can start in more than one place. */
     val hasMultipleStartOptions: Boolean
         get() = startOptionCount > 1
-
-    companion object {
-        /** The capabilities of [graph] drawn with [policy]. */
-        fun of(graph: ShellGraph, policy: ShellLayoutPolicy = ShellLayoutPolicy()): ShellCapabilities = ShellCapabilities(
-            tabCount = graph.tabs.size,
-            startOptionCount = graph.startOptions.size,
-            declaresBanner = graph.banner != null,
-            declaresPlayer = graph.player != null,
-            hasFramedPages = graph.hasFramedPages,
-            hasBackNavigation = graph.destinationCount > 1,
-            layoutReachesBottomBar = policy.reachesBottomBar,
-            layoutReachesWideNavigation = policy.reachesWideNavigation,
-            hasContentWidthLimit = policy.contentMaxWidth.isSpecified,
-            hideSingleTabBottomBar = policy.hideSingleTabBottomBar,
-        )
-    }
 }

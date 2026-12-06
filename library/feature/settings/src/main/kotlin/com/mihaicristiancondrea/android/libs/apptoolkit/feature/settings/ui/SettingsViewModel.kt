@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
 import androidx.navigation3.runtime.NavKey
@@ -124,7 +125,7 @@ class SettingsViewModel(
         val catalog = (state.value.catalog as? Loadable.Ready)?.value ?: return null
         val environment = searchEnvironment ?: return null
         return SettingsSearchIndex {
-            val context = SettingsSearchContext(capabilities = environment.capabilities)
+            val context = SettingsSearchContext(capabilities = environment.capabilities.toShellCapabilities())
             catalog.toSearchRows(environment = environment, onUnregistered = onUnregisteredSearchResult) +
                 settingsRepository.searchEntries(context = context)
                     .toSearchRows(environment = environment, onUnregistered = onUnregisteredSearchResult)

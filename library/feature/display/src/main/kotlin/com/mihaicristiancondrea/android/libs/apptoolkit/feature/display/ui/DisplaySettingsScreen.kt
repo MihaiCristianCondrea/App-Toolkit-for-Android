@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.PaddingValues
@@ -83,7 +84,7 @@ fun DisplaySettingsScreen() {
 
     val capabilities = LocalShellCapabilities.current
     val rows: ImmutableList<DisplayRow> = remember(capabilities, startup) {
-        displayRows(capabilities = capabilities, startupDestinationCount = startup?.destinations?.size ?: 0)
+        displayRows(capabilities = capabilities.toShellCapabilities(), startupDestinationCount = startup?.destinations?.size ?: 0)
     }
 
     ScreenHost(screen = DISPLAY_SETTINGS_SCREEN, status = state.settings, viewModel = viewModel) {

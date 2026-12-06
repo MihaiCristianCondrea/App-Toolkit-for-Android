@@ -18,8 +18,7 @@ Every source file is under the `ui` package:
   `ui.navigation.keys`.
 - The values the graph and the layout describe, in `ui.models`: `Destination`, `DestinationKind`,
   `ShellTab`, `TabSearch`, `DrawerEntry`, `PaneRole`, `TopBarStyle`, `TopBarScrollMode`,
-  `ContentWidth`, `ShellPlayer`, `NavigationDefaults`, `ShellCapabilities` (what the app's declared
-  graph and layout policy can show), `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` with
+  `ContentWidth`, `ShellPlayer`, `NavigationDefaults`, `ShellCapabilitiesUiModel`, `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` with
   `rememberShellLayoutInfo`, `BesideNavigation`, `FrameTint`, `ShellEntryInfo`, `PageChrome`,
   `ScreenTransition`, `TabTransitionStyle` and `ShellTransitions`.
 - `ShellNavigator`, `rememberShellNavigator` and `ShellNavDisplay`, in the `ui` package itself.
@@ -40,6 +39,7 @@ Every source file is under the `ui` package:
   title and reading progress line every bar draws for it (`ArticleTopBarTitle`,
   `ArticleReadingProgress`), and `readingProgress()`. It is here, not in `:library:core:ui`,
   because the list-detail scene draws it too.
+- `data.models.ShellCapabilities`, the facts declared by the host graph and layout policy.
 - Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalPageKey`,
   `LocalShellGraph`, `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`,
   `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`,
@@ -245,7 +245,7 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
   title of the tab's bar and of the page standing in for it grow or shrink into one another as one
   replaces the other in place. `ShellLayoutInfo` carries the layout drawn now and the content width
   in force.
-- `ShellCapabilities`, `ShellCapabilities.of(graph, policy)` and `LocalShellCapabilities`, with
+- `ShellCapabilities`, `ShellGraph.toShellCapabilities(policy)`, and `LocalShellCapabilities`, with
   `ShellLayoutPolicy.reachesBottomBar` and `reachesWideNavigation`. See
   [Capabilities](#capabilities).
 - `AppToolkitNavKey` and its keys. Their class names are part of saved state: renaming or moving
@@ -258,9 +258,9 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 ## Capabilities
 
 `ShellCapabilities` says what an app's declared shell can show, so a setting can tell whether it
-has anything to change in this app. `ShellCapabilities.of(graph, policy)` reads the graph and the
-layout policy and nothing else; `ShellHost` builds it once and provides it as
-`LocalShellCapabilities`, and the settings search hands the same value to its providers.
+has anything to change in this app. `ShellGraph.toShellCapabilities(policy)` derives those facts.
+`ShellHost` maps them to `ShellCapabilitiesUiModel` for `LocalShellCapabilities`. Display and
+settings search map back to `ShellCapabilities` when calling their data-layer code.
 
 | Property | True when |
 |---|---|

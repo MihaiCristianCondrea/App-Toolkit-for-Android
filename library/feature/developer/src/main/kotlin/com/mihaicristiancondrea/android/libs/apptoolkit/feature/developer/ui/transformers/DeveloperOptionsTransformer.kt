@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.tr
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
 
 /**
@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.Accessory
  * forced layout can reach: [DeveloperOption.Layout] can force a rail or the phone's modal drawer
  * layout. Bottom bar options still require tabs that the host allows in that bar.
  */
-internal fun availableDeveloperOptions(capabilities: ShellCapabilities): List<DeveloperOption> =
+internal fun availableDeveloperOptions(capabilities: ShellCapabilitiesUiModel): List<DeveloperOption> =
     DeveloperOption.entries.filter { option ->
         when (option) {
             DeveloperOption.Layout,
@@ -60,7 +60,7 @@ internal fun availableDeveloperOptions(capabilities: ShellCapabilities): List<De
  * The accessory choices that mean something: all four with a banner and a player, and otherwise
  * only whether the one the app has is shown.
  */
-internal fun accessoryModes(capabilities: ShellCapabilities): List<AccessoryMode> =
+internal fun accessoryModes(capabilities: ShellCapabilitiesUiModel): List<AccessoryMode> =
     if (capabilities.hasBanner && capabilities.hasPlayer) {
         AccessoryMode.entries
     } else {
@@ -73,7 +73,7 @@ internal fun accessoryModes(capabilities: ShellCapabilities): List<AccessoryMode
  */
 internal fun effectiveAccessoryMode(
     mode: AccessoryMode,
-    capabilities: ShellCapabilities,
+    capabilities: ShellCapabilitiesUiModel,
 ): AccessoryMode = when {
     capabilities.hasBanner && capabilities.hasPlayer -> mode
     capabilities.hasBanner -> if (mode.showsBanner) AccessoryMode.AsDeclared else AccessoryMode.None
@@ -82,6 +82,6 @@ internal fun effectiveAccessoryMode(
 }
 
 internal fun developerOptionCategories(
-    capabilities: ShellCapabilities,
+    capabilities: ShellCapabilitiesUiModel,
 ): List<Pair<DeveloperCategory, List<DeveloperOption>>> =
     availableDeveloperOptions(capabilities = capabilities).groupBy { it.category }.toList()

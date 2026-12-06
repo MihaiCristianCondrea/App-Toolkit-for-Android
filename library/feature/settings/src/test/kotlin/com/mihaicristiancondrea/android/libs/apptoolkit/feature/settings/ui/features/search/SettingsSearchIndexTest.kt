@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.content.res.Resources
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -34,7 +36,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.feat
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mappers.toSettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreferenceStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import io.mockk.every
@@ -109,7 +110,7 @@ class SettingsSearchIndexTest {
     }
 
     private fun environment(strings: Map<Int, String> = french) = SettingsSearchEnvironment(
-        capabilities = ShellCapabilities.of(graph),
+        capabilities = graph.toShellCapabilities().toShellCapabilitiesUiModel(),
         isRegistered = graph::contains,
         resources = resources(strings),
     )

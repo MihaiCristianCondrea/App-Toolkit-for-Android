@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.local
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.os.Build
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
@@ -29,7 +30,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.transformers.displayRows
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
@@ -59,7 +59,7 @@ class DisplaySettingsSearchDataSourceTest {
 
     private fun context(tabs: Int, policy: ShellLayoutPolicy = ShellLayoutPolicy()): SettingsSearchContext {
         val graph = graph(tabs)
-        return SettingsSearchContext(ShellCapabilities.of(graph, policy))
+        return SettingsSearchContext(graph.toShellCapabilities(policy = policy))
     }
 
     private fun StartupDestinations?.count(): Int = this?.destinations?.size ?: 0

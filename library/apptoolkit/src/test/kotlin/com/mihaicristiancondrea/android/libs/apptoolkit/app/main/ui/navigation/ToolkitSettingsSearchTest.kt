@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
@@ -33,7 +34,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.mo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.repositories.SettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.di.settingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PermissionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
@@ -54,7 +54,7 @@ class ToolkitSettingsSearchTest {
     private data object Home : NavKey
 
     private val graph = toolkitGraph(appTitle = 0) { tab(Home, 0, IconSource.Vector(Icons.Outlined.Home)) {} }
-    private val context = SettingsSearchContext(capabilities = ShellCapabilities.of(graph))
+    private val context = SettingsSearchContext(capabilities = graph.toShellCapabilities())
 
     private val toolkitModules = listOf(
         displaySettingsModule,

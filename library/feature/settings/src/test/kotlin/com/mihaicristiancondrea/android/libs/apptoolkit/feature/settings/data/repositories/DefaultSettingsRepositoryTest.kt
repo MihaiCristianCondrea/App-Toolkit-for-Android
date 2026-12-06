@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.mo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsText
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals

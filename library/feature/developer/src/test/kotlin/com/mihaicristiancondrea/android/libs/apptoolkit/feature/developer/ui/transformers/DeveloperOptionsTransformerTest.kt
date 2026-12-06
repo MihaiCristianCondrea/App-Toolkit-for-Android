@@ -17,9 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -38,6 +39,7 @@ class DeveloperOptionsTransformerTest {
         bottomBar: Boolean = true,
         wide: Boolean = true,
         widthLimit: Boolean = false,
+        hideSingleTabBottomBar: Boolean = false,
     ) = ShellCapabilities(
         tabCount = tabs,
         startOptionCount = startOptions,
@@ -48,7 +50,8 @@ class DeveloperOptionsTransformerTest {
         layoutReachesBottomBar = bottomBar,
         layoutReachesWideNavigation = wide,
         hasContentWidthLimit = widthLimit,
-    )
+        hideSingleTabBottomBar = hideSingleTabBottomBar,
+    ).toShellCapabilitiesUiModel()
 
     private fun categoriesOf(options: List<DeveloperOption>) =
         options.asSequence().map { it.category }.distinct().toList()
@@ -96,7 +99,7 @@ class DeveloperOptionsTransformerTest {
 
     @Test
     fun `a hidden single tab bar has no bar or banner options but retains the layout option`() {
-        val declared = capabilities(tabs = 1).copy(declaresBanner = true, hideSingleTabBottomBar = true)
+        val declared = capabilities(tabs = 1, banner = true, hideSingleTabBottomBar = true)
         val options = availableDeveloperOptions(capabilities = declared)
 
         assertFalse(DeveloperOption.NavigationBarStyle in options)
@@ -105,7 +108,7 @@ class DeveloperOptionsTransformerTest {
         assertTrue(DeveloperOption.Layout in options)
         assertTrue(DeveloperOption.NavigationTint in options)
         assertTrue(
-            DeveloperOption.NavigationBarStyle in availableDeveloperOptions(capabilities = declared.copy(tabCount = 2)),
+            DeveloperOption.NavigationBarStyle in availableDeveloperOptions(capabilities = capabilities(tabs = 2, banner = true, hideSingleTabBottomBar = true)),
         )
     }
 

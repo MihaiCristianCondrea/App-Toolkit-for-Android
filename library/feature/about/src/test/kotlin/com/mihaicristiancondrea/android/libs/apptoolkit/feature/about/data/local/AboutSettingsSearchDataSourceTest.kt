@@ -16,6 +16,7 @@
  */
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
@@ -23,7 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.LicensesScreen
@@ -59,7 +59,7 @@ class AboutSettingsSearchDataSourceTest {
                     summary = R.string.summary_preference_settings_oss,
                 ),
             ),
-            AboutSettingsSearchDataSource().searchEntries(SettingsSearchContext(ShellCapabilities.of(graph))),
+            AboutSettingsSearchDataSource().searchEntries(SettingsSearchContext(graph.toShellCapabilities())),
         )
     }
 }

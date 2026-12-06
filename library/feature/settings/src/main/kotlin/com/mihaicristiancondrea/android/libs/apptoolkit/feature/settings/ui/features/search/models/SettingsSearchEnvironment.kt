@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.fea
 
 import android.content.res.Resources
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
 
 /**
  * What the settings search reads from the screen that shows it.
@@ -29,7 +29,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.She
  * @property resources Resolve the rows' text in the locale the screen draws in.
  */
 class SettingsSearchEnvironment(
-    val capabilities: ShellCapabilities,
+    val capabilities: ShellCapabilitiesUiModel,
     val isRegistered: (NavKey) -> Boolean,
     val resources: Resources,
 )

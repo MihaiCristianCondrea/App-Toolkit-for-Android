@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -80,7 +82,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DestinationKind
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
@@ -205,7 +206,7 @@ fun ShellHost(
 
     val activity = LocalActivity.current
     val layoutInfo = rememberShellLayoutInfo(layoutPolicy, current.layoutMode, current.limitContentWidth)
-    val capabilities = remember(graph, layoutPolicy) { ShellCapabilities.of(graph, layoutPolicy) }
+    val capabilities = remember(graph, layoutPolicy) { graph.toShellCapabilities(policy = layoutPolicy).toShellCapabilitiesUiModel() }
     val motion = rememberShellMotion(
         tabStyle = current.tabTransition,
         durationScale = current.animationSpeed.durationScale,

@@ -76,7 +76,7 @@ Language only.
 ```mermaid
 flowchart TD
     Host[ShellHost: graph + ShellLayoutPolicy] --> Caps[LocalShellCapabilities]
-    Caps --> Rows[displayRows]
+    Caps -->|toShellCapabilities| Rows[displayRows]
     Destinations[StartupDestinations] --> Rows
     Rows --> Content[DisplaySettingsScreenContent]
     Rows --> Search[displaySettingsSearch]
@@ -100,7 +100,7 @@ flowchart TD
   force or compare the shell's own variations (app bar style, navigation bar style, tint, content
   width, hiding the bars on scroll, transitions, back swipe) are developer options.
 - **One list for the page and its search.** `displayRows` decides the rows from
-  `ShellCapabilities`, the host's `StartupDestinations` and the Android version. The page draws
+  `ShellCapabilities`, the host's `StartupDestinations` and the Android version. The page maps the shell's presentation model to those facts, then draws
   them and `displaySettingsSearch` lists them, so a row can never show without being searchable, or
   be found without showing. Each `DisplayRow` carries its heading, title and searched summary.
 - **Rows follow the app as declared.** Capabilities come from the graph and the layout policy, not

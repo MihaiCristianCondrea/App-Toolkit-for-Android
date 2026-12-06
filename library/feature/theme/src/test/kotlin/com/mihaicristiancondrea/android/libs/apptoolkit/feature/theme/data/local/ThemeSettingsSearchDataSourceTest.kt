@@ -16,13 +16,13 @@
  */
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.data.local
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -48,7 +48,7 @@ class ThemeSettingsSearchDataSourceTest {
                 entry(CoreUiR.string.wallpaper_colors),
                 entry(R.string.color_palette),
             ),
-            ThemeSettingsSearchDataSource().searchEntries(SettingsSearchContext(ShellCapabilities.of(graph))),
+            ThemeSettingsSearchDataSource().searchEntries(SettingsSearchContext(graph.toShellCapabilities())),
         )
     }
 }

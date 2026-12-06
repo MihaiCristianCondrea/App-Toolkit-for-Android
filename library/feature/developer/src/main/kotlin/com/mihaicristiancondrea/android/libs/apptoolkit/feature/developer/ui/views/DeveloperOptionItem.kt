@@ -54,7 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.for
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.accessoryModes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.effectiveAccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
@@ -77,7 +77,7 @@ internal fun DeveloperOptionItem(
     settings: ShellSettings,
     onChange: (DeveloperOptionsEvent) -> Unit,
     graph: ShellGraph,
-    capabilities: ShellCapabilities,
+    capabilities: ShellCapabilitiesUiModel,
     modifier: Modifier = Modifier,
     shapes: ListItemShapes = PreferenceItemDefaults.segmentedShapes(index = 0, count = 1),
 ) {

@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.ui.unit.Dp
@@ -31,6 +33,16 @@ import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class ShellCapabilitiesTest {
+    @Test
+    fun `presentation round trip preserves the declared capabilities`() {
+        val declared = appA.toShellCapabilities(policy = ShellLayoutPolicy(railFrom = 0.dp))
+        val presentation = declared.toShellCapabilitiesUiModel()
+
+        assertEquals(declared.hasBottomNavigationTabs, presentation.hasBottomNavigationTabs)
+        assertEquals(declared.usesWideNavigation, presentation.usesWideNavigation)
+        assertEquals(declared, presentation.toShellCapabilities())
+    }
+
 
     private data object First : NavKey
     private data object Second : NavKey
@@ -58,7 +70,7 @@ class ShellCapabilitiesTest {
 
     @Test
     fun `app A, three tabs with the default policy, uses bottom and wide navigation`() {
-        val capabilities = ShellCapabilities.of(appA, ShellLayoutPolicy(contentMaxWidth = 840.dp))
+        val capabilities = appA.toShellCapabilities(policy = ShellLayoutPolicy(contentMaxWidth = 840.dp))
 
         assertTrue(capabilities.hasTabs)
         assertTrue(capabilities.hasMultipleTabs)
@@ -72,7 +84,7 @@ class ShellCapabilitiesTest {
 
     @Test
     fun `app B, one tab without accessories or a width limit`() {
-        val capabilities = ShellCapabilities.of(shellGraph(appTitle = 0) { tabs(1) })
+        val capabilities = shellGraph(appTitle = 0) { tabs(1) }.toShellCapabilities()
 
         assertTrue(capabilities.hasTabs)
         assertFalse(capabilities.hasMultipleTabs)
@@ -96,14 +108,14 @@ class ShellCapabilitiesTest {
             start(Custom)
         }
 
-        val custom = ShellCapabilities.of(customOnly)
+        val custom = customOnly.toShellCapabilities()
         assertFalse(custom.hasTabs)
         assertFalse(custom.usesBottomNavigation)
         assertFalse(custom.usesWideNavigation)
         assertFalse(custom.hasShellTopBars)
         assertFalse(custom.hasBanner, "a banner docks on the tabs' bar")
         assertFalse(custom.hasAccessories)
-        assertTrue(ShellCapabilities.of(withFramedPage).hasShellTopBars)
+        assertTrue(withFramedPage.toShellCapabilities().hasShellTopBars)
     }
 
     @Test
@@ -115,7 +127,7 @@ class ShellCapabilitiesTest {
             banner {}
             player(ShellPlayer(isActive = { true }, mini = {}, expanded = {}))
         }
-        val capabilities = ShellCapabilities.of(graph, ShellLayoutPolicy(hideSingleTabBottomBar = true))
+        val capabilities = graph.toShellCapabilities(policy = ShellLayoutPolicy(hideSingleTabBottomBar = true))
 
         assertTrue(capabilities.hasTabs)
         assertTrue(capabilities.layoutReachesBottomBar, "the phone still uses the modal drawer layout")
@@ -135,7 +147,7 @@ class ShellCapabilitiesTest {
             tabs(2)
             banner {}
         }
-        val capabilities = ShellCapabilities.of(graph, ShellLayoutPolicy(hideSingleTabBottomBar = true))
+        val capabilities = graph.toShellCapabilities(policy = ShellLayoutPolicy(hideSingleTabBottomBar = true))
 
         assertTrue(capabilities.hasBottomNavigationTabs)
         assertTrue(capabilities.usesBottomNavigation)
@@ -150,7 +162,7 @@ class ShellCapabilitiesTest {
             player(ShellPlayer(isActive = { true }, mini = {}, expanded = {}))
         }
 
-        val capabilities = ShellCapabilities.of(graph)
+        val capabilities = graph.toShellCapabilities()
 
         assertTrue(capabilities.hasBanner)
         assertTrue(capabilities.hasPlayer)
@@ -160,7 +172,7 @@ class ShellCapabilitiesTest {
 
     @Test
     fun `app F, a policy that never shows a bottom bar`() {
-        val capabilities = ShellCapabilities.of(appA, ShellLayoutPolicy(railFrom = 0.dp))
+        val capabilities = appA.toShellCapabilities(policy = ShellLayoutPolicy(railFrom = 0.dp))
 
         assertFalse(capabilities.usesBottomNavigation)
         assertTrue(capabilities.usesWideNavigation)
@@ -170,7 +182,7 @@ class ShellCapabilitiesTest {
     fun `a policy that never shows a rail or drawer`() {
         val phoneOnly = ShellLayoutPolicy(railFrom = Dp.Infinity, expandedRailFrom = Dp.Infinity, permanentDrawerFrom = Dp.Infinity)
 
-        val capabilities = ShellCapabilities.of(appA, phoneOnly)
+        val capabilities = appA.toShellCapabilities(policy = phoneOnly)
 
         assertTrue(capabilities.usesBottomNavigation)
         assertFalse(capabilities.usesWideNavigation)
@@ -184,7 +196,7 @@ class ShellCapabilitiesTest {
             startScreens(Welcome)
         }
 
-        assertTrue(ShellCapabilities.of(graph).hasMultipleStartOptions)
+        assertTrue(graph.toShellCapabilities().hasMultipleStartOptions)
     }
 
     @Test

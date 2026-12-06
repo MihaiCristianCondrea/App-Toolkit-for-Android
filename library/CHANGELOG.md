@@ -118,6 +118,9 @@
 - `AppToolkitApplication` enables `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in
   `onCreate()` (opt out by overriding `enablesMediaQueryIntegration = false`) so root Compose views
   provide `LocalUiMediaScope` for `mediaQuery` and `derivedMediaQuery`.
+- `ShellCapabilities` moved to `navigation.data.models`. Build it with
+  `ShellGraph.toShellCapabilities(policy)` from `navigation.ui.mappers`.
+  `LocalShellCapabilities` provides `ShellCapabilitiesUiModel`.
 - `:library:navigation` moved all 12 of its `CompositionLocal`s (`LocalPageKey`, `LocalShellGraph`,
   `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`, `LocalTopBarScrollMode`,
   `LocalArticleTopBarHost`, `LocalBesideNavigation`, `LocalBesideNavigationTransitions`,

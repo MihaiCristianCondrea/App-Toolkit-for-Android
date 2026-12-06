@@ -54,7 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
@@ -138,7 +138,7 @@ fun DeveloperOptionsScreen() {
 internal fun DeveloperOptionsScreenContent(
     settings: ShellSettings,
     graph: ShellGraph,
-    capabilities: ShellCapabilities,
+    capabilities: ShellCapabilitiesUiModel,
     liveState: ImmutableList<DeveloperStateLine>,
     onChange: (DeveloperOptionsEvent) -> Unit,
     onReset: () -> Unit,

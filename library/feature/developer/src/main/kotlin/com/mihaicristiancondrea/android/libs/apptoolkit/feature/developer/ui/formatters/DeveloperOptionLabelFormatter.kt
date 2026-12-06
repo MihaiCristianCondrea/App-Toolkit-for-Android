@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
@@ -94,7 +94,7 @@ internal fun tabTransitionLabel(value: TabTransitionStyle): String = stringResou
 )
 
 @Composable
-internal fun accessoryLabel(value: AccessoryMode, capabilities: ShellCapabilities): String = stringResource(
+internal fun accessoryLabel(value: AccessoryMode, capabilities: ShellCapabilitiesUiModel): String = stringResource(
     id = when (value) {
         AccessoryMode.AsDeclared -> when {
             capabilities.hasBanner && capabilities.hasPlayer -> R.string.shell_accessory_as_declared
