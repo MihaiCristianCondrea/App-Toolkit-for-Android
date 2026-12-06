@@ -532,9 +532,9 @@ visible; its first Reverse tap erases the check. Playback stays finite and tap-d
 is both switched on and started.
 
 Each animation contains its private vector, target animators, and interpolators through inline
-`aapt:attr` resources. Keep a separate resource only when it is actually reused. `ic_settings` and
-`ic_share` remain available because the sample drawer also uses those static assets. The unused
-Success animation and its private resources were removed. The imported dummy color was removed;
+`aapt:attr` resources. Keep a separate resource only when it is actually reused. The unused
+Success animation and its private resources, and the static `ic_settings` and `ic_share` drawables,
+were removed. The imported dummy color was removed;
 monochrome artwork receives the current component tint through IconSource rather than defining
 another theme color.
 

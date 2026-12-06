@@ -372,6 +372,9 @@
   `GROUPED_GRID_AD_ROW_KEY`.
 - The `sponsored_ad_label` string; ads use `sponsored_ad_label_plain` from
   `:library:integration:ads`.
+- The `ic_settings` and `ic_share` drawables of `:library:core:designsystem`, which nothing drew.
+  Use `anim_settings` and `anim_share`, or the Material `Icons.Outlined.Settings` and
+  `Icons.Outlined.Share`.
 - `DisplaySettingsProvider`, `AppToolkitDiConstants.STARTUP_ENTRIES` and `STARTUP_VALUES`. Bind
   `StartupDestinations` instead. `SelectStartupScreenAlertDialog` and its content are internal.
 - `DisplayPreferencesRepository.startupValueFlow`. Read `startupPage(default)` and map the route.
