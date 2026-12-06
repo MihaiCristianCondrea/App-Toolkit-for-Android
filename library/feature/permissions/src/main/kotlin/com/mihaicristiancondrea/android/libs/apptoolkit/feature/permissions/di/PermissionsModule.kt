@@ -15,12 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.di.modules
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.datasources.PermissionCatalogDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.PermissionCatalogLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.repositories.DefaultPermissionsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.repositories.PermissionsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.viewmodels.PermissionsViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.repositories.PermissionsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.PermissionsViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModelOf
@@ -28,7 +28,7 @@ import org.koin.dsl.module
 
 /** Binds the installed manifest catalogue and the state holder for the Permissions page. */
 val permissionsModule: Module = module {
-    single { PermissionCatalogDataSource(context = androidContext(), dispatchers = get()) }
+    single { PermissionCatalogLocalDataSource(context = androidContext(), dispatchers = get()) }
     single<PermissionsRepository> { DefaultPermissionsRepository(source = get()) }
     viewModelOf(::PermissionsViewModel)
 }

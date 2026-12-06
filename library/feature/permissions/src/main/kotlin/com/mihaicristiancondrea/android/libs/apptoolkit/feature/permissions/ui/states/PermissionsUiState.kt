@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import kotlinx.collections.immutable.ImmutableList
 
 /** State of the host's permission catalogue. */

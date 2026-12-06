@@ -41,7 +41,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.cont
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.analytics.PERMISSIONS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.contracts.PermissionsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.mappers.toPermissionSettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.viewmodels.PermissionsViewModel
 import org.koin.compose.viewmodel.koinViewModel
 
 /** Describes the permissions in the host application's installed manifest. */

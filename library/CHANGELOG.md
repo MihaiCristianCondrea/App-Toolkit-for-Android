@@ -204,8 +204,9 @@
 - The permission usage activity theme is now `LibraryPermissionUsageTheme`.
 - Load `dataStoreModule`, `consentModule` and `updateModule` as properties in Koin setup.
 - The Permissions page lists the permissions in the host's installed manifest, including
-  those merged from dependencies. Load `permissionsModule` in manually assembled graphs.
-  `PermissionsScreenContent` still renders a host-supplied catalogue.
+  those merged from dependencies. Load `permissionsModule` from `feature.permissions.di` in
+  manually assembled graphs. `PermissionsRepository` and `Permission` are in
+  `feature.permissions.data`. `PermissionsScreenContent` still renders a host-supplied catalogue.
 - Vendor-neutral telemetry moved to `:library:core:telemetry`. Update `core.common.telemetry`
   imports and import `telemetryModule` from `core.telemetry.di.modules`.
 - Import `FaqMenuActions`

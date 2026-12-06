@@ -24,7 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mode
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.models.PermissionTextResources
 
 @Composable

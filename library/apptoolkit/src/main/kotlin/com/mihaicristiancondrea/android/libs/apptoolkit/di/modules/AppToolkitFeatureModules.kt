@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.da
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.di.issueReporterModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.licenses.di.licensesModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.di.onboardingModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.di.modules.permissionsModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.di.permissionsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.di.startupModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.di.supportModule

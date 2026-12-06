@@ -246,10 +246,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 violations += "$where is in a `ui.search` package; settings search is the settings feature's " +
                     "`ui.features.search` subfeature, and a page's searchable rows are a `data.local` data source"
             }
-            segments.firstOrNull { segment ->
-                segment in BANNED_PACKAGE_SEGMENTS &&
-                    (segment != "datasources" || packageName !in PLATFORM_DATA_SOURCE_PACKAGES)
-            }?.let { segment ->
+            segments.firstOrNull { segment -> segment in BANNED_PACKAGE_SEGMENTS }?.let { segment ->
                 violations += "$where is in a `$segment` package; ${BANNED_PACKAGE_SEGMENTS.getValue(segment)}"
             }
             FILE_PLACEMENT.forEach { (suffix, rule) ->
@@ -264,7 +261,7 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         packagesByModule.forEach { (module, packages) ->
             packages.mapNotNull { DOMAIN_ROOT_REGEX.find(it)?.value }.toSet().forEach { domainRoot ->
-                if ("$domainRoot.usecases" !in packages && domainRoot !in DOMAIN_CONTRACT_ROOTS) {
+                if ("$domainRoot.usecases" !in packages) {
                     violations += "$module: `$domainRoot` holds no use cases; move its models to `data.models`"
                 }
             }
@@ -403,10 +400,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         val PROJECT_DEPENDENCY_REGEX = Regex("project\\(\"(:[^\"]+)\"\\)")
 
         const val TOOLKIT_PACKAGE = "com.mihaicristiancondrea.android.libs.apptoolkit"
-        val DOMAIN_CONTRACT_ROOTS = setOf(
-            "${TOOLKIT_PACKAGE}.feature.permissions.domain",
-        )
-        val DOMAIN_REPOSITORY_PACKAGES = DOMAIN_CONTRACT_ROOTS.mapTo(mutableSetOf()) { "$it.repositories" }
         /**
          * Library features that other features may depend on, with their root package: shared
          * capabilities whose contracts other features implement, such as the settings search data
@@ -414,10 +407,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
          */
         val SHARED_FEATURE_CAPABILITIES = mapOf(
             ":library:feature:settings" to "${TOOLKIT_PACKAGE}.feature.settings",
-        )
-
-        val PLATFORM_DATA_SOURCE_PACKAGES = setOf(
-            "${TOOLKIT_PACKAGE}.feature.permissions.data.local.datasources",
         )
 
         class Placement(val message: String, val allows: (String) -> Boolean)
@@ -429,20 +418,21 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "UiState.kt" to Placement("a UI state lives in a `ui` package's `states`") {
                 it.endsWith(".states") && ".ui" in it
             },
-            "ViewModel.kt" to Placement("a ViewModel lives in a `ui` package, outside `views`") {
-                ".ui" in it && ".views" !in it
+            "ViewModel.kt" to Placement("a ViewModel lives in `ui` or a `ui.features.<name>` subfeature") {
+                it.endsWith(".ui") || VIEW_MODEL_FEATURE_PACKAGE_REGEX.containsMatchIn(it) ||
+                    it.endsWith(".core.ui.screen")
             },
             "DataSource.kt" to Placement("a data source lives in `data.local` or `data.remote`") {
                 ".data.local" in it || ".data.remote" in it
             },
-            "Repository.kt" to Placement("a repository lives in `data.repositories` or a designated domain contract package") {
-                it.endsWith(".data.repositories") || it.endsWith(".core.testing") ||
-                    it in DOMAIN_REPOSITORY_PACKAGES
+            "Repository.kt" to Placement("a repository lives in `data.repositories`") {
+                it.endsWith(".data.repositories") || it.endsWith(".core.testing")
             },
         )
 
         val VAGUE_MAPPER_REGEX = Regex("(?m)^\\s*(?:\\w+\\s+)*fun\\s+(?:<[^>]+>\\s*)?[\\w.<>?, ]+\\.(toDomain|toModel|toData|toUi|toEntity|toDto)\\(")
         val DOMAIN_ROOT_REGEX = Regex("^.*?\\.domain(?=\\.|$)")
+        val VIEW_MODEL_FEATURE_PACKAGE_REGEX = Regex("\\.ui\\.features\\.\\w+$")
         val FEATURE_ANALYTICS_PATH_REGEX = Regex("/ui/(?:features/[^/]+/)?analytics/")
 
         /** Building an analytics event: a call to its constructor. */

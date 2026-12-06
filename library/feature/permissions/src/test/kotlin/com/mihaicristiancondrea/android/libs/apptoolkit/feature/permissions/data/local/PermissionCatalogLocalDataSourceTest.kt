@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.datasources
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local
 
 import android.Manifest
 import android.content.Context
@@ -24,7 +24,7 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
@@ -38,7 +38,7 @@ import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(manifest = Config.NONE, sdk = [32, 33])
-class PermissionCatalogDataSourceTest {
+class PermissionCatalogLocalDataSourceTest {
     private val context = mockk<Context>()
     private val manager = mockk<PackageManager>()
     private val hostPackage = "example.app"
@@ -70,7 +70,7 @@ class PermissionCatalogDataSourceTest {
         every { manager.getPermissionInfo(unknown, 0) } throws
             PackageManager.NameNotFoundException(unknown)
 
-        val source = PermissionCatalogDataSource(
+        val source = PermissionCatalogLocalDataSource(
             context = context,
             dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
         )
@@ -92,7 +92,7 @@ class PermissionCatalogDataSourceTest {
     @Test
     fun absentDeclarationsProduceAnEmptyCatalogue() = runTest {
         prepare(names = null)
-        val source = PermissionCatalogDataSource(
+        val source = PermissionCatalogLocalDataSource(
             context = context,
             dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
         )

@@ -17,12 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.datasources.PermissionCatalogDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.repositories.PermissionsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.PermissionCatalogLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 
 internal class DefaultPermissionsRepository(
-    private val source: PermissionCatalogDataSource,
+    private val source: PermissionCatalogLocalDataSource,
 ) : PermissionsRepository {
     override suspend fun getPermissions(): List<Permission> = source.readPermissions()
 }

@@ -22,7 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import android.Manifest
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.mappers.toPermissionSettingsConfig
 
 @Preview(showBackground = true)

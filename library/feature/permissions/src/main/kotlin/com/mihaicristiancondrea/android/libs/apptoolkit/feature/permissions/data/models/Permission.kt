@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models
 
 /**
  * A permission in the host's installed manifest. Android may have no metadata for its name.

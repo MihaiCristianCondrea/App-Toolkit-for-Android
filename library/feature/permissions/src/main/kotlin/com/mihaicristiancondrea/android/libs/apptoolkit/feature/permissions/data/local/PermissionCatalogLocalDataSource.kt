@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.datasources
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local
 
 import android.content.Context
 import android.content.pm.PackageInfo
@@ -24,10 +24,10 @@ import android.content.pm.PermissionInfo
 import androidx.core.content.pm.PermissionInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import kotlinx.coroutines.withContext
 
-internal class PermissionCatalogDataSource(
+internal class PermissionCatalogLocalDataSource(
     context: Context,
     private val dispatchers: DispatcherProvider,
 ) {

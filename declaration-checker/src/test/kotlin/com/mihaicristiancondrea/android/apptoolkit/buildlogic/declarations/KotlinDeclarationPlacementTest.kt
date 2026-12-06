@@ -181,7 +181,7 @@ class KotlinDeclarationPlacementTest {
         assertTrue(violations[1].contains(":3 move `DefaultDemoDataSource`"))
         assertTrue(check(path, source.replace(".ui.search", ".data.local")).isEmpty())
         assertTrue(check(path, source.replace(".ui.search", ".data.remote")).isEmpty())
-        assertTrue(check(path, source.replace(".ui.search", ".core.common.data.local.datasources")).isEmpty())
+        assertTrue(check(path, source.replace(".ui.search", ".data.local.sensors")).isEmpty())
         assertEquals(2, check(path, source.replace(".ui.search", ".data.repositories")).size)
     }
 

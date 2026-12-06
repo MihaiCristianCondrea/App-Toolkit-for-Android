@@ -15,9 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.repositories
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.domain.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 
 /** Lists permissions declared by the installed host application. */
 interface PermissionsRepository {

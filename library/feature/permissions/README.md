@@ -7,9 +7,10 @@ merged from libraries.
 
 ## Owns
 
-- `PermissionCatalogDataSource` reads the host package and resolves permission metadata through
-  `PackageManager` on `DispatcherProvider.io`.
-- `PermissionsRepository` exposes the catalogue, including entries whose metadata Android
+- `PermissionCatalogLocalDataSource`, in `data/local`, reads the host package and resolves
+  permission metadata through `PackageManager` on `DispatcherProvider.io`.
+- `PermissionsRepository` and `DefaultPermissionsRepository`, in `data/repositories`, expose the
+  catalogue as `Permission` values from `data/models`, including entries whose metadata Android
   cannot resolve.
 - `PermissionsViewModel` loads the catalogue into `Loadable` and handles retry.
 - `PermissionsScreen` renders grouped, descriptive rows. Normal and runtime permissions have their
@@ -35,7 +36,7 @@ To render a host-built catalogue, pass a `SettingsConfig` to `PermissionsScreenC
 ```mermaid
 flowchart TD
     Manifest[Installed host manifest] --> Manager[PackageManager]
-    Manager --> Source[PermissionCatalogDataSource]
+    Manager --> Source[PermissionCatalogLocalDataSource]
     Source --> Repo[DefaultPermissionsRepository]
     Repo --> VM[PermissionsViewModel]
     VM --> Screen[PermissionsScreen]
