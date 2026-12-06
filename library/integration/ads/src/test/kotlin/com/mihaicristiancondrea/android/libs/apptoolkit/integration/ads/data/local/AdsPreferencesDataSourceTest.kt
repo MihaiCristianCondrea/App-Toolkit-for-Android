@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local
 
-import app.cash.turbine.test
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import kotlinx.coroutines.CoroutineScope
