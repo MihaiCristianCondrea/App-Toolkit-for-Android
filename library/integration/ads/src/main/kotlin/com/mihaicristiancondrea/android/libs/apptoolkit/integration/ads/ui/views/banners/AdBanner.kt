@@ -108,6 +108,7 @@ internal fun AdBannerContent(
     reporter: AdLoadReporter? = null,
     adViewFactory: (Context) -> AdView = ::AdView,
     requestBanner: (AdView, BannerAdRequest, AdLoadCallback<BannerAd>) -> Unit = AdView::loadAd,
+    destroyAdView: (AdView) -> Unit = AdView::destroy,
 ) {
     val context: Context = LocalContext.current
     val requestState: BannerAdRequestState = remember(requestBanner) {
@@ -124,7 +125,7 @@ internal fun AdBannerContent(
         if (!showAds || adsConfig.bannerAdUnitId.isBlank() || !isSdkInitialized) {
             null
         } else {
-            runCatching { ManagedBannerAdView(adView = adViewFactory(context)) }
+            runCatching { ManagedBannerAdView(adView = adViewFactory(context), destroy = destroyAdView) }
                 .onFailure { throwable ->
                     if (reporter != null) {
                         reporter.onAdRequestNotStarted(
@@ -209,12 +210,13 @@ internal fun AdBannerContent(
 
 private class ManagedBannerAdView(
     val adView: AdView,
+    private val destroy: (AdView) -> Unit,
 ) {
     private val destroyed = AtomicBoolean(false)
 
     fun destroyOnce() {
         if (!destroyed.compareAndSet(false, true)) return
-        runCatching { adView.destroy() }
+        runCatching { destroy(adView) }
             .onFailure { throwable ->
                 Log.w(AdsUiLogTags.AD_BANNER, "Could not destroy an AdView.", throwable)
             }

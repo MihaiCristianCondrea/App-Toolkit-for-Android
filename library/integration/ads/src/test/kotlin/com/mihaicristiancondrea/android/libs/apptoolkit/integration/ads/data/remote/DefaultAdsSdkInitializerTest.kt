@@ -26,8 +26,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemet
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.mockkObject
 import io.mockk.mockkStatic
 import io.mockk.slot
+import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -252,7 +254,7 @@ class DefaultAdsSdkInitializerTest {
 
     @Test
     fun `readiness stays false until MobileAds initialization listener completes`() = runTest {
-        mockkStatic(MobileAds::class)
+        mockkObject(MobileAds)
         try {
             val listenerSlot = slot<OnAdapterInitializationCompleteListener>()
             every {
@@ -281,7 +283,7 @@ class DefaultAdsSdkInitializerTest {
             assertTrue(initializer.isReady.value)
             assertTrue(AdsSdkState.isReady.value)
         } finally {
-            unmockkStatic(MobileAds::class)
+            unmockkObject(MobileAds)
         }
     }
 

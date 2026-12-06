@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.banners
 
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -30,13 +31,12 @@ import com.google.android.libraries.ads.mobile.sdk.banner.AdView
 import com.google.android.libraries.ads.mobile.sdk.banner.BannerAd
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
-import io.mockk.every
 import io.mockk.mockk
-import io.mockk.spyk
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
@@ -61,11 +61,8 @@ class AdBannerLifecycleTest {
                     adsConfig = AdsConfig(bannerAdUnitId = "banner-unit-1"),
                     showAds = showAds,
                     isSdkInitialized = true,
-                    adViewFactory = { context ->
-                        spyk(AdView(context)).also { view ->
-                            every { view.destroy() } answers { destroyCalls++ }
-                        }
-                    },
+                    adViewFactory = ::AdView,
+                    destroyAdView = { destroyCalls++ },
                     requestBanner = { _, _, callback -> callbacks += callback },
                 )
             }
@@ -75,6 +72,8 @@ class AdBannerLifecycleTest {
         compose.runOnIdle {
             callbacks.single().onAdLoaded(mockk(relaxed = true))
         }
+        // The load callback posts to the main looper, which the paused clock does not drain.
+        shadowOf(Looper.getMainLooper()).idle()
         compose.mainClock.advanceTimeBy(1_000L)
         compose.onNodeWithTag("ad-banner").assertExists()
         assertEquals(0, destroyCalls)
@@ -109,11 +108,8 @@ class AdBannerLifecycleTest {
                 adsConfig = AdsConfig(bannerAdUnitId = "banner-unit-1"),
                 showAds = showAds,
                 isSdkInitialized = true,
-                adViewFactory = { context ->
-                    spyk(AdView(context)).also { view ->
-                        every { view.destroy() } answers { destroyCalls++ }
-                    }
-                },
+                adViewFactory = ::AdView,
+                destroyAdView = { destroyCalls++ },
                 requestBanner = { _, _, _ -> },
             )
         }
