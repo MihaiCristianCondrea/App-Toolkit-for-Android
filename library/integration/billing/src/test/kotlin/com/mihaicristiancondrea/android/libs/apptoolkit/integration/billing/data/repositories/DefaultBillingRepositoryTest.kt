@@ -18,127 +18,171 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories
 
 import android.app.Activity
-import android.content.Context
-import android.text.TextUtils
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
-import com.android.billingclient.api.AcknowledgePurchaseResponseListener
 import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.ConsumeResponseListener
 import com.android.billingclient.api.ProductDetails
-import com.android.billingclient.api.ProductDetailsResponseListener
 import com.android.billingclient.api.Purchase
-import com.android.billingclient.api.PurchasesResponseListener
-import com.android.billingclient.api.PurchasesUpdatedListener
-import com.android.billingclient.api.QueryProductDetailsResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.BillingCallResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.BillingRetryStrategy
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.BillingRemoteDataSource
 import io.mockk.every
-import io.mockk.justRun
 import io.mockk.mockk
-import io.mockk.mockkStatic
-import io.mockk.slot
-import io.mockk.unmockkStatic
-import io.mockk.verify
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.Runnable
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
-import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.coroutines.CoroutineContext
 import kotlin.test.assertIs
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultBillingRepositoryTest {
 
-    /**
-     * Play Billing's real `BillingFlowParams` builders call `TextUtils.isEmpty`, which the JVM's
-     * android.jar stub throws from.
-     */
-    @BeforeEach
-    fun stubTextUtils() {
-        mockkStatic(TextUtils::class)
-        every { TextUtils.isEmpty(any()) } answers { firstArg<CharSequence?>().isNullOrEmpty() }
-    }
-
-    @AfterEach
-    fun unstubTextUtils() {
-        unmockkStatic(TextUtils::class)
-    }
-
-
     @Test
-    fun `queryProductDetails with an empty list emits an empty map without querying Play`() = runTest {
-        val harness = createHarness()
-        try {
-            harness.repository.queryProductDetails(productIds = emptyList())
+    fun `queryProductDetails with empty or blank IDs emits an empty map without querying remote`() =
+        runTest {
+            val harness = createHarness()
+            try {
+                harness.repository.queryProductDetails(productIds = listOf("", "   "))
 
-            assertEquals(emptyMap<String, ProductDetails>(), harness.repository.productDetails.first())
-            verify(exactly = 0) { harness.client.queryProductDetailsAsync(any(), any()) }
-        } finally {
-            harness.repository.close()
-        }
-    }
-
-    @Test
-    fun `queryProductDetails publishes products keyed by id after a transient retry`() = runTest {
-        val harness = createHarness()
-        val product: ProductDetails = mockk(relaxed = true) {
-            every { productId } returns "donation_low"
-        }
-        val queryResult: QueryProductDetailsResult = mockk {
-            every { productDetailsList } returns listOf(product)
-        }
-        var attempts = 0
-        every { harness.client.queryProductDetailsAsync(any(), any()) } answers {
-            val listener = secondArg<ProductDetailsResponseListener>()
-            if (attempts++ == 0) {
-                listener.onProductDetailsResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE),
-                    mockk(relaxed = true),
-                )
-            } else {
-                listener.onProductDetailsResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                    queryResult,
-                )
+                assertEquals(emptyMap<String, ProductDetails>(), harness.repository.productDetails.first())
+                assertTrue(harness.remote.productQueries.isEmpty())
+            } finally {
+                harness.repository.close()
             }
         }
+
+    @Test
+    fun `queryProductDetails resolves all INAPP IDs without issuing a SUBS query`() = runTest {
+        val harness = createHarness()
+        val product: ProductDetails = mockInAppProduct(productId = "donation_low")
+        harness.remote.onQueryProductDetails = { productIds, productType ->
+            assertEquals(BillingClient.ProductType.INAPP, productType)
+            assertEquals(listOf("donation_low"), productIds)
+            BillingCallResult(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                data = listOf(product),
+            )
+        }
         try {
-            harness.repository.queryProductDetails(productIds = listOf("donation_low"))
+            harness.repository.queryProductDetails(productIds = listOf("donation_low", "donation_low"))
 
             assertEquals(mapOf("donation_low" to product), harness.repository.productDetails.first())
-            assertEquals(2, attempts)
+            assertEquals(1, harness.remote.productQueries.size)
+            assertEquals(BillingClient.ProductType.INAPP, harness.remote.productQueries.single().second)
         } finally {
             harness.repository.close()
         }
     }
 
     @Test
-    fun `queryProductDetails emits failure without retrying non retryable codes`() = runTest {
+    fun `queryProductDetails queries SUBS only for IDs not resolved by INAPP and merges both`() =
+        runTest {
+            val harness = createHarness()
+            val inAppProduct: ProductDetails = mockInAppProduct(productId = "donation_low")
+            val subProduct: ProductDetails = mockSubProduct(productId = "sub_monthly")
+            harness.remote.onQueryProductDetails = { productIds, productType ->
+                when (productType) {
+                    BillingClient.ProductType.INAPP -> BillingCallResult(
+                        billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                        data = listOf(inAppProduct),
+                    )
+
+                    BillingClient.ProductType.SUBS -> {
+                        assertEquals(listOf("sub_monthly"), productIds)
+                        BillingCallResult(
+                            billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                            data = listOf(subProduct),
+                        )
+                    }
+
+                    else -> error("Unexpected product type $productType")
+                }
+            }
+            try {
+                harness.repository.queryProductDetails(
+                    productIds = listOf("donation_low", "sub_monthly"),
+                )
+
+                assertEquals(
+                    mapOf("donation_low" to inAppProduct, "sub_monthly" to subProduct),
+                    harness.repository.productDetails.first(),
+                )
+                assertEquals(
+                    listOf(
+                        listOf("donation_low", "sub_monthly") to BillingClient.ProductType.INAPP,
+                        listOf("sub_monthly") to BillingClient.ProductType.SUBS,
+                    ),
+                    harness.remote.productQueries,
+                )
+            } finally {
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `queryProductDetails ignores FEATURE_NOT_SUPPORTED on SUBS fallback and publishes INAPP products`() =
+        runTest {
+            val harness = createHarness()
+            val inAppProduct: ProductDetails = mockInAppProduct(productId = "donation_low")
+            harness.remote.onQueryProductDetails = { _, productType ->
+                when (productType) {
+                    BillingClient.ProductType.INAPP -> BillingCallResult(
+                        billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                        data = listOf(inAppProduct),
+                    )
+
+                    else -> BillingCallResult(
+                        billingResult = billingResult(code = BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED),
+                        data = emptyList(),
+                    )
+                }
+            }
+            val results = mutableListOf<PurchaseResult>()
+            val collector = launch { harness.repository.purchaseResult.collect(results::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.queryProductDetails(productIds = listOf("donation_low", "sub_monthly"))
+                advanceUntilIdle()
+
+                assertEquals(mapOf("donation_low" to inAppProduct), harness.repository.productDetails.first())
+                assertTrue(results.isEmpty())
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `queryProductDetails emits failure when INAPP query fails`() = runTest {
         val harness = createHarness()
-        var attempts = 0
-        every { harness.client.queryProductDetailsAsync(any(), any()) } answers {
-            attempts++
-            secondArg<ProductDetailsResponseListener>().onProductDetailsResponse(
-                billingResult(
+        harness.remote.onQueryProductDetails = { _, _ ->
+            BillingCallResult(
+                billingResult = billingResult(
                     code = BillingClient.BillingResponseCode.BILLING_UNAVAILABLE,
                     debugMessage = "Play Store disabled",
                 ),
-                mockk(relaxed = true),
+                data = emptyList(),
             )
         }
         val results = mutableListOf<PurchaseResult>()
@@ -148,7 +192,7 @@ class DefaultBillingRepositoryTest {
             harness.repository.queryProductDetails(productIds = listOf("donation_low"))
             advanceUntilIdle()
 
-            assertEquals(1, attempts)
+            assertEquals(1, harness.remote.productQueries.size)
             val failure = assertIs<PurchaseResult.Failed>(results.single())
             assertEquals(PurchaseResult.Failed.Reason.BILLING_UNAVAILABLE, failure.reason)
             assertEquals("Play Store disabled", failure.debugMessage)
@@ -165,38 +209,75 @@ class DefaultBillingRepositoryTest {
             token = "token-inapp-1",
             products = listOf("donation_low"),
         )
-        // Never launched in this process, so its type comes from the typed purchase queries. The
-        // one-time query runs first; the token is then already settling when the subscription
-        // query reports it, so it is consumed, never acknowledged.
-        every { harness.client.queryPurchasesAsync(any(), any()) } answers {
-            secondArg<PurchasesResponseListener>().onQueryPurchasesResponse(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                listOf(purchase),
-            )
-        }
-        every { harness.client.consumeAsync(any(), any()) } answers {
-            secondArg<ConsumeResponseListener>().onConsumeResponse(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                "token-inapp-1",
+        harness.remote.onQueryPurchases = { _ ->
+            BillingCallResult(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                data = listOf(purchase),
             )
         }
         val results = mutableListOf<PurchaseResult>()
         val collector = launch { harness.repository.purchaseResult.collect(results::add) }
         advanceUntilIdle()
         try {
-            harness.listener.onPurchasesUpdated(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                mutableListOf(purchase),
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                purchases = listOf(purchase),
             )
-            harness.listener.onPurchasesUpdated(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                mutableListOf(purchase),
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                purchases = listOf(purchase),
             )
             advanceUntilIdle()
 
-            verify(exactly = 1) { harness.client.consumeAsync(any(), any()) }
-            verify(exactly = 0) { harness.client.acknowledgePurchase(any(), any()) }
+            assertEquals(listOf("token-inapp-1"), harness.remote.consumedTokens)
+            assertTrue(harness.remote.acknowledgedTokens.isEmpty())
             assertEquals(listOf(PurchaseResult.Success), results)
+        } finally {
+            collector.cancel()
+            harness.repository.close()
+        }
+    }
+
+    @Test
+    fun `failed settlement releases purchase token so a later pass can retry`() = runTest {
+        val harness = createHarness()
+        val purchase: Purchase = mockPurchase(
+            token = "token-retry-1",
+            products = listOf("donation_low"),
+        )
+        var attempts = 0
+        harness.remote.onConsumePurchase = {
+            attempts++
+            if (attempts == 1) {
+                BillingCallResult(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.NETWORK_ERROR),
+                    data = Unit,
+                )
+            } else {
+                BillingCallResult(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    data = Unit,
+                )
+            }
+        }
+        harness.remote.onQueryPurchases = { productType ->
+            BillingCallResult(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                data = if (productType == BillingClient.ProductType.INAPP) listOf(purchase) else emptyList(),
+            )
+        }
+        val results = mutableListOf<PurchaseResult>()
+        val collector = launch { harness.repository.purchaseResult.collect(results::add) }
+        advanceUntilIdle()
+        try {
+            harness.repository.processPastPurchases()
+            advanceUntilIdle()
+            harness.repository.processPastPurchases()
+            advanceUntilIdle()
+
+            assertEquals(2, attempts)
+            assertIs<PurchaseResult.Failed>(results[0])
+            assertEquals(PurchaseResult.Success, results[1])
         } finally {
             collector.cancel()
             harness.repository.close()
@@ -208,13 +289,6 @@ class DefaultBillingRepositoryTest {
         runTest {
             val harness = createHarness(isReady = true)
             val subDetails: ProductDetails = mockSubProduct()
-            every { harness.client.launchBillingFlow(any(), any()) } returns
-                billingResult(code = BillingClient.BillingResponseCode.OK)
-            every { harness.client.acknowledgePurchase(any(), any()) } answers {
-                secondArg<AcknowledgePurchaseResponseListener>().onAcknowledgePurchaseResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                )
-            }
             val results = mutableListOf<PurchaseResult>()
             val collector = launch { harness.repository.purchaseResult.collect(results::add) }
             advanceUntilIdle()
@@ -223,18 +297,20 @@ class DefaultBillingRepositoryTest {
                     activity = validActivity(),
                     details = subDetails,
                 )
+                advanceUntilIdle()
+
                 val purchase: Purchase = mockPurchase(
                     token = "token-sub-1",
                     products = listOf("sub_monthly"),
                 )
-                harness.listener.onPurchasesUpdated(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                    mutableListOf(purchase),
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    purchases = listOf(purchase),
                 )
                 advanceUntilIdle()
 
-                verify(exactly = 1) { harness.client.acknowledgePurchase(any(), any()) }
-                verify(exactly = 0) { harness.client.consumeAsync(any(), any()) }
+                assertEquals(listOf("token-sub-1"), harness.remote.acknowledgedTokens)
+                assertTrue(harness.remote.consumedTokens.isEmpty())
                 assertEquals(listOf(PurchaseResult.Success), results)
             } finally {
                 collector.cancel()
@@ -243,7 +319,7 @@ class DefaultBillingRepositoryTest {
         }
 
     @Test
-    fun `launchInAppDonationFlow rejects an invalid activity without calling Play`() = runTest {
+    fun `launchInAppDonationFlow rejects an invalid activity without calling remote`() = runTest {
         val harness = createHarness(isReady = true)
         val finishingActivity: Activity = validActivity(isFinishing = true)
         val details: ProductDetails = mockInAppProduct()
@@ -254,7 +330,7 @@ class DefaultBillingRepositoryTest {
             harness.repository.launchInAppDonationFlow(activity = finishingActivity, details = details)
             advanceUntilIdle()
 
-            verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
+            assertTrue(harness.remote.launchedFlows.isEmpty())
             assertIs<PurchaseResult.Failed>(results.single())
             assertTrue(
                 harness.diagnostics.breadcrumbs.any { (message, _) ->
@@ -279,12 +355,12 @@ class DefaultBillingRepositoryTest {
                 every { oneTimePurchaseOfferDetails } returns null
                 every { oneTimePurchaseOfferDetailsList } returns listOf(offer)
             }
-            every { harness.client.launchBillingFlow(any(), any()) } returns
-                billingResult(code = BillingClient.BillingResponseCode.OK)
             try {
                 harness.repository.launchInAppDonationFlow(activity = validActivity(), details = details)
+                advanceUntilIdle()
 
-                verify(exactly = 1) { harness.client.launchBillingFlow(any(), any()) }
+                assertEquals(1, harness.remote.launchedFlows.size)
+                assertEquals("one-time-list-token", harness.remote.launchedFlows.single().offerToken)
                 val launchCrumb = harness.diagnostics.breadcrumbs.single { (message, _) ->
                     message == "Billing flow launch"
                 }
@@ -296,7 +372,7 @@ class DefaultBillingRepositoryTest {
         }
 
     @Test
-    fun `launchSubscriptionFlow rejects a missing offer token before calling Play`() = runTest {
+    fun `launchSubscriptionFlow rejects a missing offer token before calling remote`() = runTest {
         val harness = createHarness(isReady = true)
         val details: ProductDetails = mockk(relaxed = true) {
             every { productId } returns "sub_no_offer"
@@ -309,7 +385,7 @@ class DefaultBillingRepositoryTest {
             harness.repository.launchSubscriptionFlow(activity = validActivity(), details = details)
             advanceUntilIdle()
 
-            verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
+            assertTrue(harness.remote.launchedFlows.isEmpty())
             assertIs<PurchaseResult.Failed>(results.single())
         } finally {
             collector.cancel()
@@ -327,8 +403,8 @@ class DefaultBillingRepositoryTest {
                 every { isDestroyed } returns false
                 every { isChangingConfigurations } returns false
             }
-            val stateListenerSlot = slot<BillingClientStateListener>()
-            every { harness.client.startConnection(capture(stateListenerSlot)) } returns Unit
+            val reconnectGate = CompletableDeferred<BillingResult>()
+            harness.remote.onEnsureConnected = { reconnectGate.await() }
             val results = mutableListOf<PurchaseResult>()
             val collector = launch { harness.repository.purchaseResult.collect(results::add) }
             advanceUntilIdle()
@@ -337,14 +413,14 @@ class DefaultBillingRepositoryTest {
                     activity = activity,
                     details = mockInAppProduct(),
                 )
-                isFinishingFlag = true
-                every { harness.client.isReady } returns true
-                stateListenerSlot.captured.onBillingSetupFinished(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                )
                 advanceUntilIdle()
 
-                verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
+                isFinishingFlag = true
+                harness.remote.ready = true
+                reconnectGate.complete(billingResult(code = BillingClient.BillingResponseCode.OK))
+                advanceUntilIdle()
+
+                assertTrue(harness.remote.launchedFlows.isEmpty())
                 assertIs<PurchaseResult.Failed>(results.single())
             } finally {
                 collector.cancel()
@@ -369,8 +445,8 @@ class DefaultBillingRepositoryTest {
                 every { isChangingConfigurations } returns false
                 every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
             }
-            val stateListenerSlot = slot<BillingClientStateListener>()
-            every { harness.client.startConnection(capture(stateListenerSlot)) } returns Unit
+            val reconnectGate = CompletableDeferred<BillingResult>()
+            harness.remote.onEnsureConnected = { reconnectGate.await() }
             val results = mutableListOf<PurchaseResult>()
             val collector = launch { harness.repository.purchaseResult.collect(results::add) }
             advanceUntilIdle()
@@ -379,14 +455,14 @@ class DefaultBillingRepositoryTest {
                     activity = activity,
                     details = mockInAppProduct(),
                 )
-                currentState = Lifecycle.State.STARTED
-                every { harness.client.isReady } returns true
-                stateListenerSlot.captured.onBillingSetupFinished(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                )
                 advanceUntilIdle()
 
-                verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
+                currentState = Lifecycle.State.STARTED
+                harness.remote.ready = true
+                reconnectGate.complete(billingResult(code = BillingClient.BillingResponseCode.OK))
+                advanceUntilIdle()
+
+                assertTrue(harness.remote.launchedFlows.isEmpty())
                 val failure = assertIs<PurchaseResult.Failed>(results.single())
                 assertEquals(PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE, failure.reason)
                 assertTrue(
@@ -401,25 +477,116 @@ class DefaultBillingRepositoryTest {
         }
 
     @Test
+    fun `launchInAppDonationFlow runs billing launch on dispatchers main`() = runTest {
+        val harness = createHarness(isReady = true)
+        var launchedOnMain = false
+        harness.remote.onLaunchBillingFlow = { _, _, _ ->
+            launchedOnMain = harness.mainDispatcher.isExecuting
+            billingResult(code = BillingClient.BillingResponseCode.OK)
+        }
+        try {
+            harness.repository.launchInAppDonationFlow(
+                activity = validActivity(),
+                details = mockInAppProduct(),
+            )
+            advanceUntilIdle()
+
+            assertTrue(launchedOnMain)
+            assertEquals(1, harness.remote.launchedFlows.size)
+        } finally {
+            harness.repository.close()
+        }
+    }
+
+    @Test
+    fun `concurrent purchase launch for another product does not overwrite active attribution`() =
+        runTest {
+            val harness = createHarness(isReady = false)
+            val reconnectGate = CompletableDeferred<BillingResult>()
+            harness.remote.onEnsureConnected = { reconnectGate.await() }
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                val firstProduct = mockInAppProduct(productId = "donation_low")
+                val secondProduct = mockInAppProduct(productId = "donation_high")
+                val activity = validActivity()
+
+                harness.repository.launchInAppDonationFlow(activity = activity, details = firstProduct)
+                harness.repository.launchInAppDonationFlow(activity = activity, details = secondProduct)
+                advanceUntilIdle()
+
+                assertEquals(
+                    listOf(
+                        PurchaseEvent(
+                            result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                            productIds = listOf("donation_high"),
+                        ),
+                    ),
+                    events,
+                )
+
+                harness.remote.ready = true
+                reconnectGate.complete(billingResult(code = BillingClient.BillingResponseCode.OK))
+                advanceUntilIdle()
+
+                assertEquals(listOf("donation_low"), harness.remote.launchedFlows.map { it.productId })
+
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+
+                assertEquals(
+                    PurchaseEvent(
+                        result = PurchaseResult.UserCancelled,
+                        productIds = listOf("donation_low"),
+                    ),
+                    events.last(),
+                )
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `duplicate concurrent launch for the same active product is ignored quietly`() = runTest {
+        val harness = createHarness(isReady = true)
+        val events = mutableListOf<PurchaseEvent>()
+        val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+        advanceUntilIdle()
+        try {
+            val product = mockInAppProduct(productId = "donation_low")
+            val activity = validActivity()
+
+            harness.repository.launchInAppDonationFlow(activity = activity, details = product)
+            harness.repository.launchInAppDonationFlow(activity = activity, details = product)
+            advanceUntilIdle()
+
+            assertEquals(1, harness.remote.launchedFlows.size)
+            assertTrue(events.isEmpty())
+        } finally {
+            collector.cancel()
+            harness.repository.close()
+        }
+    }
+
+    @Test
     fun `retryable purchase update error emits failure when no unsettled purchase is found`() =
         runTest {
             val harness = createHarness()
-            every { harness.client.queryPurchasesAsync(any(), any()) } answers {
-                secondArg<PurchasesResponseListener>().onQueryPurchasesResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                    emptyList(),
-                )
-            }
             val results = mutableListOf<PurchaseResult>()
             val collector = launch { harness.repository.purchaseResult.collect(results::add) }
             advanceUntilIdle()
             try {
-                harness.listener.onPurchasesUpdated(
-                    billingResult(
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(
                         code = BillingClient.BillingResponseCode.NETWORK_ERROR,
                         debugMessage = "Offline",
                     ),
-                    null,
+                    purchases = null,
                 )
                 advanceUntilIdle()
 
@@ -435,18 +602,16 @@ class DefaultBillingRepositoryTest {
     @Test
     fun `processPastPurchases ignores FEATURE_NOT_SUPPORTED for subscriptions`() = runTest {
         val harness = createHarness()
-        var call = 0
-        every { harness.client.queryPurchasesAsync(any(), any()) } answers {
-            val listener = secondArg<PurchasesResponseListener>()
-            if (call++ == 0) {
-                listener.onQueryPurchasesResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.OK),
-                    emptyList(),
+        harness.remote.onQueryPurchases = { productType ->
+            if (productType == BillingClient.ProductType.INAPP) {
+                BillingCallResult(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    data = emptyList(),
                 )
             } else {
-                listener.onQueryPurchasesResponse(
-                    billingResult(code = BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED),
-                    emptyList(),
+                BillingCallResult(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED),
+                    data = emptyList(),
                 )
             }
         }
@@ -471,16 +636,10 @@ class DefaultBillingRepositoryTest {
             token = "token-inapp-1",
             products = listOf("donation_low"),
         )
-        every { harness.client.queryPurchasesAsync(any(), any()) } answers {
-            secondArg<PurchasesResponseListener>().onQueryPurchasesResponse(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                listOf(purchase),
-            )
-        }
-        every { harness.client.consumeAsync(any(), any()) } answers {
-            secondArg<ConsumeResponseListener>().onConsumeResponse(
-                billingResult(code = BillingClient.BillingResponseCode.OK),
-                "token-inapp-1",
+        harness.remote.onQueryPurchases = { _ ->
+            BillingCallResult(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                data = listOf(purchase),
             )
         }
         val results = mutableListOf<PurchaseResult>()
@@ -488,8 +647,12 @@ class DefaultBillingRepositoryTest {
         advanceUntilIdle()
         try {
             harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct())
+            advanceUntilIdle()
 
-            harness.listener.onPurchasesUpdated(billingResult(BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED), null)
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED),
+                purchases = null,
+            )
             advanceUntilIdle()
             assertEquals(listOf(PurchaseResult.Success), results)
         } finally {
@@ -501,16 +664,21 @@ class DefaultBillingRepositoryTest {
     @Test
     fun `a cancel is attributed to the launched product only once`() = runTest {
         val harness = createHarness(isReady = true)
-        every { harness.client.launchBillingFlow(any(), any()) } returns
-            billingResult(code = BillingClient.BillingResponseCode.OK)
         val events = mutableListOf<PurchaseEvent>()
         val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
         advanceUntilIdle()
         try {
             harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct())
+            advanceUntilIdle()
 
-            harness.listener.onPurchasesUpdated(billingResult(BillingClient.BillingResponseCode.USER_CANCELED), null)
-            harness.listener.onPurchasesUpdated(billingResult(BillingClient.BillingResponseCode.USER_CANCELED), null)
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                purchases = null,
+            )
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                purchases = null,
+            )
             advanceUntilIdle()
 
             assertEquals(
@@ -527,47 +695,58 @@ class DefaultBillingRepositoryTest {
     }
 
     @Test
-    fun `close ends BillingClient connection`() = runTest {
-        val harness = createHarness()
+    fun `close is idempotent, closes remote data source once, and rejects subsequent launches`() =
+        runTest {
+            val harness = createHarness(isReady = true)
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.close()
+                harness.repository.close()
 
-        harness.repository.close()
+                assertEquals(1, harness.remote.closeCount)
 
-        verify(exactly = 1) { harness.client.endConnection() }
-    }
+                harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct())
+                advanceUntilIdle()
+
+                assertTrue(harness.remote.launchedFlows.isEmpty())
+                assertEquals(
+                    listOf(
+                        PurchaseEvent(
+                            result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                            productIds = listOf("donation_low"),
+                        ),
+                    ),
+                    events,
+                )
+            } finally {
+                collector.cancel()
+            }
+        }
 
     private fun TestScope.createHarness(isReady: Boolean = true): Harness {
-        val dispatcher = StandardTestDispatcher(scheduler = testScheduler)
+        val baseDispatcher = StandardTestDispatcher(scheduler = testScheduler)
+        val mainDispatcher = TrackingDispatcher(delegate = baseDispatcher)
         val dispatchers = object : DispatcherProvider {
-            override val io: CoroutineDispatcher = dispatcher
-            override val default: CoroutineDispatcher = dispatcher
-            override val main: CoroutineDispatcher = dispatcher
-            override val unconfined: CoroutineDispatcher = dispatcher
+            override val io: CoroutineDispatcher = baseDispatcher
+            override val default: CoroutineDispatcher = baseDispatcher
+            override val main: CoroutineDispatcher = mainDispatcher
+            override val unconfined: CoroutineDispatcher = baseDispatcher
         }
         val diagnostics = RecordingDiagnosticsReporter()
-        val client: BillingClient = mockk(relaxed = true) {
-            every { this@mockk.isReady } returns isReady
-            justRun { startConnection(any()) }
-            justRun { endConnection() }
-        }
-        val context: Context = mockk(relaxed = true) {
-            every { applicationContext } returns this
-        }
-        lateinit var capturedListener: PurchasesUpdatedListener
+        val remote = FakeBillingRemoteDataSource(ready = isReady)
         val repository = DefaultBillingRepository(
-            context = context,
+            remoteDataSource = remote,
             dispatchers = dispatchers,
             diagnostics = diagnostics,
-            externalScope = CoroutineScope(context = SupervisorJob() + dispatcher),
-            billingClientFactory = { _, listener ->
-                capturedListener = listener
-                client
-            },
+            externalScope = CoroutineScope(context = SupervisorJob() + baseDispatcher),
         )
         return Harness(
             repository = repository,
-            client = client,
-            listener = capturedListener,
+            remote = remote,
             diagnostics = diagnostics,
+            mainDispatcher = mainDispatcher,
         )
     }
 
@@ -581,18 +760,19 @@ class DefaultBillingRepositoryTest {
         every { this@mockk.isChangingConfigurations } returns isChangingConfigurations
     }
 
-    private fun mockInAppProduct(): ProductDetails = mockk(relaxed = true) {
-        every { productId } returns "donation_low"
-        every { oneTimePurchaseOfferDetails } returns null
-        every { oneTimePurchaseOfferDetailsList } returns emptyList()
-    }
+    private fun mockInAppProduct(productId: String = "donation_low"): ProductDetails =
+        mockk(relaxed = true) {
+            every { this@mockk.productId } returns productId
+            every { oneTimePurchaseOfferDetails } returns null
+            every { oneTimePurchaseOfferDetailsList } returns emptyList()
+        }
 
-    private fun mockSubProduct(): ProductDetails {
+    private fun mockSubProduct(productId: String = "sub_monthly"): ProductDetails {
         val offer: ProductDetails.SubscriptionOfferDetails = mockk(relaxed = true) {
             every { offerToken } returns "sub-offer-token"
         }
         return mockk(relaxed = true) {
-            every { productId } returns "sub_monthly"
+            every { this@mockk.productId } returns productId
             every { subscriptionOfferDetails } returns listOf(offer)
         }
     }
@@ -617,10 +797,171 @@ class DefaultBillingRepositoryTest {
 
     private class Harness(
         val repository: DefaultBillingRepository,
-        val client: BillingClient,
-        val listener: PurchasesUpdatedListener,
+        val remote: FakeBillingRemoteDataSource,
         val diagnostics: RecordingDiagnosticsReporter,
+        val mainDispatcher: TrackingDispatcher,
     )
+
+    private data class LaunchedFlow(
+        val productId: String,
+        val offerToken: String?,
+    )
+
+    private class FakeBillingRemoteDataSource(
+        var ready: Boolean = true,
+    ) : BillingRemoteDataSource {
+
+        private val _purchaseUpdates = MutableSharedFlow<BillingRemoteDataSource.PurchasesUpdate>(
+            extraBufferCapacity = 32,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        )
+        override val purchaseUpdates: Flow<BillingRemoteDataSource.PurchasesUpdate> =
+            _purchaseUpdates.asSharedFlow()
+
+        private val _connectionEvents = MutableSharedFlow<BillingRemoteDataSource.ConnectionEvent>(
+            extraBufferCapacity = 32,
+            onBufferOverflow = BufferOverflow.DROP_OLDEST,
+        )
+        override val connectionEvents: Flow<BillingRemoteDataSource.ConnectionEvent> =
+            _connectionEvents.asSharedFlow()
+
+        val productQueries: MutableList<Pair<List<String>, String>> = mutableListOf()
+        val consumedTokens: MutableList<String> = mutableListOf()
+        val acknowledgedTokens: MutableList<String> = mutableListOf()
+        val launchedFlows: MutableList<LaunchedFlow> = mutableListOf()
+        var startConnectionCount: Int = 0
+        var closeCount: Int = 0
+
+        var onEnsureConnected: suspend () -> BillingResult = {
+            ready = true
+            BillingResult.newBuilder().setResponseCode(BillingClient.BillingResponseCode.OK).build()
+        }
+        var onQueryProductDetails: suspend (List<String>, String) -> BillingCallResult<List<ProductDetails>> =
+            { _, _ ->
+                BillingCallResult(
+                    billingResult = BillingResult.newBuilder()
+                        .setResponseCode(BillingClient.BillingResponseCode.OK)
+                        .build(),
+                    data = emptyList(),
+                )
+            }
+        var onQueryPurchases: suspend (String) -> BillingCallResult<List<Purchase>> = { _ ->
+            BillingCallResult(
+                billingResult = BillingResult.newBuilder()
+                    .setResponseCode(BillingClient.BillingResponseCode.OK)
+                    .build(),
+                data = emptyList(),
+            )
+        }
+        var onConsumePurchase: suspend (String) -> BillingCallResult<Unit> = {
+            BillingCallResult(
+                billingResult = BillingResult.newBuilder()
+                    .setResponseCode(BillingClient.BillingResponseCode.OK)
+                    .build(),
+                data = Unit,
+            )
+        }
+        var onAcknowledgePurchase: suspend (String) -> BillingCallResult<Unit> = {
+            BillingCallResult(
+                billingResult = BillingResult.newBuilder()
+                    .setResponseCode(BillingClient.BillingResponseCode.OK)
+                    .build(),
+                data = Unit,
+            )
+        }
+        var onLaunchBillingFlow: suspend (Activity, ProductDetails, String?) -> BillingResult =
+            { _, _, _ ->
+                BillingResult.newBuilder()
+                    .setResponseCode(BillingClient.BillingResponseCode.OK)
+                    .build()
+            }
+
+        override val isReady: Boolean
+            get() = ready
+
+        override fun startConnection() {
+            startConnectionCount++
+        }
+
+        override suspend fun ensureConnected(maxAttempts: Int): BillingResult = onEnsureConnected()
+
+        override suspend fun queryProductDetails(
+            productIds: List<String>,
+            productType: String,
+            retryStrategy: BillingRetryStrategy,
+        ): BillingCallResult<List<ProductDetails>> {
+            productQueries += productIds to productType
+            return onQueryProductDetails(productIds, productType)
+        }
+
+        override suspend fun queryPurchases(
+            productType: String,
+            retryStrategy: BillingRetryStrategy,
+        ): BillingCallResult<List<Purchase>> = onQueryPurchases(productType)
+
+        override suspend fun consumePurchase(
+            purchaseToken: String,
+            retryStrategy: BillingRetryStrategy,
+        ): BillingCallResult<Unit> {
+            consumedTokens += purchaseToken
+            return onConsumePurchase(purchaseToken)
+        }
+
+        override suspend fun acknowledgePurchase(
+            purchaseToken: String,
+            retryStrategy: BillingRetryStrategy,
+        ): BillingCallResult<Unit> {
+            acknowledgedTokens += purchaseToken
+            return onAcknowledgePurchase(purchaseToken)
+        }
+
+        override suspend fun launchBillingFlow(
+            activity: Activity,
+            details: ProductDetails,
+            offerToken: String?,
+        ): BillingResult {
+            launchedFlows += LaunchedFlow(productId = details.productId, offerToken = offerToken)
+            return onLaunchBillingFlow(activity, details, offerToken)
+        }
+
+        override fun close() {
+            closeCount++
+            ready = false
+        }
+
+        fun emitPurchaseUpdate(billingResult: BillingResult, purchases: List<Purchase>?) {
+            _purchaseUpdates.tryEmit(
+                value = BillingRemoteDataSource.PurchasesUpdate(
+                    billingResult = billingResult,
+                    purchases = purchases,
+                ),
+            )
+        }
+    }
+
+    private class TrackingDispatcher(
+        private val delegate: CoroutineDispatcher,
+    ) : CoroutineDispatcher() {
+        private val active = ThreadLocal.withInitial { false }
+
+        val isExecuting: Boolean
+            get() = active.get() == true
+
+        override fun dispatch(context: CoroutineContext, block: Runnable) {
+            delegate.dispatch(
+                context = context,
+                block = {
+                    val previous = active.get() == true
+                    active.set(true)
+                    try {
+                        block.run()
+                    } finally {
+                        active.set(previous)
+                    }
+                },
+            )
+        }
+    }
 
     private class RecordingDiagnosticsReporter : DiagnosticsReporter {
         val breadcrumbs: MutableList<Pair<String, Map<String, String>>> = mutableListOf()

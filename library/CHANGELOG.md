@@ -68,6 +68,17 @@
 
 ### Changed
 
+- Refined `:library:integration:billing` architecture and lifecycle ownership: separated Play
+  `BillingClient` creation, synchronized single-flight connection and reconnection, SDK operations,
+  retry execution, and single-resume callback handling into internal `BillingRemoteDataSource` and
+  `DefaultBillingRemoteDataSource` (`integration.billing.data.remote`), extracted
+  `BillingResultMappers`, `BillingCallResult`, and `BillingRetryStrategy`, and removed
+  `data/adapters/BillingCallbackAdapter.kt`. Preserved `BillingRepository`, `PurchaseResult`,
+  `PurchaseEvent`, `primaryOneTimePurchaseOffer()`, and `billingModule` host override behavior.
+  Added concurrent purchase launch protection to preserve active callback attribution, enforced
+  main-thread `launchBillingFlow` execution, extended `queryProductDetails` to fall back to `SUBS`
+  only for IDs not resolved by `INAPP`, and made teardown idempotent so `BillingClient` closes
+  once.
 - Refined `:library:integration:ads` architecture and SDK ownership: extracted Google Mobile Ads
   SDK startup, AdMob app ID validation, mutex synchronization, and `AdsSdkState` readiness
   publication from `AppOpenAdController` into `DefaultAdsSdkInitializer` implementing

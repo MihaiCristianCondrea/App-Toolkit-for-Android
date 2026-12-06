@@ -24,6 +24,8 @@ import com.android.billingclient.api.BillingResult
 import com.android.billingclient.api.PendingPurchasesParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.BillingRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.DefaultBillingRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.DefaultBillingRepository
 import io.mockk.every
@@ -49,11 +51,11 @@ import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
 /**
- * Verifies that [billingModule] owns one Billing client per Koin graph and closes it with the
- * graph.
+ * Verifies that [billingModule] owns one Billing data source and client per Koin graph and closes
+ * them with the graph.
  *
- * The module builds its repository with the default client factory, so the Play Billing builder
- * entry point is stubbed to count and fake the clients it creates.
+ * The module builds its remote data source with the default client factory, so the Play Billing
+ * builder entry point is stubbed to count and fake the clients it creates.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class BillingModuleTest {
@@ -92,9 +94,12 @@ class BillingModuleTest {
         val second = createGraph()
         try {
             val firstRepository = first.koin.get<BillingRepository>()
+            val firstDataSource = first.koin.get<BillingRemoteDataSource>()
             assertIs<DefaultBillingRepository>(firstRepository)
+            assertIs<DefaultBillingRemoteDataSource>(firstDataSource)
             assertSame(firstRepository, first.koin.get<BillingRepository>())
             assertSame(firstRepository, first.koin.get<DefaultBillingRepository>())
+            assertSame(firstDataSource, first.koin.get<BillingRemoteDataSource>())
             verify(exactly = 1) { BillingClient.newBuilder(any()) }
             assertEquals(1, clients.size)
 

@@ -17,8 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants
 
-/** Retry delays and event buffer sizing for Play Billing operations. */
+/** Retry delays, attempt limits, and event buffer sizing for Play Billing operations. */
 internal object BillingRetryConstants {
+    const val DEFAULT_MAX_ATTEMPTS: Int = 3
     const val RETRY_DELAY_SIMPLE_MS: Long = 1_000L
     const val RETRY_DELAY_EXPONENTIAL_MS: Long = 2_000L
     const val RETRY_MAX_DELAY_MS: Long = 16_000L
