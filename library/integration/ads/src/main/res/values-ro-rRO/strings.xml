@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Alege cum personalizăm reclamele pentru tine în funcție de interesele tale</string>
     <string name="error_ads_settings_storage">Eroare de stocare.</string>
     <string name="error_ads_consent_failed">Nu s-au putut încărca informațiile de consimțământ</string>
+    <string name="sponsored_ad_label_plain">Anunț sponsorizat</string>
 </resources>

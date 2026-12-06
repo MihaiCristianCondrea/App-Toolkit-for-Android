@@ -17,16 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.expandVertically
-import androidx.compose.animation.shrinkVertically
-import androidx.compose.animation.togetherWith
+import androidx.compose.animation.animateContentSize
+import androidx.compose.foundation.layout.Box
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -53,44 +51,42 @@ fun BasicAlertDialog(
     dismissEnabled: Boolean = true,
     showDismissButton: Boolean = true
 ) {
-    AlertDialog(onDismissRequest = onDismiss, icon = {
-        icon?.let { vector ->
-            Icon(
-                imageVector = vector,
-                contentDescription = null,
-                tint = iconTint ?: LocalContentColor.current
-            )
-        }
-    }, title = {
-        if (!title.isNullOrEmpty()) {
-            Text(text = title)
-        }
-    }, text = {
-        AnimatedContent(
-            targetState = content,
-            transitionSpec = {
-                expandVertically() togetherWith shrinkVertically() using SizeTransform(
-                    clip = false
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        icon = icon?.let { vector ->
+            {
+                Icon(
+                    imageVector = vector,
+                    contentDescription = null,
+                    tint = iconTint ?: LocalContentColor.current,
                 )
-            },
-            label = "DialogContentAnimation"
-        ) { targetContent ->
-            targetContent()
-        }
-    }, confirmButton = {
-        GeneralButton(
-            onClick = onConfirm,
-            enabled = confirmEnabled,
-            label = confirmButtonText ?: stringResource(id = android.R.string.ok),
-        )
-    }, dismissButton = {
-        if (showDismissButton) {
+            }
+        },
+        title = title?.takeIf { it.isNotEmpty() }?.let { text -> { Text(text = text) } },
+        text = {
+            // Animates the body's height when its content changes size.
+            Box(modifier = Modifier.animateContentSize()) {
+                content()
+            }
+        },
+        confirmButton = {
             GeneralButton(
-                style = GeneralButtonStyle.Outlined,
-                onClick = onCancel,
-                enabled = dismissEnabled,
-                label = dismissButtonText ?: stringResource(id = android.R.string.cancel),
+                onClick = onConfirm,
+                enabled = confirmEnabled,
+                label = confirmButtonText ?: stringResource(id = android.R.string.ok),
             )
-        }
-    })
+        },
+        dismissButton = if (showDismissButton) {
+            {
+                GeneralButton(
+                    style = GeneralButtonStyle.Outlined,
+                    onClick = onCancel,
+                    enabled = dismissEnabled,
+                    label = dismissButtonText ?: stringResource(id = android.R.string.cancel),
+                )
+            }
+        } else {
+            null
+        },
+    )
 }

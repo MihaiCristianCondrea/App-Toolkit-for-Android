@@ -11,18 +11,21 @@ Presents donation/support products and coordinates purchases through the billing
   (`SupportUiState`, `DonationOption`) and event (`SupportEvent`) contracts.
 - `supportScreen()`, the registration of `SupportScreen`, which the overflow menu's `supportUs()`
   entry opens.
-- Donation product IDs, the `ProductDetails` helpers in `ui/extensions`, and the mapping of Play's
-  products to `DonationOption` in `ui/mappers`.
+- Donation product IDs, and the mapping of Play's products to `DonationOption` in `ui/mappers`.
 
 ## Does not own
 
-- Google Play BillingClient lifecycle, owned by `:library:integration:billing`.
-- Generic shared UI/ad primitives, owned by `:library:core:ui`.
+- Google Play BillingClient lifecycle and one-time offer selection
+  (`ProductDetails.primaryOneTimePurchaseOffer()`), owned by `:library:integration:billing`.
+- Generic shared UI, owned by `:library:core:ui`, and the native ad primitives, owned by
+  `:library:integration:ads`.
 
 ## Depends on
 
 - `:library:core:common` and `:library:core:ui` for shared billing/Firebase contracts, errors, and
   Compose foundations.
+- [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig` and
+  `AdsQualifiers`, which `SupportNativeAdCard` and `SupportScreen` use.
 - [`:library:integration:billing`](../../integration/billing/README.md) for Play Billing access.
 - [`:library:navigation`](../../navigation/README.md) for the key and the graph builder.
 
@@ -57,8 +60,8 @@ flowchart TD
 
 ## Architectural decisions
 
-- Donation product IDs live in `data/models`, Play product-to-UI mapping and extensions live in
-  `ui/mappers` and `ui/extensions`, presentation constants and rendering live in `ui`, and feature
+- Donation product IDs live in `data/models`, Play product-to-UI mapping lives in
+  `ui/mappers`, presentation constants and rendering live in `ui`, and feature
   bindings live in `di`.
 - The support feature depends on the billing contract, not `BillingClient`. `BillingRepository`
   exposes Play's `ProductDetails`, so `SupportViewModel` keeps them privately for the launch and
@@ -88,7 +91,7 @@ flowchart TD
 
 ## Public contracts
 
-- `SupportScreen`, `SupportComposable`, `supportScreen()`, `SupportViewModel`, `SupportUiState`,
+- `SupportScreen`, `supportScreen()`, `SupportViewModel`, `SupportUiState`,
   `DonationOption`, `SupportEvent`, `SupportNativeAdCard`, `supportModule` and the donation product
   IDs. `SupportScreenContent` is internal.
 

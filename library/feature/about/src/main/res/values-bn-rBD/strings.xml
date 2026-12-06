@@ -25,19 +25,14 @@
     <string name="device_info">ডিভাইসের তথ্য</string>
     <string name="device_model">ডিভাইস মডেল</string>
     <string name="google_play_services_version">Google Play পরিষেবা সংস্করণ</string>
-    <string name="help_and_feedback">সাহায্য ও প্রতিক্রিয়া</string>
     <string name="manufacturer">প্রস্তুতকারক</string>
     <string name="oss_license_title">ওপেন সোর্স লাইসেন্স</string>
     <string name="release">রিলিজ</string>
-    <string name="settings">সেটিংস</string>
     <string name="settings_placeholder_description">কোনো সেটিংস নির্বাচন করা হয়নি। এর বিবরণ এখানে দেখতে একটি বিকল্প পছন্দ করুন।</string>
-    <string name="share">শেয়ার করুন</string>
     <string name="snack_copied_to_clipboard">ক্লিপবোর্ডে কপি করা হয়েছে</string>
     <string name="snack_copy_failed">ক্লিপবোর্ডে কপি করা যায়নি</string>
     <string name="snack_device_info_copied">ডিভাইসের তথ্য ক্লিপবোর্ডে কপি করা হয়েছে</string>
     <string name="snack_device_info_failed">ডিভাইসের তথ্য লোড করা যায়নি</string>
     <string name="summary_preference_settings_oss">ওপেন সোর্স সফ্টওয়্যারের জন্য লাইসেন্সের বিবরণ</string>
-    <string name="summary_share_message">আমার ব্যবহার করা এই অসাধারণ অ্যাপটি দেখুন. এর কিছু দারুণ ফিচার আছে যা আপনার আকর্ষণীয় লাগতে পারে। আপনি এটি প্লে স্টোর থেকে ডাউনলোড করতে পারেন: %1$s</string>
-    <string name="updates">আপডেট</string>
     <string name="snack_seasonal_themes_unlocked">মৌসুমি থিম ও ডেভেলপার বিকল্প আনলক হয়েছে</string>
 </resources>

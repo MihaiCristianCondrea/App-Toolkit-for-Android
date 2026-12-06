@@ -9,20 +9,25 @@ libraries with the host's own feature modules.
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
 - `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
-  sends from `onResume`.
-- `sampleAppModules`, the single source of truth used by runtime startup and DI graph tests.
+  sends from `onResume`, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under.
+- `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI
+  graph tests. `initializeKoin` stays in `di`.
+- `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds
+  the sample's settings and onboarding extensions.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps
   feature's "More apps" carousel placed in the Quick Tools footer.
-- Serializable route keys, each in its own file under `app/navigation/` with explicit serialized identities.
 - `appGraph`, the one declaration that names every host feature: the Quick Tools, Measure and Play & Decide tabs, the
   app-only tools pages, the components page, the drawer, the overflow menu and the settings shortcut's deep link, on top of
-  the Toolkit's pages from `toolkitGraph { }`. `startKeyFor` maps the stored start page to its tab.
+  the Toolkit's pages from `toolkitGraph { }`. It registers the route keys of
+  [`:sample:core:navigation`](../core/navigation/README.md). `startKeyFor` maps the stored start
+  page to its tab, and `AppDefaults` holds the sample's shell and navigation defaults.
 - The drawer header's `app_logo`.
-- The sample onboarding provider, owned by
-  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Startup, settings, display, and
-  About metadata providers live in their corresponding sample features. This module passes their
-  bindings to [`:sample:core:apptoolkit`](../core/apptoolkit/README.md), which owns Toolkit module
-  ordering and host-wide defaults.
+- The sample onboarding pages and their renderers, owned by
+  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in
+  [`:sample:feature:settings`](../feature/settings/README.md). `appModule` binds the
+  `StartupDestinations` the display settings offer: the three tabs with their labels. About uses
+  the Toolkit's default device report and legal links. `appModule` also opts in to requesting
+  `POST_NOTIFICATIONS` at startup through `StartupPermissions`.
 - Application identity resources: launcher mipmaps and host-specific `xml/` configuration
   (shortcuts and widget provider info), including the shortcut target package generated from the
   released application ID.
@@ -49,10 +54,10 @@ libraries with the host's own feature modules.
 
 ## Depends on
 
-- Every `:sample:core:*`, `:sample:feature:*` and `:sample:widget` module, including
-  `:sample:core:apptoolkit` for the toolkit's module graph.
+- Every `:sample:core:*`, `:sample:integration:*`, `:sample:feature:*` and `:sample:widget` module.
 - [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `toolkitGraph { }` and
-  `ShellHost`, plus the toolkit feature and integration modules it configures.
+  `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not
+  declare them one by one.
 
 ## Used by
 
@@ -64,7 +69,7 @@ Nothing. This is the application entry point.
 flowchart TD
     Process[Android process] --> App[AppToolkit Application]
     App --> Koin[initializeKoin]
-    Koin --> Adapter[":sample:core:apptoolkit host modules"]
+    Koin --> Adapter[sampleToolkitModules]
     Adapter --> AppToolkit[AppToolkit module graph]
     Koin --> HostModules[App-specific data and feature bindings]
     App --> Lifecycle[Process/activity lifecycle]
@@ -93,10 +98,10 @@ The target SDK remains 37 and the minimum SDK remains 26.
 
 - Host apps should use the Toolkit's shared ads preference rather than seeding a local enabled
   value. It starts disabled until persisted storage answers and retries transient read failures.
-  The Permissions page is now static Compose UI: keep `permissionsScreen()`/`PermissionsScreen()`,
-  and remove manual `permissionsModule` registration and references to its former loading ViewModel.
-  The standard `appToolkitModules` graph already reflects this change. Shell defaults use
-  `BackEdgeStyle.System`; explicit developer choices remain in effect until reset.
+- The Permissions page reads the host's installed manifest. Keep `permissionsScreen()` and
+  `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`.
+  The standard `appToolkitModules` graph installs it.
+- Shell defaults use `BackEdgeStyle.System`. Explicit developer choices remain in effect until reset.
 - Automatic consent requests run once per ViewModel session. If `requestConsent` throws
   `ConsentException` with `Reason.HOST_UNAVAILABLE`, clear the session guard and record a breadcrumb
   inside the `launchReport` block, then return without an error message or nonfatal report. The next
@@ -105,10 +110,15 @@ The target SDK remains 37 and the minimum SDK remains 26.
   upgrading the library alone does not change their session guards. See
   [`MainViewModel`](src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/app/main/ui/MainViewModel.kt)
   and its `an unavailable consent host is silent and a later resume retries` regression test.
+- Automatic in-app update checks in `MainViewModel` keep the session unsettled on
+  `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume
+  can check again after a configuration change or resume an interrupted immediate update.
+  `InAppUpdateResult.Failed`, `InAppUpdateResult.NotAvailable`, and `InAppUpdateResult.NotAllowed`
+  settle the update check for the session.
 - The application module is the only place that knows the complete runtime graph, final manifest,
   and destination set; feature modules remain unaware of their siblings.
-- Host-to-toolkit module ordering is isolated in `:sample:core:apptoolkit`, while this module
-  retains final Koin startup and app-only configuration.
+- `sampleToolkitModules` loads the Toolkit defaults before the feature modules.
+  `sampleAppModules` adds the app's settings, startup permissions, and ads overrides afterward.
 - `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch
   start screens while onboarding is not done, the stored start page after. The splash screen stays
   up until `onReady`, so a default tab never flashes before the chosen one, and first launch no
@@ -135,8 +145,7 @@ The target SDK remains 37 and the minimum SDK remains 26.
 ## Public contracts
 
 Not a library. Its integration surface is the host configuration and app-specific modules passed
-through `appToolkitHostModules` in `:sample:core:apptoolkit`, plus the final manifest/resource
-overrides.
+through `sampleToolkitModules`, plus the final manifest/resource overrides.
 
 The host inherits common application attributes, backup/data-extraction rules, colors and themes
 from `:library:apptoolkit`. Android's manifest and resource merger gives this application higher
@@ -158,6 +167,10 @@ the application-level locale link.
 this module. That is deliberate, it is what keeps the feature modules from depending on each other,
 but it does make this file a merge point.
 
+Reversing the order in `sampleAppModules` can replace host choices with Toolkit defaults.
+`HostKoinGraphTest` verifies constructor dependencies, and `AppToolkitSettingsModuleTest` resolves
+the settings provider bindings that composables request directly.
+
 ## Architecture guards
 
 `HostKoinGraphTest` verifies the dependency graph `initializeKoin` assembles, because a Koin
@@ -176,7 +189,10 @@ feature modules leaves rather than a chain:
 
 - The old `MainScreen` imported the app's entry builders, which would have made the shell depend on
   every feature it renders. In 3.0.0 the shell became `:library:shell` and the graph moved here as
-  `appGraph`; `:sample:core:shell` and `:sample:core:navigation` were removed.
+  `appGraph`; `:sample:core:shell` and the first `:sample:core:navigation` were removed. In
+  3.0.0-rc2 the route keys moved to a new `:sample:core:navigation` that holds keys only, matching
+  `:library:navigation`; the graph stays here. The keys keep their explicit `@SerialName`s, so
+  saved back stacks restore.
 - `APPS_LIST_AD_FREQUENCY` was a `buildConfigField` here, which no library module can read. It
   became `AdsConstants.APPS_LIST_AD_FREQUENCY`, and was removed with the Apps page's grid ads when
   that page became "More apps" at the end of Quick Tools.
@@ -189,5 +205,10 @@ Pass-through use cases were removed throughout. Where one wrapped a data source 
 repository, a repository was introduced instead of deleting it outright, so no ViewModel ends up
 holding `AppPreferencesDataSource` directly.
 
-Navigation keys and the complete graph live in `:sample:app` under `app/navigation`.
-Features expose callbacks rather than importing app-owned route keys.
+Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete
+graph lives in `:sample:app` under `app/navigation`. Features expose callbacks rather than
+importing route keys.
+
+`MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component
+`.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an
+`<activity-alias>`.

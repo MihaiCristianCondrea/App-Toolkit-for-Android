@@ -20,16 +20,16 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.states.DisplaySettingsUiState
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 
 private val PreviewSettings = DisplaySettings(
-    themeMode = DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+    themeMode = ThemeMode.FOLLOW_SYSTEM,
     dynamicColors = true,
     bouncyButtons = true,
     showBottomBarLabels = true,

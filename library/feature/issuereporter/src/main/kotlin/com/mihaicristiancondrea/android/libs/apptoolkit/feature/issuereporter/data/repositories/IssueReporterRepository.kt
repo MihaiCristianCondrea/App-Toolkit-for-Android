@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.exceptions.IssueReportRejectedException
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 
@@ -31,7 +31,7 @@ interface IssueReporterRepository {
     /**
      * Captures the device details attached to a report and shown in the sheet's device panel.
      */
-    suspend fun captureDeviceInfo(): DeviceInfo
+    suspend fun captureDeviceInfo(): IssueReportDeviceInfo
 
     /**
      * Files [report] as an issue in [target], authenticated with [token] when there is one, and

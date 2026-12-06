@@ -7,27 +7,41 @@ page frame, state handling, analytics hooks, and shared components.
 
 ## Owns
 
-- `utils.AppLauncher`, which uses `InstalledAppsRepository` to look up launcher intents, then
-  launches on the main dispatcher and owns the failure Toast. Package lookup remains in core common.
+- Adaptive window queries in `effects/WindowMediaQueries` (`rememberWindowSizeClass`,
+  `rememberWindowWidthSizeClass`) built on Compose 1.13 `derivedMediaQuery`, backed by
+  `WindowSizeClassMappers` (`WindowSizeClass`, `Dp`, and `UiMediaScope` mappers in `mappers`) and
+  `AppWindowWidthSizeClass` (in `models/window`).
+- `UiText` (in `models`), the text a state holder supplies without retaining a `Context`, and the
+  SDK-free analytics helpers in `analytics`: `SettingsAnalytics` and the GA4 recommended events on
+  `AnalyticsReporter` (`RecommendedAnalyticsEvents`).
+- `Color.darken` (in `transformers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`
   and `MessageHost`. `MessageToastHost` presents the same queue above modal sheets when a
   snackbar would be obscured. Toasts have no actions; errors default to a long duration. See
   [Screen state](#screen-state) and [Screen visits](#screen-visits).
+- `ScreenActionHandler` gives content an action callback. The screen handles UI actions and sends
+  ViewModel events through the supplied dispatcher. `rememberTapThreshold` saves a cumulative tap
+  count and invokes a callback on each threshold multiple.
+- Shared `CompositionLocal` contracts, in `compositions`: `LocalTelemetry` (`ProvideTelemetry`,
+  `rememberTelemetry`), `LocalContentPadding`, `LocalPageSnackbarHostState`,
+  `LocalScaffoldSnackbars`, `LocalTopBarStyleOverride`, `LocalTopBarTint`, `LocalHideTopBarOnScroll`,
+  `LocalFabHost`, `LocalScreenStates`, `LocalScreenEntrance`, `LocalScreenOpening`,
+  `LocalEntranceCue`, `LocalEntranceReplay`, `LocalEntranceStyle`, and `LocalInsideEntrance`.
 - The shell's page frame, in `views/shell`: `PageScaffold`, `ShellTopAppBar` and
-  `rememberTopBarScrollBehavior`, the app bar's search field, `LocalContentPadding` and
-  `contentPadding`, `ContentWidthBox`, the pane placeholders, and the page's snackbar host
-  (`LocalPageSnackbarHostState`, `rememberPageSnackbarHostState`). See [Page frame](#page-frame).
-- The settings models, in `models/settings`: `SettingsConfig`, `SettingsCategory` and
-  `SettingsPreference`, whose rows carry a `destination` key and an optional app `action`. They
-  live here, not in the settings feature, so the features that describe settings (permissions, the
-  app's provider) need no dependency on that feature.
-- Cross-feature contracts, such as `IssueReporterSheet` in `views/sheets`: one feature binds it in
-  Koin and another resolves it, so neither depends on the other.
+  `rememberTopBarScrollBehavior`, the app bar's search field, `contentPadding`, `ContentWidthBox`,
+  the pane placeholders, and `rememberPageSnackbarHostState`. See [Page frame](#page-frame).
+- The generic preference composables, in `views/preferences`. The settings models and the
+  settings search contracts belong to [`:library:feature:settings`](../../feature/settings/README.md).
+- Cross-feature contracts, such as `IssueReporterSheet` (in `views/sheets`): one feature binds it in
+  Koin and another resolves it, so neither depends on the other. `NoDataAdContent` (in `providers`)
+  works the same way for the ad in `NoDataScreen`: `:library:integration:ads` binds it.
+- `LegalLinks` (in `config`) holds the app's legal URLs, with defaults from `AppLinks`. The privacy,
+  startup, diagnostics and FAQ screens share the host graph's binding.
 - The floating action button column, in `views/buttons/fab`: `ToolkitFabColumn` and
   `ToolkitFloatingActionButton` draw the `ToolkitFab`s of `:library:core:designsystem`, and
-  `ScaffoldFabs` with `FabHost` and `LocalFabHost` let a screen put its own buttons in the
-  scaffold around it. See [Floating action buttons](#floating-action-buttons).
+  `ScaffoldFabs` with `FabHost` (and `LocalFabHost` in `compositions`) let a screen put its own
+  buttons in the scaffold around it. See [Floating action buttons](#floating-action-buttons).
 - The theme choices, in `views/theme`: `ThemeModePicker` (light, dark and follow system cards) and
   `ThemePalettePicker` (wallpaper color variants and static palettes on two tabs, or the static
   palettes alone without wallpaper colors), with `ThemePalettePager` and the mode previews under
@@ -36,7 +50,9 @@ page frame, state handling, analytics hooks, and shared components.
 - `ChoicePreferenceItem`, the settings row that shows the chosen option and opens a radio-list
   dialog to change it. Its `icon` is optional; the Toolkit's settings rows go without one, while
   their dialogs keep an icon on top through `dialogIcon`.
-- Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, ads slots, effects, and
+- `CelebrationConfetti` (`effects`), the shared particle overlay for About and onboarding.
+  Each feature controls when it mounts and removes the overlay.
+- Reusable buttons, fields, preferences, layouts, grids, dialogs, snackbars, effects, and
   adaptive-window helpers.
 - `MainTopAppBar`, the host main-screen app bar, its optional centre-aligned title, and its
   host-supplied Support overflow action.
@@ -44,9 +60,8 @@ page frame, state handling, analytics hooks, and shared components.
   the filter toggle that sits inside that field.
 - `GeneralTextField` and the Markdown authoring behind it: the length-preserving highlighter, the
   formatting bar, and the source edits it applies.
-- Render models such as `AppVersionInfo` and `AdsConfig`.
 - The shared theme-mode preview composables used by both the onboarding and settings theme UI.
-- The single adaptive `GeneralButton` and FAB icon slots accept `ToolkitIcon`, including bundled Lottie icons.
+- The single adaptive `GeneralButton` and FAB icon slots accept `IconSource`, including bundled Lottie icons.
   FAB ImageVector/custom-content overloads remain compatible; rendering and playback are delegated
   to `core:designsystem`, while buttons retain feedback and analytics ownership.
 
@@ -61,10 +76,10 @@ page frame, state handling, analytics hooks, and shared components.
 
 - [`:library:core:common`](../common/README.md) for common models, Firebase contracts, and platform
   helpers.
-- No DataStore dependency: reusable modifiers and ad slots consume design-system-provided values
-  rather than DataStore. Modules that need `:library:core:datastore` declare it themselves.
+- No DataStore dependency: reusable modifiers consume design-system-provided values rather than
+  DataStore. Modules that need `:library:core:datastore` declare it themselves.
 - [`:library:core:designsystem`](../designsystem/README.md) for theme primitives and the
-  `ToolkitIcon` slot the buttons render.
+  `IconSource` slot the buttons render.
 - [`:library:navigation`](../../navigation/README.md) for the navigator, the page key and pane
   role, and the layout the page frame reads.
 
@@ -72,7 +87,7 @@ page frame, state handling, analytics hooks, and shared components.
 
 - `:sample` and `:library:apptoolkit`.
 - Every `:library:feature` module.
-- `:library:integration:ads` for its settings screen and ad presentation.
+- `:library:integration:ads` for its settings screen and ad views, and to bind `NoDataAdContent`.
 
 ## Flow chart
 
@@ -87,15 +102,15 @@ flowchart TD
     Handler --> Loading[Loading / empty / failed / ready]
     Loading --> Screen
     Messages --> Host[MessageHost: snackbars in order]
-    Theme[AppTheme CompositionLocals] --> Components[Reusable components and ad slots]
+    Theme[AppTheme CompositionLocals] --> Components[Reusable components]
     Components --> Screen
     Frame[PageScaffold page frame] --> Screen
 ```
 
 ## Architectural decisions
 
-- Ad slots keep no-fill and network failures in Logcat and telemetry breadcrumbs without recording
-  nonfatal exceptions. Other SDK failures and requests that cannot start remain nonfatal reports.
+- This module has no ads dependency. `NoDataScreen` resolves `NoDataAdContent` with
+  `getKoin().getOrNull()` when `showAd` is true and shows no ad when nothing is bound.
 - `ScreenViewModel` owns unidirectional event-to-state processing; feature composables render data
   and forward user intent rather than reaching repositories.
 - A screen's state is the feature's own type. The Toolkit puts the status on each piece of content
@@ -112,6 +127,12 @@ flowchart TD
 - Global UI preferences arrive through the design-system root. Reusable components must not start
   their own persistence collectors; `collectDataStoreState` and `persistChanges` are helpers for a
   screen that does collect a preference, and neither lets a storage failure escape the effect.
+- Prefer native Material and Compose defaults (`MaterialTheme.shapes`, `ButtonDefaults`,
+  `SwitchDefaults`, `DividerDefaults`, `ListItemDefaults`) and `MaterialTheme.spacing` (from
+  `:library:core:designsystem`) or explicit `dp` dimensions for layout spacing. Introduce a custom
+  dimension object only when it defines a meaningful, reusable component contract.
+  Use the pre-built vertical and horizontal spacers in `views/spacers/` for theme-based gaps
+  and a parent arrangement for repeated gaps. The system bar spacers use `WindowInsets`.
 
 ## Public contracts
 
@@ -120,8 +141,9 @@ flowchart TD
 - `GeneralTextField` is the text-input entry point; see [GeneralTextField](#generaltextfield).
 - `AppShowcase` (`views.showcase`) is a stateless "more apps" carousel: a titled row of filled
   app cards with a "View all" action, snapping horizontally. It takes `ShowcaseApp` items, an
-  `AppShowcaseState` (`Loading`, `Ready`, `Empty`, `Failed`) and `AppShowcaseLabels` built with
-  `appShowcaseLabels(...)`; the host fetches the apps and handles `onAppClick`, `onAppAction`
+  `AppShowcaseState` (`Loading`, `Ready`, `Empty`, `Failed`) and `AppShowcaseLabels` (all in
+  `models.showcase`, with `appShowcaseLabels(...)` in `views.showcase`); the host fetches the apps
+  and handles `onAppClick`, `onAppAction`
   (open when `installed`, store otherwise), `onViewAll` and `onRetry`. Its GeneralButton actions
   use Tonal style without colour overrides. Optional `onCardsVisibilityChanged` reports whether
   at least half the cards row is visible; hosts own lifecycle, dwell time and telemetry. Cards are `min(86%, 360dp)`
@@ -132,35 +154,28 @@ flowchart TD
 - `PageScaffold`, `ShellTopAppBar`, `LocalContentPadding` and `contentPadding`, `ContentWidthBox`,
   `PanePlaceholder`, `ListPlaceholder`, `LocalPageSnackbarHostState` and
   `rememberPageSnackbarHostState`; see [Page frame](#page-frame).
-- `SettingsConfig`, `SettingsCategory` and `SettingsPreference`. A row opens its `destination` key
-  unless its `action` returns `true`. Its `icon` is a `ToolkitIcon`, so a row can show an animated,
-  Lottie or drawable icon as the navigation does; the `ImageVector` constructor is deprecated.
-  `PreferenceItem` and `SettingsPreferenceItem` take either.
-- `SettingsSearchEntry` and `SettingsSearchProvider`, the settings search's contract: each settings
-  page's module binds a provider in Koin listing its rows (title, the page they live on, the key
-  they open), and the settings list collects them all with `getAll`, depending on none of the
-  pages. A provider's one input is a `SettingsSearchContext`, the app's `ShellGraph` and
-  `ShellCapabilities`, to leave out rows the app does not show under the same rules as the page.
-  `settingsSearchProvider(section, destination) { preference(...) }` builds one through
-  `SettingsSearchScope`, which reads `capabilities` and `graph`, with the page's section and
-  destination given once, and `unregisteredDestinations(context)` lets a test catch rows whose page
-  the graph does not register.
-  See [Settings search](../../feature/settings/README.md#settings-search).
+- `PreferenceItem` and `SettingsPreferenceItem` take an `IconSource` or an `ImageVector`, so a row
+  can show an animated, Lottie or drawable icon as the navigation does. Wrap an `ImageVector` in
+  `IconSource.Vector`. Preference rows (`SettingsPreferenceItem`,
+  `SwitchPreferenceItem`, `CheckBoxPreferenceItem`, `RadioButtonPreferenceItem`,
+  `SwitchPreferenceItemWithDivider`) render through Material 3 `SegmentedListItem` with
+  `PreferenceItemDefaults.segmentedShapes(index, count, outerShape, innerShape)` and
+  `PreferenceItemDefaults.colors()`. The shapes are cut from `MaterialTheme.shapes` tokens
+  (`largeIncreased` outside, `extraSmall` at the seams by default); a selected or checked row
+  rounds every corner with the outer shape, and the other interaction states keep the resting
+  corners. The colors keep a checked or selected row on its resting container.
+  Rows pad their content by `MaterialTheme.spacing.large` on every side.
 - `IssueReporterSheet`, a `fun interface` whose `Show(onDismissRequest)` draws the issue reporter.
   Resolve it with `getKoin().getOrNull()`: it is absent when the issue reporter is not installed.
+- `NoDataAdContent`, a `fun interface` whose `Content(modifier)` draws the ad of `NoDataScreen`.
+  `adsIntegrationModule` binds it to a native ad card; without that binding the screen shows no ad.
 - `AnimatedIconButtonDirection` slides, fades and scales in and out from its edge, and crossfades
-  its glyph when `icon` changes, so one button can turn from a menu button into a back arrow.
+  its glyph and button treatment (`style`, `containerColor`, `contentColor`) when they change, so
+  one button can turn from a text menu button into an expressive tonal back button.
 - `GroupedGrid` is the grouped category/action block: `GroupedGridItem` cells, `GroupedGridDefaults`
   for radii, spacing, colors and the badge shape, and `GroupedGridMeasurements` for the size class.
-  The corner and ad-placement rules are `groupedGridRows`, which is unit tested; the composable
-  renders the plan it returns. Its ad row goes through `NativeAdSlot` like every other ad surface,
-  so a host that passes no `adUnitId` pulls in no ad behaviour at all. The size class also chooses
-  the ad's `NativeAdPresentation.GridRow` metrics, so the sponsored row matches the cells rather
-  than the other ad surfaces.
-- `NativeAdCache` and `rememberNativeAdCache` keep native ads alive while their slots scroll in
-  and out of a lazy layout. `NativeAdSlot`, `rememberNativeAd`, and `rememberNativeAdState` take a
-  `cache` and a `cacheKey`; without both they keep the uncached behaviour of destroying the ad on
-  disposal. See [Ads inside a lazy list or grid](../../integration/ads/README.md#ads-inside-a-lazy-list-or-grid).
+  The corner rules are `groupedGridRows`, which is unit tested; the composable renders the plan it
+  returns.
 - `Modifier.animateVisibility` brings an element in as its screen is shown, in a cascade. Inside a
   `ScreenHost` the screen owns the cascade: elements wait until the screen settles, then arrive one
   after another from the top of what is shown, each `staggerDelay` (50 ms) after the one before. An
@@ -215,19 +230,19 @@ flowchart TD
   and pass cancellation through. ViewModels take repositories, use cases and
   `TelemetryRepository`, never a `Context`. Product analytics are reported here, in the UI layer;
   repositories report only diagnostics.
-- Composables report through `LocalTelemetry` (`core.ui.views.analytics`), never a `TelemetryRepository`
-  parameter. `ScreenHost` and every component with a `ga4Event` read it themselves; a screen that
-  logs its own interactions reads it once as `val telemetry = LocalTelemetry.current`.
-  `ShellHost` provides it. A composition started outside `ShellHost`, such as a sheet in its own
-  window, wraps itself in `ProvideTelemetry { }`. Where nothing provides it, as in a preview, it is
-  `NoOpTelemetryRepository` and events are dropped.
+- Composables report through `LocalTelemetry` (`core.ui.compositions`), never a
+  `TelemetryRepository` parameter. `ScreenHost` and every component with a `ga4Event` read it
+  themselves; a screen that logs its own interactions reads it once as
+  `val telemetry = LocalTelemetry.current`. `ShellHost` provides it. A composition started outside
+  `ShellHost`, such as a sheet in its own window, wraps itself in `ProvideTelemetry { }`. Where
+  nothing provides it, as in a preview, it is `NoOpTelemetryRepository` and events are dropped.
 - Initialization is represented by an event sent from `init`; long-running work is owned and
   cancelled by the ViewModel.
 - State/render models, reusable composables, lifecycle effects, and analytics APIs are intentional
   cross-module contracts.
-- Every button takes its icon as a single `ToolkitIcon`, so a button can carry a Compose icon, a
+- Every button takes its icon as a single `IconSource`, so a button can carry a Compose icon, a
   drawable resource, or an animated vector that plays on each click. See
-  [the design system README](../designsystem/README.md#toolkit-icon-api).
+  [the design system README](../designsystem/README.md#icon-source-api).
 
 ## GeneralTextField
 
@@ -242,21 +257,22 @@ part of the state a screen owns.
 |---|---|
 | `Filled` (default) | The Material `TextField` |
 | `Outlined` | The Material `OutlinedTextField` |
-| `Grouped` | A filled field with no indicator line, cut to `position` in a grouped block |
+| `Grouped` | A filled field with no indicator line, shaped to match a grouped block via `shape` |
 | `Search` | The Material search input, pill-shaped, leading with a search icon |
 | `SearchOutlined` | The outlined field, fully rounded, leading with a search icon |
 
-`Grouped` is the form treatment: a column of fields two dp apart reads as one card, so the indicator
-line is dropped (it would cut the block into strips) and `position` plus `groupedOuterRadius` cut the
-corners. Such a field usually carries no `label` either, because a floating label reserves height
-whether or not it is showing; `placeholder` and a described `leadingIcon` name it instead.
+`Grouped` is the form treatment: a column of fields spaced by `ListItemDefaults.SegmentedGap` reads
+as one card, so the indicator line is dropped (it would cut the block into strips) and `shape`
+rounds the outer corners. Such a field usually carries no `label` either, because a floating label
+reserves height whether or not it is showing; `placeholder` and a described `leadingIcon` name it
+instead.
 
 `Search` is the odd one out, and deliberately so: it is `SearchBarDefaults.InputField` rather than a
 rounded text field, for a box that filters the content behind it as it is typed, such as a top app bar that
 swaps its title for a search field, say. It is used on its own rather than inside a `SearchBar`
 because the collapsed bar intercepts the soft keyboard and only accepts typing once it expands into
 a surface that reserves 240dp for results this kind of field does not have. The parameters that
-describe a form field (label, supportingText, errorText, minLines, markdown, position)
+describe a form field (label, supportingText, errorText, minLines, markdown, shape)
 do not apply to it, and the `TextFieldValue` overload rejects it outright, because the Material input
 owns its text state and has no caret to hand over. `onSearch` reports the keyboard's search action;
 focus is dropped first either way.
@@ -279,12 +295,13 @@ the field gains focus, since a field is not a button, and a per-keystroke event 
 - `Editor` adds the formatting bar underneath (bold, italic, inline code, code fences, bulleted and
   numbered lists, quotes and links) which edits the Markdown source and places the caret between the
   markers it inserts. The bar is cut and filled to match the style above it, so field and bar read as
-  one block; a grouped field hands the lower half of its `position` to the bar.
+  one block; a grouped field hands the bottom corners of its `shape` to the bar.
 
 Either mode replaces `visualTransformation`, since the field draws the source itself.
-`onMarkdownFormat` reports which action was used, as a `MarkdownFormatAction` whose `analyticsName`
-is a stable identity for hosts that log them. `MarkdownFormatting`, the source edits behind the bar,
-is plain string transformation and unit tested without a Compose runtime.
+`onMarkdownFormat` reports which action was used, as a `MarkdownFormatAction` (in `models/markdown`)
+whose `analyticsName` is a stable identity for hosts that log them. `MarkdownFormattingTransformer`
+(in `transformers`), the source edits behind the bar, is plain string transformation and unit tested
+without a Compose runtime.
 
 ## Top app bars
 
@@ -387,21 +404,30 @@ app bar, such as tabs, call `PageScaffold` themselves.
   on tabs, the bottom bar, banner and player. What covers it arrives as `LocalContentPadding`, so a
   list adds `contentPadding()` to its own padding and scrolls under the bars instead of stopping
   above them.
-- **The back button is `AnimatedIconButtonDirection`,** the same button the shell's app bar uses,
-  with its slide, press bounce, click sound and haptic.
+- **Top app bar back and dialog close buttons use `GeneralButtonStyle.Tonal` with `ButtonMeasurements.Small`,**
+  rendered through `GeneralButton` (or `AnimatedIconButtonDirection` where directional visibility
+  or icon crossfading is needed) using native Material 3 Expressive small filled tonal icon button
+  proportions (`40 dp` visible circle and `24 dp` icon inside a `48 dp` interactive touch target)
+  with `MaterialTheme.colorScheme.surfaceContainerHighest` containers (paired with `onSurface`
+  icons by `GeneralButton`). Drawer menu buttons and trailing top app bar action buttons default
+  to standard icon buttons (`GeneralButtonStyle.Text`) with `ButtonMeasurements.Small`, while
+  callers can pass `GeneralButtonStyle.Tonal` or another style override when needed. Large
+  collapsing bars render through Material 3 `TwoRowsTopAppBar` with `displaySmallEmphasized`
+  expanded titles and `titleLargeEmphasized` collapsed titles.
 - **The scaffolds show the snackbars.** `PageScaffold` and the shell's tab scaffold each draw one
   host above their bars, buttons and the system bars, and provide it to the screen inside as
   `LocalScaffoldSnackbars` (a `ScaffoldSnackbars`) and `LocalPageSnackbarHostState`. A screen
   shows a message with `rememberScaffoldSnackbars()`: `post(...)` from a click handler, or
-  `show(...)` from a coroutine, with the `ToolkitSnackbarStyle.Normal` or `Error` look, an action
-  (`actionLabel`, `onAction`), a close button, an icon, its own `ToolkitSnackbarColors`, or its own
+  `show(...)` from a coroutine, with the `MessageSnackbarStyle.Normal` or `Error` look, an action
+  (`actionLabel`, `onAction`), a close button, an icon, its own `MessageSnackbarColors`, or its own
   drawing through `content`. A view model's messages go through `MessageHost(viewModel)`, which
   uses the scaffold's host by default and calls `onAction` when a message's action is performed. It
   draws a host of its own only when given a different one, so a screen never shows two
   (`drawHost` overrides that). An app's own messages,
   such as those of its activity's view model, go to the host it hands `ShellHost(snackbarHostState)`,
   shown by the tabs' scaffold. `DefaultSnackbarHost` draws every snackbar with
-  `ToolkitSnackbar`, the default look, unless its visuals carry their own `content`.
+  `MessageSnackbar` unless its visuals supply `content`. `MessageSnackbarDefaults.colors(style)`
+  in `ui.styles.snackbar` exposes the Material colors used by each style.
 - `ContentWidthBox` centres content no wider than the layout policy's maximum width, and
   `PanePlaceholder` and `ListPlaceholder` fill a detail pane nothing is open in.
 
@@ -418,8 +444,8 @@ A screen hands its buttons to the scaffold around it, so a screen that draws its
 ```kotlin
 ScaffoldFabs(
     listOf(
-        ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Search), onClick = ::search, contentDescription = searchLabel, size = FabSize.Small, color = FabColor.Secondary),
-        ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = ::add, label = newLabel),
+        ToolkitFab(IconSource.Vector(Icons.Outlined.Search), onClick = ::search, contentDescription = searchLabel, size = FabSize.Small, color = FabColor.Secondary),
+        ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = ::add, label = newLabel),
     ),
 )
 ```
@@ -494,12 +520,16 @@ The file tree, templates and migration guidance are in the
   with `collectInBackground(viewModel.state)` from `:library:core:testing`. `catchReport` reports a failure of a flow that
   keeps going, and hands it to a block that can emit a fallback. The
   messages, keys and events are fixed, because dashboards and Crashlytics filters read them.
-- **Failures are mapped here.** The data layer throws `NetworkException`, `StorageException` or a
-  feature's own exception. In `onError`, `toFailed(fallback)` builds the `Loadable.Failed` and
-  `toErrorMessage(fallback)` the error `UiMessage`. Both use `toUiText`, which gives every screen
-  the same text for the failures a user can act on (offline, timeout, busy server, full storage)
-  and the screen's own `fallback` for the rest, bugs included. A screen with failures of its own
-  maps them first and passes the rest on.
+- **Failures are mapped in `mappers` and `constants`.** The data layer throws `NetworkException`,
+  `StorageException` or a feature's own exception. In `onError`, `toFailed(fallback)` builds the
+  `Loadable.Failed` and `toErrorMessage(fallback)` the error `UiMessage`. Both use `toUiText`, which
+  gives every screen the same text for the failures a user can act on (offline, timeout, busy
+  server, full storage) and the screen's own `fallback` for the rest, bugs included. A screen with
+  failures of its own maps them first and passes the rest on.
+- **A retry in a snackbar** comes from `toErrorMessage(fallback, retryable = error.isRetryable)`,
+  which labels the action with `R.string.try_again`. The screen's `onMessageAction`
+  checks `message.isRetry` and sends the event that runs the operation again, so the ViewModel and
+  the screen share one definition of the retry action.
 - **Floating action buttons follow the state** through `ScreenHost(fabs = ...)`, declared once for
   the screen rather than inside the cases of a `StateContent`.
 - **There is no action stream.** One-off effects such as navigation are added with the first screen
@@ -547,61 +577,22 @@ UI dependency.
 
 ## Internal implementations
 
-- Component rendering, animation, native-ad hosting, snackbar orchestration, and default
-  state-handler behavior.
+- Component rendering, animation, snackbar orchestration, and default state-handler behavior.
 
 ## Current risks
 
-Feature-specific theme, onboarding-preview, and display-dialog code lives in this generic core
-module. The native-ad UI also exposes an advertising concern from the shared UI foundation.
+The theme pickers and theme-mode previews serve two features (theme settings and onboarding), so they
+live in this generic core module.
 
-`views/ads` holds only primitives now: the slot, the renderer, the palette, the presentations, and
-the two generic containers a host can place anywhere. Single-screen cards moved to the features that
-draw them, and the sample's to the sample. Do not add a one-screen wrapper back here: write it next
-to its screen, or add a `NativeAdPresentation` if the shape itself is new. The primitives themselves
-belong in `:library:integration:ads`; the reason they have not moved is recorded in
-[that module's README](../../integration/ads/README.md#current-risks).
+Ad rendering moved to [`:library:integration:ads`](../../integration/ads/README.md). Do not add ad
+code back here: a screen in this module that needs an ad takes it through a contract such as
+`NoDataAdContent`.
 
 ## Migration notes
 
-### Ad surfaces must fail closed and remain host-styleable
+### Ad code moved to `:library:integration:ads`
 
-Native and banner ad requests previously assumed the Mobile Ads SDK had already initialized. When
-the preference/UI path disagreed with initialization, SDK calls could throw synchronously from a
-Compose effect and kill the host process, reported as
-`IllegalStateException: MobileAds.initialize must be called before using the Google Mobile Ads SDK`
-with `NativeAdLoader.load` under `DisposableEffectImpl.onRemembered`. Preserve the current behavior:
-
-- `rememberAdsEnabled` observes the same `AdsSettingsRepository.adsEnabled` used by
-  `AppOpenAdController`; it must not choose its own default.
-- Ad slots take their unit id from a host-bound `AdsConfig` resolved by Koin qualifier, and
-  `NoDataScreen` injects `NO_DATA_NATIVE_AD` without a fallback, a host that has not bound it
-  crashes on the empty state rather than rendering without an ad. The host checklist lives in
-  [`:library:integration:ads`](../../integration/ads/README.md).
-- `BottomAppBarNativeAdBanner` defaults to `enabled = false`, with no rendering or ad request, and
-  reports `onAdLoaded(false)`. A host must explicitly opt in. Native ads next to navigation can
-  cause accidental clicks; review the
-  [placement warning and Google links](../../integration/ads/README.md#placement-warning-and-explicit-opt-in)
-  before enabling this placement. The sample keeps the bottom-bar placement configured but disabled.
-- `rememberNativeAd` and `AdBanner` wait for `AdsSdkState`, retry when readiness changes, and treat
-  a
-  synchronous SDK exception as a failed/empty ad slot rather than a fatal UI error.
-- Loaded native ads are destroyed when their unit ID changes, when ads are disabled, or when the
-  composable leaves composition.
-- `NativeAdSlot.containerColor` is a call-site override. Its default remains an unstyled Material
-  card, while exceptional toolkit screens and consumer apps may match their own surfaces without
-  changing every native ad.
-- The shared native-ad CTA view wraps its label and padding; do not restore a toolkit-wide custom
-  minimum height merely to align one screen.
-- Featured/no-data presentations retain the sponsored-label container, a clipped 16:9 media frame,
-  and an end-aligned CTA. Grid presentations keep their content centered.
-- `NativeAdPresentation.GridRow` is the one presentation whose metrics the caller supplies, because
-  it has to match the grid it is interleaved with. It keeps the disclosure chip inline with the body
-  so the row stays as short as a cell; do not restore a stacked label there. Its badge silhouette
-  comes from `rememberNativeAdBadgeShape`, and is deliberately excluded from the presentation's
-  equality: the renderer keys its view tree on the presentation, so comparing the badge by identity
-  would tear down and restart the ad request whenever a caller rebuilt the shape. The badge is
-  repainted in the palette pass instead. The ad icon is inset rather than clipped, which is what
-  lets the badge carry a silhouette no view outline could express.
-
-These are compatibility safeguards for host applications, not incidental styling details.
+The ad views, models, exceptions and helpers left this module, and `NoDataScreen` shows its ad
+through `NoDataAdContent`. `GroupedGrid` lost its unused `adUnitId` parameter and its ad row. The
+ad surface safeguards are recorded in
+[`:library:integration:ads`](../../integration/ads/README.md#ad-surfaces-must-fail-closed-and-remain-host-styleable).

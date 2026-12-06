@@ -18,9 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -58,10 +59,11 @@ class AboutViewModelTest {
         appVersionCode = 1,
         appToolkitVersion = "3.0.0-test",
         googlePlayServicesVersion = "24.01.12",
-        deviceInfo = "device-info",
+        deviceInfo = mockk<DeviceInfo>(relaxed = true),
+        isDebugBuild = false,
     )
 
-    private val expectedItemKeys: List<String> = defaultAboutInfo.toAboutItems().map { it.key }
+    private val expectedItemKeys: List<String> = defaultAboutInfo.toAboutItems { "device-info" }.map { it.key }
 
     private val telemetryRepository = FakeTelemetryRepository()
 
@@ -75,9 +77,10 @@ class AboutViewModelTest {
         },
     ): AboutViewModel = AboutViewModel(
         aboutRepository = repository,
-        clipboardRepository = clipboard,
+        clipboard = clipboard,
         telemetryRepository = telemetryRepository,
         seasonalThemes = seasonalThemes,
+        formatDeviceReport = { "device-info" },
     )
 
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()

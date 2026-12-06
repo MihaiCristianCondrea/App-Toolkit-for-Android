@@ -13,7 +13,7 @@ const DYNAMIC_SEED = process.env.SEED ?? "#00A86B";
 const root = process.argv[2] ?? join(import.meta.dirname, "../../../../App Toolkit");
 const colorsDir = join(
   root,
-  "library/core/designsystem/src/main/kotlin/com/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/style/colors",
+  "library/core/designsystem/src/main/kotlin/com/mihaicristiancondrea/android/libs/apptoolkit/core/designsystem/ui/styles/colors",
 );
 
 const walk = (dir) =>

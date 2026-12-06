@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -32,23 +33,23 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.COMPONENTS_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.componentClickEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.AnimationShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.ArticleBarShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.DividerShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.ButtonShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.FabShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.FilterShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.GridShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.InputShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.LayoutShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.PreferenceShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.sections.TextFieldShowcase
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.AnimationShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ArticleBarShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.DividerShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ButtonShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FabShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FilterShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.GridShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.InputShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.LayoutShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.PreferenceShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.TextFieldShowcase
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import kotlinx.collections.immutable.persistentListOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as ToolkitR
@@ -64,136 +65,143 @@ fun ComponentsScreen(
     paddingValues: PaddingValues = contentPadding(),
     onOpenArticleDemo: (Boolean) -> Unit = {},
 ) {
-    val content: @Composable (PaddingValues) -> Unit = { innerPadding ->
-        val dropdownOptionOne = stringResource(id = R.string.components_option_alpha)
-        val dropdownOptionTwo = stringResource(id = R.string.components_option_beta)
-        val dropdownOptionThree = stringResource(id = R.string.components_option_gamma)
-        val dropdownOptions = remember(dropdownOptionOne, dropdownOptionTwo, dropdownOptionThree) {
-            persistentListOf(dropdownOptionOne, dropdownOptionTwo, dropdownOptionThree)
+    ScreenHost(screen = COMPONENTS_SCREEN) {
+        ComponentsScreenContent(contentPadding = paddingValues, onOpenArticleDemo = onOpenArticleDemo)
+    }
+}
+
+/**
+ * Every Toolkit component in one scrolling list, each showcase keeping its sample selections across
+ * configuration changes.
+ */
+@Composable
+internal fun ComponentsScreenContent(contentPadding: PaddingValues, onOpenArticleDemo: (Boolean) -> Unit) {
+    val dropdownOptionOne = stringResource(id = R.string.components_option_alpha)
+    val dropdownOptionTwo = stringResource(id = R.string.components_option_beta)
+    val dropdownOptionThree = stringResource(id = R.string.components_option_gamma)
+    val dropdownOptions = remember(dropdownOptionOne, dropdownOptionTwo, dropdownOptionThree) {
+        persistentListOf(dropdownOptionOne, dropdownOptionTwo, dropdownOptionThree)
+    }
+
+    val filterPopular = stringResource(id = R.string.components_filter_popular)
+    val filterRecent = stringResource(id = R.string.components_filter_recent)
+    val filterFavorites = stringResource(id = R.string.components_filter_favorites)
+    val filters = remember(filterPopular, filterRecent, filterFavorites) {
+        persistentListOf(filterPopular, filterRecent, filterFavorites)
+    }
+
+    val radioSystem = stringResource(id = ToolkitR.string.follow_system)
+    val radioLight = stringResource(id = ToolkitR.string.light_mode)
+    val radioDark = stringResource(id = ToolkitR.string.dark_mode)
+    val radioOptions = remember(radioSystem, radioLight, radioDark) {
+        persistentListOf(radioSystem, radioLight, radioDark)
+    }
+
+    var selectedDropdownOption by rememberSaveable { mutableStateOf(value = dropdownOptions.first()) }
+    var selectedFilter by rememberSaveable { mutableStateOf(value = filters.first()) }
+    var selectedRadioOption by rememberSaveable { mutableStateOf(value = radioOptions.first()) }
+    var selectedDateMillis by rememberSaveable { mutableLongStateOf(value = System.currentTimeMillis()) }
+    var switchEnabled by rememberSaveable { mutableStateOf(value = true) }
+    var switchWithDividerEnabled by rememberSaveable { mutableStateOf(value = false) }
+    var switchCardEnabled by rememberSaveable { mutableStateOf(value = false) }
+    var checkboxChecked by rememberSaveable { mutableStateOf(value = false) }
+
+    LaunchedEffect(dropdownOptions) {
+        if (selectedDropdownOption !in dropdownOptions) {
+            selectedDropdownOption = dropdownOptions.first()
         }
-
-        val filterPopular = stringResource(id = R.string.components_filter_popular)
-        val filterRecent = stringResource(id = R.string.components_filter_recent)
-        val filterFavorites = stringResource(id = R.string.components_filter_favorites)
-        val filters = remember(filterPopular, filterRecent, filterFavorites) {
-            persistentListOf(filterPopular, filterRecent, filterFavorites)
+    }
+    LaunchedEffect(filters) {
+        if (selectedFilter !in filters) {
+            selectedFilter = filters.first()
         }
-
-        val radioSystem = stringResource(id = ToolkitR.string.follow_system)
-        val radioLight = stringResource(id = ToolkitR.string.light_mode)
-        val radioDark = stringResource(id = ToolkitR.string.dark_mode)
-        val radioOptions = remember(radioSystem, radioLight, radioDark) {
-            persistentListOf(radioSystem, radioLight, radioDark)
-        }
-
-        var selectedDropdownOption by rememberSaveable { mutableStateOf(value = dropdownOptions.first()) }
-        var selectedFilter by rememberSaveable { mutableStateOf(value = filters.first()) }
-        var selectedRadioOption by rememberSaveable { mutableStateOf(value = radioOptions.first()) }
-        var selectedDateMillis by rememberSaveable { mutableLongStateOf(value = System.currentTimeMillis()) }
-        var switchEnabled by rememberSaveable { mutableStateOf(value = true) }
-        var switchWithDividerEnabled by rememberSaveable { mutableStateOf(value = false) }
-        var switchCardEnabled by rememberSaveable { mutableStateOf(value = false) }
-        var checkboxChecked by rememberSaveable { mutableStateOf(value = false) }
-
-        LaunchedEffect(dropdownOptions) {
-            if (selectedDropdownOption !in dropdownOptions) {
-                selectedDropdownOption = dropdownOptions.first()
-            }
-        }
-        LaunchedEffect(filters) {
-            if (selectedFilter !in filters) {
-                selectedFilter = filters.first()
-            }
-        }
-        LaunchedEffect(radioOptions) {
-            if (selectedRadioOption !in radioOptions) {
-                selectedRadioOption = radioOptions.first()
-            }
-        }
-
-        val switchCardState: State<Boolean> = rememberUpdatedState(switchCardEnabled)
-        val carouselState = rememberPagerState { dropdownOptions.size }
-
-        LazyColumn(
-            contentPadding = innerPadding,
-            verticalArrangement = Arrangement.spacedBy(SizeConstants.LargeSize),
-        ) {
-            animatedItem {
-                ButtonShowcase(
-                    onLogEvent = ::componentClickEvent,
-                )
-            }
-
-            animatedItem {
-                FabShowcase(
-                    onLogEvent = ::componentClickEvent,
-                )
-            }
-
-            animatedItem {
-                ArticleBarShowcase(
-                    onLogEvent = ::componentClickEvent,
-                    onOpenArticleDemo = onOpenArticleDemo,
-                )
-            }
-
-            animatedItem {
-                InputShowcase(
-                    onLogEvent = ::componentClickEvent,
-                    dateMillis = selectedDateMillis,
-                    onDateSelected = { selectedDateMillis = it },
-                    selectedDropdownOption = selectedDropdownOption,
-                    dropdownOptions = dropdownOptions,
-                    onDropdownOptionSelected = { selectedDropdownOption = it },
-                )
-            }
-
-            animatedItem {
-                TextFieldShowcase(
-                    onLogEvent = ::componentClickEvent,
-                )
-            }
-
-            animatedItem {
-                PreferenceShowcase(
-                    onLogEvent = ::componentClickEvent,
-                    switchEnabled = switchEnabled,
-                    onSwitchEnabledChanged = { switchEnabled = it },
-                    switchWithDividerEnabled = switchWithDividerEnabled,
-                    onSwitchWithDividerChanged = { switchWithDividerEnabled = it },
-                    switchCardState = switchCardState,
-                    onSwitchCardChanged = { switchCardEnabled = it },
-                    checkboxChecked = checkboxChecked,
-                    onCheckboxChanged = { checkboxChecked = it },
-                    radioOptions = radioOptions,
-                    selectedRadioOption = selectedRadioOption,
-                    onRadioOptionSelected = { selectedRadioOption = it },
-                )
-            }
-
-            animatedItem {
-                LayoutShowcase(
-                    dropdownOptions = dropdownOptions,
-                    carouselState = carouselState,
-                )
-            }
-
-            animatedItem { GridShowcase() }
-
-            animatedItem {
-                FilterShowcase(
-                    onLogEvent = ::componentClickEvent,
-                    filters = filters,
-                    selectedFilter = selectedFilter,
-                    onFilterSelected = { selectedFilter = it },
-                )
-            }
-
-            animatedItem(key = "animations") { AnimationShowcase() }
-
-            animatedItem(key = "dividers") { DividerShowcase() }
+    }
+    LaunchedEffect(radioOptions) {
+        if (selectedRadioOption !in radioOptions) {
+            selectedRadioOption = radioOptions.first()
         }
     }
 
-    ScreenHost(screen = AppScreenTracking.Screens.COMPONENTS) { content(paddingValues) }
+    val switchCardState: State<Boolean> = rememberUpdatedState(switchCardEnabled)
+    val carouselState = rememberPagerState { dropdownOptions.size }
+
+    LazyColumn(
+        contentPadding = contentPadding,
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large),
+    ) {
+        animatedItem {
+            ButtonShowcase(
+                onLogEvent = ::componentClickEvent,
+            )
+        }
+
+        animatedItem {
+            FabShowcase(
+                onLogEvent = ::componentClickEvent,
+            )
+        }
+
+        animatedItem {
+            ArticleBarShowcase(
+                onLogEvent = ::componentClickEvent,
+                onOpenArticleDemo = onOpenArticleDemo,
+            )
+        }
+
+        animatedItem {
+            InputShowcase(
+                onLogEvent = ::componentClickEvent,
+                dateMillis = selectedDateMillis,
+                onDateSelected = { selectedDateMillis = it },
+                selectedDropdownOption = selectedDropdownOption,
+                dropdownOptions = dropdownOptions,
+                onDropdownOptionSelected = { selectedDropdownOption = it },
+            )
+        }
+
+        animatedItem {
+            TextFieldShowcase(
+                onLogEvent = ::componentClickEvent,
+            )
+        }
+
+        animatedItem {
+            PreferenceShowcase(
+                onLogEvent = ::componentClickEvent,
+                switchEnabled = switchEnabled,
+                onSwitchEnabledChanged = { switchEnabled = it },
+                switchWithDividerEnabled = switchWithDividerEnabled,
+                onSwitchWithDividerChanged = { switchWithDividerEnabled = it },
+                switchCardState = switchCardState,
+                onSwitchCardChanged = { switchCardEnabled = it },
+                checkboxChecked = checkboxChecked,
+                onCheckboxChanged = { checkboxChecked = it },
+                radioOptions = radioOptions,
+                selectedRadioOption = selectedRadioOption,
+                onRadioOptionSelected = { selectedRadioOption = it },
+            )
+        }
+
+        animatedItem {
+            LayoutShowcase(
+                dropdownOptions = dropdownOptions,
+                carouselState = carouselState,
+            )
+        }
+
+        animatedItem { GridShowcase() }
+
+        animatedItem {
+            FilterShowcase(
+                onLogEvent = ::componentClickEvent,
+                filters = filters,
+                selectedFilter = selectedFilter,
+                onFilterSelected = { selectedFilter = it },
+            )
+        }
+
+        animatedItem(key = "animations") { AnimationShowcase() }
+
+        animatedItem(key = "dividers") { DividerShowcase() }
+    }
 }

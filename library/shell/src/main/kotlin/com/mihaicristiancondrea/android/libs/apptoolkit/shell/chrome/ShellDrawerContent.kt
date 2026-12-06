@@ -19,16 +19,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationDrawerItem
@@ -44,16 +38,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIconContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /**
  * The contents of the modal drawer ([showTabs] false: the navigation bar already has the tabs)
@@ -85,14 +80,19 @@ internal fun ColumnScope.ShellDrawerContent(
                     )
                 }
                 if (top.isNotEmpty()) {
-                    HorizontalDivider(Modifier.padding(horizontal = 28.dp, vertical = 8.dp))
+                    HorizontalDivider(
+                        Modifier.padding(
+                            horizontal = MaterialTheme.spacing.extraLarge,
+                            vertical = MaterialTheme.spacing.small,
+                        ),
+                    )
                 }
             }
             top.forEach { entry -> DrawerEntryRow(entry, callbacks, entry.opens(selectedEntry)) }
         },
         footer = {
             footer.forEach { entry -> DrawerEntryRow(entry, callbacks, entry.opens(selectedEntry)) }
-            Spacer(Modifier.size(12.dp))
+            MediumVerticalSpacer()
         },
     )
 }
@@ -112,9 +112,9 @@ private fun DrawerEntryRow(entry: DrawerEntry, callbacks: NavigationCallbacks, s
 @Composable
 private fun DrawerRow(
     label: Int,
-    icon: ToolkitIcon,
+    icon: IconSource,
     onClick: () -> Unit,
-    selectedIcon: ToolkitIcon = icon,
+    selectedIcon: IconSource = icon,
     selected: Boolean = false,
     badge: String? = null,
 ) {
@@ -129,13 +129,13 @@ private fun DrawerRow(
             onClick()
         },
         icon = {
-            AnimatedToolkitIcon(
+            AnimatedIcon(
                 icon = icon,
                 selectedIcon = selectedIcon,
                 selected = selected,
                 clickCount = clicks,
                 contentDescription = null,
-                modifier = Modifier.size(SizeConstants.TwentyFourSize),
+                modifier = Modifier.size(size = MaterialTheme.size.medium),
             )
         },
         badge = badge?.let { text -> { TabBadge(text) } },
@@ -157,17 +157,20 @@ private fun DrawerHeader(graph: ShellGraph) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(NavigationDrawerItemDefaults.ItemPadding)
-            .padding(horizontal = SizeConstants.MediumSize, vertical = 16.dp),
+            .padding(
+                horizontal = MaterialTheme.spacing.medium,
+                vertical = MaterialTheme.spacing.large,
+            ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         graph.appIcon?.let { logo ->
-            ToolkitIconContent(
+            IconFromSource(
                 icon = logo,
                 contentDescription = null,
                 modifier = Modifier.size(logoSize),
                 tint = Color.Unspecified,
             )
-            Spacer(Modifier.width(SizeConstants.MediumSize))
+            MediumHorizontalSpacer()
         }
         Text(
             text = stringResource(graph.appTitle),
@@ -177,9 +180,3 @@ private fun DrawerHeader(graph: ShellGraph) {
         )
     }
 }
-
-internal val PermanentDrawerWidth: Dp = 300.dp
-
-/** A drawer keeps clear of the top and start; its rows pad the bottom themselves, to scroll behind it. */
-internal val DrawerContentInsets: WindowInsets
-    @Composable get() = WindowInsets.safeDrawing.only(WindowInsetsSides.Start + WindowInsetsSides.Top)

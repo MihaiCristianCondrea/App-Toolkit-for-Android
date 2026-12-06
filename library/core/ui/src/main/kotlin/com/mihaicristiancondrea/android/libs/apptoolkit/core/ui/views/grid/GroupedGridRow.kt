@@ -20,10 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 import androidx.compose.runtime.Immutable
 import kotlinx.collections.immutable.ImmutableList
 
-/** One planned row. A [collapsed] row is composed but draws nothing and takes no space. */
+/** One planned row. */
 @Immutable
 internal data class GroupedGridRow(
     val key: String,
     val cells: ImmutableList<GroupedGridCell>,
-    val collapsed: Boolean,
 )

@@ -32,7 +32,7 @@ every supported locale.
 flowchart TD
     Strings[Sample question and answer strings] --> Merge[Resource merge]
     Placeholders[Library placeholder slots] --> Merge
-    Merge --> Local[FaqLocalDataSource]
+    Merge --> Local[ResourceFaqLocalDataSource]
     Local --> Help[Help screen]
 ```
 
@@ -40,9 +40,8 @@ flowchart TD
 
 - This module supplies the library's placeholder resources and the host's FAQ product ID.
   A new or reworded bundled question changes only resources in this module.
-- The content lives here rather than beside the host's toolkit wiring in
-  `:sample:core:apptoolkit`: FAQ copy shares nothing with it beyond having once been convenient to
-  put there.
+- The content lives here rather than beside the host's toolkit wiring in `:sample:app`: FAQ copy
+  shares nothing with it beyond having once been convenient to put there.
 
 ## Public contracts
 

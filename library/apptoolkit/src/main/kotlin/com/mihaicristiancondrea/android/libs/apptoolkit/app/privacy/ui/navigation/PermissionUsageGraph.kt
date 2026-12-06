@@ -21,9 +21,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.n
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.navigation.permissionsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.navigation.privacySettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.navigation.adsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.PrivacySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 
 /**

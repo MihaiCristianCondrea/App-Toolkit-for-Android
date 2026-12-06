@@ -20,4 +20,5 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.co
 /** Logcat tags for the ads data layer. */
 internal object AdsDataLogTags {
     const val ADS_PREFERENCES: String = "AdsPreferences"
+    const val ADS_SDK_INITIALIZER: String = "AdsSdkInitializer"
 }

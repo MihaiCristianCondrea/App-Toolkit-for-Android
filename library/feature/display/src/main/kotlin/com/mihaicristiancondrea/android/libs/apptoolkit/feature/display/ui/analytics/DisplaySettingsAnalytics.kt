@@ -17,10 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 internal const val DISPLAY_SETTINGS_SCREEN_NAME: String = "DisplaySettings"
@@ -61,10 +62,16 @@ internal fun displayActionEvent(
     )
 }
 
-internal fun displayThemeModeEvent(mode: String): AnalyticsEvent = AnalyticsEvent(
+internal fun displayThemeModeEvent(mode: ThemeMode): AnalyticsEvent = AnalyticsEvent(
     name = SettingsAnalytics.Events.THEME_SWITCH,
     params = mapOf(
         SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-        SettingsAnalytics.Params.THEME_MODE to AnalyticsValue.Str(value = mode),
+        SettingsAnalytics.Params.THEME_MODE to AnalyticsValue.Str(
+            value = when (mode) {
+                ThemeMode.FOLLOW_SYSTEM -> "follow_system"
+                ThemeMode.LIGHT -> "light_mode"
+                ThemeMode.DARK -> "dark_mode"
+            },
+        ),
     ),
 )

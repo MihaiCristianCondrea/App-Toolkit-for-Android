@@ -29,4 +29,8 @@
     <string name="weather_effect_off">ปิด</string>
     <string name="weather_effect_rain">ฝน</string>
     <string name="weather_effect_info">โหมดอัตโนมัติจะให้หิมะตกขณะใช้พาเลตต์คริสต์มาส หิมะและฝนจะตกกับทุกพาเลตต์</string>
+    <string name="color_palette">พาเลตสี</string>
+    <string name="screen_and_display_settings">การตั้งค่าหน้าจอและการแสดงผล</string>
+    <string name="summary_dark_theme">ธีมมืดใช้ประโยชน์จากพื้นหลังลึกเพื่อยืดอายุการใช้งานแบตเตอรี่ของคุณอย่างมีนัยสำคัญ ในการเปิดใช้งานเพียงแค่นำทางไปยังตัวจัดการระบบของ Android และเลือกธีมที่คุณต้องการใน</string>
+    <string name="theme_mode">โหมดธีม</string>
 </resources>

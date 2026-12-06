@@ -46,6 +46,7 @@ dependencies {
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
     api(project(":library:core:ui"))
+    api(project(":library:integration:ads"))
     api(project(":library:integration:billing"))
     api(project(":library:navigation"))
 }

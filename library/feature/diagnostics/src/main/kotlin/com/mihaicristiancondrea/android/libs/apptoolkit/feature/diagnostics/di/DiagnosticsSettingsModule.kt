@@ -29,7 +29,7 @@ val diagnosticsSettingsModule: Module = module {
     single<UsageAndDiagnosticsRepository> {
         DefaultUsageAndDiagnosticsRepository(
             dataSource = get(),
-            buildInfoRepository = get(),
+            buildInfo = get(),
             diagnostics = get(),
             consentRepository = get(),
         )

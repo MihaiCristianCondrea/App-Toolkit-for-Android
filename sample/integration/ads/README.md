@@ -10,7 +10,9 @@ logic and the toolkit's advertising components.
 
 - `adsIntegrationModule`, which defines the `AdsConfig` instances for library surfaces (Bottom Nav,
   Help, Support and no-data states).
-- `AdsConstants` (the sample's ad unit IDs and debug/release selection).
+- `AdsConstants`, the sample's release ad unit IDs, and `nativeAdUnitIdForBuild` and
+  `appOpenAdUnitIdForBuild` in `data/transformers`, which pick the Toolkit's test units in debug
+  builds.
 - The sample app's AdMob application ID and the manifest meta-data that publishes it to the merged
   application manifest.
 
@@ -21,7 +23,7 @@ logic and the toolkit's advertising components.
 
 ## Used by
 
-- `:sample:app` to compose the DI graph and to read `AdsConstants.APP_OPEN_UNIT_ID`.
+- `:sample:app` to compose the DI graph and to resolve `AdsConstants.APP_OPEN_UNIT_ID` for the build.
 - `:sample:feature:tiles`, for its three overview placements. More apps and its details are ad-free.
 - Various features in the sample app via the library's Ad components (which inject the `AdsConfig`
   provided here).

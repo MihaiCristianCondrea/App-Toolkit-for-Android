@@ -22,6 +22,7 @@
     <string name="foreground_service">Servicio en primer plano [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normal</string>
+    <string name="other_permissions">Otros permisos</string>
     <string name="permissions">Permisos</string>
     <string name="post_notifications">Enviar notificaciones [POST_NOTIFICATIONS]</string>
     <string name="runtime">Tiempo de ejecución</string>

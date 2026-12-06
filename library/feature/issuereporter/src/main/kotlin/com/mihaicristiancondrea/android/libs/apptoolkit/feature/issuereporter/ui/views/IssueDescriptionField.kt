@@ -25,14 +25,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextField
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldMarkdown
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.GeneralTextFieldStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormatAction
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.GroupedItemPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.constants.IssueReporterUiConstants
 
 /**
  * The report body: the toolkit's Markdown editor, cut into the grouped form above and below it.
@@ -42,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
  * typed, and the formatting bar edits the Markdown source, so someone can fence a stack trace or
  * list reproduction steps without knowing the syntax.
  *
- * Growth is capped at [IssueReporterUiConstants.DESCRIPTION_MAX_LINES] rows; past that the field
+ * Growth is capped at 12 rows; past that the field
  * scrolls internally instead of pushing the rest of the form off screen while a long log is pasted
  * in.
  *
@@ -63,13 +62,12 @@ internal fun IssueDescriptionField(
         modifier = modifier,
         errorText = errorText,
         style = GeneralTextFieldStyle.Grouped,
-        position = GroupedItemPosition.MIDDLE,
-        groupedOuterRadius = IssueReporterUiConstants.GROUP_OUTER_RADIUS,
+        shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = 3).shape,
         placeholder = stringResource(id = R.string.issue_description_placeholder),
-        leadingIcon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Description),
+        leadingIcon = IconSource.Vector(imageVector = Icons.Outlined.Description),
         leadingIconContentDescription = stringResource(id = R.string.issue_description_label),
-        minLines = IssueReporterUiConstants.DESCRIPTION_MIN_LINES,
-        maxLines = IssueReporterUiConstants.DESCRIPTION_MAX_LINES,
+        minLines = 5,
+        maxLines = 12,
         keyboardOptions = KeyboardOptions(
             capitalization = KeyboardCapitalization.Sentences,
             imeAction = ImeAction.Default,

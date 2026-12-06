@@ -20,9 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.navi
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.DisplaySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DisplaySettingsScreen
 
 /**
  * Registers the display settings page for [DisplaySettingsScreen], a detail of the settings list,

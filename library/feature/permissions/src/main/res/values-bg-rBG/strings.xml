@@ -22,6 +22,7 @@
     <string name="foreground_service">Услуга на преден план [FOREGROUND_SERVICE]</string>
     <string name="internet">Интернет [INTERNET]</string>
     <string name="normal">Обикновено</string>
+    <string name="other_permissions">Други разрешения</string>
     <string name="permissions">Разрешения</string>
     <string name="post_notifications">Изпращане на известия [POST_NOTIFICATIONS]</string>
     <string name="runtime">По време на изпълнение</string>

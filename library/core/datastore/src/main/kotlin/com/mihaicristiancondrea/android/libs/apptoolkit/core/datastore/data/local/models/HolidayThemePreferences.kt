@@ -17,10 +17,12 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+
 /** The appearance fields and holiday snapshot that must change in one storage transaction. */
 data class HolidayThemePreferences(
     val paletteId: String,
     val dynamicColors: Boolean,
     val snapshot: HolidayThemeSnapshot?,
-    val themeMode: String = "follow_system",
+    val themeMode: ThemeMode = ThemeMode.FOLLOW_SYSTEM,
 )

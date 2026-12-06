@@ -17,10 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.AnalyticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import java.util.concurrent.atomic.AtomicLong
 
 /**
@@ -47,7 +47,11 @@ internal class ScreenVisitTracker(private val screen: TrackedScreen) {
      */
     val firstInRun: Boolean = OpenedScreens.claim(screen)
 
-    /** The [LocalScreenOpening] the screen was last opened with, null before its first entrance. */
+    /**
+     * The opening counter from
+     * [LocalScreenOpening][com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening],
+     * or null before the first entrance.
+     */
     private var lastOpening: Int? = null
 
     /** The entrance the screen was last opened in. */

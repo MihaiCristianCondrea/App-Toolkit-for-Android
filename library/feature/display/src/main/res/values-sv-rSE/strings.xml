@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Kommer aldrig att aktiveras automatiskt</string>
     <string name="will_turn_on_automatically_by_system">Kommer att aktiveras automatiskt av systemet</string>
     <string name="display">Skärm</string>
+    <string name="dialog_info_language">Anpassa din upplevelse med ditt föredragna språk. Ändringarna träder i kraft omedelbart.</string>
+    <string name="dialog_info_startup">Konfigurerar den första skärmen som presenteras för användarna vid appstart.</string>
+    <string name="dialog_language_subtitle">Välj ditt föredragna språk</string>
+    <string name="dialog_startup_subtitle">Välj din föredragna startsida</string>
+    <string name="select_language_title">Välj språk</string>
+    <string name="startup_page">Startsida</string>
 </resources>

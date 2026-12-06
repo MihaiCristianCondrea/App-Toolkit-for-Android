@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.transformers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -29,20 +29,13 @@ import kotlinx.coroutines.flow.map
  *
  * The first emission is the stored state, so a collector never sees placeholder defaults
  * that it could act on, such as the theme page scrolling its palette row to the selection. The
- * source fills in its own default for a missing key. [themeModeDefault] and
- * [staticPaletteIdDefault] replace blank stored values.
+ * source supplies the decoded theme selection, and an unsupported static palette id becomes the
+ * default palette.
  *
  * It follows [ThemePreferencesDataSource.storedPreferences], so with the Toolkit's data source a
  * write that changes several values, such as a palette choice, arrives as one state.
  */
-internal fun ThemePreferencesDataSource.themePreferencesState(
-    themeModeDefault: String = DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
-    staticPaletteIdDefault: String = StaticPaletteIds.DEFAULT,
-): Flow<ThemePreferencesState> = storedPreferences.map { stored ->
-    stored.copy(
-        themeMode = stored.themeMode.ifBlank { themeModeDefault },
-        staticPaletteId = StaticPaletteIds.sanitize(stored.staticPaletteId).ifBlank {
-            StaticPaletteIds.sanitize(staticPaletteIdDefault)
-        },
-    )
-}
+internal fun ThemePreferencesDataSource.themePreferencesState(): Flow<ThemePreferencesState> =
+    storedPreferences.asStorageFlow().map { stored ->
+        stored.copy(staticPaletteId = sanitizeStaticPaletteId(id = stored.staticPaletteId))
+    }

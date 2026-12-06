@@ -35,10 +35,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.*
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -61,7 +63,7 @@ class GeneralButtonTest {
                     GeneralButtonStyle.entries.forEach { style ->
                         GeneralButton(
                             onClick = { clicks++ }, style = style, enabled = enabled.value,
-                            icon = ToolkitIcon.Vector(Icons.Default.Add),
+                            icon = IconSource.Vector(Icons.Default.Add),
                             contentDescription = style.name,
                         )
                     }
@@ -79,12 +81,62 @@ class GeneralButtonTest {
         compose.runOnIdle { assertEquals(5, clicks); assertEquals(5, haptics) }
     }
 
+    @Test fun iconOnlyButtonsKeepMinimum48dpTouchTargetWithDefaultsAndCustomColors() {
+        compose.setContent {
+            MaterialTheme {
+                Column {
+                    GeneralButton(
+                        onClick = {},
+                        style = GeneralButtonStyle.Tonal,
+                        icon = IconSource.Vector(Icons.Default.Add),
+                        contentDescription = "Default tonal",
+                    )
+                    GeneralButton(
+                        onClick = {},
+                        style = GeneralButtonStyle.Tonal,
+                        icon = IconSource.Vector(Icons.Default.Add),
+                        contentDescription = "Custom tonal",
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    GeneralButton(
+                        onClick = {},
+                        style = GeneralButtonStyle.Tonal,
+                        measurements = ButtonMeasurements.ExtraSmall,
+                        icon = IconSource.Vector(Icons.Default.Add),
+                        contentDescription = "Extra small tonal",
+                        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                        contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    GeneralButton(
+                        onClick = {},
+                        style = GeneralButtonStyle.Text,
+                        icon = IconSource.Vector(Icons.Default.Add),
+                        contentDescription = "Default text",
+                    )
+                }
+            }
+        }
+
+        val minTouchPx = with(compose.density) { 48.dp.toPx() }
+        listOf("Default tonal", "Custom tonal", "Extra small tonal", "Default text").forEach { description ->
+            val node = compose.onNodeWithContentDescription(description)
+                .assertHasClickAction()
+                .fetchSemanticsNode()
+            assertTrue(node.touchBoundsInRoot.width >= minTouchPx - 0.5f)
+            assertTrue(node.touchBoundsInRoot.height >= minTouchPx - 0.5f)
+        }
+        val compactBounds = compose.onNodeWithContentDescription("Extra small tonal").getUnclippedBoundsInRoot()
+        assertEquals(32f, (compactBounds.right - compactBounds.left).value, 1f)
+        assertEquals(32f, (compactBounds.bottom - compactBounds.top).value, 1f)
+    }
+
     @Test fun labelledIconsAreDecorativeAndExplicitDescriptionReplacesLabel() {
         compose.setContent {
             MaterialTheme {
                 Column {
-                    GeneralButton(onClick = {}, label = "Save", icon = ToolkitIcon.Vector(Icons.Default.Add))
-                    GeneralButton(onClick = {}, label = "Next", icon = ToolkitIcon.Vector(Icons.Default.Add),
+                    GeneralButton(onClick = {}, label = "Save", icon = IconSource.Vector(Icons.Default.Add))
+                    GeneralButton(onClick = {}, label = "Next", icon = IconSource.Vector(Icons.Default.Add),
                         iconPosition = ButtonIconPosition.End, contentDescription = "Next page")
                 }
             }
@@ -104,7 +156,7 @@ class GeneralButtonTest {
             MaterialTheme {
                 GeneralButton(
                     onClick = { clicks++ },
-                    icon = ToolkitIcon.Bitmap(imageBitmap = bitmap),
+                    icon = IconSource.Bitmap(imageBitmap = bitmap),
                     contentDescription = "Bitmap action",
                 )
             }
@@ -125,11 +177,11 @@ class GeneralButtonTest {
                             Row {
                                 GeneralButton(onClick = { clicks++ }, style = style, label = style.name)
                                 GeneralButton(onClick = {}, style = style, label = "Next",
-                                    icon = ToolkitIcon.Vector(Icons.Default.Add), iconPosition = ButtonIconPosition.End)
-                                GeneralButton(onClick = {}, style = style, icon = ToolkitIcon.Vector(Icons.Default.Add),
+                                    icon = IconSource.Vector(Icons.Default.Add), iconPosition = ButtonIconPosition.End)
+                                GeneralButton(onClick = {}, style = style, icon = IconSource.Vector(Icons.Default.Add),
                                     contentDescription = "${style.name} icon")
                                 GeneralButton(onClick = {}, style = style, enabled = false,
-                                    icon = ToolkitIcon.Vector(Icons.Default.Add), contentDescription = "${style.name} disabled")
+                                    icon = IconSource.Vector(Icons.Default.Add), contentDescription = "${style.name} disabled")
                             }
                         }
                     }

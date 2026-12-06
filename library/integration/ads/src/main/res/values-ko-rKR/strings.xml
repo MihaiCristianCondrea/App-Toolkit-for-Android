@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">관심사를 기반으로 광고를 맞춤 설정하는 방법 선택</string>
     <string name="error_ads_settings_storage">저장소 오류가 발생했습니다.</string>
     <string name="error_ads_consent_failed">동의 정보를 불러오지 못했습니다</string>
+    <string name="sponsored_ad_label_plain">스폰서 광고</string>
 </resources>

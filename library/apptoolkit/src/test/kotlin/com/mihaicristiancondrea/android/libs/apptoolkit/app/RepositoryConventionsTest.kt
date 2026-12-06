@@ -22,20 +22,11 @@ import java.io.File
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** Guards the repositories placement and naming rules used by every active Android module. */
+/**
+ * Guards repository naming and package layout in every active Android module. Where a repository
+ * lives is checked by `checkModuleBoundaries`.
+ */
 class RepositoryConventionsTest {
-
-    @Test
-    fun `repositories live in data repository packages`() {
-        val misplaced = productionSources()
-            // Shared test fixtures use src/main so other modules can consume them in tests.
-            .filterNot { it.relativePath().startsWith("library/core/testing/") }
-            .filter { it.name.endsWith(REPOSITORY_FILE_SUFFIX) }
-            .filterNot { source -> DATA_REPOSITORY_PACKAGES.any(source.parentPath()::endsWith) }
-            .map { it.relativePath() }
-
-        assertEquals(emptyList(), misplaced)
-    }
 
     @Test
     fun `repository implementations do not use Impl naming`() {
@@ -96,10 +87,6 @@ class RepositoryConventionsTest {
         const val MAIN_SOURCE_SET = "/src/main/"
         const val KOTLIN_EXTENSION = "kt"
 
-        // TelemetryRepository keeps its published name in core.common.telemetry: it is a
-        // cross-cutting contract, not application data. checkModuleBoundaries allows the same.
-        val DATA_REPOSITORY_PACKAGES = listOf("/data/repositories", "/core/common/telemetry")
-        const val REPOSITORY_FILE_SUFFIX = "Repository.kt"
         const val REPOSITORY_IMPL = "RepositoryImpl"
 
         // Match prefixed repository class names; a literal `class RepositoryImpl` would miss them.

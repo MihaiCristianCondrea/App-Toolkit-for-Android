@@ -20,12 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.MeasureTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.PlayTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersCalculateTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersChanceTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersSecondaryTools
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -35,7 +30,7 @@ import kotlin.test.assertTrue
 
 class AdditionalToolsCatalogTest {
     @Test
-    fun `offline tools have visual mappings and calculation tools move to NumbersScreen`() = runTest {
+    fun `the catalog leaves workspace tools out and keeps the bell in toys`() = runTest {
         val source = object : QuickSettingsTilesLocalDataSource {
             override val supportsAddTileRequest = true
             override suspend fun activeTileComponents() = emptySet<String>()
@@ -56,29 +51,12 @@ class AdditionalToolsCatalogTest {
         assertFalse(ToolkitTileIds.RANDOM_NUMBER in catalogIds)
         assertFalse(ToolkitTileIds.COUNTER in catalogIds)
         assertFalse(ToolkitTileIds.DICE_ROLL in catalogIds)
-
-        val protractor = MeasureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
-        assertNull(protractor.requestKey)
-        assertEquals(ToolkitTileStatus.Available, protractor.status)
-
-        val visuals = MeasureTools.single { it.id == ToolkitTileIds.PROTRACTOR }
-        assertTrue(visuals.titleResId != 0 && visuals.summaryResId != 0)
-        assertFalse(catalogIds.any { id -> PlayTools.any { it.id == id } })
+        assertFalse(ToolkitTileIds.DECISION_WHEEL in catalogIds)
+        assertFalse(ToolkitTileIds.COIN_FLIP in catalogIds)
         assertTrue(ToolkitTileIds.WATER_EJECT in catalogIds)
         val bell = categories.single { it.id == "toys" }.tiles.single()
         assertEquals(ToolkitTileIds.BELL, bell.id)
         assertNull(bell.requestKey)
         assertEquals(ToolkitTileStatus.Available, bell.status)
-        assertTrue(PlayTools.any { it.id == bell.id })
-
-        assertEquals(
-            listOf(ToolkitTileIds.UNIT_CONVERTER, ToolkitTileIds.BILL_SPLITTER),
-            NumbersCalculateTools.map { it.id },
-        )
-        assertEquals(
-            listOf(ToolkitTileIds.COUNTER, ToolkitTileIds.REACTION_TEST),
-            NumbersChanceTools.map { it.id },
-        )
-        assertTrue(NumbersSecondaryTools.all { it.titleResId != 0 && it.summaryResId != 0 })
     }
 }

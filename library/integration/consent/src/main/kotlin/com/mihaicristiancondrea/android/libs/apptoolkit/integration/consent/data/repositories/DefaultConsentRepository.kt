@@ -19,13 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryCollection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.TelemetryCollection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentTimeoutConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.ConsentPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
@@ -61,7 +61,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 class DefaultConsentRepository(
     private val remote: ConsentRemoteDataSource,
     private val local: ConsentPreferencesDataSource,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val buildInfo: BuildInfo,
     private val diagnostics: DiagnosticsReporter,
     private val collection: TelemetryCollection,
     dispatchers: DispatcherProvider = StandardDispatchers(),
@@ -100,7 +100,7 @@ class DefaultConsentRepository(
                 "showIfRequired" to showIfRequired.toString(),
             ),
         )
-        if (!host.isAlive) {
+        if (!host.activity.isAvailable) {
             diagnostics.logBreadcrumb(
                 message = "Consent request skipped for a finishing host",
                 attributes = mapOf("host" to hostName),
@@ -112,7 +112,7 @@ class DefaultConsentRepository(
         }
 
         while (true) {
-            if (!host.isAlive) {
+            if (!host.activity.isAvailable) {
                 throw ConsentException(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
@@ -154,6 +154,10 @@ class DefaultConsentRepository(
      * [InFlightConsentRequest.result], so a caller that stops waiting never cancels it for the
      * others. A round trip cancelled with its scope (including when [requestScope] was already
      * cancelled) ends as [ConsentException.Reason.REQUEST_FAILED].
+     *
+     * Clearing [inFlightRequest] happens only under [requestMutex] when the round trip ends. A
+     * completed request that is still published is ignored by the next caller, so nothing outside
+     * the mutex can clobber a newer request.
      *
      * The caller must hold [requestMutex].
      */
@@ -203,9 +207,6 @@ class DefaultConsentRepository(
                     ),
                 )
             }
-            if (inFlightRequest === request) {
-                inFlightRequest = null
-            }
         }
 
         return request
@@ -224,7 +225,7 @@ class DefaultConsentRepository(
         val result: CompletableDeferred<Unit>,
     ) {
         val isHostAlive: Boolean
-            get() = hostRef.get()?.isAlive == true
+            get() = hostRef.get()?.activity?.isAvailable == true
     }
 
     override suspend fun applyInitialConsent() {
@@ -257,6 +258,6 @@ class DefaultConsentRepository(
 
     /** Reads every choice from one Preferences emission. Unset choices are granted in release only. */
     private suspend fun readPersistedSettings(): ConsentSettings = storageCall {
-        local.settings(default = !buildInfoRepository.isDebugBuild).first()
+        local.settings(default = !buildInfo.isDebugBuild).first()
     }
 }

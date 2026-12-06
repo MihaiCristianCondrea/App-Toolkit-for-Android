@@ -34,12 +34,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 
 /**
  * A [FilterChip] with the toolkit's click feedback, bounce, and GA4 logging.
@@ -67,7 +67,7 @@ fun CommonFilterChip(
     onClick: () -> Unit,
     label: String,
     modifier: Modifier = Modifier,
-    icon: ToolkitIcon? = null,
+    icon: IconSource? = null,
     hasAnimation: Boolean = true,
     leadingIcon: (@Composable (() -> Unit))? = null,
     ga4Event: Ga4EventData? = null,
@@ -109,12 +109,16 @@ fun CommonFilterChip(
 @Composable
 private fun FilterChipLeadingIcon(
     selected: Boolean,
-    icon: ToolkitIcon?,
+    icon: IconSource?,
 ) {
     when {
-        selected -> Icon(imageVector = Icons.Filled.Check, contentDescription = null)
+        selected -> Icon(
+            imageVector = Icons.Filled.Check,
+            contentDescription = null,
+            modifier = Modifier.size(size = FilterChipDefaults.IconSize),
+        )
 
-        icon != null -> AnimatedToolkitIcon(
+        icon != null -> AnimatedIcon(
             icon = icon,
             clickCount = 0,
             contentDescription = null,

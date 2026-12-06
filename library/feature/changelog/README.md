@@ -11,7 +11,6 @@ and the bottom sheet that renders it.
   shared settings file. The dialog fetches remotely and does not use the stored values.
 - Remote changelog retrieval and Markdown-to-release mapping through `ChangelogRepository`, with an
   Android App Metadata API lookup, a legacy Markdown fallback, and `ChangelogRelease` models.
-- `GetChangelogUseCase`, which queries the repository using the installed host package and version.
 - `ChangelogDialog`, its ViewModel and state, and the stateless release list that renders the
   mapped releases without parsing Markdown in the UI layer.
 
@@ -47,9 +46,8 @@ flowchart TD
     Host --> Content["ChangelogDialogContent"]
     Content -->|"ChangelogEvent.Load on retry"| VM["ChangelogViewModel"]
     VM -->|"ChangelogUiState"| Host
-    VM --> UseCase["GetChangelogUseCase"]
-    UseCase --> Build["BuildInfoRepository"]
-    UseCase --> Repo["ChangelogRepository / DefaultChangelogRepository"]
+    VM --> Build["BuildInfo"]
+    VM --> Repo["ChangelogRepository / DefaultChangelogRepository"]
     Repo --> Remote["ChangelogRemoteDataSource"]
     Remote --> Api["Android App Metadata API"]
     Remote --> Legacy["Legacy Markdown URL"]
@@ -65,8 +63,9 @@ flowchart TD
   use their own text. The sheet shows Retry only when the failure is retryable, and reopening the
   dialog from a failed or empty state automatically dispatches `ChangelogEvent.Load`. `ScreenHost`
   reports visits and load states, and `ifIsActive` keeps a fetch running when a duplicate load is
-  requested. A changelog with no releases is `Loadable.Empty`, shown as no new updates. Neither the
-  ViewModel nor the repository needs a dispatcher: Ktor suspends.
+  requested. A changelog with no releases is `Loadable.Empty`, shown as no new updates. Ktor suspends, so
+  the fetch needs no dispatcher; the repository runs only the CPU-bound Markdown parse on
+  `DispatcherProvider.default`, keeping `getChangelog` main-safe.
 - The package endpoint is authoritative and the legacy URL is a compatibility fallback, used only
   when the package name is blank or the endpoint answers 404, so a host that has not been published
   to the metadata API still shows release notes.
@@ -84,15 +83,16 @@ flowchart TD
 ## Public contracts
 
 - `ChangelogPreferencesDataSource` and its default in `data/local`, using the shared settings file.
-- `ChangelogRelease` in `data/models`, `ChangelogRepository`, `GetChangelogUseCase`,
-  `ChangelogViewModel`, `ChangelogUiState`, `ChangelogEvent`, `ChangelogDialog`, and
-  `changelogModule`. `ChangelogDialogContent` is internal.
+- `ChangelogRelease` in `data/models`, `ChangelogRepository`, `ChangelogViewModel`,
+  `ChangelogUiState`, `ChangelogEvent`, `ChangelogDialog`, and `changelogModule`. `ChangelogDialogContent` is internal.
 
 ## Internal implementations
 
-- HTTP fetch in `data/remote/ChangelogRemoteDataSource`, its `data/remote/models/MarkdownResponse`,
+- HTTP fetch in `data/remote/ChangelogRemoteDataSource`, its `data/remote/models/MarkdownResponseDto`,
   status-to-`NetworkException` mapping, fallback selection, and Markdown-to-release mapping in
-  `data/remote/mappers/ChangelogReleaseMappers.kt`. The remote source and response model are public
+  `data/remote/mappers/ChangelogReleaseMappers.kt`. The Markdown syntax it reads (headings outside
+  code fences, thematic breaks and fences) is interpreted in
+  `data/remote/converters/ChangelogMarkdownConverter.kt`. The remote source and response model are public
   for callers that construct the repository directly.
 
 ## Current risks
@@ -104,8 +104,7 @@ metadata API, a 404 silently changes which document the user reads.
 
 Markdown release extraction and thematic-break section splitting live in
 `data/remote/mappers/ChangelogReleaseMappers.kt` rather than in the UI layer.
-`ChangelogRepository.getChangelog(packageName, currentVersion)` and `GetChangelogUseCase.invoke()`
-return `List<ChangelogRelease>`, and `ChangelogUiState` exposes
+`ChangelogRepository.getChangelog(packageName, currentVersion)` returns `List<ChangelogRelease>`, and `ChangelogUiState` exposes
 `releases: Loadable<ImmutableList<ChangelogRelease>>`. `ChangelogHistory` and the `ui/parsers`
 package are removed.
 `DefaultChangelogRepository` takes `ChangelogRemoteDataSource` directly instead of an HttpClient.

@@ -27,7 +27,8 @@ to the target. Standalone Android apps can use the same layout with the AndroidX
   [XLocalDataSource.kt](../templates/data/XLocalDataSource.kt.txt),
   [XRemoteDataSource.kt](../templates/data/XRemoteDataSource.kt.txt),
   [XDto.kt](../templates/data/XDto.kt.txt), [XModel.kt](../templates/data/XModel.kt.txt),
-  [XMappers.kt](../templates/data/XMappers.kt.txt).
+  [XMappers.kt](../templates/data/XMappers.kt.txt),
+  [XSettingsSearchDataSource.kt](../templates/data/XSettingsSearchDataSource.kt.txt).
 - **Domain.** [XUseCase.kt](../templates/domain/XUseCase.kt.txt). Select this only when the feature offers quantity-based
   availability. The basic catalog ViewModel reads the repository directly.
 - **DI.** [XModule.kt](../templates/di/XModule.kt.txt).
@@ -36,13 +37,13 @@ to the target. Standalone Android apps can use the same layout with the AndroidX
   [XViewModel.kt](../templates/ui/XViewModel.kt.txt), [XUiState.kt](../templates/ui/XUiState.kt.txt),
   [XEvent.kt](../templates/ui/XEvent.kt.txt),
   [XOperationNames.kt](../templates/ui/XOperationNames.kt.txt),
-  [XConstants.kt](../templates/ui/XConstants.kt.txt), [XAnalytics.kt](../templates/ui/XAnalytics.kt.txt),
+  [XConstants.kt](../templates/ui/XConstants.kt.txt) for a shared value or stable key,
+  [XAnalytics.kt](../templates/ui/XAnalytics.kt.txt),
   [XNavigation.kt](../templates/ui/XNavigation.kt.txt),
-  [XSettingsSearchProvider.kt](../templates/ui/XSettingsSearchProvider.kt.txt),
   [XItem.kt](../templates/ui/XItem.kt.txt), [XUiMappers.kt](../templates/ui/XUiMappers.kt.txt),
   [XView.kt](../templates/ui/XView.kt.txt), [XViewPreview.kt](../templates/ui/XViewPreview.kt.txt).
 - **Tests.** [XViewModelTest.kt](../templates/testing/XViewModelTest.kt.txt),
-  [XRepositoryTest.kt](../templates/testing/XRepositoryTest.kt.txt).
+  [DefaultXRepositoryTest.kt](../templates/testing/DefaultXRepositoryTest.kt.txt).
 
 The full catalog uses a Ktor client configured for JSON, Kotlin serialization, Compose, Koin,
 and the Toolkit UI, navigation and network APIs. The host loads `xModule`, binds the client and
@@ -57,9 +58,10 @@ binding. For a remote-only feature, omit the contract and remove its constructor
 offline fallback from the repository starter. The repository test exercises the full version.
 
 If the host uses the example navigation, call `xScreen(onOpenDetails = ...)` in its shell graph
-and use the host's existing key serialization configuration. Use the settings search provider
-only if the destination should appear in settings search, and register it under a distinct
-Koin qualifier in the owning module. Reuse a registered destination when one already fits.
+and use the host's existing key serialization configuration. Add the settings search data source
+only if the destination should appear in settings search. Bind it as a `SettingsSearchDataSource`
+under a distinct Koin qualifier in the owning module, such as `named("x")`, and add an
+`implementation` dependency on `:library:feature:settings`, the shared settings capability. Reuse a registered destination when one already fits.
 
 The content preview uses ready data. Supply preview-safe slots or bindings before previewing
 empty or failure states that resolve dependencies from Koin.

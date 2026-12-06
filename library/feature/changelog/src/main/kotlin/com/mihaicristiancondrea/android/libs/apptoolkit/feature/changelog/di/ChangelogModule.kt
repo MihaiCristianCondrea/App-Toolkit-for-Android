@@ -17,14 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants.AppToolkitDiConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.local.ChangelogPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.local.DefaultChangelogPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.ChangelogRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.ChangelogRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.repositories.DefaultChangelogRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.domain.usecases.GetChangelogUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogViewModel
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -34,7 +33,8 @@ import org.koin.dsl.module
 /**
  * Registers changelog loading and host storage bindings.
  *
- * The host supplies the API base URL, legacy Markdown URL, settings DataStore and telemetry.
+ * The host supplies the API base URL, legacy Markdown URL, settings DataStore, telemetry and the
+ * `DispatcherProvider` that runs the Markdown parse off the caller's thread.
  */
 val changelogModule: Module = module {
     single<ChangelogPreferencesDataSource> {
@@ -45,7 +45,7 @@ val changelogModule: Module = module {
         )
     }
     single { ChangelogRemoteDataSource(client = get(), diagnostics = get()) }
-    single<DefaultChangelogRepository> {
+    single<ChangelogRepository> {
         DefaultChangelogRepository(
             remoteDataSource = get(),
             apiBaseUrl = get(
@@ -55,20 +55,14 @@ val changelogModule: Module = module {
                 qualifier = named(name = AppToolkitDiConstants.GITHUB_CHANGELOG),
             ),
             diagnostics = get(),
-        )
-    }
-    single<ChangelogRepository> { get<DefaultChangelogRepository>() }
-
-    single<GetChangelogUseCase> {
-        GetChangelogUseCase(
-            repository = get(),
-            buildInfoRepository = get(),
+            dispatchers = get(),
         )
     }
 
     viewModel {
         ChangelogViewModel(
-            getChangelogUseCase = get(),
+            changelogRepository = get(),
+            buildInfo = get(),
             telemetryRepository = get(),
         )
     }

@@ -25,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
@@ -33,6 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.c
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.states.UsageAndDiagnosticsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.FirebaseConsentDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.lists.UsageAndDiagnosticsList
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -45,11 +47,13 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun UsageAndDiagnosticsScreen() {
     val viewModel: UsageAndDiagnosticsViewModel = koinViewModel()
+    val privacyPolicyUrl = koinInject<LegalLinks>().privacyPolicyUrl
     val state: UsageAndDiagnosticsUiState by viewModel.state.collectAsStateWithLifecycle()
 
     ScreenHost(screen = USAGE_DIAGNOSTICS_SCREEN, status = state.settings, viewModel = viewModel) {
         UsageAndDiagnosticsScreenContent(
             state = state,
+            privacyPolicyUrl = privacyPolicyUrl,
             onEvent = viewModel::onEvent,
             contentPadding = contentPadding(),
         )
@@ -67,6 +71,7 @@ fun UsageAndDiagnosticsScreen() {
 @Composable
 internal fun UsageAndDiagnosticsScreenContent(
     state: UsageAndDiagnosticsUiState,
+    privacyPolicyUrl: String,
     onEvent: (UsageAndDiagnosticsEvent) -> Unit,
     modifier: Modifier = Modifier,
     contentPadding: PaddingValues = PaddingValues(),
@@ -81,6 +86,7 @@ internal fun UsageAndDiagnosticsScreenContent(
     ) { (settings) ->
         UsageAndDiagnosticsList(
             settings = settings,
+            privacyPolicyUrl = privacyPolicyUrl,
             onEvent = onEvent,
             onOpenPrivacyChoices = { privacyChoicesVisible = true },
             contentPadding = contentPadding,

@@ -17,11 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AppToolkitDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.appToolkitDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AppToolkitDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.appToolkitDefaults
 
 /**
  * How the sample behaves out of the box. `appGraph` takes the navigation half and `MainActivity`

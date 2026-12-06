@@ -22,6 +22,7 @@
     <string name="foreground_service">บริการเบื้องหน้า [FOREGROUND_SERVICE]</string>
     <string name="internet">อินเทอร์เน็ต [INTERNET]</string>
     <string name="normal">ปกติ</string>
+    <string name="other_permissions">สิทธิ์อื่นๆ</string>
     <string name="permissions">สิทธิ์การเข้าถึง</string>
     <string name="post_notifications">โพสต์การแจ้งเตือน [POST_NOTIFICATIONS]</string>
     <string name="runtime">ระหว่างการทำงาน</string>

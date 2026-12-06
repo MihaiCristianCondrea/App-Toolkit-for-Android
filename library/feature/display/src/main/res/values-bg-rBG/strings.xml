@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Никога няма да се включи автоматично</string>
     <string name="will_turn_on_automatically_by_system">Ще се включи автоматично от системата</string>
     <string name="display">Екран</string>
+    <string name="dialog_info_language">Персонализирайте изживяването си с предпочитания език. Промените в езика се прилагат незабавно.</string>
+    <string name="dialog_info_startup">Конфигурира началния екран, показван на потребителите при стартиране на приложението. Тази настройка може да се персонализира според специфични потребителски сегменти или продуктови цели.</string>
+    <string name="dialog_language_subtitle">Изберете предпочитания език</string>
+    <string name="dialog_startup_subtitle">Изберете предпочитаната начална страница</string>
+    <string name="select_language_title">Изберете език</string>
+    <string name="startup_page">Начална страница</string>
 </resources>

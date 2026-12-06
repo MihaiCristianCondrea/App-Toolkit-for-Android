@@ -17,11 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.constants
 
-/** The keys of the sample's settings rows, for analytics and as list item keys. */
+/**
+ * The keys of the sample's settings rows, for analytics, as list item keys and to match each row
+ * to its style, and the keys of the actions the rows run.
+ */
 object SettingsConstants {
     const val KEY_SETTINGS_NOTIFICATION: String = "notifications"
     const val KEY_SETTINGS_DISPLAY: String = "display"
     const val KEY_SETTINGS_SECURITY_AND_PRIVACY: String = "security_and_privacy"
     const val KEY_SETTINGS_ADVANCED: String = "advanced"
     const val KEY_SETTINGS_ABOUT: String = "about"
+    const val ACTION_OPEN_NOTIFICATION_SETTINGS: String = "open_notification_settings"
 }

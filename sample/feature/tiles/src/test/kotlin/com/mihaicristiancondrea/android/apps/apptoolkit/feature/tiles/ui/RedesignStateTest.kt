@@ -18,17 +18,21 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import androidx.lifecycle.SavedStateHandle
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BillCurrency
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BillSplitterRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.UnitConversionRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.BillSplitterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.UnitConverterToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.WheelToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.WaterEjectToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.protractorGeometry
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.contracts.UnitConverterToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.contracts.WaterEjectToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.models.protractorGeometry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -45,7 +49,7 @@ class RedesignStateTest {
     companion object { @JvmField @RegisterExtension val dispatcher = UnconfinedDispatcherExtension() }
     @Test fun currencyTipAndRestoration() {
         val saved = SavedStateHandle()
-        val model = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository(), saved)
+        val model = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), saved)
         model.onEvent(BillSplitterToolEvent.BillChanged("100"))
         model.onEvent(BillSplitterToolEvent.PeopleChanged("3"))
         model.onEvent(BillSplitterToolEvent.CurrencySelected(BillCurrency.JPY))
@@ -54,7 +58,7 @@ class RedesignStateTest {
         assertEquals(BigDecimal("34"), model.state.value.result?.perPerson)
         assertEquals(15, model.state.value.tipPercent)
         model.onEvent(BillSplitterToolEvent.Dismiss)
-        val restored = BillSplitterToolViewModel(BillSplitterRepository(), FakeTelemetryRepository(), saved)
+        val restored = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), saved)
         assertEquals(model.state.value, restored.state.value)
         restored.onEvent(BillSplitterToolEvent.BillChanged("100.50"))
         assertTrue(restored.state.value.invalidInput)
@@ -64,24 +68,24 @@ class RedesignStateTest {
     }
     @Test fun rulerDraftReadingAndRangeRestore() {
         val preferences = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource()
-        val repository = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository(preferences)
+        val repository = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository(preferences)
         val saved = SavedStateHandle()
         val first = RulerToolViewModel(repository, FakeTelemetryRepository(), saved)
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.RangeChanged(.2f,.8f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.MarkerMoved(.3f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.ScaleChanged(1.4f))
-        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.Dismiss)
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.RangeChanged(.2f,.8f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.MarkerMoved(.3f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.ScaleChanged(1.4f))
+        first.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.Dismiss)
         val restored = RulerToolViewModel(repository, FakeTelemetryRepository(), saved)
         assertEquals(first.state.value, restored.state.value)
         assertEquals(.3f, restored.state.value.marker)
         assertEquals(.2f, restored.state.value.start)
         assertEquals(.8f, restored.state.value.end)
-        restored.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.RulerToolEvent.SaveScale)
+        restored.onEvent(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent.SaveScale)
         assertEquals(1.4f, preferences.rulerScale.value)
     }
     @Test fun converterSwapAndRestoration() {
         val saved = SavedStateHandle()
-        val model = UnitConverterToolViewModel(UnitConversionRepository(), FakeTelemetryRepository(), saved)
+        val model = UnitConverterToolViewModel(ConvertUnitUseCase(), FakeTelemetryRepository(), saved)
         model.onEvent(UnitConverterToolEvent.InputChanged("2", true))
         model.onEvent(UnitConverterToolEvent.Swap)
         assertEquals(ConversionUnit.Centimetre, model.state.value.from)
@@ -91,7 +95,7 @@ class RedesignStateTest {
         model.onEvent(UnitConverterToolEvent.Swap)
         assertEquals("3", model.state.value.left)
         assertEquals("300", model.state.value.right)
-        val restored = UnitConverterToolViewModel(UnitConversionRepository(), FakeTelemetryRepository(), saved)
+        val restored = UnitConverterToolViewModel(ConvertUnitUseCase(), FakeTelemetryRepository(), saved)
         assertEquals(model.state.value, restored.state.value)
     }
     @Test fun wheelSelectionDuplicateSpinAndRestoration() {
@@ -138,7 +142,7 @@ class RedesignStateTest {
         var starts = 0
         var releases = 0
         var fail = false
-        val source = object : SpeakerAudioDataSource {
+        val source = object : WaterEjectRepository {
             override suspend fun playCycle(onSecond: (Int) -> Unit) {
                 starts++
                 try {
@@ -148,7 +152,7 @@ class RedesignStateTest {
                 } finally { releases++ }
             }
         }
-        val model = WaterEjectToolViewModel(WaterEjectRepository(source), FakeTelemetryRepository())
+        val model = WaterEjectToolViewModel(source, FakeTelemetryRepository())
         model.onEvent(WaterEjectToolEvent.Start)
         model.onEvent(WaterEjectToolEvent.Start)
         assertEquals(1, starts)

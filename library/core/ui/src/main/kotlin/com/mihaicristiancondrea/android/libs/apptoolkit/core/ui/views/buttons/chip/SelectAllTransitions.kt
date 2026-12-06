@@ -24,14 +24,14 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.TransitionConstants
 
 /**
  * A collection of predefined transitions for animating content changes,
  * specifically designed for selection states like in chips or checkboxes.
  */
 object SelectAllTransitions {
-    private const val DURATION = 300
-    private val fadeScaleSpec = tween<Float>(DURATION)
+    private val fadeScaleSpec = tween<Float>(TransitionConstants.SELECT_ALL_DURATION_MILLIS)
 
     val fadeScale: ContentTransform by lazy {
         (fadeIn(animationSpec = fadeScaleSpec) + scaleIn(animationSpec = fadeScaleSpec))

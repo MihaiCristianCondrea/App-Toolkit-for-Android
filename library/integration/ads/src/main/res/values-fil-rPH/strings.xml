@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Piliin kung paano namin pini-personalize ang mga ad para sa iyo batay sa iyong mga interes</string>
     <string name="error_ads_settings_storage">Error sa storage.</string>
     <string name="error_ads_consent_failed">Hindi ma-load ang impormasyon ng pahintulot</string>
+    <string name="sponsored_ad_label_plain">Naka-sponsor na ad</string>
 </resources>

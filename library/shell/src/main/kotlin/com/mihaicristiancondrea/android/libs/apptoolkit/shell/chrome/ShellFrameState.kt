@@ -27,7 +27,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 
 /** What the navigation beside the content shares with the shell drawn next to it. */
 @Stable

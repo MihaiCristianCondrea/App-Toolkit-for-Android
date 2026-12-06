@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.form
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
 
 /** Resolves the optional summary resource of a [DisplayRow] into display text. */
 @Composable

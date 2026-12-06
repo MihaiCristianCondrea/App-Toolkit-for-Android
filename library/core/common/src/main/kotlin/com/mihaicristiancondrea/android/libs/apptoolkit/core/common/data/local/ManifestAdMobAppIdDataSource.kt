@@ -24,7 +24,9 @@ import android.os.Bundle
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeAdMobAppId
 import kotlinx.coroutines.withContext
 
 /**
@@ -51,37 +53,37 @@ class ManifestAdMobAppIdDataSource(
             }
             .getOrNull()
 
-        val rawValue: String? = metaData?.getString(AdMobAppIdDataSource.MANIFEST_METADATA_KEY)
+        val rawValue: String? = metaData?.getString(AdMobAppIdConstants.MANIFEST_METADATA_KEY)
         if (rawValue == null) {
             Log.w(
                 AdMobAppIdLogTags.AD_MOB_APP_ID_DATA_SOURCE,
-                "No ${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data declared by the host app."
+                "No ${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data declared by the host app."
             )
             return null
         }
 
-        val sanitized: String? = AdMobAppIdDataSource.sanitize(rawValue)
+        val sanitized: String? = sanitizeAdMobAppId(rawValue)
         if (sanitized == null) {
             Log.w(
                 AdMobAppIdLogTags.AD_MOB_APP_ID_DATA_SOURCE,
-                "Ignoring ${AdMobAppIdDataSource.MANIFEST_METADATA_KEY}: value does not match the " +
+                "Ignoring ${AdMobAppIdConstants.MANIFEST_METADATA_KEY}: value does not match the " +
                         "canonical AdMob app id format."
             )
         }
         return sanitized
     }
 
-    @Suppress("DEPRECATION")
     private fun readApplicationMetaData(): Bundle? {
-        val packageManager: PackageManager = appContext.packageManager
-        val packageName: String = appContext.packageName
+        val manager = appContext.packageManager
+        val name = appContext.packageName
         return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            packageManager.getApplicationInfo(
-                packageName,
+            manager.getApplicationInfo(
+                name,
                 PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()),
             ).metaData
         } else {
-            packageManager.getApplicationInfo(packageName, PackageManager.GET_META_DATA).metaData
+            @Suppress("DEPRECATION")
+            manager.getApplicationInfo(name, PackageManager.GET_META_DATA).metaData
         }
     }
 }

@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Изключено</string>
     <string name="weather_effect_rain">Дъжд</string>
     <string name="weather_effect_info">При „Автоматично“ вали сняг, докато се използва коледната палитра. Снегът и дъждът валят при всяка палитра.</string>
+    <string name="color_palette">Цветова палитра</string>
+    <string name="screen_and_display_settings">Настройки на екрана и дисплея.</string>
+    <string name="summary_dark_theme">Тъмната тема използва дълбок фон, за да удължи значително живота на батерията ви. За да го активирате, просто отидете до системния мениджър на вашия Android и изберете предпочитаната от вас тема в</string>
+    <string name="theme_mode">Режим на тема</string>
 </resources>

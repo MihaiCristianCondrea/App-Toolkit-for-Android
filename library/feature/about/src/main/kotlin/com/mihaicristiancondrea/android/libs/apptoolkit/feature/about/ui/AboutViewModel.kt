@@ -17,16 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logUnlockAchievement
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logUnlockAchievement
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.AboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.ABOUT_SCREEN
@@ -34,6 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analyti
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.constants.AboutOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.mappers.toAboutItems
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.states.AboutUiState
 import kotlinx.coroutines.Job
 
@@ -44,9 +45,10 @@ import kotlinx.coroutines.Job
  */
 class AboutViewModel(
     private val aboutRepository: AboutRepository,
-    private val clipboardRepository: ClipboardRepository,
+    private val clipboard: ClipboardRepository,
     telemetryRepository: TelemetryRepository,
     private val seasonalThemes: SeasonalThemeRepository,
+    private val formatDeviceReport: (AboutDeviceReport) -> String,
 ) : LoggedScreenViewModel<AboutUiState, AboutEvent>(
     initialState = AboutUiState(),
     telemetryRepository = telemetryRepository,
@@ -89,7 +91,7 @@ class AboutViewModel(
                 },
             ) {
                 setState { copy(items = Loadable.Loading) }
-                val items = aboutRepository.getAboutInfo().toAboutItems()
+                val items = aboutRepository.getAboutInfo().toAboutItems(formatDeviceReport = formatDeviceReport)
                 setState { copy(items = Loadable.Ready(value = items)) }
             }
         }
@@ -114,8 +116,8 @@ class AboutViewModel(
                 )
             },
         ) {
-            clipboardRepository.copyText(label = label, text = text)
-            if (!clipboardRepository.confirmsCopies) {
+            clipboard.copyText(label = label, text = text)
+            if (!clipboard.confirmsCopies) {
                 showMessage(
                     message = UiMessage(
                         text = successMessage ?: UiText.StringResource(resourceId = R.string.snack_copied_to_clipboard),

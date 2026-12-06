@@ -182,7 +182,8 @@ the application model.
 Map external models when their structure does not match what the application
 needs.
 
-Keep UI-specific models in the UI layer.
+Keep UI-specific models in the UI layer. For App Toolkit system repositories, shape the data into
+presentation values in the ViewModel or a UI mapper before passing it to UI state or a composable.
 
 ## Errors
 
@@ -255,9 +256,11 @@ Prefer injecting dispatchers when doing so improves testability.
 - Wrap DataStore failures with `storageCall { }`, and a DataStore flow with
   `catch { throw it.toStorageException() ?: it }`; that is the data layer's job, not a dispatcher
   switch.
-- `DefaultCacheRepository` (file deletes), `DefaultAboutRepository` (a `PackageManager` lookup) and
-  `AdsCoreManager.ensureAdsSdkInitialized` are the reference switches;
-  `DefaultAdsSettingsRepository` and `DefaultBillingRepository` are the reference non-switches.
+- `InstalledAppsLocalDataSource` in `:library:core:system` (`PackageManager` lookups on `dispatchers.io`),
+  `DefaultChangelogRepository` (markdown parsing on `dispatchers.default`) and
+  `AppOpenAdController.ensureAdsSdkInitialized` (Mobile Ads initialization on `dispatchers.io`) are
+  the reference switches; `DefaultAdsSettingsRepository` and `DefaultBillingRepository` are the
+  reference non-switches.
 
 ## Long-running work
 

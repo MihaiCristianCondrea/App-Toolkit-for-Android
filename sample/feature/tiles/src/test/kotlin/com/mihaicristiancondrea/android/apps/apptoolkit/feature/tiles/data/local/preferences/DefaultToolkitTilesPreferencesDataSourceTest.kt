@@ -17,16 +17,23 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences
 
+import androidx.datastore.core.CorruptionException
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import java.io.IOException
+import java.nio.file.Path
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
-import java.nio.file.Path
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 
 class DefaultToolkitTilesPreferencesDataSourceTest {
@@ -110,4 +117,47 @@ class DefaultToolkitTilesPreferencesDataSourceTest {
         assertEquals(0, source.counterValue.first())
     }
 
+    @Test
+    fun `read failures translate to StorageException and recover once store succeeds`() = runTest {
+        val store = FakePreferencesDataStore()
+        val source = DefaultToolkitTilesPreferencesDataSource(dataStore = store)
+
+        store.readFailure = IOException("disk")
+        assertEquals(
+            StorageException.Reason.FAILED,
+            assertFailsWith<StorageException> { source.expandedCategoryIds.first() }.reason,
+        )
+        assertEquals(
+            StorageException.Reason.FAILED,
+            assertFailsWith<StorageException> { source.counterValue.first() }.reason,
+        )
+
+        store.readFailure = CorruptionException("corrupt")
+        assertEquals(
+            StorageException.Reason.CORRUPT,
+            assertFailsWith<StorageException> { source.rulerScale.first() }.reason,
+        )
+        assertEquals(
+            StorageException.Reason.CORRUPT,
+            assertFailsWith<StorageException> { source.rulerSettings.first() }.reason,
+        )
+
+        store.readFailure = null
+        assertNull(source.expandedCategoryIds.first())
+        assertEquals(0, source.counterValue.first())
+        assertEquals(1f, source.rulerScale.first())
+        assertEquals(RulerSettings(), source.rulerSettings.first())
+    }
+
+    @Test
+    fun `read streams preserve cancellation and programming errors`() = runTest {
+        val store = FakePreferencesDataStore()
+        val source = DefaultToolkitTilesPreferencesDataSource(dataStore = store)
+
+        store.readFailure = CancellationException("cancelled")
+        assertFailsWith<CancellationException> { source.counterValue.collect() }
+
+        store.readFailure = IllegalStateException("bug")
+        assertFailsWith<IllegalStateException> { source.rulerSettings.first() }
+    }
 }

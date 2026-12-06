@@ -17,27 +17,27 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.GroupedItemPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItemKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.providers.PrivacySettingsProvider
-import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
 
 class PrivacyMappersTest {
 
-    private val provider = object : PrivacySettingsProvider {
-        override val privacyPolicyUrl: String = "https://example.test/privacy"
-        override val termsOfServiceUrl: String = "https://example.test/terms"
-        override val codeOfConductUrl: String = "https://example.test/conduct"
-        override val legalNoticesUrl: String = "https://example.test/legal"
-        override val licenseUrl: String = "https://example.test/license"
-    }
+    private val legalLinks = LegalLinks(
+        privacyPolicyUrl = "https://example.test/privacy",
+        termsOfServiceUrl = "https://example.test/terms",
+        codeOfConductUrl = "https://example.test/conduct",
+        legalNoticesUrl = "https://example.test/legal",
+        licenseUrl = "https://example.test/license",
+    )
 
     @Test
-    fun `maps the provider into two ordered groups`() {
-        val items = provider.toPrivacyItems()
+    fun `maps the configured links into two ordered groups`() {
+        val items = legalLinks.toPrivacyItems()
 
         assertEquals(
             listOf(
@@ -57,23 +57,24 @@ class PrivacyMappersTest {
     }
 
     @Test
-    fun `assigns card positions per group rather than across the whole list`() {
-        val items = provider.toPrivacyItems()
-
-        assertEquals(GroupedItemPosition.FIRST, items.preference(PrivacyItemKey.PRIVACY_POLICY).position)
-        assertEquals(GroupedItemPosition.MIDDLE, items.preference(PrivacyItemKey.ADS).position)
-        assertEquals(GroupedItemPosition.LAST, items.preference(PrivacyItemKey.USAGE_AND_DIAGNOSTICS).position)
-        assertEquals(GroupedItemPosition.FIRST, items.preference(PrivacyItemKey.LEGAL_NOTICES).position)
-        assertEquals(GroupedItemPosition.LAST, items.preference(PrivacyItemKey.LICENSE).position)
-    }
-
-    @Test
-    fun `link rows carry the provider's urls and host rows carry their destination`() {
-        val items = provider.toPrivacyItems()
+    fun `link rows carry the configured URLs and other rows carry their destination`() {
+        val items = legalLinks.toPrivacyItems()
 
         assertEquals(
             PrivacyItemAction.OpenUrl(url = "https://example.test/privacy"),
             items.preference(PrivacyItemKey.PRIVACY_POLICY).action,
+        )
+        assertEquals(
+            PrivacyItemAction.OpenUrl(url = "https://example.test/terms"),
+            items.preference(PrivacyItemKey.TERMS_OF_SERVICE).action,
+        )
+        assertEquals(
+            PrivacyItemAction.OpenUrl(url = "https://example.test/conduct"),
+            items.preference(PrivacyItemKey.CODE_OF_CONDUCT).action,
+        )
+        assertEquals(
+            PrivacyItemAction.OpenUrl(url = "https://example.test/legal"),
+            items.preference(PrivacyItemKey.LEGAL_NOTICES).action,
         )
         assertEquals(
             PrivacyItemAction.OpenUrl(url = "https://example.test/license"),
@@ -85,6 +86,29 @@ class PrivacyMappersTest {
             PrivacyItemAction.OpenUsageAndDiagnostics,
             items.preference(PrivacyItemKey.USAGE_AND_DIAGNOSTICS).action,
         )
+    }
+
+    @Test
+    fun `overriding one link preserves the other defaults`() {
+        val links = LegalLinks(privacyPolicyUrl = "https://example.test/privacy")
+        assertEquals("https://example.test/privacy", links.privacyPolicyUrl)
+        assertEquals(AppLinks.TERMS_OF_SERVICE, links.termsOfServiceUrl)
+        assertEquals(AppLinks.CODE_OF_CONDUCT, links.codeOfConductUrl)
+        assertEquals(AppLinks.LEGAL_NOTICES, links.legalNoticesUrl)
+        assertEquals(AppLinks.GPL_V3, links.licenseUrl)
+        assertEquals(AppLinks.PRIVACY_POLICY, LegalLinks().privacyPolicyUrl)
+    }
+
+    @Test
+    fun `each row knows its place within its own group`() {
+        val items = legalLinks.toPrivacyItems()
+
+        val policy = items.preference(PrivacyItemKey.PRIVACY_POLICY)
+        assertEquals(0 to 6, policy.index to policy.count)
+        val diagnostics = items.preference(PrivacyItemKey.USAGE_AND_DIAGNOSTICS)
+        assertEquals(5 to 6, diagnostics.index to diagnostics.count)
+        val notices = items.preference(PrivacyItemKey.LEGAL_NOTICES)
+        assertEquals(0 to 2, notices.index to notices.count)
     }
 
     private fun List<PrivacyItem>.preference(key: String): PrivacyItem.Preference =

@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">اختر كيف نخصص الإعلانات لك بناءً على اهتماماتك</string>
     <string name="error_ads_settings_storage">خطأ في التخزين.</string>
     <string name="error_ads_consent_failed">فشل في تحميل معلومات الموافقة</string>
+    <string name="sponsored_ad_label_plain">إعلان برعاية</string>
 </resources>

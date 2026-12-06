@@ -94,12 +94,13 @@ integration, and widget modules. Reusable modules never depend back on the app.
 
 | Module type | Path                    | Responsibility                                                                                        |
 |-------------|-------------------------|-------------------------------------------------------------------------------------------------------|
-| App         | `:sample:app`           | Android packaging, startup, the complete DI graph, navigation aggregation, and cross-feature bridges. |
+| App         | `:sample:app`           | Android packaging, startup, the complete DI graph and Toolkit module order, navigation aggregation, and cross-feature bridges. |
 | Core        | `:sample:core:*`        | Neutral contracts and capabilities reused by multiple features.                                       |
-| Core        | `:sample:core:apptoolkit` | Toolkit module ordering and host-wide defaults, with feature provider modules supplied by the app. |
+| Core        | `:sample:core:catalog`  | The developer-app catalogue that the apps feature and the widget both read.                           |
+| Core        | `:sample:core:navigation` | The sample's route keys and their persisted identities, read by the app's graph.                  |
 | Feature     | `:sample:feature:*`     | A user-facing vertical slice, including its routes, state, data ownership, and DI bindings.           |
 | Integration | `:sample:integration:*` | Host configuration for an external or reusable SDK boundary.                                          |
-| Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access.                                     |
+| Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access. It reads the catalogue from core.   |
 
 Each module has a local `README.md` that documents its ownership, dependencies, public contracts,
 important flows, and current risks. Package trees start at the module namespace. Feature modules
@@ -119,20 +120,22 @@ New feature modules use the `com.mihaicristiancondrea.android.apptoolkit.sample-
 plugin and depend only on the core, integration, and library modules they need. Features never
 depend on sibling features.
 
-A feature owns and exports its route key, route identifier, screen, and Koin module. It does not
-register itself. `:sample:app` declares the graph (tabs, pages, drawer and overflow entries),
+A feature owns and exports its screen and Koin module. Route keys and their route identifiers live
+in `:sample:core:navigation`, as the library's keys live in `:library:navigation`. A feature does
+not register itself. `:sample:app` declares the graph (tabs, pages, drawer and overflow entries),
 startup choices, and cross-feature adapters because it is the only module allowed to see the whole
 feature set. Route identifiers are declared once and referenced through their route constants.
 
 The build enforces these boundaries:
 
-- Core and integration modules cannot depend on feature modules.
+- Core, integration and widget modules cannot depend on feature modules; only `:sample:app` does.
 - Feature modules cannot depend on sibling features.
-- Core, feature, and integration modules cannot depend on `:sample:app`.
+- Core, feature, integration and widget modules cannot depend on `:sample:app`.
 - Kotlin packages cannot be split across sample modules.
 - App composition packages cannot be imported from reusable sample modules.
 - Core modules cannot import feature implementations.
-- Analytics screen names come from `AppScreenTracking`, not inline literals.
+- Analytics screen names come from `TrackedScreen` declarations, not inline literals. A screen one
+  feature owns is declared in its `ui/analytics`; `AppScreenTracking` keeps the shared ones.
 - A feature builds its analytics events only in its own `ui/analytics` package.
 
 The library has rules of its own: shared library modules (core, integration, navigation and shell)
@@ -141,13 +144,23 @@ cannot depend on features or on
 library features cannot depend on each other beyond the edges listed in `ModuleBoundariesPlugin`,
 which shrink as each feature moves to the shell graph.
 
-Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. These targeted
-guards complement compilation, unit tests, lint, and on-device validation.
+Run `./gradlew checkModuleBoundaries` to execute the repository-wide source checks. In library and
+sample production sources, the task parses Kotlin declarations to check that:
+
+- Compose previews sit in `*Preview.kt` files;
+- screen, dialog and sheet entry point files hold only the entry point and its content;
+- every repository class implements a repository interface;
+- a Koin module without parameters is a `val`, not a function.
+
+Run
+`./gradlew :declaration-checker:test` for the checker tests. Child ownership and single-use values
+still require code review.
 
 The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration.
 Feature Android components are declared by their owning manifests, advertising configuration lives
 in `:sample:integration:ads`, and `:sample:core:analytics` keeps only the analytics vocabulary
-features share: the GA4 recommended events and the screen registry. Each feature owns its own
+features share: the screen registry, with the GA4 recommended-event contract and its validator in
+its test fixtures for the features' tests. Each feature owns its own
 events, parameters and builders in its `ui/analytics` package, so the shared module does not grow
 with every feature; apps built on the Toolkit are encouraged to do the same. The app remains the intentional merge point for the final manifest,
 runtime graph, and complete destination set. This can produce conflicts when several destinations
@@ -181,7 +194,9 @@ exports in the same Gradle run.
 Mermaid diagrams render in the browser using jsDelivr.
 
 Android CI runs the same command and publishes the [documentation site](https://mihaicristiancondrea.github.io/App-Toolkit-for-Android/)
-on pushes to `develop`. The docs job also uploads the `library-api-reference` artifact.
+on pushes to `master`, so it documents released code. A manual run of the workflow generates the
+reference on any branch and publishes it only from `master`. The docs job also uploads the
+`library-api-reference` artifact.
 
 ## Contributing
 

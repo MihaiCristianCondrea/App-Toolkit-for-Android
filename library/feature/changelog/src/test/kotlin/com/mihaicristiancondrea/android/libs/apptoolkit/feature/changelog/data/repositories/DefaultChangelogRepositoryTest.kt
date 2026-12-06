@@ -17,6 +17,9 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpStatusCode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import java.net.UnknownHostException
@@ -159,7 +162,7 @@ class DefaultChangelogRepositoryTest {
         )
     }
 
-    private fun createRepository(engine: MockEngine): DefaultChangelogRepository =
+    private fun TestScope.createRepository(engine: MockEngine): DefaultChangelogRepository =
         DefaultChangelogRepository(
             remoteDataSource = ChangelogRemoteDataSource(
                 client = HttpClient(engine),
@@ -168,5 +171,6 @@ class DefaultChangelogRepositoryTest {
             apiBaseUrl = "https://metadata.example",
             legacyChangelogUrl = "https://legacy.example/changelog.md",
             diagnostics = FakeTelemetryRepository(),
+            dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
         )
 }

@@ -26,8 +26,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.models.FaqProductDto
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.models.FaqQuestionDto
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.models.FaqQuestionSourceDto
-import io.mockk.coEvery
-import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
@@ -49,48 +47,60 @@ class DefaultFaqRepositoryTest {
         remoteQuestions: List<FaqQuestionDto>? = emptyList(),
         localQuestions: List<FaqItem> = emptyList(),
         catalogFailure: Throwable? = null,
-    ): DefaultFaqRepository {
-        val remote = mockk<FaqRemoteDataSource>()
-        if (catalogFailure != null) {
-            coEvery { remote.fetchCatalog(url = CATALOG_URL) } throws catalogFailure
-        } else {
-            coEvery { remote.fetchCatalog(url = CATALOG_URL) } returns FaqCatalogDto(
-                schemaVersion = 1,
-                products = listOf(
-                    FaqProductDto(
-                        name = "Product",
-                        productId = PRODUCT_ID,
-                        key = PRODUCT_ID,
-                        questionSources = listOf(
-                            FaqQuestionSourceDto(url = QUESTIONS_URL, category = "general"),
-                        ),
+    ): DefaultFaqRepository = repositoryWith(
+        remote = FakeFaqRemoteDataSource(
+            catalog = catalog(QUESTIONS_URL),
+            catalogFailure = catalogFailure,
+            questions = mapOf(
+                QUESTIONS_URL to (
+                    remoteQuestions?.let { Result.success(it) }
+                        ?: Result.failure(IllegalStateException("offline"))
                     ),
-                ),
-            )
-        }
-        if (remoteQuestions == null) {
-            coEvery { remote.fetchQuestions(url = QUESTIONS_URL) } throws IllegalStateException("offline")
-        } else {
-            coEvery { remote.fetchQuestions(url = QUESTIONS_URL) } returns remoteQuestions
-        }
+            ),
+        ),
+        local = FakeFaqLocalDataSource(localQuestions),
+    )
 
-        val local = mockk<FaqLocalDataSource>()
-        every { local.loadLocalQuestions() } returns localQuestions
+    private fun repositoryWith(
+        remote: FaqRemoteDataSource,
+        local: FaqLocalDataSource,
+    ): DefaultFaqRepository = DefaultFaqRepository(
+        localDataSource = local,
+        remoteDataSource = remote,
+        catalogUrl = CATALOG_URL,
+        productId = PRODUCT_ID,
+        diagnostics = mockk(relaxed = true),
+    )
 
-        return DefaultFaqRepository(
-            localDataSource = local,
-            remoteDataSource = remote,
-            catalogUrl = CATALOG_URL,
-            productId = PRODUCT_ID,
-            diagnostics = mockk(relaxed = true),
-        )
-    }
+    private fun catalog(vararg sourceUrls: String) = FaqCatalogDto(
+        schemaVersion = 1,
+        products = listOf(
+            FaqProductDto(
+                name = "Product",
+                productId = PRODUCT_ID,
+                key = PRODUCT_ID,
+                questionSources = sourceUrls.map { url ->
+                    FaqQuestionSourceDto(url = url, category = "general")
+                },
+            ),
+        ),
+    )
 
     private fun dto(id: String, question: String, answer: String) =
         FaqQuestionDto(id = id, question = question, answer = answer)
 
     private fun item(id: String, question: String, answer: String) =
         FaqItem(id = FaqId(value = id), question = question, answer = answer)
+
+    @Test
+    fun `remote questions win over non-empty local questions`() = runTest {
+        val questions = repository(
+            remoteQuestions = listOf(dto(id = "remote", question = "Online?", answer = "Yes.")),
+            localQuestions = listOf(item(id = "local", question = "Bundled?", answer = "Yes.")),
+        ).getFaq()
+
+        assertEquals(expected = listOf(element = "remote"), actual = questions.map { it.id.value })
+    }
 
     @Test
     fun `trims surrounding whitespace from remote questions and answers`() = runTest {
@@ -126,6 +136,16 @@ class DefaultFaqRepositoryTest {
 
         assertEquals(expected = 1, actual = questions.size)
         assertEquals(expected = "First question?", actual = questions.single().question)
+    }
+
+    @Test
+    fun `falls back to the local questions when the remote source has none`() = runTest {
+        val questions = repository(
+            remoteQuestions = emptyList(),
+            localQuestions = listOf(item(id = "local", question = "Bundled?", answer = "Yes.")),
+        ).getFaq()
+
+        assertEquals(expected = listOf(element = "local"), actual = questions.map { it.id.value })
     }
 
     @Test
@@ -191,30 +211,12 @@ class DefaultFaqRepositoryTest {
 
     @Test
     fun `throws the question source failure, translated, when every source fails and there is nothing to fall back to`() = runTest {
-        val remote = mockk<FaqRemoteDataSource>()
-        coEvery { remote.fetchCatalog(url = CATALOG_URL) } returns FaqCatalogDto(
-            schemaVersion = 1,
-            products = listOf(
-                FaqProductDto(
-                    name = "Product",
-                    productId = PRODUCT_ID,
-                    key = PRODUCT_ID,
-                    questionSources = listOf(
-                        FaqQuestionSourceDto(url = QUESTIONS_URL, category = "general"),
-                    ),
-                ),
+        val repo = repositoryWith(
+            remote = FakeFaqRemoteDataSource(
+                catalog = catalog(QUESTIONS_URL),
+                questions = mapOf(QUESTIONS_URL to Result.failure(UnknownHostException())),
             ),
-        )
-        coEvery { remote.fetchQuestions(url = QUESTIONS_URL) } throws UnknownHostException()
-        val local = mockk<FaqLocalDataSource>()
-        every { local.loadLocalQuestions() } returns emptyList()
-
-        val repo = DefaultFaqRepository(
-            localDataSource = local,
-            remoteDataSource = remote,
-            catalogUrl = CATALOG_URL,
-            productId = PRODUCT_ID,
-            diagnostics = mockk(relaxed = true),
+            local = FakeFaqLocalDataSource(emptyList()),
         )
 
         val failure = runCatching { repo.getFaq() }.exceptionOrNull()
@@ -226,38 +228,42 @@ class DefaultFaqRepositoryTest {
     @Test
     fun `keeps questions from working sources when another question source fails`() = runTest {
         val secondUrl = "https://example.test/questions-2"
-        val remote = mockk<FaqRemoteDataSource>()
-        coEvery { remote.fetchCatalog(url = CATALOG_URL) } returns FaqCatalogDto(
-            schemaVersion = 1,
-            products = listOf(
-                FaqProductDto(
-                    name = "Product",
-                    productId = PRODUCT_ID,
-                    key = PRODUCT_ID,
-                    questionSources = listOf(
-                        FaqQuestionSourceDto(url = QUESTIONS_URL, category = "general"),
-                        FaqQuestionSourceDto(url = secondUrl, category = "billing"),
+        val repo = repositoryWith(
+            remote = FakeFaqRemoteDataSource(
+                catalog = catalog(QUESTIONS_URL, secondUrl),
+                questions = mapOf(
+                    QUESTIONS_URL to Result.failure(UnknownHostException()),
+                    secondUrl to Result.success(
+                        listOf(dto(id = "2", question = "From working source?", answer = "Yes.")),
                     ),
                 ),
             ),
-        )
-        coEvery { remote.fetchQuestions(url = QUESTIONS_URL) } throws UnknownHostException()
-        coEvery { remote.fetchQuestions(url = secondUrl) } returns listOf(
-            dto(id = "2", question = "From working source?", answer = "Yes."),
-        )
-        val local = mockk<FaqLocalDataSource>()
-        every { local.loadLocalQuestions() } returns emptyList()
-
-        val repo = DefaultFaqRepository(
-            localDataSource = local,
-            remoteDataSource = remote,
-            catalogUrl = CATALOG_URL,
-            productId = PRODUCT_ID,
-            diagnostics = mockk(relaxed = true),
+            local = FakeFaqLocalDataSource(emptyList()),
         )
 
         val questions = repo.getFaq()
 
         assertEquals(expected = listOf(element = "2"), actual = questions.map { it.id.value })
     }
+}
+
+private class FakeFaqRemoteDataSource(
+    private val catalog: FaqCatalogDto,
+    private val catalogFailure: Throwable? = null,
+    private val questions: Map<String, Result<List<FaqQuestionDto>>>,
+) : FaqRemoteDataSource {
+    override suspend fun fetchCatalog(url: String): FaqCatalogDto {
+        assertEquals(expected = CATALOG_URL, actual = url)
+        catalogFailure?.let { throw it }
+        return catalog
+    }
+
+    override suspend fun fetchQuestions(url: String): List<FaqQuestionDto> =
+        questions.getValue(url).getOrThrow()
+}
+
+private class FakeFaqLocalDataSource(
+    private val questions: List<FaqItem>,
+) : FaqLocalDataSource {
+    override fun loadLocalQuestions(): List<FaqItem> = questions
 }

@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Will never turn on automatically</string>
     <string name="will_turn_on_automatically_by_system">Will turn on automatically by the system</string>
     <string name="display">Display</string>
+    <string name="dialog_info_language">Personalize your experience with your preferred language. Any language changes you make take effect right away, ensuring a seamless experience in your chosen language</string>
+    <string name="dialog_info_startup">Configures the initial screen presented to users upon launching the application. This setting influences the user\'s first interaction with the app and can be tailored to specific user segments or product goals.</string>
+    <string name="dialog_language_subtitle">Select your preferred language</string>
+    <string name="dialog_startup_subtitle">Choose your preferred startup page</string>
+    <string name="select_language_title">Select language</string>
+    <string name="startup_page">Startup page</string>
 </resources>

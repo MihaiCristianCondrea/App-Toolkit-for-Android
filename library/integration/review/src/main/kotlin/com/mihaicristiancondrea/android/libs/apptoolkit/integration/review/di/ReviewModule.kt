@@ -17,20 +17,36 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.DefaultReviewPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.ReviewPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.remote.DefaultReviewRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.remote.ReviewRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.DefaultReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.ReviewPreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.DefaultReviewPreferencesDataSource
 import org.koin.core.module.Module
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-val reviewModule: Module = module {
-    single<ReviewPreferencesDataSource> { DefaultReviewPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS))) }
-    single<ReviewRepository> { DefaultReviewRepository(preferences = get(), dispatchers = get()) }
-    single<RequestInAppReviewUseCase> { RequestInAppReviewUseCase(reviewRepository = get()) }
-    single<ForceInAppReviewUseCase> { ForceInAppReviewUseCase(reviewRepository = get()) }
-}
+/** Binds the Play in-app review preference source, remote source, repository, and use cases. */
+val reviewModule: Module
+    get() = module {
+        single<ReviewPreferencesDataSource> {
+            DefaultReviewPreferencesDataSource(
+                dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS)),
+            )
+        }
+        single<ReviewRemoteDataSource> {
+            DefaultReviewRemoteDataSource(dispatchers = get())
+        }
+        single<ReviewRepository> {
+            DefaultReviewRepository(
+                preferences = get(),
+                remoteDataSource = get(),
+            )
+        }
+        single<RequestInAppReviewUseCase> { RequestInAppReviewUseCase(reviewRepository = get()) }
+        single<ForceInAppReviewUseCase> { ForceInAppReviewUseCase(reviewRepository = get()) }
+    }

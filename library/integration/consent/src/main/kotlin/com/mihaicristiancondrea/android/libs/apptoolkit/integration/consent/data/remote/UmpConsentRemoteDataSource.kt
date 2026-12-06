@@ -18,23 +18,25 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.remote
 
 import android.util.Log
+import androidx.lifecycle.Lifecycle
 import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.logging.CONSENT_LOG_TAG
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
 
 /**
  * UMP-backed implementation of [ConsentRemoteDataSource].
@@ -58,7 +60,7 @@ class UmpConsentRemoteDataSource(
     ) {
         val parameters = buildRequestParameters()
         withContext(dispatchers.main) {
-            if (!host.isAlive) {
+            if (!host.activity.isAvailable) {
                 throw consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
@@ -113,7 +115,7 @@ class UmpConsentRemoteDataSource(
         showIfRequired: Boolean,
         finish: (ConsentException?) -> Unit,
     ) {
-        if (!host.canShowConsentForm) {
+        if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
             finish(
                 consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
@@ -160,7 +162,7 @@ class UmpConsentRemoteDataSource(
         consentForm: ConsentForm,
         finish: (ConsentException?) -> Unit,
     ) {
-        if (!host.canShowConsentForm) {
+        if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
             finish(
                 consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
@@ -195,9 +197,9 @@ class UmpConsentRemoteDataSource(
         cause: Throwable? = null,
     ): ConsentException {
         if (reason == ConsentException.Reason.HOST_UNAVAILABLE) {
-            Log.w(CONSENT_LOG_TAG, message, cause)
+            Log.w(ConsentLogTags.CONSENT, message, cause)
         } else {
-            Log.e(CONSENT_LOG_TAG, message, cause)
+            Log.e(ConsentLogTags.CONSENT, message, cause)
         }
         return ConsentException(reason = reason, message = message, cause = cause)
     }
@@ -216,9 +218,9 @@ class UmpConsentRemoteDataSource(
             builder.setAdMobAppId(appId)
         } else {
             Log.w(
-                CONSENT_LOG_TAG,
+                ConsentLogTags.CONSENT,
                 "Requesting consent without an AdMob app id: the host app declares no valid " +
-                        "${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data."
+                        "${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data."
             )
         }
 

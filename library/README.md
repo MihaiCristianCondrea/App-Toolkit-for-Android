@@ -15,6 +15,11 @@ by architectural role but has no build script or runtime artifact of its own.
 - Source code, resources, dependencies, publishing configuration, or APIs; each child module owns
   those concerns.
 
+## Core system services
+
+[`:library:core:system`](core/system/README.md) owns shared Android device and installed-package
+information, clipboard operations and app launching. It depends on `:library:core:common`.
+
 ## Depends on
 
 No internal Gradle modules.
@@ -72,6 +77,8 @@ splash assets, and backup/data-extraction rules.
 
 `ManifestContractTest` in `:library:apptoolkit` keeps application attributes out of every other
 library module, pins the toolkit defaults/resources, and verifies component export declarations.
+`SampleManifestContractTest` in `:sample:app` checks the sample host's side: its locale config link,
+identity overrides and launcher entry points.
 
 ### What a host declares
 

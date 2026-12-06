@@ -33,21 +33,21 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.ProtractorTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.views.ProtractorTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.CoinFlipToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.CounterToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.DiceRollToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ProtractorToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RandomNumberToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.WheelToolUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalAdsEnabled
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
@@ -126,23 +126,23 @@ class RedesignVisualTest {
     @Config(sdk = [36], qualifiers = "w430dp-h500dp")
     @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
     fun quickToolsAd() {
-        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.typography.AppTypography) { Surface {
-            val palette = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.nativeAdPalette()
-            val style = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle(
-                badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
+        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) { Surface {
+            val palette = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.nativeAdPalette()
+            val style = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle(
+                badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
                 badgeColor = MaterialTheme.colorScheme.tertiaryContainer,
                 iconInsetDp = 16,
             )
             androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) {
                 androidx.compose.ui.viewinterop.AndroidView(factory = { context ->
                     com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory()
-                        .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation.Compact).apply {
+                        .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation.Compact).apply {
                             label.text = "Sponsored content"; headline.text = "Advertiser app name"
                             body?.text = "One short line from the advertiser about what the app does."
                             advertiser.text = "Advertiser"; callToAction?.text = "Install"
                             icon?.setImageDrawable(android.graphics.drawable.ColorDrawable(0xFF3366CC.toInt()))
                         }.root
-                }, update = { view -> (view.tag as com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdViewHolder).applyPalette(palette, style) })
+                }, update = { view -> (view.tag as com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewHolder).applyPalette(palette, style) })
             }
         } } }
         compose.waitForIdle()
@@ -153,26 +153,26 @@ class RedesignVisualTest {
     fun coinTurns() {
         compose.setContent { MaterialTheme { Surface {
             androidx.compose.foundation.layout.FlowRow(androidx.compose.ui.Modifier.padding(16.dp), horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp), verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp)) {
-                for (angle in listOf(0f, 35f, 65f, 88f, 120f, 180f)) com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.Coin(angle, 120.dp)
+                for (angle in listOf(0f, 35f, 65f, 88f, 120f, 180f)) com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.views.Coin(angle, 120.dp)
             }
         } } }
         compose.waitForIdle()
         capture("coin-turns")
     }
-    private fun ruler(name: String, state: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RulerToolUiState) {
-        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.typography.AppTypography) {
-            com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.RulerTool(state, {})
+    private fun ruler(name: String, state: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState) {
+        compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) {
+            com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool(state, {})
         } }
         compose.waitForIdle()
         val output = File("build/outputs/redesign/"+name+".png")
         output.parentFile?.mkdirs()
         output.outputStream().use { compose.onNode(isDialog()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it) }
     }
-    @Test fun rulerSimple() = ruler("ruler-simple", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RulerToolUiState(marker = .3f))
-    @Test fun rulerAdvanced() = ruler("ruler-advanced", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RulerToolUiState(
+    @Test fun rulerSimple() = ruler("ruler-simple", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(marker = .3f))
+    @Test fun rulerAdvanced() = ruler("ruler-advanced", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(
         settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true, inchDivisions = 8), start = .1f, end = .4f))
     @Test
     @Config(sdk = [36], qualifiers = "w957dp-h430dp")
-    fun rulerLandscape() = ruler("ruler-landscape", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RulerToolUiState(
+    fun rulerLandscape() = ruler("ruler-landscape", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(
         settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(countFromEnd = true), marker = .4f))
 }

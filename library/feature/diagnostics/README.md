@@ -25,13 +25,14 @@ analytics and advertising consents behind it, on a settings page and on an onboa
   (`UsageAndDiagnosticsPreferencesDataSource`).
 - The consent SDK calls, owned by `:library:integration:consent` (`ConsentRepository`).
 - The onboarding flow and its pager, owned by [`:library:feature:onboarding`](../onboarding/README.md);
-  a host lists `TelemetryOnboardingPage` in its `OnboardingProvider`.
+  a host lists it as a custom `OnboardingPage` and binds it in an `OnboardingPageContent`.
 - The privacy page that opens this one, owned by [`:library:feature:privacy`](../privacy/README.md).
 
 ## Depends on
 
 - `:library:core:common`, `:library:core:datastore`, `:library:core:ui`,
-  [`:library:navigation`](../../navigation/README.md) and `:library:integration:consent`.
+  [`:library:navigation`](../../navigation/README.md) and `:library:integration:consent`. The
+  privacy policy URLs come from the `LegalLinks` binding in `:library:core:ui`.
 - No other feature module.
 
 ## Used by
@@ -48,6 +49,8 @@ flowchart TD
     Onboarding[TelemetryOnboardingPage] --> VM
     Screen --> VM[UsageAndDiagnosticsViewModel]
     Screen --> Content[UsageAndDiagnosticsScreenContent]
+    Links[LegalLinks] --> Screen
+    Links --> Onboarding
     Content -->|privacy choices row| Dialog[FirebaseConsentDialog]
     Content -->|switch, dialog choices| VM
     VM -->|observeSettings| Repo[UsageAndDiagnosticsRepository]
@@ -99,8 +102,9 @@ flowchart TD
 
 ## Migration notes
 
-In `3.0.0-pre30`, `FirebaseOnboardingPage` was renamed directly to `TelemetryOnboardingPage`
-(`ui.features.onboarding`). Hosts must update imports and calls; no compatibility alias is provided.
+In `3.0.0-pre30`, `FirebaseOnboardingPage` was renamed directly to `TelemetryOnboardingPage`.
+In `3.0.0-rc2` it moved from `ui.features.onboarding` to `ui`, because it renders the diagnostics
+screen's ViewModel rather than a nested feature of its own. Hosts must update imports and calls; no compatibility alias is provided.
 The name covers the page's usage and diagnostics reporting and its analytics and advertising
 consent choices. Keep the existing page key and pass the same `isSelected` value. Consent state,
 defaults and SDK updates keep their existing behavior. See the

@@ -22,13 +22,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.TextUnitType
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdBadgeShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdCallToActionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle
-import kotlin.math.roundToInt
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 
 /**
  * The five size classes a [GroupedGrid] cell can be drawn at.
@@ -57,51 +52,51 @@ enum class GroupedGridMeasurements {
  */
 val GroupedGridMeasurements.cellHeight: Dp
     get() = when (this) {
-        GroupedGridMeasurements.ExtraSmall -> SizeConstants.LauncherIconSize + SizeConstants.SmallSize
-        GroupedGridMeasurements.Small -> SizeConstants.LauncherIconSize + SizeConstants.LargeSize
-        GroupedGridMeasurements.Medium -> SizeConstants.EightySize
-        GroupedGridMeasurements.Large -> SizeConstants.NinetySixSize
-        GroupedGridMeasurements.ExtraLarge -> SizeConstants.NinetySixSize + SizeConstants.LargeSize
+        GroupedGridMeasurements.ExtraSmall -> 56.dp
+        GroupedGridMeasurements.Small -> 64.dp
+        GroupedGridMeasurements.Medium -> 80.dp
+        GroupedGridMeasurements.Large -> 96.dp
+        GroupedGridMeasurements.ExtraLarge -> 112.dp
     }
 
 val GroupedGridMeasurements.iconContainerSize: Dp
     get() = when (this) {
-        GroupedGridMeasurements.ExtraSmall -> SizeConstants.ExtraLargeIncreasedSize
-        GroupedGridMeasurements.Small -> SizeConstants.ExtraLargeSize + SizeConstants.MediumSize
-        GroupedGridMeasurements.Medium -> SizeConstants.LauncherIconSize
-        GroupedGridMeasurements.Large -> SizeConstants.LauncherIconSize + SizeConstants.SmallSize
-        GroupedGridMeasurements.ExtraLarge -> SizeConstants.LauncherIconSize + SizeConstants.LargeSize
+        GroupedGridMeasurements.ExtraSmall -> 32.dp
+        GroupedGridMeasurements.Small -> 40.dp
+        GroupedGridMeasurements.Medium -> 48.dp
+        GroupedGridMeasurements.Large -> 56.dp
+        GroupedGridMeasurements.ExtraLarge -> 64.dp
     }
 
 internal val GroupedGridMeasurements.iconSize: Dp
     get() = when (this) {
-        GroupedGridMeasurements.ExtraSmall -> SizeConstants.LargeMediumSize
-        GroupedGridMeasurements.Small -> SizeConstants.LargeIncreasedSize
-        GroupedGridMeasurements.Medium -> SizeConstants.TwentyFourSize
-        GroupedGridMeasurements.Large -> SizeConstants.ExtraLargeSize
-        GroupedGridMeasurements.ExtraLarge -> SizeConstants.ExtraLargeIncreasedSize
+        GroupedGridMeasurements.ExtraSmall -> 18.dp
+        GroupedGridMeasurements.Small -> 20.dp
+        GroupedGridMeasurements.Medium -> 24.dp
+        GroupedGridMeasurements.Large -> 28.dp
+        GroupedGridMeasurements.ExtraLarge -> 32.dp
     }
 
 internal val GroupedGridMeasurements.contentPadding: PaddingValues
     get() = when (this) {
         GroupedGridMeasurements.ExtraSmall -> PaddingValues(
-            horizontal = SizeConstants.MediumSize,
-            vertical = SizeConstants.SmallSize,
+            horizontal = DimensionConstants.Level12,
+            vertical = DimensionConstants.Level8,
         )
 
-        GroupedGridMeasurements.Small -> PaddingValues(all = SizeConstants.MediumSize)
-        GroupedGridMeasurements.Medium -> PaddingValues(all = SizeConstants.LargeSize)
-        GroupedGridMeasurements.Large -> PaddingValues(all = SizeConstants.LargeSize)
-        GroupedGridMeasurements.ExtraLarge -> PaddingValues(all = SizeConstants.ExtraLargeCompactSize)
+        GroupedGridMeasurements.Small -> PaddingValues(all = DimensionConstants.Level12)
+        GroupedGridMeasurements.Medium -> PaddingValues(all = DimensionConstants.Level16)
+        GroupedGridMeasurements.Large -> PaddingValues(all = DimensionConstants.Level16)
+        GroupedGridMeasurements.ExtraLarge -> PaddingValues(all = DimensionConstants.Level24)
     }
 
 internal val GroupedGridMeasurements.iconSpacing: Dp
     get() = when (this) {
-        GroupedGridMeasurements.ExtraSmall -> SizeConstants.SmallSize
-        GroupedGridMeasurements.Small -> SizeConstants.MediumSize
-        GroupedGridMeasurements.Medium -> SizeConstants.MediumSize
-        GroupedGridMeasurements.Large -> SizeConstants.LargeSize
-        GroupedGridMeasurements.ExtraLarge -> SizeConstants.LargeSize
+        GroupedGridMeasurements.ExtraSmall -> DimensionConstants.Level8
+        GroupedGridMeasurements.Small -> DimensionConstants.Level12
+        GroupedGridMeasurements.Medium -> DimensionConstants.Level12
+        GroupedGridMeasurements.Large -> DimensionConstants.Level16
+        GroupedGridMeasurements.ExtraLarge -> DimensionConstants.Level16
     }
 
 @Composable
@@ -121,46 +116,3 @@ internal fun GroupedGridMeasurements.subtitleTextStyle(): TextStyle = when (this
     GroupedGridMeasurements.Large -> MaterialTheme.typography.bodyMedium
     GroupedGridMeasurements.ExtraLarge -> MaterialTheme.typography.bodyMedium
 }
-
-/**
- * The ad row that belongs in a grid drawn at this size class.
- *
- * The row is measured against the cells rather than against the other ad surfaces: same badge size,
- * same icon inset, same padding and gap, so a sponsored row lines up with the rows above and below
- * it instead of announcing itself by being bigger. Its colours and text come from
- * [nativeAdStyle].
- */
-internal fun GroupedGridMeasurements.nativeAdPresentation(): NativeAdPresentation.GridRow =
-    NativeAdPresentation.GridRow(
-        iconSizeDp = iconContainerSize.value.roundToInt(),
-        iconInsetDp = ((iconContainerSize - iconSize) / 2f).value.roundToInt(),
-        contentPaddingDp = contentPadding.calculateTopPadding().value.roundToInt(),
-        iconSpacingDp = iconSpacing.value.roundToInt(),
-    )
-
-/**
- * How the ad row is finished so it reads as one of the cells.
- *
- * The badge takes the grid's silhouette and its icon colour rather than the neutral surface an ad
- * gets on its own, the headline takes the cells' title size, and the call to action is a text
- * button, because a filled pill inside a block of quiet rows is the loudest thing on the screen.
- */
-internal fun GroupedGridMeasurements.nativeAdStyle(
-    titleTextStyle: TextStyle,
-    colors: GroupedGridColors,
-    badgeShape: NativeAdBadgeShape?,
-): NativeAdStyle = NativeAdStyle(
-    badgeShape = badgeShape,
-    badgeCornerRadiusDp = (iconContainerSize / AD_BADGE_RADIUS_DIVISOR).value.roundToInt(),
-    badgeColor = colors.iconContainerColor,
-    headlineTextSizeSp = titleTextStyle.fontSize
-        .takeIf { it.type == TextUnitType.Sp }
-        ?.value
-        ?: DEFAULT_AD_HEADLINE_TEXT_SIZE_SP,
-    headlineColor = colors.contentColor,
-    bodyColor = colors.subtitleColor,
-    callToAction = NativeAdCallToActionStyle.Text,
-)
-
-private const val AD_BADGE_RADIUS_DIVISOR: Float = 4f
-private const val DEFAULT_AD_HEADLINE_TEXT_SIZE_SP: Float = 16f

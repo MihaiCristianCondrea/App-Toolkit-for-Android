@@ -23,32 +23,10 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.VisibilityCascade
-
-/**
- * The app's [EntranceReplay], [EntranceReplay.OnOpen] unless the app picks another. The shell
- * provides the app's choice, `appToolkitDefaults { shell { entranceReplay = ... } }`, or the one
- * picked in the developer options.
- */
-val LocalEntranceReplay = staticCompositionLocalOf { EntranceReplay.OnOpen }
-
-/**
- * How many times the screen here has been opened again while it stayed in its back stack, such as
- * a tab picked again from the navigation bar or rail. The shell provides it around each tab's
- * screens. When it changes, [EntranceReplay.OnOpen] plays the screen's entrance again; going back
- * to the screen leaves it as it is, so it does not.
- */
-val LocalScreenOpening = staticCompositionLocalOf { 0 }
-
-/**
- * The [EntranceCue] of the screen here. Without one, a screen's entrance begins once it is
- * resumed, its transition over.
- */
-val LocalEntranceCue = staticCompositionLocalOf<EntranceCue?> { null }
 
 /**
  * One screen's entrance, provided by [ScreenHost]: its own cascade, so two screens never share a
@@ -105,6 +83,3 @@ internal class ScreenEntrance(
         const val SCROLL_QUIET_MILLIS: Long = 150L
     }
 }
-
-/** The [ScreenEntrance] of the screen around this point, if it is inside a [ScreenHost]. */
-internal val LocalScreenEntrance = staticCompositionLocalOf<ScreenEntrance?> { null }

@@ -22,7 +22,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.exceptions.IssueReportRejectedException
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.mappers.toRejectedException
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.models.CreateIssueRequest
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.models.CreateIssueRequestDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.header
 import io.ktor.client.request.post
@@ -53,7 +53,7 @@ class IssueReporterRemoteDataSource(
      * @throws NetworkException when GitHub answers with any other failure.
      */
     suspend fun createIssue(
-        payload: CreateIssueRequest,
+        payload: CreateIssueRequestDto,
         target: GithubTarget,
         token: String?,
     ): String {
@@ -64,7 +64,7 @@ class IssueReporterRemoteDataSource(
             token?.takeIf { it.isNotBlank() }?.let { validToken ->
                 header(key = HttpHeaders.Authorization, value = "Bearer $validToken")
             }
-            setBody(body = Json.encodeToString(serializer = CreateIssueRequest.serializer(), value = payload))
+            setBody(body = Json.encodeToString(serializer = CreateIssueRequestDto.serializer(), value = payload))
         }
 
         if (response.status != HttpStatusCode.Created) {

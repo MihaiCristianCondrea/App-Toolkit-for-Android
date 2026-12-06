@@ -58,7 +58,7 @@ class RepositoryConcurrencyTest {
         val failing = object : ToolkitTilesPreferencesDataSource by source {
             override suspend fun incrementCounter() { throw IOException("disk failure") }
         }
-        val repository = CounterRepository(failing, TestDispatchers(StandardTestDispatcher(testScheduler)))
+        val repository = DefaultCounterRepository(failing, TestDispatchers(StandardTestDispatcher(testScheduler)))
         assertFailsWith<StorageException> { repository.increment() }
         assertEquals(0, source.counterValue.first())
     }
@@ -73,7 +73,7 @@ class RepositoryConcurrencyTest {
                 source.incrementCounter()
             }
         }
-        val repository = CounterRepository(delayed, TestDispatchers(StandardTestDispatcher(testScheduler)))
+        val repository = DefaultCounterRepository(delayed, TestDispatchers(StandardTestDispatcher(testScheduler)))
         val caller = launch { repository.increment() }
         runCurrent()
         caller.cancelAndJoin()
@@ -99,7 +99,7 @@ class RepositoryConcurrencyTest {
             override fun cyclePreset() {}
             override fun clearError() {}
         }
-        val repository = MorseRepository(torch, object : com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider {
+        val repository = DefaultMorseRepository(torch, object : com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider {
             override val main = lane
             override val io = lane
             override val default = lane

@@ -17,12 +17,12 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.di
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.providers.AppSettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.providers.SettingsProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.local.AppSettingsLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsLocalDataSource
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-/** Binds the sample's root settings provider. */
+/** Binds the sample's root settings. */
 val settingsModule: Module = module {
-    single<SettingsProvider> { AppSettingsProvider(context = get()) }
+    single<SettingsLocalDataSource> { AppSettingsLocalDataSource() }
 }

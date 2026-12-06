@@ -20,21 +20,17 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.KitShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdCallToActionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdPresentation
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdCache
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdSlot
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.NativeAdStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberNativeAdBadgeShape
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.KitShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdCallToActionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.rememberNativeAdBadgeShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdSlot
 
 /**
  * The Quick Tools ad, laid out by [QuickToolsNativeAdViewFactory] as the marketing kit draws it: a
@@ -42,8 +38,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememb
  * the tertiary container and one tonal action. [NativeAdSlot] owns the ad's lifecycle; the slot
  * draws no container of its own because the card sits under the title.
  *
- * @param initiallyLoaded Suppresses the first `false` status when moving an already visible ad
- * from preloading into the list, preventing a transient layout gap.
  * @param cache Shares an overview's already loaded ad with the renderer.
  * @param cacheKey Identifies this placement within that screen-owned cache.
  */
@@ -51,13 +45,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememb
 fun QuickToolsNativeAdCard(
     modifier: Modifier = Modifier,
     adUnitId: String,
-    initiallyLoaded: Boolean = false,
-    onStatusChanged: (Boolean) -> Unit = {},
     cache: NativeAdCache? = null,
     cacheKey: Any? = null,
 ) {
-    var isFirstReport: Boolean by remember(adUnitId) { mutableStateOf(value = true) }
-
     val style = NativeAdStyle(
         badgeShape = rememberNativeAdBadgeShape(KitShape.Cookie9, 88.dp),
         badgeColor = MaterialTheme.colorScheme.tertiaryContainer,
@@ -75,12 +65,5 @@ fun QuickToolsNativeAdCard(
         showContainer = false,
         style = style,
         label = stringResource(R.string.quick_tools_sponsored_content),
-        onAdLoaded = { isLoaded ->
-            val suppressTransientReset: Boolean = isFirstReport && initiallyLoaded && !isLoaded
-            isFirstReport = false
-            if (!suppressTransientReset) {
-                onStatusChanged(isLoaded)
-            }
-        },
     )
 }

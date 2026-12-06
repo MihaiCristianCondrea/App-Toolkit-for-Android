@@ -22,6 +22,7 @@
     <string name="foreground_service">Служба переднього плану [FOREGROUND_SERVICE]</string>
     <string name="internet">Інтернет [INTERNET]</string>
     <string name="normal">Нормальні</string>
+    <string name="other_permissions">Інші дозволи</string>
     <string name="permissions">Дозволи</string>
     <string name="post_notifications">Публікувати сповіщення [POST_NOTIFICATIONS]</string>
     <string name="runtime">Час виконання</string>

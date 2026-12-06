@@ -18,6 +18,7 @@
     <string name="help_and_feedback">ความช่วยเหลือและข้อเสนอแนะ</string>
     <string name="settings">การตั้งค่า</string>
     <string name="share">แชร์</string>
+    <string name="summary_share_message">ลองดูแอปนี้ที่ฉันใช้อยู่. มีฟีเจอร์เจ๋ง ๆ มากมายที่คุณอาจสนใจ ดาวน์โหลดได้จาก Play Store ที่: %1$s</string>
     <string name="updates">การอัปเดต</string>
     <string name="shell_navigate_back">กลับ</string>
     <string name="shell_pane_separator">ปรับขนาดแผง</string>

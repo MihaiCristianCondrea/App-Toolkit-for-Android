@@ -20,17 +20,16 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui
 import android.app.Activity
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.contracts.SupportEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
@@ -222,7 +221,7 @@ class SupportViewModelTest {
 
             assertTrue(viewModel.readyOptions().isNotEmpty())
             val message = viewModel.onlyMessage()
-            assertEquals(GenericErrorText, message.text)
+            assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), message.text)
             assertTrue(message.isError)
         }
 
@@ -402,7 +401,7 @@ class SupportViewModelTest {
             viewModel.donateLow()
 
             assertFalse(viewModel.state.value.isBillingInProgress)
-            assertEquals(GenericErrorText, viewModel.onlyMessage().text)
+            assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), viewModel.onlyMessage().text)
             assertTrue(viewModel.readyOptions().isNotEmpty())
             val result = events("donation_result").single()
             assertEquals(AnalyticsValue.Str("failed"), result.params["outcome"])
@@ -544,7 +543,5 @@ class SupportViewModelTest {
         }
 
         override fun launchSubscriptionFlow(activity: Activity, details: ProductDetails, offerToken: String?) = Unit
-
-        override fun close() = Unit
     }
 }

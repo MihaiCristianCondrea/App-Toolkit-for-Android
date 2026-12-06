@@ -17,18 +17,21 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.DisplaySettingsViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.search.displaySettingsSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.local.DisplaySettingsSearchDataSource
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-/** Registers the display settings search provider and ViewModel for the host. */
+/** Registers the display settings search data source and ViewModel for the host. */
 val displaySettingsModule: Module = module {
-    single<SettingsSearchProvider>(qualifier = named(name = "display")) {
-        displaySettingsSearch(startup = getOrNull())
+    single<SettingsSearchDataSource>(qualifier = named(name = "display")) {
+        DisplaySettingsSearchDataSource(
+            startupDestinationCount = getOrNull<StartupDestinations>()?.destinations?.size ?: 0,
+        )
     }
     viewModel {
         DisplaySettingsViewModel(

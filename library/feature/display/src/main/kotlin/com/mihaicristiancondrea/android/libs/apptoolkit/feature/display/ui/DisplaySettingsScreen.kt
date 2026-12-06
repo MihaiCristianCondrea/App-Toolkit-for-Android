@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.layout.PaddingValues
@@ -30,30 +31,31 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DISPLAY_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplayPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsActionNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.LanguageDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayThemeModeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.openLanguageSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.providers.DisplaySettingsProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.states.DisplaySettingsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.transformers.displayRows
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.transformers.displayRows
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectLanguageAlertDialog
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.dialogs.SelectStartupScreenAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.views.lists.DisplaySettingsList
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
 import kotlinx.collections.immutable.ImmutableList
 import org.koin.compose.getKoin
 import org.koin.compose.viewmodel.koinViewModel
@@ -63,12 +65,13 @@ import org.koin.compose.viewmodel.koinViewModel
  * as a page of `ShellHost`, whose capabilities decide which rows mean something in this app; the
  * settings search lists the same rows. The shell's own variations are developer options.
  *
- * Owns [DisplaySettingsViewModel], tracking, messages, the host's startup page dialog, the
- * language dialog and the system language settings, and logs each of their GA4 events.
+ * Owns [DisplaySettingsViewModel], tracking, messages, the startup page dialog over the host's
+ * [StartupDestinations], the language dialog and the system language settings, and logs each of
+ * their GA4 events.
  */
 @Composable
 fun DisplaySettingsScreen() {
-    val provider: DisplaySettingsProvider? = getKoin().getOrNull()
+    val startup: StartupDestinations? = getKoin().getOrNull()
     val navigator = LocalShellNavigator.current
     val telemetry = LocalTelemetry.current
     val viewModel: DisplaySettingsViewModel = koinViewModel()
@@ -80,8 +83,8 @@ fun DisplaySettingsScreen() {
     var showStartupDialog: Boolean by rememberSaveable { mutableStateOf(value = false) }
 
     val capabilities = LocalShellCapabilities.current
-    val rows: ImmutableList<DisplayRow> = remember(capabilities, provider) {
-        displayRows(capabilities = capabilities, startup = provider)
+    val rows: ImmutableList<DisplayRow> = remember(capabilities, startup) {
+        displayRows(capabilities = capabilities.toShellCapabilities(), startupDestinationCount = startup?.destinations?.size ?: 0)
     }
 
     ScreenHost(screen = DISPLAY_SETTINGS_SCREEN, status = state.settings, viewModel = viewModel) {
@@ -91,9 +94,9 @@ fun DisplaySettingsScreen() {
             rows = rows,
             onDarkThemeChanged = { isChecked ->
                 val targetMode = if (isChecked) {
-                    DataStoreNamesConstants.THEME_MODE_DARK
+                    ThemeMode.DARK
                 } else {
-                    DataStoreNamesConstants.THEME_MODE_LIGHT
+                    ThemeMode.LIGHT
                 }
                 telemetry.logEvent(event = displayThemeModeEvent(mode = targetMode))
                 viewModel.onEvent(event = DisplaySettingsEvent.ThemeModeChanged(mode = targetMode))
@@ -101,9 +104,9 @@ fun DisplaySettingsScreen() {
             onOpenThemeSettings = {
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.OPEN_THEME_SETTINGS,
-                        preferenceKey = DisplayPreferenceKeys.THEME_SETTINGS,
-                        value = DisplayActionNames.THEME_REDIRECT,
+                        actionName = DisplaySettingsActionNames.OPEN_THEME_SETTINGS,
+                        preferenceKey = DisplaySettingsPreferenceKeys.THEME_SETTINGS,
+                        value = DisplaySettingsActionNames.THEME_REDIRECT,
                     ),
                 )
                 navigator.navigate(key = ThemeSettingsScreen)
@@ -113,8 +116,8 @@ fun DisplaySettingsScreen() {
                 val destination: String = context.openLanguageSettings()
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.OPEN_LANGUAGE_SETTINGS,
-                        preferenceKey = DisplayPreferenceKeys.LANGUAGE,
+                        actionName = DisplaySettingsActionNames.OPEN_LANGUAGE_SETTINGS,
+                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
                         value = destination,
                     ),
                 )
@@ -126,20 +129,22 @@ fun DisplaySettingsScreen() {
         )
     }
 
-    if (showStartupDialog && (settings != null) && (provider != null)) {
-        provider.StartupPageDialog(
+    if (showStartupDialog && (settings != null) && (startup != null)) {
+        SelectStartupScreenAlertDialog(
+            destinations = startup.destinations,
             currentRoute = settings.startupRoute,
             onDismiss = { showStartupDialog = false },
-        ) { selectedDestination: String ->
-            viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
-            telemetry.logEvent(
-                event = displayActionEvent(
-                    actionName = DisplayActionNames.CHANGE_STARTUP_DESTINATION,
-                    preferenceKey = DisplayPreferenceKeys.STARTUP_PAGE,
-                    value = selectedDestination,
-                ),
-            )
-        }
+            onStartupSelected = { selectedDestination: String ->
+                viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
+                telemetry.logEvent(
+                    event = displayActionEvent(
+                        actionName = DisplaySettingsActionNames.CHANGE_STARTUP_DESTINATION,
+                        preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
+                        value = selectedDestination,
+                    ),
+                )
+            },
+        )
     }
 
     if (showLanguageDialog && (settings != null)) {
@@ -151,8 +156,8 @@ fun DisplaySettingsScreen() {
                 showLanguageDialog = false
                 telemetry.logEvent(
                     event = displayActionEvent(
-                        actionName = DisplayActionNames.CHANGE_LANGUAGE,
-                        preferenceKey = DisplayPreferenceKeys.LANGUAGE,
+                        actionName = DisplaySettingsActionNames.CHANGE_LANGUAGE,
+                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
                         value = newLanguageCode,
                     ),
                 )

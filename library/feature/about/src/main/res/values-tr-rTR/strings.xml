@@ -25,19 +25,14 @@
     <string name="device_info">Cihaz bilgileri</string>
     <string name="device_model">Cihaz modeli</string>
     <string name="google_play_services_version">Google Play Hizmetleri sürümü</string>
-    <string name="help_and_feedback">Yardım ve geri bildirim</string>
     <string name="manufacturer">Üretici</string>
     <string name="oss_license_title">Açık kaynak lisansları</string>
     <string name="release">Yayın</string>
-    <string name="settings">Ayarlar</string>
     <string name="settings_placeholder_description">Seçilen bir ayar yok. Ayrıntıları görüntülemek için bir seçenek seçin.</string>
-    <string name="share">Paylaş</string>
     <string name="snack_copied_to_clipboard">Panoya kopyalandı</string>
     <string name="snack_copy_failed">Panoya kopyalanamadı</string>
     <string name="snack_device_info_copied">Cihaz bilgileri panoya kopyalandı</string>
     <string name="snack_device_info_failed">Cihaz bilgileri yüklenemedi</string>
     <string name="summary_preference_settings_oss">Açık kaynak yazılım lisansları hakkında detaylar</string>
-    <string name="summary_share_message">Bu harika uygulamaya bir göz atın. Kullanmakta olduğum ve ilginizi çekebilecek bazı harika özelliklere sahip. Play Store\'dan indirilebilir: %1$s</string>
-    <string name="updates">Güncellemeler</string>
     <string name="snack_seasonal_themes_unlocked">Mevsimsel temaların ve geliştirici seçeneklerinin kilidi açıldı</string>
 </resources>

@@ -18,6 +18,7 @@
     <string name="help_and_feedback">도움말 &amp; 의견</string>
     <string name="settings">설정</string>
     <string name="share">공유</string>
+    <string name="summary_share_message">제가 사용 중인 이 멋진 앱을 확인해 보세요. 흥미로운 기능이 많이 있습니다. Play 스토어에서 다운로드할 수 있습니다: %1$s</string>
     <string name="updates">업데이트</string>
     <string name="shell_navigate_back">뒤로 가기</string>
     <string name="shell_pane_separator">패널 크기 조절</string>

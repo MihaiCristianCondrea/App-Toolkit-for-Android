@@ -17,19 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItemKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.providers.PrivacySettingsProvider
 import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.extension.RegisterExtension
@@ -46,14 +43,14 @@ class PrivacyViewModelTest {
     private val telemetryRepository = FakeTelemetryRepository()
 
     private fun createViewModel(
-        provider: PrivacySettingsProvider = FakePrivacySettingsProvider(),
+        legalLinks: LegalLinks = LegalLinks(privacyPolicyUrl = "https://example.test/privacy"),
     ): PrivacyViewModel =
-        PrivacyViewModel(provider = provider, telemetryRepository = telemetryRepository)
+        PrivacyViewModel(legalLinks = legalLinks, telemetryRepository = telemetryRepository)
 
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
     @Test
-    fun `the first load shows the provider's entries`() = runTest(dispatcherExtension.testDispatcher) {
+    fun `the first load shows the configured entries`() = runTest(dispatcherExtension.testDispatcher) {
         val viewModel = createViewModel()
         advance()
 
@@ -61,35 +58,6 @@ class PrivacyViewModelTest {
         val policy = items.single { it.key == PrivacyItemKey.PRIVACY_POLICY } as PrivacyItem.Preference
         assertEquals(PrivacyItemAction.OpenUrl(url = "https://example.test/privacy"), policy.action)
         assertTrue(items.any { it.key == PrivacyItemKey.LICENSE })
-    }
-
-    @Test
-    fun `a provider that throws shows a retryable failure and reports it`() =
-        runTest(dispatcherExtension.testDispatcher) {
-            val viewModel = createViewModel(FakePrivacySettingsProvider(failure = IllegalStateException("fail")))
-            advance()
-
-            val items = assertIs<Loadable.Failed>(viewModel.state.value.items)
-            assertEquals(
-                CoreUiR.string.screen_error_generic,
-                (items.message as UiText.StringResource).resourceId,
-            )
-            assertTrue(items.retryable)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
-        }
-
-    @Test
-    fun `retrying after a failure shows the entries`() = runTest(dispatcherExtension.testDispatcher) {
-        val provider = FakePrivacySettingsProvider(failure = IllegalStateException("fail"))
-        val viewModel = createViewModel(provider)
-        advance()
-        assertIs<Loadable.Failed>(viewModel.state.value.items)
-
-        provider.failure = null
-        viewModel.onEvent(PrivacyEvent.Load)
-        advance()
-
-        assertIs<Loadable.Ready<*>>(viewModel.state.value.items)
     }
 
     @Test
@@ -109,13 +77,4 @@ class PrivacyViewModelTest {
                 }
             )
         }
-
-    /** Supplies one URL of its own, and throws from it while [failure] is set. */
-    private class FakePrivacySettingsProvider(var failure: Throwable? = null) : PrivacySettingsProvider {
-        override val privacyPolicyUrl: String
-            get() {
-                failure?.let { throw it }
-                return "https://example.test/privacy"
-            }
-    }
 }

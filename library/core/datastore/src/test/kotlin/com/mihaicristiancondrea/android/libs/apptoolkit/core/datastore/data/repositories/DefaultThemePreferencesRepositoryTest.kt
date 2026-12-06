@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.ThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import io.mockk.coVerify
@@ -43,10 +43,10 @@ class DefaultThemePreferencesRepositoryTest {
         val preferences = preferences(amoledMode = true)
 
         DefaultThemePreferencesRepository(preferences)
-            .selectThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT)
+            .selectThemeMode(ThemeMode.LIGHT)
 
         coVerifyOrder {
-            preferences.saveThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT)
+            preferences.saveThemeMode(ThemeMode.LIGHT)
             preferences.saveAmoledMode(false)
         }
     }
@@ -56,7 +56,7 @@ class DefaultThemePreferencesRepositoryTest {
         val preferences = preferences(amoledMode = false)
 
         DefaultThemePreferencesRepository(preferences)
-            .selectThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT)
+            .selectThemeMode(ThemeMode.LIGHT)
 
         coVerify(exactly = 0) { preferences.saveAmoledMode(any()) }
     }
@@ -66,7 +66,7 @@ class DefaultThemePreferencesRepositoryTest {
         val preferences = preferences(amoledMode = true)
 
         DefaultThemePreferencesRepository(preferences)
-            .selectThemeMode(DataStoreNamesConstants.THEME_MODE_DARK)
+            .selectThemeMode(ThemeMode.DARK)
 
         coVerify(exactly = 0) { preferences.saveAmoledMode(any()) }
     }
@@ -100,7 +100,7 @@ class DefaultThemePreferencesRepositoryTest {
     @Test
     fun `the first state is the stored one, even when the store answers late`() = runTest {
         val stored = ThemePreferencesState(
-            themeMode = DataStoreNamesConstants.THEME_MODE_DARK,
+            themeMode = ThemeMode.DARK,
             dynamicColors = false,
             amoledMode = true,
             dynamicPaletteVariant = 4,
@@ -118,7 +118,7 @@ class DefaultThemePreferencesRepositoryTest {
     private fun preferences(amoledMode: Boolean = false): ThemePreferencesDataSource =
         mockk(relaxed = true) {
             every { this@mockk.amoledMode } returns MutableStateFlow(amoledMode)
-            every { themeMode } returns MutableStateFlow(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM)
+            every { themeMode } returns MutableStateFlow(ThemeMode.FOLLOW_SYSTEM)
             every { dynamicColors } returns MutableStateFlow(true)
             every { dynamicPaletteVariant } returns MutableStateFlow(0)
             every { staticPaletteId } returns MutableStateFlow("default")

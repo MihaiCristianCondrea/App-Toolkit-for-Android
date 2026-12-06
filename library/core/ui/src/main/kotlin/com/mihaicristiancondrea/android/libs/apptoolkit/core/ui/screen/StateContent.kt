@@ -25,6 +25,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
 
 /**
  * Draws [state] with [content], animating with [transition] when its case changes.

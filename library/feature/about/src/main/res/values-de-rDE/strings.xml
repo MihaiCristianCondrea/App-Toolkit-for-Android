@@ -25,19 +25,14 @@
     <string name="device_info">Geräteinformationen</string>
     <string name="device_model">Gerätemodell</string>
     <string name="google_play_services_version">Google Play-Dienste-Version</string>
-    <string name="help_and_feedback">Hilfe &amp; Feedback</string>
     <string name="manufacturer">Hersteller</string>
     <string name="oss_license_title">Open-Source-Lizenzen</string>
     <string name="release">Release</string>
-    <string name="settings">Einstellungen</string>
     <string name="settings_placeholder_description">Keine Einstellungen ausgewählt. Wählen Sie eine Option, um Details anzuzeigen.</string>
-    <string name="share">Teilen</string>
     <string name="snack_copied_to_clipboard">In die Zwischenablage kopiert</string>
     <string name="snack_copy_failed">Kopieren in die Zwischenablage nicht möglich</string>
     <string name="snack_device_info_copied">Geräteinformationen wurden in die Zwischenablage kopiert</string>
     <string name="snack_device_info_failed">Geräteinformationen konnten nicht geladen werden</string>
     <string name="summary_preference_settings_oss">Details zu Open-Source-Lizenzen anzeigen</string>
-    <string name="summary_share_message">Schauen Sie sich diese großartige App an, die ich benutze. Sie bietet wirklich coole Funktionen, die Sie interessieren könnten. Sie können sie im Play Store herunterladen unter: %1$s</string>
-    <string name="updates">Updates</string>
     <string name="snack_seasonal_themes_unlocked">Saisonale Designs und Entwickleroptionen freigeschaltet</string>
 </resources>

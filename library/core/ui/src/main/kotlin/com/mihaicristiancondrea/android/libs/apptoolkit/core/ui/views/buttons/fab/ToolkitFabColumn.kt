@@ -24,39 +24,15 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.size
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.ExtendedFloatingActionButton
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.FloatingActionButtonDefaults
-import androidx.compose.material3.LargeExtendedFloatingActionButton
-import androidx.compose.material3.LargeFloatingActionButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.MediumExtendedFloatingActionButton
-import androidx.compose.material3.MediumFloatingActionButton
-import androidx.compose.material3.SmallExtendedFloatingActionButton
-import androidx.compose.material3.SmallFloatingActionButton
-import androidx.compose.material3.Text
-import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabColor
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabSize
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
 
 /**
@@ -71,7 +47,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Bu
 fun ToolkitFabColumn(
     fabs: List<ToolkitFab>,
     modifier: Modifier = Modifier,
-    spacing: Dp = 16.dp,
+    spacing: Dp = MaterialTheme.spacing.large,
     feedback: ButtonFeedback = ButtonFeedback(),
     /**
      * False folds every extended button to its icon, as the Toolkit's scaffolds do while content
@@ -98,69 +74,6 @@ fun ToolkitFabColumn(
             }
         }
     }
-}
-
-/** One [ToolkitFab], in the Material 3 button its size and label call for. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun ToolkitFloatingActionButton(
-    fab: ToolkitFab,
-    feedback: ButtonFeedback = ButtonFeedback(),
-    /** False folds an extended button to its icon whatever [ToolkitFab.expanded] says. */
-    expanded: Boolean = true,
-) {
-    val extended = fab.expanded && expanded
-    val view = LocalView.current
-    val haptics = LocalHapticFeedback.current
-    var clickCount by remember { mutableIntStateOf(0) }
-    val onClick = {
-        clickCount++
-        feedback.performClick(view = view, hapticFeedback = haptics)
-        fab.onClick()
-    }
-    val containerColor = fab.color.containerColor()
-    val contentColor = contentColorFor(containerColor)
-    val modifier = Modifier.bounceClick()
-    val iconSize = when (fab.size) {
-        FabSize.Small, FabSize.Regular -> null
-        FabSize.Medium -> FloatingActionButtonDefaults.MediumIconSize
-        FabSize.Large -> FloatingActionButtonDefaults.LargeIconSize
-    }
-    val icon: @Composable () -> Unit = {
-        AnimatedToolkitIcon(
-            icon = fab.icon,
-            clickCount = clickCount,
-            // Material keeps an extended button's label out of accessibility, so the icon names the
-            // button, expanded or folded; the description defaults to the label.
-            contentDescription = fab.contentDescription,
-            modifier = if (iconSize != null) Modifier.size(iconSize) else Modifier,
-        )
-    }
-    val label = fab.label
-    if (label == null) {
-        when (fab.size) {
-            FabSize.Small -> SmallFloatingActionButton(onClick, modifier, containerColor = containerColor, contentColor = contentColor, content = icon)
-            FabSize.Regular -> FloatingActionButton(onClick, modifier, containerColor = containerColor, contentColor = contentColor, content = icon)
-            FabSize.Medium -> MediumFloatingActionButton(onClick, modifier, containerColor = containerColor, contentColor = contentColor, content = icon)
-            FabSize.Large -> LargeFloatingActionButton(onClick, modifier, containerColor = containerColor, contentColor = contentColor, content = icon)
-        }
-    } else {
-        val text: @Composable () -> Unit = { Text(label) }
-        when (fab.size) {
-            FabSize.Small -> SmallExtendedFloatingActionButton(text, icon, onClick, modifier, extended, containerColor = containerColor, contentColor = contentColor)
-            FabSize.Regular -> ExtendedFloatingActionButton(text, icon, onClick, modifier, extended, containerColor = containerColor, contentColor = contentColor)
-            FabSize.Medium -> MediumExtendedFloatingActionButton(text, icon, onClick, modifier, extended, containerColor = containerColor, contentColor = contentColor)
-            FabSize.Large -> LargeExtendedFloatingActionButton(text, icon, onClick, modifier, extended, containerColor = containerColor, contentColor = contentColor)
-        }
-    }
-}
-
-@Composable
-private fun FabColor.containerColor(): Color = when (this) {
-    FabColor.Primary -> MaterialTheme.colorScheme.primaryContainer
-    FabColor.Secondary -> MaterialTheme.colorScheme.secondaryContainer
-    FabColor.Tertiary -> MaterialTheme.colorScheme.tertiaryContainer
-    FabColor.Surface -> MaterialTheme.colorScheme.surfaceContainerHigh
 }
 
 /** Buttons grow from, and shrink into, the corner they sit in. */

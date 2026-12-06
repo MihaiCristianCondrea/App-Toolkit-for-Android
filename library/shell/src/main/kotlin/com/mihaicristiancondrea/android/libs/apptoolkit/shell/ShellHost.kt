@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -57,56 +59,55 @@ import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.scene.Scene
 import androidx.navigationevent.NavigationEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.motionScheme
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LocalEntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.rememberTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.motionScheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalHideTopBarOnScroll
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarStyleOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.rememberTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ContentWidthBox
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ListPlaceholder
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalHideTopBarOnScroll
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalTopBarStyleOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.PageScaffold
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalPageKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellHomeScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavDisplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DestinationKind
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutPolicy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalTopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.rememberShellLayoutInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.LocalShellMotion
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.ScreenTransition
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.motion.rememberShellMotion
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.rememberShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.ListDetailScene
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.ListDetailSceneStrategy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.PageChrome
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.PageSceneStrategy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.ShellEntryInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ShellHomeScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavDisplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DestinationKind
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.rememberShellLayoutInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.rememberShellMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.rememberShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.ListDetailScene
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.ListDetailSceneStrategy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PageChrome
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.PageSceneStrategy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellEntryInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ProvideEntranceCue
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.LocalShellSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellFrame
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.keepsNavigationBeside
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.rememberShellFrameState
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.transition
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellPreferences
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.LocalShellPreferences
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.LocalShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import java.io.IOException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
@@ -205,7 +206,7 @@ fun ShellHost(
 
     val activity = LocalActivity.current
     val layoutInfo = rememberShellLayoutInfo(layoutPolicy, current.layoutMode, current.limitContentWidth)
-    val capabilities = remember(graph, layoutPolicy) { ShellCapabilities.of(graph, layoutPolicy) }
+    val capabilities = remember(graph, layoutPolicy) { graph.toShellCapabilities(policy = layoutPolicy).toShellCapabilitiesUiModel() }
     val motion = rememberShellMotion(
         tabStyle = current.tabTransition,
         durationScale = current.animationSpeed.durationScale,

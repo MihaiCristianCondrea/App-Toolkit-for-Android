@@ -14,12 +14,17 @@ The home-screen app-icons widget.
 
 ## Does not own
 
-- The app catalogue it renders, owned by [`:sample:feature:apps`](../feature/apps/README.md).
+- The app catalogue it renders, owned by [`:sample:core:catalog`](../core/catalog/README.md).
 
 ## Depends on
 
-- `:sample:feature:apps` for `DeveloperAppsRepository` and `AppSummary`.
-- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for Glance.
+- `:library:core:system` for installed application launcher lookups.
+
+- `:sample:core:catalog` for `DeveloperAppsRepository` and `AppSummary`. No public type of the
+  widget names them, so the dependency is not exported.
+- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for the shared Toolkit types.
+- Glance, declared here and exported because the receiver and the widget extend Glance types.
+- No sample feature module. The build rejects a dependency on one.
 
 ## Used by
 
@@ -50,14 +55,14 @@ flowchart TD
 
 ## Architectural decisions
 
-- `DefaultWidgetAppsRepository` reuses the apps catalog repository and coordinates package/icon
-  sources. The widget maps loaded entries into render models; it performs no package lookups,
+- `DefaultWidgetAppsRepository` reuses the shared catalogue repository and coordinates package
+  and icon sources. The widget maps loaded entries into render models; it performs no package lookups,
   image requests, or bitmap drawing. No second catalog store is introduced.
 - Framework construction prevents constructor injection, so the repository lookup is isolated at
   the widget boundary and protected by host graph tests.
 - Loading, empty, stale-success, and error states render independently; retry is a Glance action so
   it can run outside an activity.
-- An update draws the catalogue the apps screen saved (`DeveloperAppsRepository.savedDeveloperApps`)
+- An update draws the last saved catalogue (`DeveloperAppsRepository.savedDeveloperApps`)
   straight away and replaces it once the network answers, so the widget does not wait on the
   network. It shows its loading content only when nothing has been saved yet. When
   `fetchDeveloperApps` throws, the saved catalogue stays; the error content shows only when there
@@ -80,6 +85,8 @@ flowchart TD
   and reuses the Toolkit's `InstalledAppsRepository` for launcher lookup.
 - `ui/mappers/WidgetAppMappers`: loaded data to render entries and launch/store destinations.
 - Render models in `ui/models/`, state in `ui/states/`, receiver in `receivers/`.
+- `Context.widgetStrings()` in `ui/formatters/`: the title and error text, resolved before Glance
+  renders.
 - Glance unit tests for standalone state content and retry presentation.
 
 ## Current risks

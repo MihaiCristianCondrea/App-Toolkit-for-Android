@@ -20,20 +20,38 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 
 /**
  * Runs [block], a read or write of local storage, and rethrows a storage failure as
  * [StorageException].
  *
  * Repositories wrap their DataStore or database calls in it so their callers see one exception
- * type whatever the storage library threw. Cancellation and failures that are not storage failures
- * pass through unchanged.
+ * type whatever the storage library threw. Cancellation, existing [StorageException] instances,
+ * and failures that are not storage failures pass through unchanged.
  */
 suspend inline fun <T> storageCall(crossinline block: suspend () -> T): T =
     try {
         block()
-    } catch (cancellation: CancellationException) {
-        throw cancellation
     } catch (throwable: Throwable) {
-        throw throwable.toStorageException() ?: throwable
+        throw throwable.mapStorageFailure()
+    }
+
+/**
+ * Translates storage failures emitted by this flow into [StorageException], the flow counterpart
+ * of [storageCall].
+ *
+ * Apply this directly to the storage stream before business transformations or side effects so
+ * only storage failures are translated. Cancellation, existing [StorageException] instances, and
+ * failures that are not storage failures pass through unchanged.
+ */
+fun <T> Flow<T>.asStorageFlow(): Flow<T> =
+    catch { throwable -> throw throwable.mapStorageFailure() }
+
+@PublishedApi
+internal fun Throwable.mapStorageFailure(): Throwable =
+    when (this) {
+        is CancellationException -> this
+        else -> toStorageException() ?: this
     }

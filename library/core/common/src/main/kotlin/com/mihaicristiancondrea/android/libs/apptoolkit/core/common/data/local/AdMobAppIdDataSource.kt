@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local
 
-
 /**
  * Resolves the AdMob application id that belongs to the *host* app.
  *
@@ -37,25 +36,4 @@ fun interface AdMobAppIdDataSource {
      */
     suspend fun adMobAppId(): String?
 
-    companion object {
-        /** Manifest `<meta-data>` key read by the Google Mobile Ads SDK. */
-        const val MANIFEST_METADATA_KEY: String = "com.google.android.gms.ads.APPLICATION_ID"
-
-        /**
-         * Canonical AdMob app id format.
-         *
-         * Example: `ca-app-pub-3940256099942544~3347511713`
-         */
-        val AD_MOB_APP_ID_REGEX: Regex = Regex(pattern = "^ca-app-pub-[0-9]{16}~[0-9]{10}$")
-
-        /**
-         * Normalizes and validates a raw manifest value.
-         *
-         * @return the trimmed id when it matches [AD_MOB_APP_ID_REGEX], `null` otherwise.
-         */
-        fun sanitize(rawValue: String?): String? {
-            val trimmed: String = rawValue?.trim().orEmpty()
-            return trimmed.takeIf { it.matches(AD_MOB_APP_ID_REGEX) }
-        }
-    }
 }

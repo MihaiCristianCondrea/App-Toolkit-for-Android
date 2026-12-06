@@ -26,16 +26,30 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ContentCardShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.besideNavigationTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.isTopLevelPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalContentPadding
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalFabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalHideTopBarOnScroll
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarStyleOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.LocalFabHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ToolkitFabColumn
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.rememberFabScrollBehavior
 import androidx.compose.foundation.layout.Box
@@ -49,7 +63,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -58,24 +72,19 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalPageKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalTopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FollowScrollWithFrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.scenes.LocalPaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
 
 /**
  * The frame of a page: an app bar with a back button, and a body under it.
@@ -121,6 +130,7 @@ fun PageScaffold(
     snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
     topBarScrollMode: TopBarScrollMode = LocalTopBarScrollMode.current,
     backButton: Boolean = true,
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Tonal,
     content: @Composable () -> Unit,
 ) {
     val navigator = LocalShellNavigator.current
@@ -175,11 +185,24 @@ fun PageScaffold(
                     title = title,
                     navigationIcon = {
                         if (backButton && !topLevel) {
-                            AnimatedIconButtonDirection(
-                                icon = ToolkitIcon.Vector(Icons.AutoMirrored.Filled.ArrowBack),
-                                contentDescription = stringResource(R.string.go_back),
-                                onClick = { if (pageKey != null) navigator.close(pageKey) else navigator.goBack() },
-                            )
+                            Box(
+                                modifier = Modifier.padding(
+                                    start = MaterialTheme.spacing.small,
+                                    end = MaterialTheme.spacing.extraSmall,
+                                ),
+                            ) {
+                                AnimatedIconButtonDirection(
+                                    icon = IconSource.Vector(Icons.AutoMirrored.Rounded.ArrowBack),
+                                    contentDescription = stringResource(R.string.go_back),
+                                    onClick = { if (pageKey != null) navigator.close(pageKey) else navigator.goBack() },
+                                    style = navigationButtonStyle,
+                                    containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                                        MaterialTheme.colorScheme.surfaceContainerHighest
+                                    } else {
+                                        null
+                                    },
+                                )
+                            }
                         }
                     },
                     actions = actions,
@@ -200,7 +223,10 @@ fun PageScaffold(
         containerColor = if (carded) Color.Transparent else MaterialTheme.colorScheme.background,
         contentColor = MaterialTheme.colorScheme.onBackground,
         floatingActionButton = {
-            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large),
+            ) {
                 ToolkitFabColumn(fabs + fabHost.fabs, expanded = fabScroll.expanded)
                 floatingActionButton()
             }

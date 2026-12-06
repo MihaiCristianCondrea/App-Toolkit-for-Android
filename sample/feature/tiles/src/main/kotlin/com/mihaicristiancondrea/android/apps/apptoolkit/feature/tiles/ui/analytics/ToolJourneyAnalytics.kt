@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /** Only catalogue identifiers may enter product analytics, never tool inputs or results. */
 internal fun toolWorkspace(toolId: String): String = when (toolId) {

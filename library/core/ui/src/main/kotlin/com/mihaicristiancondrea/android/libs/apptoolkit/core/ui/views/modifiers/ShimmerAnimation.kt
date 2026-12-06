@@ -34,26 +34,14 @@ import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.drawscope.translate
 
 /**
- * A shimmer effect modifier for Jetpack Compose UI elements.
+ * Draws a theme-colored shimmer behind this element's content. A diagonal gradient sweeps
+ * horizontally across its bounds on a repeating 1,500-millisecond tween.
  *
- * This modifier applies a shimmering gradient background to a composable, creating a loading
- * or placeholder effect. The shimmer moves horizontally across the component in a continuous loop.
- *
- * The colors of the shimmer are derived from the current `MaterialTheme.colorScheme`.
- * It uses a linear gradient with colors transitioning from `surfaceContainer`,
- * to `outlineVariant`, to `surfaceContainerHighest`, and back to `surfaceContainer`.
- *
- * The animation is an infinite repeatable tween with a duration of 1500ms.
+ * The animation state is read during drawing, so each frame leaves composition and layout alone.
  *
  * ```kotlin
- * Box(
- *     modifier = Modifier
- *         .size(SizeConstants.OneHundredSize)
- *         .shimmerEffect()
- * )
+ * Box(Modifier.size(100.dp).shimmerEffect())
  * ```
- *
- * @return A `Modifier` that applies the shimmer effect.
  */
 @Composable
 fun Modifier.shimmerEffect(): Modifier {
@@ -65,8 +53,6 @@ fun Modifier.shimmerEffect(): Modifier {
     )
 
     val transition = rememberInfiniteTransition(label = "ShimmerTransition")
-    // Kept as State and read inside onDrawBehind: reading .value here instead would invalidate the
-    // calling composable on every animation frame, when only the draw phase needs the new value.
     val progress: State<Float> = transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
@@ -86,7 +72,6 @@ fun Modifier.shimmerEffect(): Modifier {
         onDrawBehind {
             val width = size.width
             val startX = (-2f * width) + (4f * width * progress.value)
-            // Move the shader while keeping the painted rectangle and its size fixed in the viewport.
             clipRect {
                 translate(left = startX) {
                     drawRect(brush = brush, topLeft = Offset(-startX, 0f), size = size)

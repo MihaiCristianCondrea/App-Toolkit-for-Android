@@ -64,9 +64,9 @@ dependencies {
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     api(project(":library:core:common"))
-    api(project(":library:core:datastore"))
     api(project(":library:core:network"))
     api(project(":library:core:ui"))
     api(project(":library:navigation"))
+    api(project(":library:integration:ads"))
     api(project(":library:integration:review"))
 }

@@ -20,24 +20,31 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.loca
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.floatPreferencesKey
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
-import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.floatPreferencesKey
-import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
-/** Stores Toolkit Tiles catalogue preferences in the app's shared Preferences DataStore. */
+/**
+ * Stores Toolkit Tiles catalogue preferences in the app's shared Preferences DataStore. A failed
+ * read is thrown to the collector as a [StorageException].
+ */
 class DefaultToolkitTilesPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ToolkitTilesPreferencesDataSource {
 
-    override val expandedCategoryIds: Flow<Set<String>?> = dataStore.data.map { preferences ->
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
+
+    override val expandedCategoryIds: Flow<Set<String>?> = preferencesFlow.map { preferences ->
         preferences[EXPANDED_CATEGORY_IDS]
     }
 
@@ -47,7 +54,7 @@ class DefaultToolkitTilesPreferencesDataSource(
         }
     }
 
-    override val counterValue: Flow<Int> = dataStore.data.map { preferences ->
+    override val counterValue: Flow<Int> = preferencesFlow.map { preferences ->
         preferences[COUNTER_VALUE] ?: 0
     }.distinctUntilChanged()
 
@@ -63,7 +70,7 @@ class DefaultToolkitTilesPreferencesDataSource(
         }
     }
 
-    override val rulerScale: Flow<Float> = dataStore.data.map { preferences ->
+    override val rulerScale: Flow<Float> = preferencesFlow.map { preferences ->
         preferences[RULER_SCALE]?.takeIf { it.isFinite() && it in 0.5f..2f } ?: 1f
     }.distinctUntilChanged()
 
@@ -72,7 +79,7 @@ class DefaultToolkitTilesPreferencesDataSource(
         dataStore.edit { it[RULER_SCALE] = scale }
     }
 
-    override val rulerSettings: Flow<RulerSettings> = dataStore.data.map { preferences ->
+    override val rulerSettings: Flow<RulerSettings> = preferencesFlow.map { preferences ->
         val defaults = RulerSettings()
         RulerSettings(
             units = RulerUnits.entries.firstOrNull { it.name == preferences[RULER_UNITS] } ?: defaults.units,

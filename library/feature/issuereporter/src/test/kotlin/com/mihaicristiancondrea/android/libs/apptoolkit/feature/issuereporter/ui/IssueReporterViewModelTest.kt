@@ -18,17 +18,17 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.exceptions.IssueReportRejectedException
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
@@ -39,7 +39,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.do
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.usecases.ValidateIssueReportUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoText
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueSubmissionState
 import kotlin.test.assertEquals
@@ -468,7 +468,7 @@ class IssueReporterViewModelTest {
         viewModel.onEvent(IssueReporterEvent.RequestDeviceInfo)
         advance()
 
-        assertEquals(Loadable.Ready(deviceInfo().toDeviceInfoText()), viewModel.state.value.deviceInfo)
+        assertEquals(Loadable.Ready(deviceInfo().toDeviceInfoUiModel()), viewModel.state.value.deviceInfo)
         assertEquals(1, repository.captures)
     }
 
@@ -480,12 +480,12 @@ class IssueReporterViewModelTest {
 
             viewModel.onEvent(IssueReporterEvent.RequestDeviceInfo)
             advance()
-            assertEquals(Loadable.Failed(message = GenericErrorText), viewModel.state.value.deviceInfo)
+            assertEquals(Loadable.Failed(message = UiText.StringResource(CoreUiR.string.screen_error_generic)), viewModel.state.value.deviceInfo)
 
             repository.captureFailure = null
             viewModel.onEvent(IssueReporterEvent.RequestDeviceInfo)
             advance()
-            assertEquals(Loadable.Ready(deviceInfo().toDeviceInfoText()), viewModel.state.value.deviceInfo)
+            assertEquals(Loadable.Ready(deviceInfo().toDeviceInfoUiModel()), viewModel.state.value.deviceInfo)
         }
 
     @Test
@@ -578,22 +578,24 @@ class IssueReporterViewModelTest {
         assertNull(viewModel.messages.value.firstOrNull())
     }
 
-    private fun deviceInfo(): DeviceInfo = DeviceInfo(
+    private fun deviceInfo(): IssueReportDeviceInfo = IssueReportDeviceInfo(
         appVersionName = "1.0.0",
         appVersionCode = 1L,
-        buildVersion = "build",
-        releaseVersion = "16",
-        sdkVersion = 36,
-        buildId = "id",
-        brand = "brand",
-        manufacturer = "manufacturer",
-        device = "device",
-        model = "model",
-        product = "product",
-        hardware = "hardware",
-        abis = listOf("arm64-v8a"),
-        abis32Bit = emptyList(),
-        abis64Bit = listOf("arm64-v8a"),
+        deviceInfo = DeviceInfo(
+            buildVersion = "build",
+            releaseVersion = "16",
+            sdkVersion = 36,
+            buildId = "id",
+            brand = "brand",
+            manufacturer = "manufacturer",
+            device = "device",
+            model = "model",
+            product = "product",
+            hardware = "hardware",
+            abis = listOf("arm64-v8a"),
+            abis32Bit = emptyList(),
+            abis64Bit = listOf("arm64-v8a"),
+        ),
     )
 
     private inner class FakeIssueReporterRepository(
@@ -605,7 +607,7 @@ class IssueReporterViewModelTest {
         val sentTokens: MutableList<String?> = mutableListOf()
         var captures: Int = 0
 
-        override suspend fun captureDeviceInfo(): DeviceInfo {
+        override suspend fun captureDeviceInfo(): IssueReportDeviceInfo {
             captures++
             captureFailure?.let { throw it }
             return deviceInfo()

@@ -19,44 +19,26 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui
 
 import android.content.Context
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.sections.InfoMessageSection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchCardItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsLearnMoreEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsPrivacyPreferenceEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.AdsSettingsUiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.settings.AdsSettingsList
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
-import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * The ad preferences page, which `adsSettingsScreen()` registers and the privacy page opens. Debug
@@ -71,7 +53,6 @@ fun AdsSettingsScreen() {
     val viewModel: AdsSettingsViewModel = koinViewModel()
     val state: AdsSettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val telemetry = LocalTelemetry.current
-    val buildInfoRepository: BuildInfoRepository = koinInject()
     val context: Context = LocalContext.current
     val activity = LocalActivity.current
     val consentHost: ConsentHost? = remember(key1 = activity) { activity?.let(::ConsentHost) }
@@ -80,7 +61,7 @@ fun AdsSettingsScreen() {
         AdsSettingsScreenContent(
             state = state,
             onEvent = viewModel::onEvent,
-            showDisplayAdsSwitch = buildInfoRepository.isDebugBuild,
+            showDisplayAdsSwitch = viewModel.showDisplayAdsSwitch,
             onOpenPrivacyForm = {
                 consentHost?.let { host ->
                     viewModel.onEvent(event = AdsSettingsEvent.RequestConsent(host = host))
@@ -129,67 +110,5 @@ internal fun AdsSettingsScreenContent(
             onLearnMore = onLearnMore,
             contentPadding = contentPadding,
         )
-    }
-}
-
-@Composable
-private fun AdsSettingsList(
-    preferences: AdsPreferences,
-    onEvent: (AdsSettingsEvent) -> Unit,
-    showDisplayAdsSwitch: Boolean,
-    onOpenPrivacyForm: () -> Unit,
-    onLearnMore: () -> Unit,
-    contentPadding: PaddingValues,
-) {
-    LazyColumn(
-        contentPadding = contentPadding,
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.LargeSize),
-    ) {
-        animatedItem {
-            SwitchCardItem(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = SizeConstants.LargeSize),
-                title = stringResource(
-                    id = if (showDisplayAdsSwitch) R.string.display_ads else R.string.reduce_ads,
-                ),
-                switchState = rememberUpdatedState(
-                    newValue = if (showDisplayAdsSwitch) preferences.adsEnabled else preferences.reduceAds,
-                ),
-                onSwitchToggled = { isChecked: Boolean ->
-                    onEvent(
-                        if (showDisplayAdsSwitch) {
-                            AdsSettingsEvent.SetAdsEnabled(enabled = isChecked)
-                        } else {
-                            AdsSettingsEvent.SetReduceAds(enabled = isChecked)
-                        },
-                    )
-                },
-            )
-        }
-
-        animatedItem {
-            Box(modifier = Modifier.padding(horizontal = SizeConstants.SmallSize)) {
-                PreferenceItem(
-                    title = stringResource(id = R.string.personalized_ads),
-                    enabled = preferences.adsEnabled,
-                    summary = stringResource(id = R.string.summary_ads_personalized_ads),
-                    onClick = onOpenPrivacyForm,
-                    ga4Event = adsPrivacyPreferenceEvent(),
-                )
-            }
-        }
-
-        animatedItem {
-            InfoMessageSection(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = SizeConstants.MediumSize * 2),
-                message = stringResource(id = R.string.summary_ads),
-                learnMoreText = stringResource(id = CoreUiR.string.learn_more),
-                learnMoreAction = onLearnMore,
-            )
-        }
     }
 }

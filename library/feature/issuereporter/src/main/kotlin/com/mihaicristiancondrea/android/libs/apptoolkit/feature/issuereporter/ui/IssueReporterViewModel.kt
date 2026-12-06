@@ -17,10 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.repositories.IssueReportHistoryRepository
@@ -35,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterSendAttemptEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.constants.IssueReporterOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoText
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toSendFailedMessage
@@ -96,7 +97,7 @@ class IssueReporterViewModel(
      * runs again the next time the panel opens.
      */
     private fun loadDeviceInfo() {
-        val deviceInfo: Loadable<String> = currentState.deviceInfo
+        val deviceInfo: Loadable<DeviceInfoUiModel> = currentState.deviceInfo
         if ((deviceInfo is Loadable.Ready) || (deviceInfo is Loadable.Loading)) return
 
         deviceInfoJob = deviceInfoJob.restart {
@@ -105,8 +106,8 @@ class IssueReporterViewModel(
                 onError = { error -> setState { copy(deviceInfo = error.toFailed()) } },
             ) {
                 setState { copy(deviceInfo = Loadable.Loading) }
-                val text: String = repository.captureDeviceInfo().toDeviceInfoText()
-                setState { copy(deviceInfo = Loadable.Ready(value = text)) }
+                val details = repository.captureDeviceInfo().toDeviceInfoUiModel()
+                setState { copy(deviceInfo = Loadable.Ready(value = details)) }
             }
         }
     }

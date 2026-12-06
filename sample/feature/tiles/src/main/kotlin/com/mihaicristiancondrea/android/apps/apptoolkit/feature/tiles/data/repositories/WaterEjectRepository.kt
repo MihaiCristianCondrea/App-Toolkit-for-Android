@@ -17,8 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.audio.SpeakerAudioDataSource
-
-class WaterEjectRepository(private val audio: SpeakerAudioDataSource) {
-    suspend fun playCycle(onSecond: (Int) -> Unit) = audio.playCycle(onSecond)
+/** Plays the speaker tone that pushes water out of the speaker grille. */
+interface WaterEjectRepository {
+    suspend fun playCycle(onSecond: (Int) -> Unit)
 }

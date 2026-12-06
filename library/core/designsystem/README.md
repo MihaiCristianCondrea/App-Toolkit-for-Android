@@ -7,17 +7,24 @@ theme-selection visuals, and the shared icon slot used by navigation items and b
 
 ## Owns
 
-- `AppTheme`, theme configuration, typography, and palette selection.
-- Static, seasonal, monochrome, rose, and Material You color definitions.
+- `AppTheme`, theme configuration, typography, shared dp dimension levels (`DimensionConstants`),
+  spacing scale (`Spacing`, `MaterialTheme.spacing`), size scale (`Size`, `MaterialTheme.size`),
+  elevation levels (`Elevation`, `MaterialTheme.elevation`), and palette selection under `ui.styles`,
+  with their `CompositionLocal`s (`LocalSpacing`, `LocalSize`, `LocalElevation`,
+  `LocalDefaultThemePalette`, `LocalBouncyAnimationsEnabled`, `LocalShowBottomBarLabels`) in
+  `ui.compositions`.
+- Static, seasonal, monochrome, rose, and Material You color definitions, and
+  `ColorScheme.applyDynamicVariant` (`ui.transformers`), which turns the wallpaper scheme into the chosen
+  dynamic variant.
 - `ColorPalette` and wallpaper swatch models. The individual color values behind each palette are
-  internal; hosts take a palette through `ThemePaletteProvider` or its `*Palette` value.
+  internal; hosts take a palette through `paletteById` (`ui.mappers`) or its `*Palette` value.
 - Theme option/swatch composables.
-- `ToolkitIcon` and its renderers, the icon slot shared by navigation items and buttons.
+- `IconSource` and its renderers, the icon slot shared by navigation items and buttons.
 - `ToolkitFab`, `FabSize` and `FabColor`, the description of a floating action button. It lives
-  here, beside `ToolkitIcon`, so the navigation graph can take it; `:library:core:ui` draws it
+  here, beside `IconSource`, so the navigation graph can take it; `:library:core:ui` draws it
   (see its [Floating action buttons](../ui/README.md#floating-action-buttons)).
-- Reusable bundled AVD resources, including classic and Material book animations, Check, Clock,
-  Grid, Settings, and Share.
+- Reusable bundled AVD resources, including classic and Material book animations, Alarm, Check,
+  Grid, Settings, Share, Stopwatch, and Timer.
 - `il_wavy_line`, the wavy line the wavy dividers in `:library:core:ui` reproduce.
 
 ## Does not own
@@ -45,14 +52,14 @@ flowchart TD
     Store[ThemePreferencesRepository] --> State[ThemePreferencesState Flow]
     State --> Root[AppTheme]
     Host[Host default ColorPalette] --> Palette[Palette selection]
-    Seasonal[SeasonalPaletteFilter] --> Palette
+    Seasonal[SeasonalPaletteTransformer] --> Palette
     Wallpaper[Android wallpaper colors] --> Dynamic{Dynamic colors enabled and supported?}
     Dynamic -->|yes| Scheme[Dynamic Material color scheme]
     Dynamic -->|no| Palette
     Palette --> Scheme
     Root --> Scheme
     Root --> Typography[Toolkit typography]
-    Root --> Locals[Global bounce / labels / ad-slot CompositionLocals]
+    Root --> Locals[Global bounce / labels CompositionLocals]
     Scheme --> Content[Themed Compose content]
     Typography --> Content
     Locals --> Content
@@ -75,44 +82,74 @@ flowchart TD
 
 ## Public contracts
 
-- `AppTheme`, `AppThemeConfig`, `ColorPalette`, palette providers/values, theme models, and
+- `AppTheme`, `ColorPalette`, built-in palettes, theme models, and
   selection composables.
-- `Modifier.snowfall`, `SnowfallStyle`, and `SnowflakeShape`.
-- `Modifier.rainfall` and `RainfallStyle`.
+- `Modifier.snowfall`, `SnowfallViewEffect`, and `SnowfallStyle`.
+- `Modifier.rainfall`, `RainfallViewEffect`, and `RainfallStyle`.
 - `isAppInDarkTheme(themeMode)`, the same light or dark decision `AppTheme` makes, for surfaces
   that need it without composing a whole theme.
 - `ColorScheme.toSwatchColors()`, the colors a palette swatch shows.
-- `ToolkitIcon`, `ToolkitIconReplayMode`, `resolveToolkitIcon`, `ToolkitIconContent`, and
-  `AnimatedToolkitIcon`. See [the Toolkit Icon API](#toolkit-icon-api) below.
+- `IconSource`, `IconReplayMode`, `resolveIconSource`, `IconFromSource`, and
+  `AnimatedIcon`. See [the Icon source API](#icon-source-api) below.
 - `ToolkitFab`, `FabSize` and `FabColor`.
-- `MotionTempo` (`Calm`, `Standard`, `Brisk`) and `MotionTempo.motionScheme()`, the pace of the
-  app's springs. `Standard` is Material's expressive scheme; `Calm`, the shell's default, uses
-  softer, slower springs for a calmer feel. The shell installs the scheme through
-  `MaterialExpressiveTheme`, so every animation that reads `MaterialTheme.motionScheme`
-  (entrances, app bar buttons, title and search swaps, `bounceClick`, state cross-fades) follows it.
+- `MotionTempo` (`Calm`, `Standard`, `Brisk`, in `ui.models`) and `MotionTempo.motionScheme()`
+  (in `ui.mappers`), the pace of the app's springs. `Standard` is Material's expressive scheme;
+  `Calm`, the shell's default, uses softer, slower springs for a calmer feel. The shell installs
+  the scheme through `MaterialExpressiveTheme`, so every animation that reads
+  `MaterialTheme.motionScheme` (entrances, app bar buttons, title and search swaps, `bounceClick`,
+  state cross-fades) follows it.
+- `DimensionConstants` (`ui.constants`), the shared dp level scale (`Level0` through `Level72`)
+  used as default values across `Spacing`, `Size`, and `Elevation`, and available to non-composable
+  layout defaults in `core:ui`.
+- `Spacing` and `MaterialTheme.spacing` (`ui.styles.spacing`) with `LocalSpacing` (`ui.compositions`),
+  the Toolkit's one spacing scale. Material 3 has no spacing tokens, so the steps take the names of
+  its shape corner scale: `none`, `extraSmall`, `small`, `medium`, `large`, `largeIncreased`,
+  `extraLarge`, `extraLargeIncreased` and `extraExtraLarge` have the dp value of the
+  `MaterialTheme.shapes` corner of the same name. Toolkit steps fill the gaps: `Increased` is the
+  step just above its base name, `Compact` the step just below (`extraLargeCompact` 24dp,
+  `extraExtraLargeCompact` 40dp), and `extraTiny` (2dp), `huge` (64dp) and `extraHuge` (72dp) extend
+  the ends. Call sites use the names only; there are no numeric `space*` steps.
+- `Size` and `MaterialTheme.size` (`ui.styles.size`) with `LocalSize` (`ui.compositions`), the size
+  scale for images, avatars and other graphics: `extraSmall` 16dp, `small` 20dp, `medium` 24dp,
+  `large` 32dp, `extraLarge` 40dp, `extraExtraLarge` 48dp and `huge` 64dp, following the icon sizes
+  of Material's icon buttons. The order of preference for a size is:
+  1. a Material component token when one fits (`ButtonDefaults.IconSize`,
+     `IconButtonDefaults.mediumIconSize`, `SwitchDefaults.IconSize`), or `Icon`'s own 24dp default;
+  2. `MaterialTheme.size` for an image or graphic that is not a component's icon, such as a 24dp
+     illustration (`MaterialTheme.size.medium`);
+  3. a named constant in the owning module's `ui/constants` for a size outside the scale.
+- `Elevation` and `MaterialTheme.elevation` (`ui.styles.elevation`) with `LocalElevation`
+  (`ui.compositions`), Material 3's elevation levels (`level0` 0dp, `level1` 1dp, `level2` 3dp,
+  `level3` 6dp, `level4` 8dp, `level5` 12dp), which Compose Material keeps internal. A component's
+  own default, such as `CardDefaults.cardElevation()`, comes first.
 
-## Toolkit Icon API
+## Icon source API
 
-`ToolkitIcon` is the icon slot used by every toolkit component that draws an icon: navigation drawer
-items, bottom bar and rail items, and `GeneralButton`. It lives in
-`:library:core:designsystem`, package
-`com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons`.
+`IconSource` is the icon slot used by every toolkit component that draws an icon: navigation drawer
+items, bottom bar and rail items, and `GeneralButton`. It lives in `:library:core:designsystem`:
+
+- Icon models (`IconSource`, `IconReplayMode`, `IconLoopTrigger`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons`
+- Icon renderers (`AnimatedIcon`, `IconFromSource`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons`
+- Icon resolution (`resolveIconSource`, `shouldLoopIcon`):
+  `com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers`
 
 ### The five sources
 
 | Source                              | Declares                                                   | Animates                                |
 |-------------------------------------|------------------------------------------------------------|-----------------------------------------|
-| `ToolkitIcon.Vector(imageVector)`   | A Compose `ImageVector`, for example `Icons.Rounded.Share` | No                                      |
-| `ToolkitIcon.Resource(resId)`       | A drawable or vector XML resource, drawn through a painter | No                                      |
-| `ToolkitIcon.Bitmap(imageBitmap)`   | A runtime Compose `ImageBitmap`                            | No                                      |
-| `ToolkitIcon.AnimatedVector(resId)` | An `animated-vector` resource                              | Yes, on click and on selection          |
-| `ToolkitIcon.Lottie(resId)`         | Lottie JSON in `res/raw`                                   | Yes, once per click or selection change |
+| `IconSource.Vector(imageVector)`   | A Compose `ImageVector`, for example `Icons.Rounded.Share` | No                                      |
+| `IconSource.Resource(resId)`       | A drawable or vector XML resource, drawn through a painter | No                                      |
+| `IconSource.Bitmap(imageBitmap)`   | A runtime Compose `ImageBitmap`                            | No                                      |
+| `IconSource.AnimatedVector(resId)` | An `animated-vector` resource                              | Yes, on click and on selection          |
+| `IconSource.Lottie(resId)`         | Lottie JSON in `res/raw`                                   | Yes, once per click or selection change |
 
 Both animated sources also accept `loop = true`, and a `loopTrigger` that starts the loop either on
 composition or on the first interaction; see [Looping an animation](#looping-an-animation).
 
-`ToolkitIcon.of(...)` and `ToolkitIcon.animated(...)` are shorthand factories for the same
-static/AVD types. `ToolkitIcon.of(imageBitmap)` creates the bitmap source and preserves its colors by
+`IconSource.of(...)` and `IconSource.animated(...)` are shorthand factories for the same
+static/AVD types. `IconSource.of(imageBitmap)` creates the bitmap source and preserves its colors by
 default.
 
 `AnimatedVector` requires a real `animated-vector` drawable, the kind
@@ -121,12 +158,12 @@ it from the first frame to the last one. A plain `vector` resource passed as `An
 inflate at runtime. Declare it as `Resource` instead.
 
 Remote Lottie URLs and asset paths are not accepted by this icon API. Arbitrary `Painter` instances,
-such as a Coil painter, are also not stored in `ToolkitIcon`. Runtime raster artwork belongs in
-`ToolkitIcon.Bitmap` as an `ImageBitmap`.
+such as a Coil painter, are also not stored in `IconSource`. Runtime raster artwork belongs in
+`IconSource.Bitmap` as an `ImageBitmap`.
 
 ### Runtime bitmap icons
 
-Use `ToolkitIcon.Bitmap` when the artwork exists only at runtime rather than as a compile-time
+Use `IconSource.Bitmap` when the artwork exists only at runtime rather than as a compile-time
 resource. This covers downloaded or generated imagery and application icons resolved from another
 package after the host converts them to `ImageBitmap`.
 
@@ -134,7 +171,7 @@ package after the host converts them to `ImageBitmap`.
 GeneralButton(
     onClick = ::openApp,
     label = stringResource(id = R.string.open),
-    icon = ToolkitIcon.Bitmap(imageBitmap = appIconBitmap),
+    icon = IconSource.Bitmap(imageBitmap = appIconBitmap),
 )
 ```
 
@@ -142,7 +179,7 @@ Bitmap artwork preserves its original colors by default, which is the expected b
 icons and other branded imagery. Set `tintable = true` only for monochrome bitmap artwork that should
 follow the component's content color.
 
-`ToolkitIcon` deliberately does not store Android `Drawable` objects. `Drawable` is mutable and does
+`IconSource` deliberately does not store Android `Drawable` objects. `Drawable` is mutable and does
 not fit the immutable icon model shared by the toolkit. Resolve or rasterize a runtime drawable once
 at the application boundary, remember the resulting `ImageBitmap`, then pass that bitmap through the
 same icon slot as every other source.
@@ -174,14 +211,14 @@ just draws. Nothing else about the button changes.
 GeneralButton(
     onClick = ::share,
     label = stringResource(id = R.string.share),
-    icon = ToolkitIcon.AnimatedVector(R.drawable.anim_share),
+    icon = IconSource.AnimatedVector(R.drawable.anim_share),
 )
 ```
 
 ### Replaying an animation
 
 A click that happens while the drawable already rests on its last frame is a replay, and
-`ToolkitIconReplayMode` decides what it looks like:
+`IconReplayMode` decides what it looks like:
 
 - `Restart`, the default, plays the animation forward from its first frame again. It suits the usual
   icon whose last frame is drawn like its first one, so the reset is invisible and every click looks
@@ -199,9 +236,9 @@ is the device, not one direction of its animation. Bundle a second drawable only
 journey is genuinely different motion rather than the same one backwards.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(
+IconSource.AnimatedVector(
     resId = R.drawable.anim_menu,
-    replayMode = ToolkitIconReplayMode.Reverse,
+    replayMode = IconReplayMode.Reverse,
 )
 ```
 
@@ -221,11 +258,11 @@ Looping is independent from the replay mode, which keeps describing the shape of
 - `Reverse` + `loop` travels forward and back, so the drawable ping-pongs between its two frames.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(R.drawable.anim_graphic_eq, loop = true)
+IconSource.AnimatedVector(R.drawable.anim_graphic_eq, loop = true)
 
-ToolkitIcon.Lottie(
+IconSource.Lottie(
     resId = R.raw.sync_icon,
-    replayMode = ToolkitIconReplayMode.Reverse,
+    replayMode = IconReplayMode.Reverse,
     loop = true,
 )
 ```
@@ -244,10 +281,10 @@ composition's duration.
   once.
 
 ```kotlin
-ToolkitIcon.AnimatedVector(
+IconSource.AnimatedVector(
     resId = R.drawable.anim_graphic_eq,
     loop = true,
-    loopTrigger = ToolkitIconLoopTrigger.OnInteraction,
+    loopTrigger = IconLoopTrigger.OnInteraction,
 )
 ```
 
@@ -263,17 +300,17 @@ the person just did.
 
 Two composables are public:
 
-- `ToolkitIconContent(icon, contentDescription, modifier, atEnd, interacted, tint)` draws exactly
+- `IconFromSource(icon, contentDescription, modifier, atEnd, interacted, tint)` draws exactly
   one icon and owns no state. `atEnd` picks the frame of an animated vector, and changing it
   animates between the two frames. `interacted` only matters for an icon looping `OnInteraction`,
   which rests until it is `true`.
-- `AnimatedToolkitIcon(icon, clickCount, contentDescription, modifier, selectedIcon, selected, tint)`
+- `AnimatedIcon(icon, clickCount, contentDescription, modifier, selectedIcon, selected, tint)`
   is the stateful one the toolkit components use. The owner keeps a click counter and increments it
   on every click; each increment replays the animation. Owners that never animate pass `0`.
 
-`resolveToolkitIcon(icon, selectedIcon, selected, interacted)` returns the icon a component should
+`resolveIconSource(icon, selectedIcon, selected, interacted)` returns the icon a component should
 be drawing, and is useful when a host renders its own navigation surface from toolkit item models.
-`resolveToolkitIconLoop(icon, interacted)` answers whether that icon has to be looping right now,
+`shouldLoopIcon(icon, interacted)` answers whether that icon has to be looping right now,
 which is the same rule the renderers apply.
 
 ### Accessibility
@@ -285,8 +322,8 @@ icon-only action unless its meaning is supplied by surrounding semantics.
 ### Lottie icons and performance
 
 ```kotlin
-ToolkitIcon.Lottie(R.raw.add_icon, tintable = true)
-ToolkitIcon.Lottie(R.raw.toggle_icon, replayMode = ToolkitIconReplayMode.Reverse)
+IconSource.Lottie(R.raw.add_icon, tintable = true)
+IconSource.Lottie(R.raw.toggle_icon, replayMode = IconReplayMode.Reverse)
 ```
 
 Use bundled JSON from `res/raw`. Lottie compositions load asynchronously and remain remembered
@@ -304,7 +341,7 @@ Loading or invalid JSON renders an empty icon slot without starting an animation
 small vector-only artwork and a meaningful component label. Avoid embedded images, expensive
 masks, and large compositions in lists. No network requests are made by this icon API.
 
-The FAB wrappers also accept `ToolkitIcon`: `AnimatedFloatingActionButton`,
+The FAB wrappers also accept `IconSource`: `AnimatedFloatingActionButton`,
 `SmallFloatingActionButton`, and `AnimatedExtendedFloatingActionButton`. Existing ImageVector
 and custom-content overloads remain available. The sample FAB showcase uses a bundled Lottie
 plus icon to demonstrate replay. No repository, domain model, or persisted preference owns
@@ -312,14 +349,18 @@ playback; it remains local presentation state in `core:designsystem`.
 
 ## Internal implementations
 
-- `AppTheme` observes global bounce-animation, bottom-bar-label, and ad-slot preferences once at the
-  root and provides them to reusable UI without per-component DataStore collectors.
+- `AppTheme` observes global bounce-animation and bottom-bar-label preferences once at the root and
+  provides them to reusable UI without per-component DataStore collectors.
 - Compose collection of `themePreferencesState()` at the design-system boundary.
-- `LocalBouncyAnimationsEnabled`, the design-system-owned UI contract used by interactive core UI
-  components without introducing a dependency cycle back from the design system to core UI.
-- `bounceClick`, the shared press-feedback modifier consumed by core and navigation UI.
-- Concrete palette color tables, seasonal filtering, typography definitions, and dynamic-color
-  resolution.
+- `LocalBouncyAnimationsEnabled` (`ui.compositions`), the design-system-owned UI contract used by
+  interactive core UI components without introducing a dependency cycle back from the design system
+  to core UI.
+- `bounceClick` (`ui.views.modifiers`), the shared press-feedback modifier consumed by core and
+  navigation UI.
+- Concrete palette color tables, seasonal filtering (`ui.transformers.filterSeasonalStaticPalettes`),
+  typography definitions (`ui.styles.typography.AppTypography`, which registers Google Sans Flex
+  variable weights and italic slant on all baseline and emphasized styles, with `ROND = 100`
+  enabled on display, headline, and `titleLarge` styles), and dynamic-color resolution.
 
 Static palettes include purple and orange alongside blue, Android, green, red, yellow, rose, skin,
 monochrome, and the seasonal Christmas and Halloween options. Palettes keep their authored colors
@@ -336,8 +377,9 @@ the fixed roles.
 
 `AppTheme` rebuilds its color scheme only when one of its inputs changes, and builds the wallpaper
 schemes only when dynamic colors are on. Light or dark follows the person's explicit choice, or the
-system when they follow it; battery saver does not override an explicit Light. `AppThemeConfig` is
-configuration set before the first composition, not observable state.
+system when they follow it. Battery saver does not override an explicit Light. `AppTheme` reads the
+host's optional `ColorPalette` binding and supplies it to the palette picker. Without a binding,
+`StaticPaletteIds.DEFAULT` uses the blue palette.
 
 Palette swatches show each accent's more colorful variant (role or container), so a light palette
 whose brand color sits in its container still shows that color. The mosaic is one cached drawing
@@ -354,19 +396,40 @@ overlay). A rule naming a moved or renamed file matches nothing, so update the l
 a profile generated from a Macrobenchmark startup journey on a device, extended with a Settings and
 Theme journey if those screens matter, and measured against a release build before and after.
 
-`Modifier.snowfall(SnowfallStyle)` in `ui.effects.snowfall` draws falling snow over an element. It
-runs in the draw phase only, keeps flake state in plain arrays rather than snapshot state, and
-follows the composition's frame clock, so nothing recomposes while snow falls and it stops in the
-background. `SnowfallStyle` sets density, colors, flake size, speed, wind, opacity, and shape. The
-motion lives in `SnowfallSimulation`, which is covered by JVM tests.
+`Modifier.snowfall(SnowfallStyle)` and `Modifier.rainfall(RainfallStyle)` in `ui.views.modifiers`
+(paired with `SnowfallStyle`/`SnowfallViewEffect` in `ui.effects.snowfall` and
+`RainfallStyle`/`RainfallViewEffect` in `ui.effects.rainfall`) load the verbatim
+[AOSP Android 17 Weather Effects](https://android.googlesource.com/platform/frameworks/libs/systemui/+/refs/tags/android-security-17.0.0_r3/weathereffects/graphics/)
+AGSL shader assets (Apache 2.0):
 
-`Modifier.rainfall(RainfallStyle)` in `ui.effects.rainfall` draws falling rain the same way: drawn
-in the draw phase only from plain arrays, following the frame clock. Each drop has a depth, and a
-nearer drop is longer, thicker, brighter and faster, and lands lower. Landing drops leave a flat
-ring that widens and fades, the wind gusts around its set value, and the rain thickens and thins
-in showers. `RainfallStyle` sets density, colors, streak length and thickness, speed, wind, gusts,
-showers, splashes and their size, opacity, and a cap on the number of drops. The motion lives in
-`RainfallSimulation`, which is covered by JVM tests.
+- Snow loads `shaders/snow_effect.agsl`, its `#include` shaders (`constants.agsl`, `utils.agsl`,
+  `snow.agsl`), and chains `shaders/snow_flake_samples.agsl` as its child flake-pattern shader:
+  atmospheric range conversion, subtle frost tint, and five parallax layers of soft irregular
+  flakes scaled across screen widths with AOSP's `computeDefaultGridSize` formula.
+- Rain loads `shaders/rain_shower_layer.agsl` and its `#include` shaders (`constants.agsl`,
+  `utils.agsl`, `rain_constants.agsl`, `rain_shower.agsl`, `rain_splash.agsl`, `glass_rain.agsl`):
+  atmospheric range conversion, three depth layers of wind-bent streaks, two layers of sliding
+  glass droplets with sticky micro-trails, static evaporating droplets, optical refraction,
+  highlights, and contact shadows, scaled with the same `computeDefaultGridSize` formula.
+
+On Android 13 and above, a hardware-accelerated canvas records the element into a `GraphicsLayer`
+and runs the shader as a `RenderEffect` so rain droplets refract and snowflakes composite against
+the content underneath. Older API levels, software canvases and shader failures use the Canvas particle fallback in
+`ui.effects.rainfall.fallback` or `ui.effects.snowfall.fallback`. `SnowfallViewEffect(targetView, style, enabled, darkSurface)` and
+`RainfallViewEffect(targetView, style, enabled, darkSurface)` apply the same AOSP `RenderEffect`s directly to
+an Android `View` when the weather layer sits outside the target hierarchy, such as
+`SeasonalThemeOverlay` over an activity's content view. They draw a Canvas overlay only if the
+View shader cannot run. A working shader never draws the fallback over it. `darkSurface`
+(default: the system dark theme) picks fallback particles that stand apart from the surface: pale
+rain and white snow on dark surfaces, slate-blue rain and blue-grey snow on light ones. The
+`rainfall(style, enabled, darkSurface)` and `snowfall(style, enabled, darkSurface)` modifiers take
+the same `darkSurface` choice. A modifier cannot read the theme, so it defaults to `true` (the
+dark-surface colors) and the caller passes its content's theme, for example
+`Modifier.rainfall(darkSurface = isSystemInDarkTheme())`. Changing it swaps the fallback colors
+without restarting the effect.
+
+Both weather paths stay out of hit testing, pause with Compose's frame clock, and hide the effect
+when the system motion duration scale is zero.
 
 ## Current risks
 
@@ -378,7 +441,7 @@ collection does not leak back into `:library:core:datastore`.
 
 Import `GeneralButton`, `GeneralButtonStyle`, and `ButtonIconPosition` from
 `com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons`. The component lives in
-`core:ui`, which owns feedback and analytics; this module owns its theme and ToolkitIcon rendering.
+`core:ui`, which owns feedback and analytics; this module owns its theme and IconSource rendering.
 
 One button API handles a nonblank label, an icon, or both. A null, empty, or whitespace-only label
 selects the icon-only form. Missing content fails fast. `contentDescription` is optional; a null value
@@ -386,13 +449,13 @@ leaves the icon without a spoken description, so callers own any surrounding acc
 Labelled icons are decorative; the label names the action by default.
 An explicit description replaces the visible label's accessibility text without announcing both.
 
-| Style | Label / icon + label | Icon only |
-|---|---|---|
-| `Filled` (default) | Material Button | FilledIconButton |
-| `Tonal` | FilledTonalButton | FilledTonalIconButton |
-| `Outlined` | OutlinedButton | OutlinedIconButton |
-| `Elevated` | ElevatedButton | Compact 40 dp ElevatedButton with zero content padding |
-| `Text` | TextButton | IconButton |
+| Style              | Label / icon + label | Icon only                                              |
+|--------------------|----------------------|--------------------------------------------------------|
+| `Filled` (default) | Material Button      | FilledIconButton                                       |
+| `Tonal`            | FilledTonalButton    | FilledTonalIconButton                                  |
+| `Outlined`         | OutlinedButton       | OutlinedIconButton                                     |
+| `Elevated`         | ElevatedButton       | Compact 40 dp ElevatedButton with zero content padding |
+| `Text`             | TextButton           | IconButton                                             |
 
 The elevated icon form retains Material elevation, disabled behavior, shape, and minimum interactive
 target; it does not fall back to a filled style. Caller size constraints take precedence.
@@ -403,7 +466,7 @@ target; it does not fall back to a filled style. Caller size constraints take pr
 null retains style defaults. Disabled colors remain Material defaults. `iconTint` overrides icon
 color through the shared renderer; null follows the button content color. Bitmap and Lottie artwork
 retain authored colors unless `tintable = true`; `Color.Unspecified` preserves artwork even when
-it is tintable. Vectors, resources, bitmaps, AVD and bundled Lottie all use the same `ToolkitIcon`
+it is tintable. Vectors, resources, bitmaps, AVD and bundled Lottie all use the same `IconSource`
 slot and existing `Restart` / `Reverse` replay contract described above, including its optional
 `loop` for animated sources.
 
@@ -428,20 +491,20 @@ GeneralButton(onClick = ::save, label = stringResource(R.string.save))
 GeneralButton(
     onClick = ::showMenu,
     style = GeneralButtonStyle.Text,
-    icon = ToolkitIcon.Vector(Icons.Rounded.MoreVert),
+    icon = IconSource.Vector(Icons.Rounded.MoreVert),
     contentDescription = stringResource(R.string.more_options),
 )
 GeneralButton(
     onClick = ::continueFlow,
     style = GeneralButtonStyle.Elevated,
     label = stringResource(R.string.continue_label),
-    icon = ToolkitIcon.Vector(Icons.AutoMirrored.Rounded.ArrowForward),
+    icon = IconSource.Vector(Icons.AutoMirrored.Rounded.ArrowForward),
     iconPosition = ButtonIconPosition.End,
 )
 GeneralButton(
     onClick = ::openApp,
     label = stringResource(R.string.open),
-    icon = ToolkitIcon.Bitmap(imageBitmap = appIconBitmap),
+    icon = IconSource.Bitmap(imageBitmap = appIconBitmap),
 )
 ```
 
@@ -459,8 +522,8 @@ transitions. FABs remain specialized floating action components.
 ## Bundled animated icons
 
 Reusable AVDs belong in this module's `res/drawable`, alongside the shared icon renderer, rather
-than navigation. Import this module's `R` when selecting `anim_check`, `anim_clock`, `anim_grid`,
-`anim_settings`, or `anim_share`. These animations are still being evaluated in the sample's
+than navigation. Import this module's `R` when selecting `anim_alarm`, `anim_check`, `anim_grid`,
+`anim_settings`, `anim_share`, `anim_stopwatch`, or `anim_timer`. These animations are still being evaluated in the sample's
 Components animation playground, whose controls are the three decisions an animated icon makes: a
 replay menu (Restart plays forward each time, Reverse alternates direction), a Loop checkbox, and,
 once looping is on, a menu choosing whether the loop starts right away or on the first tap. Changing
@@ -472,13 +535,13 @@ Each animation contains its private vector, target animators, and interpolators 
 `aapt:attr` resources. Keep a separate resource only when it is actually reused. `ic_settings` and
 `ic_share` remain available because the sample drawer also uses those static assets. The unused
 Success animation and its private resources were removed. The imported dummy color was removed;
-monochrome artwork receives the current component tint through ToolkitIcon rather than defining
+monochrome artwork receives the current component tint through IconSource rather than defining
 another theme color.
 
 ### One animation for a navigation item
 
 A shell tab takes `icon` and `selectedIcon`, and `selectedIcon` defaults to `icon`. Passing one
-`ToolkitIcon.Animated` (AVD or Lottie) as `icon` therefore uses the same animation for both states:
+`IconSource.Animated` (AVD or Lottie) as `icon` therefore uses the same animation for both states:
 selection changes animate between its first and last frames, and repeated clicks follow the chosen
 replay mode.
 
@@ -486,13 +549,13 @@ replay mode.
 tab(
     key = ToolkitTilesScreen,
     label = R.string.tiles_title,
-    icon = ToolkitIcon.AnimatedVector(
+    icon = IconSource.AnimatedVector(
         resId = DesignSystemR.drawable.anim_grid_select,
-        replayMode = ToolkitIconReplayMode.Reverse,
+        replayMode = IconReplayMode.Reverse,
     ),
 ) { ToolkitTilesScreen() }
 ```
 
 Pass a distinct `selectedIcon` when the two states need different artwork. Drawer and overflow
-entries take one `ToolkitIcon`, which plays on each click.
+entries take one `IconSource`, which plays on each click.
 Moved resources must now be imported from `core.designsystem.R`, not `navigation.R`.

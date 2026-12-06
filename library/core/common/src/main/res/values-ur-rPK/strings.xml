@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">ایپ انسٹال نہیں ہے</string>
     <string name="welcome">خوش آمدید</string>
+    <string name="share_chooser_title">شیئر کریں</string>
 </resources>

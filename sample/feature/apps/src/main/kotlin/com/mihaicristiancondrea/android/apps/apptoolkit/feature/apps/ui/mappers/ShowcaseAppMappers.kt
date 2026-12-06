@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.ShowcaseApp
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.ShowcaseApp
 
 /** The card the library draws for this app: its catalogue category, or nothing when it has none. */
 internal fun AppSummary.toShowcaseApp(installed: Boolean): ShowcaseApp = ShowcaseApp(

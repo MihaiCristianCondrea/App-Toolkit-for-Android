@@ -37,10 +37,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.AnalyticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -185,7 +188,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
 private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracker {
     val owner = LocalViewModelStoreOwner.current
     return if (owner != null) {
-        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = SCREEN_VISITS_KEY) {
+        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = ScreenVisits.VIEW_MODEL_KEY) {
             ScreenVisits()
         }
         remember(holder, screen) { holder.trackerFor(screen) }
@@ -193,6 +196,3 @@ private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracke
         remember(screen) { ScreenVisitTracker(screen) }
     }
 }
-
-private const val SCREEN_VISITS_KEY: String =
-    "com.mihaicristiancondrea.android.libs.apptoolkit.ScreenVisits"

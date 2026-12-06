@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (©) 2026 Mihai-Cristian Condrea
  *
  * This program is free software: you can redistribute it and/or modify
@@ -19,15 +19,15 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.models.FaqCatalogDto
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.remote.models.FaqQuestionDto
-import io.ktor.client.HttpClient
-import io.ktor.client.call.body
-import io.ktor.client.request.get
 
-/** Reads the FAQ catalog and question arrays using the host's JSON-enabled [HttpClient]. */
-class FaqRemoteDataSource(private val client: HttpClient) {
+/**
+ * The remote FAQ catalog and its question arrays, in the catalog's DTO contract.
+ * A host replaces it by binding its own [FaqRemoteDataSource] in a module loaded after `faqModule`.
+ */
+interface FaqRemoteDataSource {
     /** Decodes the catalog document at [url]. Request and decoding failures propagate to the caller. */
-    suspend fun fetchCatalog(url: String): FaqCatalogDto = client.get(urlString = url).body()
-    /** Decodes the question array at [url]. Request and decoding failures propagate to the caller. */
-    suspend fun fetchQuestions(url: String): List<FaqQuestionDto> = client.get(urlString = url).body()
-}
+    suspend fun fetchCatalog(url: String): FaqCatalogDto
 
+    /** Decodes the question array at [url]. Request and decoding failures propagate to the caller. */
+    suspend fun fetchQuestions(url: String): List<FaqQuestionDto>
+}

@@ -30,12 +30,13 @@ import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.LargeTopAppBar
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
+import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.remember
@@ -46,9 +47,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.runtime.staticCompositionLocalOf
-import kotlinx.coroutines.flow.first
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -58,18 +56,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleReadingProgress
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ArticleTopBarTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
-
-/**
- * A style that replaces every destination's own, set from the developer options to try one bar
- * across the whole app. Null keeps each destination's.
- */
-val LocalTopBarStyleOverride = staticCompositionLocalOf<TopBarStyle?> { null }
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleTopBarTitle
 
 /**
  * Returns the scroll behaviour that suits [style]: large bars collapse until the content is back
@@ -95,34 +90,6 @@ fun rememberTopBarScrollBehavior(style: TopBarStyle): TopAppBarScrollBehavior {
 }
 
 /**
- * How far the navigation's shared colour should follow this bar, the way Material tints the bar
- * itself: a large bar blends as it collapses, the others switch once content scrolls under them.
- * Read it inside `FollowScrollWithFrameTint`.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-fun TopAppBarScrollBehavior.frameTint(style: TopBarStyle): FrameTint = when {
-    style.isLarge -> FrameTint(amount = state.collapsedFraction, snap = true)
-    state.overlappedFraction > 0.01f -> FrameTint.Full
-    else -> FrameTint.None
-}
-
-/**
- * Moves the bar back to where a newly opened destination starts: fully expanded, or fully
- * collapsed once the bar has measured how far it can collapse.
- */
-@OptIn(ExperimentalMaterial3Api::class)
-suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
-    state.contentOffset = 0f
-    if (!collapsed) {
-        state.heightOffset = 0f
-        return
-    }
-    // The limit is unknown, a huge negative number, until the bar has been laid out once.
-    val limit = snapshotFlow { state.heightOffsetLimit }.first { it < 0f && it > -Float.MAX_VALUE }
-    state.heightOffset = limit
-}
-
-/**
  * The insets an app bar keeps clear of: the status bar and any display cutout, on the top and on
  * the sides the bar reaches. A bar beside a rail or drawer only reaches the end side.
  */
@@ -130,13 +97,6 @@ suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
 fun topBarInsets(reachesStart: Boolean = true): WindowInsets = WindowInsets.safeDrawing.only(
     WindowInsetsSides.Top + if (reachesStart) WindowInsetsSides.Horizontal else WindowInsetsSides.End,
 )
-
-/**
- * Uses a small bar while an article bar is declared. A large bar would show a second, expanded
- * title above the article's own header.
- */
-fun TopBarStyle.forArticle(article: ArticleTopBarHost?): TopBarStyle =
-    if (isLarge && article?.isDeclared == true) TopBarStyle.Small else this
 
 /**
  * Draws [style]. Draws nothing for [TopBarStyle.Hidden].
@@ -150,7 +110,7 @@ fun TopBarStyle.forArticle(article: ArticleTopBarHost?): TopBarStyle =
  * and draws its reading progress over its bottom edge, keeping its height. A [search] field still
  * takes the title's place, and a hidden bar stays hidden.
  */
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ShellTopAppBar(
     style: TopBarStyle,
@@ -173,11 +133,11 @@ fun ShellTopAppBar(
     }
     // Wrap centered titles; other styles fill the width available to search.
     val centred = resolvedStyle == TopBarStyle.CenterAligned
-    val textModifier = if (resolvedStyle.isLarge) Modifier else titleModifier
     val titleAlignment = if (centred) Alignment.Center else Alignment.CenterStart
-    val titleContent: @Composable () -> Unit = {
+    // Compact single-row title and search slot. Kept separate from large two-row titles so search
+    // transitions stay pinned to the field height while large titles grow freely with font scaling.
+    val compactTitleContent: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
-        // Fix the slot height so search transitions do not move the bar or its actions.
         AnimatedContent(
             targetState = TitleSlot(search, title, showsArticle),
             // Share a content key across searching tabs to retain the field and avoid flicker.
@@ -190,7 +150,7 @@ fun ShellTopAppBar(
             },
             modifier = Modifier
                 .then(if (centred) Modifier.animateContentSize() else Modifier.fillMaxWidth())
-                .height(SearchFieldHeight),
+                .height(height = MaterialTheme.size.extraExtraLarge),
             contentAlignment = titleAlignment,
             transitionSpec = {
                 if (initialState.article != targetState.article) {
@@ -224,7 +184,7 @@ fun ShellTopAppBar(
                         text = text,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = textModifier.animateContentSize(),
+                        modifier = titleModifier.animateContentSize(),
                     )
                 }
             }
@@ -233,16 +193,16 @@ fun ShellTopAppBar(
     // The bar is a different Material composable per style, and a tab with search is always small,
     // so moving between tabs can swap the bar. Moved rather than rebuilt, the title, the menu button
     // and the actions keep their state across that swap instead of replaying their entrance.
-    val currentTitle by rememberUpdatedState(titleContent)
+    val currentCompactTitle by rememberUpdatedState(compactTitleContent)
     val currentNavigationIcon by rememberUpdatedState(navigationIcon)
     val currentActions by rememberUpdatedState(actions)
-    val movableTitle = remember { movableContentOf { currentTitle() } }
+    val movableCompactTitle = remember { movableContentOf { currentCompactTitle() } }
     val movableNavigationIcon = remember { movableContentOf { currentNavigationIcon() } }
     val movableActions = remember { movableContentWithReceiverOf<RowScope> { currentActions() } }
     Box {
         when (resolvedStyle) {
             TopBarStyle.Small -> TopAppBar(
-                title = movableTitle,
+                title = movableCompactTitle,
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
                 windowInsets = windowInsets,
@@ -251,7 +211,7 @@ fun ShellTopAppBar(
             )
 
             TopBarStyle.CenterAligned -> CenterAlignedTopAppBar(
-                title = movableTitle,
+                title = movableCompactTitle,
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
                 windowInsets = windowInsets,
@@ -259,10 +219,18 @@ fun ShellTopAppBar(
                 scrollBehavior = scrollBehavior,
             )
 
-            TopBarStyle.Large, TopBarStyle.LargeCollapsed -> LargeTopAppBar(
-                title = movableTitle,
+            TopBarStyle.Large, TopBarStyle.LargeCollapsed -> TwoRowsTopAppBar(
+                title = { expanded ->
+                    TwoRowsTopAppBarTitle(
+                        title = title,
+                        expanded = expanded,
+                        animateTitleChanges = true,
+                    )
+                },
                 navigationIcon = movableNavigationIcon,
                 actions = movableActions,
+                collapsedHeight = TopAppBarDefaults.LargeAppBarCollapsedHeight,
+                expandedHeight = TopAppBarDefaults.LargeAppBarExpandedHeight,
                 windowInsets = windowInsets,
                 colors = colors ?: TopAppBarDefaults.topAppBarColors(),
                 scrollBehavior = scrollBehavior,

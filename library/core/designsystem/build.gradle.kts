@@ -41,12 +41,31 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        // The weather render tests load the AOSP shaders from this module's assets.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // Robolectric reaches into these JDK internals; newer JDKs close them by default.
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.koin.androidx.compose)
     testImplementation(project(":library:core:testing"))
+    // The weather effect render tests run under Robolectric and JUnit 4, beside the module's
+    // JUnit 5 tests.
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.bundles.instrumentationTest)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
@@ -57,7 +76,7 @@ dependencies {
     api(platform(libs.androidx.compose.bom))
     api(libs.androidx.compose.material3)
     api(libs.androidx.compose.material.icons.extended)
-    // Animated vector drawable playback for ToolkitIcon.AnimatedVector.
+    // Animated vector drawable playback for IconSource.AnimatedVector.
     api(libs.androidx.compose.animation.graphics)
     implementation(libs.lottie.compose)
 }

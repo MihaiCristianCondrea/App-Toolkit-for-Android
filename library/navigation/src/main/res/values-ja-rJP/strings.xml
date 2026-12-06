@@ -18,6 +18,7 @@
     <string name="help_and_feedback">ヘルプとフィードバック</string>
     <string name="settings">設定</string>
     <string name="share">共有</string>
+    <string name="summary_share_message">この素晴らしいアプリを見てください！本当に面白い機能があります。Playストアからダウンロードできます：%1$s</string>
     <string name="updates">更新情報</string>
     <string name="shell_navigate_back">戻る</string>
     <string name="shell_pane_separator">ペインのサイズを変更</string>

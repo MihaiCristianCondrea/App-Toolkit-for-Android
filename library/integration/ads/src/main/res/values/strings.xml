@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Choose how ads are personalized for you based on your interests</string>
     <string name="error_ads_settings_storage">Storage error.</string>
     <string name="error_ads_consent_failed">Failed to load consent info</string>
+    <string name="sponsored_ad_label_plain">Sponsored Ad</string>
 </resources>

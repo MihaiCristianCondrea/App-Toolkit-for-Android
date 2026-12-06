@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Trợ giúp &amp; phản hồi</string>
     <string name="settings">Cài đặt</string>
     <string name="share">Chia sẻ</string>
+    <string name="summary_share_message">Hãy xem ứng dụng tuyệt vời này mà tôi đang dùng. Nó có một số tính năng rất thú vị mà bạn có thể thấy hay. Bạn có thể tải xuống từ Play Store tại: %1$s</string>
     <string name="updates">Cập nhật</string>
     <string name="shell_navigate_back">Quay lại</string>
     <string name="shell_pane_separator">Đổi kích thước ngăn</string>

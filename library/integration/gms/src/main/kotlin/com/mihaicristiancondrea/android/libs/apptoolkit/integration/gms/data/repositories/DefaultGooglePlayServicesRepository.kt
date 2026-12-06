@@ -19,8 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.re
 
 import android.content.Context
 import android.content.pm.PackageManager
-import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.mappers.toAppVersionMetadata
 import kotlinx.coroutines.withContext
 
 /**
@@ -36,23 +37,12 @@ class DefaultGooglePlayServicesRepository(
     private val packageManager = context.applicationContext.packageManager
 
     override suspend fun getVersion(): String? = withContext(dispatchers.io) {
-        try {
-            val info = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                packageManager.getPackageInfo(PACKAGE_NAME, PackageManager.PackageInfoFlags.of(0))
-            } else {
-                @Suppress("DEPRECATION")
-                packageManager.getPackageInfo(PACKAGE_NAME, 0)
-            }
-            @Suppress("DEPRECATION")
-            val versionCode = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-                info.longVersionCode
-            } else {
-                info.versionCode.toLong()
-            }
-            info.versionName?.takeIf(String::isNotBlank) ?: versionCode.toString()
+        val metadata = try {
+            packageManager.getPackageInfoCompat(PACKAGE_NAME).toAppVersionMetadata()
         } catch (_: PackageManager.NameNotFoundException) {
-            null
+            return@withContext null
         }
+        metadata.versionName?.takeIf(String::isNotBlank) ?: metadata.versionCode.toString()
     }
 
     private companion object {

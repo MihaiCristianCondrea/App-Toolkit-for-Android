@@ -38,8 +38,9 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
     api(project(":library:core:datastore"))
-    api(libs.google.play.review.ktx)
+    implementation(libs.google.play.review.ktx)
 }

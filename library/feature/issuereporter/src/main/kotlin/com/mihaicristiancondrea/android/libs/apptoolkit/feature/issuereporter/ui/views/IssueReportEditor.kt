@@ -29,12 +29,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
@@ -56,7 +56,7 @@ internal fun IssueReportEditor(
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.MediumSize),
+        verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.medium),
     ) {
         Text(
             text = stringResource(id = R.string.bug_report),
@@ -68,7 +68,7 @@ internal fun IssueReportEditor(
                 .fillMaxWidth()
                 .weight(weight = 1f, fill = false)
                 .verticalScroll(state = rememberScrollState()),
-            verticalArrangement = Arrangement.spacedBy(space = SizeConstants.ExtraTinySize),
+            verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraTiny),
         ) {
             IssueReportForm(
                 data = state,
@@ -89,7 +89,7 @@ internal fun IssueReportEditor(
             style = GeneralButtonStyle.Filled,
             enabled = state.submissionState !is IssueSubmissionState.Sending,
             label = stringResource(id = R.string.issue_send),
-            icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.BugReport),
+            icon = IconSource.Vector(imageVector = Icons.Outlined.BugReport),
             measurements = ButtonMeasurements.Medium,
             modifier = Modifier.fillMaxWidth(),
         )

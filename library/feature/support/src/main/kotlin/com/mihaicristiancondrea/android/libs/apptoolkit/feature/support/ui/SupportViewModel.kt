@@ -18,17 +18,18 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui
 
 import android.app.Activity
+import androidx.lifecycle.Lifecycle
 import com.android.billingclient.api.ProductDetails
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.beginCheckoutEvent
@@ -39,7 +40,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappe
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappers.toUiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.states.SupportUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import java.util.concurrent.atomic.AtomicReference
@@ -47,6 +47,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.seconds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * ViewModel for the support page: the donation options, and the purchase of one.
@@ -126,7 +127,7 @@ class SupportViewModel(
             action = SupportOperationNames.OBSERVE_PURCHASE_RESULT,
             onError = { error ->
                 endBillingLaunch()
-                showMessage(error.toErrorMessage(fallback = GenericErrorText))
+                showMessage(error.toErrorMessage(fallback = UiText.StringResource(CoreUiR.string.screen_error_generic)))
             },
         ) { event ->
             val activeProduct: String? = checkoutProductId
@@ -164,7 +165,7 @@ class SupportViewModel(
      * once Play has it, so the wait cannot keep a destroyed activity alive.
      */
     private fun donate(activity: Activity, productId: String) {
-        if (!activity.isValidForBilling() || currentState.isBillingInProgress) return
+        if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED) || currentState.isBillingInProgress) return
 
         val option: DonationOption? = when (val options = currentState.donationOptions) {
             is Loadable.Ready -> options.value[productId]
@@ -191,7 +192,7 @@ class SupportViewModel(
                 onError = { error ->
                     reportDonationResult(outcome = SupportAnalytics.Outcomes.FAILED)
                     setState { copy(isBillingInProgress = false) }
-                    showMessage(error.toErrorMessage(fallback = GenericErrorText))
+                    showMessage(error.toErrorMessage(fallback = UiText.StringResource(CoreUiR.string.screen_error_generic)))
                 },
             ) {
                 billingRepository.launchInAppDonationFlow(

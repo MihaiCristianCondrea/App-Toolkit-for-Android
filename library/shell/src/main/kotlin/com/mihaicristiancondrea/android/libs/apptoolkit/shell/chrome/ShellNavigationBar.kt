@@ -30,7 +30,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellTab
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellTab
 
 /**
  * The bottom navigation: Material 3's standard 80dp bar, or, with [short], the 64dp bar of

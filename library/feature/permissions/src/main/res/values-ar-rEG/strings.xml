@@ -22,6 +22,7 @@
     <string name="foreground_service">خدمة تعمل في المقدمة [FOREGROUND_SERVICE]</string>
     <string name="internet">الإنترنت [INTERNET]</string>
     <string name="normal">عادي</string>
+    <string name="other_permissions">أذونات أخرى</string>
     <string name="permissions">الأذونات</string>
     <string name="post_notifications">إرسال الإشعارات [POST_NOTIFICATIONS]</string>
     <string name="runtime">وقت التشغيل</string>

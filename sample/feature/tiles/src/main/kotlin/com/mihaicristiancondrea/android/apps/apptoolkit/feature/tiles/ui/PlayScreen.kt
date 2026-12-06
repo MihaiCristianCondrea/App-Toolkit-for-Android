@@ -17,19 +17,20 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.DiceRollToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.RandomNumberToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.rememberOverviewNativeAd
-import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.utils.constants.AdsConstants
-
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolDesignTheme
-
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ChanceCard
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.material3.Icon
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.lerp
@@ -38,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.CoinSide
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.models.CoinSide
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetLabel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetNote
@@ -61,7 +62,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
@@ -69,30 +69,33 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.workspaceTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.workspaceTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.CoinFlipToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.DiceRollToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.PlayTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.CoinFlipToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.DiceRollToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RandomNumberToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.WheelToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.DecisionWheelVisual
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.CoinFlipTool
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.tools.DiceRollTool
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.utils.requestQuickSettingsTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.views.DecisionWheelVisual
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.views.CoinFlipTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.views.DiceRollTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
+import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
@@ -103,7 +106,9 @@ fun PlayScreen() {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
-    val catalogTools = catalogState.workspaceTools(PlayTools)
+    val catalogTools = androidx.compose.runtime.remember(catalogState.categories) {
+        catalogState.workspaceTools(toolIds = WorkspaceToolIds.PLAY)
+    }
     val coin: CoinFlipToolViewModel = koinViewModel()
     val dice: DiceRollToolViewModel = koinViewModel()
     val random: RandomNumberToolViewModel = koinViewModel()
@@ -115,10 +120,10 @@ fun PlayScreen() {
     val query = LocalShellSearch.current?.query.orEmpty()
     val overviewAd = rememberOverviewNativeAd(
         placementKey = "play_overview",
-        adUnitId = AdsConstants.NATIVE_AD_UNIT_ID,
+        adUnitId = nativeAdUnitIdForBuild(AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = AppScreenTracking.Screens.PLAY) {
+    ScreenHost(screen = PLAY_SCREEN) {
         PlayScreenContent(flip, roll, pick, spin, contentPadding(), query, overviewAd = overviewAd,
             onFlip = { coin.onEvent(CoinFlipToolEvent.Flip) }, onRoll = { dice.onEvent(DiceRollToolEvent.Roll) },
             catalogTools = catalogTools, onTileAdded = { catalogViewModel.onEvent(ToolkitTilesEvent.TileAdded(it)) })
@@ -129,7 +134,7 @@ fun PlayScreen() {
 internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiState,
     random: RandomNumberToolUiState, wheel: WheelToolUiState, padding: PaddingValues, searchQuery: String = "",
     onFlip: () -> Unit = {}, onRoll: () -> Unit = {},
-    catalogTools: List<ToolkitTile> = PlayTools, onTileAdded: (String) -> Unit = {},
+    catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles() }, onTileAdded: (String) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {
@@ -151,27 +156,34 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
             if (tools.any { it.id != ToolkitTileIds.BELL }) ToolSection(stringResource(R.string.section_chance), ToolSymbols.Rounded.Casino, Modifier) {
                 // The kit's Chance group (marketing/ui/src/screens/play.js): every card on the secondary container,
                 // 28 dp on the group's outer corners and 8 dp between cards.
-                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                     val wheelTile = tools.firstOrNull { it.id == ToolkitTileIds.DECISION_WHEEL }
                     val randomTile = tools.firstOrNull { it.id == ToolkitTileIds.RANDOM_NUMBER }
                     val pair = tools.filter { it.id == ToolkitTileIds.COIN_FLIP || it.id == ToolkitTileIds.DICE_ROLL }
                     val rows = listOfNotNull(wheelTile, randomTile).size + if (pair.isEmpty()) 0 else 1
                     var row = 0
+                    val outer = MaterialTheme.shapes.extraLarge
+                    val inner = MaterialTheme.shapes.small
                     fun corners(): RoundedCornerShape {
                         val first = row == 0
                         val last = row == rows - 1
                         row++
-                        return RoundedCornerShape(if (first) 28.dp else 8.dp, if (first) 28.dp else 8.dp, if (last) 28.dp else 8.dp, if (last) 28.dp else 8.dp)
+                        return RoundedCornerShape(
+                            topStart = if (first) outer.topStart else inner.topStart,
+                            topEnd = if (first) outer.topEnd else inner.topEnd,
+                            bottomEnd = if (last) outer.bottomEnd else inner.bottomEnd,
+                            bottomStart = if (last) outer.bottomStart else inner.bottomStart,
+                        )
                     }
                     wheelTile?.let { tile ->
                         ChanceCard(onClick = { selectedId = tile.id }, shape = corners()) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                                     WidgetLabel(stringResource(tile.titleResId), letterSpacing = 0.8f)
                                     Text(wheel.winner ?: stringResource(R.string.wheel_ready),
-                                        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp, lineHeight = 32.sp), fontWeight = FontWeight.Medium)
+                                        style = MaterialTheme.typography.headlineSmall.copy(fontSize = 26.sp), fontWeight = FontWeight.Medium)
                                     val count = wheel.choices.size.takeIf { it >= 2 } ?: 2
-                                    Text(pluralStringResource(R.plurals.widget_wheel_choices, count, count), style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, lineHeight = 18.sp))
+                                    Text(pluralStringResource(R.plurals.widget_wheel_choices, count, count), style = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp))
                                 }
                                 DecisionWheelVisual(wheel, compact = true)
                             }
@@ -180,8 +192,8 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
                     randomTile?.let { tile ->
                         val gold = tile.icon.iconColors()
                         ChanceCard(onClick = { selectedId = tile.id }, shape = corners()) {
-                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                                     WidgetLabel(stringResource(tile.titleResId))
                                     AnimatedWidgetValue(random.result?.toString() ?: "?", size = 48)
                                     WidgetNote(stringResource(R.string.tool_random_range, random.minimum.toLongOrNull() ?: 1L, random.maximum.toLongOrNull() ?: 100L), ToolkitTileIcon.Compass.iconColors().content)
@@ -194,11 +206,11 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
                     }
                     if (pair.isNotEmpty()) {
                         val shape = corners()
-                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                             pair.forEachIndexed { index, tile ->
                                 val cell = RoundedCornerShape(
-                                    topStart = if (index == 0) shape.topStart else CornerSize(8.dp), topEnd = if (index == pair.lastIndex) shape.topEnd else CornerSize(8.dp),
-                                    bottomEnd = if (index == pair.lastIndex) shape.bottomEnd else CornerSize(8.dp), bottomStart = if (index == 0) shape.bottomStart else CornerSize(8.dp),
+                                    topStart = if (index == 0) shape.topStart else inner.topStart, topEnd = if (index == pair.lastIndex) shape.topEnd else inner.topEnd,
+                                    bottomEnd = if (index == pair.lastIndex) shape.bottomEnd else inner.bottomEnd, bottomStart = if (index == 0) shape.bottomStart else inner.bottomStart,
                                 )
                                 ChanceCard(onClick = { selectedId = tile.id }, shape = cell, modifier = Modifier.weight(1f).fillMaxHeight(), centered = true) {
                                     WidgetLabel(stringResource(tile.titleResId), Modifier.align(Alignment.Start))
@@ -226,12 +238,12 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
                     Surface(
                         onClick = { selectedId = tile.id },
                         modifier = Modifier.fillMaxWidth().animateVisibility(),
-                        shape = RoundedCornerShape(28.dp),
+                        shape = MaterialTheme.shapes.extraLarge,
                         color = scheme.surfaceContainerHigh,
                     ) {
                         Column(
-                            modifier = Modifier.padding(16.dp),
-                            verticalArrangement = Arrangement.spacedBy(4.dp),
+                            modifier = Modifier.padding(MaterialTheme.spacing.large),
+                            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             WidgetLabel(stringResource(tile.titleResId), Modifier.align(Alignment.Start))
@@ -252,19 +264,4 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
             ToolkitToolBottomSheet(tile, onClose = { selectedId = null }, onAddTile = { tile.requestKey?.let { requestQuickSettingsTile(context,it, onTileAdded = onTileAdded) } }, onSetupTile = {})
         }
     }
-}
-
-/** One card of the Chance group, on the secondary container. */
-@Composable
-private fun ChanceCard(onClick: () -> Unit, shape: RoundedCornerShape, modifier: Modifier = Modifier, centered: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
-    Surface(onClick = onClick, modifier = modifier.fillMaxWidth().animateVisibility(), shape = shape, color = MaterialTheme.colorScheme.secondaryContainer) {
-        Column(Modifier.padding(24.dp), verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start, content = content)
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun PlayScreenPreview() {
-    MaterialTheme { Surface { PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues()) } }
 }

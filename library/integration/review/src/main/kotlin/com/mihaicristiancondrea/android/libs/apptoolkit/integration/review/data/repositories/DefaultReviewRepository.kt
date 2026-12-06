@@ -18,74 +18,60 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories
 
 import android.app.Activity
-import android.util.Log
-import com.google.android.play.core.review.ReviewInfo
-import com.google.android.play.core.review.ReviewManagerFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.result.runSuspendCatching
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.utils.extensions.hasPlayStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.utils.extensions.isInstalledFromPlayStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.ReviewLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.ReviewPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.remote.DefaultReviewRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.remote.ReviewRemoteDataSource
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.tasks.await
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 /**
- * Data-layer implementation that coordinates persisted review metadata and Play review requests.
+ * Coordinates persisted review metadata from [ReviewPreferencesDataSource] and Play review
+ * operations from [ReviewRemoteDataSource].
  *
- * The repository dispatches its own work, so callers can invoke it from anywhere.
- * `launchReviewFlow` puts a dialog in front of the activity it is given, so it runs on the main
- * thread whatever dispatcher the caller is on; awaiting the Play task suspends rather than blocks,
- * so nothing is held up by that. The availability check reads the package manager, which is binder
- * IPC, so that one goes to IO.
+ * Persisted review preference reads and writes report storage failures as [StorageException].
+ * Full review requests coordinated through [withRequestLock] are serialized so overlapping
+ * automatic and forced requests do not race on eligibility, prompt history, or single-use review
+ * preparation.
  */
 class DefaultReviewRepository(
     private val preferences: ReviewPreferencesDataSource,
-    private val dispatchers: DispatcherProvider,
+    private val remoteDataSource: ReviewRemoteDataSource,
 ) : ReviewRepository {
-    override fun sessionCount(): Flow<Int> = preferences.sessionCount
 
-    override fun hasPromptedReview(): Flow<Boolean> = preferences.hasPromptedReview
+    constructor(
+        preferences: ReviewPreferencesDataSource,
+        dispatchers: DispatcherProvider,
+    ) : this(
+        preferences = preferences,
+        remoteDataSource = DefaultReviewRemoteDataSource(dispatchers = dispatchers),
+    )
 
-    override suspend fun incrementSessionCount() {
+    private val requestMutex = Mutex()
+
+    override fun sessionCount(): Flow<Int> = preferences.sessionCount.asStorageFlow()
+
+    override fun hasPromptedReview(): Flow<Boolean> = preferences.hasPromptedReview.asStorageFlow()
+
+    override suspend fun incrementSessionCount(): Unit = storageCall {
         preferences.incrementSessionCount()
     }
 
-    override suspend fun setHasPromptedReview(value: Boolean) {
+    override suspend fun setHasPromptedReview(value: Boolean): Unit = storageCall {
         preferences.setHasPromptedReview(value = value)
     }
 
-    /**
-     * The review flow the last availability check requested, handed to the next [launchReview] so
-     * a review costs one Play round trip instead of two. A [ReviewInfo] can be used once, so it is
-     * cleared when taken.
-     */
-    @Volatile
-    private var preparedReviewInfo: ReviewInfo? = null
-
     override suspend fun isReviewAvailable(activity: Activity): Boolean =
-        withContext(dispatchers.io) {
-            val context = activity.applicationContext
-            if (!context.hasPlayStore()) return@withContext false
-            if (!context.isInstalledFromPlayStore()) return@withContext false
-
-            val manager = ReviewManagerFactory.create(context)
-            runSuspendCatching { manager.requestReviewFlow().await() }
-                .onSuccess { reviewInfo -> preparedReviewInfo = reviewInfo }
-                .onFailure { throwable -> Log.w(ReviewLogTags.REVIEW_REPOSITORY, "Could not request the review flow.", throwable) }
-                .isSuccess
-        }
+        remoteDataSource.isReviewAvailable(activity = activity)
 
     override suspend fun launchReview(activity: Activity): Boolean =
-        withContext(dispatchers.main) {
-            val reviewManager = ReviewManagerFactory.create(activity)
-            runSuspendCatching {
-                val reviewInfo = preparedReviewInfo?.also { preparedReviewInfo = null }
-                    ?: reviewManager.requestReviewFlow().await()
-                reviewManager.launchReviewFlow(activity, reviewInfo).await()
-            }
-                .onFailure { throwable -> Log.w(ReviewLogTags.REVIEW_REPOSITORY, "Could not launch the review flow.", throwable) }
-                .isSuccess
-        }
+        remoteDataSource.launchReview(activity = activity)
+
+    /** Serializes automatic and forced review requests against this repository instance. */
+    internal suspend fun <T> withRequestLock(block: suspend () -> T): T =
+        requestMutex.withLock { block() }
 }

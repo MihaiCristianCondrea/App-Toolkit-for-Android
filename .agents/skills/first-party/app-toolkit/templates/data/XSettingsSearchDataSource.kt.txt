@@ -1,0 +1,15 @@
+package <base>.feature.x.data.local
+
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
+import <base>.feature.x.R
+import <base>.feature.x.ui.navigation.XScreen
+
+/** The catalog rows the settings search finds when the host enables settings search for them. */
+internal class XSettingsSearchDataSource : SettingsSearchDataSource {
+
+    override fun searchEntries(context: SettingsSearchContext): List<SettingsSearchEntry> = listOf(
+        SettingsSearchEntry(title = R.string.x_title, section = R.string.x_title, destination = XScreen),
+    )
+}

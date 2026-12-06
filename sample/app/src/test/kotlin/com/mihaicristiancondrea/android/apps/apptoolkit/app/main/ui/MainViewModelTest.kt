@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
 import android.app.Activity
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.StandardDispatcherExtension
@@ -241,6 +241,56 @@ class MainViewModelTest {
             }
 
             verify(exactly = 3) { inAppUpdateRepository.requestUpdate(host = updateHost) }
+        }
+
+    @Test
+    fun `an unavailable update host leaves the session unsettled so a later resume checks again`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val inAppUpdateRepository = mockk<InAppUpdateRepository>()
+            every { inAppUpdateRepository.requestUpdate(any()) } returnsMany listOf(
+                flowOf(InAppUpdateResult.HostUnavailable),
+                flowOf(InAppUpdateResult.NotAvailable),
+            )
+            val viewModel = createViewModel(inAppUpdateRepository = inAppUpdateRepository)
+
+            viewModel.onEvent(MainEvent.RequestInAppUpdate(host = updateHost))
+            advance()
+            viewModel.onEvent(MainEvent.RequestInAppUpdate(host = updateHost))
+            advance()
+            viewModel.onEvent(MainEvent.RequestInAppUpdate(host = updateHost))
+            advance()
+
+            verify(exactly = 2) { inAppUpdateRepository.requestUpdate(host = updateHost) }
+        }
+
+    @Test
+    fun `a failed update result settles the session without repeating on later resumes`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val inAppUpdateRepository = mockk<InAppUpdateRepository>()
+            every { inAppUpdateRepository.requestUpdate(any()) } returns flowOf(InAppUpdateResult.Failed)
+            val viewModel = createViewModel(inAppUpdateRepository = inAppUpdateRepository)
+
+            repeat(times = 3) {
+                viewModel.onEvent(MainEvent.RequestInAppUpdate(host = updateHost))
+                advance()
+            }
+
+            verify(exactly = 1) { inAppUpdateRepository.requestUpdate(host = updateHost) }
+        }
+
+    @Test
+    fun `a not allowed update result settles the session without repeating on later resumes`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val inAppUpdateRepository = mockk<InAppUpdateRepository>()
+            every { inAppUpdateRepository.requestUpdate(any()) } returns flowOf(InAppUpdateResult.NotAllowed)
+            val viewModel = createViewModel(inAppUpdateRepository = inAppUpdateRepository)
+
+            repeat(times = 3) {
+                viewModel.onEvent(MainEvent.RequestInAppUpdate(host = updateHost))
+                advance()
+            }
+
+            verify(exactly = 1) { inAppUpdateRepository.requestUpdate(host = updateHost) }
         }
 
     @Test

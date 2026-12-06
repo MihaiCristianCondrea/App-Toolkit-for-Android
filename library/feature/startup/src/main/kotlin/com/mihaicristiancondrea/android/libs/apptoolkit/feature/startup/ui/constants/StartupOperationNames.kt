@@ -20,4 +20,5 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.cons
 /** Operation names reported to telemetry by `StartupViewModel`. */
 internal object StartupOperationNames {
     const val REQUEST_CONSENT: String = "requestConsent"
+    const val CHECK_PERMISSIONS: String = "checkPermissions"
 }

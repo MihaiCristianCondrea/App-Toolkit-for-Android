@@ -18,21 +18,22 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.DeveloperAppsRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.FavoritesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toAppDetailsFailed
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toCatalogueFailed
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toFavoriteErrorMessage
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logViewItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logViewItemList
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.InstalledAppUiInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.ImmutableList
@@ -92,7 +93,7 @@ class MoreAppsViewModel(
         savedAppsJob?.cancel()
         loadJob = loadJob.restart {
             launchReport(
-                action = Actions.FETCH_APPS,
+                action = MoreAppsOperationNames.FETCH_APPS,
                 onError = { error -> showSavedApps(fetchError = error) },
             ) {
                 setState {
@@ -107,7 +108,7 @@ class MoreAppsViewModel(
     private fun showSavedApps(fetchError: Throwable) {
         savedAppsJob = savedAppsJob.restart {
             launchReport(
-                action = Actions.LOAD_SAVED_APPS,
+                action = MoreAppsOperationNames.LOAD_SAVED_APPS,
                 onError = { setState { copy(apps = fetchError.toCatalogueFailed()) } },
             ) {
                 val savedApps = developerAppsRepository.savedDeveloperApps().orEmpty()
@@ -140,7 +141,7 @@ class MoreAppsViewModel(
         val packages = (currentState.apps as? Loadable.Ready)?.value?.map { it.packageName }.orEmpty()
         if (packages.isEmpty()) return
         installRefreshJob = installRefreshJob.restart {
-            launchReport(action = Actions.REFRESH_INSTALLED) {
+            launchReport(action = MoreAppsOperationNames.REFRESH_INSTALLED) {
                 val installed = installedAppsRepository.getInstalledPackages(packages).toImmutableSet()
                 setState {
                     // A catalogue reload can replace the list while PackageManager is queried.
@@ -159,14 +160,14 @@ class MoreAppsViewModel(
     }
 
     private fun observeFavorites() {
-        favoritesRepository.observeFavorites().collectReport(action = Actions.OBSERVE_FAVORITES) { favorites ->
+        favoritesRepository.observeFavorites().collectReport(action = MoreAppsOperationNames.OBSERVE_FAVORITES) { favorites ->
             setState { copy(favorites = favorites.toImmutableSet()) }
         }
     }
 
     private fun toggleFavorite(packageName: String) {
         launchReport(
-            action = Actions.TOGGLE_FAVORITE,
+            action = MoreAppsOperationNames.TOGGLE_FAVORITE,
             extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
             onError = { error -> showMessage(error.toFavoriteErrorMessage()) },
         ) {
@@ -200,7 +201,7 @@ class MoreAppsViewModel(
     private fun loadSelectedAppDetails(packageName: String) {
         appDetailsJob = appDetailsJob.restart {
             launchReport(
-                action = Actions.LOAD_APP_DETAILS,
+                action = MoreAppsOperationNames.LOAD_APP_DETAILS,
                 extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
                 onError = { error ->
                     updateSelectedApp(packageName) { copy(selectedAppDetails = error.toAppDetailsFailed()) }
@@ -216,17 +217,21 @@ class MoreAppsViewModel(
     /** An app without a package name cannot be installed, so it needs no lookup. */
     private fun loadSelectedAppInstallInfo(packageName: String) {
         if (packageName.isBlank()) {
-            setState { copy(selectedAppInstallInfo = AppInstallInfo(isInstalled = false, versionInfo = null)) }
+            setState { copy(selectedAppInstallInfo = InstalledAppUiInfo(isInstalled = false, versionName = null)) }
             return
         }
         appInstallInfoJob = appInstallInfoJob.restart {
             launchReport(
-                action = Actions.LOAD_APP_INSTALL_INFO,
+                action = MoreAppsOperationNames.LOAD_APP_INSTALL_INFO,
                 extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
                 onError = { updateSelectedApp(packageName) { copy(selectedAppInstallInfo = null) } },
             ) {
                 val installInfo = installedAppsRepository.getInstallInfo(packageName)
-                updateSelectedApp(packageName) { copy(selectedAppInstallInfo = installInfo) }
+                val installedApp = InstalledAppUiInfo(
+                    isInstalled = installInfo.isInstalled,
+                    versionName = installInfo.versionInfo?.versionName,
+                )
+                updateSelectedApp(packageName) { copy(selectedAppInstallInfo = installedApp) }
             }
         }
     }
@@ -249,16 +254,6 @@ class MoreAppsViewModel(
      */
     private fun updateSelectedApp(packageName: String, reduce: MoreAppsUiState.() -> MoreAppsUiState) {
         setState { if (selectedApp?.packageName == packageName) reduce() else this }
-    }
-
-    private object Actions {
-        const val REFRESH_INSTALLED: String = "refreshInstalledApps"
-        const val FETCH_APPS: String = "fetchMoreApps"
-        const val LOAD_SAVED_APPS: String = "loadSavedApps"
-        const val OBSERVE_FAVORITES: String = "observeFavorites"
-        const val TOGGLE_FAVORITE: String = "toggleFavorite"
-        const val LOAD_APP_INSTALL_INFO: String = "loadAppInstallInfo"
-        const val LOAD_APP_DETAILS: String = "loadAppDetails"
     }
 
     private object ExtraKeys {

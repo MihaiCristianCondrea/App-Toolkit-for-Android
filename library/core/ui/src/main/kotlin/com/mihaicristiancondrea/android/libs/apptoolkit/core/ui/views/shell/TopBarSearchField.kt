@@ -33,8 +33,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -46,11 +46,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-
-/** Height of the app bar's title slot, the search field's height, so the bar never resizes. */
-internal val SearchFieldHeight = 48.dp
 
 @Composable
 internal fun TopBarSearchField(search: TopBarSearch) {
@@ -60,16 +58,19 @@ internal fun TopBarSearchField(search: TopBarSearch) {
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .fillMaxSize()
-            .padding(end = 8.dp),
+            .padding(end = MaterialTheme.spacing.extraSmall),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                Icons.Outlined.Search,
+                Icons.Rounded.Search,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
-                    .padding(start = 14.dp, end = 10.dp)
-                    .size(20.dp),
+                    .padding(
+                        start = MaterialTheme.spacing.mediumIncreased,
+                        end = MaterialTheme.spacing.smallIncreased,
+                    )
+                    .size(size = MaterialTheme.size.small),
             )
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (state.query.isEmpty()) {
@@ -96,7 +97,7 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                 exit = fadeOut() + scaleOut(),
             ) {
                 IconButton(onClick = { state.query = "" }) {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.clear_search))
+                    Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
                 }
             }
         }

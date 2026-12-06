@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">बग रिपोर्ट</string>
-    <string name="cache_cleared_success">कैश सफलतापूर्वक साफ़ किया गया</string>
-    <string name="cache_management">कैश प्रबंधन</string>
-    <string name="clear_cache">कैश साफ़ करें</string>
+    <string name="storage_management">स्टोरेज</string>
+    <string name="storage_and_cache">स्टोरेज और कैश</string>
     <string name="error_reporting">त्रुटि रिपोर्टिंग</string>
     <string name="summary_preference_settings_bug_report">बग रिपोर्ट और फीचर अनुरोध ऐप के GitHub भंडार मुद्दों पृष्ठ पर भेजें</string>
-    <string name="summary_preference_settings_clear_cache">अस्थायी एप्लिकेशन डेटा साफ़ करें.</string>
+    <string name="summary_preference_settings_storage">Android की सेटिंग में ऐप का स्टोरेज और कैश प्रबंधित करें।</string>
     <string name="advanced">उन्नत</string>
     <string name="developer_options">डेवलपर विकल्प</string>
     <string name="summary_preference_settings_developer_options">शुरुआती पेज, नेविगेशन लेआउट और ऐनिमेशन जांचें</string>

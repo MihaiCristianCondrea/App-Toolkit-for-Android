@@ -7,31 +7,40 @@ Platform (UMP).
 
 ## Owns
 
-- `di.consentModule()` binds the consent repository and UMP remote source; foundation providers and
-  preferences are supplied by the composing host graph.
-- Consent models in `data/models`, host availability extensions in `data/extensions`, and the
-  repository contract covering apply/request.
+- `di.consentModule` binds the stored choices, the consent repository and the UMP remote source;
+  foundation providers and the `settings` DataStore are supplied by the composing host graph.
+- Consent models in `data/models` and the repository contract covering apply/request.
 - `DefaultConsentRepository` and the UMP remote data source abstraction/implementation.
+- Storage of the consent and usage-and-diagnostics choices:
+  `DefaultUsageAndDiagnosticsPreferencesDataSource` implements `ConsentPreferencesDataSource` and
+  `UsageAndDiagnosticsPreferencesDataSource` over the shared `settings` Preferences DataStore, under
+  the keys in `data/constants/ConsentPreferenceKeys`.
 - Mapping host availability into consent behavior.
+- `startup.ConsentSdkCrashGuard`, which wraps the process exception handler to swallow the known
+  UMP 4.0.0 empty-error-body metrics-ping crash and report it as a non-fatal.
 
 ## Does not own
 
 - Ads loading/presentation, owned by `:library:integration:ads`.
 - Diagnostics screen UI, owned by `:library:feature:diagnostics`.
-- Preference storage implementation, owned by `:library:core:datastore`.
+- The `settings` Preferences DataStore instance, provided by `:library:core:datastore`.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for dispatchers, build info, and telemetry
-  contracts.
-- [`:library:core:datastore`](../../core/datastore/README.md) for consent preference persistence.
+- [`:library:core:common`](../../core/common/README.md) for dispatchers, build info, telemetry
+  contracts, and shared `Activity` availability checks (`Activity.isAvailable`,
+  `Activity.isAvailableAt`).
+- [`:library:core:datastore`](../../core/datastore/README.md) for the shared `settings` DataStore
+  that holds the stored choices.
 
 ## Used by
 
-- `:sample` and `:library:apptoolkit`.
-- `:library:feature:about`, `:library:feature:onboarding`, `:library:feature:startup`, and
-  `:library:feature:settings` for privacy/diagnostics flows.
-- `:library:integration:ads` before enabling ads.
+- `:library:apptoolkit`, which includes `consentModule`, and `:sample:app`, which requests consent
+  on resume.
+- `:library:feature:diagnostics`, which reads and writes the stored choices and applies them.
+- `:library:feature:onboarding` and `:library:feature:startup`, which request consent with a
+  `ConsentHost`.
+- `:library:integration:ads`, whose ads settings page requests consent from a `ConsentHost`.
 
 ## Flow chart
 
@@ -62,11 +71,12 @@ flowchart TD
   request succeeds or throws its failure, without emitting loading or result states.
 - `showIfRequired` is part of the in-flight key because an explicit privacy-form request cannot be
   satisfied by a weaker conditional request.
-- Host validity (`isAlive`, checking finishing, destroyed, and configuration changes) is verified
-  before SDK work and after reading the AdMob app id; `canShowConsentForm` is checked again
-  immediately before form display. Asynchronous callbacks complete at most once via an atomic guard
-  and must not retain permission to use a destroyed activity.
-- `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule()`
+- Host validity (`host.activity.isAvailable`, checking finishing, destroyed, and configuration
+  changes) is verified before SDK work and after reading the AdMob app id;
+  `host.activity.isAvailableAt(Lifecycle.State.STARTED)` is checked again after async UMP responses
+  and immediately before form display. Asynchronous callbacks complete at most once via an atomic
+  guard and must not retain permission to use a destroyed activity.
+- `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule`
   registers `onClose` so Koin teardown cancels the repository's owned round-trip scope.
 - `HOST_UNAVAILABLE` leaves consent unresolved. Automatic activity-resume callers should keep a
   breadcrumb and allow a later resume to retry, rather than recording the lifecycle interruption
@@ -78,8 +88,7 @@ flowchart TD
 
 ## Public contracts
 
-- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, and `data.extensions.ConsentHostAvailability`
-  (`ConsentHost.isAlive`, `ConsentHost.canShowConsentForm`).
+- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, and `ConsentSdkCrashGuard`.
 - `ConsentHost(activity)`, which builds the host from the activity a page reads from
   `LocalActivity.current`. It replaced About's `GmsHostFactory`.
 
@@ -116,13 +125,14 @@ coordination:
 - The in-flight request is keyed by `showIfRequired`; an explicit form request must not join a
   request that only shows a form when required.
 - A host that is finishing, destroyed, or changing configurations is rejected before UMP is called.
-- `UmpConsentRemoteDataSource` checks `ConsentHost.canShowConsentForm` again in the asynchronous
-  callback before displaying a form.
+- `UmpConsentRemoteDataSource` checks `host.activity.isAvailableAt(Lifecycle.State.STARTED)`
+  again in the asynchronous callback before displaying a form.
 - Every starter or joining caller awaits completion or receives an exception. Cancelling one
   caller's wait does not cancel the shared round trip for other callers.
 - UMP receives an AdMob application ID only when the host-manifest provider resolves a valid value;
   there is no library fallback ID.
 
-[`ConsentSdkCrashGuard`](../../core/common/README.md) narrowly covers any remaining SDK telemetry
-failure. Remove that guard only after the exact empty-body read is verified as fixed in the released
-UMP artifact, preferably by inspecting the artifact rather than relying only on release notes.
+`ConsentSdkCrashGuard` in `startup` wraps the process exception handler after Firebase has installed
+Crashlytics. It reports the known UMP metrics failure as a non-fatal and delegates every other crash
+to the existing handler. The Toolkit enables the guard by default. Hosts opt out with
+`appToolkitModules(installConsentCrashGuard = false, ...)`.

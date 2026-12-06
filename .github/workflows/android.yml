@@ -44,7 +44,7 @@ jobs:
         run: chmod +x gradlew
 
       - name: Build Android and run unit tests, boundaries and lint
-        run: ./gradlew --no-daemon --stacktrace :sample:app:assembleDebug testDebugUnitTest checkModuleBoundaries lintDebug
+        run: ./gradlew --no-daemon --stacktrace :declaration-checker:test :sample:app:assembleDebug testDebugUnitTest checkModuleBoundaries lintDebug
 
       - name: Upload verification reports
         if: always()
@@ -56,9 +56,12 @@ jobs:
             **/build/test-results/
             **/build/reports/lint-results*
           if-no-files-found: ignore
+  # Public documentation follows released code: pushes to master generate and publish it. A manual
+  # run generates the reference on any branch, as a downloadable preview, but publishes only from
+  # master.
   library-api-reference:
     name: Library API reference
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/develop')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref == 'refs/heads/master')
     runs-on: ubuntu-latest
     timeout-minutes: 60
 
@@ -99,7 +102,7 @@ jobs:
 
   deploy-library-api-reference:
     name: Publish Library API reference
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     needs: library-api-reference
     runs-on: ubuntu-latest
     permissions:

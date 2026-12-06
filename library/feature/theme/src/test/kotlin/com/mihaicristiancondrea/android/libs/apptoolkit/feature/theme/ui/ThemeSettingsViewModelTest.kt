@@ -18,16 +18,15 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
 import kotlinx.coroutines.test.runTest
@@ -105,7 +104,7 @@ class ThemeSettingsViewModelTest {
         advance()
 
         val failed = assertIs<Loadable.Failed>(viewModel.state.value.preferences)
-        assertEquals(GenericErrorText, failed.message)
+        assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), failed.message)
         assertTrue(failed.retryable)
         val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
         assertEquals(AnalyticsValue.Str("observePreferences"), error.params["action"])
@@ -151,10 +150,10 @@ class ThemeSettingsViewModelTest {
         val viewModel = createViewModel()
         advance()
 
-        viewModel.onEvent(ThemeSettingsEvent.SelectThemeMode(DataStoreNamesConstants.THEME_MODE_LIGHT))
+        viewModel.onEvent(ThemeSettingsEvent.SelectThemeMode(ThemeMode.LIGHT))
         advance()
 
-        assertEquals(DataStoreNamesConstants.THEME_MODE_LIGHT, viewModel.loadedPreferences().themeMode)
+        assertEquals(ThemeMode.LIGHT, viewModel.loadedPreferences().themeMode)
     }
 
     @Test
@@ -219,7 +218,7 @@ class ThemeSettingsViewModelTest {
         advance()
 
         val message = viewModel.messages.value.single()
-        assertEquals(GenericErrorText, message.text)
+        assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), message.text)
         assertTrue(message.isError)
         assertEquals(FakeThemePreferencesRepository.DefaultPreferences, viewModel.loadedPreferences())
         val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }

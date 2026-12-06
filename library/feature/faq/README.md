@@ -10,7 +10,12 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 - `helpScreen()`, which registers the `HelpScreen` key with `FaqScreen` and `FaqMenuActions`.
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for question loading and review requests.
 - Catalog lookup, question mapping and normalization, and the bundled resource fallback.
+- The `FaqLocalDataSource` and `FaqRemoteDataSource` contracts, with `ResourceFaqLocalDataSource` and
+  `KtorFaqRemoteDataSource` as their defaults.
 - The question list, contact card, feedback sheet and optional native ad row.
+- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog. `FaqMenuActions` resolves a presentation value containing the host
+  version name. `FaqScreenMenuActions` takes the version name as a string. The module also owns
+  `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
 
 ## Does not own
 
@@ -22,10 +27,12 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 ## Host requirements
 
 - Use the Toolkit graph and host modules, or register `helpScreen()` and load
-  `faqModule(hostBuildConfig)`. The build config selects the debug or release catalog and
+  `faqModule(hostBuildConfig)` with a `LegalLinks` binding. The build config selects the debug or release catalog and
   provides `faqProductId`, which matches a catalog product ID or key.
 - The FAQ bindings use the host's Ktor client, diagnostics, telemetry and review use case.
-  The app bar resolves `AppVersionInfo` to render the version dialog.
+  The `ui.navigation.FaqMenuActions` app bar slot resolves `BuildInfo`, which `corePlatformModule`
+  binds from the build config, and saves the version
+  dialog's visibility. `FaqScreenMenuActions` takes both from its caller.
 - Bind `AdsConfig` under `AdsQualifiers.HELP_NATIVE_AD`. Set `bannerAdUnitId` to a blank string
   to omit the ad row. The screen requires the binding even when ads are disabled. See
   [`:sample:integration:ads`](../../../sample/integration/ads/README.md).
@@ -37,8 +44,11 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 
 ## Depends on
 
-- `:library:core:common`, `:library:core:datastore`, `:library:core:network` and `:library:core:ui`
-  for shared configuration, ads preferences, networking and presentation.
+- `:library:core:common`, `:library:core:network` and `:library:core:ui`
+  for shared configuration, networking and presentation. The menu's terms of service and privacy
+  policy links come from the `LegalLinks` binding in `:library:core:ui`.
+- [`:library:integration:ads`](../../integration/ads/README.md) for `NativeAdSlot`, `AdsConfig`,
+  `AdsQualifiers` and `rememberAdsEnabled`, which `FaqNativeAdCard` and `FaqScreen` use.
 - [`:library:navigation`](../../navigation/README.md) for the destination keys and shell graph.
 - [`:library:integration:review`](../../integration/review/README.md) for the in-app review request.
 
@@ -55,6 +65,7 @@ flowchart TD
     Entry["helpScreen(): HelpScreen"] --> Screen["FaqScreen"]
     Entry --> Menu["FaqMenuActions / FaqScreenMenuActions"]
     Menu -->|"Licenses action"| Licenses["LicensesScreen"]
+    Links["LegalLinks"] --> Menu
     Screen --> Host["ScreenHost"]
     Host --> Content["FaqScreenContent"]
     Content --> List["FaqList"]
@@ -65,9 +76,9 @@ flowchart TD
     Screen -->|"FaqEvent: Load, RequestReview, StoreListingOpened"| VM["FaqViewModel"]
     VM -->|"FaqUiState: questions and pending listing"| Screen
     VM --> Repo["FaqRepository / DefaultFaqRepository"]
-    Repo --> Remote["FaqRemoteDataSource"]
+    Repo --> Remote["FaqRemoteDataSource / KtorFaqRemoteDataSource"]
     Remote -->|"Catalog and product question sources"| Catalog["FAQ HTTP endpoints"]
-    Repo -->|"Bundled fallback"| Local["FaqLocalDataSource"]
+    Repo -->|"Bundled fallback"| Local["FaqLocalDataSource / ResourceFaqLocalDataSource"]
     Local --> Resources["Host string resources"]
     VM --> Review["ForceInAppReviewUseCase"]
     Review --> Prompt["In-app review integration"]
@@ -83,6 +94,10 @@ flowchart TD
   failures are skipped so remaining sources still load. If the catalog fetch or every configured
   question source fails and bundled content is unavailable, the repository propagates the failure.
   A successful read with no usable content shows the empty state.
+- `FaqRepository` owns normalization, the remote-then-local fallback and the partial-failure policy.
+  The two sources are interfaces bound separately in `faqModule`, so a host that wants another
+  backend or bundled set binds its own `FaqRemoteDataSource` or `FaqLocalDataSource` after the
+  Toolkit modules and keeps that policy. The remote catalog DTOs stay the remote contract.
 - Ktor calls suspend and the fallback reads packaged strings. The repository is safe to call
   from the main thread.
 - The first load and Retry use `FaqEvent.Load`. Duplicate requests retain the active load.
@@ -102,7 +117,8 @@ flowchart TD
   host integration. The shared `HelpScreen` key lives in `:library:navigation`.
 - `FaqViewModel`, `FaqUiState` and `FaqEvent` for the screen state and interactions.
 - `FaqRepository`, `DefaultFaqRepository`, `FaqItem` and `FaqId` for question loading.
-  The local and remote data sources and the remote catalog DTOs are also public.
+  `FaqLocalDataSource` and `FaqRemoteDataSource` are public, replaceable contracts, with their
+  defaults and the remote catalog DTOs.
 - `FaqEndpointConstants` and `faqCatalogUrl` for catalog URLs. See the
   [3.0.0 migration guide](../../../docs/migration/3.0.0.md) for former import paths.
 - `QuestionCard`, `ContactUsCard` and `FaqNativeAdCard` for standalone row rendering.

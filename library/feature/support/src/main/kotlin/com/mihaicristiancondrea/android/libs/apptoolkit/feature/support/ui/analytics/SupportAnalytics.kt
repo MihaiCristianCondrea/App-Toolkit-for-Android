@@ -18,15 +18,16 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics
 
 import com.android.billingclient.api.ProductDetails
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.primaryOneTimePurchaseOffer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 
 internal const val SUPPORT_SCREEN_NAME: String = "Support"
 
+/** The screen class the page has always reported, kept so its GA4 history stays continuous. */
 private const val SUPPORT_SCREEN_CLASS: String = "SupportComposable"
 
 internal val SUPPORT_SCREEN: TrackedScreen = TrackedScreen(

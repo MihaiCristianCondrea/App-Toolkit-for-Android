@@ -11,18 +11,23 @@ service wiring.
   reporting, with internal consent-status mapping in `data.mappers`.
 - `firebaseModule` Koin bindings. Its `TelemetryRepository` is `FirebaseTelemetryRepository` inside an
   `ObservedTelemetryRepository`, so every event also reaches the app's bound `AnalyticsObserver`s.
-- `services.FirebaseNotificationsService` and the module's Firebase manifest metadata defaults.
+- `startup.FirebaseStartup` initializes Firebase and installs its Play Integrity App Check provider.
+- `services.FirebaseNotificationsService`, the Firebase manifest metadata defaults and the Play
+  Integrity license-check permission.
 
 ## Does not own
 
-- The SDK-neutral `TelemetryRepository` contract, owned by `:library:core:common`.
-- User consent decisions and persisted diagnostics preferences, owned by consent/settings/DataStore
-  modules.
+- The SDK-neutral `TelemetryRepository` contract, owned by `:library:core:telemetry`.
+- User consent decisions and the stored consent and diagnostics choices, owned by
+  [`:library:integration:consent`](../consent/README.md), which applies them through
+  `TelemetryCollection`. [`:library:feature:diagnostics`](../../feature/diagnostics/README.md) is the
+  settings page that edits them.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for the `TelemetryRepository` contract and shared
+- [`:library:core:telemetry`](../../core/telemetry/README.md) for the `TelemetryRepository` contract and
   analytics values.
+- [`:library:core:common`](../../core/common/README.md) for shared platform APIs.
 
 Firebase Analytics, Crashlytics, Performance, and Messaging materially define this module.
 
@@ -48,7 +53,7 @@ flowchart TD
 
 ## Architectural decisions
 
-- Features depend on the SDK-neutral contracts in `core.common.telemetry`; only this module imports
+- Features depend on the SDK-neutral contracts in `core.telemetry`; only this module imports
   concrete Firebase products for telemetry. `FirebaseTelemetryRepository` implements all of them as
   one `TelemetryRepository`, bound once, and `telemetryModule` hands the same instance out as
   `AnalyticsReporter`, `DiagnosticsReporter` and `TelemetryCollection`, so Firebase is set up once.
@@ -72,7 +77,11 @@ flowchart TD
 
 ## Public contracts
 
-- `firebaseModule` and `services.FirebaseNotificationsService` declared in the manifest.
+- `firebaseModule`, `FirebaseStartup`, and `services.FirebaseNotificationsService`.
+
+The default Toolkit startup calls `FirebaseStartup.initialize`, installs the consent crash guard,
+and calls `FirebaseStartup.installAppCheck` before it starts billing or the host's background work.
+Hosts that select a different initialization sequence bind `ApplicationStartup`.
 
 ## Internal implementations
 

@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Приложението не е инсталирано</string>
     <string name="welcome">Добре дошли</string>
+    <string name="share_chooser_title">Споделяне</string>
 </resources>

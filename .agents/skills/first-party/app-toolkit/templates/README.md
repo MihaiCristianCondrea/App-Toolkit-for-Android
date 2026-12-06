@@ -55,7 +55,7 @@ flowchart TD
 - The default binding uses the remote source. An optional `XLocalDataSource` can be wired for
   offline fallback. It is used only when the remote read reports no internet.
 - The base catalog reads `XRepository` directly. Quantity filtering through `XUseCase` and indexing
-  through `xSettingsSearchProvider` are optional integrations.
+  through `XSettingsSearchDataSource` are optional integrations.
 
 ## Public contracts
 

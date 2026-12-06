@@ -17,7 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.stringPreferencesKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -31,14 +33,39 @@ class ThemePreferencesDataSourceTest {
     private fun source() = DefaultThemePreferencesDataSource(dataStore = FakePreferencesDataStore())
 
     @Test
-    fun `theme mode defaults to follow system and persists new selection`() = runTest {
-        val source = source()
+    fun `stored theme values convert to typed selections and back`() = runTest {
+        val dataStore = FakePreferencesDataStore()
+        val source = DefaultThemePreferencesDataSource(dataStore = dataStore)
+        val key = stringPreferencesKey(name = "theme_mode")
+        val modes = mapOf(
+            "follow_system" to ThemeMode.FOLLOW_SYSTEM,
+            "light_mode" to ThemeMode.LIGHT,
+            "dark_mode" to ThemeMode.DARK,
+        )
 
-        assertEquals(DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM, source.themeMode.first())
+        assertEquals(ThemeMode.FOLLOW_SYSTEM, source.themeMode.first())
+        for ((value, mode) in modes) {
+            dataStore.edit { it[key] = value }
+            assertEquals(mode, source.themeMode.first())
+            assertEquals(mode, source.storedPreferences.first().themeMode)
+            dataStore.edit { it.remove(key) }
+            source.saveThemeMode(mode = mode)
+            assertEquals(value, dataStore.data.first()[key])
+        }
+    }
 
-        source.saveThemeMode(DataStoreNamesConstants.THEME_MODE_DARK)
+    @Test
+    fun `unrecognized stored theme follows system and remains stored`() = runTest {
+        val dataStore = FakePreferencesDataStore()
+        val source = DefaultThemePreferencesDataSource(dataStore = dataStore)
+        val key = stringPreferencesKey(name = "theme_mode")
 
-        assertEquals(DataStoreNamesConstants.THEME_MODE_DARK, source.themeMode.first())
+        for (value in listOf("", "future_mode")) {
+            dataStore.edit { it[key] = value }
+            assertEquals(ThemeMode.FOLLOW_SYSTEM, source.themeMode.first())
+            assertEquals(ThemeMode.FOLLOW_SYSTEM, source.storedPreferences.first().themeMode)
+            assertEquals(value, dataStore.data.first()[key])
+        }
     }
 
     @Test

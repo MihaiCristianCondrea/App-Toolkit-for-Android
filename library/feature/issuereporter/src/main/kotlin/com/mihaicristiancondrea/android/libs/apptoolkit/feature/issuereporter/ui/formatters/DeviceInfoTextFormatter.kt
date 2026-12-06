@@ -18,8 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.mappers.toDeviceInfoFields
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 
 /** The plain listing shown in the collapsible device-info panel on the report screen. */
-internal fun DeviceInfo.toDeviceInfoText(): String =
-    toDeviceInfoFields().joinToString(separator = "\n") { (label, value) -> "$label: $value" }
+internal fun IssueReportDeviceInfo.toDeviceInfoUiModel(): DeviceInfoUiModel = DeviceInfoUiModel(
+    text = toDeviceInfoFields().joinToString(separator = "\n") { (label, value) -> "$label: $value" },
+)

@@ -17,35 +17,26 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.AdLoadReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.AppToolkitDiConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.api.ApiHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.clipboardModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.deviceInfoModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.installedAppsModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.di.modules.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.adsIntegrationModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.di.consentModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.di.updateModule
 import org.koin.core.module.Module
-import org.koin.core.qualifier.named
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultBuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultInstalledAppsRepository
 import org.koin.dsl.module
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.di.googlePlayServicesModule
 
 /**
- * Assembles shared providers, networking, and ads, consent, GMS, and update integrations for the
- * host graph. Preference bindings come once from `:library:core:datastore`, and shared ad
- * reporting is supplied here rather than required from each host.
+ * Assembles shared providers, default legal links, networking, and ads, consent, GMS, and update
+ * integrations for the host graph. Preference bindings come once from `:library:core:datastore`,
+ * and shared ad reporting is supplied here rather than required from each host.
  *
  * @param defaultAdsEnabled Fresh-install ads default; saved preferences take priority.
  */
@@ -54,32 +45,26 @@ fun appToolkitFoundationModules(
     defaultAdsEnabled: Boolean = true,
 ): List<Module> =
     listOf(
-        dispatchersModule(),
         telemetryModule,
-        dataStoreModule(),
+        clipboardModule,
+        deviceInfoModule,
+        installedAppsModule,
+        dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
-        consentModule(),
-        mainSharedModule(),
+        legalLinksModule,
+        networkModule(hostBuildConfig = hostBuildConfig),
+        consentModule,
         adsIntegrationModule(defaultAdsEnabled = defaultAdsEnabled),
-        updateModule(),
+        updateModule,
         googlePlayServicesModule,
     )
 
-private fun dispatchersModule(): Module = module {
-    single<DispatcherProvider> { StandardDispatchers() }
+/** Default [LegalLinks] shared across feature and settings modules; hosts override it by load order. */
+private val legalLinksModule: Module = module {
+    single { LegalLinks() }
 }
 
-private fun corePlatformModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
-    single<InstalledAppsRepository> { DefaultInstalledAppsRepository(context = get(), dispatchers = get()) }
-    single<AdMobAppIdDataSource> { ManifestAdMobAppIdDataSource(context = get(), dispatchers = get()) }
-    single<ClipboardRepository> { DefaultClipboardRepository(context = get()) }
-    single { AdLoadReporter(diagnostics = get(), buildInfoRepository = get()) }
+/** `:library:core:network` has no Koin dependency, so the Toolkit graph binds its client here. */
+private fun networkModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
     single { KtorClient.createClient(enableLogging = hostBuildConfig.isDebugBuild) }
-    single<BuildInfoRepository> { DefaultBuildInfoRepository(config = hostBuildConfig) }
-}
-
-private fun mainSharedModule(): Module = module {
-    single<String>(qualifier = named(name = AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL)) {
-        ApiHost.BASE_URL
-    }
 }

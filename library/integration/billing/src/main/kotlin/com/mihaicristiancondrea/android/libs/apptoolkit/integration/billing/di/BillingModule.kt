@@ -18,28 +18,38 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BillingCore
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.BillingRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.DefaultBillingRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.DefaultBillingRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
+import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
+import org.koin.dsl.bind
 import org.koin.dsl.module
 import org.koin.dsl.onClose
 
-/**
- * Koin module for the billing integration.
- */
-val billingModule: Module = module {
-    single<BillingRepository>(createdAtStart = true) {
-        val dispatchers = get<DispatcherProvider>()
-        DefaultBillingRepository.getInstance(
-            context = get(),
-            dispatchers = dispatchers,
-            diagnostics = get(),
-            externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
-        )
-    } onClose { repository -> repository?.close() }
+/** Owns one Play Billing data source and repository per Koin graph and closes both with the graph. */
+val billingModule: Module
+    get() = module {
+        single<BillingRemoteDataSource> {
+            val dispatchers = get<DispatcherProvider>()
+            DefaultBillingRemoteDataSource(
+                context = androidContext().applicationContext,
+                dispatchers = dispatchers,
+                diagnostics = get(),
+                externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
+            )
+        } onClose { dataSource -> dataSource?.close() }
 
-    single<BillingCore> { get<BillingRepository>() }
-}
+        single {
+            val dispatchers = get<DispatcherProvider>()
+            DefaultBillingRepository(
+                remoteDataSource = get(),
+                dispatchers = dispatchers,
+                diagnostics = get(),
+                externalScope = CoroutineScope(context = SupervisorJob() + dispatchers.io),
+            )
+        } onClose { repository -> repository?.close() } bind BillingRepository::class
+    }

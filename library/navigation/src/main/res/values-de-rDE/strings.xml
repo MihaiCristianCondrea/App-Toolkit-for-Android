@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Hilfe &amp; Feedback</string>
     <string name="settings">Einstellungen</string>
     <string name="share">Teilen</string>
+    <string name="summary_share_message">Schauen Sie sich diese großartige App an, die ich benutze. Sie bietet wirklich coole Funktionen, die Sie interessieren könnten. Sie können sie im Play Store herunterladen unter: %1$s</string>
     <string name="updates">Updates</string>
     <string name="shell_navigate_back">Zurück</string>
     <string name="shell_pane_separator">Bereichsgröße ändern</string>

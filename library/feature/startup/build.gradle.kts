@@ -43,7 +43,11 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
+    // The PackageManager data source is tested under Robolectric with JUnit 4, which this artifact brings in.
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
     api(project(":library:core:common"))
     api(project(":library:core:ui"))
     api(project(":library:navigation"))

@@ -117,39 +117,4 @@ class ChangelogReleaseMappersTest {
         assertEquals(listOf("Unreleased", "1.0.0", "0.9.0"), releases.map { it.heading })
         assertEquals(listOf(false, false, true), releases.map { it.isCurrent })
     }
-
-    @Test
-    fun `splitAtThematicBreaks splits at breaks after a blank line`() {
-        val markdown = "# Unreleased\n- One\n\n---\n\n# 1.0.0\n- Two\n\n***\n\n# 0.9.0"
-
-        assertEquals(
-            listOf("# Unreleased\n- One", "# 1.0.0\n- Two", "# 0.9.0"),
-            markdown.splitAtThematicBreaks(),
-        )
-    }
-
-    @Test
-    fun `splitAtThematicBreaks keeps a heading underline and code fences whole`() {
-        val markdown = "Title\n---\n\n```\n\n---\n```"
-
-        assertEquals(listOf(markdown), markdown.splitAtThematicBreaks())
-    }
-
-    @Test
-    fun `splitAtThematicBreaks drops blank parts`() {
-        assertEquals(listOf("# Only"), "---\n\n# Only\n\n---\n".splitAtThematicBreaks())
-    }
-
-    @Test
-    fun `a shorter or mismatched fence never exposes rules inside code`() {
-        val code = "````markdown\n```\n\n---\n~~~\n````"
-        val first = "# Current\n\n$code"
-        assertEquals(listOf(first, "# Older"), "$first\n\n---\n\n# Older".splitAtThematicBreaks())
-    }
-
-    @Test
-    fun `a fence-looking line with trailing text cannot close code`() {
-        val markdown = "```markdown\n```not-a-close\n\n---\n```"
-        assertEquals(listOf(markdown), markdown.splitAtThematicBreaks())
-    }
 }

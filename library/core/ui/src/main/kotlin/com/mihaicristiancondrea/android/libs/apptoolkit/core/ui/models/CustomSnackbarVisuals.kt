@@ -22,7 +22,7 @@ import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarVisuals
 import androidx.compose.runtime.Composable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * A custom implementation of [androidx.compose.material3.SnackbarVisuals] to provide additional styling options,
@@ -45,11 +45,11 @@ data class CustomSnackbarVisuals(
     override val withDismissAction: Boolean = false,
     override val duration: SnackbarDuration = SnackbarDuration.Short,
     val isError: Boolean = false,
-    val icon: ToolkitIcon? = null,
-    val colors: ToolkitSnackbarColors? = null,
+    val icon: IconSource? = null,
+    val colors: MessageSnackbarColors? = null,
     val content: (@Composable (SnackbarData) -> Unit)? = null,
 ) : SnackbarVisuals {
     /** The look [isError] picks. */
-    val style: ToolkitSnackbarStyle
-        get() = if (isError) ToolkitSnackbarStyle.Error else ToolkitSnackbarStyle.Normal
+    val style: MessageSnackbarStyle
+        get() = if (isError) MessageSnackbarStyle.Error else MessageSnackbarStyle.Normal
 }

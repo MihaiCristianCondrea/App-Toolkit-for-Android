@@ -20,14 +20,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.loc
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.DisplayPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
 import kotlinx.coroutines.flow.Flow
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -39,58 +35,47 @@ class DefaultDisplayPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : DisplayPreferencesDataSource {
 
-    private val preferencesFlow: Flow<Preferences> = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
-
-    private val showBottomBarLabelsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_SHOW_BOTTOM_BAR_LABELS)
-    private val bouncyButtonsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_BOUNCY_BUTTONS)
-    private val languageKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_LANGUAGE)
-    private val startupPageKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_STARTUP_PAGE)
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
     override val showBottomBarLabels: Flow<Boolean> =
         preferencesFlow.map { preferences: Preferences ->
-            preferences[showBottomBarLabelsKey] != false
+            preferences[DisplayPreferenceKeys.showBottomBarLabels] != false
         }.distinctUntilChanged()
 
     override val bouncyButtons: Flow<Boolean> = preferencesFlow.map { preferences: Preferences ->
-        preferences[bouncyButtonsKey] != false
+        preferences[DisplayPreferenceKeys.bouncyButtons] != false
     }.distinctUntilChanged()
 
     override val language: Flow<String> = preferencesFlow.map { preferences: Preferences ->
-        preferences[languageKey] ?: DEFAULT_LANGUAGE
+        preferences[DisplayPreferenceKeys.language] ?: DEFAULT_LANGUAGE
     }.distinctUntilChanged()
 
     override fun startupPage(default: String): Flow<String> =
         preferencesFlow.map { preferences: Preferences ->
-            preferences[startupPageKey] ?: default
+            preferences[DisplayPreferenceKeys.startupPage] ?: default
         }.distinctUntilChanged()
 
     override suspend fun saveShowBottomBarLabels(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[showBottomBarLabelsKey] = isChecked
+            preferences[DisplayPreferenceKeys.showBottomBarLabels] = isChecked
         }
     }
 
     override suspend fun saveBouncyButtons(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[bouncyButtonsKey] = isChecked
+            preferences[DisplayPreferenceKeys.bouncyButtons] = isChecked
         }
     }
 
     override suspend fun saveLanguage(language: String) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[languageKey] = language
+            preferences[DisplayPreferenceKeys.language] = language
         }
     }
 
     override suspend fun saveStartupPage(route: String) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[startupPageKey] = route
+            preferences[DisplayPreferenceKeys.startupPage] = route
         }
     }
 

@@ -34,11 +34,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.validators.isAmoledAllowed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.ThemeModePicker
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.ThemePalettePicker
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.isAmoledAllowed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.contracts.OnboardingThemeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.states.OnboardingThemeUiState
@@ -47,8 +48,8 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The theme page of onboarding: the theme mode, AMOLED, and a wallpaper or static palette. An app
- * adds it as an `OnboardingPage.CustomPage` from its `OnboardingProvider`. A failed write shows
- * through the onboarding screen's snackbar host.
+ * lists it as an `OnboardingPage.Custom` and binds this composable in an `OnboardingPageContent`.
+ * A failed write shows through the onboarding screen's snackbar host.
  */
 @Composable
 fun ThemeOnboardingPageTab() {
@@ -76,19 +77,19 @@ internal fun ThemeOnboardingPageTabContent(
     modifier: Modifier = Modifier,
 ) {
     val scrollState = rememberScrollState()
-    val themeMode: String = state.preferences.themeMode
-    val amoledAllowed: Boolean = isAmoledAllowed(themeModeKey = themeMode)
+    val themeMode: ThemeMode = state.preferences.themeMode
+    val amoledAllowed: Boolean = isAmoledAllowed(themeMode = themeMode)
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(state = scrollState)
             .padding(
-                horizontal = SizeConstants.LargeSize,
-                vertical = SizeConstants.MediumSize,
+                horizontal = MaterialTheme.spacing.large,
+                vertical = MaterialTheme.spacing.medium,
             ),
         horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.LargeSize),
+        verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.large),
     ) {
         Text(
             text = stringResource(id = R.string.onboarding_theme_title),
@@ -105,7 +106,7 @@ internal fun ThemeOnboardingPageTabContent(
             style = MaterialTheme.typography.bodyLarge,
             textAlign = TextAlign.Center,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(horizontal = SizeConstants.LargeSize),
+            modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
         )
 
         ThemeModePicker(
@@ -131,7 +132,7 @@ internal fun ThemeOnboardingPageTabContent(
             onStaticPaletteSelected = { id, _ ->
                 onEvent(OnboardingThemeEvent.SelectStaticPalette(id = id))
             },
-            horizontalPadding = SizeConstants.ZeroSize,
+            horizontalPadding = MaterialTheme.spacing.none,
         )
     }
 }

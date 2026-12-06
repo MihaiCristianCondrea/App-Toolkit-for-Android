@@ -37,29 +37,33 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeAdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.testing.FakeAdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.AppTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsCatalog
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsCatalogCategory
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsCatalogEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.di.settingsModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.providers.SettingsProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation.settingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
 import io.mockk.mockk
@@ -83,13 +87,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R as Dis
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.R as PrivacyR
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R as SupportR
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.settingsSearchProvider
 
 /**
- * An app's own settings page in the Toolkit's settings search, declared the way a host declares
- * it: a `settingsSearchProvider` bound in Koin under a name of its own, beside the Toolkit's
- * privacy page. The host page's labels reuse Toolkit strings, since a library's unit tests have no
- * resources of their own.
+ * An app's own settings in the Toolkit's settings screen and search, declared the way a host
+ * declares them: its root settings as a `SettingsLocalDataSource`, its own page's rows as a
+ * `SettingsSearchDataSource` bound in Koin under a name of its own, beside the Toolkit's privacy
+ * page, and its own settings screen registered with an action handler. The host page's labels
+ * reuse Toolkit strings, since a library's unit tests have no resources of their own.
  */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], qualifiers = "w411dp-h891dp-xhdpi")
@@ -103,14 +107,25 @@ class HostSettingsSearchTest {
     private var notificationActions = 0
     private lateinit var koinApplication: KoinApplication
 
-    private val hostSearch: SettingsSearchProvider = settingsSearchProvider(
-        section = SupportR.string.paid_support,
-        destination = HostPage,
-    ) {
-        preference(SupportR.string.web_ad, summary = SupportR.string.summary_donations)
-        preference(SupportR.string.non_paid_support, destination = HostSubpage)
-        preference(SupportR.string.purchase_cancelled, destination = UnregisteredPage)
+    private val hostSearch = SettingsSearchDataSource {
+        listOf(
+            SettingsSearchEntry(
+                title = SupportR.string.web_ad,
+                section = SupportR.string.paid_support,
+                destination = HostPage,
+                summary = SupportR.string.summary_donations,
+            ),
+            SettingsSearchEntry(title = SupportR.string.non_paid_support, section = SupportR.string.paid_support, destination = HostSubpage),
+            SettingsSearchEntry(title = SupportR.string.purchase_cancelled, section = SupportR.string.paid_support, destination = UnregisteredPage),
+        )
     }
+
+    private val hostGraph = hostGraph(
+        onAction = { action ->
+            if (action == ACTION_NOTIFICATIONS) notificationActions++
+            action == ACTION_NOTIFICATIONS
+        },
+    )
 
     @Before
     fun setUp() {
@@ -121,8 +136,8 @@ class HostSettingsSearchTest {
                     single<DisplayPreferencesRepository> { DefaultDisplayPreferencesRepository(DefaultDisplayPreferencesDataSource(FakePreferencesDataStore())) }
                     single<ThemePreferencesRepository> { DefaultThemePreferencesRepository(DefaultThemePreferencesDataSource(FakePreferencesDataStore())) }
                     single<TelemetryRepository> { mockk(relaxed = true) }
-                    single<SettingsProvider> { HostSettingsProvider { notificationActions++ } }
-                    single<SettingsSearchProvider>(named("host")) { hostSearch }
+                    single<SettingsLocalDataSource> { HostSettingsLocalDataSource }
+                    single<SettingsSearchDataSource>(qualifier = named(name = "host")) { hostSearch }
                 },
                 settingsModule,
                 privacyModule,
@@ -188,6 +203,27 @@ class HostSettingsSearchTest {
     }
 
     @Test
+    fun `the host's root row shows its dynamic summary and runs its action from the list`() {
+        openSettings()
+
+        compose.onNodeWithText("2 unread").assertExists()
+        compose.onNodeWithText("Alerts").performClick()
+        compose.waitForIdle()
+
+        assertEquals(1, notificationActions)
+    }
+
+    @Test
+    @Config(qualifiers = "+fr-rFR")
+    fun `the search reads the strings of the app's locale, ignoring accents`() {
+        openSettings()
+        search("publicites")
+
+        compose.onNodeWithText(context.getString(PrivacyR.string.ads)).assertExists()
+        assertEquals("Publicités", context.getString(PrivacyR.string.ads))
+    }
+
+    @Test
     fun `app B, one tab, finds the display rows its page shows and none it hides`() {
         openSettings()
 
@@ -215,7 +251,7 @@ class HostSettingsSearchTest {
             // Each test starts a new Koin instance; Compose must not reuse a closed default context.
             KoinIsolatedContext(koinApplication) {
                 AppTheme {
-                    ShellHost(graph = HostGraph, preferences = InMemoryShellPreferencesRepository())
+                    ShellHost(graph = hostGraph, preferences = InMemoryShellPreferencesRepository())
                 }
             }
         }
@@ -235,20 +271,23 @@ class HostSettingsSearchTest {
     }
 }
 
-/** The host's root settings: one row whose action handles the click before a page that is not registered. */
-private class HostSettingsProvider(private val onNotifications: () -> Unit) : SettingsProvider {
-    override fun provideSettingsConfig() = SettingsConfig(
+private const val ACTION_NOTIFICATIONS = "notifications"
+
+/**
+ * The host's root settings: one row with a summary built from current state, whose action handles
+ * the click before a page that is not registered.
+ */
+private object HostSettingsLocalDataSource : SettingsLocalDataSource {
+    override suspend fun settingsCatalog() = SettingsCatalog(
         categories = listOf(
-            SettingsCategory(
-                preferences = listOf(
-                    SettingsPreference(
+            SettingsCatalogCategory(
+                entries = listOf(
+                    SettingsCatalogEntry(
                         key = "alerts",
-                        title = "Alerts",
+                        title = SettingsText.Plain(value = "Alerts"),
+                        summary = SettingsText.Plain(value = "2 unread"),
                         destination = UnregisteredPage,
-                        action = {
-                            onNotifications()
-                            true
-                        },
+                        action = ACTION_NOTIFICATIONS,
                     ),
                 ),
             ),
@@ -269,8 +308,10 @@ internal data object HostSubpage : NavKey
 @Serializable
 internal data object UnregisteredPage : NavKey
 
-private val HostGraph = toolkitGraph(appTitle = CommonR.string.app_name) {
-    tab(HostHome, NavigationR.string.updates, ToolkitIcon.Vector(Icons.Outlined.Home)) {
+/** The host's graph, with its own settings screen handling the root rows' actions. */
+private fun hostGraph(onAction: (String) -> Boolean) = toolkitGraph(appTitle = CommonR.string.app_name) {
+    settingsScreen { SettingsScreen(onAction = onAction) }
+    tab(HostHome, NavigationR.string.updates, IconSource.Vector(Icons.Outlined.Home)) {
         val navigator = LocalShellNavigator.current
         Text("Open settings", Modifier.clickable { navigator.navigate(SettingsScreen) }.padding(16.dp))
     }

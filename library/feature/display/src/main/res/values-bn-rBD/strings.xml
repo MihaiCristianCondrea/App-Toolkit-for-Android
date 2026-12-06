@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">কখনো স্বয়ংক্রিয়ভাবে চালু হবে না</string>
     <string name="will_turn_on_automatically_by_system">সিস্টেম দ্বারা স্বয়ংক্রিয়ভাবে চালু হবে</string>
     <string name="display">ডিসপ্লে</string>
+    <string name="dialog_info_language">আপনার পছন্দের ভাষার সাথে আপনার অভিজ্ঞতা ব্যক্তিগতকৃত করুন। আপনার করা যেকোনো ভাষা পরিবর্তন অবিলম্বে কার্যকর হয়, আপনার নির্বাচিত ভাষায় একটি নির্বিঘ্ন অভিজ্ঞতা নিশ্চিত করে।</string>
+    <string name="dialog_info_startup">অ্যাপ্লিকেশন চালু করার পর ব্যবহারকারীদের কাছে উপস্থাপিত প্রাথমিক স্ক্রিনটি কনফিগার করে। এই সেটিংটি অ্যাপের সাথে ব্যবহারকারীর প্রথম মিথস্ক্রিয়াকে প্রভাবিত করে এবং নির্দিষ্ট ব্যবহারকারী গোষ্ঠী বা পণ্যের লক্ষ্যের সাথে সামঞ্জস্যপূর্ণ করা যেতে পারে।</string>
+    <string name="dialog_language_subtitle">আপনার পছন্দের ভাষা নির্বাচন করুন</string>
+    <string name="dialog_startup_subtitle">আপনার পছন্দের স্টার্টআপ পৃষ্ঠাটি নির্বাচন করুন</string>
+    <string name="select_language_title">ভাষা নির্বাচন করুন</string>
+    <string name="startup_page">স্টার্টআপ পৃষ্ঠা</string>
 </resources>

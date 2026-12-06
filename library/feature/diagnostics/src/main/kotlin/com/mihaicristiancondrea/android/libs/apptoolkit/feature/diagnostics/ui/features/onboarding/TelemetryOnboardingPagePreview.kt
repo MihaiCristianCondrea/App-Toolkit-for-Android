@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.states.UsageAndDiagnosticsUiState
@@ -41,6 +42,7 @@ private fun TelemetryOnboardingPageContentPreview() {
                 ),
             ),
             isSelected = false,
+            privacyPolicyUrl = LegalLinks().privacyPolicyUrl,
             onEvent = {},
         )
     }
@@ -53,6 +55,7 @@ private fun TelemetryOnboardingPageContentLoadingPreview() {
         TelemetryOnboardingPageContent(
             state = UsageAndDiagnosticsUiState(settings = Loadable.Loading),
             isSelected = false,
+            privacyPolicyUrl = LegalLinks().privacyPolicyUrl,
             onEvent = {},
         )
     }

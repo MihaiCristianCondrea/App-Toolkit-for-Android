@@ -17,35 +17,43 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
 import android.content.Intent
+import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchContext
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.unregisteredDestinations
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.models.SettingsSearchContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.advancedSettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.di.displaySettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.di.privacyModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di.themeSettingsModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.utils.extensions.startupValueFlow
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DeveloperOptionsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AboutScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdvancedSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DiagnosticsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.DisplaySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.OnboardingScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.PrivacySettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.StartupScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.HelpScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.LicensesScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.PermissionsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SupportScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DeveloperOptionsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AboutScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdvancedSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DiagnosticsSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DisplaySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PrivacySettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.HelpScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.LicensesScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.PermissionsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SupportScreen
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.first
@@ -58,7 +66,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R as AboutR
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
 class AppGraphTest {
 
@@ -91,7 +99,7 @@ class AppGraphTest {
         suspend fun startFor(stored: String): Any {
             val dataStore = mockk<DisplayPreferencesRepository>()
             every { dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID) } returns flowOf(stored)
-            return dataStore.startupValueFlow(ToolkitTilesScreen.ROUTE_ID, ::startKeyFor).first()
+            return startKeyFor(dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID).first())
         }
 
         assertEquals(ToolkitTilesScreen, startFor(LEGACY_APPS_ROUTE_ID))
@@ -148,8 +156,8 @@ class AppGraphTest {
         assertEquals(DrawerEntry.Spacer, drawer[drawer.size - 5])
         assertEquals(SettingsScreen, (footer[0] as DrawerEntry.Link).key)
         assertEquals(HelpScreen, (footer[1] as DrawerEntry.Link).key)
-        assertEquals(AboutR.string.updates, (footer[2] as DrawerEntry.Action).label)
-        assertEquals(AboutR.string.share, (footer[3] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.updates, (footer[2] as DrawerEntry.Action).label)
+        assertEquals(NavigationR.string.share, (footer[3] as DrawerEntry.Action).label)
         // The debug page comes first, and developer options are reached from Advanced.
         assertEquals(ComponentsScreen, (drawer.first() as DrawerEntry.Link).key)
         assertFalse(DeveloperOptionsScreen in graph().drawerLinks())
@@ -160,7 +168,7 @@ class AppGraphTest {
         var shown = false
         val updates = graph(onShowChangelog = { shown = true }).drawer
             .filterIsInstance<DrawerEntry.Action>()
-            .single { it.label == AboutR.string.updates }
+            .single { it.label == NavigationR.string.updates }
 
         updates.onClick(mockk(relaxed = true))
 
@@ -190,16 +198,36 @@ class AppGraphTest {
         val koin = koinApplication {
             modules(displaySettingsModule, themeSettingsModule, privacyModule, aboutModule, advancedSettingsModule)
         }.koin
-        val providers = koin.getAll<SettingsSearchProvider>()
-        val context = SettingsSearchContext(graph())
+        val graph = graph()
+        val dataSources = koin.getAll<SettingsSearchDataSource>()
+        val context = SettingsSearchContext(capabilities = graph.toShellCapabilities())
 
-        assertEquals(5, providers.size)
-        assertEquals(emptyList(), providers.flatMap { it.unregisteredDestinations(context) })
+        assertEquals(5, dataSources.size)
+        assertEquals(emptyList(), dataSources.flatMap { it.searchEntries(context) }.map { it.destination }.filterNot(graph::contains))
     }
 
     @Test
     fun `the first-launch screens are start screens`() {
         assertTrue(graph().startOptions.containsAll(listOf(StartupScreen, OnboardingScreen)))
+    }
+
+    @Test
+    fun `system application preferences open the settings page`() {
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(SettingsScreen, graph().keyFor(preferences))
+        assertEquals(SettingsScreen, graph(showDebugPages = true).keyFor(preferences))
+    }
+
+    @Test
+    fun `the host can override the system application preferences destination`() {
+        val graph = toolkitGraph(appTitle = android.R.string.ok) {
+            start(SettingsScreen)
+            deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES) { AboutScreen } }
+        }
+        val preferences = mockk<Intent> { every { action } returns Intent.ACTION_APPLICATION_PREFERENCES }
+
+        assertEquals(AboutScreen, graph.keyFor(preferences))
     }
 
     @Test

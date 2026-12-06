@@ -35,6 +35,7 @@ android {
 
     defaultConfig {
         minSdk = versioning.minSdk
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildFeatures {
@@ -62,6 +63,8 @@ composeCompiler {
 
 dependencies {
     testImplementation(project(":library:core:testing"))
+    androidTestImplementation(platform(libs.androidx.compose.bom))
+    androidTestImplementation(libs.bundles.instrumentationTest)
     // ScreenHost and the settings rows are tested in a real composition: Robolectric drives an
     // activity under JUnit 4, which runs on the vintage engine beside JUnit 5.
     testImplementation(libs.androidx.compose.ui.test.junit4)
@@ -69,6 +72,7 @@ dependencies {
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     api(project(":library:core:common"))
+    api(project(":library:core:telemetry"))
     api(project(":library:core:designsystem"))
     api(project(":library:navigation"))
     api(platform(libs.androidx.compose.bom))
@@ -80,6 +84,7 @@ dependencies {
     api(libs.bundles.koin)
     api(libs.kotlinx.collections.immutable)
     api(libs.androidx.window)
+    implementation(libs.konfetti.compose)
 
     // Declares the Material theme attributes (colorPrimaryContainer, colorSecondaryContainer,
     // colorTertiary, …) that vector drawables in the feature modules reference as ?attr/. AppCompat

@@ -18,26 +18,26 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories
 
 import android.app.Activity
-import android.content.Context
-import com.android.billingclient.api.AcknowledgePurchaseParams
+import androidx.lifecycle.Lifecycle
 import com.android.billingclient.api.BillingClient
-import com.android.billingclient.api.BillingClientStateListener
-import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
-import com.android.billingclient.api.ConsumeParams
-import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
-import com.android.billingclient.api.PurchasesUpdatedListener
-import com.android.billingclient.api.QueryProductDetailsParams
-import com.android.billingclient.api.QueryPurchasesParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingRetryConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.mappers.isRetryable
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.mappers.toFailureResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.BillingCallResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.BillingRetryStrategy
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.remote.BillingRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -47,32 +47,32 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicBoolean
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.time.Duration.Companion.milliseconds
 
 /**
- * Shares one Play Billing client per process and settles outstanding purchases on connection.
+ * Coordinates purchase launches, settlement decisions, purchase-token deduplication, and billing
+ * event publication over [BillingRemoteDataSource].
  *
- * Use [getInstance] to share the client and its purchase listener.
+ * Koin shares one [BillingRemoteDataSource] and repository per graph through the
+ * [BillingRepository] binding.
  */
 class DefaultBillingRepository internal constructor(
-    context: Context,
+    private val remoteDataSource: BillingRemoteDataSource,
     private val dispatchers: DispatcherProvider,
     private val diagnostics: DiagnosticsReporter,
     externalScope: CoroutineScope,
-    billingClientFactory: (Context, PurchasesUpdatedListener) -> BillingClient = ::defaultBillingClient,
-) : PurchasesUpdatedListener, BillingRepository {
+) : BillingRepository {
 
     private val scope = CoroutineScope(
         context = externalScope.coroutineContext + SupervisorJob(parent = externalScope.coroutineContext[Job]),
     )
-
-    private val connectionMutex = Mutex()
+    private val closed = AtomicBoolean(false)
 
     private val _productDetails = MutableSharedFlow<Map<String, ProductDetails>>(replay = 1)
     override val productDetails: Flow<Map<String, ProductDetails>> =
@@ -86,11 +86,13 @@ class DefaultBillingRepository internal constructor(
     override val purchaseResult: Flow<PurchaseResult> = purchaseEvents.map { it.result }
 
     /**
-     * The product whose purchase sheet is open. Play's failure and cancel callbacks carry no
-     * product, so they are attributed to it. The next callback, or a launch that fails, clears it.
+     * The product whose purchase launch is in flight or whose Play sheet is open.
+     *
+     * Play's failure and cancel callbacks carry no product identity, so they are attributed to
+     * this product. Concurrent launches are rejected rather than overwriting it, and the next
+     * callback or a failed launch clears it atomically.
      */
-    @Volatile
-    private var launchedProductId: String? = null
+    private val activeLaunchProductId = AtomicReference<String?>(null)
 
     /**
      * Purchase tokens whose consumption or acknowledgement is in flight or has succeeded.
@@ -109,81 +111,44 @@ class DefaultBillingRepository internal constructor(
      */
     private val launchedProductTypes: MutableMap<String, String> = ConcurrentHashMap()
 
-    private val billingClient: BillingClient = billingClientFactory(context, this)
-
-    companion object {
-        @Volatile
-        private var INSTANCE: DefaultBillingRepository? = null
-
-        /** Returns the singleton backed by the application [context]. */
-        fun getInstance(
-            context: Context,
-            dispatchers: DispatcherProvider,
-            diagnostics: DiagnosticsReporter,
-            externalScope: CoroutineScope,
-        ): DefaultBillingRepository {
-            return INSTANCE ?: synchronized(lock = this) {
-                INSTANCE ?: DefaultBillingRepository(
-                    context = context.applicationContext,
-                    dispatchers = dispatchers,
-                    diagnostics = diagnostics,
-                    externalScope = externalScope,
-                ).also { INSTANCE = it }
-            }
-        }
-
-        private fun clearInstance(closed: DefaultBillingRepository) {
-            synchronized(lock = this) {
-                if (INSTANCE === closed) INSTANCE = null
-            }
-        }
-
-        private fun defaultBillingClient(
-            context: Context,
-            listener: PurchasesUpdatedListener,
-        ): BillingClient = BillingClient.newBuilder(context)
-            .setListener(listener)
-            .enablePendingPurchases(
-                PendingPurchasesParams
-                    .newBuilder()
-                    .enableOneTimeProducts()
-                    .build(),
-            )
-            .enableAutoServiceReconnection()
-            .build()
-    }
-
     init {
-        billingClient.startConnection(
-            object : BillingClientStateListener {
-                override fun onBillingSetupFinished(billingResult: BillingResult) {
-                    when (billingResult.responseCode) {
-                        BillingClient.BillingResponseCode.OK -> scope.launch { processPastPurchases() }
-                        else -> if (billingResult.isRetryable()) {
-                            scope.launch { retryBillingConnection() }
-                        }
-                    }
-                }
-
-                override fun onBillingServiceDisconnected() {
-                    scope.launch { retryBillingConnection() }
-                }
-            },
-        )
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            remoteDataSource.purchaseUpdates.collect { update ->
+                handlePurchaseUpdate(
+                    billingResult = update.billingResult,
+                    purchases = update.purchases,
+                )
+            }
+        }
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            remoteDataSource.connectionEvents.collect { event ->
+                handleConnectionEvent(event = event)
+            }
+        }
+        remoteDataSource.startConnection()
     }
 
-    override fun onPurchasesUpdated(
+    private fun handleConnectionEvent(event: BillingRemoteDataSource.ConnectionEvent) {
+        when (event) {
+            BillingRemoteDataSource.ConnectionEvent.Connected ->
+                scope.launch { processPastPurchases() }
+
+            is BillingRemoteDataSource.ConnectionEvent.Failed ->
+                emitPurchaseResult(result = event.billingResult.toFailureResult())
+        }
+    }
+
+    private fun handlePurchaseUpdate(
         billingResult: BillingResult,
-        purchases: MutableList<Purchase>?,
+        purchases: List<Purchase>?,
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
-            launchedProductId = null
+            activeLaunchProductId.set(null)
             handlePurchases(purchases = purchases)
             return
         }
 
-        val productId: String? = launchedProductId
-        launchedProductId = null
+        val productId: String? = activeLaunchProductId.getAndSet(null)
         val productIds: List<String> = listOfNotNull(productId)
         scope.launch {
             when (billingResult.responseCode) {
@@ -193,14 +158,18 @@ class DefaultBillingRepository internal constructor(
                 BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED,
                 BillingClient.BillingResponseCode.ITEM_NOT_OWNED,
                 -> {
-                    if (!processPastPurchasesAndReportHandled(productId)) {
+                    if (!processPastPurchasesAndReportHandled(expectedProductId = productId)) {
                         emitPurchaseResult(result = billingResult.toFailureResult(), productIds = productIds)
                     }
                 }
 
                 else -> {
                     if (billingResult.isRetryable()) {
-                        retryPurchaseUpdate(billingResult = billingResult, purchases = purchases, productId = productId)
+                        retryPurchaseUpdate(
+                            billingResult = billingResult,
+                            purchases = purchases,
+                            productId = productId,
+                        )
                     } else {
                         emitPurchaseResult(result = billingResult.toFailureResult(), productIds = productIds)
                     }
@@ -217,7 +186,11 @@ class DefaultBillingRepository internal constructor(
      * @param expectedProductId Limits the result to a specific product when supplied.
      * @return Whether a matching purchase was pending or needed settlement.
      */
-    private fun handlePurchases(purchases: List<Purchase>, productType: String? = null, expectedProductId: String? = null): Boolean {
+    private fun handlePurchases(
+        purchases: List<Purchase>,
+        productType: String? = null,
+        expectedProductId: String? = null,
+    ): Boolean {
         var handledAny = false
         var hasUnknownType = false
         purchases.forEach { purchase ->
@@ -226,8 +199,16 @@ class DefaultBillingRepository internal constructor(
                     if (!purchase.isAcknowledged) {
                         handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.products
                         when (productType ?: purchase.launchedProductType()) {
-                            BillingClient.ProductType.SUBS -> acknowledgePurchase(purchase = purchase)
-                            BillingClient.ProductType.INAPP -> consumePurchase(purchase = purchase)
+                            BillingClient.ProductType.SUBS -> settlePurchase(
+                                purchase = purchase,
+                                settle = { remoteDataSource.acknowledgePurchase(purchaseToken = purchase.purchaseToken) },
+                            )
+
+                            BillingClient.ProductType.INAPP -> settlePurchase(
+                                purchase = purchase,
+                                settle = { remoteDataSource.consumePurchase(purchaseToken = purchase.purchaseToken) },
+                            )
+
                             else -> hasUnknownType = true
                         }
                     }
@@ -250,41 +231,17 @@ class DefaultBillingRepository internal constructor(
     private fun Purchase.launchedProductType(): String? =
         products.firstNotNullOfOrNull { productId -> launchedProductTypes[productId] }
 
-    private fun consumePurchase(purchase: Purchase) {
-        val params: ConsumeParams = ConsumeParams.newBuilder()
-            .setPurchaseToken(purchase.purchaseToken)
-            .build()
-        settlePurchase(purchase = purchase) { complete ->
-            billingClient.consumeAsync(params) { billingResult: BillingResult, _ ->
-                complete(BillingCallResult(billingResult = billingResult, data = Unit))
-            }
-        }
-    }
-
-    private fun acknowledgePurchase(purchase: Purchase) {
-        val params: AcknowledgePurchaseParams = AcknowledgePurchaseParams.newBuilder()
-            .setPurchaseToken(purchase.purchaseToken)
-            .build()
-        settlePurchase(purchase = purchase) { complete ->
-            billingClient.acknowledgePurchase(params) { billingResult: BillingResult ->
-                complete(BillingCallResult(billingResult = billingResult, data = Unit))
-            }
-        }
-    }
-
     /** Claims the purchase token before settlement and releases the claim on failure for later recovery. */
     private fun settlePurchase(
         purchase: Purchase,
-        settle: (complete: (BillingCallResult<Unit>) -> Unit) -> Unit,
+        settle: suspend () -> BillingCallResult<Unit>,
     ) {
         val purchaseToken: String = purchase.purchaseToken
         if (!settlingTokens.add(purchaseToken)) return
 
         scope.launch {
             val (billingResult) = try {
-                retryBillingCall(strategy = RetryStrategy.Exponential()) {
-                    awaitBillingCallback(register = settle)
-                }
+                settle()
             } catch (throwable: Throwable) {
                 settlingTokens.remove(purchaseToken)
                 throw throwable
@@ -307,28 +264,31 @@ class DefaultBillingRepository internal constructor(
     }
 
     private suspend fun processPastPurchasesAndReportHandled(expectedProductId: String? = null): Boolean {
-        val handledInApp: Boolean = processPastPurchases(productType = BillingClient.ProductType.INAPP, expectedProductId = expectedProductId)
-        val handledSubs: Boolean = processPastPurchases(productType = BillingClient.ProductType.SUBS, expectedProductId = expectedProductId)
+        val handledInApp: Boolean = processPastPurchases(
+            productType = BillingClient.ProductType.INAPP,
+            expectedProductId = expectedProductId,
+        )
+        val handledSubs: Boolean = processPastPurchases(
+            productType = BillingClient.ProductType.SUBS,
+            expectedProductId = expectedProductId,
+        )
         return handledInApp || handledSubs
     }
 
     private suspend fun processPastPurchases(productType: String, expectedProductId: String?): Boolean {
-        val params: QueryPurchasesParams = QueryPurchasesParams.newBuilder()
-            .setProductType(productType)
-            .build()
-        val (billingResult, purchasesList) =
-            retryBillingCall(strategy = RetryStrategy.Exponential()) {
-                awaitBillingCallback { complete ->
-                    billingClient.queryPurchasesAsync(params) { billingResult, purchasesList ->
-                        complete(BillingCallResult(billingResult = billingResult, data = purchasesList))
-                    }
-                }
-            }
+        val (billingResult, purchasesList) = remoteDataSource.queryPurchases(
+            productType = productType,
+            retryStrategy = BillingRetryStrategy.Exponential(),
+        )
         val responseCode: Int = billingResult.responseCode
         return when {
             responseCode == BillingClient.BillingResponseCode.OK ->
                 purchasesList?.let { purchases ->
-                    handlePurchases(purchases = purchases, productType = productType, expectedProductId = expectedProductId)
+                    handlePurchases(
+                        purchases = purchases,
+                        productType = productType,
+                        expectedProductId = expectedProductId,
+                    )
                 } ?: false
 
             // A device without subscription support has no subscriptions to recover, so this is
@@ -352,37 +312,62 @@ class DefaultBillingRepository internal constructor(
         }
     }
 
-    /** Play Billing answers through its own callbacks, so the query needs no dispatcher switch. */
+    /**
+     * Queries product details for [productIds], resolving one-time products first and querying
+     * subscriptions only for any IDs not returned by the one-time query.
+     */
     override suspend fun queryProductDetails(productIds: List<String>) {
-        if (productIds.isEmpty()) {
+        val normalizedIds: List<String> = productIds.filter(String::isNotBlank).distinct()
+        if (normalizedIds.isEmpty()) {
             _productDetails.emit(value = emptyMap())
             return
         }
 
-        val products: List<QueryProductDetailsParams.Product> = productIds.map { productId ->
-            QueryProductDetailsParams.Product.newBuilder()
-                .setProductId(productId)
-                .setProductType(BillingClient.ProductType.INAPP)
-                .build()
+        val inAppResult: BillingCallResult<List<ProductDetails>> = remoteDataSource.queryProductDetails(
+            productIds = normalizedIds,
+            productType = BillingClient.ProductType.INAPP,
+            retryStrategy = BillingRetryStrategy.Simple(),
+        )
+        if (inAppResult.billingResult.responseCode != BillingClient.BillingResponseCode.OK) {
+            emitPurchaseResult(result = inAppResult.billingResult.toFailureResult())
+            return
         }
-        val params: QueryProductDetailsParams = QueryProductDetailsParams.newBuilder()
-            .setProductList(products)
-            .build()
-        val callResult = retryBillingCall(strategy = RetryStrategy.Simple()) {
-            awaitBillingCallback { complete ->
-                billingClient.queryProductDetailsAsync(params) { billingResult, result ->
-                    complete(BillingCallResult(billingResult = billingResult, data = result))
+
+        val resolvedProducts: MutableMap<String, ProductDetails> =
+            inAppResult.data.orEmpty().associateByTo(linkedMapOf()) { it.productId }
+
+        val unresolvedIds: List<String> = normalizedIds.filterNot(resolvedProducts::containsKey)
+        if (unresolvedIds.isNotEmpty()) {
+            val subsResult: BillingCallResult<List<ProductDetails>> = remoteDataSource.queryProductDetails(
+                productIds = unresolvedIds,
+                productType = BillingClient.ProductType.SUBS,
+                retryStrategy = BillingRetryStrategy.Simple(),
+            )
+            when (subsResult.billingResult.responseCode) {
+                BillingClient.BillingResponseCode.OK -> {
+                    subsResult.data.orEmpty().forEach { details ->
+                        resolvedProducts[details.productId] = details
+                    }
+                }
+
+                BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED -> Unit
+
+                else -> {
+                    if (resolvedProducts.isEmpty()) {
+                        emitPurchaseResult(result = subsResult.billingResult.toFailureResult())
+                        return
+                    }
+                    diagnostics.logBreadcrumb(
+                        message = "Subscription product details query failed",
+                        attributes = mapOf(
+                            "responseCode" to subsResult.billingResult.responseCode.toString(),
+                        ),
+                    )
                 }
             }
         }
 
-        if (callResult.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-            val map: Map<String, ProductDetails> =
-                callResult.data?.productDetailsList?.associateBy { it.productId }.orEmpty()
-            _productDetails.emit(value = map)
-        } else {
-            emitPurchaseResult(result = callResult.billingResult.toFailureResult())
-        }
+        _productDetails.emit(value = resolvedProducts)
     }
 
     override fun launchInAppDonationFlow(
@@ -416,20 +401,21 @@ class DefaultBillingRepository internal constructor(
         details: ProductDetails,
         productType: String,
         offerToken: String?,
-        allowReconnect: Boolean = true,
     ) {
-        if (!activity.isValidForBilling()) {
-            diagnostics.logBreadcrumb(
-                message = "Billing flow skipped: invalid activity",
-                attributes = mapOf(
-                    "productId" to details.productId,
-                    "productType" to productType,
-                    "isFinishing" to activity.isFinishing.toString(),
-                    "isDestroyed" to activity.isDestroyed.toString(),
-                    "isChangingConfigurations" to activity.isChangingConfigurations.toString(),
-                ),
+        if (closed.get() || !scope.isActive) {
+            emitPurchaseResult(
+                result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                productIds = listOf(details.productId),
             )
-            emitPurchaseResult(result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE), productIds = listOf(details.productId))
+            return
+        }
+
+        if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
+            logInvalidActivity(activity = activity, details = details, productType = productType)
+            emitPurchaseResult(
+                result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                productIds = listOf(details.productId),
+            )
             return
         }
 
@@ -438,176 +424,178 @@ class DefaultBillingRepository internal constructor(
                 message = "Billing flow skipped: missing subscription offer token",
                 attributes = mapOf("productId" to details.productId),
             )
-            emitPurchaseResult(result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE), productIds = listOf(details.productId))
-            return
-        }
-
-        if (!billingClient.isReady) {
-            if (!allowReconnect) {
-                emitPurchaseResult(result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE), productIds = listOf(details.productId))
-                return
-            }
-            val activityRef = WeakReference(activity)
-            val handled = AtomicBoolean(false)
-            billingClient.startConnection(
-                object : BillingClientStateListener {
-                    override fun onBillingSetupFinished(billingResult: BillingResult) {
-                        if (!handled.compareAndSet(false, true)) return
-                        if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                            scope.launch(context = dispatchers.main) {
-                                val hostActivity: Activity? = activityRef.get()
-                                if (hostActivity == null) {
-                                    diagnostics.logBreadcrumb(
-                                        message = "Billing flow skipped after reconnect: activity cleared",
-                                        attributes = mapOf("productId" to details.productId),
-                                    )
-                                    emitPurchaseResult(
-                                        result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
-                                        productIds = listOf(details.productId),
-                                    )
-                                    return@launch
-                                }
-                                launchBillingFlow(
-                                    activity = hostActivity,
-                                    details = details,
-                                    productType = productType,
-                                    offerToken = offerToken,
-                                    allowReconnect = false,
-                                )
-                            }
-                        } else {
-                            emitPurchaseResult(result = billingResult.toFailureResult(), productIds = listOf(details.productId))
-                        }
-                    }
-
-                    override fun onBillingServiceDisconnected() {
-                        // Handled by auto reconnection and retryBillingConnection.
-                    }
-                },
+            emitPurchaseResult(
+                result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                productIds = listOf(details.productId),
             )
             return
         }
 
-        launchedProductId = details.productId
-        launchedProductTypes[details.productId] = productType
+        if (!activeLaunchProductId.compareAndSet(null, details.productId)) {
+            val activeProductId: String = activeLaunchProductId.get().orEmpty()
+            diagnostics.logBreadcrumb(
+                message = "Billing flow skipped: launch already in progress",
+                attributes = mapOf(
+                    "productId" to details.productId,
+                    "activeProductId" to activeProductId,
+                ),
+            )
+            if (activeProductId != details.productId) {
+                emitPurchaseResult(
+                    result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                    productIds = listOf(details.productId),
+                )
+            }
+            return
+        }
 
+        val activityRef = WeakReference(activity)
+        scope.launch(context = dispatchers.main) {
+            var handedOffToPlay = false
+            try {
+                if (!remoteDataSource.isReady) {
+                    val connectResult: BillingResult = remoteDataSource.ensureConnected()
+                    if (connectResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                        emitPurchaseResult(
+                            result = connectResult.toFailureResult(),
+                            productIds = listOf(details.productId),
+                        )
+                        return@launch
+                    }
+                }
+
+                val hostActivity: Activity? = activityRef.get()
+                if (hostActivity == null) {
+                    diagnostics.logBreadcrumb(
+                        message = "Billing flow skipped after reconnect: activity cleared",
+                        attributes = mapOf("productId" to details.productId),
+                    )
+                    emitPurchaseResult(
+                        result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                        productIds = listOf(details.productId),
+                    )
+                    return@launch
+                }
+
+                if (!hostActivity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
+                    logInvalidActivity(
+                        activity = hostActivity,
+                        details = details,
+                        productType = productType,
+                    )
+                    emitPurchaseResult(
+                        result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                        productIds = listOf(details.productId),
+                    )
+                    return@launch
+                }
+
+                if (!remoteDataSource.isReady) {
+                    emitPurchaseResult(
+                        result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                        productIds = listOf(details.productId),
+                    )
+                    return@launch
+                }
+
+                launchedProductTypes[details.productId] = productType
+                diagnostics.logBreadcrumb(
+                    message = "Billing flow launch",
+                    attributes = mapOf(
+                        "productId" to details.productId,
+                        "productType" to productType,
+                        "billingReady" to remoteDataSource.isReady.toString(),
+                        "activity" to hostActivity::class.java.simpleName,
+                        "isFinishing" to hostActivity.isFinishing.toString(),
+                        "isDestroyed" to hostActivity.isDestroyed.toString(),
+                        "offerTokenProvided" to (!offerToken.isNullOrBlank()).toString(),
+                        "offerTokenLength" to (offerToken?.length?.toString() ?: "0"),
+                    ),
+                )
+
+                val billingResult: BillingResult = try {
+                    remoteDataSource.launchBillingFlow(
+                        activity = hostActivity,
+                        details = details,
+                        offerToken = offerToken,
+                    )
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (throwable: Throwable) {
+                    diagnostics.recordNonFatal(
+                        throwable = throwable,
+                        attributes = mapOf(
+                            "operation" to "launchBillingFlow",
+                            "product_id" to details.productId,
+                            "product_type" to productType,
+                        ),
+                    )
+                    emitPurchaseResult(
+                        result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE),
+                        productIds = listOf(details.productId),
+                    )
+                    return@launch
+                }
+
+                diagnostics.logBreadcrumb(
+                    message = "Billing flow result",
+                    attributes = mapOf(
+                        "responseCode" to billingResult.responseCode.toString(),
+                        "debugMessage" to billingResult.debugMessage,
+                    ),
+                )
+
+                if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                    handedOffToPlay = true
+                } else {
+                    val result: PurchaseResult = when (billingResult.responseCode) {
+                        BillingClient.BillingResponseCode.USER_CANCELED -> PurchaseResult.UserCancelled
+                        else -> billingResult.toFailureResult()
+                    }
+                    if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
+                        activeLaunchProductId.compareAndSet(details.productId, null)
+                        if (!processPastPurchasesAndReportHandled(expectedProductId = details.productId)) {
+                            emitPurchaseResult(result = result, productIds = listOf(details.productId))
+                        }
+                    } else {
+                        emitPurchaseResult(result = result, productIds = listOf(details.productId))
+                    }
+                }
+            } finally {
+                if (!handedOffToPlay) {
+                    activeLaunchProductId.compareAndSet(details.productId, null)
+                }
+            }
+        }
+    }
+
+    /** Cancels in-flight work and closes the remote billing data source. Called by Koin on close. */
+    internal fun close() {
+        if (!closed.compareAndSet(false, true)) return
+        activeLaunchProductId.set(null)
+        scope.cancel()
+        remoteDataSource.close()
+    }
+
+    private fun logInvalidActivity(
+        activity: Activity,
+        details: ProductDetails,
+        productType: String,
+    ) {
         diagnostics.logBreadcrumb(
-            message = "Billing flow launch",
+            message = "Billing flow skipped: invalid activity",
             attributes = mapOf(
                 "productId" to details.productId,
                 "productType" to productType,
-                "billingReady" to billingClient.isReady.toString(),
-                "activity" to activity::class.java.simpleName,
                 "isFinishing" to activity.isFinishing.toString(),
                 "isDestroyed" to activity.isDestroyed.toString(),
-                "offerTokenProvided" to (!offerToken.isNullOrBlank()).toString(),
-                "offerTokenLength" to (offerToken?.length?.toString() ?: "0"),
+                "isChangingConfigurations" to activity.isChangingConfigurations.toString(),
             ),
         )
-
-        runCatching {
-            val paramsBuilder: BillingFlowParams.ProductDetailsParams.Builder =
-                BillingFlowParams.ProductDetailsParams.newBuilder()
-                    .setProductDetails(details)
-            if (!offerToken.isNullOrBlank()) {
-                paramsBuilder.setOfferToken(offerToken)
-            }
-
-            val params: BillingFlowParams = BillingFlowParams.newBuilder()
-                .setProductDetailsParamsList(listOf(paramsBuilder.build()))
-                .build()
-
-            billingClient.launchBillingFlow(activity, params)
-        }.onSuccess { billingResult ->
-            diagnostics.logBreadcrumb(
-                message = "Billing flow result",
-                attributes = mapOf(
-                    "responseCode" to billingResult.responseCode.toString(),
-                    "debugMessage" to billingResult.debugMessage,
-                ),
-            )
-
-            if (billingResult.responseCode != BillingClient.BillingResponseCode.OK) {
-                launchedProductId = null
-                val result: PurchaseResult = when (billingResult.responseCode) {
-                    BillingClient.BillingResponseCode.USER_CANCELED -> PurchaseResult.UserCancelled
-                    else -> billingResult.toFailureResult()
-                }
-                if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
-                    scope.launch {
-                        if (!processPastPurchasesAndReportHandled(details.productId)) {
-                            emitPurchaseResult(result, listOf(details.productId))
-                        }
-                    }
-                } else {
-                    emitPurchaseResult(result, listOf(details.productId))
-                }
-            }
-        }.onFailure { throwable ->
-            launchedProductId = null
-            diagnostics.recordNonFatal(
-                throwable = throwable,
-                attributes = mapOf(
-                    "operation" to "launchBillingFlow",
-                    "product_id" to details.productId,
-                    "product_type" to productType,
-                ),
-            )
-            emitPurchaseResult(result = PurchaseResult.Failed(reason = PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE), productIds = listOf(details.productId))
-        }
-    }
-
-    override fun close() {
-        scope.cancel()
-        billingClient.endConnection()
-        // A closed client cannot reconnect, so the next getInstance must build a new repository.
-        clearInstance(closed = this)
     }
 
     private fun emitPurchaseResult(result: PurchaseResult, productIds: List<String> = emptyList()) {
-        _purchaseResult.tryEmit(value = PurchaseEvent(result, productIds))
-    }
-
-    private suspend fun retryBillingConnection(maxAttempts: Int = 3) {
-        connectionMutex.withLock {
-            var attempt = 0
-            while (!billingClient.isReady && (attempt < maxAttempts)) {
-                attempt++
-                val billingResult: BillingResult? = awaitBillingCallback { complete ->
-                    billingClient.startConnection(
-                        object : BillingClientStateListener {
-                            override fun onBillingSetupFinished(billingResult: BillingResult) {
-                                complete(billingResult)
-                            }
-
-                            override fun onBillingServiceDisconnected() {
-                                complete(null)
-                            }
-                        },
-                    )
-                }
-                when {
-                    billingResult == null -> Unit
-
-                    billingResult.responseCode == BillingClient.BillingResponseCode.OK -> {
-                        scope.launch { processPastPurchases() }
-                        return
-                    }
-
-                    !billingResult.isRetryable() -> {
-                        diagnostics.logBreadcrumb(
-                            message = "Billing connection failed without retry",
-                            attributes = mapOf("responseCode" to billingResult.responseCode.toString()),
-                        )
-                        emitPurchaseResult(result = billingResult.toFailureResult())
-                        return
-                    }
-                }
-                if (!billingClient.isReady && (attempt < maxAttempts)) {
-                    delay(duration = BillingRetryConstants.RETRY_DELAY_SIMPLE_MS.milliseconds)
-                }
-            }
-        }
+        _purchaseResult.tryEmit(value = PurchaseEvent(result = result, productIds = productIds))
     }
 
     private suspend fun retryPurchaseUpdate(
@@ -617,83 +605,16 @@ class DefaultBillingRepository internal constructor(
     ) {
         delay(duration = BillingRetryConstants.RETRY_DELAY_SIMPLE_MS.milliseconds)
         if (purchases.isNullOrEmpty()) {
-            val handledAny: Boolean = processPastPurchasesAndReportHandled(productId)
+            val handledAny: Boolean = processPastPurchasesAndReportHandled(expectedProductId = productId)
             if (!handledAny) {
-                emitPurchaseResult(result = billingResult.toFailureResult(), productIds = listOfNotNull(productId))
+                emitPurchaseResult(
+                    result = billingResult.toFailureResult(),
+                    productIds = listOfNotNull(productId),
+                )
             }
         } else {
             handlePurchases(purchases = purchases)
         }
-    }
-
-    private data class BillingCallResult<T>(val billingResult: BillingResult, val data: T?)
-
-    private sealed interface RetryStrategy {
-        val maxAttempts: Int
-
-        data class Simple(
-            override val maxAttempts: Int = 3,
-            val delayMillis: Long = BillingRetryConstants.RETRY_DELAY_SIMPLE_MS,
-        ) : RetryStrategy
-
-        data class Exponential(
-            override val maxAttempts: Int = 3,
-            val initialDelayMillis: Long = BillingRetryConstants.RETRY_DELAY_EXPONENTIAL_MS,
-            val factor: Double = 2.0,
-            val maxDelayMillis: Long = BillingRetryConstants.RETRY_MAX_DELAY_MS,
-        ) : RetryStrategy
-    }
-
-    private suspend fun <T> retryBillingCall(
-        strategy: RetryStrategy,
-        block: suspend () -> BillingCallResult<T>,
-    ): BillingCallResult<T> {
-        var attempt = 1
-        var delayMillis: Long = when (strategy) {
-            is RetryStrategy.Simple -> strategy.delayMillis
-            is RetryStrategy.Exponential -> strategy.initialDelayMillis
-        }
-
-        while (true) {
-            val result: BillingCallResult<T> = block()
-            val shouldRetry: Boolean = result.billingResult.isRetryable()
-            if (!shouldRetry || attempt >= strategy.maxAttempts) {
-                return result
-            }
-            when (strategy) {
-                is RetryStrategy.Simple -> delay(duration = strategy.delayMillis.milliseconds)
-                is RetryStrategy.Exponential -> {
-                    delay(duration = delayMillis.milliseconds)
-                    delayMillis = (delayMillis * strategy.factor).toLong()
-                        .coerceAtMost(maximumValue = strategy.maxDelayMillis)
-                }
-            }
-            attempt++
-        }
-    }
-
-    private fun BillingResult.isRetryable(): Boolean = responseCode in RETRYABLE_RESPONSE_CODES
-
-    /** Maps Play's response to a user-facing reason and preserves its debug message for diagnostics. */
-    private fun BillingResult.toFailureResult(): PurchaseResult.Failed {
-        val reason: PurchaseResult.Failed.Reason = when (responseCode) {
-            BillingClient.BillingResponseCode.NETWORK_ERROR,
-            BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
-            BillingClient.BillingResponseCode.SERVICE_DISCONNECTED,
-            -> PurchaseResult.Failed.Reason.NETWORK
-
-            BillingClient.BillingResponseCode.BILLING_UNAVAILABLE,
-            BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED,
-            -> PurchaseResult.Failed.Reason.BILLING_UNAVAILABLE
-
-            BillingClient.BillingResponseCode.ITEM_UNAVAILABLE,
-            BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED,
-            BillingClient.BillingResponseCode.ITEM_NOT_OWNED,
-            -> PurchaseResult.Failed.Reason.ITEM_UNAVAILABLE
-
-            else -> PurchaseResult.Failed.Reason.UNKNOWN
-        }
-        return PurchaseResult.Failed(reason = reason, debugMessage = debugMessage)
     }
 
     /** Returns the default offer token for the product type when one is available. */
@@ -703,15 +624,6 @@ class DefaultBillingRepository internal constructor(
                 subscriptionOfferDetails?.firstOrNull()?.offerToken?.takeIf { it.isNotBlank() }
 
             else ->
-                oneTimePurchaseOfferDetails?.offerToken?.takeIf { it.isNotBlank() }
-                    ?: oneTimePurchaseOfferDetailsList
-                        ?.firstNotNullOfOrNull { offer -> offer.offerToken?.takeIf { it.isNotBlank() } }
+                primaryOneTimePurchaseOffer()?.offerToken?.takeIf { it.isNotBlank() }
         }
 }
-
-private val RETRYABLE_RESPONSE_CODES: Set<Int> = setOf(
-    BillingClient.BillingResponseCode.NETWORK_ERROR,
-    BillingClient.BillingResponseCode.SERVICE_DISCONNECTED,
-    BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
-    BillingClient.BillingResponseCode.ERROR,
-)

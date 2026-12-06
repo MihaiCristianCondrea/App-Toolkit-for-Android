@@ -17,10 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 internal const val ADS_SETTINGS_SCREEN_NAME: String = "AdsSettings"
@@ -40,7 +40,7 @@ private fun adsPreferenceParams(preferenceKey: String): Map<String, AnalyticsVal
 
 internal fun adsLearnMoreEvent(): AnalyticsEvent = AnalyticsEvent(
     name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsPreferenceKeys.LEARN_MORE),
+    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.LEARN_MORE),
 )
 
 internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsEvent = AnalyticsEvent(
@@ -51,5 +51,5 @@ internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsE
 
 internal fun adsPrivacyPreferenceEvent(): Ga4EventData = Ga4EventData(
     name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsPreferenceKeys.PERSONALIZED_ADS),
+    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.PERSONALIZED_ADS),
 )

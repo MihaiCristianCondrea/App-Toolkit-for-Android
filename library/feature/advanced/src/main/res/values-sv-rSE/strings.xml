@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Felrapport</string>
-    <string name="cache_cleared_success">Cache rensades framgångsrikt</string>
-    <string name="cache_management">Cachehantering</string>
-    <string name="clear_cache">Rensa cache</string>
+    <string name="storage_management">Lagring</string>
+    <string name="storage_and_cache">Lagring och cache</string>
     <string name="error_reporting">Felrapportering</string>
     <string name="summary_preference_settings_bug_report">Skicka felrapporter och funktionsförfrågningar till appens GitHub-sida</string>
-    <string name="summary_preference_settings_clear_cache">Rensa tillfälliga applikationsdata.</string>
+    <string name="summary_preference_settings_storage">Hantera appens lagring och cache i Android-inställningarna.</string>
     <string name="advanced">Avancerat</string>
     <string name="developer_options">Utvecklaralternativ</string>
     <string name="summary_preference_settings_developer_options">Testa startsidan, navigeringslayouten och animeringarna</string>

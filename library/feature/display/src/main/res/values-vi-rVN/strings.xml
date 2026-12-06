@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Sẽ không bao giờ tự động bật</string>
     <string name="will_turn_on_automatically_by_system">Sẽ tự động bật theo hệ thống</string>
     <string name="display">Hiển thị</string>
+    <string name="dialog_info_language">Cá nhân hóa trải nghiệm của bạn với ngôn ngữ ưa thích. Mọi thay đổi ngôn ngữ bạn thực hiện sẽ có hiệu lực ngay lập tức, đảm bảo trải nghiệm liền mạch bằng ngôn ngữ bạn đã chọn</string>
+    <string name="dialog_info_startup">Cấu hình màn hình ban đầu được hiển thị cho người dùng khi khởi chạy ứng dụng. Cài đặt này ảnh hưởng đến tương tác đầu tiên của người dùng với ứng dụng và có thể được điều chỉnh cho các phân khúc người dùng cụ thể hoặc mục tiêu sản phẩm.</string>
+    <string name="dialog_language_subtitle">Chọn ngôn ngữ ưa thích của bạn</string>
+    <string name="dialog_startup_subtitle">Chọn trang khởi động ưa thích của bạn</string>
+    <string name="select_language_title">Chọn ngôn ngữ</string>
+    <string name="startup_page">Trang khởi động</string>
 </resources>

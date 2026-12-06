@@ -17,28 +17,36 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation
 
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views.SettingsDetailPlaceholder
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.views.dropdowns.SettingsMenuActions
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 
 /**
  * Registers the settings list for [SettingsScreen], unless the app registered its own.
  *
  * A list page: the detail pages its rows open (display, privacy, advanced, about) sit beside it
  * on wide windows. The drawer's `settings()` entry links to it.
+ *
+ * An app that draws its rows with its own icons and colors, or handles their actions, calls this
+ * itself before the Toolkit's pages are added, with its own [settings] content:
+ *
+ * ```
+ * settingsScreen { SettingsScreen(preferenceStyles = appStyles, onAction = { key -> handle(key) }) }
+ * ```
  */
-fun ShellGraphBuilder.settingsScreen() {
+fun ShellGraphBuilder.settingsScreen(settings: @Composable () -> Unit = { SettingsScreen() }) {
     pageIfAbsent<SettingsScreen>(
         paneRole = PaneRole.List,
         title = { stringResource(id = R.string.settings) },
         actions = { SettingsMenuActions() },
         placeholder = { SettingsDetailPlaceholder() },
     ) {
-        SettingsScreen()
+        settings()
     }
 }

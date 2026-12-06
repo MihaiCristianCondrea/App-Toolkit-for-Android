@@ -17,14 +17,15 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
@@ -38,9 +39,9 @@ import kotlinx.coroutines.Job
 /**
  * Runs consent, review, and update requests raised on activity resume. Guards live in this
  * ViewModel so configuration changes do not repeat completed requests. Review and consent run
- * once per ViewModel session; consent with an unavailable host and an interrupted immediate update
- * remain eligible for a later resume. The repositories are main-safe, and the update flow talks
- * to Play on the main thread.
+ * once per ViewModel session; consent with an unavailable host, an interrupted immediate update,
+ * and an update request whose host became temporarily unavailable remain eligible for a later
+ * resume. The repositories are main-safe, and the update flow talks to Play on the main thread.
  */
 class MainViewModel(
     private val consentRepository: ConsentRepository,
@@ -50,7 +51,7 @@ class MainViewModel(
 ) : LoggedScreenViewModel<MainUiState, MainEvent>(
     initialState = MainUiState,
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.MAIN.name,
+    screenName = MAIN_SCREEN.name,
     viewModelName = "MainViewModel",
 ) {
 
@@ -81,7 +82,7 @@ class MainViewModel(
     private fun applyInitialConsent() {
         initialConsentJob = initialConsentJob.restart {
             launchReport(
-                action = Actions.APPLY_INITIAL_CONSENT,
+                action = MainOperationNames.APPLY_INITIAL_CONSENT,
                 onError = { error ->
                     breadcrumb(
                         message = "consent_initialization_failed",
@@ -111,7 +112,7 @@ class MainViewModel(
         val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
         consentJob = consentJob.restart {
             launchReport(
-                action = Actions.REQUEST_CONSENT,
+                action = MainOperationNames.REQUEST_CONSENT,
                 extra = hostAttributes,
                 onError = { error ->
                     breadcrumb(
@@ -121,7 +122,7 @@ class MainViewModel(
                             ExtraKeys.ERROR to error::class.java.simpleName,
                         ),
                     )
-                    showMessage(error.toErrorMessage(fallback = ConsentFailedText))
+                    showMessage(error.toErrorMessage(fallback = UiText.StringResource(R.string.error_failed_to_load_consent_info)))
                 },
             ) {
                 breadcrumb(
@@ -156,7 +157,7 @@ class MainViewModel(
 
         val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
         reviewJob = reviewJob.restart {
-            launchReport(action = Actions.REQUEST_REVIEW, extra = hostAttributes) {
+            launchReport(action = MainOperationNames.REQUEST_REVIEW, extra = hostAttributes) {
                 val outcome = requestInAppReviewUseCase(host = host)
                 breadcrumb(
                     message = "review_outcome",
@@ -168,7 +169,8 @@ class MainViewModel(
 
     /**
      * Checks for an update on each resume until Play gives a settled answer. A started immediate
-     * update stays unsettled, so the next resume can resume it as Play expects.
+     * update or a temporarily unavailable host stays unsettled, so the next normal activity resume
+     * can check or resume it as Play expects.
      */
     private fun requestInAppUpdate(host: InAppUpdateHost) {
         if (isUpdateSettledForSession) {
@@ -181,19 +183,21 @@ class MainViewModel(
 
         updateJob = updateJob.restart {
             inAppUpdateRepository.requestUpdate(host = host).collectReport(
-                action = Actions.REQUEST_UPDATE,
+                action = MainOperationNames.REQUEST_UPDATE,
                 onError = { isUpdateSettledForSession = true },
             ) { result ->
-                isUpdateSettledForSession = result !is InAppUpdateResult.Started
+                isUpdateSettledForSession = when (result) {
+                    InAppUpdateResult.Started,
+                    InAppUpdateResult.HostUnavailable,
+                    -> false
+
+                    InAppUpdateResult.Failed,
+                    InAppUpdateResult.NotAvailable,
+                    InAppUpdateResult.NotAllowed,
+                    -> true
+                }
             }
         }
-    }
-
-    private object Actions {
-        const val APPLY_INITIAL_CONSENT: String = "applyInitialConsent"
-        const val REQUEST_CONSENT: String = "requestConsent"
-        const val REQUEST_REVIEW: String = "requestReview"
-        const val REQUEST_UPDATE: String = "requestInAppUpdate"
     }
 
     private object ExtraKeys {
@@ -202,9 +206,5 @@ class MainViewModel(
         const val STAGE: String = "stage"
         const val ERROR: String = "error"
         const val REASON: String = "reason"
-    }
-
-    private companion object {
-        val ConsentFailedText = UiText.StringResource(R.string.error_failed_to_load_consent_info)
     }
 }

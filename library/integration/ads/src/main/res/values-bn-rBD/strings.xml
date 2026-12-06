@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">আপনার আগ্রহের ভিত্তিতে আমরা কীভাবে আপনার জন্য বিজ্ঞাপন ব্যক্তিগতকৃত করি তা পছন্দ করুন</string>
     <string name="error_ads_settings_storage">স্টোরেজ ত্রুটি।</string>
     <string name="error_ads_consent_failed">সম্মতির তথ্য লোড করতে ব্যর্থ হয়েছে</string>
+    <string name="sponsored_ad_label_plain">স্পনসর্ড বিজ্ঞাপন</string>
 </resources>

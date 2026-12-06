@@ -17,20 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common
 
-import android.app.Activity
-import android.app.Application
-import android.os.Bundle
-import androidx.lifecycle.LifecycleObserver
+import androidx.compose.ui.ComposeUiFlags
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.multidex.MultiDexApplication
-import com.google.firebase.Firebase
-import com.google.firebase.appcheck.appCheck
-import com.google.firebase.appcheck.playintegrity.PlayIntegrityAppCheckProviderFactory
-import com.google.firebase.initialize
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BillingCore
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.crash.ConsentSdkCrashGuard
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
@@ -39,22 +32,20 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
-import org.koin.android.ext.android.inject
+import org.koin.android.ext.android.getKoin
 
 /**
  * Base application class providing common initialization for the toolkit.
  *
- * It installs Firebase App Check, registers activity lifecycle callbacks and
- * launches asynchronous initialization work inside an application wide
- * coroutine scope. Subclasses can override [onInitializeApp] to perform
+ * It runs the host graph's synchronous startup and launches asynchronous initialization work
+ * inside an application-wide coroutine scope. Subclasses can override [onInitializeApp] to perform
  * additional setup before the app is marked as ready via [isAppLoaded].
  */
-open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLifecycleCallbacks,
-    LifecycleObserver {
+open class AppToolkitApplication : MultiDexApplication() {
 
-    protected val billingRepository: BillingCore by inject()
-    private val diagnostics: DiagnosticsReporter by inject()
-    protected open val dispatchers: DispatcherProvider = StandardDispatchers()
+    private val applicationStartup: ApplicationStartup? by lazy { getKoin().getOrNull() }
+    protected open val dispatchers: DispatcherProvider
+        get() = getKoin().getOrNull<DispatcherProvider>() ?: StandardDispatchers()
 
     /**
      * Defers reading the open [dispatchers] property until subclass initialization has
@@ -65,14 +56,12 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
     }
 
     /**
-     * Whether [ConsentSdkCrashGuard] is installed for this app.
+     * Whether [ComposeUiFlags.isMediaQueryIntegrationEnabled] is turned on at application startup
+     * so root Compose views provide `LocalUiMediaScope` for `mediaQuery` and `derivedMediaQuery`.
      *
-     * Override with `false` to opt out. The guard swallows exactly one failure, a telemetry ping
-     * inside the UMP SDK whose empty error body makes `Scanner.next()` throw on the SDK's own
-     * executor, and swallowing it has no functional effect on the consent flow. Every other
-     * throwable is delegated to the handler that was installed before it.
+     * Override with `false` to opt out before Compose initializes.
      */
-    protected open val installsConsentSdkCrashGuard: Boolean = true
+    protected open val enablesMediaQueryIntegration: Boolean = true
 
     companion object {
         /**
@@ -86,35 +75,23 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
     }
 
     /**
-     * Initializes Firebase and kicks off asynchronous app initialization.
+     * Initializes the selected integrations and starts asynchronous app initialization.
      *
      * Subclasses should avoid heavy work here and instead override
      * [onInitializeApp] which runs on a background coroutine.
      *
-     * Start Koin before calling `super.onCreate()`. This class reads [billingRepository] and its
-     * diagnostics reporter from Koin, and the startup coroutine launched here uses them at once.
+     * Start Koin before calling `super.onCreate()`. The optional [ApplicationStartup] binding
+     * runs on the main thread before [onInitializeApp] is launched.
      */
+    @OptIn(ExperimentalComposeUiApi::class)
     override fun onCreate() {
+        if (enablesMediaQueryIntegration) {
+            ComposeUiFlags.isMediaQueryIntegrationEnabled = true
+        }
         super.onCreate()
-        Firebase.initialize(context = this)
-        installConsentSdkCrashGuard()
-        Firebase.appCheck.installAppCheckProviderFactory(
-            PlayIntegrityAppCheckProviderFactory.getInstance(),
-        )
-        registerActivityLifecycleCallbacks(this)
+        applicationStartup?.initialize(application = this)
         applicationScope.launch {
             initializeApp()
-        }
-    }
-
-    /**
-     * Installs the guard after Firebase initialization so unrecognized failures still reach
-     * Crashlytics through its existing uncaught-exception handler.
-     */
-    private fun installConsentSdkCrashGuard() {
-        if (!installsConsentSdkCrashGuard) return
-        ConsentSdkCrashGuard.install { throwable, attributes ->
-            diagnostics.recordNonFatal(throwable = throwable, attributes = attributes)
         }
     }
 
@@ -131,7 +108,7 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
         } catch (cancellation: CancellationException) {
             throw cancellation
         } catch (throwable: Throwable) {
-            diagnostics.recordNonFatal(
+            getKoin().getOrNull<DiagnosticsReporter>()?.recordNonFatal(
                 throwable = throwable,
                 attributes = mapOf("phase" to "onInitializeApp"),
             )
@@ -151,17 +128,9 @@ open class AppToolkitApplication : MultiDexApplication(), Application.ActivityLi
         isAppLoaded = true
     }
 
-    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-    override fun onActivityStarted(activity: Activity) {}
-    override fun onActivityResumed(activity: Activity) {}
-    override fun onActivityPaused(activity: Activity) {}
-    override fun onActivityStopped(activity: Activity) {}
-    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-    override fun onActivityDestroyed(activity: Activity) {}
-
     override fun onTerminate() {
         super.onTerminate()
-        billingRepository.close()
         applicationScope.cancel()
+        applicationStartup?.onTerminate()
     }
 }

@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">অ্যাপ ইনস্টল করা নেই</string>
     <string name="welcome">স্বাগতম</string>
+    <string name="share_chooser_title">শেয়ার করুন</string>
 </resources>

@@ -17,12 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.isRetryable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetryable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.analytics.DEVELOPER_OPTIONS_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.analytics.developerOptionKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.analytics.developerOptionSavedEvent
@@ -33,7 +32,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.states.DeveloperOptionsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
 import kotlinx.coroutines.Job
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * Observes and updates the host shell's developer overrides.
@@ -85,16 +83,7 @@ class DeveloperOptionsViewModel(
         observeJob = observeJob.restart {
             preferences.settings.collectReport(
                 action = DeveloperOptionsOperationNames.OBSERVE_SETTINGS,
-                onError = { error ->
-                    val message = error.toErrorMessage()
-                    showMessage(
-                        message = if (error.isRetryable) {
-                            message.copy(actionLabel = UiText.StringResource(resourceId = CoreUiR.string.try_again))
-                        } else {
-                            message
-                        },
-                    )
-                },
+                onError = { error -> showMessage(message = error.toErrorMessage(retryable = error.isRetryable)) },
             ) { settings -> setState { copy(settings = settings) } }
         }
     }

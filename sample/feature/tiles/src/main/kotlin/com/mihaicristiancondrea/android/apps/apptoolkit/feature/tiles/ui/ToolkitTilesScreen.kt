@@ -17,75 +17,43 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolDesignTheme
-
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.FlashDimmerToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.LevelToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme
 import android.widget.Toast
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.LiveToolsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.QuickToolsWidgets
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.imageVector
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.CompassToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.LevelToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.FlashDimmerToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.contracts.LevelToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.contracts.FlashDimmerToolEvent
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitQuickTool
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTilesListItem
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.search
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.utils.requestQuickSettingsTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdCard
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.EmptyFilterCard
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.HiddenAdPreloaders
-import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.utils.constants.AdsConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolkitTilesCatalog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.LocalNativeAdViewFactory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalNativeAdViewFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.collections.immutable.persistentSetOf
-import kotlinx.collections.immutable.toImmutableList
 import org.koin.compose.viewmodel.koinViewModel
-
-private val TilesScreen = AppScreenTracking.Screens.TOOLKIT_TILES
 
 /**
  * The Toolkit Tiles catalog. Owns [ToolkitTilesViewModel], tracking, the Quick Settings add-tile
@@ -141,7 +109,7 @@ fun ToolkitTilesScreen(footer: @Composable () -> Unit = {}) {
 
     MessageToastHost(messages = messages, onShown = viewModel::messageShown, errorDuration = Toast.LENGTH_SHORT)
 
-    ScreenHost(screen = TilesScreen, status = state.categories) {
+    ScreenHost(screen = AppScreenTracking.Screens.TOOLKIT_TILES, status = state.categories) {
         CompositionLocalProvider(
             LocalNativeAdViewFactory provides remember { QuickToolsNativeAdViewFactory() }
         ) {
@@ -191,7 +159,6 @@ internal fun ToolkitTilesScreenContent(
         ) { ready ->
             ToolkitTilesCatalog(
                 categories = ready.value,
-                state = state,
                 contentPadding = contentPadding,
                 onEvent = onEvent,
                 searchQuery = searchQuery,
@@ -199,122 +166,5 @@ internal fun ToolkitTilesScreenContent(
                 footer = footer,
             )
         }
-    }
-}
-
-private val QuickToolsExcludedCategoryIds = setOf("chance", "measure", "toys")
-
-@Composable
-private fun ToolkitTilesCatalog(
-    categories: ImmutableList<ToolkitTileCategory>, state: ToolkitTilesUiState,
-    contentPadding: PaddingValues, onEvent: (ToolkitTilesEvent) -> Unit, searchQuery: String,
-    live: () -> LiveToolsUiState, onFlashLevel: (Int) -> Unit,
-    footer: @Composable () -> Unit,
-) {
-    val showAds = rememberAdsEnabled()
-    var selectedId by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
-    val resources = LocalResources.current
-    // Chance and Measure have tabs of their own; Quick Tools shows the rest, Colors last.
-    val filtered = remember(categories, searchQuery, resources) {
-        categories.filter { it.id !in QuickToolsExcludedCategoryIds }
-            .toImmutableList().search(searchQuery, resources::getString)
-    }
-    // On torchless devices Light & signals is absent, so keep the ad after Sensors.
-    val adAfterCategoryId = remember(filtered) {
-        filtered.lastOrNull { it.id == "sensors" || it.id == "system" }?.id
-    }
-    val ad = remember { ToolkitTilesListItem.Ad("ad_trailing", AdsConstants.QUICK_TOOLS_NATIVE_AD_UNIT_ID) }
-    fun open(tile: ToolkitTile) {
-        selectedId = tile.id
-    }
-    Box(Modifier.fillMaxSize()) {
-        ToolWorkspace(contentPadding, footer = { if (searchQuery.isBlank()) footer() }) {
-            if (filtered.isEmpty()) EmptyFilterCard()
-            filtered.forEach { category ->
-                Box {
-                    ToolSection(stringResource(category.titleResId), when (category.id) {
-                        "sensors" -> ToolSymbols.Rounded.Sensors
-                        "system" -> ToolSymbols.Rounded.FlashlightOn
-                        "sound" -> ToolSymbols.Rounded.Speaker
-                        "wellbeing" -> ToolSymbols.Rounded.SelfImprovement
-                        "colors" -> ToolSymbols.Rounded.Palette
-                        else -> category.icon.imageVector()
-                    }) {
-                        QuickToolsWidgets(category.tiles, live, ::open, onFlashLevel)
-                    }
-                }
-                if (category.id == adAfterCategoryId && showAds && searchQuery.isBlank() && ad.id in state.loadedAdIds) {
-                    QuickToolsNativeAdCard(adUnitId = ad.adUnitId,
-                        initiallyLoaded = true,
-                        onStatusChanged = { onEvent(ToolkitTilesEvent.AdStatusChanged(ad.id, it)) })
-                }
-            }
-        }
-        if (adAfterCategoryId != null && showAds && searchQuery.isBlank() && ad.id !in state.loadedAdIds) {
-            HiddenAdPreloaders(adItems = persistentListOf(ad), onEvent = onEvent)
-        }
-    }
-    val tile = remember(categories, selectedId) {
-        if (selectedId == null) null else categories.flatMap { it.tiles }.firstOrNull { it.id == selectedId }
-    }
-    if (tile?.quickTool == ToolkitQuickTool.MaterialColors) {
-        MaterialColorsToolDialog(onClose = { selectedId = null })
-    } else if (tile != null) {
-        ToolkitToolBottomSheet(tile, onClose = { selectedId = null },
-            onAddTile = { onEvent(ToolkitTilesEvent.AddTileClicked(tile.requestKey)) },
-            onSetupTile = { onEvent(ToolkitTilesEvent.TileSetupClicked(tile.id)) })
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ToolkitTilesScreenContentPreview() {
-    MaterialTheme {
-        Surface {
-            ToolkitTilesScreenContent(
-                state = ToolkitTilesUiState(
-                    categories = Loadable.Ready(
-                        persistentListOf(
-                            ToolkitTileCategory(
-                                id = "sensors",
-                                titleResId = android.R.string.unknownName,
-                                icon = ToolkitTileIcon.Compass,
-                                tiles = persistentListOf(
-                                    ToolkitTile(
-                                        id = "level",
-                                        titleResId = android.R.string.unknownName,
-                                        summaryResId = android.R.string.unknownName,
-                                        icon = ToolkitTileIcon.Level,
-                                        status = ToolkitTileStatus.Available,
-                                    ),
-                                    ToolkitTile(
-                                        id = "compass",
-                                        titleResId = android.R.string.unknownName,
-                                        summaryResId = android.R.string.unknownName,
-                                        icon = ToolkitTileIcon.Compass,
-                                        status = ToolkitTileStatus.NotAdded,
-                                    ),
-                                ),
-                            ),
-                        ),
-                    ),
-                    expandedCategoryIds = persistentSetOf("sensors"),
-                ),
-                contentPadding = PaddingValues(),
-                onEvent = {},
-            )
-        }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ToolkitTilesScreenContentLoadingPreview() {
-    MaterialTheme {
-        ToolkitTilesScreenContent(
-            state = ToolkitTilesUiState(categories = Loadable.Loading),
-            contentPadding = PaddingValues(),
-            onEvent = {},
-        )
     }
 }

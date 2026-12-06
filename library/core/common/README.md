@@ -3,54 +3,51 @@
 ## Purpose
 
 Holds low-level contracts, domain result types, host configuration, dispatchers, constants, and
-Android utility abstractions shared across the toolkit.
+Android platform services shared across the toolkit.
 
 ## Owns
 
-- `AdsSettingsRepository` and `OnboardingRepository`, SDK-neutral contracts consumed across modules.
-- `BuildInfoRepository` and its `DefaultBuildInfoRepository`, backed by the host build configuration.
-- `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
-  `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
-  Every lookup is main-safe; the repository owns the IO switch and keeps cancellation intact.
+- `data.models.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
+  it once from `AppToolkitHostBuildConfig` and leaves out secrets such as the GitHub token.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
-  manifest contract and its cached, main-safe platform implementation.
-- Analytics and billing value models, and the application-facing theme preference model.
-- `ClipboardRepository` and its system-backed `DefaultClipboardRepository`, so a ViewModel copies
-  text without holding a `Context`. It also says whether the system confirms copies itself.
+  manifest contract and its cached, main-safe platform implementation. The manifest key and ID
+  format are in `data/constants/AdMobAppIdConstants`, and `sanitizeAdMobAppId` in
+  `data/transformers` trims and checks a raw value.
+- `ApiHost` and `GithubConstants` in `data/constants`, and the URL builders in `data/transformers`:
+  `appsUrl`, `appDetailsUrl` and `appChangelogUrl` for the metadata API, and `githubChangelogUrl`.
+- Billing value models and the application-facing theme preference model.
 - The failures the data layer throws: `NetworkException` and `StorageException`, each with a
   `reason`. Translating into them belongs to `:library:core:network` and `:library:core:datastore`,
   and the text a screen shows for them to `:library:core:ui`.
-- The vendor-neutral telemetry contracts in `core.common.telemetry`, split by responsibility:
-  `AnalyticsReporter` (GA4 events, screen views, user properties), `DiagnosticsReporter`
-  (breadcrumbs and non-fatal reports) and `TelemetryCollection` (the consent-driven collection
-  switches). `TelemetryRepository` is all three, for the UI layer; `telemetryModule` binds the
-  three to the app's one `TelemetryRepository`. The analytics models are in `telemetry.models`,
-  with `TrackedScreen`, the stable name and class of a screen that `ScreenHost` reports.
-- `AnalyticsObserver`, the app's on-device listener to its own analytics, and
-  `ObservedTelemetryRepository`, which hands every event and screen view to the observers after the
-  app's `TelemetryRepository` reports it. An app learns from it what the person does, such as which
-  tools they open and finish, to order its own suggestions. Observers see events whatever the
-  analytics consent, so what they receive must never leave the device.
-- `BillingCore`, dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
+- Dispatcher, build-info, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
+- `corePlatformModule(hostBuildConfig)` binds `StandardDispatchers`, the AdMob application ID
+  data source, `BuildInfo`, and the Android Apps metadata API host.
+- Shared `Activity` availability extensions in `data/extensions` (`ActivityAvailabilityExtensions.kt`):
+  `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` for checking whether a host
+  activity can safely start or resume SDK work and UI flows across integration and feature modules.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
-- The Play Integrity license-check manifest permission required by the shared App Check setup.
+- `ApplicationStartup`, the synchronous integration startup contract called by `AppToolkitApplication`.
 - The `App Name` placeholders for `app_name` and `app_full_name`, plus the default copyright
   resource used by toolkit UI. A host replaces the name resources with its application identity.
 
 ## Does not own
 
+- Device information, installed packages, clipboard and installed app launching, owned by
+  [`:library:core:system`](../system/README.md).
+
 - DataStore implementations, owned by [`:library:core:datastore`](../datastore/README.md).
 - HTTP clients and network error mapping, owned by [`:library:core:network`](../network/README.md).
 - Compose state and components, owned by [`:library:core:ui`](../ui/README.md).
+- Telemetry contracts, owned by [`:library:core:telemetry`](../telemetry/README.md).
 - Firebase and Billing SDK implementations, owned by their integration modules.
 
 ## Depends on
 
-No internal Gradle modules. This is the bottom shared runtime dependency for most toolkit modules.
+[`:library:core:telemetry`](../telemetry/README.md) for startup diagnostics.
 
 ## Used by
 
@@ -63,8 +60,7 @@ No internal Gradle modules. This is the bottom shared runtime dependency for mos
 - `:library:integration:ads`, `:library:integration:billing`, `:library:integration:consent`,
   `:library:integration:firebase`, `:library:integration:review`, and `:library:integration:update`.
 
-`:library:navigation` also depends on this module for shared sizing constants. The implicit
-`:library:core` parent has no dependencies.
+The implicit `:library:core` parent has no dependencies.
 
 ## Flow chart
 
@@ -76,22 +72,14 @@ flowchart TD
     Helpers --> Contracts
     Dispatchers[DispatcherProvider] --> Consumers[Core, feature, integration, and navigation modules]
     Contracts --> Consumers
-    Models[Theme / analytics / billing values] --> Consumers
+    Models[Theme and billing values] --> Consumers
     Consumers --> Implementations[Datastore, Firebase, Billing, UI implementations]
     Implementations -. implement .-> Contracts
 ```
 
 ## Architectural decisions
 
-- **Analytics belong to the UI layer; diagnostics belong everywhere.** Code under `data/` and
-  `domain/` takes `DiagnosticsReporter`, and `TelemetryCollection` where it applies consent, never
-  `AnalyticsReporter` or `TelemetryRepository`. A repository returns its outcome, and the screen or
-  ViewModel that asked reports the product event. Breadcrumbs and non-fatal reports stay in
-  repositories, because a background failure that never reaches a screen still has to be seen.
-  `checkModuleBoundaries` enforces this, with `:library:integration:firebase` as the one module
-  allowed to name analytics from its data layer, because it implements them.
-
-- `common` is the lowest shared production boundary, so it defines narrow SDK-neutral contracts
+- `common` defines narrow SDK-neutral contracts
   while concrete Firebase, Billing, persistence, and UI implementations live above it.
 - Android helpers remain behind small interfaces when tests or host substitution need a boundary;
   pure constants and extensions stay concrete.
@@ -100,31 +88,27 @@ flowchart TD
 - The manifest AdMob ID is the only ads identity source; a library fallback would silently bind a
   host to the wrong publisher account.
 
-## Package version metadata
-
-AppVersionMetadata and PackageManager.getVersionMetadata expose nullable version names and long
-version codes without a UI model. Issue Reporter and the sample installed-app source share this
-lookup. Unavailable, hidden, or unreadable packages return null. `getVersionMetadata` is a
-blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io` around it.
-
 ## Public contracts
 
-- `TelemetryRepository`, `AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`,
-  `AnalyticsObserver`, `ObservedTelemetryRepository`, `telemetryModule`, `BillingCore`, `DispatcherProvider`, and provider/helper interfaces.
-- `AppToolkitHostBuildConfig`, DI qualifiers, common result/value models, and stable constants.
+- `corePlatformModule`, `ApplicationStartup`, `DispatcherProvider`,
+  and provider interfaces.
+- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, DI qualifiers, common
+  result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
+- `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` in
+  `core.common.data.extensions`.
 
 ## Implementations
 
 - Public: `StandardDispatchers`, the production `DispatcherProvider`, and `AppToolkitApplication`,
   the base class a host application extends.
-- Internal or small: Android adapters, extensions, and crash guards.
+- Internal or small: Android adapters and extensions.
 
 ## Current risks
 
 The module has a broad surface spanning domain values, Android helpers, DI metadata, ads, billing,
-and Firebase contracts. That breadth makes it easy for unrelated concerns to accumulate in the
+and platform services. That breadth makes it easy for unrelated concerns to accumulate in the
 lowest-level dependency.
 
 ## Migration notes
@@ -147,25 +131,29 @@ publisher account. The current contract deliberately prevents that regression:
 - Hosts should let the `:library:integration:ads` `AppOpenAdController` initialize Mobile Ads; separate initialization with another ID
   can recreate the mismatch.
 
-UMP 4.0.0 can also throw `NoSuchElementException` from `Scanner.next()` on its executor when a
-metrics error response has an empty body. `ConsentSdkCrashGuard` is installed by `AppToolkitApplication`
-immediately after Firebase initialization so it wraps the Crashlytics handler. It suppresses only a
-non-main-thread `NoSuchElementException` whose stack contains both `java.util.Scanner` and
-`com.google.android.gms.internal.consent_sdk`; every other throwable is delegated unchanged. The
-suppressed telemetry failure is recorded through `DiagnosticsReporter.recordNonFatal`.
+The consent integration owns its SDK crash guard. See the [consent integration](../../integration/consent/README.md) for its installation and opt-out policy.
 
-Hosts may opt out by overriding `installsConsentSdkCrashGuard` with `false`. Do not broaden the
-guard predicate, and do not remove the guard until the affected UMP artifact behavior is verified as
-fixed. `AdMobAppIdDataSourceTest` and `ConsentSdkCrashGuardTest` protect these contracts.
+### Ads helpers moved to `:library:integration:ads`
+
+`utils.ads.AdsSdkState`, `utils.constants.ads.DebugAdsConstants`, the `bannerAdUnitId` and
+`nativeAdUnitId` selectors, and `AdsQualifiers` moved to `:library:integration:ads`. This module no
+longer declares the Mobile Ads SDK; a module that compiles against SDK types depends on
+`:library:integration:ads` or declares the SDK itself. The AdMob application ID contracts stay
+here; `AdsSettingsRepository` moved to `:library:integration:ads` with its implementation.
 
 ## Data API migration
 
-`BuildInfoProvider` is replaced by `data.repositories.BuildInfoRepository`; its properties still
-represent the host's fixed build values, with no platform I/O. The Toolkit graph supplies the default.
+`BuildInfoProvider` is replaced by the `config.BuildInfo` value; its properties still represent the
+host's fixed build values, with no platform I/O. The Toolkit graph supplies the default.
 
 `AdMobAppIdProvider` and its manifest implementation are replaced by `data.local.AdMobAppIdDataSource`
 and `ManifestAdMobAppIdDataSource`. Reading the ID is now suspending so the source can own the IO
 switch. Hosts providing a replacement update their binding directly.
 
-`AppInfoHelper` is removed. Use `InstalledAppsRepository` for data queries and core UI's
-`AppLauncher` when launching with the Toolkit's failure feedback.
+`AppInfoHelper` and `core.ui.utils.AppLauncher` are removed. Use `InstalledAppsRepository` for
+data queries and `Context.openInstalledApp` to launch another app and handle `AppLaunchResult`.
+These APIs now live in [`:library:core:system`](../system/README.md).
+
+`AppToolkitApplication` sets `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in `onCreate()`
+so root Compose views provide `LocalUiMediaScope`. Hosts may opt out by overriding
+`enablesMediaQueryIntegration` with `false`.

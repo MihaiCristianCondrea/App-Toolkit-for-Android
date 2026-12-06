@@ -23,7 +23,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -35,8 +34,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.MenuOpen
-import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.automirrored.rounded.MenuOpen
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -54,17 +53,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
 
 /**
@@ -87,15 +88,17 @@ internal fun ShellRail(
     selectedEntry: NavKey? = null,
 ) {
     val feedback = rememberNavigationFeedback(haptic = true)
+    val collapsedWidth = 96.dp
+    val expandedWidth = 280.dp
     val width by animateDpAsState(
-        if (expanded) ExpandedRailWidth else CollapsedRailWidth,
+        if (expanded) expandedWidth else collapsedWidth,
         label = "RailWidth"
     )
     // How far the rail is between collapsed (0) and expanded (1), following its animated width.
     // Alignment and padding move with it; switching them at once made the menu button jump to
     // the middle of the still-wide rail and then slide back as the width caught up.
     val openness =
-        ((width - CollapsedRailWidth) / (ExpandedRailWidth - CollapsedRailWidth)).coerceIn(0f, 1f)
+        ((width - collapsedWidth) / (expandedWidth - collapsedWidth)).coerceIn(0f, 1f)
     val alignment = BiasAlignment.Horizontal(-openness)
     val (top, footer) = remember(graph.drawer) { graph.drawer.splitAtSpacer() }
     // The rail's own width comes after the start inset, so a display cutout or a three-button
@@ -115,15 +118,16 @@ internal fun ShellRail(
                 modifier = Modifier
                     .align(Alignment.Start)
                     .height(64.dp)
-                    .padding(start = (CollapsedRailWidth - MenuButtonSize) / 2),
+                    .padding(start = (collapsedWidth - MaterialTheme.size.extraExtraLarge) / 2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AnimatedIconButtonDirection(
-                    icon = ToolkitIcon.Vector(if (expanded) Icons.AutoMirrored.Outlined.MenuOpen else Icons.Outlined.Menu),
+                    icon = IconSource.Vector(if (expanded) Icons.AutoMirrored.Rounded.MenuOpen else Icons.Rounded.Menu),
                     contentDescription = stringResource(
                         if (expanded) R.string.shell_collapse_navigation else R.string.shell_expand_navigation,
                     ),
                     onClick = onMenuClick,
+                    style = GeneralButtonStyle.Text,
                     feedback = ButtonFeedback(hapticFeedbackType = null),
                 )
                 AnimatedVisibility(visible = expanded, enter = fadeIn(), exit = fadeOut()) {
@@ -132,14 +136,17 @@ internal fun ShellRail(
                         style = MaterialTheme.typography.titleLarge,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = 8.dp, end = 16.dp),
+                        modifier = Modifier.padding(
+                            start = MaterialTheme.spacing.small,
+                            end = MaterialTheme.spacing.large,
+                        ),
                     )
                 }
             }
-            val itemModifier = Modifier.padding(horizontal = 12.dp * openness)
+            val itemModifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium * openness)
             PinnedFooterColumn(
                 horizontalAlignment = alignment,
-                spacing = 4.dp * (1f - openness),
+                spacing = MaterialTheme.spacing.extraSmall * (1f - openness),
                 top = {
                     graph.tabs.forEachIndexed { index, tab ->
                         val selected = index == selectedIndex
@@ -182,7 +189,7 @@ internal fun ShellRail(
                             entry.opens(selectedEntry)
                         )
                     }
-                    Spacer(Modifier.size(8.dp))
+                    SmallVerticalSpacer()
                 },
             )
         }
@@ -198,8 +205,8 @@ private fun RailLabel(label: Int) {
 private fun RailDivider(expanded: Boolean) {
     HorizontalDivider(
         Modifier.padding(
-            horizontal = if (expanded) 28.dp else 24.dp,
-            vertical = 8.dp
+            horizontal = if (expanded) MaterialTheme.spacing.extraLarge else MaterialTheme.spacing.extraLargeCompact,
+            vertical = MaterialTheme.spacing.small,
         )
     )
 }
@@ -225,12 +232,12 @@ private fun RailEntry(
         },
         icon = {
             val railIcon: @Composable () -> Unit = {
-                AnimatedToolkitIcon(
+                AnimatedIcon(
                     icon = icon,
                     clickCount = clicks,
                     contentDescription = null,
                     modifier = Modifier
-                        .size(SizeConstants.TwentyFourSize)
+                        .size(size = MaterialTheme.size.medium)
                         .bounceClick(),
                 )
             }
@@ -242,7 +249,3 @@ private fun RailEntry(
         modifier = modifier,
     )
 }
-
-internal val CollapsedRailWidth: Dp = 96.dp
-private val MenuButtonSize: Dp = 48.dp
-internal val ExpandedRailWidth: Dp = 280.dp

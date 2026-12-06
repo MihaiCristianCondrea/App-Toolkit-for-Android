@@ -17,10 +17,17 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local
 
+import androidx.datastore.core.CorruptionException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -35,6 +42,35 @@ class OnboardingPreferencesDataSourceTest {
         dataStore.saveStartup(isFirstTime = false)
 
         assertFalse(dataStore.startup.first())
+    }
+
+    @Test
+    fun `startup translates storage read failures into StorageException`() = runTest {
+        val store = FakePreferencesDataStore()
+        val dataSource = DefaultOnboardingPreferencesDataSource(dataStore = store)
+
+        store.readFailure = IOException("disk")
+        val ioFailure = assertFailsWith<StorageException> { dataSource.startup.first() }
+        assertEquals(StorageException.Reason.FAILED, ioFailure.reason)
+
+        store.readFailure = CorruptionException("corrupt")
+        val corruptFailure = assertFailsWith<StorageException> { dataSource.startup.first() }
+        assertEquals(StorageException.Reason.CORRUPT, corruptFailure.reason)
+
+        store.readFailure = null
+        assertTrue(dataSource.startup.first())
+    }
+
+    @Test
+    fun `startup passes through cancellation and programming errors`() = runTest {
+        val store = FakePreferencesDataStore()
+        val dataSource = DefaultOnboardingPreferencesDataSource(dataStore = store)
+
+        store.readFailure = CancellationException("cancelled")
+        assertFailsWith<CancellationException> { dataSource.startup.collect() }
+
+        store.readFailure = IllegalStateException("bug")
+        assertFailsWith<IllegalStateException> { dataSource.startup.first() }
     }
 
     private fun createDataStore(): DefaultOnboardingPreferencesDataSource =

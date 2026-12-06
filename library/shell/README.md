@@ -31,15 +31,19 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - The chrome, in `chrome`: app bar (with the search field of searchable tabs and the overflow
   menu), navigation bar, rail, expanded rail, modal and permanent drawers with the app's header,
   banner slot, docked on the bottom navigation bar and nowhere else, docked player, and the inner
-  display. `ShellChromeController` and
-  `LocalShellChrome` let a page's own frame open the navigation: a screen reads
-  `LocalShellChrome.current`, shows a menu button when `showsMenuButton` is true and calls
-  `openNavigation()` from it. The shell creates the controller; an app cannot construct one.
-- The shell's developer overrides: `ShellSettings` and Compose locals in `settings`, repositories
-  in `data/repositories`, and the DataStore delegate in `data/local`.
-- An app's defaults for the Toolkit, in `settings`: `AppToolkitDefaults` and its
-  `appToolkitDefaults { }` builder, which hold the app's `ShellSettings` and its
-  `NavigationDefaults`.
+  display. `ShellChromeController` (in `chrome`) and `LocalShellChrome` (in `ui.compositions`) let a
+  page's own frame open the navigation: a screen reads `LocalShellChrome.current`, shows a menu
+  button when `showsMenuButton` is true and calls `openNavigation()` from it. The shell creates the
+  controller; an app cannot construct one.
+- Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalShellChrome`,
+  `LocalShellFrame`, `LocalShellSnackbarHost`, `LocalShellPreferences`, and `LocalShellSettings`.
+- The shell's developer overrides: `ShellSettings` and its enums in `ui/models`, repositories in
+  `data/repositories`, `ShellPreferencesDataSource`, `DefaultShellPreferencesDataSource`, and the
+  DataStore delegate in `data/local`, and the persisted store name and preference keys in
+  `data/constants`.
+- An app's defaults for the Toolkit: `AppToolkitDefaults` and `appToolkitDefaults { }` in
+  `ui/models`, `AppToolkitDefaultsBuilder`, `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder`
+  in `ui/builders`, and `AppToolkitDefaultsDsl` in `ui/dsl`.
 - The strings the chrome adds: open, expand and collapse navigation, and dismiss player.
 
 ## Does not own
@@ -61,18 +65,17 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - [`:library:navigation`](../navigation/README.md) and [`:library:core:ui`](../core/ui/README.md),
   both as `api`: an app writes its graph and pages against them.
 - [`:library:core:datastore`](../core/datastore/README.md) and
-  [`:library:core:common`](../core/common/README.md), as `implementation`, for `storageCall` and
-  `StorageException` in the settings store.
+  [`:library:core:common`](../core/common/README.md), as `implementation`, for `storageCall`,
+  `asStorageFlow` and `StorageException` in the settings store.
 - DataStore Preferences, for the shell's settings store.
 - `LocalShowBottomBarLabels`, read for the navigation bar's labels. It is owned by
   [`:library:core:designsystem`](../core/designsystem/README.md) and provided by `AppTheme`.
-- `AppToolkitDefaultsBuilder`, in `settings`, is the receiver of `appToolkitDefaults { }`; the shell
-  owns it and the app calls it.
+- `AppToolkitDefaultsBuilder`, in `ui/builders`, is the receiver of `appToolkitDefaults { }`; the
+  shell owns it and the app calls it.
 
 ## Used by
 
-- [`:library:feature:display`](../feature/display/README.md) and
-  [`:library:feature:developer`](../feature/developer/README.md), which read and write the
+- [`:library:feature:developer`](../feature/developer/README.md), which reads and writes the
   settings.
 - [`:library:apptoolkit`](../apptoolkit/README.md), which exposes it as `api`, and through it every
   app built on the Toolkit.
@@ -85,6 +88,7 @@ flowchart TD
     Theme --> Host[ShellHost]
     Host --> Prefs[ShellPreferencesRepository]
     Prefs --> Store[DefaultShellPreferencesRepository]
+    Store --> DataSource[DefaultShellPreferencesDataSource]
     Host --> Start[resolveStart, then onReady]
     Host --> Links[New intents buffered, then DeepLinks]
     Links --> Outer
@@ -228,9 +232,8 @@ the predictive back gesture from either edge. They run with the unit tests.
 ./gradlew :library:shell:recordRoborazziDebug   # rewrites the reference images after an intended change
 ```
 
-The tests are JUnit 4, so this module, and only this one, adds the JUnit vintage engine beside
-JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme` reads, over
-`FakePreferencesDataStore`.
+The tests are JUnit 4, so this module adds the JUnit vintage engine beside JUnit 5. They start
+Koin with the theme and display repositories `AppTheme` reads, over `FakePreferencesDataStore`.
 
 ## Architectural decisions
 
@@ -238,9 +241,9 @@ JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme`
   each level has its own transition and its own predictive back while the chrome stays still.
   Beside a rail or permanent drawer both sit inside `ShellFrame`, next to the navigation, which
   therefore belongs to no entry and never moves with a page.
-- **Toolkit components throughout.** Tab, rail and drawer icons are `AnimatedToolkitIcon`s with
+- **Toolkit components throughout.** Tab, rail and drawer icons are `AnimatedIcon`s with
   `bounceClick`, Compose's click sound and a haptic, so an animated vector plays on each click; the
-  drawer header sizes the app's `ToolkitIcon` to the title's line height; the app bar's buttons are
+  drawer header sizes the app's `IconSource` to the title's line height; the app bar's buttons are
   `AnimatedIconButtonDirection`s.
 - **The app bar's buttons move, not pop.** The navigation button is one
   `AnimatedIconButtonDirection` whose glyph crossfades between the menu and the back arrow as a
@@ -328,8 +331,8 @@ JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme`
   Before 3.0.0-pre25 a choice equal to the Toolkit's default was not saved, so those people follow
   the app's defaults now.
 - **Capabilities are computed once.** `ShellHost` builds `ShellCapabilities` from the graph and
-  `layoutPolicy` and provides them as `LocalShellCapabilities`, for the settings pages and the
-  settings search.
+  `layoutPolicy`, maps them to `ShellCapabilitiesUiModel`, and provides that model through
+  `LocalShellCapabilities`.
 - **A tab is selected only while it shows.** No navigation item is highlighted while a child
   covers its tab.
 - **Short windows get small bars.** A large app bar becomes a small one below
@@ -343,12 +346,16 @@ JUnit 5. They start Koin with the theme, display and ads repositories `AppTheme`
   the pages and the snackbars. `preferences` should be a remembered instance. `snackbarHostState`
   is where the tabs' scaffold shows snackbars; pass one to show the app's own messages there.
   `onReady` is called once for each activity instance, so again after a recreation.
-- `AppToolkitDefaults`, `appToolkitDefaults { }` and its `shell { }` and `navigation { }` builders.
+- `AppToolkitDefaults` and `appToolkitDefaults { }` (`ui/models`), `AppToolkitDefaultsBuilder`,
+  `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder` (`ui/builders`), and
+  `AppToolkitDefaultsDsl` (`ui/dsl`).
 - `ShellChromeController` and `LocalShellChrome`.
-- `ShellSettings` and its enums, `ShellPreferencesRepository` and its `defaults`, `ShellPreferencesRepository(context, defaults)`
-  (which reuses one `DefaultShellPreferencesRepository` for the same store and defaults),
-  `InMemoryShellPreferencesRepository`, `LocalShellPreferences` and `LocalShellSettings`. The DataStore's key
-  names are persisted: renaming one resets that option on update.
+- `ShellSettings` and its enums (`ui/models`), `ShellPreferencesRepository` and its `defaults`,
+  `ShellPreferencesRepository(context, defaults)` (which reuses one
+  `DefaultShellPreferencesRepository` backed by `DefaultShellPreferencesDataSource` for the same
+  store and defaults), `InMemoryShellPreferencesRepository`, `LocalShellPreferences` and
+  `LocalShellSettings`. The DataStore's filename (`ShellDataStoreNames`) and key names
+  (`ShellPreferenceKeys`) are persisted: renaming one resets that option on update.
 
 ## Current risks
 

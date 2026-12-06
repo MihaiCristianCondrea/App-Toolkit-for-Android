@@ -29,13 +29,10 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import io.mockk.mockk
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertEquals
@@ -70,7 +67,12 @@ class MoreAppsSectionTest {
                     onCardsVisibilityChanged = {},
                     onDetailsClosed = {},
                     onFavoriteToggle = {},
-                    detailsActionLauncher = mockk<AppActionLauncher>(relaxed = true),
+                    onDetailsOpenApp = {},
+                    onDetailsPlayStore = {},
+                    onDetailsShare = {},
+                    onDetailsOpenNotifications = {},
+                    onDetailsOpenAppInfo = {},
+                    onDetailsCopyPackage = {},
                 )
             }
             }
@@ -116,7 +118,7 @@ class MoreAppsSectionTest {
 
     @Test
     fun `a failed catalogue without cached apps contributes no widget`() {
-        show(MoreAppsUiState(apps = Loadable.Failed(com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText.DynamicString("Failed to load apps"))))
+        show(MoreAppsUiState(apps = Loadable.Failed(com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText.DynamicString("Failed to load apps"))))
 
         compose.onNodeWithText("More apps").assertDoesNotExist()
         compose.onNodeWithText("Failed to load apps").assertDoesNotExist()

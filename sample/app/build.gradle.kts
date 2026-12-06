@@ -204,41 +204,41 @@ android {
     }
 }
 
+// SampleManifestContractTest reads these files, so a change to them must rerun the test task.
+tasks.withType<Test>().configureEach {
+    inputs.files(
+        rootProject.fileTree(rootProject.layout.projectDirectory) {
+            include("library/**/src/main/res/values*/**/*.xml")
+            include("sample/**/src/main/AndroidManifest.xml")
+            include("sample/**/src/main/res/values*/**/*.xml")
+            include("sample/app/build.gradle.kts")
+            include("sample/app/src/main/res/xml/**/*.xml")
+            include("sample/app/src/main/kotlin/**/MainActivity.kt")
+            include("sample/app/src/main/kotlin/**/AppGraph.kt")
+            exclude("**/build/**")
+        }
+    )
+        .withPropertyName("sampleManifestContracts")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+}
+
 dependencies {
+    implementation(project(":library:core:system"))
     baselineProfile(project(":sample:baselineprofile"))
     testImplementation(project(":library:core:testing"))
     implementation(project(":sample:core:analytics"))
+    implementation(project(":sample:core:catalog"))
+    implementation(project(":sample:core:navigation"))
     implementation(project(":sample:integration:ads"))
     implementation(project(":sample:feature:apps"))
     implementation(project(":sample:feature:components"))
     implementation(project(":sample:feature:faq"))
     implementation(project(":sample:feature:onboarding"))
     implementation(project(":sample:feature:settings"))
-    implementation(project(":sample:feature:startup"))
-    implementation(project(":sample:feature:display"))
-    implementation(project(":sample:feature:about"))
     implementation(project(":sample:feature:tiles"))
     implementation(project(":sample:widget"))
-    implementation(project(":sample:core:apptoolkit"))
+    // The Toolkit's convenience boundary: it exports every library module the app uses.
     implementation(project(":library:apptoolkit"))
-    implementation(project(":library:core:common"))
-    implementation(project(":library:core:ui"))
-    implementation(project(":library:core:designsystem"))
-    implementation(project(":library:navigation"))
-    implementation(project(":library:feature:about"))
-    implementation(project(":library:feature:faq"))
-    implementation(project(":library:feature:issuereporter"))
-    implementation(project(":library:feature:onboarding"))
-    implementation(project(":library:feature:startup"))
-    implementation(project(":library:feature:permissions"))
-    implementation(project(":library:feature:settings"))
-    implementation(project(":library:feature:support"))
-    implementation(project(":library:integration:ads"))
-    implementation(project(":library:integration:billing"))
-    implementation(project(":library:integration:consent"))
-    implementation(project(":library:integration:firebase"))
-    implementation(project(":library:integration:review"))
-    implementation(project(":library:integration:update"))
 
     implementation(libs.cronet.fallback)
 

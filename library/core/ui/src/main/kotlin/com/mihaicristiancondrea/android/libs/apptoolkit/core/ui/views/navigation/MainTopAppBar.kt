@@ -19,36 +19,26 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigatio
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.VolunteerActivism
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdown.CommonDropdownMenuItem
-
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 
 /**
@@ -71,8 +61,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  * @param actions Additional destination-owned app bar actions.
  * @param scrollBehavior A [TopAppBarScrollBehavior] to be applied to the top app bar,
  * which defines its behavior when content is scrolled.
+ * @param navigationButtonStyle Button style for the navigation icon; defaults to standard icon button ([GeneralButtonStyle.Text]).
+ * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun MainTopAppBar(
     title: String = stringResource(id = CommonR.string.app_name),
@@ -84,6 +75,8 @@ fun MainTopAppBar(
     actions: @Composable RowScope.() -> Unit = {},
     scrollBehavior: TopAppBarScrollBehavior,
     windowInsets: WindowInsets = TopAppBarDefaults.windowInsets,
+    navigationButtonStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
+    supportActionStyle: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     val titleSlot: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
@@ -101,19 +94,34 @@ fun MainTopAppBar(
 
     val navigationSlot: @Composable () -> Unit = {
         navigationIcon?.let {
-            AnimatedIconButtonDirection(
-                icon = ToolkitIcon.Vector(imageVector = it),
-                contentDescription = stringResource(id = R.string.go_back),
-                onClick = onNavigationIconClick,
-                feedback = ButtonFeedback(hapticFeedbackType = null),
-                iconSize = SizeConstants.TwentyFourSize,
-            )
+            Box(
+                modifier = Modifier.padding(
+                    start = MaterialTheme.spacing.small,
+                    end = MaterialTheme.spacing.extraSmall,
+                ),
+            ) {
+                AnimatedIconButtonDirection(
+                    icon = IconSource.Vector(imageVector = it),
+                    contentDescription = stringResource(id = R.string.go_back),
+                    onClick = onNavigationIconClick,
+                    style = navigationButtonStyle,
+                    containerColor = if (navigationButtonStyle == GeneralButtonStyle.Tonal) {
+                        MaterialTheme.colorScheme.surfaceContainerHighest
+                    } else {
+                        null
+                    },
+                    feedback = ButtonFeedback(hapticFeedbackType = null),
+                )
+            }
         }
     }
 
     val actionsSlot: @Composable RowScope.() -> Unit = {
         if (showSupportAction && onSupportClick != null) {
-            SupportMenuAction(onSupportClick = onSupportClick)
+            SupportMenuAction(
+                onSupportClick = onSupportClick,
+                style = supportActionStyle,
+            )
         }
         actions()
     }
@@ -133,42 +141,6 @@ fun MainTopAppBar(
             actions = actionsSlot,
             scrollBehavior = scrollBehavior,
             windowInsets = windowInsets,
-        )
-    }
-}
-
-/** Overflow menu holding the host-provided Support entry. */
-@OptIn(ExperimentalMaterial3ExpressiveApi::class)
-@Composable
-fun SupportMenuAction(onSupportClick: () -> Unit) {
-    val (expandedMenu, setExpandedMenu) = remember { mutableStateOf(value = false) }
-
-    val rotation by animateFloatAsState(
-        targetValue = if (expandedMenu) 90f else 0f,
-        label = "SupportMenuRotation"
-    )
-
-    AnimatedIconButtonDirection(
-        modifier = Modifier.graphicsLayer { rotationZ = rotation },
-        fromRight = true,
-        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.MoreVert),
-        contentDescription = stringResource(id = R.string.content_description_more_options),
-        onClick = { setExpandedMenu(true) },
-        iconSize = SizeConstants.TwentyFourSize,
-    )
-
-    DropdownMenu(
-        expanded = expandedMenu,
-        shape = MaterialTheme.shapes.largeIncreased,
-        onDismissRequest = { setExpandedMenu(false) },
-    ) {
-        CommonDropdownMenuItem(
-            textResId = R.string.support_us,
-            icon = Icons.Outlined.VolunteerActivism,
-            onClick = {
-                setExpandedMenu(false)
-                onSupportClick()
-            },
         )
     }
 }
