@@ -42,7 +42,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.Toolkit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitFooter
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode

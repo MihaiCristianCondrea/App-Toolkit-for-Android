@@ -15,21 +15,20 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers
 
 import android.app.Activity
-import android.content.Context
 import android.util.Log
+import androidx.activity.ComponentActivity
+import androidx.lifecycle.Lifecycle
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
-import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
 import io.mockk.every
 import io.mockk.justRun
 import io.mockk.mockk
@@ -39,18 +38,25 @@ import io.mockk.slot
 import io.mockk.unmockkObject
 import io.mockk.unmockkStatic
 import io.mockk.verify
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNull
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -62,33 +68,37 @@ class AppOpenAdControllerTest {
     private val controllers = mutableListOf<AppOpenAdController>()
 
     /**
-     * Eager dispatchers for tests using `runBlocking`. A queued [StandardTestDispatcher] cannot
+     * Eager dispatchers for tests using `runBlocking`. A queued `StandardTestDispatcher` cannot
      * progress there without scheduler advancement, leaving dispatcher switches suspended.
      */
     private fun eagerDispatchers(): TestDispatchers =
         TestDispatchers(UnconfinedTestDispatcher())
 
-    /**
-     * Counts SDK initialization calls without invoking the Android SDK.
-     */
-    private class RecordingAdsSdkInitializer : AdsSdkInitializer {
+    private class FakeAdsSdkInitializer(
+        private val succeed: Boolean = true,
+    ) : AdsSdkInitializer {
+        private val ready = MutableStateFlow(value = false)
+        override val isReady: StateFlow<Boolean> = ready.asStateFlow()
+
         var initializations: Int = 0
             private set
 
-        override fun initialize(context: Context, config: InitializationConfig) {
+        override suspend fun ensureInitialized(disableNativeValidator: Boolean): Boolean {
             initializations++
+            if (succeed) ready.value = true
+            return succeed
         }
     }
 
-    private lateinit var initializer: RecordingAdsSdkInitializer
+    private lateinit var initializer: FakeAdsSdkInitializer
     private lateinit var diagnostics: FakeTelemetryRepository
 
     @BeforeEach
     fun resetFixtures() {
-        initializer = RecordingAdsSdkInitializer()
+        initializer = FakeAdsSdkInitializer()
         diagnostics = FakeTelemetryRepository()
         // android.util.Log is a stub that throws in plain JVM unit tests, and
-        // AppOpenAdController logs warnings and errors on missing IDs or SDK throws.
+        // AppOpenAdController logs warnings on SDK or preference failures.
         mockkStatic(Log::class)
         every { Log.e(any(), any()) } returns 0
         every { Log.w(any(), any<String>()) } returns 0
@@ -104,23 +114,39 @@ class AppOpenAdControllerTest {
         unmockkStatic(Log::class)
     }
 
-    private fun appContext(): Context = mockk<Context>(relaxed = true).also { context ->
-        every { context.applicationContext } returns context
+    private fun availableActivity(
+        finishing: Boolean = false,
+        destroyed: Boolean = false,
+        changingConfigurations: Boolean = false,
+    ): Activity = mockk(relaxed = true) {
+        every { isFinishing } returns finishing
+        every { isDestroyed } returns destroyed
+        every { isChangingConfigurations } returns changingConfigurations
     }
 
-    /**
-     * Supply the mocked store during construction. Leaving the default creates a real DataStore
-     * whose background reads can fail after setup and contaminate later tests.
-     */
+    private fun lifecycleActivity(
+        state: () -> Lifecycle.State,
+        finishing: () -> Boolean = { false },
+        destroyed: () -> Boolean = { false },
+        changingConfigurations: () -> Boolean = { false },
+    ): ComponentActivity {
+        val lifecycle = mockk<Lifecycle> {
+            every { currentState } answers { state() }
+        }
+        return mockk(relaxed = true) {
+            every { this@mockk.lifecycle } returns lifecycle
+            every { isFinishing } answers { finishing() }
+            every { isDestroyed } answers { destroyed() }
+            every { isChangingConfigurations } answers { changingConfigurations() }
+        }
+    }
+
     private fun managerWith(
-        context: Context = appContext(),
-        adMobAppIdDataSource: AdMobAppIdDataSource = this.adMobAppIdDataSource,
+        adsSdkInitializer: AdsSdkInitializer = initializer,
         dataStore: AdsSettingsRepository = stubDataStore(adsEnabled = false),
     ): AppOpenAdController = AppOpenAdController(
-        context = context,
         dispatchers = eagerDispatchers(),
-        adMobAppIdDataSource = adMobAppIdDataSource,
-        adsSdkInitializer = initializer,
+        adsSdkInitializer = adsSdkInitializer,
         adsSettingsRepository = dataStore,
         diagnostics = diagnostics,
     ).also(controllers::add)
@@ -133,11 +159,21 @@ class AppOpenAdControllerTest {
         every { observeReduceAds() } returns flowOf(reduceAds)
     }
 
-    /** Host-manifest AdMob ID fixture for manager initialization. */
-    private val adMobAppIdDataSource = AdMobAppIdDataSource { "ca-app-pub-1234567890123456~1234567890" }
+    private fun installLoadedAd(controller: AppOpenAdController, ad: AppOpenAd): Any {
+        val mgrField = AppOpenAdController::class.java.getDeclaredField("appOpenAdManager")
+        mgrField.isAccessible = true
+        val inner = mgrField.get(controller)!!
+        val adField = inner.javaClass.getDeclaredField("appOpenAd")
+        adField.isAccessible = true
+        adField.set(inner, ad)
+        val loadMarkField = inner.javaClass.getDeclaredField("loadMark")
+        loadMarkField.isAccessible = true
+        loadMarkField.set(inner, TimeSource.Monotonic.markNow())
+        return inner
+    }
 
     @Test
-    fun `initializeAds triggers MobileAds`() {
+    fun `initializeAds delegates SDK initialization`() {
         val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
 
         runBlocking { manager.initializeAds("id") }
@@ -146,19 +182,19 @@ class AppOpenAdControllerTest {
     }
 
     @Test
-    fun `initializeAds skips MobileAds when the host declares no AdMob app id`() {
+    fun `initializeAds skips registering manager when SDK initialization returns false`() {
+        val failingInitializer = FakeAdsSdkInitializer(succeed = false)
         val manager = managerWith(
-            adMobAppIdDataSource = { null },
+            adsSdkInitializer = failingInitializer,
             dataStore = stubDataStore(adsEnabled = true),
         )
 
         runBlocking { manager.initializeAds("id") }
 
-        assertEquals(0, initializer.initializations)
+        assertEquals(1, failingInitializer.initializations)
         val mgrField = AppOpenAdController::class.java.getDeclaredField("appOpenAdManager")
         mgrField.isAccessible = true
         assertNull(mgrField.get(manager))
-        assertEquals(1, diagnostics.breadcrumbs.size)
     }
 
     @Test
@@ -167,7 +203,7 @@ class AppOpenAdControllerTest {
         var completed = false
 
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
             onShowAdCompleteListener = { completed = true },
         )
@@ -220,7 +256,7 @@ class AppOpenAdControllerTest {
 
         var completed = false
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
             onShowAdCompleteListener = { completed = true },
         )
@@ -230,20 +266,12 @@ class AppOpenAdControllerTest {
     }
 
     @Test
-    fun `callback dismiss reloads ad`() {
+    fun `callback dismiss reloads ad and notifies completion listener once`() {
         val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
         runBlocking { manager.initializeAds("unit") }
 
         val ad = mockk<AppOpenAd>(relaxed = true)
-        val mgrField = AppOpenAdController::class.java.getDeclaredField("appOpenAdManager")
-        mgrField.isAccessible = true
-        val inner = mgrField.get(manager)!!
-        val adField = inner.javaClass.getDeclaredField("appOpenAd")
-        adField.isAccessible = true
-        adField.set(inner, ad)
-        val loadMarkField = inner.javaClass.getDeclaredField("loadMark")
-        loadMarkField.isAccessible = true
-        loadMarkField.set(inner, TimeSource.Monotonic.markNow())
+        val inner = installLoadedAd(manager, ad)
 
         mockkObject(AppOpenAd.Companion)
         justRun { AppOpenAd.load(any(), any()) }
@@ -251,20 +279,209 @@ class AppOpenAdControllerTest {
         val slot = slot<AppOpenAdEventCallback>()
         every { ad.adEventCallback = capture(slot) } returns Unit
 
-        var completed = false
+        var completions = 0
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
-            onShowAdCompleteListener = { completed = true },
+            onShowAdCompleteListener = { completions++ },
         )
 
+        slot.captured.onAdDismissedFullScreenContent()
         slot.captured.onAdDismissedFullScreenContent()
 
         val showField = inner.javaClass.getDeclaredField("isShowingAd")
         showField.isAccessible = true
         assertFalse(showField.getBoolean(inner))
-        assertTrue(completed)
+        assertEquals(1, completions)
         verify { AppOpenAd.load(any(), any()) }
+    }
+
+    @Test
+    fun `callback failed to show resets state, notifies completion listener, and reloads`() {
+        val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
+        runBlocking { manager.initializeAds("unit") }
+
+        val ad = mockk<AppOpenAd>(relaxed = true)
+        val inner = installLoadedAd(manager, ad)
+
+        mockkObject(AppOpenAd.Companion)
+        justRun { AppOpenAd.load(any(), any()) }
+
+        val slot = slot<AppOpenAdEventCallback>()
+        every { ad.adEventCallback = capture(slot) } returns Unit
+
+        var completions = 0
+        manager.showAdIfAvailable(
+            activity = availableActivity(),
+            scope = testScope,
+            onShowAdCompleteListener = { completions++ },
+        )
+
+        slot.captured.onAdFailedToShowFullScreenContent(mockk(relaxed = true))
+
+        val showField = inner.javaClass.getDeclaredField("isShowingAd")
+        showField.isAccessible = true
+        assertFalse(showField.getBoolean(inner))
+        assertEquals(1, completions)
+        verify(exactly = 1) { AppOpenAd.load(any(), any()) }
+    }
+
+    @Test
+    fun `unavailable activity before display skips show, keeps ad, and notifies listener`() {
+        val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
+        runBlocking { manager.initializeAds("unit") }
+
+        val ad = mockk<AppOpenAd>(relaxed = true)
+        val inner = installLoadedAd(manager, ad)
+
+        val unavailableActivities = listOf(
+            availableActivity(finishing = true),
+            availableActivity(destroyed = true),
+            availableActivity(changingConfigurations = true),
+            lifecycleActivity(state = { Lifecycle.State.STARTED }),
+            lifecycleActivity(state = { Lifecycle.State.CREATED }),
+        )
+
+        unavailableActivities.forEach { activity ->
+            var completions = 0
+            manager.showAdIfAvailable(
+                activity = activity,
+                scope = testScope,
+                onShowAdCompleteListener = { completions++ },
+            )
+            assertEquals(1, completions)
+        }
+
+        verify(exactly = 0) { ad.show(any()) }
+        val adField = inner.javaClass.getDeclaredField("appOpenAd").apply { isAccessible = true }
+        assertSame(ad, adField.get(inner))
+    }
+
+    @Test
+    fun `activity becoming unavailable during reduce-ads read skips show and preserves ad`() = runTest {
+        val reduceAdsGate = CompletableDeferred<Boolean>()
+        val dataStore = mockk<AdsSettingsRepository> {
+            every { adsEnabled } returns MutableStateFlow(true)
+            every { observeReduceAds() } returns flow { emit(reduceAdsGate.await()) }
+        }
+        val manager = managerWith(dataStore = dataStore)
+        manager.initializeAds("unit")
+
+        val ad = mockk<AppOpenAd>(relaxed = true)
+        val inner = installLoadedAd(manager, ad)
+
+        var currentState = Lifecycle.State.RESUMED
+        val activity = lifecycleActivity(state = { currentState })
+
+        var firstCompletions = 0
+        manager.showAdIfAvailable(
+            activity = activity,
+            scope = backgroundScope,
+            onShowAdCompleteListener = { firstCompletions++ },
+        )
+
+        assertEquals(0, firstCompletions)
+
+        // Activity leaves RESUMED while preference read is suspended.
+        currentState = Lifecycle.State.STARTED
+        reduceAdsGate.complete(false)
+
+        assertEquals(1, firstCompletions)
+        verify(exactly = 0) { ad.show(any()) }
+        val adField = inner.javaClass.getDeclaredField("appOpenAd").apply { isAccessible = true }
+        assertSame(ad, adField.get(inner))
+
+        // A later resumed activity can still show the preserved ad.
+        val resumedActivity = lifecycleActivity(state = { Lifecycle.State.RESUMED })
+        manager.showAdIfAvailable(
+            activity = resumedActivity,
+            scope = backgroundScope,
+            onShowAdCompleteListener = {},
+        )
+        verify(exactly = 1) { ad.show(resumedActivity) }
+    }
+
+    @Test
+    fun `concurrent show request during in-flight preference read completes immediately without double show`() = runTest {
+        val reduceAdsGate = CompletableDeferred<Boolean>()
+        val dataStore = mockk<AdsSettingsRepository> {
+            every { adsEnabled } returns MutableStateFlow(true)
+            every { observeReduceAds() } returns flow { emit(reduceAdsGate.await()) }
+        }
+        val manager = managerWith(dataStore = dataStore)
+        manager.initializeAds("unit")
+
+        val ad = mockk<AppOpenAd>(relaxed = true)
+        val callbackSlot = slot<AppOpenAdEventCallback>()
+        every { ad.adEventCallback = capture(callbackSlot) } returns Unit
+        installLoadedAd(manager, ad)
+
+        mockkObject(AppOpenAd.Companion)
+        justRun { AppOpenAd.load(any(), any()) }
+
+        val firstActivity = availableActivity()
+        val secondActivity = availableActivity()
+        var firstCompletions = 0
+        var secondCompletions = 0
+
+        manager.showAdIfAvailable(
+            activity = firstActivity,
+            scope = backgroundScope,
+            onShowAdCompleteListener = { firstCompletions++ },
+        )
+        manager.showAdIfAvailable(
+            activity = secondActivity,
+            scope = backgroundScope,
+            onShowAdCompleteListener = { secondCompletions++ },
+        )
+
+        assertEquals(0, firstCompletions)
+        assertEquals(1, secondCompletions)
+
+        reduceAdsGate.complete(false)
+
+        verify(exactly = 1) { ad.show(firstActivity) }
+        verify(exactly = 0) { ad.show(secondActivity) }
+        assertEquals(0, firstCompletions)
+
+        callbackSlot.captured.onAdDismissedFullScreenContent()
+        assertEquals(1, firstCompletions)
+    }
+
+    @Test
+    fun `cancelling a suspended show request clears in-flight state for subsequent requests`() = runTest {
+        val firstGate = CompletableDeferred<Boolean>()
+        var reads = 0
+        val dataStore = mockk<AdsSettingsRepository> {
+            every { adsEnabled } returns MutableStateFlow(true)
+            every { observeReduceAds() } answers {
+                reads++
+                if (reads == 1) flow { emit(firstGate.await()) } else flowOf(false)
+            }
+        }
+        val manager = managerWith(dataStore = dataStore)
+        manager.initializeAds("unit")
+
+        val ad = mockk<AppOpenAd>(relaxed = true)
+        installLoadedAd(manager, ad)
+
+        val cancelledScope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
+        manager.showAdIfAvailable(
+            activity = availableActivity(),
+            scope = cancelledScope,
+            onShowAdCompleteListener = {},
+        )
+
+        cancelledScope.cancel()
+
+        val nextActivity = availableActivity()
+        manager.showAdIfAvailable(
+            activity = nextActivity,
+            scope = backgroundScope,
+            onShowAdCompleteListener = {},
+        )
+
+        verify(exactly = 1) { ad.show(nextActivity) }
     }
 
     @Test
@@ -283,7 +500,7 @@ class AppOpenAdControllerTest {
 
         var completed = false
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
             onShowAdCompleteListener = { completed = true },
         )
@@ -302,7 +519,7 @@ class AppOpenAdControllerTest {
 
         var completed = false
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
             onShowAdCompleteListener = { completed = true },
         )
@@ -327,7 +544,7 @@ class AppOpenAdControllerTest {
 
         var completed = false
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
             onShowAdCompleteListener = { completed = true },
         )
@@ -344,32 +561,24 @@ class AppOpenAdControllerTest {
 
         val ad = mockk<AppOpenAd>(relaxed = true)
         every { ad.show(any()) } throws IllegalStateException("window gone")
-
-        val mgrField = AppOpenAdController::class.java.getDeclaredField("appOpenAdManager")
-        mgrField.isAccessible = true
-        val inner = mgrField.get(manager)!!
-        val adField = inner.javaClass.getDeclaredField("appOpenAd")
-        adField.isAccessible = true
-        adField.set(inner, ad)
-        val loadMarkField = inner.javaClass.getDeclaredField("loadMark")
-        loadMarkField.isAccessible = true
-        loadMarkField.set(inner, TimeSource.Monotonic.markNow())
+        val inner = installLoadedAd(manager, ad)
 
         mockkObject(AppOpenAd.Companion)
         justRun { AppOpenAd.load(any(), any()) }
 
-        var completed = false
+        var completions = 0
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
-            onShowAdCompleteListener = { completed = true },
+            onShowAdCompleteListener = { completions++ },
         )
 
         val showField = inner.javaClass.getDeclaredField("isShowingAd")
         showField.isAccessible = true
+        val adField = inner.javaClass.getDeclaredField("appOpenAd").apply { isAccessible = true }
         assertFalse(showField.getBoolean(inner))
         assertNull(adField.get(inner))
-        assertTrue(completed)
+        assertEquals(1, completions)
         assertEquals(1, diagnostics.nonFatals.size)
         verify(exactly = 1) { AppOpenAd.load(any(), any()) }
     }
@@ -402,7 +611,7 @@ class AppOpenAdControllerTest {
     }
 
     @Test
-    fun `showAdIfAvailable ignores when already showing`() {
+    fun `showAdIfAvailable completes listener without loading or showing when already showing`() {
         val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
         runBlocking { manager.initializeAds("unit") }
 
@@ -416,14 +625,14 @@ class AppOpenAdControllerTest {
         mockkObject(AppOpenAd.Companion)
         justRun { AppOpenAd.load(any(), any()) }
 
-        var completed = false
+        var completions = 0
         manager.showAdIfAvailable(
-            activity = mockk<Activity>(),
+            activity = availableActivity(),
             scope = testScope,
-            onShowAdCompleteListener = { completed = true },
+            onShowAdCompleteListener = { completions++ },
         )
 
-        assertFalse(completed)
+        assertEquals(1, completions)
         verify(exactly = 0) { AppOpenAd.load(any(), any()) }
     }
 
@@ -499,7 +708,7 @@ class AppOpenAdControllerTest {
         mockkObject(AppOpenAd.Companion)
         justRun { AppOpenAd.load(any(), any()) }
 
-        manager.showAdIfAvailable(mockk(), testScope)
+        manager.showAdIfAvailable(availableActivity(), testScope)
 
         verify(exactly = 0) { AppOpenAd.load(any(), any()) }
     }
@@ -512,7 +721,7 @@ class AppOpenAdControllerTest {
         mockkObject(AppOpenAd.Companion)
         justRun { AppOpenAd.load(any(), any()) }
 
-        manager.showAdIfAvailable(mockk(), testScope)
+        manager.showAdIfAvailable(availableActivity(), testScope)
 
         verify { AppOpenAd.load(any(), any()) }
     }

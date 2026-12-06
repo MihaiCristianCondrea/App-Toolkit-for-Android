@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.view
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.NativeAdLoaderClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
 import io.mockk.every

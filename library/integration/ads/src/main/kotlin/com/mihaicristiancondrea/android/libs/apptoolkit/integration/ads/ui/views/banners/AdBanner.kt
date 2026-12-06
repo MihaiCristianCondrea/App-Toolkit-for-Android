@@ -18,8 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.banners
 
 import android.content.Context
-import android.os.Handler
-import android.os.Looper
 import android.util.Log
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -28,7 +26,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -46,52 +43,74 @@ import com.google.android.libraries.ads.mobile.sdk.banner.BannerAdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.adapters.mainThreadPoster
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
+import org.koin.compose.getKoin
+import org.koin.core.Koin
 
 /**
  * A Composable function that displays a banner ad from Google AdMob.
  *
  * This component handles the entire lifecycle of an `AdView`. It reads whether ads are enabled
  * from [rememberAdsEnabled] and only attempts to load an ad if they are. The banner's visibility
- * is animated, expanding when an ad is loaded and shrinking when it's hidden or fails
- * to load.
+ * is animated, expanding when an ad is loaded and shrinking when it is hidden or fails to load.
+ * Load failures are routed through [AdLoadReporter], and callbacks from replaced or disposed
+ * requests are ignored so they cannot modify current UI state.
  *
  * The `AdView` is created with the composition's context, which is normally the Activity. It is
- * destroyed when it is replaced (the ad unit, size or SDK readiness changed) and when the banner
- * leaves composition, so neither the view nor that Activity outlives the screen.
+ * destroyed when it is replaced (ads disabled or the ad unit, size, or SDK readiness changed) and
+ * when the banner leaves composition, so neither the view nor that Activity outlives the screen.
  *
  * @param modifier The [Modifier] to be applied to the ad container. The height is determined
- * by the `adsConfig.adSize`, but the width will fill the maximum available space.
- * @param adsConfig The [AdsConfig] object containing the necessary ad unit ID and ad size
- * for the banner ad.
+ * by `adsConfig.adSize`, while the width fills the maximum available space.
+ * @param adsConfig The [AdsConfig] containing the ad unit ID and ad size for the banner ad.
  */
 @Composable
 fun AdBanner(
     modifier: Modifier = Modifier,
-    adsConfig: AdsConfig
+    adsConfig: AdsConfig,
 ) {
     if (LocalInspectionMode.current) return
 
     val context: Context = LocalContext.current
     val showAds: Boolean = rememberAdsEnabled()
-
-    var isAdLoaded by remember(adsConfig.bannerAdUnitId) { mutableStateOf(false) }
-
-    val mainHandler: Handler = remember { Handler(Looper.getMainLooper()) }
+    val reporter: AdLoadReporter? = if (showAds) {
+        val koin: Koin = getKoin()
+        remember(koin) { koin.getOrNull<AdLoadReporter>() }
+    } else {
+        null
+    }
+    val requestState: BannerAdRequestState = remember { BannerAdRequestState() }
 
     // Every entry point of the Mobile Ads SDK throws until MobileAds.initialize has run, and
     // initialization is asynchronous. Waiting on AdsSdkState keeps the banner from asking too early,
     // and re-keys this composable so the request starts as soon as the SDK is up.
     val isToolkitSdkReady: Boolean by AdsSdkState.isReady.collectAsStateWithLifecycle()
 
-    val adView: AdView? = remember(adsConfig.bannerAdUnitId, adsConfig.adSize, isToolkitSdkReady) {
-        if (!AdsSdkState.isSdkInitialized()) {
+    val adView: AdView? = remember(
+        showAds,
+        adsConfig.bannerAdUnitId,
+        adsConfig.adSize,
+        isToolkitSdkReady,
+    ) {
+        if (!showAds || adsConfig.bannerAdUnitId.isBlank() || !AdsSdkState.isSdkInitialized()) {
             null
         } else {
             runCatching { AdView(context) }
-                .onFailure { throwable -> Log.w(AdsUiLogTags.AD_BANNER, "Could not create an AdView.", throwable) }
+                .onFailure { throwable ->
+                    if (reporter != null) {
+                        reporter.onAdRequestNotStarted(
+                            slotName = AdsUiLogTags.AD_BANNER,
+                            adUnitId = adsConfig.bannerAdUnitId,
+                            throwable = throwable,
+                        )
+                    } else {
+                        Log.w(AdsUiLogTags.AD_BANNER, "Could not create an AdView.", throwable)
+                    }
+                }
                 .getOrNull()
         }
     }
@@ -100,49 +119,33 @@ fun AdBanner(
         onDispose {
             adView?.let { view ->
                 runCatching { view.destroy() }
-                    .onFailure { throwable -> Log.w(AdsUiLogTags.AD_BANNER, "Could not destroy an AdView.", throwable) }
+                    .onFailure { throwable ->
+                        Log.w(AdsUiLogTags.AD_BANNER, "Could not destroy an AdView.", throwable)
+                    }
             }
         }
     }
 
-    LaunchedEffect(adView, showAds, adsConfig.bannerAdUnitId, adsConfig.adSize) {
-        if (!showAds || adView == null) {
-            isAdLoaded = false
-            return@LaunchedEffect
+    DisposableEffect(adView, showAds, adsConfig.bannerAdUnitId, adsConfig.adSize, reporter) {
+        if (!showAds || adView == null || adsConfig.bannerAdUnitId.isBlank()) {
+            requestState.reset()
+        } else {
+            requestState.load(
+                adView = adView,
+                adsConfig = adsConfig,
+                reporter = reporter,
+            )
         }
 
-        isAdLoaded = false
-        val adRequest = BannerAdRequest.Builder(
-            adsConfig.bannerAdUnitId,
-            adsConfig.adSize
-        ).build()
-        runCatching {
-            adView.loadAd(
-                adRequest,
-                object : AdLoadCallback<BannerAd> {
-                    override fun onAdLoaded(ad: BannerAd) {
-                        mainHandler.post { isAdLoaded = true }
-                    }
-
-                    override fun onAdFailedToLoad(adError: LoadAdError) {
-                        mainHandler.post { isAdLoaded = false }
-                    }
-                }
-            )
-        }.onFailure { throwable ->
-            Log.w(
-                AdsUiLogTags.AD_BANNER,
-                "Banner ad request for '${adsConfig.bannerAdUnitId}' could not be started.",
-                throwable,
-            )
-            isAdLoaded = false
+        onDispose {
+            requestState.reset()
         }
     }
 
     AnimatedVisibility(
-        visible = showAds && isAdLoaded && adView != null,
+        visible = showAds && requestState.isAdLoaded && adView != null,
         enter = expandVertically(),
-        exit = shrinkVertically()
+        exit = shrinkVertically(),
     ) {
         // The factory runs once per AndroidView, so a replaced AdView needs a new AndroidView
         // instead of keeping the destroyed one attached.
@@ -151,8 +154,87 @@ fun AdBanner(
                 modifier = modifier
                     .fillMaxWidth()
                     .height(adsConfig.adSize.height.dp),
-                factory = { requireNotNull(adView) }
+                factory = { requireNotNull(adView) },
             )
+        }
+    }
+}
+
+/**
+ * Tracks banner load state across request generations so callbacks from superseded or disposed
+ * requests cannot overwrite current UI state or report stale failures.
+ */
+internal class BannerAdRequestState(
+    private val postToMain: (() -> Unit) -> Unit = mainThreadPoster(),
+    private val requestBanner: (AdView, BannerAdRequest, AdLoadCallback<BannerAd>) -> Unit = AdView::loadAd,
+) {
+    var isAdLoaded: Boolean by mutableStateOf(value = false)
+        private set
+
+    private var generation: Int = 0
+
+    fun reset() {
+        generation++
+        isAdLoaded = false
+    }
+
+    fun load(
+        adView: AdView,
+        adsConfig: AdsConfig,
+        reporter: AdLoadReporter?,
+        slotName: String = AdsUiLogTags.AD_BANNER,
+    ) {
+        val requestGeneration: Int = ++generation
+        isAdLoaded = false
+
+        if (adsConfig.bannerAdUnitId.isBlank()) return
+
+        runCatching {
+            val adRequest: BannerAdRequest = BannerAdRequest.Builder(
+                adsConfig.bannerAdUnitId,
+                adsConfig.adSize,
+            ).build()
+            requestBanner(
+                adView,
+                adRequest,
+                object : AdLoadCallback<BannerAd> {
+                    override fun onAdLoaded(ad: BannerAd) {
+                        postToMain {
+                            if (requestGeneration != generation) return@postToMain
+                            isAdLoaded = true
+                        }
+                    }
+
+                    override fun onAdFailedToLoad(adError: LoadAdError) {
+                        postToMain {
+                            if (requestGeneration != generation) return@postToMain
+                            isAdLoaded = false
+                            reporter?.onAdFailedToLoad(
+                                slotName = slotName,
+                                adUnitId = adsConfig.bannerAdUnitId,
+                                errorCode = adError.code.toString(),
+                                errorMessage = adError.message,
+                            )
+                        }
+                    }
+                },
+            )
+        }.onFailure { throwable ->
+            if (requestGeneration != generation) return@onFailure
+            isAdLoaded = false
+            if (reporter != null) {
+                reporter.onAdRequestNotStarted(
+                    slotName = slotName,
+                    adUnitId = adsConfig.bannerAdUnitId,
+                    throwable = throwable,
+                )
+            } else {
+                Log.w(
+                    AdsUiLogTags.AD_BANNER,
+                    "Banner ad request for '${adsConfig.bannerAdUnitId}' could not be started.",
+                    throwable,
+                )
+            }
         }
     }
 }

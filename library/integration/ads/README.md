@@ -7,9 +7,11 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 ## Owns
 
 - Ads settings event builders and keys in `ui/analytics/AdsSettingsAnalytics.kt`.
-- `di.adsIntegrationModule()` binds the ads manager, settings repository, ViewModel, `AdLoadReporter`,
-  and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts
-  supply their placement configuration and foundation providers.
+- `di.adsIntegrationModule()` binds `AdsPreferencesDataSource`, `AdsSdkInitializer`
+  (`DefaultAdsSdkInitializer`), `AppOpenAdController`, `AdsSettingsRepository`,
+  `AdsSettingsViewModel`, `AdLoadReporter`, and the `NoDataAdContent` that `NoDataScreen` shows.
+  The main toolkit module composes it; hosts supply their placement configuration and foundation
+  providers.
 - The ad rendering primitives, in `ui/views` by kind:
   - `banners`: `AdBanner`.
   - `nativeads`: `NativeAdSlot`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`,
@@ -28,14 +30,18 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
   `rememberNativeAdState`, which load an ad for as long as they are composed, and
   `rememberAdsEnabled`, which follows `AdsSettingsRepository.adsEnabled`
   unless `LocalAdsEnabled` provides a value, and stays off without a bound repository.
-- `AdsSdkState` in `data/remote`, the SDK readiness the ad slots wait for; `DebugAdsConstants` in
-  `data/constants` and the ad unit selectors (`bannerAdUnitId`, `nativeAdUnitId`,
-  `appOpenAdUnitId`) in `data/transformers`; and the `AdsQualifiers` Koin names in `di`.
+- Remote SDK boundaries in `data/remote`: `AdsSdkInitializer`, `DefaultAdsSdkInitializer`,
+  `AdsSdkState` (the SDK readiness the ad slots wait for), and `NativeAdLoaderClient`.
+- `DebugAdsConstants` in `data/constants`, the ad unit selectors (`bannerAdUnitId`,
+  `nativeAdUnitId`, `appOpenAdUnitId`) in `data/transformers`, and the `AdsQualifiers` Koin names
+  in `di/constants`.
 - The `sponsored_ad_label_plain` disclosure string and its translations.
 - Ads settings repository, ViewModel and screen, and `adsSettingsScreen()`, the registration of
   `AdsSettingsScreen` (opened from the privacy page).
-- `AppOpenAdController` in `ui.effects` coordinates app-open ads. `AdsSdkInitializer` initializes the Google Mobile Ads SDK.
-- `OnShowAdCompleteListener`, called once an app-open ad has been shown.
+- `AppOpenAdController` in `ui/controllers` coordinates App Open ad loading, expiration, display,
+  and lifecycle state, delegating SDK initialization to `AdsSdkInitializer`.
+- `OnShowAdCompleteListener`, called once an app-open ad closes, fails to show, is skipped, is
+  concurrently requested, or is unavailable.
 - App-open ad lifecycle; the `INTERNET`, `ACCESS_NETWORK_STATE`, and `AD_ID` permissions required by
   the SDK; and default Mobile Ads initialization/loading metadata.
 
@@ -74,11 +80,11 @@ flowchart TD
     Repo -->|persist display and reduce settings| Store[AdsPreferencesDataSource]
     Store --> Manager[AppOpenAdController]
     Manifest[Host manifest AdMob application ID] --> Id[AdMobAppIdDataSource]
-    Id --> Manager
-    Manager --> Gate{Enabled and valid ID?}
+    Id --> Initializer[DefaultAdsSdkInitializer]
+    Manager -->|when ads enabled| Initializer
+    Initializer --> Gate{Valid ID?}
     Gate -->|no| Disabled[SDK remains not ready]
-    Gate -->|yes, once per process| Initializer[AdsSdkInitializer]
-    Initializer --> SDK[Google Mobile Ads]
+    Gate -->|yes, once per process| SDK[Google Mobile Ads]
     SDK --> Ready[AdsSdkState.isReady]
     Store --> Slot[Compose ad slot]
     Ready --> Slot
@@ -100,16 +106,24 @@ flowchart TD
 - Display ads defaults to on and reduce ads to off. Hosts can pass `defaultAdsEnabled = false`
   through `adsIntegrationModule`, `appToolkitFoundationModules` or `appToolkitModules` for builds
   that should start without ads. Stored choices always win.
-- App-open lifecycle state and SDK callbacks use the injected main dispatcher. SDK initialization
-  stays on IO. The graph closes the controller to stop preference observation and discard callbacks.
+- `DefaultAdsSdkInitializer` (`data/remote`) owns Mobile Ads SDK startup, AdMob application ID
+  validation, mutex-protected one-time execution on IO, and `AdsSdkState` readiness publication.
+  `AppOpenAdController` (`ui/controllers`) delegates `initializeAds` and `ensureAdsSdkInitialized`
+  to `AdsSdkInitializer` while keeping App Open ad loading, expiration, display, and lifecycle
+  state on the injected main dispatcher. The graph closes the controller to stop preference
+  observation and discard callbacks.
 - App-open ad expiration is measured monotonically over four hours with `TimeSource.Monotonic`.
-  Synchronous `AppOpenAd.load`, `AppOpenAd.show`, and `observeReduceAds()` failures fail closed,
-  record non-fatal diagnostics, reset in-flight flags, and invoke any registered
-  `OnShowAdCompleteListener`.
+  `AppOpenAdController` validates `Activity.isAvailableAt(Lifecycle.State.RESUMED)` before starting
+  display and again after suspending preference reads, prevents concurrent display requests, and
+  invokes `OnShowAdCompleteListener` once across dismissed, failed, skipped, concurrent, and
+  unavailable paths. Synchronous `AppOpenAd.load`, `AppOpenAd.show`, and `observeReduceAds()`
+  failures fail closed, record non-fatal diagnostics, and reset in-flight flags.
 - SDK initialization is idempotent, mutex-protected, and conditional on a valid host-manifest app
   ID; the toolkit never supplies a fallback publisher ID.
 - Readiness is explicit state because enablement and asynchronous SDK initialization are different
   facts. Ad slots wait and retry when readiness changes.
+- `AdBanner` routes load and startup failures through `AdLoadReporter` and invalidates superseded
+  or disposed requests by generation so obsolete callbacks cannot mutate current UI state.
 - Ads settings logs `preference_toggle` analytics only after persistence succeeds and refreshes
   already-loaded preferences in place without flashing `Loadable.Loading`.
 - Ad rendering fails closed: SDK exceptions or unavailable consent produce an empty slot, never a
@@ -128,11 +142,11 @@ differently.
     android:value="@string/ad_mob_app_id" />
 ```
 
-`ManifestAdMobAppIdDataSource` reads it from there and nowhere else, and `AppOpenAdController` refuses to
-initialize the SDK without a valid one rather than falling back to a sample id. Declare the string
-in the **host**, never in a library module: a library-owned `ad_mob_app_id` is inherited by every
-consumer app that does not declare the same name, silently pointing that app's consent request and
-SDK initialization at the wrong publisher account.
+`ManifestAdMobAppIdDataSource` reads it from there and nowhere else, and `DefaultAdsSdkInitializer`
+refuses to initialize the SDK without a valid one rather than falling back to a sample id. Declare
+the string in the **host**, never in a library module: a library-owned `ad_mob_app_id` is inherited
+by every consumer app that does not declare the same name, silently pointing that app's consent
+request and SDK initialization at the wrong publisher account.
 
 ### 2. Ad unit IDs, Koin `AdsConfig` bindings
 
@@ -624,14 +638,16 @@ so none of them need a `NativeAdView`.
 
 - `AdsSettingsScreen`, `adsSettingsScreen()`, the repository contract, and the UI event and state
   contracts.
-- `AppOpenAdController`, `OnShowAdCompleteListener`, and the replaceable `AdsSdkInitializer` test
-  seam.
-- The rendering primitives and their models, `AdsConfig`, `AdsQualifiers`, `AdsSdkState`,
-  `AdLoadReporter`, `LocalAdsEnabled` and `rememberAdsEnabled`.
+- `AppOpenAdController` (`ui/controllers`), `OnShowAdCompleteListener` (`ui/contracts`),
+  `AdsSdkInitializer` and `DefaultAdsSdkInitializer` (`data/remote`), and `NativeAdLoaderClient`
+  (`data/remote`).
+- The rendering primitives and their models, `AdsConfig`, `AdsQualifiers` (`di/constants`),
+  `AdsSdkState`, `AdLoadReporter`, `LocalAdsEnabled` and `rememberAdsEnabled`.
 
 ## Internal implementations
 
-- `DefaultAdsSettingsRepository` and SDK/persistence coordination.
+- `DefaultAdsSettingsRepository`, `DefaultAdsPreferencesDataSource`, and `DefaultAdsSdkInitializer`
+  coordination.
 
 ## Current risks
 
@@ -727,12 +743,13 @@ consumer app. The durable safeguards are documented at the modules that own them
 
 - [`:library:core:common`](../../core/common/README.md) owns host-manifest AdMob ID validation and
   the narrowly scoped UMP crash guard.
-- [`:library:core:datastore`](../../core/datastore/README.md) owns the single ads-enabled preference
-  source, idempotent initialization, and SDK readiness publication.
+- [`:library:core:datastore`](../../core/datastore/README.md) owns the shared settings store and
+  storage exception translation.
 - [`:library:integration:consent`](../consent/README.md) owns consent single-flight and
-  host-lifecycle
-  validation.
-- This module owns fail-closed ad loading and host-overridable native-ad surfaces.
+  host-lifecycle validation.
+- This module owns the shared ads-enabled preference source, idempotent SDK initialization and
+  readiness publication (`DefaultAdsSdkInitializer` and `AdsSdkState`), fail-closed ad loading, and
+  host-overridable native-ad surfaces.
 
 Changes to ads enablement must preserve all four boundaries; fixing only the settings repository is
 not sufficient.

@@ -68,6 +68,16 @@
 
 ### Changed
 
+- Refined `:library:integration:ads` architecture and SDK ownership: extracted Google Mobile Ads
+  SDK startup, AdMob app ID validation, mutex synchronization, and `AdsSdkState` readiness
+  publication from `AppOpenAdController` into `DefaultAdsSdkInitializer` implementing
+  `AdsSdkInitializer` (`integration.ads.data.remote`). Preserved `AppOpenAdController.initializeAds`
+  and `ensureAdsSdkInitialized` via delegation, moved `AppOpenAdController` to
+  `integration.ads.ui.controllers`, `AdsQualifiers` to `integration.ads.di.constants`, and
+  `NativeAdLoaderClient` to `integration.ads.data.remote`. Added `Activity.isAvailableAt(RESUMED)`
+  checks before and after suspending preference reads, concurrent display request protection with
+  guaranteed single completion listener delivery, and `AdBanner` `AdLoadReporter` failure reporting
+  with request-generation guards against stale or disposed callbacks.
 - Refactored `:library:shell` persistence and package ownership: moved `ShellSettings`, its enums,
   `AppToolkitDefaults`, and `appToolkitDefaults { }` from `shell.settings` to `shell.ui.models`,
   moved `AppToolkitDefaultsBuilder`, `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder` to

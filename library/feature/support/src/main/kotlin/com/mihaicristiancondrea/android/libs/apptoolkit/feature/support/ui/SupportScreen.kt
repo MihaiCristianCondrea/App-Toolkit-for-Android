@@ -37,7 +37,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.const
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.contracts.SupportEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.states.SupportUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.views.SupportList
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel

@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.junit.jupiter.api.Test
 import org.koin.core.qualifier.named

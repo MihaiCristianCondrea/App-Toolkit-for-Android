@@ -15,26 +15,22 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers
 
 import android.app.Activity
-import android.content.Context
 import android.util.Log
+import androidx.lifecycle.Lifecycle
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAdEventCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.google.android.libraries.ads.mobile.sdk.common.AdRequest
 import com.google.android.libraries.ads.mobile.sdk.common.FullScreenContentError
 import com.google.android.libraries.ads.mobile.sdk.common.LoadAdError
-import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.OnShowAdCompleteListener
 import kotlinx.coroutines.CancellationException
@@ -45,8 +41,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
@@ -57,41 +51,33 @@ import kotlin.time.TimeSource
 private val APP_OPEN_AD_LIFETIME: Duration = 4.hours
 
 /**
- * Configures and displays App Open ads. Mutable lifecycle state uses the injected main dispatcher.
+ * Coordinates App Open ad loading, expiration, display, and lifecycle state on the injected main
+ * dispatcher, delegating Mobile Ads SDK startup to [AdsSdkInitializer].
  *
- * It checks user preferences stored in [AdsSettingsRepository] to determine whether ads should be
- * shown and manages the lifecycle of an [AppOpenAd] instance.
+ * It observes [AdsSettingsRepository.adsEnabled] so enabling ads after startup initializes the SDK
+ * without a process restart, and checks both user preferences and host [Activity] availability
+ * before showing an [AppOpenAd].
  */
 open class AppOpenAdController(
-    protected val context: Context,
     private val dispatchers: DispatcherProvider,
-    private val adMobAppIdDataSource: AdMobAppIdDataSource = ManifestAdMobAppIdDataSource(
-        context = context,
-        dispatchers = dispatchers,
-    ),
-    private val adsSdkInitializer: AdsSdkInitializer = AdsSdkInitializer.Default,
+    private val adsSdkInitializer: AdsSdkInitializer,
     private val adsSettingsRepository: AdsSettingsRepository,
     private val diagnostics: DiagnosticsReporter? = null,
 ) {
     private var appOpenAdManager: AppOpenAdManager? = null
 
     private val managerScope: CoroutineScope = CoroutineScope(context = SupervisorJob() + dispatchers.main)
-    private val initializationMutex = Mutex()
     private var adsPreferenceJob: Job? = null
 
-    @Volatile
-    private var isSdkInitialized: Boolean = false
-
     /**
-     * Initializes ads from the host-manifest [AdMobAppIdDataSource] and observes the shared
+     * Initializes ads through [AdsSdkInitializer] and observes the shared
      * [AdsSettingsRepository.adsEnabled], so enabling ads later can initialize the SDK without a
      * process restart. Missing or invalid app IDs skip initialization; no fallback publisher ID
      * is supplied. A blank [appOpenUnitId] still initializes the SDK for other ad surfaces without
      * registering an App Open ad loader.
      *
      * Hosts must use this controller rather than initializing the Mobile Ads SDK separately. The
-     * Next-Gen Mobile Ads SDK native ad validator overlay is disabled by default via
-     * [InitializationConfig.Builder.setNativeValidatorDisabled]; pass
+     * Next-Gen Mobile Ads SDK native ad validator overlay is disabled by default; pass
      * `disableNativeValidator = false` to enable it when testing native ad placements.
      */
     suspend fun initializeAds(
@@ -146,41 +132,15 @@ open class AppOpenAdController(
     }
 
     /**
-     * Initializes the SDK once and publishes readiness. Ad loaders must wait for `true`;
-     * loading before initialization throws. The SDK initializes on IO, as Google asks for it to
-     * run off the main thread; the preference reads need no switch, since DataStore is main-safe.
+     * Delegates one-time Mobile Ads SDK initialization and readiness publication to
+     * [AdsSdkInitializer].
      *
      * @param disableNativeValidator Disables the Next-Gen SDK native ad validator overlay.
      *   Defaults to `true` (off); pass `false` to opt in while testing native ad placements.
-     * @return `false` when the host provides no valid AdMob application ID.
+     * @return `false` when the host provides no valid AdMob application ID or initialization fails.
      */
-    suspend fun ensureAdsSdkInitialized(disableNativeValidator: Boolean = true): Boolean {
-        return isSdkInitialized || initializationMutex.withLock {
-            if (isSdkInitialized) return@withLock true
-
-            val adMobAppId: String = adMobAppIdDataSource.adMobAppId() ?: run {
-                Log.e(
-                    AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
-                    "Skipping Mobile Ads initialization: the host app declares no valid " +
-                        "${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data.",
-                )
-                diagnostics?.logBreadcrumb(
-                    message = "Mobile Ads initialization skipped: missing AdMob app ID",
-                )
-                return@withLock false
-            }
-
-            withContext(context = dispatchers.io) {
-                val config: InitializationConfig = InitializationConfig.Builder(adMobAppId)
-                    .apply { if (disableNativeValidator) setNativeValidatorDisabled() }
-                    .build()
-                adsSdkInitializer.initialize(context = context, config = config)
-            }
-            isSdkInitialized = true
-            AdsSdkState.markInitialized()
-            true
-        }
-    }
+    suspend fun ensureAdsSdkInitialized(disableNativeValidator: Boolean = true): Boolean =
+        adsSdkInitializer.ensureInitialized(disableNativeValidator = disableNativeValidator)
 
     /**
      * Displays an ad if one has been loaded.
@@ -194,7 +154,7 @@ open class AppOpenAdController(
 
     /**
      * Displays an ad if one has been loaded and notifies [onShowAdCompleteListener] once the ad
-     * closes, fails to show, or is unavailable.
+     * closes, fails to show, is skipped, is concurrently requested, or is unavailable.
      *
      * The check runs inside the provided [scope] so callers can decide
      * where the asynchronous work should live.
@@ -225,6 +185,7 @@ open class AppOpenAdController(
         private var appOpenAd: AppOpenAd? = null
         private var isLoadingAd: Boolean = false
         var isShowingAd: Boolean = false
+        private var isDisplayRequestInFlight: Boolean = false
         private var loadMark: TimeMark? = null
 
         /** Loads a new ad if none is available. */
@@ -272,12 +233,17 @@ open class AppOpenAdController(
 
         private fun isAdAvailable(): Boolean = (appOpenAd != null) && wasLoadTimeLessThanNHoursAgo()
 
-        /** Displays the ad if available, otherwise triggers a reload. */
+        /** Displays the ad if available and the host activity is resumed, otherwise triggers a reload. */
         suspend fun showAdIfAvailable(
             activity: Activity,
             onShowAdCompleteListener: OnShowAdCompleteListener,
         ) {
-            if (isShowingAd) {
+            if (isShowingAd || isDisplayRequestInFlight) {
+                onShowAdCompleteListener.onShowAdComplete()
+                return
+            }
+            if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
+                onShowAdCompleteListener.onShowAdComplete()
                 return
             }
             if (!adsSettingsRepository.adsEnabled.value) {
@@ -285,80 +251,102 @@ open class AppOpenAdController(
                 return
             }
 
-            val shouldReduceAds: Boolean = try {
-                adsSettingsRepository.observeReduceAds().first()
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                Log.w(AdsUiLogTags.APP_OPEN_AD_CONTROLLER, "Cannot read reduce-ads preference; skipping App Open ad.", error)
-                diagnostics?.recordNonFatal(
-                    throwable = error,
-                    attributes = mapOf(
-                        "source" to AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
-                        "action" to "observeReduceAds",
-                    ),
-                )
-                onShowAdCompleteListener.onShowAdComplete()
-                return
-            }
-
-            if (shouldReduceAds) {
-                onShowAdCompleteListener.onShowAdComplete()
-                return
-            }
-            if (!isAdAvailable()) {
-                onShowAdCompleteListener.onShowAdComplete()
-                loadAd()
-                return
-            }
-
-            val ad: AppOpenAd = appOpenAd ?: run {
-                onShowAdCompleteListener.onShowAdComplete()
-                loadAd()
-                return
-            }
-
-            ad.adEventCallback = object : AppOpenAdEventCallback {
-                override fun onAdDismissedFullScreenContent() {
-                    managerScope.launch {
-                        appOpenAd = null
-                        isShowingAd = false
-                        onShowAdCompleteListener.onShowAdComplete()
-                        loadAd()
-                    }
-                }
-
-                override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
-                    managerScope.launch {
-                        appOpenAd = null
-                        isShowingAd = false
-                        onShowAdCompleteListener.onShowAdComplete()
-                        loadAd()
-                    }
-                }
-
-                override fun onAdShowedFullScreenContent() {
-                    managerScope.launch {
-                        isShowingAd = true
-                    }
+            isDisplayRequestInFlight = true
+            var listenerNotified = false
+            fun notifyCompleteOnce() {
+                if (!listenerNotified) {
+                    listenerNotified = true
+                    onShowAdCompleteListener.onShowAdComplete()
                 }
             }
-            isShowingAd = true
+
             try {
-                ad.show(activity)
-            } catch (error: Exception) {
-                appOpenAd = null
-                isShowingAd = false
-                Log.w(AdsUiLogTags.APP_OPEN_AD_CONTROLLER, "Failed to display the App Open ad.", error)
-                diagnostics?.recordNonFatal(
-                    throwable = error,
-                    attributes = mapOf(
-                        "source" to AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
-                        "action" to "showAd",
-                    ),
-                )
-                onShowAdCompleteListener.onShowAdComplete()
-                loadAd()
+                val shouldReduceAds: Boolean = try {
+                    adsSettingsRepository.observeReduceAds().first()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    Log.w(
+                        AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
+                        "Cannot read reduce-ads preference; skipping App Open ad.",
+                        error,
+                    )
+                    diagnostics?.recordNonFatal(
+                        throwable = error,
+                        attributes = mapOf(
+                            "source" to AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
+                            "action" to "observeReduceAds",
+                        ),
+                    )
+                    notifyCompleteOnce()
+                    return
+                }
+
+                if (shouldReduceAds || !adsSettingsRepository.adsEnabled.value) {
+                    notifyCompleteOnce()
+                    return
+                }
+                if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
+                    notifyCompleteOnce()
+                    return
+                }
+                if (!isAdAvailable()) {
+                    appOpenAd = null
+                    notifyCompleteOnce()
+                    loadAd()
+                    return
+                }
+
+                val ad: AppOpenAd = appOpenAd ?: run {
+                    notifyCompleteOnce()
+                    loadAd()
+                    return
+                }
+
+                ad.adEventCallback = object : AppOpenAdEventCallback {
+                    override fun onAdDismissedFullScreenContent() {
+                        managerScope.launch {
+                            appOpenAd = null
+                            isShowingAd = false
+                            notifyCompleteOnce()
+                            loadAd()
+                        }
+                    }
+
+                    override fun onAdFailedToShowFullScreenContent(fullScreenContentError: FullScreenContentError) {
+                        managerScope.launch {
+                            appOpenAd = null
+                            isShowingAd = false
+                            notifyCompleteOnce()
+                            loadAd()
+                        }
+                    }
+
+                    override fun onAdShowedFullScreenContent() {
+                        managerScope.launch {
+                            isShowingAd = true
+                        }
+                    }
+                }
+                isShowingAd = true
+                try {
+                    ad.show(activity)
+                } catch (error: Exception) {
+                    appOpenAd = null
+                    isShowingAd = false
+                    Log.w(AdsUiLogTags.APP_OPEN_AD_CONTROLLER, "Failed to display the App Open ad.", error)
+                    diagnostics?.recordNonFatal(
+                        throwable = error,
+                        attributes = mapOf(
+                            "source" to AdsUiLogTags.APP_OPEN_AD_CONTROLLER,
+                            "action" to "showAd",
+                        ),
+                    )
+                    notifyCompleteOnce()
+                    loadAd()
+                }
+            } finally {
+                isDisplayRequestInFlight = false
             }
         }
     }

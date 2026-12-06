@@ -34,7 +34,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.extensions.sendEmailToDeveloper
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl

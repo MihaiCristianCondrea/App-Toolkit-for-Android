@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote
 
+import androidx.annotation.VisibleForTesting
 import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -31,8 +32,8 @@ import kotlinx.coroutines.flow.asStateFlow
  * asynchronous and starts during app startup, so an ad surface composed early would otherwise either
  * crash or silently give up and never retry.
  *
- * `AppOpenAdController` is the only writer; ad views observe [isReady] and start their request when, and
- * only when, it turns `true`.
+ * [DefaultAdsSdkInitializer] is the only writer; ad views observe [isReady] and start their request
+ * when, and only when, it turns `true`.
  */
 object AdsSdkState {
 
@@ -41,9 +42,14 @@ object AdsSdkState {
     /** `true` once `MobileAds.initialize` has been called for this process. */
     val isReady: StateFlow<Boolean> = readyState.asStateFlow()
 
-    /** Marks the SDK as initialized. Called by `AppOpenAdController` and nothing else. */
-    fun markInitialized() {
+    /** Marks the SDK as initialized. Called by [DefaultAdsSdkInitializer] and nothing else. */
+    internal fun markInitialized() {
         readyState.value = true
+    }
+
+    @VisibleForTesting
+    internal fun reset() {
+        readyState.value = false
     }
 
     /**

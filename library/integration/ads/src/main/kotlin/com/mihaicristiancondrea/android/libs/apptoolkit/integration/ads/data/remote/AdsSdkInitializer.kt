@@ -17,31 +17,27 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote
 
-import android.Manifest
-import android.content.Context
-import androidx.annotation.RequiresPermission
-import com.google.android.libraries.ads.mobile.sdk.MobileAds
-import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
+import kotlinx.coroutines.flow.StateFlow
 
 /**
- * SDK initialization boundary. The ads controller controls one-time initialization with the host
- * ID before any ad is loaded; tests can replace this boundary without invoking the SDK.
+ * Owns one-time Google Mobile Ads SDK initialization and readiness publication.
+ *
+ * Implementations validate the host application ID, serialize concurrent initialization requests,
+ * start the Mobile Ads SDK off the main thread, and publish readiness once initialization succeeds.
+ * Tests can replace this boundary without invoking the Android SDK.
  */
-fun interface AdsSdkInitializer {
+interface AdsSdkInitializer {
 
-    /** Initializes the Mobile Ads SDK with [config]. */
-    fun initialize(context: Context, config: InitializationConfig)
+    /** Whether the Mobile Ads SDK has been initialized in this process. */
+    val isReady: StateFlow<Boolean>
 
-    companion object {
-        /**
-         * The production initializer.
-         *
-         * `android.permission.INTERNET` is declared by this module's own manifest rather than left
-         * to the host, so the permission the SDK needs merges in wherever the toolkit is consumed.
-         */
-        @get:RequiresPermission(Manifest.permission.INTERNET)
-        val Default: AdsSdkInitializer = AdsSdkInitializer { context, config ->
-            MobileAds.initialize(context, config) {}
-        }
-    }
+    /**
+     * Initializes the Mobile Ads SDK at most once and publishes readiness on success.
+     *
+     * @param disableNativeValidator Disables the Next-Gen SDK native ad validator overlay.
+     *   Defaults to `true` (off); pass `false` to opt in while testing native ad placements.
+     * @return `true` when the SDK is initialized, or `false` when the host declares no valid
+     *   AdMob application ID or initialization fails.
+     */
+    suspend fun ensureInitialized(disableNativeValidator: Boolean = true): Boolean
 }

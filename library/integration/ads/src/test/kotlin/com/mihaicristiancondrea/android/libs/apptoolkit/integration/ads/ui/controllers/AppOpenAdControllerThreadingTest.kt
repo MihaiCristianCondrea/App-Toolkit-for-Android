@@ -15,31 +15,35 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers
 
 import android.app.Activity
-import android.content.Context
 import com.google.android.libraries.ads.mobile.sdk.appopen.AppOpenAd
 import com.google.android.libraries.ads.mobile.sdk.common.AdLoadCallback
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.FakeAdsSettingsRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkObject
 import io.mockk.slot
 import io.mockk.unmockkObject
-import kotlin.test.assertNull
-import kotlin.test.assertSame
 import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import kotlin.test.assertNull
+import kotlin.test.assertSame
 
-@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
+@OptIn(ExperimentalCoroutinesApi::class)
 class AppOpenAdControllerThreadingTest {
+
     @Test
     fun `load callbacks publish their state only on the injected main dispatcher`() = runTest {
         val dispatchers = object : DispatcherProvider {
@@ -48,14 +52,20 @@ class AppOpenAdControllerThreadingTest {
             override val default: CoroutineDispatcher = io
             override val unconfined: CoroutineDispatcher = io
         }
-        val context = mockk<Context>()
+        val sdkInitializer = object : AdsSdkInitializer {
+            override val isReady: StateFlow<Boolean> = MutableStateFlow(true)
+            override suspend fun ensureInitialized(disableNativeValidator: Boolean): Boolean = true
+        }
         val controller = AppOpenAdController(
-            context = context,
             dispatchers = dispatchers,
-            adMobAppIdDataSource = { "ca-app-pub-1234567890123456~1234567890" },
-            adsSdkInitializer = { _, _ -> },
+            adsSdkInitializer = sdkInitializer,
             adsSettingsRepository = FakeAdsSettingsRepository(),
         )
+        val activity = mockk<Activity>(relaxed = true) {
+            every { isFinishing } returns false
+            every { isDestroyed } returns false
+            every { isChangingConfigurations } returns false
+        }
         val callback = slot<AdLoadCallback<AppOpenAd>>()
         mockkObject(AppOpenAd.Companion)
         every { AppOpenAd.load(any(), capture(callback)) } returns Unit
@@ -63,11 +73,11 @@ class AppOpenAdControllerThreadingTest {
             val initialization = async { controller.initializeAds("unit") }
             runCurrent()
             initialization.await()
-            controller.showAdIfAvailable(mockk<Activity>(), backgroundScope)
+            controller.showAdIfAvailable(activity = activity, scope = backgroundScope)
             runCurrent()
             val manager = AppOpenAdController::class.java.getDeclaredField("appOpenAdManager").apply {
                 isAccessible = true
-            }.get(controller)
+            }.get(controller)!!
             val adField = manager.javaClass.getDeclaredField("appOpenAd").apply { isAccessible = true }
             val ad = mockk<AppOpenAd>()
             callback.captured.onAdLoaded(ad)

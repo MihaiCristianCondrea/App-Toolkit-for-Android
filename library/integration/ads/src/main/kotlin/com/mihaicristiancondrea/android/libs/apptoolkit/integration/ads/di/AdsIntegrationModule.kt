@@ -17,17 +17,20 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.AppOpenAdController
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.DefaultAdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.DefaultAdsPreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.DefaultAdsSdkInitializer
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.DefaultAdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers.AppOpenAdController
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NoDataNativeAdCard
 import org.koin.compose.koinInject
 import org.koin.core.module.Module
@@ -37,7 +40,7 @@ import org.koin.dsl.module
 import org.koin.dsl.onClose
 
 /**
- * Binds ad settings and the controller to one shared ads source, the reporter the ad slots log
+ * Binds ad settings, SDK initialization, the App Open ad controller, the reporter ad slots log
  * failures through, and the [NoDataAdContent] that `NoDataScreen` shows. Hosts supply placement
  * configuration separately: the no-data ad reads the [AdsConfig] bound with
  * [AdsQualifiers.NO_DATA_NATIVE_AD].
@@ -54,11 +57,19 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
         )
     } onClose { source -> source?.close() }
 
-    single<AppOpenAdController> {
-        AppOpenAdController(
+    single<AdsSdkInitializer> {
+        DefaultAdsSdkInitializer(
             context = get(),
             dispatchers = get(),
             adMobAppIdDataSource = get(),
+            diagnostics = get(),
+        )
+    }
+
+    single<AppOpenAdController> {
+        AppOpenAdController(
+            dispatchers = get(),
+            adsSdkInitializer = get(),
             adsSettingsRepository = get(),
             diagnostics = get(),
         )
