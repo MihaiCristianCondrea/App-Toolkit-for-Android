@@ -6,8 +6,15 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 
 ## Owns
 
-- Review repository contract/implementation, review outcome/host models, and `data/local` review sources.
-- Normal and forced in-app-review use cases.
+- Play Review SDK communication, availability preparation, single-use `ReviewInfo` handoff,
+  activity availability validation, and main-thread flow launches in `ReviewRemoteDataSource` and
+  `DefaultReviewRemoteDataSource` (`data/remote`).
+- Persisted session count and prompt-history storage in `ReviewPreferencesDataSource` and
+  `DefaultReviewPreferencesDataSource` (`data/local`).
+- Coordination of persisted preferences, serialized automatic/forced requests, and remote review
+  calls in `ReviewRepository` and `DefaultReviewRepository` (`data/repositories`).
+- Normal and forced in-app review use cases (`RequestInAppReviewUseCase`,
+  `ForceInAppReviewUseCase`) and domain models (`ReviewHost`, `ReviewOutcome`).
 - The `ReviewHost(activity)` factory for the Play review flow, and the `Context` install source
   checks in `data/extensions` (`installingPackageNameOrNull`, `hasPlayStore`,
   `isInstalledFromPlayStore`) that decide whether to ask.
@@ -19,10 +26,10 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 
 ## Depends on
 
-- `:library:core:system` for the Play Store package visibility check.
-
-- [`:library:core:common`](../../core/common/README.md) for shared contracts and results.
-- [`:library:core:datastore`](../../core/datastore/README.md) for prompt history/eligibility
+- [`:library:core:system`](../../core/system/README.md) for the Play Store package visibility check.
+- [`:library:core:common`](../../core/common/README.md) for `DispatcherProvider`,
+  `Activity.isAvailableAt`, and shared failure helpers.
+- [`:library:core:datastore`](../../core/datastore/README.md) for prompt history and eligibility
   persistence.
 
 ## Used by
@@ -38,37 +45,47 @@ flowchart TD
     Feature[Feature event] --> Choice{Forced request?}
     Choice -->|no| Normal[RequestInAppReviewUseCase]
     Choice -->|yes| Forced[ForceInAppReviewUseCase]
-    Normal --> Repo[ReviewRepository]
-    Forced --> Repo
-    Repo --> Store[Review preference source]
+    Normal --> Lock[DefaultReviewRepository request lock]
+    Forced --> Lock
+    Lock --> Store[ReviewPreferencesDataSource]
     Store --> Eligible{Normal session / prompt eligibility met?}
     Normal --> Eligible
     Eligible -->|no| Skipped[ReviewOutcome.NotEligible]
-    Eligible -->|yes| Manager[Play ReviewManager]
-    Forced -->|availability check bypasses throttling| Manager
-    Host[ReviewHost activity boundary] --> Manager
-    Manager --> Outcome[ReviewOutcome]
+    Eligible -->|yes| Remote[ReviewRemoteDataSource]
+    Forced -->|availability check bypasses throttling| Remote
+    Host[ReviewHost activity boundary] --> Remote
+    Remote --> Available{Activity RESUMED and Play available?}
+    Available -->|no| Unavailable[ReviewOutcome.Unavailable]
+    Available -->|yes| Launch[Single-use ReviewInfo launch on main]
+    Launch --> Outcome[ReviewOutcome]
     Outcome -->|normal successful launch records prompted flag| Store
     Normal -->|after every invocation| Increment[Increment session count]
     Increment --> Store
     Outcome --> Feature
+    Unavailable --> Feature
     Skipped --> Feature
 ```
 
 ## Architectural decisions
 
-- The normal use case owns the three-session/previous-prompt eligibility rule; the repository owns
-  prompt-history persistence and Play Review calls, so every caller observes the same stored facts.
+- Play Review SDK communication, Play Store install checks, `ReviewInfo` preparation, and dialog
+  launching live behind `ReviewRemoteDataSource` (`DefaultReviewRemoteDataSource`).
+  `DefaultReviewRepository` coordinates `ReviewPreferencesDataSource` and `ReviewRemoteDataSource`
+  without calling `ReviewManagerFactory` directly.
+- `DefaultReviewRemoteDataSource` dispatches package visibility and `requestReviewFlow` calls on
+  `dispatchers.io`, and launches `launchReviewFlow` on `dispatchers.main` regardless of the
+  caller's dispatcher. It validates `activity.isAvailableAt(Lifecycle.State.RESUMED)` before
+  requesting, after suspending on `requestReviewFlow`, and immediately before launching.
+- Prepared single-use `ReviewInfo` instances are held in an `AtomicReference` and claimed with
+  `getAndSet(null)` inside a launch mutex, so concurrent callers cannot reuse the same token.
+  Play `Task` callbacks are guarded against duplicate completion and ignored after coroutine
+  cancellation.
+- `RequestInAppReviewUseCase` and `ForceInAppReviewUseCase` serialize full review requests through
+  `DefaultReviewRepository`'s internal request mutex, preventing overlapping automatic and forced
+  requests from racing on session count, prompt history, or prepared review tokens.
 - Both use cases check availability before launching, so an eligible user on an install Play cannot
-  serve gets `Unavailable` rather than `Failed`. The two mean different things to a caller: a device
-  that was never going to show a dialog, versus a launch that should have worked. Neither sets the
-  prompt flag, so the user still gets their one prompt once Play can serve it.
-- The repository dispatches its own work rather than trusting callers to. `launchReviewFlow` puts a
-  dialog in front of an activity, so it runs on the main thread whatever dispatcher it is called
-  from; the availability check reads the package manager over binder, so it runs on IO. A caller
-  wrapping the use case in its own `withContext(io)` no longer decides where the dialog is shown.
-- Forced and normal use cases express different product intent while sharing one SDK/repository
-  implementation.
+  serve gets `Unavailable` rather than `Failed`. Neither sets the prompt flag, so the user still
+  gets their one prompt once Play can serve it.
 - Activity access is represented by `ReviewHost`; the repository does not retain a feature screen
   or assume a global activity.
 - Persisted review preference reads and writes translate storage failures to `StorageException`
@@ -77,14 +94,22 @@ flowchart TD
 
 ## Public contracts
 
-- `ReviewRepository`, review use cases, `ReviewHost`, and `ReviewOutcome`. Persisted preference
-  reads and writes on `DefaultReviewRepository` report storage failures as `StorageException`.
+- `ReviewRepository`, `ReviewPreferencesDataSource`, `ReviewRemoteDataSource`,
+  `RequestInAppReviewUseCase`, `ForceInAppReviewUseCase`, `ReviewHost`, `ReviewOutcome`, and
+  `reviewModule`. Persisted preference reads and writes on `DefaultReviewRepository` report
+  storage failures as `StorageException`.
 - `ReviewHost(activity)`, which builds the host from the activity a page reads from
   `LocalActivity.current`. It replaced About's `GmsHostFactory`.
 
 ## Internal implementations
 
-- Eligibility/throttling persistence and Play ReviewManager calls.
+- `DefaultReviewPreferencesDataSource` (`data/local`): DataStore reads and writes for session
+  count and prompted flag.
+- `DefaultReviewRemoteDataSource` (`data/remote`): Play `ReviewManager` calls, activity
+  availability validation, atomic single-use `ReviewInfo` handoff, main-thread launches, and
+  cancellable single-resume task bridging.
+- `DefaultReviewRepository` (`data/repositories`): coordinates local preferences and remote review
+  calls with serialized automatic/forced request locking.
 
 ## Host checklist
 
@@ -96,4 +121,7 @@ where it survives configuration change (the ViewModel, not an Activity field), a
 
 ## Current risks
 
-Repository and use-case packages follow integration.review. Prompting still requires a valid ReviewHost and Google Play availability; eligibility does not guarantee that Play displays a prompt: Play applies its own quota and silently shows nothing when it is spent, and the returned task completes successfully either way, so `Launched` means the flow was handed to Play, not that a dialog appeared.
+Prompting still requires a valid `ReviewHost` and Google Play availability. Eligibility does not
+guarantee that Play displays a prompt: Play applies its own quota and silently shows nothing when
+it is spent, and the returned task completes successfully either way, so `Launched` means the flow
+was handed to Play, not that a dialog appeared.

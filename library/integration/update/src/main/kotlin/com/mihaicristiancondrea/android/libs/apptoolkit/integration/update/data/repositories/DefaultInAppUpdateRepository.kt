@@ -18,92 +18,86 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories
 
 import androidx.lifecycle.Lifecycle
-import com.google.android.play.core.appupdate.AppUpdateManagerFactory
-import com.google.android.play.core.appupdate.AppUpdateOptions
+import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateResult
-import kotlinx.coroutines.channels.awaitClose
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.DefaultInAppUpdateRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.InAppUpdateRemoteDataSource
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.flow
 
 /**
- * Data-layer implementation for Play Core in-app updates.
+ * Coordinates Play Core in-app update eligibility checks, availability validation, and outcome
+ * mapping over [InAppUpdateRemoteDataSource].
  *
- * Play Core listeners cannot be removed, so results that arrive after coroutine cancellation are
- * ignored. Because an active coroutine does not guarantee that its host activity is still alive,
- * this repository validates [isAvailable] before querying Play Core and after the asynchronous
- * response arrives, and requires [Lifecycle.State.RESUMED] via [isAvailableAt] immediately before
- * launching or resuming an immediate update flow. Activity availability failures emit
- * [InAppUpdateResult.HostUnavailable], while Play Core and launch failures emit
- * [InAppUpdateResult.Failed].
+ * Validates [isAvailable] before querying Play Core and after the asynchronous response arrives,
+ * checks coroutine cancellation before proceeding, and requires [Lifecycle.State.RESUMED] via
+ * [isAvailableAt] immediately before launching or resuming an immediate update flow. Activity
+ * availability failures emit [InAppUpdateResult.HostUnavailable], while Play Core and launch
+ * failures emit [InAppUpdateResult.Failed].
  */
-class DefaultInAppUpdateRepository : InAppUpdateRepository {
-    override fun requestUpdate(host: InAppUpdateHost): Flow<InAppUpdateResult> = callbackFlow {
+class DefaultInAppUpdateRepository internal constructor(
+    private val remoteDataSource: InAppUpdateRemoteDataSource,
+) : InAppUpdateRepository {
+
+    constructor() : this(
+        remoteDataSource = DefaultInAppUpdateRemoteDataSource(),
+    )
+
+    override fun requestUpdate(host: InAppUpdateHost): Flow<InAppUpdateResult> = flow {
         if (!host.activity.isAvailable) {
-            trySend(element = InAppUpdateResult.HostUnavailable)
-            close()
-            return@callbackFlow
+            emit(value = InAppUpdateResult.HostUnavailable)
+            return@flow
         }
 
-        val appUpdateManager = AppUpdateManagerFactory.create(host.activity)
+        val appUpdateInfo: AppUpdateInfo = try {
+            remoteDataSource.requestUpdateInfo(activity = host.activity)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Throwable) {
+            currentCoroutineContext().ensureActive()
+            emit(value = InAppUpdateResult.Failed)
+            return@flow
+        }
 
-        appUpdateManager.appUpdateInfo
-            .addOnSuccessListener { appUpdateInfo ->
-                if (!isActive) return@addOnSuccessListener
-                if (!host.activity.isAvailable) {
-                    trySend(element = InAppUpdateResult.HostUnavailable)
-                    close()
-                    return@addOnSuccessListener
-                }
+        currentCoroutineContext().ensureActive()
+        if (!host.activity.isAvailable) {
+            emit(value = InAppUpdateResult.HostUnavailable)
+            return@flow
+        }
 
-                val updateAvailability = appUpdateInfo.updateAvailability()
-                val isImmediateAllowed =
-                    appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
+        val updateAvailability = appUpdateInfo.updateAvailability()
+        val isImmediateAllowed = appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
 
-                when (updateAvailability) {
-                    UpdateAvailability.UPDATE_AVAILABLE,
-                    UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
-                    -> {
-                        if (!isImmediateAllowed) {
-                            trySend(element = InAppUpdateResult.NotAllowed)
-                        } else if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
-                            trySend(element = InAppUpdateResult.HostUnavailable)
-                        } else {
-                            val updateOptions =
-                                AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
-                            val started = runCatching {
-                                appUpdateManager.startUpdateFlowForResult(
-                                    appUpdateInfo,
-                                    host.updateResultLauncher,
-                                    updateOptions,
-                                )
-                            }.getOrDefault(defaultValue = false)
-                            trySend(
-                                element = if (started) {
-                                    InAppUpdateResult.Started
-                                } else {
-                                    InAppUpdateResult.Failed
-                                },
-                            )
-                        }
+        val result: InAppUpdateResult = when (updateAvailability) {
+            UpdateAvailability.UPDATE_AVAILABLE,
+            UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
+            -> when {
+                !isImmediateAllowed -> InAppUpdateResult.NotAllowed
+
+                !host.activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED) ->
+                    InAppUpdateResult.HostUnavailable
+
+                else -> {
+                    currentCoroutineContext().ensureActive()
+                    if (remoteDataSource.startImmediateUpdate(host = host, updateInfo = appUpdateInfo)) {
+                        InAppUpdateResult.Started
+                    } else {
+                        InAppUpdateResult.Failed
                     }
-
-                    else -> trySend(element = InAppUpdateResult.NotAvailable)
                 }
-                close()
-            }
-            .addOnFailureListener {
-                if (!isActive) return@addOnFailureListener
-                trySend(element = InAppUpdateResult.Failed)
-                close()
             }
 
-        awaitClose()
+            else -> InAppUpdateResult.NotAvailable
+        }
+
+        emit(value = result)
     }
 }
-

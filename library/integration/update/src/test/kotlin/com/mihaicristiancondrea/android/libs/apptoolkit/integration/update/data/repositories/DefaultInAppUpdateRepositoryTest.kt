@@ -22,29 +22,27 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
-import com.google.android.gms.tasks.OnFailureListener
+import com.google.android.gms.tasks.OnCanceledListener
 import com.google.android.gms.tasks.OnSuccessListener
 import com.google.android.gms.tasks.Task
 import com.google.android.play.core.appupdate.AppUpdateInfo
 import com.google.android.play.core.appupdate.AppUpdateManager
-import com.google.android.play.core.appupdate.AppUpdateManagerFactory
-import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.DefaultInAppUpdateRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.InAppUpdateRemoteDataSource
 import io.mockk.every
 import io.mockk.mockk
-import io.mockk.mockkStatic
 import io.mockk.slot
-import io.mockk.unmockkAll
 import io.mockk.verify
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
-import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -52,159 +50,140 @@ import org.junit.jupiter.api.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class DefaultInAppUpdateRepositoryTest {
 
-    private val repository = DefaultInAppUpdateRepository()
-
-    @AfterEach
-    fun tearDown() {
-        unmockkAll()
-    }
-
     @Test
     fun `emits started when immediate update is available`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
-        every {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        } returns true
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.UPDATE_AVAILABLE,
+            immediateAllowed = true,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(
+            onRequestUpdateInfo = { info },
+            onStartImmediateUpdate = { _, _ -> true },
+        )
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.Started), results)
-        verify(exactly = 1) {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        }
+        assertEquals(1, remote.startCalls)
     }
 
     @Test
     fun `emits started when resuming an immediate update already in progress`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
-        every {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        } returns true
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
+            immediateAllowed = true,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(
+            onRequestUpdateInfo = { info },
+            onStartImmediateUpdate = { _, _ -> true },
+        )
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.Started), results)
-        verify(exactly = 1) {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        }
+        assertEquals(1, remote.startCalls)
     }
 
     @Test
     fun `emits started for an available plain activity without LifecycleOwner`() = runTest {
         val activity = plainActivity()
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
-        every {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        } returns true
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.UPDATE_AVAILABLE,
+            immediateAllowed = true,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(
+            onRequestUpdateInfo = { info },
+            onStartImmediateUpdate = { _, _ -> true },
+        )
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.Started), results)
+        assertEquals(1, remote.startCalls)
     }
 
     @Test
     fun `emits not allowed when immediate updates are disabled`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns false
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.UPDATE_AVAILABLE,
+            immediateAllowed = false,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(onRequestUpdateInfo = { info })
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.NotAllowed), results)
+        assertEquals(0, remote.startCalls)
     }
 
     @Test
     fun `emits not available when no update exists`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_NOT_AVAILABLE
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.UPDATE_NOT_AVAILABLE,
+            immediateAllowed = true,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(onRequestUpdateInfo = { info })
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.NotAvailable), results)
+        assertEquals(0, remote.startCalls)
     }
 
     @Test
     fun `emits failed when update info request fails`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns failureTask(Exception("boom"))
+        val host = hostFor(activity = activity)
+        val remote = FakeInAppUpdateRemoteDataSource(
+            onRequestUpdateInfo = { throw Exception("boom") },
+        )
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.Failed), results)
+        assertEquals(0, remote.startCalls)
     }
 
     @Test
     fun `emits failed when launching immediate update flow fails`() = runTest {
         val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-        val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-        val manager = mockk<AppUpdateManager>()
-        val info = mockk<AppUpdateInfo>()
-        mockkStatic(AppUpdateManagerFactory::class)
-        every { AppUpdateManagerFactory.create(activity) } returns manager
-        every { manager.appUpdateInfo } returns successTask(info)
-        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
-        every {
-            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
-        } returns false
+        val host = hostFor(activity = activity)
+        val info = updateInfo(
+            availability = UpdateAvailability.UPDATE_AVAILABLE,
+            immediateAllowed = true,
+        )
+        val remote = FakeInAppUpdateRemoteDataSource(
+            onRequestUpdateInfo = { info },
+            onStartImmediateUpdate = { _, _ -> false },
+        )
+        val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
         val results = repository.requestUpdate(host = host).toList()
 
         assertEquals(listOf(InAppUpdateResult.Failed), results)
+        assertEquals(1, remote.startCalls)
     }
 
     @Test
-    fun `emits host unavailable and skips Play Core when activity is unavailable before request`() =
+    fun `emits host unavailable and skips remote query when activity is unavailable before request`() =
         runTest {
-            mockkStatic(AppUpdateManagerFactory::class)
-            val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
+            val remote = FakeInAppUpdateRemoteDataSource()
+            val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
             val unavailableActivities = listOf(
                 plainActivity(isFinishing = true),
                 plainActivity(isDestroyed = true),
@@ -212,17 +191,15 @@ class DefaultInAppUpdateRepositoryTest {
             )
 
             unavailableActivities.forEach { activity ->
-                val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-
-                val results = repository.requestUpdate(host = host).toList()
-
+                val results = repository.requestUpdate(host = hostFor(activity = activity)).toList()
                 assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
             }
-            verify(exactly = 0) { AppUpdateManagerFactory.create(any()) }
+            assertEquals(0, remote.requestCalls)
+            assertEquals(0, remote.startCalls)
         }
 
     @Test
-    fun `emits host unavailable without launching when activity becomes unavailable during async update info query`() =
+    fun `emits host unavailable without launching when activity becomes unavailable during async query`() =
         runTest {
             var isFinishingFlag = false
             val activity = mockk<Activity>(relaxed = true) {
@@ -230,37 +207,33 @@ class DefaultInAppUpdateRepositoryTest {
                 every { isDestroyed } returns false
                 every { isChangingConfigurations } returns false
             }
-            val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-            val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-            val manager = mockk<AppUpdateManager>()
-            val info = mockk<AppUpdateInfo>()
-            val successSlot = slot<OnSuccessListener<AppUpdateInfo>>()
-            val task = deferredTask(successSlot = successSlot)
-            mockkStatic(AppUpdateManagerFactory::class)
-            every { AppUpdateManagerFactory.create(activity) } returns manager
-            every { manager.appUpdateInfo } returns task
-            every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-            every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
+            val info = updateInfo(
+                availability = UpdateAvailability.UPDATE_AVAILABLE,
+                immediateAllowed = true,
+            )
+            val queryGate = CompletableDeferred<AppUpdateInfo>()
+            val remote = FakeInAppUpdateRemoteDataSource(
+                onRequestUpdateInfo = { queryGate.await() },
+            )
+            val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
             val results = mutableListOf<InAppUpdateResult>()
             val job = launch {
-                repository.requestUpdate(host = host).toList(results)
+                repository.requestUpdate(host = hostFor(activity = activity)).toList(results)
             }
             advanceUntilIdle()
 
             isFinishingFlag = true
-            successSlot.captured.onSuccess(info)
+            queryGate.complete(info)
             advanceUntilIdle()
 
             assertTrue(job.isCompleted)
             assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
-            verify(exactly = 0) {
-                manager.startUpdateFlowForResult(any(), any<ActivityResultLauncher<IntentSenderRequest>>(), any())
-            }
+            assertEquals(0, remote.startCalls)
         }
 
     @Test
-    fun `emits host unavailable without launching when activity leaves RESUMED state before launching update flow`() =
+    fun `emits host unavailable without launching when activity leaves RESUMED before launching`() =
         runTest {
             var currentState = Lifecycle.State.RESUMED
             val lifecycle = mockk<Lifecycle> {
@@ -272,50 +245,53 @@ class DefaultInAppUpdateRepositoryTest {
                 every { isChangingConfigurations } returns false
                 every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
             }
-            val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-            val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-            val manager = mockk<AppUpdateManager>()
-            val info = mockk<AppUpdateInfo>()
-            val successSlot = slot<OnSuccessListener<AppUpdateInfo>>()
-            val task = deferredTask(successSlot = successSlot)
-            mockkStatic(AppUpdateManagerFactory::class)
-            every { AppUpdateManagerFactory.create(activity) } returns manager
-            every { manager.appUpdateInfo } returns task
-            every { info.updateAvailability() } returns UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS
-            every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
+            val info = updateInfo(
+                availability = UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
+                immediateAllowed = true,
+            )
+            val queryGate = CompletableDeferred<AppUpdateInfo>()
+            val remote = FakeInAppUpdateRemoteDataSource(
+                onRequestUpdateInfo = { queryGate.await() },
+            )
+            val repository = DefaultInAppUpdateRepository(remoteDataSource = remote)
 
             val results = mutableListOf<InAppUpdateResult>()
             val job = launch {
-                repository.requestUpdate(host = host).toList(results)
+                repository.requestUpdate(host = hostFor(activity = activity)).toList(results)
             }
             advanceUntilIdle()
 
             currentState = Lifecycle.State.STARTED
-            successSlot.captured.onSuccess(info)
+            queryGate.complete(info)
             advanceUntilIdle()
 
             assertTrue(job.isCompleted)
             assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
-            verify(exactly = 0) {
-                manager.startUpdateFlowForResult(any(), any<ActivityResultLauncher<IntentSenderRequest>>(), any())
-            }
+            assertEquals(0, remote.startCalls)
         }
 
     @Test
-    fun `ignores Play Core response after collector cancellation without launching update flow`() =
+    fun `obsolete Play Core callback after collector cancellation does not initiate an update`() =
         runTest {
             val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
-            val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-            val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
-            val manager = mockk<AppUpdateManager>()
-            val info = mockk<AppUpdateInfo>()
+            val host = hostFor(activity = activity)
+            val manager: AppUpdateManager = mockk(relaxed = true)
+            val info = updateInfo(
+                availability = UpdateAvailability.UPDATE_AVAILABLE,
+                immediateAllowed = true,
+            )
             val successSlot = slot<OnSuccessListener<AppUpdateInfo>>()
-            val task = deferredTask(successSlot = successSlot)
-            mockkStatic(AppUpdateManagerFactory::class)
-            every { AppUpdateManagerFactory.create(activity) } returns manager
+            val task = mockk<Task<AppUpdateInfo>>(relaxed = true)
+            every { task.addOnSuccessListener(capture(successSlot)) } returns task
+            every { task.addOnFailureListener(any()) } returns task
+            every { task.addOnCanceledListener(any<OnCanceledListener>()) } returns task
             every { manager.appUpdateInfo } returns task
-            every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
-            every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
+
+            val repository = DefaultInAppUpdateRepository(
+                remoteDataSource = DefaultInAppUpdateRemoteDataSource(
+                    appUpdateManagerFactory = { manager },
+                ),
+            )
 
             val results = mutableListOf<InAppUpdateResult>()
             val job = launch {
@@ -330,9 +306,26 @@ class DefaultInAppUpdateRepositoryTest {
 
             assertTrue(results.isEmpty())
             verify(exactly = 0) {
-                manager.startUpdateFlowForResult(any(), any<ActivityResultLauncher<IntentSenderRequest>>(), any())
+                manager.startUpdateFlowForResult(
+                    any(),
+                    any<ActivityResultLauncher<IntentSenderRequest>>(),
+                    any(),
+                )
             }
         }
+
+    private fun hostFor(activity: Activity): InAppUpdateHost = InAppUpdateHost(
+        activity = activity,
+        updateResultLauncher = mockk(relaxed = true),
+    )
+
+    private fun updateInfo(
+        availability: Int,
+        immediateAllowed: Boolean,
+    ): AppUpdateInfo = mockk {
+        every { updateAvailability() } returns availability
+        every { isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns immediateAllowed
+    }
 
     private fun plainActivity(
         isFinishing: Boolean = false,
@@ -361,30 +354,28 @@ class DefaultInAppUpdateRepositoryTest {
         }
     }
 
-    private fun <T> deferredTask(successSlot: io.mockk.CapturingSlot<OnSuccessListener<T>>): Task<T> {
-        val task = mockk<Task<T>>(relaxed = true)
-        every { task.addOnSuccessListener(capture(successSlot)) } returns task
-        every { task.addOnFailureListener(any()) } returns task
-        return task
-    }
+    private class FakeInAppUpdateRemoteDataSource(
+        private val onRequestUpdateInfo: suspend (Activity) -> AppUpdateInfo = {
+            error("Unexpected requestUpdateInfo")
+        },
+        private val onStartImmediateUpdate: (InAppUpdateHost, AppUpdateInfo) -> Boolean = { _, _ ->
+            true
+        },
+    ) : InAppUpdateRemoteDataSource {
+        var requestCalls: Int = 0
+        var startCalls: Int = 0
 
-    private fun <T> successTask(result: T): Task<T> {
-        val task = mockk<Task<T>>(relaxed = true)
-        every { task.addOnSuccessListener(any()) } answers {
-            firstArg<OnSuccessListener<T>>().onSuccess(result)
-            task
+        override suspend fun requestUpdateInfo(activity: Activity): AppUpdateInfo {
+            requestCalls++
+            return onRequestUpdateInfo(activity)
         }
-        every { task.addOnFailureListener(any()) } returns task
-        return task
-    }
 
-    private fun <T> failureTask(exception: Exception): Task<T> {
-        val task = mockk<Task<T>>(relaxed = true)
-        every { task.addOnSuccessListener(any()) } returns task
-        every { task.addOnFailureListener(any()) } answers {
-            firstArg<OnFailureListener>().onFailure(exception)
-            task
+        override fun startImmediateUpdate(
+            host: InAppUpdateHost,
+            updateInfo: AppUpdateInfo,
+        ): Boolean {
+            startCalls++
+            return onStartImmediateUpdate(host, updateInfo)
         }
-        return task
     }
 }

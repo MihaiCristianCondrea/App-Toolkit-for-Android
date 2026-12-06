@@ -17,24 +17,35 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories
 
+import android.app.Activity
 import androidx.datastore.core.CorruptionException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local.ReviewPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.remote.ReviewRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
+import io.mockk.mockk
 import java.io.IOException
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
-import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class DefaultReviewRepositoryTest {
 
     @Test
@@ -44,7 +55,7 @@ class DefaultReviewRepositoryTest {
                 sessionCountReadFailure = IOException("disk"),
                 hasPromptedReadFailure = CorruptionException("corrupt"),
             ),
-            dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
+            remoteDataSource = FakeReviewRemoteDataSource(),
         )
 
         val sessionError = assertFailsWith<StorageException> { repository.sessionCount().first() }
@@ -62,7 +73,7 @@ class DefaultReviewRepositoryTest {
             preferences = FakeReviewPreferencesDataSource(
                 writeFailure = IOException("disk full"),
             ),
-            dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
+            remoteDataSource = FakeReviewRemoteDataSource(),
         )
 
         val incrementError = assertFailsWith<StorageException> {
@@ -78,7 +89,6 @@ class DefaultReviewRepositoryTest {
 
     @Test
     fun `existing StorageException cancellation and programming errors pass through unchanged`() = runTest {
-        val dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler))
         val existing = StorageException(reason = StorageException.Reason.BUSY)
 
         val existingRepo = DefaultReviewRepository(
@@ -86,7 +96,7 @@ class DefaultReviewRepositoryTest {
                 sessionCountReadFailure = existing,
                 writeFailure = existing,
             ),
-            dispatchers = dispatchers,
+            remoteDataSource = FakeReviewRemoteDataSource(),
         )
         assertSame(existing, assertFailsWith<StorageException> { existingRepo.sessionCount().first() })
         assertSame(existing, assertFailsWith<StorageException> { existingRepo.incrementSessionCount() })
@@ -96,7 +106,7 @@ class DefaultReviewRepositoryTest {
                 sessionCountReadFailure = CancellationException("cancelled"),
                 writeFailure = CancellationException("cancelled"),
             ),
-            dispatchers = dispatchers,
+            remoteDataSource = FakeReviewRemoteDataSource(),
         )
         assertFailsWith<CancellationException> { cancelledRepo.sessionCount().collect() }
         assertFailsWith<CancellationException> { cancelledRepo.setHasPromptedReview(value = true) }
@@ -106,31 +116,146 @@ class DefaultReviewRepositoryTest {
                 hasPromptedReadFailure = IllegalStateException("bug"),
                 writeFailure = IllegalArgumentException("bug"),
             ),
-            dispatchers = dispatchers,
+            remoteDataSource = FakeReviewRemoteDataSource(),
         )
         assertFailsWith<IllegalStateException> { bugRepo.hasPromptedReview().first() }
         assertFailsWith<IllegalArgumentException> { bugRepo.incrementSessionCount() }
     }
 
+    @Test
+    fun `concurrent automatic review requests serialize eligibility and prompt history`() = runTest {
+        val preferences = FakeReviewPreferencesDataSource(initialSessionCount = 3)
+        val firstLaunchGate = CompletableDeferred<Unit>()
+        val remote = FakeReviewRemoteDataSource(
+            onLaunchReview = {
+                firstLaunchGate.await()
+                true
+            },
+        )
+        val repository = DefaultReviewRepository(
+            preferences = preferences,
+            remoteDataSource = remote,
+        )
+        val requestUseCase = RequestInAppReviewUseCase(reviewRepository = repository)
+        val host = ReviewHost(activity = mockk(relaxed = true))
+
+        val firstRequest = async { requestUseCase(host = host) }
+        val secondRequest = async { requestUseCase(host = host) }
+        advanceUntilIdle()
+
+        assertEquals(1, remote.availabilityCalls)
+        assertEquals(1, remote.launchCalls)
+
+        firstLaunchGate.complete(Unit)
+        advanceUntilIdle()
+
+        assertEquals(ReviewOutcome.Launched, firstRequest.await())
+        assertEquals(ReviewOutcome.NotEligible, secondRequest.await())
+        assertEquals(1, remote.availabilityCalls)
+        assertEquals(1, remote.launchCalls)
+        assertEquals(1, remote.maxConcurrentCalls)
+        assertTrue(preferences.hasPromptedReview.first())
+        assertEquals(5, preferences.sessionCount.first())
+    }
+
+    @Test
+    fun `overlapping automatic and forced review requests do not overlap`() = runTest {
+        val preferences = FakeReviewPreferencesDataSource(initialSessionCount = 3)
+        val firstLaunchGate = CompletableDeferred<Unit>()
+        var launchAttempt = 0
+        val remote = FakeReviewRemoteDataSource(
+            onLaunchReview = {
+                if (launchAttempt++ == 0) {
+                    firstLaunchGate.await()
+                }
+                true
+            },
+        )
+        val repository = DefaultReviewRepository(
+            preferences = preferences,
+            remoteDataSource = remote,
+        )
+        val requestUseCase = RequestInAppReviewUseCase(reviewRepository = repository)
+        val forceUseCase = ForceInAppReviewUseCase(reviewRepository = repository)
+        val host = ReviewHost(activity = mockk(relaxed = true))
+
+        val automatic = async { requestUseCase(host = host) }
+        val forced = async { forceUseCase(host = host) }
+        advanceUntilIdle()
+
+        assertEquals(1, remote.availabilityCalls)
+        assertEquals(1, remote.launchCalls)
+
+        firstLaunchGate.complete(Unit)
+        advanceUntilIdle()
+
+        assertEquals(ReviewOutcome.Launched, automatic.await())
+        assertEquals(ReviewOutcome.Launched, forced.await())
+        assertEquals(2, remote.availabilityCalls)
+        assertEquals(2, remote.launchCalls)
+        assertEquals(1, remote.maxConcurrentCalls)
+        assertTrue(preferences.hasPromptedReview.first())
+        assertEquals(4, preferences.sessionCount.first())
+    }
+
     private class FakeReviewPreferencesDataSource(
+        initialSessionCount: Int = 0,
+        initialHasPrompted: Boolean = false,
         sessionCountReadFailure: Throwable? = null,
         hasPromptedReadFailure: Throwable? = null,
         private val writeFailure: Throwable? = null,
     ) : ReviewPreferencesDataSource {
+        private val sessions = MutableStateFlow(initialSessionCount)
+        private val prompted = MutableStateFlow(initialHasPrompted)
+
         override val sessionCount: Flow<Int> = sessionCountReadFailure
             ?.let { failure -> flow { throw failure } }
-            ?: MutableStateFlow(0)
+            ?: sessions
 
         override val hasPromptedReview: Flow<Boolean> = hasPromptedReadFailure
             ?.let { failure -> flow { throw failure } }
-            ?: MutableStateFlow(false)
+            ?: prompted
 
         override suspend fun incrementSessionCount() {
             writeFailure?.let { throw it }
+            sessions.value += 1
         }
 
         override suspend fun setHasPromptedReview(value: Boolean) {
             writeFailure?.let { throw it }
+            prompted.value = value
+        }
+    }
+
+    private class FakeReviewRemoteDataSource(
+        private val onIsReviewAvailable: suspend (Activity) -> Boolean = { true },
+        private val onLaunchReview: suspend (Activity) -> Boolean = { true },
+    ) : ReviewRemoteDataSource {
+        var availabilityCalls: Int = 0
+        var launchCalls: Int = 0
+        var activeCalls: Int = 0
+        var maxConcurrentCalls: Int = 0
+
+        override suspend fun isReviewAvailable(activity: Activity): Boolean = trackConcurrency {
+            availabilityCalls++
+            onIsReviewAvailable(activity)
+        }
+
+        override suspend fun launchReview(activity: Activity): Boolean = trackConcurrency {
+            launchCalls++
+            onLaunchReview(activity)
+        }
+
+        private suspend fun <T> trackConcurrency(block: suspend () -> T): T {
+            activeCalls++
+            if (activeCalls > maxConcurrentCalls) {
+                maxConcurrentCalls = activeCalls
+            }
+            return try {
+                block()
+            } finally {
+                activeCalls--
+            }
         }
     }
 }

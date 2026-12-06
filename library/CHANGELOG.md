@@ -68,6 +68,16 @@
 
 ### Changed
 
+- Refined `:library:integration:review` and `:library:integration:update` architecture: extracted
+  Play Review SDK calls into `ReviewRemoteDataSource` / `DefaultReviewRemoteDataSource`
+  (`integration.review.data.remote`) and Play Core update calls into internal
+  `InAppUpdateRemoteDataSource` / `DefaultInAppUpdateRemoteDataSource`
+  (`integration.update.data.remote`), bound through `reviewModule` and `updateModule` while
+  keeping public repository, use-case, host, and outcome contracts unchanged. Added shared
+  `Activity.isAvailableAt(RESUMED)` checks before requesting and before launching Play reviews
+  (including after suspension), atomic single-use `ReviewInfo` handoff, request serialization
+  across overlapping automatic and forced review calls, and single-resume cancellable task
+  bridging so obsolete SDK callbacks cannot launch an update or review after cancellation.
 - Refined `:library:integration:billing` architecture and lifecycle ownership: separated Play
   `BillingClient` creation, synchronized single-flight connection and reconnection, SDK operations,
   retry execution, and single-resume callback handling into internal `BillingRemoteDataSource` and

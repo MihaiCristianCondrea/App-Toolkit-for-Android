@@ -17,24 +17,36 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.DefaultInAppUpdateRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.remote.InAppUpdateRemoteDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories.DefaultInAppUpdateRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories.InAppUpdateRepository
 import org.junit.jupiter.api.Test
 import org.koin.dsl.koinApplication
+import kotlin.test.assertIs
 import kotlin.test.assertNotSame
 import kotlin.test.assertSame
 
 class UpdateModuleTest {
+
     @Test
-    fun `module property isolates repositories per host graph`() {
+    fun `module property isolates remote data sources and repositories per host graph`() {
         val first = koinApplication { modules(updateModule) }
         try {
+            val remote = first.koin.get<InAppUpdateRemoteDataSource>()
             val repository = first.koin.get<InAppUpdateRepository>()
+            assertIs<DefaultInAppUpdateRemoteDataSource>(remote)
+            assertIs<DefaultInAppUpdateRepository>(repository)
+
             val second = koinApplication { modules(updateModule) }
             try {
+                assertNotSame(remote, second.koin.get<InAppUpdateRemoteDataSource>())
                 assertNotSame(repository, second.koin.get<InAppUpdateRepository>())
             } finally {
                 second.close()
             }
+
+            assertSame(remote, first.koin.get<InAppUpdateRemoteDataSource>())
             assertSame(repository, first.koin.get<InAppUpdateRepository>())
         } finally {
             first.close()
