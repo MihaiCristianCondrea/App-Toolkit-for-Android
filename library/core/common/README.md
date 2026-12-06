@@ -24,6 +24,9 @@ Android platform services shared across the toolkit.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
 - `corePlatformModule(hostBuildConfig)` binds `StandardDispatchers`, the AdMob application ID
   data source, `BuildInfo`, and the Android Apps metadata API host.
+- Shared `Activity` availability extensions in `data/extensions` (`ActivityAvailabilityExtensions.kt`):
+  `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` for checking whether a host
+  activity can safely start or resume SDK work and UI flows across integration and feature modules.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
@@ -93,6 +96,8 @@ flowchart TD
   result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
+- `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` in
+  `core.common.data.extensions`.
 
 ## Implementations
 

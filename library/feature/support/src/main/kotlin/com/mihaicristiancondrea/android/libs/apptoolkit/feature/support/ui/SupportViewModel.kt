@@ -18,7 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui
 
 import android.app.Activity
+import androidx.lifecycle.Lifecycle
 import com.android.billingclient.api.ProductDetails
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
@@ -38,7 +40,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappe
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappers.toUiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.states.SupportUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import java.util.concurrent.atomic.AtomicReference
@@ -164,7 +165,7 @@ class SupportViewModel(
      * once Play has it, so the wait cannot keep a destroyed activity alive.
      */
     private fun donate(activity: Activity, productId: String) {
-        if (!activity.isValidForBilling() || currentState.isBillingInProgress) return
+        if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED) || currentState.isBillingInProgress) return
 
         val option: DonationOption? = when (val options = currentState.donationOptions) {
             is Loadable.Ready -> options.value[productId]

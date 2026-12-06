@@ -56,6 +56,9 @@
 - `checkModuleBoundaries` lets a feature depend on `:library:feature:settings`, a shared
   capability, and reports the dependency when the feature never imports it. The declaration check
   keeps `*DataSource` classes in `data.local` or `data.remote`.
+- `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` in
+  `core.common.data.extensions` (`ActivityAvailabilityExtensions.kt`) consolidate host activity
+  availability and lifecycle state checks across billing, consent, support, and in-app updates.
 
 ### Changed
 
@@ -293,6 +296,11 @@
   show, and no longer restarts its content animation on every recomposition.
 - A consent request that completed while a newer one started no longer clears the newer request's
   tracking, which could start a second UMP round trip at the same time.
+- `DefaultInAppUpdateRepository` validates host activity availability before querying Google Play,
+  after receiving the asynchronous update response, and at `Lifecycle.State.RESUMED` immediately
+  before launching an immediate update flow (including resuming
+  `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`), emitting `InAppUpdateResult.Failed` instead of
+  launching Play UI against an unavailable activity.
 
 ### Removed
 
@@ -334,6 +342,10 @@
   `SettingsSearchDataSource` for search rows; the migration guide maps each step.
 - `SettingsSearchContext.graph`. A search data source reads `capabilities`; the settings page drops
   rows whose page the graph does not register.
+- `Activity.isValidForBilling()` (`integration.billing.data.extensions`), `ConsentHost.isAlive`,
+  and `ConsentHost.canShowConsentForm` (`integration.consent.data.extensions`). Use
+  `Activity.isAvailable` or `Activity.isAvailableAt(minimumState)` in
+  `core.common.data.extensions`.
 
 ---
 

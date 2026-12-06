@@ -16,9 +16,11 @@ Encapsulates Google Play in-app update checks and update-flow launches behind a 
 
 ## Depends on
 
-- Google Play's app-update library, exposed as `api`.
-- The build file also declares [`:library:core:common`](../../core/common/README.md) as `api`, but
-  no source in this module uses it.
+- [`:library:core:common`](../../core/common/README.md) (`api`) for shared `Activity`
+  availability checks (`Activity.isAvailable`, `Activity.isAvailableAt`).
+- `androidx.activity` (`api`) because `InAppUpdateHost` exposes `ActivityResultLauncher` and
+  `IntentSenderRequest`.
+- Google Play's app-update library (`implementation`).
 
 ## Used by
 
@@ -31,14 +33,21 @@ Encapsulates Google Play in-app update checks and update-flow launches behind a 
 ```mermaid
 flowchart TD
     Feature["Host caller, such as the sample's MainViewModel"] -->|check for update| Repo[InAppUpdateRepository]
-    Repo --> Manager[Play AppUpdateManager]
-    Manager --> Info[AppUpdateInfo]
-    Info --> Available{Allowed update available?}
-    Available -->|no| Result[InAppUpdateResult]
-    Available -->|yes| Host[InAppUpdateHost activity boundary]
-    Host --> Launch[Launch Play update flow]
-    Launch --> Result
-    Result --> Feature
+    Repo --> PreCheck{Host activity available?}
+    PreCheck -->|no| Failed[InAppUpdateResult.Failed]
+    PreCheck -->|yes| Manager[Play AppUpdateManager]
+    Manager --> Info[Async AppUpdateInfo response]
+    Info --> PostCheck{Coroutine active and host available?}
+    PostCheck -->|no| Failed
+    PostCheck -->|yes| Available{Immediate update available or in progress?}
+    Available -->|no| Outcome[NotAvailable or NotAllowed]
+    Available -->|yes| LaunchCheck{Host available at RESUMED?}
+    LaunchCheck -->|no| Failed
+    LaunchCheck -->|yes| Launch[Launch Play immediate update flow]
+    Launch --> LaunchResult[Started or Failed]
+    Failed --> Feature
+    Outcome --> Feature
+    LaunchResult --> Feature
 ```
 
 ## Architectural decisions
@@ -49,6 +58,14 @@ flowchart TD
   changelog decisions remain with the caller.
 - Results are explicit values, allowing callers to distinguish unavailable, not allowed, started,
   and failed outcomes without interpreting SDK callbacks.
+- `DefaultInAppUpdateRepository` validates `host.activity.isAvailable` before calling Play Core
+  and again when the asynchronous `appUpdateInfo` callback arrives (after checking coroutine
+  cancellation), then validates `host.activity.isAvailableAt(Lifecycle.State.RESUMED)` immediately
+  before calling `startUpdateFlowForResult`. This covers both new immediate updates and resuming
+  `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`.
+- When the host `Activity` is unavailable at any check point, the repository emits
+  `InAppUpdateResult.Failed` and completes the flow without launching Play UI, retrying
+  automatically, or substituting another `Activity`.
 
 ## Public contracts
 

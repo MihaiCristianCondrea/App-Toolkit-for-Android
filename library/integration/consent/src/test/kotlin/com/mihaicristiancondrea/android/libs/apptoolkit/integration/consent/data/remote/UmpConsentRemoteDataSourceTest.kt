@@ -19,6 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import android.app.Activity
 import android.util.Log
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
@@ -218,4 +220,81 @@ class UmpConsentRemoteDataSourceTest {
 
         assertEquals(ConsentException.Reason.REQUEST_FAILED, failure.reason)
     }
+
+    @Test
+    fun `requestConsent fails with HOST_UNAVAILABLE if host stops while consent info update is in flight`() =
+        runTest {
+            var currentState = Lifecycle.State.STARTED
+            val lifecycle = mockk<Lifecycle> {
+                every { this@mockk.currentState } answers { currentState }
+            }
+            val activity = mockk<Activity>(moreInterfaces = arrayOf(LifecycleOwner::class), relaxed = true) {
+                every { isFinishing } returns false
+                every { isDestroyed } returns false
+                every { isChangingConfigurations } returns false
+                every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
+            }
+            val consentInfo = mockk<ConsentInformation>()
+            every { UserMessagingPlatform.getConsentInformation(activity) } returns consentInfo
+            every {
+                consentInfo.requestConsentInfoUpdate(any(), any(), any(), any())
+            } answers {
+                currentState = Lifecycle.State.CREATED
+                thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>().onConsentInfoUpdateSuccess()
+            }
+
+            val dataSource = UmpConsentRemoteDataSource(
+                adMobAppIdDataSource = AdMobAppIdDataSource { null },
+                dispatchers = TestDispatchers(UnconfinedTestDispatcher(testScheduler)),
+            )
+
+            val failure = assertFailsWith<ConsentException> {
+                dataSource.requestConsent(host = ConsentHost(activity = activity), showIfRequired = true)
+            }
+
+            assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
+            verify(exactly = 0) { UserMessagingPlatform.loadAndShowConsentFormIfRequired(any(), any()) }
+        }
+
+    @Test
+    fun `requestConsent fails with HOST_UNAVAILABLE if host stops while consent form is loading`() =
+        runTest {
+            var currentState = Lifecycle.State.STARTED
+            val lifecycle = mockk<Lifecycle> {
+                every { this@mockk.currentState } answers { currentState }
+            }
+            val activity = mockk<Activity>(moreInterfaces = arrayOf(LifecycleOwner::class), relaxed = true) {
+                every { isFinishing } returns false
+                every { isDestroyed } returns false
+                every { isChangingConfigurations } returns false
+                every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
+            }
+            val consentInfo = mockk<ConsentInformation>()
+            val consentForm = mockk<ConsentForm>(relaxed = true)
+            every { UserMessagingPlatform.getConsentInformation(activity) } returns consentInfo
+            every {
+                consentInfo.requestConsentInfoUpdate(any(), any(), any(), any())
+            } answers {
+                thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>().onConsentInfoUpdateSuccess()
+            }
+            every {
+                UserMessagingPlatform.loadConsentForm(activity, any(), any())
+            } answers {
+                currentState = Lifecycle.State.CREATED
+                secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>()
+                    .onConsentFormLoadSuccess(consentForm)
+            }
+
+            val dataSource = UmpConsentRemoteDataSource(
+                adMobAppIdDataSource = AdMobAppIdDataSource { null },
+                dispatchers = TestDispatchers(UnconfinedTestDispatcher(testScheduler)),
+            )
+
+            val failure = assertFailsWith<ConsentException> {
+                dataSource.requestConsent(host = ConsentHost(activity = activity), showIfRequired = false)
+            }
+
+            assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
+            verify(exactly = 0) { consentForm.show(any(), any()) }
+        }
 }

@@ -20,6 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.dat
 import android.app.Activity
 import android.content.Context
 import android.text.TextUtils
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import com.android.billingclient.api.AcknowledgePurchaseResponseListener
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -344,6 +346,54 @@ class DefaultBillingRepositoryTest {
 
                 verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
                 assertIs<PurchaseResult.Failed>(results.single())
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `launchInAppDonationFlow skips launch when activity leaves RESUMED state during reconnect`() =
+        runTest {
+            val harness = createHarness(isReady = false)
+            var currentState = Lifecycle.State.RESUMED
+            val lifecycle: Lifecycle = mockk {
+                every { this@mockk.currentState } answers { currentState }
+            }
+            val activity: Activity = mockk<Activity>(
+                moreInterfaces = arrayOf(LifecycleOwner::class),
+                relaxed = true,
+            ) {
+                every { isFinishing } returns false
+                every { isDestroyed } returns false
+                every { isChangingConfigurations } returns false
+                every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
+            }
+            val stateListenerSlot = slot<BillingClientStateListener>()
+            every { harness.client.startConnection(capture(stateListenerSlot)) } returns Unit
+            val results = mutableListOf<PurchaseResult>()
+            val collector = launch { harness.repository.purchaseResult.collect(results::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.launchInAppDonationFlow(
+                    activity = activity,
+                    details = mockInAppProduct(),
+                )
+                currentState = Lifecycle.State.STARTED
+                every { harness.client.isReady } returns true
+                stateListenerSlot.captured.onBillingSetupFinished(
+                    billingResult(code = BillingClient.BillingResponseCode.OK),
+                )
+                advanceUntilIdle()
+
+                verify(exactly = 0) { harness.client.launchBillingFlow(any(), any()) }
+                val failure = assertIs<PurchaseResult.Failed>(results.single())
+                assertEquals(PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE, failure.reason)
+                assertTrue(
+                    harness.diagnostics.breadcrumbs.any { (message, _) ->
+                        message == "Billing flow skipped: invalid activity"
+                    },
+                )
             } finally {
                 collector.cancel()
                 harness.repository.close()

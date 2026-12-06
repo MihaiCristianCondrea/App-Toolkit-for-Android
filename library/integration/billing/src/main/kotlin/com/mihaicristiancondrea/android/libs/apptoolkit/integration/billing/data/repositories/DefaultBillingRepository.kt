@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.dat
 
 import android.app.Activity
 import android.content.Context
+import androidx.lifecycle.Lifecycle
 import com.android.billingclient.api.AcknowledgePurchaseParams
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
@@ -32,10 +33,10 @@ import com.android.billingclient.api.PurchasesUpdatedListener
 import com.android.billingclient.api.QueryProductDetailsParams
 import com.android.billingclient.api.QueryPurchasesParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.adapters.awaitBillingCallback
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingRetryConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.extensions.isValidForBilling
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
@@ -394,7 +395,7 @@ class DefaultBillingRepository internal constructor(
         offerToken: String?,
         allowReconnect: Boolean = true,
     ) {
-        if (!activity.isValidForBilling()) {
+        if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
             diagnostics.logBreadcrumb(
                 message = "Billing flow skipped: invalid activity",
                 attributes = mapOf(

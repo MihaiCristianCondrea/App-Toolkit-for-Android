@@ -8,8 +8,7 @@ Wraps Google Play Billing behind a reusable repository and Koin module.
 
 - Billing client lifecycle, product queries, purchase launches, and purchase-state exposure.
 - The `BillingRepository` contract and its `DefaultBillingRepository` Play Billing implementation.
-- `PurchaseResult`, and `Activity.isValidForBilling`, which a screen checks before launching a
-  purchase.
+- `PurchaseResult`, representing purchase outcomes emitted to callers.
 - One-time offer selection: `ProductDetails.primaryOneTimePurchaseOffer()` picks the offer whose
   price a screen shows and whose token the repository launches.
 - The Play Billing manifest permission merged into consuming applications.
@@ -21,8 +20,8 @@ Wraps Google Play Billing behind a reusable repository and Koin module.
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for `DispatcherProvider` and
-  `DiagnosticsReporter`.
+- [`:library:core:common`](../../core/common/README.md) for `DispatcherProvider`,
+  `DiagnosticsReporter`, and `Activity.isAvailableAt`.
 
 ## Used by
 
@@ -77,9 +76,10 @@ flowchart TD
   that does not identify products. `purchaseResult` exposes the same outcomes without product IDs.
 - Product details replay the latest query result; purchase outcomes are buffered one-off events
   that do not replay or park coroutines when no UI is collecting.
-- `launchInAppDonationFlow` and `launchSubscriptionFlow` validate `Activity.isValidForBilling()`
-  before launching and again on `dispatchers.main` after a reconnect (holding the host `Activity`
-  via `WeakReference`), and reject missing subscription offer tokens before calling the SDK.
+- `launchInAppDonationFlow` and `launchSubscriptionFlow` validate
+  `activity.isAvailableAt(Lifecycle.State.RESUMED)` before launching and again on
+  `dispatchers.main` after a reconnect (holding the host `Activity` via `WeakReference`), and
+  reject missing subscription offer tokens before calling the SDK.
 - `primaryOneTimePurchaseOffer()` is the only one-time offer selection. It takes the first entry of
   `oneTimePurchaseOfferDetailsList`, which Play Billing 8 added, and falls back to the deprecated
   single `oneTimePurchaseOfferDetails`. The in-app launch and the support screen's price and
@@ -90,8 +90,8 @@ flowchart TD
 
 ## Public contracts
 
-- `BillingRepository`, `PurchaseResult`, `Activity.isValidForBilling()`,
-  `ProductDetails.primaryOneTimePurchaseOffer()`, and `billingModule`.
+- `BillingRepository`, `PurchaseResult`, `ProductDetails.primaryOneTimePurchaseOffer()`, and
+  `billingModule`.
   Consumers inject `BillingRepository`. Koin constructs the default and closes it when the graph closes.
 
 ## Internal implementations

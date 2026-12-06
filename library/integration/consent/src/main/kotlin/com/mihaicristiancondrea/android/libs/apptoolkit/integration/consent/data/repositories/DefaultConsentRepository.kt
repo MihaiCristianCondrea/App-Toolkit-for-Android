@@ -19,13 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.TelemetryCollection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentTimeoutConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.ConsentPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
@@ -100,7 +100,7 @@ class DefaultConsentRepository(
                 "showIfRequired" to showIfRequired.toString(),
             ),
         )
-        if (!host.isAlive) {
+        if (!host.activity.isAvailable) {
             diagnostics.logBreadcrumb(
                 message = "Consent request skipped for a finishing host",
                 attributes = mapOf("host" to hostName),
@@ -112,7 +112,7 @@ class DefaultConsentRepository(
         }
 
         while (true) {
-            if (!host.isAlive) {
+            if (!host.activity.isAvailable) {
                 throw ConsentException(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
@@ -225,7 +225,7 @@ class DefaultConsentRepository(
         val result: CompletableDeferred<Unit>,
     ) {
         val isHostAlive: Boolean
-            get() = hostRef.get()?.isAlive == true
+            get() = hostRef.get()?.activity?.isAvailable == true
     }
 
     override suspend fun applyInitialConsent() {

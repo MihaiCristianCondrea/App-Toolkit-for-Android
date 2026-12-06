@@ -9,8 +9,7 @@ Platform (UMP).
 
 - `di.consentModule` binds the stored choices, the consent repository and the UMP remote source;
   foundation providers and the `settings` DataStore are supplied by the composing host graph.
-- Consent models in `data/models`, host availability extensions in `data/extensions`, and the
-  repository contract covering apply/request.
+- Consent models in `data/models` and the repository contract covering apply/request.
 - `DefaultConsentRepository` and the UMP remote data source abstraction/implementation.
 - Storage of the consent and usage-and-diagnostics choices:
   `DefaultUsageAndDiagnosticsPreferencesDataSource` implements `ConsentPreferencesDataSource` and
@@ -28,8 +27,9 @@ Platform (UMP).
 
 ## Depends on
 
-- [`:library:core:common`](../../core/common/README.md) for dispatchers, build info, and telemetry
-  contracts.
+- [`:library:core:common`](../../core/common/README.md) for dispatchers, build info, telemetry
+  contracts, and shared `Activity` availability checks (`Activity.isAvailable`,
+  `Activity.isAvailableAt`).
 - [`:library:core:datastore`](../../core/datastore/README.md) for the shared `settings` DataStore
   that holds the stored choices.
 
@@ -71,10 +71,11 @@ flowchart TD
   request succeeds or throws its failure, without emitting loading or result states.
 - `showIfRequired` is part of the in-flight key because an explicit privacy-form request cannot be
   satisfied by a weaker conditional request.
-- Host validity (`isAlive`, checking finishing, destroyed, and configuration changes) is verified
-  before SDK work and after reading the AdMob app id; `canShowConsentForm` is checked again
-  immediately before form display. Asynchronous callbacks complete at most once via an atomic guard
-  and must not retain permission to use a destroyed activity.
+- Host validity (`host.activity.isAvailable`, checking finishing, destroyed, and configuration
+  changes) is verified before SDK work and after reading the AdMob app id;
+  `host.activity.isAvailableAt(Lifecycle.State.STARTED)` is checked again after async UMP responses
+  and immediately before form display. Asynchronous callbacks complete at most once via an atomic
+  guard and must not retain permission to use a destroyed activity.
 - `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule`
   registers `onClose` so Koin teardown cancels the repository's owned round-trip scope.
 - `HOST_UNAVAILABLE` leaves consent unresolved. Automatic activity-resume callers should keep a
@@ -87,8 +88,7 @@ flowchart TD
 
 ## Public contracts
 
-- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, `ConsentSdkCrashGuard`, and
-  `data.extensions.ConsentHostAvailability` (`ConsentHost.isAlive`, `ConsentHost.canShowConsentForm`).
+- `ConsentRepository`, `ConsentSettings`, `ConsentHost`, and `ConsentSdkCrashGuard`.
 - `ConsentHost(activity)`, which builds the host from the activity a page reads from
   `LocalActivity.current`. It replaced About's `GmsHostFactory`.
 
@@ -125,8 +125,8 @@ coordination:
 - The in-flight request is keyed by `showIfRequired`; an explicit form request must not join a
   request that only shows a form when required.
 - A host that is finishing, destroyed, or changing configurations is rejected before UMP is called.
-- `UmpConsentRemoteDataSource` checks `ConsentHost.canShowConsentForm` again in the asynchronous
-  callback before displaying a form.
+- `UmpConsentRemoteDataSource` checks `host.activity.isAvailableAt(Lifecycle.State.STARTED)`
+  again in the asynchronous callback before displaying a form.
 - Every starter or joining caller awaits completion or receives an exception. Cancelling one
   caller's wait does not cancel the shared round trip for other callers.
 - UMP receives an AdMob application ID only when the host-manifest provider resolves a valid value;

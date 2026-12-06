@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.remote
 
 import android.util.Log
+import androidx.lifecycle.Lifecycle
 import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
@@ -25,10 +26,10 @@ import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -59,7 +60,7 @@ class UmpConsentRemoteDataSource(
     ) {
         val parameters = buildRequestParameters()
         withContext(dispatchers.main) {
-            if (!host.isAlive) {
+            if (!host.activity.isAvailable) {
                 throw consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
@@ -114,7 +115,7 @@ class UmpConsentRemoteDataSource(
         showIfRequired: Boolean,
         finish: (ConsentException?) -> Unit,
     ) {
-        if (!host.canShowConsentForm) {
+        if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
             finish(
                 consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
@@ -161,7 +162,7 @@ class UmpConsentRemoteDataSource(
         consentForm: ConsentForm,
         finish: (ConsentException?) -> Unit,
     ) {
-        if (!host.canShowConsentForm) {
+        if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
             finish(
                 consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,

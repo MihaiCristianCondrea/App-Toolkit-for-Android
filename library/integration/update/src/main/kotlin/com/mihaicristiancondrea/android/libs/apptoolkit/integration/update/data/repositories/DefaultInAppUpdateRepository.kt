@@ -17,10 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories
 
+import androidx.lifecycle.Lifecycle
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
 import com.google.android.play.core.appupdate.AppUpdateOptions
 import com.google.android.play.core.install.model.AppUpdateType
 import com.google.android.play.core.install.model.UpdateAvailability
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateResult
 import kotlinx.coroutines.channels.awaitClose
@@ -31,24 +34,44 @@ import kotlinx.coroutines.isActive
 /**
  * Data-layer implementation for Play Core in-app updates.
  *
- * Play Core listeners cannot be removed, so a result that arrives once the request was cancelled
- * is ignored: starting the update flow then would use an activity that has gone.
+ * Play Core listeners cannot be removed, so results that arrive after coroutine cancellation are
+ * ignored. Because an active coroutine does not guarantee that its host activity is still alive,
+ * this repository validates [isAvailable] before querying Play Core and after the asynchronous
+ * response arrives, and requires [Lifecycle.State.RESUMED] via [isAvailableAt] immediately before
+ * launching an immediate update flow.
  */
 class DefaultInAppUpdateRepository : InAppUpdateRepository {
     override fun requestUpdate(host: InAppUpdateHost): Flow<InAppUpdateResult> = callbackFlow {
+        if (!host.activity.isAvailable) {
+            trySend(element = InAppUpdateResult.Failed)
+            close()
+            return@callbackFlow
+        }
+
         val appUpdateManager = AppUpdateManagerFactory.create(host.activity)
 
         appUpdateManager.appUpdateInfo
             .addOnSuccessListener { appUpdateInfo ->
                 if (!isActive) return@addOnSuccessListener
+                if (!host.activity.isAvailable) {
+                    trySend(element = InAppUpdateResult.Failed)
+                    close()
+                    return@addOnSuccessListener
+                }
+
                 val updateAvailability = appUpdateInfo.updateAvailability()
                 val isImmediateAllowed =
                     appUpdateInfo.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE)
 
                 when (updateAvailability) {
                     UpdateAvailability.UPDATE_AVAILABLE,
-                    UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS -> {
-                        if (isImmediateAllowed) {
+                    UpdateAvailability.DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS,
+                    -> {
+                        if (!isImmediateAllowed) {
+                            trySend(element = InAppUpdateResult.NotAllowed)
+                        } else if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
+                            trySend(element = InAppUpdateResult.Failed)
+                        } else {
                             val updateOptions =
                                 AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()
                             val started = runCatching {
@@ -57,26 +80,24 @@ class DefaultInAppUpdateRepository : InAppUpdateRepository {
                                     host.updateResultLauncher,
                                     updateOptions,
                                 )
-                            }.getOrDefault(false)
+                            }.getOrDefault(defaultValue = false)
                             trySend(
-                                if (started) {
+                                element = if (started) {
                                     InAppUpdateResult.Started
                                 } else {
                                     InAppUpdateResult.Failed
-                                }
+                                },
                             )
-                        } else {
-                            trySend(InAppUpdateResult.NotAllowed)
                         }
                     }
 
-                    else -> trySend(InAppUpdateResult.NotAvailable)
+                    else -> trySend(element = InAppUpdateResult.NotAvailable)
                 }
                 close()
             }
             .addOnFailureListener {
                 if (!isActive) return@addOnFailureListener
-                trySend(InAppUpdateResult.Failed)
+                trySend(element = InAppUpdateResult.Failed)
                 close()
             }
 
