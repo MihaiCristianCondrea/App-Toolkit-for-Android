@@ -72,11 +72,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.Pan
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SupportScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository

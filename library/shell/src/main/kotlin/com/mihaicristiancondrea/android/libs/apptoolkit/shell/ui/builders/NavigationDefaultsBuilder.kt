@@ -15,11 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.dsl.AppToolkitDefaultsDsl
 
 /**
  * The navigation defaults an app may choose in `appToolkitDefaults { navigation { } }`: the app bar
@@ -27,7 +28,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.She
  * default.
  */
 @AppToolkitDefaultsDsl
-class NavigationDefaultsBuilder internal constructor(private val from: NavigationDefaults) {
+class NavigationDefaultsBuilder internal constructor(from: NavigationDefaults) {
     var tabTopBarStyle: TopBarStyle = from.tabTopBarStyle
     var childTopBarStyle: TopBarStyle = from.childTopBarStyle
     var pageTopBarStyle: TopBarStyle = from.pageTopBarStyle

@@ -23,14 +23,15 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.local.DefaultShellPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.local.shellDataStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AnimationSpeed
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AnimationSpeed
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
 import kotlinx.coroutines.flow.Flow
 
 /**
@@ -93,4 +94,7 @@ interface ShellPreferencesRepository {
  * later release reaches only the people who never chose.
  */
 fun ShellPreferencesRepository(context: Context, defaults: ShellSettings = ShellSettings()): ShellPreferencesRepository =
-    DefaultShellPreferencesRepository.sharedFor(context.applicationContext.shellDataStore, defaults)
+    DefaultShellPreferencesRepository.sharedFor(
+        dataSource = DefaultShellPreferencesDataSource.sharedFor(context.applicationContext.shellDataStore),
+        defaults = defaults,
+    )

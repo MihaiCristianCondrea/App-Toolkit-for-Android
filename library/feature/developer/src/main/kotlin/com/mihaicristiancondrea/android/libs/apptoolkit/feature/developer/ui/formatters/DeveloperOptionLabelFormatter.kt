@@ -28,12 +28,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.She
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AnimationSpeed
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AnimationSpeed
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
 
 @Composable
 internal fun layoutModeLabel(mode: ShellLayoutMode): String = stringResource(

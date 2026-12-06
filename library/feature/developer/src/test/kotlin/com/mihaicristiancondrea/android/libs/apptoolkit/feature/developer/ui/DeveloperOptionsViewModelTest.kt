@@ -29,8 +29,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.dev
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow

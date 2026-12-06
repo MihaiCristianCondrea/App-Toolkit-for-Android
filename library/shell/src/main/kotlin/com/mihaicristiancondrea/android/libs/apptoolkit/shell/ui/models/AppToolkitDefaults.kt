@@ -15,10 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders.AppToolkitDefaultsBuilder
 
 /**
  * One app's defaults for the Toolkit: how its shell behaves and how its destinations look when

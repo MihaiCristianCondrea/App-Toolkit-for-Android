@@ -21,7 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.to
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

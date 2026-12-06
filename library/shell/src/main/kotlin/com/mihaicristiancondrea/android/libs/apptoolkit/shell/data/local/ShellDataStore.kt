@@ -23,6 +23,7 @@ import androidx.datastore.core.handlers.ReplaceFileCorruptionHandler
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.preferencesDataStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants.ShellDataStoreNames
 
 /**
  * The shell's settings file.
@@ -32,6 +33,6 @@ import androidx.datastore.preferences.preferencesDataStore
  * setting back to its default.
  */
 internal val Context.shellDataStore: DataStore<Preferences> by preferencesDataStore(
-    name = "shell_settings",
+    name = ShellDataStoreNames.SHELL_SETTINGS,
     corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() },
 )

@@ -15,19 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
-/** How a back swipe from the right edge moves the page. */
-enum class BackEdgeStyle {
-    /**
-     * A swipe from the right mirrors one from the left, so the page follows the
-     * finger to the left edge.
-     */
-    FollowFinger,
-
-    /**
-     * Exactly as Android animates activities: from the right edge the page shrinks in place,
-     * without following the finger sideways.
-     */
-    System,
+/** Which of the app's bottom accessories the shell shows. */
+enum class AccessoryMode(val showsBanner: Boolean, val showsPlayer: Boolean) {
+    AsDeclared(showsBanner = true, showsPlayer = true),
+    None(showsBanner = false, showsPlayer = false),
+    BannerOnly(showsBanner = true, showsPlayer = false),
+    PlayerOnly(showsBanner = false, showsPlayer = true),
 }

@@ -105,9 +105,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.Lo
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import java.io.IOException
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel

@@ -28,7 +28,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.nav
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.DeveloperOptionsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import kotlinx.collections.immutable.persistentListOf
 
 @Preview(showBackground = true)

@@ -15,13 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
-/** Which Material navigation bar the bottom bar layout uses. */
-enum class NavigationBarStyle {
-    /** Material 3's `NavigationBar`: 80dp, labels under the icons. */
-    Standard,
-
-    /** Material 3 Expressive's `ShortNavigationBar`: 64dp, more compact. */
-    Short,
+/** Slows every shell transition down, to watch the back animation frame by frame. */
+enum class AnimationSpeed(val durationScale: Float) {
+    Normal(1f),
+    Slow(2f),
+    VerySlow(5f),
 }

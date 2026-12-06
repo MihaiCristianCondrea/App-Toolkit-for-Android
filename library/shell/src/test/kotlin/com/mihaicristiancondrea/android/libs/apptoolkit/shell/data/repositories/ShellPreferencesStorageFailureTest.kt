@@ -17,13 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.emptyPreferences
 import androidx.datastore.preferences.core.preferencesOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.local.DefaultShellPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
+import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.flow
@@ -31,7 +33,6 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
-import java.io.IOException
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
@@ -44,7 +45,7 @@ class ShellPreferencesStorageFailureTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
                 throw IOException("Write failed")
         }
-        val repository = DefaultShellPreferencesRepository(store, ShellSettings())
+        val repository = repositoryFor(store = store)
         assertFailsWith<StorageException> { repository.setHideTopBarOnScroll(true) }
         assertFailsWith<StorageException> { repository.update { it.copy(hideTopBarOnScroll = true) } }
         assertFailsWith<StorageException> { repository.resetDeveloperOptions() }
@@ -61,7 +62,7 @@ class ShellPreferencesStorageFailureTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
                 emptyPreferences()
         }
-        val repository = DefaultShellPreferencesRepository(store, ShellSettings())
+        val repository = repositoryFor(store = store)
         val emitted = mutableListOf<ShellSettings>()
 
         assertFailsWith<StorageException> {
@@ -79,7 +80,7 @@ class ShellPreferencesStorageFailureTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
                 emptyPreferences()
         }
-        val repository = DefaultShellPreferencesRepository(store, ShellSettings())
+        val repository = repositoryFor(store = store)
 
         assertFailsWith<StorageException> {
             repository.settings.toList()
@@ -90,8 +91,8 @@ class ShellPreferencesStorageFailureTest {
     @Test
     fun `each repository remembers its own last read`() = runTest {
         val chosen = booleanPreferencesKey("hide_top_bar_on_scroll")
-        val first = DefaultShellPreferencesRepository(FakeStore(preferencesOf(chosen to true)), ShellSettings())
-        val second = DefaultShellPreferencesRepository(FakeStore(emptyPreferences()), ShellSettings())
+        val first = repositoryFor(store = FakeStore(preferencesOf(chosen to true)))
+        val second = repositoryFor(store = FakeStore(emptyPreferences()))
 
         first.settings.toList()
 
@@ -110,7 +111,7 @@ class ShellPreferencesStorageFailureTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
                 emptyPreferences()
         }
-        val cancelledRepo = DefaultShellPreferencesRepository(cancelledStore, ShellSettings())
+        val cancelledRepo = repositoryFor(store = cancelledStore)
 
         assertFailsWith<CancellationException> { cancelledRepo.settings.collect() }
         assertEquals(ShellSettings(hideTopBarOnScroll = true), cancelledRepo.lastKnown)
@@ -120,11 +121,17 @@ class ShellPreferencesStorageFailureTest {
             override suspend fun updateData(transform: suspend (t: Preferences) -> Preferences): Preferences =
                 emptyPreferences()
         }
-        val bugRepo = DefaultShellPreferencesRepository(bugStore, ShellSettings())
+        val bugRepo = repositoryFor(store = bugStore)
 
         assertFailsWith<IllegalStateException> { bugRepo.settings.toList() }
         assertNull(bugRepo.lastKnown)
     }
+
+    private fun repositoryFor(store: DataStore<Preferences>): DefaultShellPreferencesRepository =
+        DefaultShellPreferencesRepository(
+            dataSource = DefaultShellPreferencesDataSource(dataStore = store),
+            defaults = ShellSettings(),
+        )
 
     private class FakeStore(preferences: Preferences) : DataStore<Preferences> {
         override val data = flowOf(preferences)

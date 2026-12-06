@@ -68,7 +68,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.She
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import kotlinx.serialization.Serializable
 import org.junit.After
 import org.junit.Assert.assertEquals

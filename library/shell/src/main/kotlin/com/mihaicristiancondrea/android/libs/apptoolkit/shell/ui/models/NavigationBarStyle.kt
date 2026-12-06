@@ -15,16 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+/** Which Material navigation bar the bottom bar layout uses. */
+enum class NavigationBarStyle {
+    /** Material 3's `NavigationBar`: 80dp, labels under the icons. */
+    Standard,
 
-/** Replaces every destination's own app bar style, to try one style across the whole app. */
-enum class TopBarOverride(val style: TopBarStyle?) {
-    AsDeclared(null),
-    Small(TopBarStyle.Small),
-    CenterAligned(TopBarStyle.CenterAligned),
-    Large(TopBarStyle.Large),
-    LargeCollapsed(TopBarStyle.LargeCollapsed),
-    Hidden(TopBarStyle.Hidden),
+    /** Material 3 Expressive's `ShortNavigationBar`: 64dp, more compact. */
+    Short,
 }

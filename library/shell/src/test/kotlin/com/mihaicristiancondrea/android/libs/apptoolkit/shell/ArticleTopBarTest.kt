@@ -68,8 +68,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ScaffoldArticleTopBar
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.readingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.TopBarOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
 import kotlinx.serialization.Serializable
 import org.junit.After
 import org.junit.Assert.assertEquals

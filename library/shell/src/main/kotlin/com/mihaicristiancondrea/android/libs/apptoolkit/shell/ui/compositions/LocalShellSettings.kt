@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 
 /**
  * The shell settings in effect now, updated as they change. Outside `ShellHost` it holds the

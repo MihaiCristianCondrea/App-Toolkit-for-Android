@@ -54,7 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.Fra
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellFrame
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
 import kotlinx.coroutines.flow.collectLatest
 
 /**

@@ -68,6 +68,14 @@
 
 ### Changed
 
+- Refactored `:library:shell` persistence and package ownership: moved `ShellSettings`, its enums,
+  `AppToolkitDefaults`, and `appToolkitDefaults { }` from `shell.settings` to `shell.ui.models`,
+  moved `AppToolkitDefaultsBuilder`, `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder` to
+  `shell.ui.builders`, and moved `AppToolkitDefaultsDsl` to `shell.ui.dsl`. Extracted shell
+  DataStore operations and serialization into `ShellPreferencesDataSource` and
+  `DefaultShellPreferencesDataSource` (`shell.data.local`) with `ShellDataStoreNames` and
+  `ShellPreferenceKeys` (`shell.data.constants`), preserving the `shell_settings` store, persisted
+  keys, defaults, atomic updates, reset behavior, repository caching, and standalone factory.
 - Standardized storage exception translation across preference data sources and repositories using
   `asStorageFlow()` and `storageCall`, including Onboarding reads and Play Review reads and writes,
   while keeping intentional fallback and recovery behavior in Ads, Theme, Shell, and Issue Reporter.

@@ -15,11 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants
 
-/** Slows every shell transition down, to watch the back animation frame by frame. */
-enum class AnimationSpeed(val durationScale: Float) {
-    Normal(1f),
-    Slow(2f),
-    VerySlow(5f),
+internal object ShellDataStoreNames {
+    /** Filename stem of the shell's persisted developer options file. */
+    const val SHELL_SETTINGS: String = "shell_settings"
 }

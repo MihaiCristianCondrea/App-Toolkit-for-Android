@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.tr
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
 
 /**
  * The overrides that act on something in this app. Unlike the display settings they count what a

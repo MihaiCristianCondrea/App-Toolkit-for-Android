@@ -15,19 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.dsl
 
-/**
- * Whether the rail or permanent drawer and the app bar share one container colour on wide
- * windows, framing the content as a card.
- */
-enum class NavigationTint {
-    /** The navigation and app bar are the surface colour; the app bar tints as content scrolls. */
-    None,
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.appToolkitDefaults
 
-    /** Always tinted, with the content in a rounded card beside them. */
-    Always,
-
-    /** Tinted together, rail included, once content scrolls under the app bar. */
-    OnScroll,
-}
+/** Keeps the blocks of [appToolkitDefaults] from reaching the builders around them. */
+@DslMarker
+annotation class AppToolkitDefaultsDsl

@@ -15,9 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.dsl.AppToolkitDefaultsDsl
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AppToolkitDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.appToolkitDefaults
 
 /**
  * The receiver of [appToolkitDefaults]. Anything a block leaves out keeps the Toolkit's default;

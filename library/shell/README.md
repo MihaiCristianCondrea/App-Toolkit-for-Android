@@ -37,11 +37,13 @@ drawer and transition the graph describes. It is the chrome around the navigatio
   controller; an app cannot construct one.
 - Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalShellChrome`,
   `LocalShellFrame`, `LocalShellSnackbarHost`, `LocalShellPreferences`, and `LocalShellSettings`.
-- The shell's developer overrides: `ShellSettings` in `settings`, repositories in
-  `data/repositories`, and the DataStore delegate in `data/local`.
-- An app's defaults for the Toolkit, in `settings`: `AppToolkitDefaults` and its
-  `appToolkitDefaults { }` builder, which hold the app's `ShellSettings` and its
-  `NavigationDefaults`.
+- The shell's developer overrides: `ShellSettings` and its enums in `ui/models`, repositories in
+  `data/repositories`, `ShellPreferencesDataSource`, `DefaultShellPreferencesDataSource`, and the
+  DataStore delegate in `data/local`, and the persisted store name and preference keys in
+  `data/constants`.
+- An app's defaults for the Toolkit: `AppToolkitDefaults` and `appToolkitDefaults { }` in
+  `ui/models`, `AppToolkitDefaultsBuilder`, `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder`
+  in `ui/builders`, and `AppToolkitDefaultsDsl` in `ui/dsl`.
 - The strings the chrome adds: open, expand and collapse navigation, and dismiss player.
 
 ## Does not own
@@ -68,8 +70,8 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - DataStore Preferences, for the shell's settings store.
 - `LocalShowBottomBarLabels`, read for the navigation bar's labels. It is owned by
   [`:library:core:designsystem`](../core/designsystem/README.md) and provided by `AppTheme`.
-- `AppToolkitDefaultsBuilder`, in `settings`, is the receiver of `appToolkitDefaults { }`; the shell
-  owns it and the app calls it.
+- `AppToolkitDefaultsBuilder`, in `ui/builders`, is the receiver of `appToolkitDefaults { }`; the
+  shell owns it and the app calls it.
 
 ## Used by
 
@@ -86,6 +88,7 @@ flowchart TD
     Theme --> Host[ShellHost]
     Host --> Prefs[ShellPreferencesRepository]
     Prefs --> Store[DefaultShellPreferencesRepository]
+    Store --> DataSource[DefaultShellPreferencesDataSource]
     Host --> Start[resolveStart, then onReady]
     Host --> Links[New intents buffered, then DeepLinks]
     Links --> Outer
@@ -343,12 +346,16 @@ Koin with the theme and display repositories `AppTheme` reads, over `FakePrefere
   the pages and the snackbars. `preferences` should be a remembered instance. `snackbarHostState`
   is where the tabs' scaffold shows snackbars; pass one to show the app's own messages there.
   `onReady` is called once for each activity instance, so again after a recreation.
-- `AppToolkitDefaults`, `appToolkitDefaults { }` and its `shell { }` and `navigation { }` builders.
+- `AppToolkitDefaults` and `appToolkitDefaults { }` (`ui/models`), `AppToolkitDefaultsBuilder`,
+  `ShellDefaultsBuilder`, and `NavigationDefaultsBuilder` (`ui/builders`), and
+  `AppToolkitDefaultsDsl` (`ui/dsl`).
 - `ShellChromeController` and `LocalShellChrome`.
-- `ShellSettings` and its enums, `ShellPreferencesRepository` and its `defaults`, `ShellPreferencesRepository(context, defaults)`
-  (which reuses one `DefaultShellPreferencesRepository` for the same store and defaults),
-  `InMemoryShellPreferencesRepository`, `LocalShellPreferences` and `LocalShellSettings`. The DataStore's key
-  names are persisted: renaming one resets that option on update.
+- `ShellSettings` and its enums (`ui/models`), `ShellPreferencesRepository` and its `defaults`,
+  `ShellPreferencesRepository(context, defaults)` (which reuses one
+  `DefaultShellPreferencesRepository` backed by `DefaultShellPreferencesDataSource` for the same
+  store and defaults), `InMemoryShellPreferencesRepository`, `LocalShellPreferences` and
+  `LocalShellSettings`. The DataStore's filename (`ShellDataStoreNames`) and key names
+  (`ShellPreferenceKeys`) are persisted: renaming one resets that option on update.
 
 ## Current risks
 

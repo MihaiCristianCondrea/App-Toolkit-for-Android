@@ -17,13 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.BackEdgeStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.local.DefaultShellPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -34,6 +36,8 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertNotSame
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 
@@ -63,7 +67,10 @@ class DataStoreShellPreferencesTest {
         val dataStore: DataStore<Preferences> = PreferenceDataStoreFactory.create(scope = scope) {
             File(directory, "shell_settings.preferences_pb")
         }
-        return DefaultShellPreferencesRepository(dataStore, defaults)
+        return DefaultShellPreferencesRepository(
+            dataSource = DefaultShellPreferencesDataSource(dataStore = dataStore),
+            defaults = defaults,
+        )
     }
 
     @AfterEach
@@ -129,5 +136,28 @@ class DataStoreShellPreferencesTest {
         assertEquals(appDefaults, preferences.settings.first())
         val nextRelease = appDefaults.copy(backEdgeStyle = BackEdgeStyle.System, limitContentWidth = false)
         assertEquals(nextRelease, store(nextRelease).settings.first())
+    }
+
+    @Test
+    fun `sharedFor reuses the repository and preserves lastKnown for the same store and defaults`() = runTest {
+        val fakeStore = FakePreferencesDataStore()
+        val dataSource = DefaultShellPreferencesDataSource.sharedFor(dataStore = fakeStore)
+        val first = DefaultShellPreferencesRepository.sharedFor(dataSource = dataSource, defaults = appDefaults)
+
+        first.setNavigationTint(NavigationTint.None)
+        val read = first.settings.first()
+
+        val recreated = DefaultShellPreferencesRepository.sharedFor(
+            dataSource = DefaultShellPreferencesDataSource.sharedFor(dataStore = fakeStore),
+            defaults = appDefaults,
+        )
+        assertSame(first, recreated)
+        assertEquals(read, recreated.lastKnown)
+
+        val differentDefaults = DefaultShellPreferencesRepository.sharedFor(
+            dataSource = dataSource,
+            defaults = ShellSettings(),
+        )
+        assertNotSame(first, differentDefaults)
     }
 }

@@ -15,12 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings
+package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
-/** Which of the app's bottom accessories the shell shows. */
-enum class AccessoryMode(val showsBanner: Boolean, val showsPlayer: Boolean) {
-    AsDeclared(showsBanner = true, showsPlayer = true),
-    None(showsBanner = false, showsPlayer = false),
-    BannerOnly(showsBanner = true, showsPlayer = false),
-    PlayerOnly(showsBanner = false, showsPlayer = true),
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+
+/** Replaces every destination's own app bar style, to try one style across the whole app. */
+enum class TopBarOverride(val style: TopBarStyle?) {
+    AsDeclared(null),
+    Small(TopBarStyle.Small),
+    CenterAligned(TopBarStyle.CenterAligned),
+    Large(TopBarStyle.Large),
+    LargeCollapsed(TopBarStyle.LargeCollapsed),
+    Hidden(TopBarStyle.Hidden),
 }
