@@ -178,7 +178,7 @@
   to `core.ui.views.dropdowns`; `animatedItem`/`animatedItems`/`animatedItemsIndexed` moved to
   `core.ui.views.lists`;
   `core.ui.utils.AppLauncher` was replaced by `Context.openInstalledApp` (`core.system.ui.extensions`)
-  and `AppLaunchResult` (`core.common.ui.models`) in `:library:core:common`; and the
+  and `AppLaunchResult` (`core.system.ui.models`) in `:library:core:system`; and the
   redundant `core.ui.providers.IssueReporterSheet` typealias was removed. Update these imports.
 - `AppToolkitApplication` enables `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in
   `onCreate()` (opt out by overriding `enablesMediaQueryIntegration = false`) so root Compose views
@@ -284,10 +284,8 @@
   settings file cannot be read or written, like the other preference repositories.
 - More declarations moved to the package named for their responsibility. Update these imports:
   `runSuspendCatching` to `core.common.data.exceptions`; `AppToolkitDiConstants` to
-  `core.common.di.constants`; `telemetryModule` to `core.common.di.modules`; `AdsOptOutMigration`
-  and `commonDataStoreMigrations` from `core.datastore.data.local` to
-  `core.datastore.data.migrations`; `orDefaultOnStorageFailure` from `core.designsystem.ui.style`
-  to `core.designsystem.ui.transformers`; `ThemePaletteProvider.paletteById` to the top-level
+  `core.common.di.constants`; `AdsOptOutMigration` from `core.datastore.data.local` to
+  `core.datastore.data.migrations`; `ThemePaletteProvider.paletteById` to the top-level
   `paletteById` in `core.designsystem.ui.mappers`.
 - `ProductDetails.primaryOneTimePurchaseOffer()` moved from `feature.support.ui.extensions` to
   `integration.billing.data.transformers`. It picks the first one-time offer from Play Billing 8's
