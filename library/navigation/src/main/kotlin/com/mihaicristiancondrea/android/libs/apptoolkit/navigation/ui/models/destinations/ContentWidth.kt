@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations
 
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.Dp
@@ -25,7 +25,7 @@ import androidx.compose.ui.unit.Dp
  *
  * Content that reads well at phone width, such as lists and forms, looks lost stretched across a
  * desktop window. With [Default] the shell centres it in a column no wider than
- * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy.contentMaxWidth],
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy.contentMaxWidth],
  * leaving margins on either side the way a website does. The app bar still spans the window.
  */
 @Immutable

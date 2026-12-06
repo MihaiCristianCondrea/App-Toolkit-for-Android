@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.naviga
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AboutScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR

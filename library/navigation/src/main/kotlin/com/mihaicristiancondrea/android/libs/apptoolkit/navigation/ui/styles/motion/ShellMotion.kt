@@ -23,8 +23,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
 
 /** The shell's transitions, scaled by the developer options' animation speed. */

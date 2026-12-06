@@ -29,7 +29,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ShellMotionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import kotlin.math.roundToInt
 
 /**

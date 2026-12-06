@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.dsl.AppToolkitDefaultsDsl
 
 /**

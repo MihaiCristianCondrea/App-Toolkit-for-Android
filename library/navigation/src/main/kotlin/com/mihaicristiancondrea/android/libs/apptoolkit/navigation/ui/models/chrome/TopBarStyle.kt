@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome
 
 
 /** The app bar a tab, child or page is drawn under. */

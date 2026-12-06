@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellCapabilitiesUiModel
 
 /** The capabilities of the app `ShellHost` is drawing. */
 val LocalShellCapabilities = staticCompositionLocalOf<ShellCapabilitiesUiModel> {

@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions
 
 import androidx.compose.runtime.compositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 
 /**
  * The pane the current page is drawn in. A page inside a pane leaves its app bar to the scene,

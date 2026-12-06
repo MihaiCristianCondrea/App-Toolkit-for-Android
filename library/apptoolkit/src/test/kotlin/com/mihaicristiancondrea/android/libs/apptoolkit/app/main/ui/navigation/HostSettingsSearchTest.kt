@@ -62,7 +62,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.di.sett
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation.settingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository

@@ -15,16 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellPlayer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
-class ShellCapabilitiesTest {
+class ShellCapabilitiesMappersTest {
     @Test
     fun `presentation round trip preserves the declared capabilities`() {
         val declared = appA.toShellCapabilities(policy = ShellLayoutPolicy(railFrom = 0.dp))
@@ -197,31 +197,5 @@ class ShellCapabilitiesTest {
         }
 
         assertTrue(graph.toShellCapabilities().hasMultipleStartOptions)
-    }
-
-    @Test
-    fun `ShellPlayer preserves constructor and trailing-lambda compatibility with optional onDismiss`() {
-        var dismissed = 0
-        val namedWithoutDismiss = ShellPlayer(isActive = { true }, mini = {}, expanded = {})
-        val positionalWithoutDismiss = ShellPlayer({ true }, {}, {})
-        val trailingWithoutDismiss = ShellPlayer(isActive = { true }, mini = {}) {}
-        val namedWithDismiss = ShellPlayer(
-            isActive = { true },
-            mini = {},
-            onDismiss = { dismissed++ },
-            expanded = {},
-        )
-        val trailingWithDismiss = ShellPlayer(
-            isActive = { true },
-            mini = {},
-            onDismiss = { dismissed++ },
-        ) {}
-
-        assertTrue(namedWithoutDismiss.onDismiss == null)
-        assertTrue(positionalWithoutDismiss.onDismiss == null)
-        assertTrue(trailingWithoutDismiss.onDismiss == null)
-        namedWithDismiss.onDismiss?.invoke()
-        trailingWithDismiss.onDismiss?.invoke()
-        assertTrue(dismissed == 2)
     }
 }

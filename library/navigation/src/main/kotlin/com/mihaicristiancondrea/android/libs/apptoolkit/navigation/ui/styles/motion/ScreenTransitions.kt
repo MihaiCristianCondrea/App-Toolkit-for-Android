@@ -27,7 +27,7 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.unit.IntOffset
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
 import kotlin.math.roundToInt
 
 /** Plays a [ScreenTransition] forward or back, scaled by the developer options' animation speed. */

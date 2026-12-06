@@ -54,7 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ListDetailConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PageChrome
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.PageChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.widthOf
 

@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.tr
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
 
 /**

@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states
 
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateListOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
 
 /**

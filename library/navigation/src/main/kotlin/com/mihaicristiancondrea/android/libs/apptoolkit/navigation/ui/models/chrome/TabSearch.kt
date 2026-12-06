@@ -15,21 +15,19 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome
 
+import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
 
 /**
- * How far the frame's shared colour should go, from `0` to `1`, and whether to jump there, as it
- * does while a large app bar blends as it collapses, rather than ease there.
+ * A search field in a tab's app bar, where the title would be.
+ *
+ * The field is part of the shell's app bar, so moving to the tab only crossfades the title into
+ * the field: the navigation button, the bar and its height stay exactly where they were. The
+ * query lives in the shell; the tab reads it from
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch]. Back clears a
+ * query before it does anything else.
  */
 @Immutable
-data class FrameTint(val amount: Float, val snap: Boolean = false) {
-    companion object {
-        /** Content at rest under its app bar: the frame keeps the surface colour. */
-        val None: FrameTint = FrameTint(amount = 0f)
-
-        /** Content scrolled under its app bar: the frame takes the shared colour. */
-        val Full: FrameTint = FrameTint(amount = 1f)
-    }
-}
+class TabSearch(@param:StringRes val hint: Int)

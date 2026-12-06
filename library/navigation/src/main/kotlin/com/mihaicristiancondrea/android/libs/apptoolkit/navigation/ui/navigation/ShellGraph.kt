@@ -23,16 +23,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.Destination
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DestinationKind
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellPlayer
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellTab
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.Destination
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.DestinationKind
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellPlayer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellTab
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ShellHomeScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellTransitions
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ShellTransitions
 import kotlin.reflect.KClass
 
 /**

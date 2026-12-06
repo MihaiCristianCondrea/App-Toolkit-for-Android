@@ -29,7 +29,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SupportScreen
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 
 /**
  * The entries of the drawer, the rail's extra entries or the app bar's overflow menu, added in

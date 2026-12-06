@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.NavigationDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.builders.AppToolkitDefaultsBuilder
 
 /**

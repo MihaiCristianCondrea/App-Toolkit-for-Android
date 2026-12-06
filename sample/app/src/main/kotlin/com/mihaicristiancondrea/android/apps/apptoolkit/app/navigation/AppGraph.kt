@@ -53,8 +53,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.navigat
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navigation.settingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TabSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 import org.koin.compose.koinInject
 import org.koin.core.qualifier.named

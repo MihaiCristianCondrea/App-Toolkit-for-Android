@@ -59,9 +59,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavig
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellFrame
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings

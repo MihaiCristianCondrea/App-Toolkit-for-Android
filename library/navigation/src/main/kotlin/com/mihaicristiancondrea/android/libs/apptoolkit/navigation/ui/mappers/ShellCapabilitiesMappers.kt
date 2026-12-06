@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers
 
 import androidx.compose.ui.unit.isSpecified
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.data.models.ShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutPolicy
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /** Reads the capabilities declared by this graph and [policy]. */

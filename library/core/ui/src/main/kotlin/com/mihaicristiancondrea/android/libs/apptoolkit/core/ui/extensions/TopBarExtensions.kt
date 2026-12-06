@@ -20,9 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.snapshotFlow
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
 import kotlinx.coroutines.flow.first
 
 /**

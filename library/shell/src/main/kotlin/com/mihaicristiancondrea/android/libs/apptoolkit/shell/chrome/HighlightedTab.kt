@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 
 /**

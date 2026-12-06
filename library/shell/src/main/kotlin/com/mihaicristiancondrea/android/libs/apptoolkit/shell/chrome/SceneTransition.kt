@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 import androidx.compose.ui.layout.layout
 import androidx.navigation3.scene.Scene
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.topShellInfo
 
 /**

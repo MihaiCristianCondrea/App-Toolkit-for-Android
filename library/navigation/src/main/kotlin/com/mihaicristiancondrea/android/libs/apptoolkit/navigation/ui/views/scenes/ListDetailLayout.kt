@@ -77,12 +77,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ListDetailConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.pageChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ListDetailTopBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.requiredWidthOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.widthOf

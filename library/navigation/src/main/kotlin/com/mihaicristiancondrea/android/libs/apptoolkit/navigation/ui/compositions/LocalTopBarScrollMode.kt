@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
 
 /** The [TopBarScrollMode] of the destination around this point, for a page that draws its own `PageScaffold`. */
 val LocalTopBarScrollMode = staticCompositionLocalOf { TopBarScrollMode.Default }

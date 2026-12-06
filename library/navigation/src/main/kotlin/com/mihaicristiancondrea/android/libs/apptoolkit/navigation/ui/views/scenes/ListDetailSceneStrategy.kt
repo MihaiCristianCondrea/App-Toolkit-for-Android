@@ -26,7 +26,7 @@ import androidx.navigation3.scene.Scene
 import androidx.navigation3.scene.SceneStrategy
 import androidx.navigation3.scene.SceneStrategyScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.shellInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 
 /**
  * Shows list and detail pages side by side while [enabled], which follows the window width.

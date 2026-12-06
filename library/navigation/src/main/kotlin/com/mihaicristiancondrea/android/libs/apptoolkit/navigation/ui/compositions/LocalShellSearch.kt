@@ -22,6 +22,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.She
 
 /**
  * The search of the tab being drawn, or null for a tab declared without
- * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabSearch].
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TabSearch].
  */
 val LocalShellSearch = compositionLocalOf<ShellSearch?> { null }

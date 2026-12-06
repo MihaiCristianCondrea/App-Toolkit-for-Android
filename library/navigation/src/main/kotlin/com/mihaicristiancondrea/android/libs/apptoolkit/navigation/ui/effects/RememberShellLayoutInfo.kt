@@ -15,39 +15,15 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.Dp
-
-/** The layout the shell is currently drawing, and the window it is drawing it for. */
-@Immutable
-data class ShellLayoutInfo(
-    /** Never [ShellLayoutMode.Auto]. */
-    val mode: ShellLayoutMode,
-    val windowWidth: Dp,
-    val windowHeight: Dp,
-    val listDetail: Boolean,
-    /** [ShellLayoutPolicy.contentMaxWidth], or [Dp.Unspecified] when the developer options lift it. */
-    val contentMaxWidth: Dp = Dp.Unspecified,
-    /** Whether the window is tall enough for large, collapsing app bars. */
-    val allowsLargeTopBar: Boolean = true,
-) {
-    /** The width a destination's content is limited to, given its own [ContentWidth]. */
-    fun maxWidthFor(contentWidth: ContentWidth): Dp = when (contentWidth) {
-        ContentWidth.Default -> contentMaxWidth
-        ContentWidth.Full -> Dp.Unspecified
-        is ContentWidth.Max -> contentWidth.width
-    }
-
-    /** [style], unless the window is too short for a large bar. */
-    fun topBarFor(style: TopBarStyle): TopBarStyle =
-        if (style.isLarge && !allowsLargeTopBar) TopBarStyle.Small else style
-}
-
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy
 
 /**
  * The [ShellLayoutInfo] for the window being drawn: [policy] resolves [requested] against the

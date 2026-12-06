@@ -21,7 +21,7 @@ import androidx.datastore.core.CorruptionException
 import androidx.datastore.preferences.core.edit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants.ShellDataStoreNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.constants.ShellPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle

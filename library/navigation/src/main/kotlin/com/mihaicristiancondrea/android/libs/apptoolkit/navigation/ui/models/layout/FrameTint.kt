@@ -15,24 +15,21 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout
 
+import androidx.compose.runtime.Immutable
 
+/**
+ * How far the frame's shared colour should go, from `0` to `1`, and whether to jump there, as it
+ * does while a large app bar blends as it collapses, rather than ease there.
+ */
+@Immutable
+data class FrameTint(val amount: Float, val snap: Boolean = false) {
+    companion object {
+        /** Content at rest under its app bar: the frame keeps the surface colour. */
+        val None: FrameTint = FrameTint(amount = 0f)
 
-/** How the shell moves between tabs. Pages and children use a [ScreenTransition]. */
-enum class TabTransitionStyle {
-    /**
-     * The incoming tab slides a fifth of the width in from the side of its tab, the outgoing one an
-     * eighth the other way, both fading. Tells the person which way they moved along the bar.
-     */
-    Directional,
-
-    /** Material's fade through: the old tab fades out, then the new one fades and scales in. */
-    FadeThrough,
-
-    /** A plain cross-fade. */
-    Fade,
-
-    /** Tabs swap instantly. */
-    None,
+        /** Content scrolled under its app bar: the frame takes the shared colour. */
+        val Full: FrameTint = FrameTint(amount = 1f)
+    }
 }

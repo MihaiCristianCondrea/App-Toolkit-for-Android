@@ -48,10 +48,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ScreenTransition
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.ShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.ListDetailSceneStrategy
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellEntryInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.ShellEntryInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.topShellInfo
 import kotlinx.collections.immutable.ImmutableList
 

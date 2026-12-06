@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 
 /** Replaces every destination's own app bar style, to try one style across the whole app. */
 enum class TopBarOverride(val style: TopBarStyle?) {

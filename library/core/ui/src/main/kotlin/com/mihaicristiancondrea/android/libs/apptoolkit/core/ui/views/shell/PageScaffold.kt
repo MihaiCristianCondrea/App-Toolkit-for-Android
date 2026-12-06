@@ -80,11 +80,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
 
 /**
  * The frame of a page: an app bar with a back button, and a body under it.

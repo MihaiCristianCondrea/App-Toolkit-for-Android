@@ -54,10 +54,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.for
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.accessoryModes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.effectiveAccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellCapabilitiesUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AnimationSpeed
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle

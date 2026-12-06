@@ -35,7 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.navi
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.navigation.supportScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.navigation.themeSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.navigation.adsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.NavigationDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.NavigationDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen

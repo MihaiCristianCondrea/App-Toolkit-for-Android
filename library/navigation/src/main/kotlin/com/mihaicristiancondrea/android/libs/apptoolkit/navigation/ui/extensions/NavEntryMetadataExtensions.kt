@@ -21,8 +21,8 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.get
 import androidx.navigation3.runtime.metadata
 import androidx.navigation3.scene.Scene
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.PageChrome
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellEntryInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.PageChrome
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.ShellEntryInfo
 
 val NavEntry<*>.shellInfo: ShellEntryInfo?
     get() = metadata[ShellEntryInfo.Key]

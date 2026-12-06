@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositi
 
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 
 /** The layout the shell is drawing now. A bottom bar in a zero-size window outside `ShellHost`. */
 val LocalShellLayout = staticCompositionLocalOf {

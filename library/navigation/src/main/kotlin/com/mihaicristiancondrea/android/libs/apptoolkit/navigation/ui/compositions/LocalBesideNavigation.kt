@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions
 
 import androidx.compose.runtime.compositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.BesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.BesideNavigation
 
 /** The shell's pages open beside the navigation; null when they cover the window. */
 val LocalBesideNavigation = compositionLocalOf<BesideNavigation?> { null }

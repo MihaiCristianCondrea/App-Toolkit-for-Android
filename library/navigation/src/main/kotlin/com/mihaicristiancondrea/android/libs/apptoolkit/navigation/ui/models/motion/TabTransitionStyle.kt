@@ -15,19 +15,24 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion
 
-import androidx.annotation.StringRes
-import androidx.compose.runtime.Immutable
 
-/**
- * A search field in a tab's app bar, where the title would be.
- *
- * The field is part of the shell's app bar, so moving to the tab only crossfades the title into
- * the field: the navigation button, the bar and its height stay exactly where they were. The
- * query lives in the shell; the tab reads it from
- * [com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch]. Back clears a
- * query before it does anything else.
- */
-@Immutable
-class TabSearch(@param:StringRes val hint: Int)
+
+/** How the shell moves between tabs. Pages and children use a [ScreenTransition]. */
+enum class TabTransitionStyle {
+    /**
+     * The incoming tab slides a fifth of the width in from the side of its tab, the outgoing one an
+     * eighth the other way, both fading. Tells the person which way they moved along the bar.
+     */
+    Directional,
+
+    /** Material's fade through: the old tab fades out, then the new one fades and scales in. */
+    FadeThrough,
+
+    /** A plain cross-fade. */
+    Fade,
+
+    /** Tabs swap instantly. */
+    None,
+}

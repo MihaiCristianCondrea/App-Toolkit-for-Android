@@ -61,7 +61,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forAr
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleTopBarTitle

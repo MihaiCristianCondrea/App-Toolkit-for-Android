@@ -16,11 +16,14 @@ Every source file is under the `ui` package:
 - The graph and its builder DSL: `ShellGraph`, `shellGraph { }`, `ShellGraphBuilder`,
   `DrawerBuilder` and `DeepLinkBuilder`, in `ui.navigation`, with the Toolkit's keys in
   `ui.navigation.keys`.
-- The values the graph and the layout describe, in `ui.models`: `Destination`, `DestinationKind`,
-  `ShellTab`, `TabSearch`, `DrawerEntry`, `PaneRole`, `TopBarStyle`, `TopBarScrollMode`,
-  `ContentWidth`, `ShellPlayer`, `NavigationDefaults`, `ShellCapabilitiesUiModel`, `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo` with
-  `rememberShellLayoutInfo`, `BesideNavigation`, `FrameTint`, `ShellEntryInfo`, `PageChrome`,
-  `ScreenTransition`, `TabTransitionStyle` and `ShellTransitions`.
+- The values the graph and the layout describe, in `ui.models`, grouped by what they describe:
+  - `destinations`: `Destination`, `DestinationKind`, `PaneRole` and `ContentWidth`.
+  - `entries`: `ShellEntryInfo` and `PageChrome`, the metadata attached to each back stack entry.
+  - `chrome`: `ShellTab`, `TabSearch`, `DrawerEntry`, `ShellPlayer`, `TopBarStyle` and
+    `TopBarScrollMode`.
+  - `layout`: `ShellLayoutPolicy`, `ShellLayoutMode`, `ShellLayoutInfo`, `NavigationDefaults`,
+    `ShellCapabilitiesUiModel`, `BesideNavigation` and `FrameTint`.
+  - `motion`: `ScreenTransition`, `TabTransitionStyle` and `ShellTransitions`.
 - `ShellNavigator`, `rememberShellNavigator` and `ShellNavDisplay`, in the `ui` package itself.
 - The page and list-detail scenes and their strategies, in `ui.views.scenes`; the article title and
   reading progress line, and the list-detail app bar, in `ui.views.topbars`; and the title and
@@ -29,7 +32,8 @@ Every source file is under the `ui` package:
   `CrossActivityBackMotion`, in `ui.styles.motion`, and the shared page card shape in `ui.styles`.
 - State holders, in `ui.states`: `ShellSearch`, `ArticleTopBarHost` and `FrameScrollTint`.
 - Composition effects, in `ui.effects`: `ShellBackHandler`, `ScaffoldArticleTopBar`,
-  `FollowScrollWithFrameTint`, `isTopLevelPage` and `rememberDeviceCornerShape`.
+  `FollowScrollWithFrameTint`, `isTopLevelPage`, `rememberShellLayoutInfo` and
+  `rememberDeviceCornerShape`.
 - Extensions, in `ui.extensions`: `readingProgress()` for `ScrollState` and `LazyListState`, the
   shell metadata read from a `NavEntry`, and the motion helpers for `Rect`.
 - Fixed sizes and timings, in `ui.constants`: `ArticleTopBarConstants` (public
