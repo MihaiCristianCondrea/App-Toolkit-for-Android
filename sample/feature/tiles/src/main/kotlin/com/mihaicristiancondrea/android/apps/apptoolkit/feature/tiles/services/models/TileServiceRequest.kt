@@ -15,21 +15,24 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.models
 
 import android.content.ComponentName
 import android.content.Context
+import android.service.quicksettings.TileService
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 
 /**
- * Quick Settings registration details for one [android.service.quicksettings.TileService].
+ * Quick Settings registration metadata for one [TileService].
  *
- * This is platform wiring rather than a domain model: it names a concrete service class and the
- * label/icon resources the system shows in the add-tile prompt.
+ * Names the concrete service component and the label and icon resources shown in the system
+ * add-tile prompt.
  */
 data class TileServiceRequest(
-    val serviceClass: Class<*>,
-    val labelResId: Int,
-    val iconResId: Int,
+    val serviceClass: Class<out TileService>,
+    @StringRes val labelResId: Int,
+    @DrawableRes val iconResId: Int,
 ) {
     fun componentName(context: Context): ComponentName = ComponentName(context, serviceClass)
 }

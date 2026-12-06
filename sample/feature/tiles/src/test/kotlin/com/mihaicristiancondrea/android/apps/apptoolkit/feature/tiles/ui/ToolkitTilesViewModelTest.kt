@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
@@ -172,6 +173,7 @@ class ToolkitTilesViewModelTest {
 
         override fun refreshTileCategories() = Unit
         override fun recordTileMembership(componentName: String, added: Boolean) = Unit
+        override suspend fun requestAddTile(requestKey: String): TileRequestResult = TileRequestResult.Unsupported
 
         override val expandedCategoryIds: Flow<Set<String>> = expandedIds
 

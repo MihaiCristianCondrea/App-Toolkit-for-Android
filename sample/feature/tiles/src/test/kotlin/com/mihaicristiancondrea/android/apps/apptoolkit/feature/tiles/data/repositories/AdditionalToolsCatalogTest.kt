@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import kotlinx.coroutines.test.runTest
@@ -36,6 +37,7 @@ class AdditionalToolsCatalogTest {
             override suspend fun activeTileComponents() = emptySet<String>()
             override fun componentName(requestKey: String) = requestKey
             override fun recordTileAdded(componentName: String, added: Boolean) = Unit
+            override suspend fun requestAddTile(requestKey: String) = TileRequestResult.Unsupported
         }
         val repository = DefaultToolkitTilesRepository(
             torchRepository = FakeTorchRepository(),

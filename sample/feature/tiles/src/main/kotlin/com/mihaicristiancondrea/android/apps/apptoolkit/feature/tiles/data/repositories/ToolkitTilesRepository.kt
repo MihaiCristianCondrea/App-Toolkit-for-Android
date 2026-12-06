@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.Flow
@@ -45,6 +46,12 @@ interface ToolkitTilesRepository {
 
     /** Records system-confirmed membership and refreshes the catalogue. */
     fun recordTileMembership(componentName: String, added: Boolean)
+
+    /**
+     * Asks Android to add the tile identified by [requestKey] to Quick Settings and records
+     * membership when System UI confirms the tile is added.
+     */
+    suspend fun requestAddTile(requestKey: String): TileRequestResult
 
     /** Category IDs the user last left expanded, or catalogue defaults on first use. */
     val expandedCategoryIds: Flow<Set<String>>

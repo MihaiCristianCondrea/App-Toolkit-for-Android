@@ -52,7 +52,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.getTileServiceRequests
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.constants.TileServiceRequests
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.BellToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.ProtractorToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
@@ -92,9 +92,7 @@ val tilesModule: Module = module {
     single<QuickSettingsTilesLocalDataSource> {
         AndroidQuickSettingsTilesLocalDataSource(
             context = androidContext(),
-            tileComponents = getTileServiceRequests().mapValues { (_, request) ->
-                request.componentName(androidContext()).flattenToString()
-            },
+            tileRequests = TileServiceRequests.ALL,
             dispatchers = get(),
         )
     }

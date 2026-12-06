@@ -54,8 +54,81 @@ class QuickSettingsMainSafetyTest {
                 null
             }
 
-            val source = AndroidQuickSettingsTilesLocalDataSource(context = context, tileComponents = emptyMap(), dispatchers = dispatchers)
+            val source = AndroidQuickSettingsTilesLocalDataSource(
+                context = context,
+                tileRequests = emptyMap(),
+                dispatchers = dispatchers,
+            )
             assertEquals(emptySet(), source.activeTileComponents())
+        } finally {
+            unmockkStatic(Settings.Secure::class)
+            io.close()
+        }
+    }
+
+    @Test
+    fun `membership writes run on the IO dispatcher in FIFO order before subsequent reads`() = runTest {
+        val io = Executors.newSingleThreadExecutor { Thread(it, "tile-storage") }.asCoroutineDispatcher()
+        mockkStatic(Settings.Secure::class)
+        try {
+            val stored = linkedMapOf<String, Boolean>()
+            val observedWrites = mutableListOf<Pair<String, Boolean>>()
+            val editor = mockk<SharedPreferences.Editor>()
+            val preferences = mockk<SharedPreferences>()
+            val context = mockk<Context>(relaxed = true)
+            val dispatchers = mockk<DispatcherProvider>()
+            every { dispatchers.io } returns io
+            every { context.getSharedPreferences("quick_settings_tiles", Context.MODE_PRIVATE) } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                preferences
+            }
+            every { preferences.contains(any()) } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                stored.containsKey(firstArg())
+            }
+            every { preferences.getBoolean(any(), any()) } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                stored[firstArg()] ?: secondArg()
+            }
+            every { preferences.edit() } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                editor
+            }
+            every { editor.putBoolean(any(), any()) } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                val key = firstArg<String>()
+                val value = secondArg<Boolean>()
+                stored[key] = value
+                observedWrites += key to value
+                editor
+            }
+            every { editor.commit() } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                true
+            }
+            every { preferences.all } answers {
+                assertEquals(true, Thread.currentThread().name.startsWith("tile-storage"))
+                stored.toMap()
+            }
+            every { Settings.Secure.getString(any(), any()) } returns null
+
+            val source = AndroidQuickSettingsTilesLocalDataSource(
+                context = context,
+                tileRequests = emptyMap(),
+                dispatchers = dispatchers,
+            )
+
+            val coin = "com.example/.CoinFlipTileService"
+            val dice = "com.example/.DiceRollTileService"
+            source.recordTileAdded(coin, added = true)
+            source.recordTileAdded(dice, added = true)
+            source.recordTileAdded(coin, added = false)
+
+            assertEquals(setOf(dice), source.activeTileComponents())
+            assertEquals(
+                listOf(coin to true, dice to true, coin to false),
+                observedWrites,
+            )
         } finally {
             unmockkStatic(Settings.Secure::class)
             io.close()

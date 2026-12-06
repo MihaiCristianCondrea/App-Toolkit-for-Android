@@ -19,10 +19,12 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logQuickSettingsTileRequest
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolkitTilesOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toAnalyticsOutcome
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesFilter
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
@@ -72,9 +74,7 @@ class ToolkitTilesViewModel(
             is ToolkitTilesEvent.AddTileClicked -> handleAddTile(event.requestKey)
             ToolkitTilesEvent.TileRequestLaunched -> setState { copy(pendingTileRequest = null) }
             is ToolkitTilesEvent.TileRequestFinished ->
-                handleTileRequestFinished(event.requestKey, event.outcome)
-            is ToolkitTilesEvent.TileAdded ->
-                toolkitTilesRepository.recordTileMembership(event.componentName, added = true)
+                handleTileRequestFinished(event.requestKey, event.result)
             is ToolkitTilesEvent.TileSetupClicked -> handleTileSetup(event.tileId)
         }
     }
@@ -165,8 +165,11 @@ class ToolkitTilesViewModel(
      * The tap itself is not reported: every tap ends here with an outcome, so the outcome event
      * already counts the requests and says what became of each.
      */
-    private fun handleTileRequestFinished(requestKey: String, outcome: String) {
-        telemetryRepository.logQuickSettingsTileRequest(tileId = requestKey, outcome = outcome)
+    private fun handleTileRequestFinished(requestKey: String, result: TileRequestResult) {
+        telemetryRepository.logQuickSettingsTileRequest(
+            tileId = requestKey,
+            outcome = result.toAnalyticsOutcome(),
+        )
         refreshStatuses()
     }
 

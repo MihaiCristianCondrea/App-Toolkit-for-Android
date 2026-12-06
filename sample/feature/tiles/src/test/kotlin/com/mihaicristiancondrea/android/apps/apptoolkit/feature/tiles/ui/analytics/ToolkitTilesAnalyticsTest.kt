@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
@@ -75,7 +76,7 @@ class ToolkitTilesAnalyticsTest {
         viewModel.onEvent(
             ToolkitTilesEvent.TileRequestFinished(
                 requestKey = ToolkitTileIds.COUNTER,
-                outcome = ToolGa4Contract.TileRequestOutcome.DECLINED,
+                result = TileRequestResult.Declined,
             ),
         )
 
@@ -132,8 +133,16 @@ class ToolkitTilesAnalyticsTest {
         val viewModel = viewModel()
         viewModel.onEvent(ToolkitTilesEvent.CategoryToggled(CATEGORY_ID))
         viewModel.onEvent(ToolkitTilesEvent.FilterSelected(ToolkitTilesFilter.entries.last()))
-        ToolGa4Contract.TileRequestOutcome.all.forEach { outcome ->
-            viewModel.onEvent(ToolkitTilesEvent.TileRequestFinished(ToolkitTileIds.SOS, outcome))
+        val results = listOf(
+            TileRequestResult.Added(componentName = "com.example/.Tile"),
+            TileRequestResult.AlreadyAdded(componentName = "com.example/.Tile"),
+            TileRequestResult.Declined,
+            TileRequestResult.Failed,
+            TileRequestResult.Unsupported,
+            TileRequestResult.Unavailable,
+        )
+        results.forEach { result ->
+            viewModel.onEvent(ToolkitTilesEvent.TileRequestFinished(ToolkitTileIds.SOS, result))
         }
 
         telemetryRepository.loggedEvents.forEach { event ->

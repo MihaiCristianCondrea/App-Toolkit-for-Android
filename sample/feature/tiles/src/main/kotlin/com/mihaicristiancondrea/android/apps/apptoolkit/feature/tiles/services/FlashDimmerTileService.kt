@@ -24,7 +24,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.use
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
 import org.koin.core.component.inject
-import org.koin.core.component.KoinComponent
 
 /**
  * Quick Settings control that cycles through the distinct levels supported by the device.
@@ -33,14 +32,18 @@ import org.koin.core.component.KoinComponent
  * SOS/Morse playback are reflected, and a torch that was already on when the process started is
  * shown once the camera reports it.
  */
-class FlashDimmerTileService : TrackedTileService(), KoinComponent {
+class FlashDimmerTileService : TrackedTileService() {
 
     private val torchRepository: TorchRepository by inject()
     private val controlTorch: ControlTorchUseCase by inject()
 
     override fun onStartListening() {
         super.onStartListening()
-        renderWhileListening(torchRepository.state, ::renderTorchState)
+        renderWhileListening(
+            flow = torchRepository.state,
+            action = "renderTorch",
+            render = ::renderTorchState,
+        )
     }
 
     override fun onClick() {

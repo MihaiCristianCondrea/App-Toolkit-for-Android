@@ -56,15 +56,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import android.widget.Toast
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.workspaceTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
@@ -83,10 +84,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.c
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWidget
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.toolCorners
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.views.CounterControls
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.NUMBERS_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
@@ -96,10 +97,28 @@ import org.koin.compose.viewmodel.koinViewModel
 fun NumbersScreen() {
     val catalogViewModel: ToolkitTilesViewModel = koinViewModel()
     val catalogState by catalogViewModel.state.collectAsStateWithLifecycle()
+    val catalogMessages by catalogViewModel.messages.collectAsStateWithLifecycle()
     LifecycleResumeEffect(catalogViewModel) {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
+    RequestQuickSettingsTileEffect(
+        pendingRequestKey = catalogState.pendingTileRequest,
+        onRequestLaunched = { catalogViewModel.onEvent(ToolkitTilesEvent.TileRequestLaunched) },
+        onRequestFinished = { requestKey, result ->
+            catalogViewModel.onEvent(
+                ToolkitTilesEvent.TileRequestFinished(
+                    requestKey = requestKey,
+                    result = result,
+                ),
+            )
+        },
+    )
+    MessageToastHost(
+        messages = catalogMessages,
+        onShown = catalogViewModel::messageShown,
+        errorDuration = Toast.LENGTH_SHORT,
+    )
     val catalogTools = androidx.compose.runtime.remember(catalogState.categories) {
         catalogState.workspaceTools(toolIds = WorkspaceToolIds.MEASURE)
     }
@@ -120,9 +139,19 @@ fun NumbersScreen() {
         enabled = query.isBlank(),
     )
     ScreenHost(screen = NUMBERS_SCREEN) {
-        NumbersScreenContent(count, contentPadding(), split, conversion, reflex,
-            searchQuery = query, overviewAd = overviewAd, onCounter = counter::onEvent, protractorAngle = angle.angle,
-            catalogTools = catalogTools, onTileAdded = { catalogViewModel.onEvent(ToolkitTilesEvent.TileAdded(it)) })
+        NumbersScreenContent(
+            count,
+            contentPadding(),
+            split,
+            conversion,
+            reflex,
+            searchQuery = query,
+            overviewAd = overviewAd,
+            onCounter = counter::onEvent,
+            protractorAngle = angle.angle,
+            catalogTools = catalogTools,
+            onAddTile = { requestKey -> catalogViewModel.onEvent(ToolkitTilesEvent.AddTileClicked(requestKey)) },
+        )
     }
 }
 
@@ -134,7 +163,7 @@ internal fun NumbersScreenContent(
     onCounter: (CounterToolEvent) -> Unit = {},
     protractorAngle: Float = 45f,
     catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles() },
-    onTileAdded: (String) -> Unit = {},
+    onAddTile: (String?) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {
@@ -143,7 +172,6 @@ internal fun NumbersScreenContent(
         var startReaction by rememberSaveable { mutableStateOf(false) }
         val resources = LocalResources.current
         val locale = LocalConfiguration.current.locales[0]
-        val context = LocalContext.current
         val query = searchQuery.trim()
         val tools = androidx.compose.runtime.remember(catalogTools, query, resources) {
             if (query.isBlank()) catalogTools
@@ -236,9 +264,13 @@ internal fun NumbersScreenContent(
             }
         }
         catalogTools.firstOrNull { it.id == selectedId }?.let { tile ->
-            ToolkitToolBottomSheet(tile = tile, onClose = { selectedId = null; startReaction = false },
+            ToolkitToolBottomSheet(
+                tile = tile,
+                onClose = { selectedId = null; startReaction = false },
                 startReaction = startReaction,
-                onAddTile = { tile.requestKey?.let { requestQuickSettingsTile(context, it, onTileAdded = onTileAdded) } }, onSetupTile = {})
+                onAddTile = { onAddTile(tile.requestKey) },
+                onSetupTile = {},
+            )
         }
     }
 }

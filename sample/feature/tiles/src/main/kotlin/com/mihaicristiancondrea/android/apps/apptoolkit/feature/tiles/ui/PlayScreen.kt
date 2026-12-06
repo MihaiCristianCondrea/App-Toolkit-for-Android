@@ -63,14 +63,15 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
+import android.widget.Toast
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalResources
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.workspaceTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
@@ -88,11 +89,11 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.c
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.views.DecisionWheelVisual
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.views.CoinFlipTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.views.DiceRollTool
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
@@ -102,10 +103,28 @@ import org.koin.compose.viewmodel.koinViewModel
 fun PlayScreen() {
     val catalogViewModel: ToolkitTilesViewModel = koinViewModel()
     val catalogState by catalogViewModel.state.collectAsStateWithLifecycle()
+    val catalogMessages by catalogViewModel.messages.collectAsStateWithLifecycle()
     LifecycleResumeEffect(catalogViewModel) {
         catalogViewModel.onEvent(ToolkitTilesEvent.Refresh)
         onPauseOrDispose { }
     }
+    RequestQuickSettingsTileEffect(
+        pendingRequestKey = catalogState.pendingTileRequest,
+        onRequestLaunched = { catalogViewModel.onEvent(ToolkitTilesEvent.TileRequestLaunched) },
+        onRequestFinished = { requestKey, result ->
+            catalogViewModel.onEvent(
+                ToolkitTilesEvent.TileRequestFinished(
+                    requestKey = requestKey,
+                    result = result,
+                ),
+            )
+        },
+    )
+    MessageToastHost(
+        messages = catalogMessages,
+        onShown = catalogViewModel::messageShown,
+        errorDuration = Toast.LENGTH_SHORT,
+    )
     val catalogTools = androidx.compose.runtime.remember(catalogState.categories) {
         catalogState.workspaceTools(toolIds = WorkspaceToolIds.PLAY)
     }
@@ -124,23 +143,39 @@ fun PlayScreen() {
         enabled = query.isBlank(),
     )
     ScreenHost(screen = PLAY_SCREEN) {
-        PlayScreenContent(flip, roll, pick, spin, contentPadding(), query, overviewAd = overviewAd,
-            onFlip = { coin.onEvent(CoinFlipToolEvent.Flip) }, onRoll = { dice.onEvent(DiceRollToolEvent.Roll) },
-            catalogTools = catalogTools, onTileAdded = { catalogViewModel.onEvent(ToolkitTilesEvent.TileAdded(it)) })
+        PlayScreenContent(
+            flip,
+            roll,
+            pick,
+            spin,
+            contentPadding(),
+            query,
+            overviewAd = overviewAd,
+            onFlip = { coin.onEvent(CoinFlipToolEvent.Flip) },
+            onRoll = { dice.onEvent(DiceRollToolEvent.Roll) },
+            catalogTools = catalogTools,
+            onAddTile = { requestKey -> catalogViewModel.onEvent(ToolkitTilesEvent.AddTileClicked(requestKey)) },
+        )
     }
 }
 
 @Composable
-internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiState,
-    random: RandomNumberToolUiState, wheel: WheelToolUiState, padding: PaddingValues, searchQuery: String = "",
-    onFlip: () -> Unit = {}, onRoll: () -> Unit = {},
-    catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles() }, onTileAdded: (String) -> Unit = {},
+internal fun PlayScreenContent(
+    coin: CoinFlipToolUiState,
+    dice: DiceRollToolUiState,
+    random: RandomNumberToolUiState,
+    wheel: WheelToolUiState,
+    padding: PaddingValues,
+    searchQuery: String = "",
+    onFlip: () -> Unit = {},
+    onRoll: () -> Unit = {},
+    catalogTools: List<ToolkitTile> = androidx.compose.runtime.remember { WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles() },
+    onAddTile: (String?) -> Unit = {},
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {
 
         var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-        val context = LocalContext.current
         val resources = LocalResources.current
         val query = searchQuery.trim()
         val tools = androidx.compose.runtime.remember(catalogTools, query, resources) {
@@ -261,7 +296,12 @@ internal fun PlayScreenContent(coin: CoinFlipToolUiState, dice: DiceRollToolUiSt
             }
         }
         catalogTools.firstOrNull { it.id == selectedId }?.let { tile ->
-            ToolkitToolBottomSheet(tile, onClose = { selectedId = null }, onAddTile = { tile.requestKey?.let { requestQuickSettingsTile(context,it, onTileAdded = onTileAdded) } }, onSetupTile = {})
+            ToolkitToolBottomSheet(
+                tile = tile,
+                onClose = { selectedId = null },
+                onAddTile = { onAddTile(tile.requestKey) },
+                onSetupTile = {},
+            )
         }
     }
 }

@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
@@ -57,6 +58,21 @@ class DefaultToolkitTilesRepository(
     override fun recordTileMembership(componentName: String, added: Boolean) {
         quickSettingsDataSource.recordTileAdded(componentName, added)
         refreshTileCategories()
+    }
+
+    override suspend fun requestAddTile(requestKey: String): TileRequestResult {
+        val result = quickSettingsDataSource.requestAddTile(requestKey)
+        when (result) {
+            is TileRequestResult.Added -> recordTileMembership(result.componentName, added = true)
+            is TileRequestResult.AlreadyAdded ->
+                recordTileMembership(result.componentName, added = true)
+
+            TileRequestResult.Declined,
+            TileRequestResult.Failed,
+            TileRequestResult.Unsupported,
+            TileRequestResult.Unavailable -> Unit
+        }
+        return result
     }
 
     override val expandedCategoryIds: Flow<Set<String>> =

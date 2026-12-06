@@ -26,10 +26,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.LifecycleStartEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.LiveToolsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
@@ -41,8 +39,8 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.adapters.requestQuickSettingsTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolkitTilesCatalog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
@@ -79,7 +77,6 @@ fun ToolkitTilesScreen(footer: @Composable () -> Unit = {}) {
     val viewModel: ToolkitTilesViewModel = koinViewModel()
     val state: ToolkitTilesUiState by viewModel.state.collectAsStateWithLifecycle()
     val messages: ImmutableList<UiMessage> by viewModel.messages.collectAsStateWithLifecycle()
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
     DisposableEffect(viewModel, lifecycleOwner) {
@@ -94,18 +91,18 @@ fun ToolkitTilesScreen(footer: @Composable () -> Unit = {}) {
         }
     }
 
-    LaunchedEffect(state.pendingTileRequest) {
-        val requestKey: String = state.pendingTileRequest ?: return@LaunchedEffect
-        requestQuickSettingsTile(
-            context = context,
-            requestKey = requestKey,
-            onTileAdded = { componentName -> viewModel.onEvent(ToolkitTilesEvent.TileAdded(componentName)) },
-            onResult = { outcome ->
-                viewModel.onEvent(ToolkitTilesEvent.TileRequestFinished(requestKey = requestKey, outcome = outcome))
-            },
-        )
-        viewModel.onEvent(ToolkitTilesEvent.TileRequestLaunched)
-    }
+    RequestQuickSettingsTileEffect(
+        pendingRequestKey = state.pendingTileRequest,
+        onRequestLaunched = { viewModel.onEvent(ToolkitTilesEvent.TileRequestLaunched) },
+        onRequestFinished = { requestKey, result ->
+            viewModel.onEvent(
+                ToolkitTilesEvent.TileRequestFinished(
+                    requestKey = requestKey,
+                    result = result,
+                ),
+            )
+        },
+    )
 
     MessageToastHost(messages = messages, onShown = viewModel::messageShown, errorDuration = Toast.LENGTH_SHORT)
 
