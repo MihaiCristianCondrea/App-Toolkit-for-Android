@@ -43,7 +43,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
@@ -106,10 +109,10 @@ class ParityVisualTest {
 
     @Test @Config(sdk = [36], qualifiers = "w430dp-h1500dp")
     fun quickToolsDark() = render("quick-tools-dark", dark = true) {
-        ToolkitTilesScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(quickTools())), PaddingValues(), {})
+        QuickToolsScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(quickTools())), PaddingValues(), {})
     }
     @Test @Config(sdk = [36], qualifiers = "w430dp-h1500dp")
-    fun measureDark() = render("measure-dark", dark = true) { NumbersScreenContent(CounterToolUiState(count = 42), PaddingValues()) }
+    fun measureDark() = render("measure-dark", dark = true) { MeasureScreenContent(CounterToolUiState(count = 42), PaddingValues()) }
     @Test
     fun playDark() = render("play-dark", dark = true) {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues())

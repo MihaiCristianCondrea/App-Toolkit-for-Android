@@ -36,9 +36,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R as 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.features.article.ArticleDemoScreen as ArticleDemoScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.NumbersScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitFooter
 import com.mihaicristiancondrea.android.libs.apptoolkit.app.main.ui.navigation.toolkitGraph
@@ -97,7 +97,7 @@ fun appGraph(
     ) {
         // "More apps" ends Quick Tools: the apps feature's carousel, placed by the app since the two
         // features may not depend on each other.
-        ToolkitTilesScreen(footer = { MoreAppsSection() })
+        QuickToolsScreen(footer = { MoreAppsSection() })
     }
     tab(
         key = NumbersScreen,
@@ -106,7 +106,7 @@ fun appGraph(
         icon = IconSource.Vector(Icons.Outlined.Straighten),
         selectedIcon = IconSource.Vector(Icons.Filled.Straighten),
     ) {
-        NumbersScreen()
+        MeasureScreen()
     }
     tab(
         key = PlayScreen,

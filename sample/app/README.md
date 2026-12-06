@@ -135,7 +135,7 @@ The target SDK remains 37 and the minimum SDK remains 26.
   the settings page for it at launch and while running, with no activity of its own.
 - Each tab declares a `TabSearch`, so the app bar holds a search field that filters that tab's
   tools. Quick Tools ends with the apps feature's "More apps" carousel, passed as
-  `ToolkitTilesScreen(footer = { MoreAppsSection() })` and hidden while a search is active.
+  `QuickToolsScreen(footer = { MoreAppsSection() })` and hidden while a search is active.
 - The drawer's Components entry is offered in debug builds only. The
   drawer ends with `toolkitFooter`, so Settings, Help, Updates and Share stay last; the developer
   options are reached from Advanced settings, not the drawer.

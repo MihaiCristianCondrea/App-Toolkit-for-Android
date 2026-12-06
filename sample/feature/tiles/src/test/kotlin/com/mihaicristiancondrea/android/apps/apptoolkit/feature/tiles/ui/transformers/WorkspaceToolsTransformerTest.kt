@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transf
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.constants.MeasureWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
@@ -37,8 +37,8 @@ class WorkspaceToolsTransformerTest {
         val state = ToolkitTilesUiState(categories = Loadable.Loading)
 
         assertEquals(
-            WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles(),
-            state.workspaceTools(toolIds = WorkspaceToolIds.MEASURE),
+            MeasureWorkspaceConstants.TOOL_IDS.toWorkspaceToolkitTiles(),
+            state.workspaceTools(toolIds = MeasureWorkspaceConstants.TOOL_IDS),
         )
     }
 
@@ -59,9 +59,9 @@ class WorkspaceToolsTransformerTest {
             ),
         )
 
-        val resolved = state.workspaceTools(toolIds = WorkspaceToolIds.MEASURE)
+        val resolved = state.workspaceTools(toolIds = MeasureWorkspaceConstants.TOOL_IDS)
 
-        assertEquals(WorkspaceToolIds.MEASURE, resolved.map { it.id })
+        assertEquals(MeasureWorkspaceConstants.TOOL_IDS, resolved.map { it.id })
         assertEquals(ToolkitTileStatus.Added, resolved.single { it.id == ToolkitTileIds.COUNTER }.status)
         assertEquals(ToolkitTileStatus.Available, resolved.single { it.id == ToolkitTileIds.RULER }.status)
     }

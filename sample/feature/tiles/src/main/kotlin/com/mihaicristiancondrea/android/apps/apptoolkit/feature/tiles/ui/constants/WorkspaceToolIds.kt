@@ -20,27 +20,9 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.consta
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 
 /**
- * Ordered tool identifiers displayed in the Measure and Play workspaces, along with the subset
- * that supports Quick Settings tile requests.
+ * Tool identifiers whose workspace entries support Android Quick Settings tile requests.
  */
 internal object WorkspaceToolIds {
-    val MEASURE: List<String> = listOf(
-        ToolkitTileIds.RULER,
-        ToolkitTileIds.PROTRACTOR,
-        ToolkitTileIds.UNIT_CONVERTER,
-        ToolkitTileIds.BILL_SPLITTER,
-        ToolkitTileIds.COUNTER,
-        ToolkitTileIds.REACTION_TEST,
-    )
-
-    val PLAY: List<String> = listOf(
-        ToolkitTileIds.DECISION_WHEEL,
-        ToolkitTileIds.RANDOM_NUMBER,
-        ToolkitTileIds.COIN_FLIP,
-        ToolkitTileIds.DICE_ROLL,
-        ToolkitTileIds.BELL,
-    )
-
     val QUICK_SETTINGS_REQUEST_IDS: Set<String> = setOf(
         ToolkitTileIds.COUNTER,
         ToolkitTileIds.COIN_FLIP,

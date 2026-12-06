@@ -34,6 +34,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
@@ -94,8 +96,12 @@ class OverviewAdPlacementTest {
     }
 
     @Composable private fun measure(query: String = "") {
-        NumbersScreenContent(CounterToolUiState(), PaddingValues(), searchQuery = query,
-            overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) })
+        MeasureScreenContent(
+            counterState = CounterToolUiState(),
+            contentPadding = PaddingValues(),
+            searchQuery = query,
+            overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) },
+        )
     }
 
     @Composable private fun play(query: String = "") {

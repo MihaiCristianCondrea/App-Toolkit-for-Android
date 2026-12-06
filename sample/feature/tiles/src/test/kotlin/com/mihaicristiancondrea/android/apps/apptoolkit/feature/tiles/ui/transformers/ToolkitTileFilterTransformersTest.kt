@@ -72,4 +72,14 @@ class ToolkitTileFilterTransformersTest {
         assertEquals(listOf("utilities"), catalog.filterFor(ToolkitTilesFilter.Utilities).map { it.id })
         assertEquals(emptyList(), catalog.filterFor(ToolkitTilesFilter.Wellbeing))
     }
+
+    @Test
+    fun `flat tile search keeps all tiles on blank query and matches title or summary`() {
+        val flatTiles = catalog.flatMap { it.tiles }
+
+        assertEquals(flatTiles, flatTiles.search(query = "  ", text = text::getValue))
+        assertEquals(listOf("compass"), flatTiles.search(query = "north", text = text::getValue).map { it.id })
+        assertEquals(listOf("coin"), flatTiles.search(query = "COIN", text = text::getValue).map { it.id })
+        assertEquals(emptyList(), flatTiles.search(query = "camera", text = text::getValue))
+    }
 }

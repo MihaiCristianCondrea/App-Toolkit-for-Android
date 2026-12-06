@@ -40,7 +40,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
@@ -68,7 +71,7 @@ class RedesignVisualTest {
         output.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it) }
     }
     @Test fun measure() {
-        compose.setContent { MaterialTheme { Surface { NumbersScreenContent(CounterToolUiState(count = Int.MAX_VALUE), PaddingValues()) } } }
+        compose.setContent { MaterialTheme { Surface { MeasureScreenContent(CounterToolUiState(count = Int.MAX_VALUE), PaddingValues()) } } }
         compose.waitForIdle()
         capture("measure-phone")
     }
@@ -80,7 +83,7 @@ class RedesignVisualTest {
     @Test
     @Config(sdk = [36], qualifiers = "w840dp-h780dp")
     fun measureFoldDark() {
-        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface { NumbersScreenContent(CounterToolUiState(count = 42), PaddingValues()) } } }
+        compose.setContent { MaterialTheme(colorScheme = darkColorScheme()) { Surface { MeasureScreenContent(CounterToolUiState(count = 42), PaddingValues()) } } }
         compose.waitForIdle()
         capture("measure-fold-dark")
     }
@@ -116,7 +119,7 @@ class RedesignVisualTest {
         ).toToolkitTileCategories()
         compose.setContent { MaterialTheme(colorScheme = if (dark) darkColorScheme() else androidx.compose.material3.lightColorScheme()) { Surface {
             CompositionLocalProvider(LocalAdsEnabled provides false, LocalTelemetry provides FakeTelemetryRepository()) {
-                ToolkitTilesScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(categories)), PaddingValues(), {})
+                QuickToolsScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(categories)), PaddingValues(), {})
             }
         } } }
         compose.waitForIdle()

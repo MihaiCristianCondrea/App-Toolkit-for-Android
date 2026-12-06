@@ -21,19 +21,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.sp
 
-// The workspace widgets copy the theme's styles so their type stays in the app font.
-
-/** A widget's title, such as the tool name above its reading. */
-internal val WidgetTitleStyle: TextStyle
-    @Composable get() = MaterialTheme.typography.titleMedium.copy(lineHeight = 22.sp, fontWeight = FontWeight.SemiBold)
-
-/** A widget's supporting line under its reading. */
-internal val WidgetDetailStyle: TextStyle
-    @Composable get() = MaterialTheme.typography.bodySmall.copy(lineHeight = 18.sp)
-
-/** The small label above a live widget's value. */
+/**
+ * Shared text style for the uppercase label rendered above a workspace widget's value.
+ * Copies the active theme typography so labels stay in the configured app font.
+ */
 internal val WidgetLabelStyle: TextStyle
     @Composable get() = MaterialTheme.typography.labelMedium.copy(
         fontWeight = FontWeight.SemiBold,

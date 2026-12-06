@@ -19,7 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mapper
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.WorkspaceToolIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.constants.MeasureWorkspaceConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.constants.PlayWorkspaceConstants
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
@@ -29,7 +30,7 @@ class WorkspaceToolMappersTest {
 
     @Test
     fun `toWorkspaceToolkitTiles preserves Measure ordering, availability and request keys`() {
-        val measureTools = WorkspaceToolIds.MEASURE.toWorkspaceToolkitTiles()
+        val measureTools = MeasureWorkspaceConstants.TOOL_IDS.toWorkspaceToolkitTiles()
 
         assertAll(
             {
@@ -65,7 +66,7 @@ class WorkspaceToolMappersTest {
 
     @Test
     fun `toWorkspaceToolkitTiles preserves Play ordering, availability and request keys`() {
-        val playTools = WorkspaceToolIds.PLAY.toWorkspaceToolkitTiles()
+        val playTools = PlayWorkspaceConstants.TOOL_IDS.toWorkspaceToolkitTiles()
 
         assertAll(
             {
