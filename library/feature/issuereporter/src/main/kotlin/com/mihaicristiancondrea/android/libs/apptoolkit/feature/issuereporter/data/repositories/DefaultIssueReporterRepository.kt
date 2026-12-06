@@ -19,8 +19,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.networkCall
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DeviceInfoDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DeviceInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.mappers.toIssueReportDeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.IssueReporterRemoteDataSource
@@ -28,16 +30,21 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.da
 
 /**
  * Sends reports through [remoteDataSource] and captures device details through
- * [deviceInfoDataSource], which moves its own platform reads off the main thread. Ktor suspends, so
+ * [deviceInfoRepository], which moves its own platform reads off the main thread. Ktor suspends, so
  * sending needs no dispatcher.
  */
 class DefaultIssueReporterRepository(
     private val remoteDataSource: IssueReporterRemoteDataSource,
-    private val deviceInfoDataSource: DeviceInfoDataSource,
+    private val deviceInfoRepository: DeviceInfoRepository,
+    private val installedApps: InstalledAppsRepository,
+    private val hostPackageName: String,
     private val diagnostics: DiagnosticsReporter,
 ) : IssueReporterRepository {
 
-    override suspend fun captureDeviceInfo(): DeviceInfo = deviceInfoDataSource.capture()
+    override suspend fun captureDeviceInfo(): IssueReportDeviceInfo {
+        val version = installedApps.getInstallInfo(packageName = hostPackageName).versionInfo
+        return deviceInfoRepository.capture().toIssueReportDeviceInfo(version = version)
+    }
 
     /** The breadcrumb names the target repository and whether a token is set, never the token. */
     override suspend fun sendReport(

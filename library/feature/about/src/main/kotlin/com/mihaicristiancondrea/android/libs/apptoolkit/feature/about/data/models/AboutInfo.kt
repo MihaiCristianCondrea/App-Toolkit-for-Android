@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.models
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
+
 /**
  * Application and device metadata backing the About screen.
  *
@@ -25,12 +27,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.mode
  * @property appToolkitVersion The App Toolkit publishing version, blank when unavailable.
  * @property googlePlayServicesVersion The installed Google Play services version, `null` when the
  * package is not present on the device.
- * @property deviceInfo The formatted device report supplied by the host.
+ * @property deviceInfo Android device details, when available.
  */
 data class AboutInfo(
     val appVersion: String,
     val appVersionCode: Int,
     val appToolkitVersion: String,
     val googlePlayServicesVersion: String?,
-    val deviceInfo: String,
+    val deviceInfo: DeviceInfo?,
+    val isDebugBuild: Boolean,
 )

@@ -58,9 +58,6 @@ android {
 dependencies {
     api(project(":library:core:telemetry"))
     testImplementation(project(":library:core:testing"))
-    // DefaultClipboardRepositoryPlatformTest runs under Robolectric at fixed API levels, on JUnit 4 beside JUnit 5.
-    testImplementation(libs.androidx.test.ext.junit)
-    testRuntimeOnly(libs.test.junit.vintage.engine)
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.bundles.instrumentationTest)
     debugImplementation(libs.androidx.compose.ui.test.manifest)

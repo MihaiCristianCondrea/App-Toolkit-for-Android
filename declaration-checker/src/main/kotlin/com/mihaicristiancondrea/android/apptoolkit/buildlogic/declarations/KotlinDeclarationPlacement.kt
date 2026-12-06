@@ -51,7 +51,7 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
     fun violations(relativePath: String, source: String): List<String> = buildList {
         val name = relativePath.substringAfterLast('/')
         val stem = name.removeSuffix(".kt")
-        val file = factory.createFile(name, source.removePrefix("\uFEFF"))
+        val file = factory.createFile(name, source.removePrefix("\uFEFF").replace("\r\n", "\n"))
         val annotations = ImportedAnnotations(file)
         val topLevel = file.declarations.filterIsInstance<KtNamedDeclaration>()
         val packageSegments = file.packageFqName.pathSegments().map { it.asString() }
@@ -63,6 +63,33 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
                     add("$relativePath:${lineNumber(file, directive.textOffset)} keep DataStore preference keys in the data layer")
                 } else if (isDataSourceRepresentationImport(segments)) {
                     add("$relativePath:${lineNumber(file, directive.textOffset)} use a data or domain model instead of importing a data source representation")
+                }
+            }
+        }
+
+        if ("ui" in packageSegments) {
+            val systemModels = file.importDirectives.mapNotNull { directive ->
+                val imported = directive.importedFqName ?: return@mapNotNull null
+                if (!imported.parent().asString().endsWith(".core.system.data.models")) return@mapNotNull null
+                directive.aliasName ?: imported.shortName().asString()
+            }.toSet()
+            for (declaration in topLevel) {
+                val parameters = when {
+                    declaration is KtNamedFunction && annotations.isComposable(declaration) ->
+                        declaration.valueParameters
+                    declaration is KtClass && declaration.name?.endsWith("UiState") == true ->
+                        declaration.primaryConstructorParameters
+                    else -> continue
+                }
+                for (parameter in parameters) {
+                    val type = parameter.typeReference ?: continue
+                    val usesSystemModel = PsiTreeUtil.collectElementsOfType(type, KtUserType::class.java).any { userType ->
+                        userType.referencedName in systemModels ||
+                            ".core.system.data.models." in userType.text
+                    }
+                    if (usesSystemModel) {
+                        add("$relativePath:${lineNumber(file, parameter.textOffset)} map system data to a UI model before exposing it")
+                    }
                 }
             }
         }

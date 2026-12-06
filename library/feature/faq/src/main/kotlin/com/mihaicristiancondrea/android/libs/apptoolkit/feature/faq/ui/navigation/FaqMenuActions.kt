@@ -22,20 +22,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.FaqVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dropdowns.FaqScreenMenuActions
 import org.koin.compose.koinInject
 
 /**
  * Displays the help destination's app bar actions with saveable version dialog state.
- * Resolves the [BuildInfo] that `corePlatformModule` binds.
  */
 @Composable
 fun FaqMenuActions() {
-    val buildInfo: BuildInfo = koinInject()
+    val version: FaqVersionInfo = koinInject()
     var showDialog by rememberSaveable { mutableStateOf(value = false) }
     FaqScreenMenuActions(
-        buildInfo = buildInfo,
+        versionName = version.versionName,
         showDialog = showDialog,
         onShowDialogChange = { showDialog = it },
     )

@@ -18,6 +18,8 @@ The home-screen app-icons widget.
 
 ## Depends on
 
+- `:library:core:system` for installed application launcher lookups.
+
 - `:sample:core:catalog` for `DeveloperAppsRepository` and `AppSummary`. No public type of the
   widget names them, so the dependency is not exported.
 - [`:library:apptoolkit`](../../library/apptoolkit/README.md) for the shared Toolkit types.

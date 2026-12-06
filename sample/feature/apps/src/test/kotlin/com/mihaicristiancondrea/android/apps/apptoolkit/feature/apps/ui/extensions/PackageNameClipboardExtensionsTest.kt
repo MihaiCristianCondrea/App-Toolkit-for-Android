@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensi
 import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic

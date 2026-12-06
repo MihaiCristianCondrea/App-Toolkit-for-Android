@@ -35,7 +35,11 @@ scheduler or a cleanup engine, is a data source and stays in `data/`. The same r
 Quick Settings tile, a messaging service such as `FirebaseMessagingService`, a WorkManager worker
 and a broadcast receiver.
 
-A core or integration module uses the same layer packages when it has layers. A module that only
+A core or integration module uses the same layer packages when it has layers. In App Toolkit,
+`:library:core:system` holds shared Android system service sources in `data/local/` and their
+repository contracts and implementations in `data/repositories/`. Keep device models free of
+host build data and map system data into a presentation value before it enters a state class or
+composable. A module that only
 holds a shared vocabulary, such as analytics event names, may keep flat `models/` and `contracts/`
 packages without a layer above them.
 

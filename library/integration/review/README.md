@@ -19,6 +19,8 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 
 ## Depends on
 
+- `:library:core:system` for the Play Store package visibility check.
+
 - [`:library:core:common`](../../core/common/README.md) for shared contracts and results.
 - [`:library:core:datastore`](../../core/datastore/README.md) for prompt history/eligibility
   persistence.

@@ -35,7 +35,7 @@ through Gradle `api` dependencies.
 
 ## Depends on
 
-- `:library:core:common`, `:library:core:telemetry`, `:library:core:datastore`, `:library:core:network`, `:library:core:ui`,
+- `:library:core:common`, `:library:core:system`, `:library:core:telemetry`, `:library:core:datastore`, `:library:core:network`, `:library:core:ui`,
   `:library:core:designsystem`, `:library:navigation` and `:library:shell` to assemble common
   infrastructure, UI contracts and the shell.
 - Every `:library:feature` module to provision toolkit ViewModels and repositories and to call each
@@ -290,8 +290,9 @@ constructor parameters listed as externally supplied rather than the check being
 
 `appToolkitModules(hostBuildConfig = hostBuildConfig)` assembles the Toolkit graph, including
 Firebase, Billing and their startup binding. Hosts supply their settings and onboarding extensions.
-Toolkit defaults include `AboutDeviceInfoDataSource` and `LegalLinks`. Hosts can replace them
-by loading their own binding after the Toolkit modules.
+Toolkit defaults include `LegalLinks` and the system clipboard, device information, and
+installed-app repositories. Hosts replace defaults by binding their contracts after the Toolkit
+modules. About also accepts a qualified device report formatter.
 
 Before 3.0.0-pre2 a host assembled the graph from three module-list factories plus the loose
 `firebaseModule` and `billingModule` values. Missing one produced no build error, only a

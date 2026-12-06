@@ -147,6 +147,9 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 projectPath == ":library:shell"
 
             projectDependencies.forEach { dependencyPath ->
+                check(projectPath != ":library:core:common" || dependencyPath != ":library:core:system") {
+                    "Architecture violation: core system depends on common, so common cannot depend on system"
+                }
                 check(!dependencyPath.startsWith(":sample:")) {
                     "Architecture violation: library module $projectPath cannot depend on sample module $dependencyPath"
                 }
@@ -401,7 +404,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
         const val TOOLKIT_PACKAGE = "com.mihaicristiancondrea.android.libs.apptoolkit"
         val DOMAIN_CONTRACT_ROOTS = setOf(
-            "${TOOLKIT_PACKAGE}.core.common.domain",
             "${TOOLKIT_PACKAGE}.feature.permissions.domain",
         )
         val DOMAIN_REPOSITORY_PACKAGES = DOMAIN_CONTRACT_ROOTS.mapTo(mutableSetOf()) { "$it.repositories" }
@@ -415,7 +417,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         )
 
         val PLATFORM_DATA_SOURCE_PACKAGES = setOf(
-            "${TOOLKIT_PACKAGE}.core.common.data.local.datasources",
             "${TOOLKIT_PACKAGE}.feature.permissions.data.local.datasources",
         )
 

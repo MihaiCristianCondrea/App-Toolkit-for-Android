@@ -19,13 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local
 
 import android.content.Context
 import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdLogTags
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getApplicationInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeAdMobAppId
 import kotlinx.coroutines.withContext
 
@@ -73,8 +73,17 @@ class ManifestAdMobAppIdDataSource(
         return sanitized
     }
 
-    private fun readApplicationMetaData(): Bundle? =
-        appContext.packageManager
-            .getApplicationInfoCompat(appContext.packageName, PackageManager.GET_META_DATA)
-            .metaData
+    private fun readApplicationMetaData(): Bundle? {
+        val manager = appContext.packageManager
+        val name = appContext.packageName
+        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            manager.getApplicationInfo(
+                name,
+                PackageManager.ApplicationInfoFlags.of(PackageManager.GET_META_DATA.toLong()),
+            ).metaData
+        } else {
+            @Suppress("DEPRECATION")
+            manager.getApplicationInfo(name, PackageManager.GET_META_DATA).metaData
+        }
+    }
 }

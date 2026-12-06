@@ -18,9 +18,15 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.AppInstallInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.AppVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import io.mockk.coEvery
+import io.mockk.mockk
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.exceptions.IssueReportRejectedException
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.ExtraInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
@@ -66,10 +72,20 @@ class DefaultIssueReporterRepositoryTest {
 
     private val target = GithubTarget(username = "user", repository = "repo")
 
-    private fun createRepository(handler: MockRequestHandler): IssueReporterRepository =
+    private fun createRepository(
+        version: AppVersionMetadata? = AppVersionMetadata(deviceInfo().appVersionName, deviceInfo().appVersionCode),
+        handler: MockRequestHandler,
+    ): IssueReporterRepository =
         DefaultIssueReporterRepository(
             remoteDataSource = IssueReporterRemoteDataSource(client = HttpClient(MockEngine(handler))),
-            deviceInfoDataSource = { deviceInfo() },
+            deviceInfoRepository = { deviceInfo().deviceInfo },
+            installedApps = mockk<InstalledAppsRepository> {
+                coEvery { getInstallInfo(packageName = "example.app") } returns AppInstallInfo(
+                    isInstalled = true,
+                    versionInfo = version,
+                )
+            },
+            hostPackageName = "example.app",
             diagnostics = FakeTelemetryRepository(),
         )
 
@@ -182,27 +198,39 @@ class DefaultIssueReporterRepositoryTest {
     }
 
     @Test
-    fun `device capture comes from the provider`() = runTest {
+    fun `device capture combines the shared fields and long package version`() = runTest {
         val repository = createRepository { respond("{}", HttpStatusCode.Created) }
 
         assertEquals(deviceInfo(), repository.captureDeviceInfo())
     }
 
-    private fun deviceInfo(): DeviceInfo = DeviceInfo(
+    @Test
+    fun `missing version leaves the shared device fields intact`() = runTest {
+        val repository = createRepository(version = null) { respond("{}", HttpStatusCode.Created) }
+
+        assertEquals(
+            deviceInfo().copy(appVersionName = null, appVersionCode = -1L),
+            repository.captureDeviceInfo(),
+        )
+    }
+
+    private fun deviceInfo(): IssueReportDeviceInfo = IssueReportDeviceInfo(
         appVersionName = "1.0.0",
-        appVersionCode = 1L,
-        buildVersion = "build",
-        releaseVersion = "16",
-        sdkVersion = 36,
-        buildId = "id",
-        brand = "brand",
-        manufacturer = "manufacturer",
-        device = "device",
-        model = "model",
-        product = "product",
-        hardware = "hardware",
-        abis = listOf("arm64-v8a"),
-        abis32Bit = emptyList(),
-        abis64Bit = listOf("arm64-v8a"),
+        appVersionCode = 4_294_967_296L,
+        deviceInfo = DeviceInfo(
+            buildVersion = "build",
+            releaseVersion = "16",
+            sdkVersion = 36,
+            buildId = "id",
+            brand = "brand",
+            manufacturer = "manufacturer",
+            device = "device",
+            model = "model",
+            product = "product",
+            hardware = "hardware",
+            abis = listOf("arm64-v8a"),
+            abis32Bit = emptyList(),
+            abis64Bit = listOf("arm64-v8a"),
+        ),
     )
 }

@@ -20,7 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DeviceInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.models.AboutInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.repositories.GooglePlayServicesRepository
 import io.mockk.coEvery
@@ -39,9 +40,7 @@ class DefaultAboutRepositoryTest {
         val dispatcherExtension = UnconfinedDispatcherExtension()
     }
 
-    private val deviceInfoDataSource = object : AboutDeviceInfoDataSource {
-        override val deviceInfo: String = "device-info"
-    }
+    private val device = mockk<DeviceInfo>()
 
     private val buildInfo = BuildInfo(
         applicationId = "pkg",
@@ -57,7 +56,7 @@ class DefaultAboutRepositoryTest {
         toolkitVersion: String = "3.0.0-test",
     ): DefaultAboutRepository =
         DefaultAboutRepository(
-            deviceInfoDataSource = deviceInfoDataSource,
+            deviceInfoRepository = DeviceInfoRepository { device },
             buildInfo = buildInfo,
             diagnostics = mockk<TelemetryRepository>(relaxed = true),
             googlePlayServices = googlePlayServices,
@@ -77,7 +76,8 @@ class DefaultAboutRepositoryTest {
                     appVersionCode = 1,
                     appToolkitVersion = "3.0.0-test",
                     googlePlayServicesVersion = "24.01.12",
-                    deviceInfo = deviceInfoDataSource.deviceInfo,
+                    deviceInfo = device,
+                    isDebugBuild = false,
                 ),
                 result,
             )

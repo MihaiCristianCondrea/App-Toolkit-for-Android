@@ -38,6 +38,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     api(project(":library:core:common"))
     testImplementation(project(":library:core:testing"))
     // The repository is tested under Robolectric with JUnit 4, which this artifact brings in.

@@ -17,7 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.ExtraInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 import kotlin.test.assertEquals
@@ -94,22 +95,24 @@ class CreateIssueRequestDtoMappersTest {
     private fun report(email: String?): Report = Report(
         title = "Title",
         description = "  Description\n\n*Details*  ",
-        deviceInfo = DeviceInfo(
+        deviceInfo = IssueReportDeviceInfo(
             appVersionName = "1.0",
             appVersionCode = 1,
-            buildVersion = "build",
-            releaseVersion = "16",
-            sdkVersion = 36,
-            buildId = "id",
-            brand = "brand",
-            manufacturer = "manufacturer",
-            device = "device",
-            model = "model|variant",
-            product = "product",
-            hardware = "hardware",
-            abis = listOf("arm64-v8a"),
-            abis32Bit = emptyList(),
-            abis64Bit = listOf("arm64-v8a"),
+            deviceInfo = DeviceInfo(
+                buildVersion = "build",
+                releaseVersion = "16",
+                sdkVersion = 36,
+                buildId = "id",
+                brand = "brand",
+                manufacturer = "manufacturer",
+                device = "device",
+                model = "model|variant",
+                product = "product",
+                hardware = "hardware",
+                abis = listOf("arm64-v8a"),
+                abis32Bit = emptyList(),
+                abis64Bit = listOf("arm64-v8a"),
+            ),
         ),
         extraInfo = ExtraInfo(),
         email = email,

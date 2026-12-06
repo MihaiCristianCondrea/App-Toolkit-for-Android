@@ -18,34 +18,34 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.AboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories.DefaultAboutRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.formatters.formatAboutDeviceReport
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
+import org.koin.android.ext.koin.androidContext
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutSettingsSearchDataSource
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
-/**
- * Registers the default device info data source, the About repository, ViewModel and settings
- * search data source.
- *
- * A host replaces the device report by binding its own [AboutDeviceInfoDataSource] in a module
- * loaded after the Toolkit modules.
- */
+/** Qualifier for a host's `(AboutDeviceReport) -> String` formatting override. */
+val aboutDeviceReportQualifier = named(name = "aboutDeviceReport")
+
+/** Registers the About repository, device report formatter, ViewModel and search data source. */
 val aboutModule: Module = module {
     single<SettingsSearchDataSource>(qualifier = named(name = "about")) { AboutSettingsSearchDataSource() }
 
-    single<AboutDeviceInfoDataSource> {
-        DefaultAboutDeviceInfoDataSource(context = get(), buildInfo = get())
+    single<(AboutDeviceReport) -> String>(qualifier = aboutDeviceReportQualifier) {
+        val context = androidContext()
+        val format: (AboutDeviceReport) -> String = { report: AboutDeviceReport -> formatAboutDeviceReport(context = context, report = report) }
+        format
     }
 
     single<AboutRepository> {
         DefaultAboutRepository(
-            deviceInfoDataSource = get(),
+            deviceInfoRepository = get(),
             buildInfo = get(),
             diagnostics = get(),
             googlePlayServices = get(),
@@ -58,6 +58,7 @@ val aboutModule: Module = module {
             clipboard = get(),
             telemetryRepository = get(),
             seasonalThemes = get(),
+            formatDeviceReport = get(qualifier = aboutDeviceReportQualifier),
         )
     }
 }

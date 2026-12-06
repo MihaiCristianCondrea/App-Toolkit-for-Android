@@ -23,6 +23,29 @@ import org.junit.jupiter.api.Test
 
 class KotlinDeclarationPlacementTest {
     @Test
+    fun `accepts windows line endings when parsing Kotlin declarations`() {
+        val source = "package toolkit.core.system.data.local\r\n\r\nclass DeviceInfoLocalDataSource\r\n"
+        assertTrue(check("core/system/src/main/DeviceInfoLocalDataSource.kt", source).isEmpty())
+    }
+
+    @Test
+    fun `requires presentation types for system data exposed by screens and state`() {
+        val source = """
+            package toolkit.feature.about.ui
+            import androidx.compose.runtime.Composable
+            import toolkit.core.system.data.models.DeviceInfo as Device
+
+            data class AboutUiState(val details: List<Device>)
+            @Composable fun AboutPanel(device: Device) {}
+            fun Device.toLabel(): String = toString()
+        """.trimIndent()
+
+        val violations = check("feature/about/src/main/AboutPanel.kt", source)
+        assertEquals(2, violations.size)
+        assertTrue(violations.all { it.contains("map system data to a UI model") })
+    }
+
+    @Test
     fun `screen allows its renderer and private implementation helpers`() {
         val source = """
             package toolkit.feature.demo.ui

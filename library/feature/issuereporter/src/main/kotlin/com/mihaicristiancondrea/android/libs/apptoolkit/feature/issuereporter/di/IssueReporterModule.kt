@@ -24,8 +24,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.consta
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.sheets.IssueReporterSheet
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.transformers.decodeBase64Token
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DefaultIssueReportHistoryDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DeviceInfoDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DeviceInfoLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.IssueReportHistoryDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReporterConfig
@@ -62,11 +60,12 @@ fun issueReporterModule(
         IssueReporterSheet { onDismissRequest -> IssueReporterBottomSheet(onDismissRequest = onDismissRequest) }
     }
     single<IssueReporterRemoteDataSource> { IssueReporterRemoteDataSource(client = get()) }
-    single<DeviceInfoDataSource> { DeviceInfoLocalDataSource(app = get(), dispatchers = get()) }
     single<IssueReporterRepository> {
         DefaultIssueReporterRepository(
             remoteDataSource = get(),
-            deviceInfoDataSource = get(),
+            deviceInfoRepository = get(),
+            installedApps = get(),
+            hostPackageName = androidApplication().packageName,
             diagnostics = get(),
         )
     }

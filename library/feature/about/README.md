@@ -8,7 +8,7 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
 ## Owns
 
 - About information presentation (host application, App Toolkit, and Google Play services versions,
-  and the host-formatted device report).
+  and the localized device report).
 - Its rows in the settings search, `AboutSettingsSearchDataSource` in `data/local`, a
   `SettingsSearchDataSource` bound as `about`: app info, device info and the open-source licenses,
   which opens the licenses page.
@@ -27,21 +27,22 @@ plus the tap-to-copy interaction for the entries it renders and the version-tap 
   actions there.
 - Host main screen and host route keys, owned by `:sample`.
 - Host identity strings, supplied as overridable defaults by `:library:core:common`.
-- A custom device report. The host may supply one through `AboutDeviceInfoDataSource`.
 - The consent, review and update hosts. Each integration module builds its own from the activity
   (`ConsentHost`, `ReviewHost`, `InAppUpdateHost`).
 
 ## Host requirements
 
-None are required. `aboutModule` binds `DefaultAboutDeviceInfoDataSource`, which reports the
-manufacturer, model, Android version, API level, supported ABIs, and build type. The build type
-comes from `BuildInfo`, so it describes the host app.
+The Toolkit graph supplies `DeviceInfoRepository` and the default formatter. About reports the
+manufacturer, model, Android version, API level, supported ABIs and host application build type.
+The displayed report is also the copied text.
 
-To change the report, bind your own `AboutDeviceInfoDataSource` in a module loaded after the Toolkit
-modules. Koin lets the later binding replace the default. The report should be suitable for display
-and copying. Its `deviceInfo` property is read on the main thread. A blank report is omitted.
+A host can replace shared device values by overriding `DeviceInfoRepository`. To customize About
+alone, bind `(AboutDeviceReport) -> String` with `aboutDeviceReportQualifier` after the Toolkit
+modules. A blank string omits the row.
 
 ## Depends on
+
+- [`:library:core:system`](../../core/system/README.md) for device information and clipboard writes.
 
 - `:library:core:common` and `:library:core:ui` for shared state, platform helpers, and Compose.
 - [`:library:core:datastore`](../../core/datastore/README.md) for `SeasonalThemeRepository`, which
@@ -69,7 +70,7 @@ flowchart TD
     VM -->|"AboutUiState and messages"| Host
     VM --> Repo["AboutRepository / DefaultAboutRepository"]
     Repo --> Build["BuildInfo"]
-    Repo --> Device["AboutDeviceInfoDataSource"]
+    Repo --> Device["DeviceInfoRepository"]
     Repo --> Gms["GooglePlayServicesRepository"]
     VM --> Mapper["toAboutItems()"]
     VM --> Clipboard["ClipboardRepository"]
@@ -83,7 +84,7 @@ flowchart TD
   preferences) with titles, summaries, actions, and card positions. `AboutScreenContent` renders
   the rows and forwards their actions to `ScreenActionHandler`.
 - The clipboard is a UI platform bridge, so `AboutViewModel` writes it through
-  `ClipboardRepository` from `:library:core:common` and holds no `Context`. The write runs on the
+  `ClipboardRepository` from `:library:core:system` and holds no `Context`. The write runs on the
   main dispatcher, where `viewModelScope` already is, because it is a system UI interaction.
 - A successful copy is confirmed in-app only where the system does not confirm it itself
   (`ClipboardRepository.confirmsCopies`, true from Android 13, which raises its own clipboard
@@ -130,13 +131,13 @@ Verify on a physical device, where the preview appears on every tap, or switch o
 
 ## Public contracts
 
-- `AboutDeviceInfoDataSource`, `AboutRepository`, `AboutInfo`, `AboutItem`, `AboutItemAction`,
+- `AboutDeviceReport`, `aboutDeviceReportQualifier`, `formatAboutDeviceReport`, `AboutRepository`, `AboutInfo`, `AboutItem`, `AboutItemAction`,
   `AboutItemKey`, `AboutEvent`, `AboutUiState`, `AboutViewModel`, `DefaultAboutRepository`,
-  `AboutScreen`, `aboutScreen()`, `DefaultAboutDeviceInfoDataSource`, and `aboutModule`.
+  `AboutScreen`, `aboutScreen()` and `aboutModule`.
 
 ## Internal implementations
 
-- The device report formatter (`data/formatters`), device/build-info mapping, About item assembly with grouped card position calculation
+- The device report formatter (`ui/formatters`), device/build-info mapping, About item assembly with grouped card position calculation
   (`ui/mappers`), and clipboard behavior. The GMS integration owns package inspection.
 
 ## Current risks
@@ -154,8 +155,6 @@ update that argument. Hosts using the assembled Toolkit graph receive the new bi
 The About tap-event builder lives in `ui/analytics/AboutAnalytics.kt`. Initial loading continues
 through `onEvent(event = AboutEvent.Load)`, preserving the event breadcrumb.
 
-The host device contract is now `data.local.AboutDeviceInfoDataSource`, replacing
-`ui.providers.AboutSettingsProvider`. Hosts update their implementation and Koin binding directly.
-The Toolkit now ships `DefaultAboutDeviceInfoDataSource` as the default binding. The sample's
-`AppAboutDeviceInfoDataSource` and its `:sample:feature:about` module are removed, so hosts that
-copied that class can delete it unless they want a custom report.
+`AboutDeviceInfoDataSource` and `DefaultAboutDeviceInfoDataSource` are removed. A host whose
+binding only reported the standard device fields can remove it. Move custom report text to the
+qualified presentation formatter described above.

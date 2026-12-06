@@ -119,3 +119,5 @@ References: [Firebase DebugView](https://firebase.google.com/docs/analytics/debu
 ## Validation
 
 Run the tiles unit and Compose tests, app navigation/DI tests, module-boundary verification and Android lint. `RedesignStateTest` covers currency/tip restoration, converter swaps, wheel locking and selection, protractor geometry and audio cancellation/retry. `RedesignVisualTest` renders native overview captures under Robolectric for comparison with marketing. Hardware behavior still needs a device check, especially sensor calibration, torch strength and speaker output.
+
+The Material colors tool copies text through `ClipboardRepository` from `:library:core:system`.

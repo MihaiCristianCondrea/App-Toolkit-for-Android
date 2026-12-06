@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data
 import android.content.Context
 import android.os.Build
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants.StoreConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.hasPackageVisible
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.hasPackageVisible
 
 /**
  * Returns the installer package name when available, null otherwise.

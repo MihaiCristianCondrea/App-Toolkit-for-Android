@@ -37,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     // MoreAppsSectionTest composes the real section and its details sheet under
     // Robolectric, which runs on JUnit 4 beside JUnit 5.

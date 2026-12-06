@@ -20,6 +20,8 @@ Exposes installed Google Play services metadata through a main-safe repository.
 
 ## Depends on
 
+- `:library:core:system` for API-compatible package lookups and version metadata.
+
 - [`:library:core:common`](../../core/common/README.md) for dispatcher and DI infrastructure. No
   Google SDK dependency is required.
 

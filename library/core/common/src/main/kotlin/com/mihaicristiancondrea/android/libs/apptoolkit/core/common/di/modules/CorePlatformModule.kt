@@ -22,8 +22,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.d
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.ManifestAdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.DefaultInstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.constants.AppToolkitDiConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.mappers.toBuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
@@ -34,7 +32,7 @@ import org.koin.dsl.module
 
 /**
  * Binds this module's default implementations: [StandardDispatchers] as the [DispatcherProvider],
- * the installed-apps, AdMob application ID and [BuildInfo] values, and the
+ * the AdMob application ID and [BuildInfo] values, and the
  * Android Apps metadata API host under [AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL].
  *
  * `appToolkitFoundationModules` includes it. Each call returns a fresh module, so separate Koin
@@ -44,7 +42,6 @@ import org.koin.dsl.module
  */
 fun corePlatformModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
     single<DispatcherProvider> { StandardDispatchers() }
-    single<InstalledAppsRepository> { DefaultInstalledAppsRepository(context = get(), dispatchers = get()) }
     single<AdMobAppIdDataSource> { ManifestAdMobAppIdDataSource(context = get(), dispatchers = get()) }
     single<BuildInfo> { hostBuildConfig.toBuildInfo() }
     single<String>(qualifier = named(name = AppToolkitDiConstants.ANDROID_APPS_METADATA_API_BASE_URL)) {

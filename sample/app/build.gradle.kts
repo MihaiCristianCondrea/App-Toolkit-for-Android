@@ -223,6 +223,7 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     baselineProfile(project(":sample:baselineprofile"))
     testImplementation(project(":library:core:testing"))
     implementation(project(":sample:core:analytics"))

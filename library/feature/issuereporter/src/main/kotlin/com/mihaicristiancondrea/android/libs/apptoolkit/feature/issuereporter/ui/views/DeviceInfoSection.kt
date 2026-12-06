@@ -56,6 +56,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 
 /**
  * What will be attached to the report, as two grouped components: a header and its content.
@@ -66,7 +67,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
  */
 @Composable
 internal fun DeviceInfoSection(
-    deviceInfo: Loadable<String>,
+    deviceInfo: Loadable<DeviceInfoUiModel>,
     onExpandedChange: (expanded: Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -150,7 +151,7 @@ private fun DeviceInfoHeaderCard(
 @Composable
 private fun DeviceInfoContentCard(
     expanded: Boolean,
-    deviceInfo: Loadable<String>,
+    deviceInfo: Loadable<DeviceInfoUiModel>,
     modifier: Modifier = Modifier,
 ) {
     AnimatedVisibility(
@@ -172,7 +173,7 @@ private fun DeviceInfoContentCard(
             ) {
                 Text(
                     text = when (deviceInfo) {
-                        is Loadable.Ready -> deviceInfo.value
+                        is Loadable.Ready -> deviceInfo.value.text
                         is Loadable.Failed -> deviceInfo.message.asString()
                         Loadable.Loading, is Loadable.Empty -> ""
                     },

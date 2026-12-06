@@ -52,8 +52,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.M
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
@@ -221,7 +221,7 @@ internal fun MoreAppsSectionContent(
                 hasDetailsError = details is Loadable.Failed,
                 isFavorite = app.packageName in state.favorites,
                 isAppInstalled = state.selectedAppInstallInfo?.isInstalled,
-                installedVersionInfo = state.selectedAppInstallInfo?.versionInfo,
+                installedVersionName = state.selectedAppInstallInfo?.versionName,
                 actionLauncher = detailsActionLauncher,
                 onOpenAppClick = { onDetailsOpenApp(app) },
                 onPlayStoreClick = { onDetailsPlayStore(app) },

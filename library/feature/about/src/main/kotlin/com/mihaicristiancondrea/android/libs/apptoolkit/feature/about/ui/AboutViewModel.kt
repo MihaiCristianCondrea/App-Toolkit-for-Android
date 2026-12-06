@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.domain.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logUnlockAchievement
@@ -34,6 +34,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analyti
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.constants.AboutOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.mappers.toAboutItems
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.states.AboutUiState
 import kotlinx.coroutines.Job
 
@@ -47,6 +48,7 @@ class AboutViewModel(
     private val clipboard: ClipboardRepository,
     telemetryRepository: TelemetryRepository,
     private val seasonalThemes: SeasonalThemeRepository,
+    private val formatDeviceReport: (AboutDeviceReport) -> String,
 ) : LoggedScreenViewModel<AboutUiState, AboutEvent>(
     initialState = AboutUiState(),
     telemetryRepository = telemetryRepository,
@@ -89,7 +91,7 @@ class AboutViewModel(
                 },
             ) {
                 setState { copy(items = Loadable.Loading) }
-                val items = aboutRepository.getAboutInfo().toAboutItems()
+                val items = aboutRepository.getAboutInfo().toAboutItems(formatDeviceReport = formatDeviceReport)
                 setState { copy(items = Loadable.Ready(value = items)) }
             }
         }

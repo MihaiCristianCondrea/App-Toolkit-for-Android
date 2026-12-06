@@ -68,7 +68,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.AppInfoChipUi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.transformers.toDisplayRatio
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
@@ -88,7 +87,7 @@ import kotlinx.coroutines.launch
  *
  * @param appDetails the loaded details, or null while they load or after they fail.
  * @param isAppInstalled whether the app is installed; null while that is still being checked.
- * @param installedVersionInfo the installed version, shown beside the latest one.
+ * @param installedVersionName the installed version, shown beside the latest one.
  * @param onRetryDetails called from the retry button shown when [hasDetailsError] is true.
  */
 @Composable
@@ -99,7 +98,7 @@ fun AppDetailsBottomSheet(
     hasDetailsError: Boolean,
     isFavorite: Boolean,
     isAppInstalled: Boolean?,
-    installedVersionInfo: AppVersionMetadata?,
+    installedVersionName: String?,
     actionLauncher: AppActionLauncher,
     onOpenAppClick: () -> Unit,
     onPlayStoreClick: () -> Unit,
@@ -131,7 +130,7 @@ fun AppDetailsBottomSheet(
             appInfo = appInfo,
             appDetails = appDetails,
             isAppInstalled = isAppInstalled,
-            installedVersionInfo = installedVersionInfo,
+            installedVersionName = installedVersionName,
         )
         LargeVerticalSpacer()
         AppDetailsQuickActions(
@@ -325,7 +324,7 @@ private fun AppMetadataChips(
     appInfo: AppSummary,
     appDetails: AppDetails?,
     isAppInstalled: Boolean?,
-    installedVersionInfo: AppVersionMetadata?,
+    installedVersionName: String?,
 ) {
     val chipItems = listOfNotNull(
         AppInfoChipUi(
@@ -339,7 +338,7 @@ private fun AppMetadataChips(
         appInfo.category?.label?.takeIf { it.isNotBlank() }?.let { category ->
             AppInfoChipUi(icon = Icons.Outlined.Category, label = category)
         },
-        installedVersionInfo?.versionName?.takeIf { it.isNotBlank() }?.let { versionName ->
+        installedVersionName?.takeIf { it.isNotBlank() }?.let { versionName ->
             AppInfoChipUi(
                 icon = Icons.Outlined.Verified,
                 label = stringResource(id = R.string.app_details_version, versionName),

@@ -7,6 +7,10 @@ it already has.
 
 - Core owns shared infrastructure and contracts. Core, integrations, navigation and shell stay
   independent of concrete Toolkit features and the assembled Toolkit module.
+- `:library:core:system` owns shared Android device information, installed packages, package
+  metadata, clipboard access, and installed app launching. Features and hosts depend on system,
+  which depends on common. Common must never depend on system. Host build configuration stays in
+  common, and feature-specific metadata stays with its feature.
 - Features own their screens and feature behavior. Keep sibling features independent. Use shared
   route keys for navigation and an existing shared contract for cross-feature capabilities. The
   assembly layer connects the implementations.
@@ -39,7 +43,10 @@ reducer that just wraps a state copy adds indirection.
 Data APIs must be main-safe. The owner of a blocking call switches only that work to the
 appropriate injected dispatcher. Suspend DataStore, Room and network calls that are already
 main-safe need no switch. Keep product analytics in UI or at the relevant product boundary.
-Repositories use diagnostics for operational failures.
+Repositories use diagnostics for operational failures. Put shared Android service reads in system
+local data sources and give features a repository contract. The ViewModel or a presentation mapper
+turns the returned values into UI models before exposing them through state or composable inputs.
+Launch intents are resolved by the installed-app repository and started at the UI boundary.
 
 ## Example: a genuinely new feature
 

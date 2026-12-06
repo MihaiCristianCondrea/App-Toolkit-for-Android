@@ -18,6 +18,10 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 
 import android.Manifest
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DeviceInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutDeviceReportQualifier
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
 import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
@@ -25,8 +29,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navig
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.local.AppSettingsLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.DefaultAboutDeviceInfoDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
@@ -77,13 +79,11 @@ class AppToolkitSettingsModuleTest {
      */
     @Test
     fun `resolves every toolkit settings extension point`() {
-        // `AboutDeviceInfoDataSource` resolves to the Toolkit default because the sample binds none.
-        // Its `deviceInfo` output is not asserted, the getter reads `Build.SUPPORTED_ABIS`, which is
-        // null off-device.
         val koin = koin()
         try {
             assertIs<AppSettingsLocalDataSource>(koin.get<SettingsLocalDataSource>())
-            assertIs<DefaultAboutDeviceInfoDataSource>(koin.get<AboutDeviceInfoDataSource>())
+            assertIs<DeviceInfoRepository>(koin.get<DeviceInfoRepository>())
+            assertIs<ClipboardRepository>(koin.get<ClipboardRepository>())
             assertEquals(
                 listOf(Manifest.permission.POST_NOTIFICATIONS),
                 koin.get<StartupPermissions>().permissions,
@@ -109,6 +109,27 @@ class AppToolkitSettingsModuleTest {
             assertSame(links, context.koin.get<LegalLinks>())
         } finally {
             context.close()
+        }
+    }
+    @Test
+    fun `host overrides replace the default device info and clipboard bindings`() {
+        val deviceInfo = mockk<DeviceInfoRepository>()
+        val clipboard = mockk<ClipboardRepository>()
+        val formatter: (AboutDeviceReport) -> String = { "Host report" }
+        val app = koinApplication(createEagerInstances = false) {
+            modules(modules = sampleToolkitModules(hostBuildConfig = hostBuildConfig))
+            modules(module {
+                single<DeviceInfoRepository> { deviceInfo }
+                single<ClipboardRepository> { clipboard }
+                single<(AboutDeviceReport) -> String>(qualifier = aboutDeviceReportQualifier) { formatter }
+            })
+        }
+        try {
+            assertSame(deviceInfo, app.koin.get<DeviceInfoRepository>())
+            assertSame(clipboard, app.koin.get<ClipboardRepository>())
+            assertSame(formatter, app.koin.get<(AboutDeviceReport) -> String>(qualifier = aboutDeviceReportQualifier))
+        } finally {
+            app.close()
         }
     }
 }

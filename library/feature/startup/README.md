@@ -34,6 +34,8 @@ shell, drawn before its tabs.
 
 ## Depends on
 
+- `:library:core:system` for the host package lookup.
+
 - `:library:core:common` and `:library:core:ui` for shared contracts, error handling and UI. The
   welcome page's privacy policy link comes from `LegalLinks`.
 - [`:library:navigation`](../../navigation/README.md) for the keys, the graph builder and the
@@ -92,7 +94,7 @@ flowchart TD
   `LocalActivity.current`.
 - The permission check is data, not a UI effect. `PackageManagerPermissionStatusDataSource` reads
   each configured permission's declaration, grant and protection level on `dispatchers.io`, with
-  no deprecated API (it reads the manifest through `getPackageInfoCompat` from `:library:core:common`).
+  no deprecated API (it reads the manifest through `getPackageInfoCompat` from `:library:core:system`).
   `DefaultStartupPermissionsRepository` keeps the permissions that are declared, not granted and
   runtime permissions on the device, in request order. A host can bind its own
   `PermissionStatusDataSource` or `StartupPermissionsRepository`.

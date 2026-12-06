@@ -21,7 +21,7 @@ import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import androidx.core.content.pm.PermissionInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getPackageInfoCompat
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.PermissionStatus
 import kotlinx.coroutines.withContext
 

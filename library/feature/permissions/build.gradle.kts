@@ -54,6 +54,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     implementation(libs.androidx.core.ktx)
     testImplementation(project(":library:core:testing"))
     testImplementation(libs.androidx.test.ext.junit)

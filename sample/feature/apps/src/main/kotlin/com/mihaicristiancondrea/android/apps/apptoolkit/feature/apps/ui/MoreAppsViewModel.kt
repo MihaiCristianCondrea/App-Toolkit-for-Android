@@ -29,8 +29,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toCatalogueFailed
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toFavoriteErrorMessage
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.InstalledAppUiInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
@@ -217,7 +217,7 @@ class MoreAppsViewModel(
     /** An app without a package name cannot be installed, so it needs no lookup. */
     private fun loadSelectedAppInstallInfo(packageName: String) {
         if (packageName.isBlank()) {
-            setState { copy(selectedAppInstallInfo = AppInstallInfo(isInstalled = false, versionInfo = null)) }
+            setState { copy(selectedAppInstallInfo = InstalledAppUiInfo(isInstalled = false, versionName = null)) }
             return
         }
         appInstallInfoJob = appInstallInfoJob.restart {
@@ -227,7 +227,11 @@ class MoreAppsViewModel(
                 onError = { updateSelectedApp(packageName) { copy(selectedAppInstallInfo = null) } },
             ) {
                 val installInfo = installedAppsRepository.getInstallInfo(packageName)
-                updateSelectedApp(packageName) { copy(selectedAppInstallInfo = installInfo) }
+                val installedApp = InstalledAppUiInfo(
+                    isInstalled = installInfo.isInstalled,
+                    versionName = installInfo.versionInfo?.versionName,
+                )
+                updateSelectedApp(packageName) { copy(selectedAppInstallInfo = installedApp) }
             }
         }
     }

@@ -22,7 +22,7 @@ import android.content.Intent
 import android.content.IntentSender
 import android.provider.Settings
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every

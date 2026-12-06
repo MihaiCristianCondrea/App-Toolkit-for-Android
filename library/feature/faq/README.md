@@ -13,7 +13,8 @@ Displays the host's FAQ and provides contact, feedback and review actions. The m
 - The `FaqLocalDataSource` and `FaqRemoteDataSource` contracts, with `ResourceFaqLocalDataSource` and
   `KtorFaqRemoteDataSource` as their defaults.
 - The question list, contact card, feedback sheet and optional native ad row.
-- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog, and
+- `VersionInfoAlertDialog` (`ui/views/dialogs`), the app bar's version dialog. `FaqMenuActions` resolves a presentation value containing the host
+  version name. `FaqScreenMenuActions` takes the version name as a string. The module also owns
   `sendEmailToDeveloper` (`ui/extensions`), the contact card's email intent.
 
 ## Does not own

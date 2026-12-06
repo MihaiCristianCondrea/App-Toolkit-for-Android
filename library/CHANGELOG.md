@@ -16,13 +16,13 @@
 
 - `NoDataAdContent` in `core.ui.providers`: `NoDataScreen` draws its ad through this Koin-bound
   contract, which `adsIntegrationModule` binds, so `:library:core:ui` has no ads dependency.
-- `corePlatformModule(hostBuildConfig)` in `core.common.di.modules` binds the dispatchers, installed-apps,
+- `corePlatformModule(hostBuildConfig)` in `core.common.di.modules` binds the dispatchers,
   AdMob application ID source, `BuildInfo` and the apps metadata host.
   `appToolkitFoundationModules` includes it.
 - `BuildInfo` in `core.common.data.models`: the host's application ID, version name, version code
   (`Long`) and debug flag, bound once from `AppToolkitHostBuildConfig` without the GitHub token.
 - `clipboardModule` binds the system-backed `ClipboardRepository` in
-  `core.common.domain.repositories`. The Toolkit foundation includes it.
+  `core.system.data.repositories`. The Toolkit foundation includes it.
 - `FaqLocalDataSource` and `FaqRemoteDataSource` are interfaces, with `ResourceFaqLocalDataSource`
   and `KtorFaqRemoteDataSource` as the defaults. A host replaces either source alone; the FAQ
   repository keeps its normalization and fallback policy.
@@ -35,17 +35,17 @@
   keeps the requestable ones. `StartupViewModel` checks once and exposes them as
   `StartupUiState.permissionRequest`; a host can replace the data source or the repository.
 - `PackageManager.getPackageInfoCompat(packageName, flags)`, now public, and
-  `getApplicationInfoCompat` in `core.common.data.extensions` read package and application info
+  `getApplicationInfoCompat` in `core.system.data.extensions` read package and application info
   through the API 33 flags overloads, falling back to the integer overloads only below API 33.
 - `RainfallViewEffect` and `SnowfallViewEffect` (`core.designsystem.ui.effects.rainfall` and
   `.snowfall`) apply the weather effects to an Android `View`, such as an activity's content view.
 - `MaterialTheme.size` and `MaterialTheme.elevation` beside `MaterialTheme.spacing`, backed by the
   shared `DimensionConstants` (`Level0`..`Level72`) in `core.designsystem.ui.constants`.
 - `CelebrationConfetti` in `core.ui.effects`.
-- `PackageInfo.toAppVersionMetadata()` in `core.common.data.mappers`, which `getVersionMetadata`
+- `PackageInfo.toAppVersionMetadata()` in `core.system.data.mappers`, which `getVersionMetadata`
   and the Google Play services version lookup share.
-- `DefaultAboutDeviceInfoDataSource`, which `aboutModule` binds. A host no longer has to supply an
-  `AboutDeviceInfoDataSource`; one bound after the Toolkit modules still replaces it.
+- `:library:core:system` owns shared device and Android information, package metadata, installed
+  app queries and launching, and clipboard writes. The Toolkit graph includes its three modules.
 - `SettingsRepository` and `DefaultSettingsRepository` in `feature.settings.data.repositories`
   serve the root settings and the settings search rows. The root rows come from the host's
   `SettingsLocalDataSource`; search rows come from every `SettingsSearchDataSource` bound in Koin.
@@ -58,6 +58,14 @@
   keeps `*DataSource` classes in `data.local` or `data.remote`.
 
 ### Changed
+
+- Package helpers, installed-app APIs and clipboard contracts moved from `core.common` to
+  `core.system`. Update imports and keep binding overrides against the relocated interfaces.
+- About and Issue Reporter share `DeviceInfoRepository`. About keeps its localized report and
+  supports a qualified presentation formatter override. Issue Reporter adds the app version
+  separately and keeps the existing GitHub report format. Remove the old feature device data
+  source bindings.
+- `FaqScreenMenuActions` accepts `versionName: String`.
 
 - `DataStoreQualifiers` moved to `core.datastore.di.constants`, `GroupedAction` moved to
   `core.ui.models.lists`, and `ShowcaseApp`, `AppShowcaseLabels` and `AppShowcaseState` moved
@@ -112,7 +120,7 @@
   `core.ui.utils.WindowSizeClassUtils` and `rememberWindowAdaptiveInfo`); `DropdownMenuBox` moved
   to `core.ui.views.dropdowns`; `animatedItem`/`animatedItems`/`animatedItemsIndexed` moved to
   `core.ui.views.lists`;
-  `core.ui.utils.AppLauncher` was replaced by `Context.openInstalledApp` (`core.common.ui.extensions`)
+  `core.ui.utils.AppLauncher` was replaced by `Context.openInstalledApp` (`core.system.ui.extensions`)
   and `AppLaunchResult` (`core.common.ui.models`) in `:library:core:common`; and the
   redundant `core.ui.providers.IssueReporterSheet` typealias was removed. Update these imports.
 - `AppToolkitApplication` enables `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in
@@ -192,7 +200,7 @@
   binds more than one destination; it no longer falls back to the tab count.
 - No Toolkit module has a `utils` package. Each declaration moved to the layer package that owns
   it: `UiText` to `core.ui.models`, `SettingsAnalytics` and the GA4 recommended events to
-  `core.ui.analytics`, launch and context extensions to `core.common.ui.extensions`, constants to
+  `core.ui.analytics`, shared context extensions to `core.common.ui.extensions`, constants to
   `core.common.data.constants` or `core.common.ui.constants`, `sanitizeStaticPaletteId` and
   `clampDynamicPaletteVariant` (replacing `StaticPaletteIds.sanitize` and
   `DynamicPaletteVariant.clamp`) to `core.common.data.transformers`, and `AdLoadReporter` to
@@ -308,9 +316,9 @@
 - `OnboardingProvider` and `ui.models.OnboardingPage` (`DefaultPage`, `CustomPage`, `isEnabled`).
   See the migration guide.
 - `BuildInfoRepository` and `DefaultBuildInfoRepository`; bind or inject `BuildInfo`.
-  `AppVersionInfo`; FAQ reads `BuildInfo`.
+  `AppVersionInfo`; the FAQ menu receives the version name as a string.
 - The old `core.common.data.repositories.ClipboardRepository` and its public default.
-  Inject `core.common.domain.repositories.ClipboardRepository`.
+  Inject `core.system.data.repositories.ClipboardRepository`.
 - `BillingCore`; inject `BillingRepository`.
 - `GenericErrorText` (`core.ui.screen`). Use `UiText.StringResource(R.string.screen_error_generic)`
   from `:library:core:ui`.

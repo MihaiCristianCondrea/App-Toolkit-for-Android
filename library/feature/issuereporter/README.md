@@ -39,6 +39,8 @@ Collects device/report data and submits structured issues to a configured GitHub
 
 ## Depends on
 
+- [`:library:core:system`](../../core/system/README.md) for device and package information.
+
 - [`:library:core:common`](../../core/common/README.md) for the IO dispatcher of the device
   source, Firebase reporting, `NetworkException` and host constants.
 - [`:library:core:datastore`](../../core/datastore/README.md) for the shared settings DataStore
@@ -150,15 +152,11 @@ flowchart TD
   body and an exception's message never reach the user.
 - There is no send use case. It only forwarded one repository call and repeated the repository's
   breadcrumb, so the ViewModel calls `IssueReporterRepository.sendReport` directly.
-- Device capture is a local data-source responsibility. The domain model is a plain immutable value
-  and does not read Android globals or a `Context` during construction. The device panel captures
-  lazily the first time it opens, as a `Loadable`: a failed capture shows its message in the panel
-  and runs again the next time the panel opens.
-- The repository is the only data-layer entry point used by the ViewModel; the source-level
-  `DeviceInfoDataSource` remains an internal replacement seam. The repository and the ViewModel take
-  no dispatcher: Ktor suspends, and the device source moves its own platform reads to IO.
-- Plain-text rendering is an explicit mapper because a data class's generated `toString()` is not a
-  user-facing or GitHub-report contract.
+- The device panel loads on first expansion and retries after a failed capture. The ViewModel maps
+  the returned `IssueReportDeviceInfo` to `DeviceInfoUiModel` before updating UI state.
+- The repository reads device details and package version from system repositories. They own the
+  dispatcher switches for platform reads. Ktor suspends when the repository submits the report.
+- One field mapper supplies the existing labels and order to the device panel and Markdown table.
 - Credentials are supplied by the host and used only at the remote boundary; logs and error models
   must never include the token.
 - The form is `GeneralTextField` in its grouped style, and the description field is that component
@@ -211,9 +209,9 @@ The cooldown and duplicate refusals are shown as a message because they belong t
 
 ## Platform metadata ownership
 
-DeviceInfoLocalDataSource reads package versions through core common's getVersionMetadata.
-It does not depend on UI models or UI helpers. Device capture remains on the injected IO dispatcher,
-and unavailable versions still produce a null name and version code -1.
+`DeviceInfoRepository` supplies shared device and Android fields. This feature adds host package
+metadata from `InstalledAppsRepository`. An unavailable version keeps the null name and version code
+`-1`. The GitHub payload and Markdown serialization stay in `data/remote/mappers`.
 
 ## Public contracts
 
@@ -231,7 +229,7 @@ effect live in `ui.effects`.
   `install()` from its `Application`, and any shake-driven surface can suppress it temporarily while
   active.
 - `IssueReporterRepository`: `sendReport` returns the created issue's URL and throws
-  `IssueReportRejectedException` or `NetworkException`; `captureDeviceInfo` returns a `DeviceInfo`.
+  `IssueReportRejectedException` or `NetworkException`; `captureDeviceInfo` returns `IssueReportDeviceInfo`.
   Both are main-safe.
 - `IssueReportHistoryRepository`: `refusalFor` returns why a report cannot be sent now, or null,
   and `recordSubmission` remembers a filed one. Both are main-safe and never throw for storage.
@@ -239,8 +237,6 @@ effect live in `ui.effects`.
   constants.
 - `IssueReporterViewModel`, `IssueReporterUiState`, `IssueSubmissionState`, `IssueReporterEvent`
   and the domain models.
-- `DeviceInfoDataSource` is the local data source's own contract, not a caller-facing one. Device
-  capture is reached through `IssueReporterRepository.captureDeviceInfo()`.
 
 ## Internal implementations
 
@@ -275,21 +271,6 @@ started the activity from outside a composition calls `IssueReporterLauncher.sho
 `AdvancedSettingsProvider.bugReportUrl` went with them: it pointed at the repository's issues page
 from before the reporter submitted directly, and nothing read it any more.
 
-`DeviceInfo` was a mutable class that read `android.os.Build` in its field initialisers, built
-itself
-from a `Context` through a `create()` companion, and imported a `core:ui` extension to read the
-package version, a domain model depending on the UI module. It is now a plain data class; capture
-lives in `DeviceInfoLocalDataSource`. GitHub rendering belongs to `data/remote/mappers`,
-and device-panel text formatting belongs to `ui/formatters`.
-
-That last part matters more than it looks: the model's `toString()` was the device panel's text, so
-making it a data class would silently have rendered `DeviceInfo(appVersionName=…)` on screen. The
-formatting lives in the UI formatter `toDeviceInfoText()`.
-
-The payoff shows up in the tests, which used to `mockk<DeviceInfo>()` because the real thing needed
-a
-device. They now build one outright.
-
 The move to `core.ui.screen` removed `IssueReporterContent`, `SendIssueReportUseCase`,
 `IssueReportResult` and `IssueReporterAction`. A host that embedded `IssueReporterContent` shows
 `IssueReporterBottomSheet` instead. Code that called the use case calls
@@ -298,6 +279,5 @@ return `IssueReportResult.Error`. `DefaultIssueReporterRepository` no longer tak
 `DispatcherProvider`, and `IssueReporterViewModel` takes only the repository, the GitHub target,
 the token and `TelemetryRepository`.
 
-The device-capture contract is `data.local.DeviceInfoDataSource`, beside
-`DeviceInfoLocalDataSource`. It replaces the former `domain.providers.DeviceInfoProvider`;
-the repository remains the caller-facing entry point.
+`IssueReporterRepository.captureDeviceInfo()` now returns `IssueReportDeviceInfo`. Replace a custom
+feature device data-source binding with a `DeviceInfoRepository` binding in the host graph.

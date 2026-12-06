@@ -36,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
@@ -58,7 +57,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 /**
  * Displays the help overflow actions and version dialog.
  *
- * @param buildInfo Host build whose version the dialog shows.
+ * @param versionName Host application version shown in the dialog.
  * @param showDialog Whether the version dialog is currently shown.
  * @param onShowDialogChange Requests a change to the version dialog's visibility.
  * @param style Button style for the overflow trigger.
@@ -66,7 +65,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  */
 @Composable
 fun FaqScreenMenuActions(
-    buildInfo: BuildInfo,
+    versionName: String,
     showDialog: Boolean,
     onShowDialogChange: (Boolean) -> Unit,
     style: GeneralButtonStyle = GeneralButtonStyle.Text,
@@ -175,7 +174,7 @@ fun FaqScreenMenuActions(
             onDismiss = { onShowDialogChange(false) },
             copyrightString = CommonR.string.copyright,
             appName = CommonR.string.app_full_name,
-            versionName = buildInfo.versionName,
+            versionName = versionName,
             versionString = R.string.version
         )
     }

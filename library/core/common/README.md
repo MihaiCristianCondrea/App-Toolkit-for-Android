@@ -9,12 +9,6 @@ Android platform services shared across the toolkit.
 
 - `data.models.BuildInfo`, the host's application ID, version and debug flag. `corePlatformModule` binds
   it once from `AppToolkitHostBuildConfig` and leaves out secrets such as the GitHub token.
-- `InstalledAppsRepository` and its system-backed default own single/batch installation checks,
-  `AppInstallInfo` with shared `AppVersionMetadata`, launcher intents, and API 33+ launch tokens.
-  Every lookup is main-safe; the repository owns the IO switch and keeps cancellation intact.
-  `Context.openInstalledApp` (in `ui/extensions`) launches another installed app using
-  the API 33+ token first, then the launcher intent, and returns `AppLaunchResult` (`Launched`,
-  `NotInstalled`, `Failed`) without showing UI itself.
 - `AdMobAppIdDataSource` and `ManifestAdMobAppIdDataSource` in `data/local`: the shared host
   manifest contract and its cached, main-safe platform implementation. The manifest key and ID
   format are in `data/constants/AdMobAppIdConstants`, and `sanitizeAdMobAppId` in
@@ -22,19 +16,14 @@ Android platform services shared across the toolkit.
 - `ApiHost` and `GithubConstants` in `data/constants`, and the URL builders in `data/transformers`:
   `appsUrl`, `appDetailsUrl` and `appChangelogUrl` for the metadata API, and `githubChangelogUrl`.
 - Billing value models and the application-facing theme preference model.
-- `ClipboardRepository` writes text through `DefaultClipboardRepository` and the system-backed
-  `ClipboardLocalDataSource`. The source applies Android's sensitive preview flag and reports
-  whether Android shows its own copy confirmation. Bind a replacement repository after the
-  Toolkit modules to override it.
 - The failures the data layer throws: `NetworkException` and `StorageException`, each with a
   `reason`. Translating into them belongs to `:library:core:network` and `:library:core:datastore`,
   and the text a screen shows for them to `:library:core:ui`.
-- Dispatcher, build-info, clipboard, installed-apps, onboarding, permissions and
+- Dispatcher, build-info, onboarding, permissions and
   AdMob application ID contracts.
 - Host DI configuration (`AppToolkitHostBuildConfig`, qualifiers, and constants).
-- Koin bindings in `di.modules`. `corePlatformModule(hostBuildConfig)` and `clipboardModule` bind
-  `StandardDispatchers`, the installed-apps, AdMob application ID, clipboard and build-info
-  sources, and the Android Apps metadata API host. `appToolkitFoundationModules` includes both.
+- `corePlatformModule(hostBuildConfig)` binds `StandardDispatchers`, the AdMob application ID
+  data source, `BuildInfo`, and the Android Apps metadata API host.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
@@ -43,6 +32,9 @@ Android platform services shared across the toolkit.
   resource used by toolkit UI. A host replaces the name resources with its application identity.
 
 ## Does not own
+
+- Device information, installed packages, clipboard and installed app launching, owned by
+  [`:library:core:system`](../system/README.md).
 
 - DataStore implementations, owned by [`:library:core:datastore`](../datastore/README.md).
 - HTTP clients and network error mapping, owned by [`:library:core:network`](../network/README.md).
@@ -93,29 +85,11 @@ flowchart TD
 - The manifest AdMob ID is the only ads identity source; a library fallback would silently bind a
   host to the wrong publisher account.
 
-## Package version metadata
-
-AppVersionMetadata and PackageManager.getVersionMetadata expose nullable version names and long
-version codes without a UI model. Issue Reporter and the sample installed-app source share this
-lookup. Unavailable, hidden, or unreadable packages return null. `getVersionMetadata` is a
-blocking `PackageManager` call, so data-layer callers switch to `dispatchers.io` around it.
-
-`PackageManager.getPackageInfoCompat(packageName, flags)` and
-`PackageManager.getApplicationInfoCompat(packageName, flags)` read through the `*InfoFlags`
-overloads on API 33 and later. Below API 33 they call the integer overloads, the only ones those
-versions have. They are the only places in the Toolkit that call those deprecated overloads:
-`getVersionMetadata`, the AdMob app id data source, the Google Play services version lookup and the
-startup permission check go through them. The Permissions page also uses the package lookup. Both throw `PackageManager.NameNotFoundException` for a
-missing or hidden package. `PackageInfo.toAppVersionMetadata()` (`data/mappers`) reads the version
-name and the long version code with `PackageInfoCompat.getLongVersionCode`. `getVersionMetadata`
-and the Google Play services lookup both use it; the Play services lookup catches only
-`NameNotFoundException`, so a denied lookup is not reported as a missing package.
-
 ## Public contracts
 
-- `corePlatformModule`, `clipboardModule`, `ApplicationStartup`, `DispatcherProvider`,
+- `corePlatformModule`, `ApplicationStartup`, `DispatcherProvider`,
   and provider interfaces.
-- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, `domain.repositories.ClipboardRepository`, DI qualifiers, common
+- `AppToolkitHostBuildConfig`, `data.models.BuildInfo`, DI qualifiers, common
   result/value models, and stable constants.
 - `core.common.data.models.ThemePreferencesState`, the immutable application-facing
   representation shared by persistence and theme UI.
@@ -172,8 +146,8 @@ and `ManifestAdMobAppIdDataSource`. Reading the ID is now suspending so the sour
 switch. Hosts providing a replacement update their binding directly.
 
 `AppInfoHelper` and `core.ui.utils.AppLauncher` are removed. Use `InstalledAppsRepository` for
-data queries and `Context.openInstalledApp` (`ui.extensions`) to launch another app and
-handle `AppLaunchResult` in the caller.
+data queries and `Context.openInstalledApp` to launch another app and handle `AppLaunchResult`.
+These APIs now live in [`:library:core:system`](../system/README.md).
 
 `AppToolkitApplication` sets `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in `onCreate()`
 so root Compose views provide `LocalUiMediaScope`. Hosts may opt out by overriding

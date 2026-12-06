@@ -19,7 +19,7 @@ details, favorites and install state.
   `Context.openInstalledApp`; the sample keeps its Play Store fallback when a package is absent or
   cannot be launched.
 - `FavoritesRepository` and its `Default` implementation. Installed-package queries use the
-  Toolkit's `InstalledAppsRepository`, which owns PackageManager access.
+  Toolkit's `InstalledAppsRepository`, whose local data source owns PackageManager access.
 - `FavoritesPreferencesDataSource`, the favorited package names under the `favorite_apps` key of
   the shared settings file.
 - `MoreAppsViewModel`, `MoreAppsUiState`, `MoreAppsEvent`, and `MoreAppsSection` with its
@@ -44,6 +44,8 @@ details, favorites and install state.
   from `:sample:core:catalog`.
 
 ## Depends on
+
+- `:library:core:system` for installed-app metadata, launcher queries, and clipboard writes.
 
 - [`:sample:core:catalog`](../../core/catalog/README.md) for `DeveloperAppsRepository`,
   `AppSummary` and `AppDetails`, exported because the ViewModel and UI state name them.
@@ -100,6 +102,7 @@ flowchart TD
 ## Installed-package metadata
 
 The Toolkit's `InstalledAppsRepository` supplies batch installation checks and `AppInstallInfo`.
+The ViewModel keeps the installed status and version name in `InstalledAppUiInfo` for Compose.
 Version details stay in the existing `AppVersionMetadata` form, with no sample-only copy or mapper.
 The details launcher also uses this repository for launch intents and API 33+ launch tokens, then
 opens Android activities on the UI coroutine. A missing or denied lookup keeps the Settings fallback.

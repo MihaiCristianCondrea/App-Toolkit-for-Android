@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.ExtraInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterUiState
@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
  * The draft as the report filed on GitHub, trimmed, with [deviceInfo] attached. A blank email is
  * left out.
  */
-internal fun IssueReporterUiState.toReport(deviceInfo: DeviceInfo): Report = Report(
+internal fun IssueReporterUiState.toReport(deviceInfo: IssueReportDeviceInfo): Report = Report(
     title = title.trim(),
     description = description.trim(),
     deviceInfo = deviceInfo,

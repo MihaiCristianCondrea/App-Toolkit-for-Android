@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
 
 import androidx.compose.material3.MaterialTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -36,7 +37,7 @@ private fun IssueReporterBottomSheetContentPreview() {
                 description = "This is a detailed description of the bug in the sample application.",
                 email = "user@example.com",
                 deviceInfo = Loadable.Ready(
-                    value = "Device: Pixel 7\nOS: Android 14\nApp Version: 1.0.0",
+                    value = DeviceInfoUiModel(text = "Device: Pixel 7\nOS: Android 14\nApp Version: 1.0.0"),
                 ),
             ),
             onEvent = {},

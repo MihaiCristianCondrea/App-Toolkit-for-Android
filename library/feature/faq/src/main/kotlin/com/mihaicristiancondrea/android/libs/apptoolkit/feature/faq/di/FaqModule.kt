@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.models.FaqVersionInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.constants.FaqEndpointConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.local.FaqLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.local.ResourceFaqLocalDataSource
@@ -42,6 +44,7 @@ import org.koin.dsl.module
  * @param hostBuildConfig Selects the catalog environment and identifies the host's catalog product.
  */
 fun faqModule(hostBuildConfig: AppToolkitHostBuildConfig): Module = module {
+    single { FaqVersionInfo(versionName = get<BuildInfo>().versionName) }
     single<FaqLocalDataSource> { ResourceFaqLocalDataSource(context = get()) }
     single<FaqRemoteDataSource> { KtorFaqRemoteDataSource(client = get()) }
     single<FaqRepository> {

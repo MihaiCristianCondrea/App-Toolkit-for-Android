@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.GithubIssueMarkdownConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.mappers.toDeviceInfoFields
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.ExtraInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
 
@@ -56,7 +56,7 @@ internal fun Report.toGithubIssueBody(): String = buildString {
  * Device table for the GitHub issue body. Markdown remains readable in plain-text payloads and
  * notification emails. The report owns surrounding headings and details blocks.
  */
-private fun formatDeviceInfoTable(deviceInfo: DeviceInfo): String =
+private fun formatDeviceInfoTable(deviceInfo: IssueReportDeviceInfo): String =
     formatMarkdownTable(rows = deviceInfo.toDeviceInfoFields())
 
 private fun formatExtraInfoTable(extraInfo: ExtraInfo): String {

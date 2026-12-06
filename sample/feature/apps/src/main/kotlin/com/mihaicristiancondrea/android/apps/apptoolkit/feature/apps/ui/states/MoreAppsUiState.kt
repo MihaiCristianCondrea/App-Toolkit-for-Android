@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.InstalledAppUiInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.ImmutableSet
@@ -46,5 +46,5 @@ data class MoreAppsUiState(
     val favorites: ImmutableSet<String> = persistentSetOf(),
     val selectedApp: AppSummary? = null,
     val selectedAppDetails: Loadable<AppDetails> = Loadable.Empty(),
-    val selectedAppInstallInfo: AppInstallInfo? = null,
+    val selectedAppInstallInfo: InstalledAppUiInfo? = null,
 )

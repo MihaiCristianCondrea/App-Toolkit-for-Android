@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.re
 import android.content.Context
 import android.content.pm.PackageManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.getPackageInfoCompat
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.mappers.toAppVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.mappers.toAppVersionMetadata
 import kotlinx.coroutines.withContext
 
 /**
