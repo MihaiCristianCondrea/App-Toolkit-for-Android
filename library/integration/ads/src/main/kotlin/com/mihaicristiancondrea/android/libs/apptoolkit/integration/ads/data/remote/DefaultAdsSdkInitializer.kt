@@ -32,24 +32,27 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.AdsDataLogTags
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.coroutines.resume
 
 /**
  * Default [AdsSdkInitializer] backed by [AdMobAppIdDataSource], [MobileAds.initialize], and
  * [AdsSdkState].
  *
- * Initialization is guarded by a mutex so concurrent callers run SDK startup at most once. The SDK
- * call runs on [DispatcherProvider.io], and readiness is published through [AdsSdkState] only after
- * startup succeeds.
+ * Synchronization and readiness live on the process-wide [AdsSdkState] so concurrent callers and
+ * recreated Koin graphs run SDK startup at most once per process. The SDK call runs on
+ * [DispatcherProvider.io], and readiness is published only after `MobileAds.initialize` invokes its
+ * completion listener.
  */
 class DefaultAdsSdkInitializer internal constructor(
     private val context: Context,
     private val dispatchers: DispatcherProvider,
     private val adMobAppIdDataSource: AdMobAppIdDataSource,
     private val diagnostics: DiagnosticsReporter?,
-    private val startSdk: (Context, InitializationConfig) -> Unit,
+    private val startSdk: suspend (Context, InitializationConfig) -> Unit,
 ) : AdsSdkInitializer {
 
     constructor(
@@ -71,16 +74,17 @@ class DefaultAdsSdkInitializer internal constructor(
     override val isReady: StateFlow<Boolean>
         get() = AdsSdkState.isReady
 
-    private val initializationMutex = Mutex()
-
-    @Volatile
-    private var isInitialized: Boolean = false
-
     override suspend fun ensureInitialized(disableNativeValidator: Boolean): Boolean {
-        if (isInitialized) return true
+        if (AdsSdkState.isSdkInitialized()) {
+            AdsSdkState.markInitialized()
+            return true
+        }
 
-        return initializationMutex.withLock {
-            if (isInitialized) return@withLock true
+        return AdsSdkState.initializationMutex.withLock {
+            if (AdsSdkState.isSdkInitialized()) {
+                AdsSdkState.markInitialized()
+                return@withLock true
+            }
 
             val adMobAppId: String = sanitizeAdMobAppId(adMobAppIdDataSource.adMobAppId()) ?: run {
                 Log.e(
@@ -119,7 +123,6 @@ class DefaultAdsSdkInitializer internal constructor(
                 return@withLock false
             }
 
-            isInitialized = true
             AdsSdkState.markInitialized()
             true
         }
@@ -127,12 +130,20 @@ class DefaultAdsSdkInitializer internal constructor(
 }
 
 /**
- * Starts the Mobile Ads SDK.
+ * Starts the Mobile Ads SDK and suspends until its initialization listener completes.
  *
  * `android.permission.INTERNET` is declared by this module's manifest rather than left to the host,
  * so the required permission merges in wherever the toolkit is consumed.
  */
 @RequiresPermission(Manifest.permission.INTERNET)
-private fun startMobileAdsSdk(context: Context, config: InitializationConfig) {
-    MobileAds.initialize(context, config) {}
+private suspend fun startMobileAdsSdk(context: Context, config: InitializationConfig) {
+    suspendCancellableCoroutine { continuation ->
+        val completed = AtomicBoolean(false)
+        continuation.invokeOnCancellation { completed.set(true) }
+        MobileAds.initialize(context, config) {
+            if (completed.compareAndSet(false, true) && continuation.isActive) {
+                continuation.resume(Unit)
+            }
+        }
+    }
 }

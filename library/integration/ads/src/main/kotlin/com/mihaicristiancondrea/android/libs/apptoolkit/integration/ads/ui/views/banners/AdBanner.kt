@@ -50,6 +50,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effec
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.koin.compose.getKoin
 import org.koin.core.Koin
+import java.util.concurrent.atomic.AtomicBoolean
 
 /**
  * A Composable function that displays a banner ad from Google AdMob.
@@ -60,9 +61,10 @@ import org.koin.core.Koin
  * Load failures are routed through [AdLoadReporter], and callbacks from replaced or disposed
  * requests are ignored so they cannot modify current UI state.
  *
- * The `AdView` is created with the composition's context, which is normally the Activity. It is
- * destroyed when it is replaced (ads disabled or the ad unit, size, or SDK readiness changed) and
- * when the banner leaves composition, so neither the view nor that Activity outlives the screen.
+ * The `AdView` is created with the composition's context, which is normally the Activity. Unloaded
+ * views are destroyed as soon as they are replaced or hidden, while a rendered view remains valid
+ * until its exit animation disposes the hosted [AndroidView], and each created `AdView` is
+ * destroyed once.
  *
  * @param modifier The [Modifier] to be applied to the ad container. The height is determined
  * by `adsConfig.adSize`, while the width fills the maximum available space.
@@ -75,7 +77,6 @@ fun AdBanner(
 ) {
     if (LocalInspectionMode.current) return
 
-    val context: Context = LocalContext.current
     val showAds: Boolean = rememberAdsEnabled()
     val reporter: AdLoadReporter? = if (showAds) {
         val koin: Koin = getKoin()
@@ -83,23 +84,47 @@ fun AdBanner(
     } else {
         null
     }
-    val requestState: BannerAdRequestState = remember { BannerAdRequestState() }
 
     // Every entry point of the Mobile Ads SDK throws until MobileAds.initialize has run, and
     // initialization is asynchronous. Waiting on AdsSdkState keeps the banner from asking too early,
     // and re-keys this composable so the request starts as soon as the SDK is up.
     val isToolkitSdkReady: Boolean by AdsSdkState.isReady.collectAsStateWithLifecycle()
 
-    val adView: AdView? = remember(
+    AdBannerContent(
+        modifier = modifier,
+        adsConfig = adsConfig,
+        showAds = showAds,
+        isSdkInitialized = isToolkitSdkReady || AdsSdkState.isSdkInitialized(),
+        reporter = reporter,
+    )
+}
+
+@Composable
+internal fun AdBannerContent(
+    modifier: Modifier = Modifier,
+    adsConfig: AdsConfig,
+    showAds: Boolean,
+    isSdkInitialized: Boolean,
+    reporter: AdLoadReporter? = null,
+    adViewFactory: (Context) -> AdView = ::AdView,
+    requestBanner: (AdView, BannerAdRequest, AdLoadCallback<BannerAd>) -> Unit = AdView::loadAd,
+) {
+    val context: Context = LocalContext.current
+    val requestState: BannerAdRequestState = remember(requestBanner) {
+        BannerAdRequestState(requestBanner = requestBanner)
+    }
+
+    val activeEntry: ManagedBannerAdView? = remember(
         showAds,
         adsConfig.bannerAdUnitId,
         adsConfig.adSize,
-        isToolkitSdkReady,
+        isSdkInitialized,
+        adViewFactory,
     ) {
-        if (!showAds || adsConfig.bannerAdUnitId.isBlank() || !AdsSdkState.isSdkInitialized()) {
+        if (!showAds || adsConfig.bannerAdUnitId.isBlank() || !isSdkInitialized) {
             null
         } else {
-            runCatching { AdView(context) }
+            runCatching { ManagedBannerAdView(adView = adViewFactory(context)) }
                 .onFailure { throwable ->
                     if (reporter != null) {
                         reporter.onAdRequestNotStarted(
@@ -115,23 +140,35 @@ fun AdBanner(
         }
     }
 
-    DisposableEffect(adView) {
+    var renderedEntry: ManagedBannerAdView? by remember { mutableStateOf(value = null) }
+    val isVisible: Boolean = showAds && requestState.isAdLoaded && activeEntry != null
+    if (isVisible) {
+        renderedEntry = activeEntry
+    }
+
+    DisposableEffect(activeEntry) {
         onDispose {
-            adView?.let { view ->
-                runCatching { view.destroy() }
-                    .onFailure { throwable ->
-                        Log.w(AdsUiLogTags.AD_BANNER, "Could not destroy an AdView.", throwable)
-                    }
+            val entry = activeEntry
+            if (entry != null && entry !== renderedEntry) {
+                entry.destroyOnce()
             }
         }
     }
 
-    DisposableEffect(adView, showAds, adsConfig.bannerAdUnitId, adsConfig.adSize, reporter) {
-        if (!showAds || adView == null || adsConfig.bannerAdUnitId.isBlank()) {
+    DisposableEffect(Unit) {
+        onDispose {
+            renderedEntry?.destroyOnce()
+            activeEntry?.destroyOnce()
+        }
+    }
+
+    DisposableEffect(activeEntry, showAds, adsConfig.bannerAdUnitId, adsConfig.adSize, reporter) {
+        val currentAdView: AdView? = activeEntry?.adView
+        if (!showAds || currentAdView == null || adsConfig.bannerAdUnitId.isBlank()) {
             requestState.reset()
         } else {
             requestState.load(
-                adView = adView,
+                adView = currentAdView,
                 adsConfig = adsConfig,
                 reporter = reporter,
             )
@@ -143,20 +180,44 @@ fun AdBanner(
     }
 
     AnimatedVisibility(
-        visible = showAds && requestState.isAdLoaded && adView != null,
+        visible = isVisible,
         enter = expandVertically(),
         exit = shrinkVertically(),
     ) {
+        val entry = renderedEntry ?: return@AnimatedVisibility
         // The factory runs once per AndroidView, so a replaced AdView needs a new AndroidView
-        // instead of keeping the destroyed one attached.
-        key(adView) {
+        // instead of keeping the old one attached, while an exiting AdView stays alive until
+        // AnimatedVisibility disposes this scope at the end of shrinkVertically().
+        key(entry) {
+            DisposableEffect(entry) {
+                onDispose {
+                    if (renderedEntry === entry) {
+                        renderedEntry = null
+                    }
+                    entry.destroyOnce()
+                }
+            }
             AndroidView(
                 modifier = modifier
                     .fillMaxWidth()
                     .height(adsConfig.adSize.height.dp),
-                factory = { requireNotNull(adView) },
+                factory = { entry.adView },
             )
         }
+    }
+}
+
+private class ManagedBannerAdView(
+    val adView: AdView,
+) {
+    private val destroyed = AtomicBoolean(false)
+
+    fun destroyOnce() {
+        if (!destroyed.compareAndSet(false, true)) return
+        runCatching { adView.destroy() }
+            .onFailure { throwable ->
+                Log.w(AdsUiLogTags.AD_BANNER, "Could not destroy an AdView.", throwable)
+            }
     }
 }
 

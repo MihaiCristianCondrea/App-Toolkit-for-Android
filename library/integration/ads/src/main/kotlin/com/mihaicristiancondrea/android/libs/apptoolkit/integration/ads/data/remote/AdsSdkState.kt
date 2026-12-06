@@ -22,6 +22,7 @@ import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.sync.Mutex
 
 /**
  * Whether the Google Mobile Ads SDK has been initialized in this process.
@@ -37,9 +38,12 @@ import kotlinx.coroutines.flow.asStateFlow
  */
 object AdsSdkState {
 
+    /** Process-wide lock shared by every [DefaultAdsSdkInitializer] instance across Koin graphs. */
+    internal val initializationMutex = Mutex()
+
     private val readyState = MutableStateFlow(value = false)
 
-    /** `true` once `MobileAds.initialize` has been called for this process. */
+    /** `true` once `MobileAds.initialize` has completed for this process. */
     val isReady: StateFlow<Boolean> = readyState.asStateFlow()
 
     /** Marks the SDK as initialized. Called by [DefaultAdsSdkInitializer] and nothing else. */

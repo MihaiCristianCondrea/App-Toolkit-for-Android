@@ -18,13 +18,16 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote
 
 import android.util.Log
+import com.google.android.libraries.ads.mobile.sdk.MobileAds
 import com.google.android.libraries.ads.mobile.sdk.initialization.InitializationConfig
+import com.google.android.libraries.ads.mobile.sdk.initialization.OnAdapterInitializationCompleteListener
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic
+import io.mockk.slot
 import io.mockk.unmockkStatic
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -246,4 +249,93 @@ class DefaultAdsSdkInitializerTest {
         assertEquals(2, attempts)
         assertTrue(AdsSdkState.isReady.value)
     }
+
+    @Test
+    fun `readiness stays false until MobileAds initialization listener completes`() = runTest {
+        mockkStatic(MobileAds::class)
+        try {
+            val listenerSlot = slot<OnAdapterInitializationCompleteListener>()
+            every {
+                MobileAds.initialize(any(), any(), capture(listenerSlot))
+            } returns Unit
+
+            val initializer = DefaultAdsSdkInitializer(
+                context = mockk(relaxed = true),
+                dispatchers = TestDispatchers(StandardTestDispatcher(testScheduler)),
+                adMobAppIdDataSource = { validAppId },
+                diagnostics = diagnostics,
+            )
+
+            val deferred = async { initializer.ensureInitialized() }
+            advanceUntilIdle()
+
+            assertTrue(listenerSlot.isCaptured)
+            assertFalse(deferred.isCompleted)
+            assertFalse(initializer.isReady.value)
+            assertFalse(AdsSdkState.isReady.value)
+
+            listenerSlot.captured.onAdapterInitializationComplete(mockk(relaxed = true))
+            advanceUntilIdle()
+
+            assertTrue(deferred.await())
+            assertTrue(initializer.isReady.value)
+            assertTrue(AdsSdkState.isReady.value)
+        } finally {
+            unmockkStatic(MobileAds::class)
+        }
+    }
+
+    @Test
+    fun `recreated initializer instances share process-wide state and mutex without duplicate initialization`() =
+        runTest {
+            val completionGate = CompletableDeferred<Unit>()
+            var starts = 0
+            val dispatcher = StandardTestDispatcher(testScheduler)
+            val firstInstance = DefaultAdsSdkInitializer(
+                context = mockk(relaxed = true),
+                dispatchers = TestDispatchers(dispatcher),
+                adMobAppIdDataSource = { validAppId },
+                diagnostics = diagnostics,
+                startSdk = { _, _ ->
+                    starts++
+                    completionGate.await()
+                },
+            )
+            val recreatedInstance = DefaultAdsSdkInitializer(
+                context = mockk(relaxed = true),
+                dispatchers = TestDispatchers(dispatcher),
+                adMobAppIdDataSource = { validAppId },
+                diagnostics = diagnostics,
+                startSdk = { _, _ ->
+                    starts++
+                    completionGate.await()
+                },
+            )
+
+            val firstCall = async { firstInstance.ensureInitialized() }
+            val recreatedCall = async { recreatedInstance.ensureInitialized() }
+            advanceUntilIdle()
+
+            assertEquals(1, starts)
+            assertFalse(AdsSdkState.isReady.value)
+
+            completionGate.complete(Unit)
+            val results = awaitAll(firstCall, recreatedCall)
+
+            assertEquals(listOf(true, true), results)
+            assertEquals(1, starts)
+            assertTrue(firstInstance.isReady.value)
+            assertTrue(recreatedInstance.isReady.value)
+
+            val postRecreationCall = DefaultAdsSdkInitializer(
+                context = mockk(relaxed = true),
+                dispatchers = TestDispatchers(dispatcher),
+                adMobAppIdDataSource = { validAppId },
+                diagnostics = diagnostics,
+                startSdk = { _, _ -> starts++ },
+            ).ensureInitialized()
+
+            assertTrue(postRecreationCall)
+            assertEquals(1, starts)
+        }
 }
