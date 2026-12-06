@@ -29,11 +29,4 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
 enum class HolidaySeason(val paletteId: String) {
     CHRISTMAS(StaticPaletteIds.CHRISTMAS),
     HALLOWEEN(StaticPaletteIds.HALLOWEEN),
-    ;
-
-    companion object {
-        /** The holiday whose palette is [paletteId], or null for an everyday palette. */
-        fun fromPaletteId(paletteId: String): HolidaySeason? =
-            entries.firstOrNull { it.paletteId == paletteId }
-    }
 }

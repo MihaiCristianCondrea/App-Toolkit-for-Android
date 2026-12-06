@@ -373,6 +373,8 @@
   `GROUPED_GRID_AD_ROW_KEY`.
 - The `sponsored_ad_label` string; ads use `sponsored_ad_label_plain` from
   `:library:integration:ads`.
+- `ThemeModeChoice`, `HolidaySeason.fromPaletteId` and `GithubConstants.GITHUB_ISSUES_SUFFIX`, which
+  nothing used.
 - The `ic_settings` and `ic_share` drawables of `:library:core:designsystem`, which nothing drew.
   Use `anim_settings` and `anim_share`, or the Material `Icons.Outlined.Settings` and
   `Icons.Outlined.Share`.

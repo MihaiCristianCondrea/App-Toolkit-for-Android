@@ -21,7 +21,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.consta
 object GithubConstants {
     const val GITHUB_USER: String = "MihaiCristianCondrea"
     const val GITHUB_BASE: String = "https://github.com/$GITHUB_USER/"
-    const val GITHUB_ISSUES_SUFFIX: String = "/issues/new"
     const val GITHUB_RAW: String = "https://raw.githubusercontent.com/$GITHUB_USER"
 
     /** App Toolkit's releases, with the library's notes for every version. */
