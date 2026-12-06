@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensi
 import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.validators.isProbablyValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
 
 /**
  * Copies [packageName] and shows the "copied" toast, unless the system already confirms copies.
@@ -34,7 +34,7 @@ internal fun Context.copyPackageName(
     clipboard: ClipboardRepository,
     packageName: String,
 ): Boolean {
-    if (!packageName.isProbablyValidPackageName()) return false
+    if (!packageName.isValidPackageName()) return false
 
     clipboard.copyText(
         label = getString(R.string.app_details_package_name_clip_label),

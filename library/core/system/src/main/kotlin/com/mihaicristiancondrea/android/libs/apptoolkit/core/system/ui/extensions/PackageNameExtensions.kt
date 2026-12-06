@@ -15,9 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.validators
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions
 
-internal fun String.isProbablyValidPackageName(): Boolean {
+/**
+ * Returns `true` when this string matches the basic Android package-name format: at least two
+ * dot-separated segments, each starting with a letter and containing only letters, digits, or
+ * underscores.
+ */
+fun String.isValidPackageName(): Boolean {
     if (isBlank()) return false
     if (!contains('.')) return false
 

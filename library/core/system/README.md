@@ -19,8 +19,16 @@ and installed app launching across Toolkit features and hosts.
   exposes whether Android provides its own confirmation from Android 13 onward, and reports write
   errors to the caller.
 - `Context.openInstalledApp` asks the repository for the API 33+ intent sender and falls back to the
-  launcher intent. It starts the app on the main dispatcher and returns `AppLaunchResult` so the
-  caller can handle failure.
+  launcher intent. It validates the package name, starts the app on the main dispatcher, and returns
+  `AppLaunchResult` so the caller can handle failure.
+- `AppSettingsExtensions` provides `Context.openAppInfoSettings(packageName)` with OEM settings
+  fallbacks (`ACTION_APPLICATION_DETAILS_SETTINGS`, `ACTION_APPLICATION_SETTINGS`,
+  `ACTION_MANAGE_APPLICATIONS_SETTINGS`, `ACTION_SETTINGS`) and
+  `Context.openAppNotificationSettings(packageName)` with legacy OEM package extras and fallback to
+  `openAppInfoSettings`. Both reuse `Context.startActivitySafely`, `AppActionConstants`, and
+  `String.isValidPackageName()`.
+- `PackageNameExtensions` exposes `String.isValidPackageName()` for shared package-name format
+  validation across system actions and host features.
 
 ## Dependencies and host integration
 
@@ -33,8 +41,10 @@ to their features.
 
 ## Verification
 
-Run the system unit tests and module boundary checks. The moved tests cover package metadata,
-launcher fallback and cancellation, and clipboard failures. Robolectric checks the clipboard
-sensitivity flag and confirmation behavior on the relevant Android versions and exercises device
-capture. `PackageManagerExtensionsInstrumentationTest` verifies version metadata for an installed
-package and the result for a missing package on a connected device.
+Run the system unit tests and module boundary checks. The unit tests cover package metadata,
+package-name validation, app info and notification settings intents and OEM fallbacks, launcher
+fallback and cancellation, and clipboard failures. Robolectric checks the clipboard sensitivity
+flag, confirmation behavior, settings intent extras and fallback chains on the relevant Android
+versions, and exercises device capture. `PackageManagerExtensionsInstrumentationTest` verifies
+version metadata for an installed package and the result for a missing package on a connected
+device.

@@ -50,7 +50,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -65,7 +64,6 @@ import coil3.compose.AsyncImage
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.AppInfoChipUi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.transformers.toDisplayRatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
@@ -78,7 +76,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
-import kotlinx.coroutines.launch
 
 /**
  * Content of the app details sheet: header, install actions, metadata chips, the quick-action grid
@@ -99,9 +96,11 @@ fun AppDetailsBottomSheet(
     isFavorite: Boolean,
     isAppInstalled: Boolean?,
     installedVersionName: String?,
-    actionLauncher: AppActionLauncher,
     onOpenAppClick: () -> Unit,
     onPlayStoreClick: () -> Unit,
+    onShareClick: () -> Unit,
+    onOpenNotificationsClick: () -> Unit,
+    onOpenAppInfoClick: () -> Unit,
     onCopyPackageClick: () -> Unit,
     onFavoriteClick: () -> Unit,
     onRetryDetails: () -> Unit,
@@ -119,9 +118,8 @@ fun AppDetailsBottomSheet(
         )
         LargeVerticalSpacer()
         AppDetailsActions(
-            appInfo = appInfo,
             isAppInstalled = isAppInstalled,
-            actionLauncher = actionLauncher,
+            onShareClick = onShareClick,
             onOpenAppClick = onOpenAppClick,
             onPlayStoreClick = onPlayStoreClick,
         )
@@ -134,10 +132,10 @@ fun AppDetailsBottomSheet(
         )
         LargeVerticalSpacer()
         AppDetailsQuickActions(
-            appInfo = appInfo,
             isFavorite = isFavorite,
             isAppInstalled = isAppInstalled,
-            actionLauncher = actionLauncher,
+            onOpenNotificationsClick = onOpenNotificationsClick,
+            onOpenAppInfoClick = onOpenAppInfoClick,
             onPlayStoreClick = onPlayStoreClick,
             onCopyPackageClick = onCopyPackageClick,
             onFavoriteClick = onFavoriteClick,
@@ -257,13 +255,11 @@ private fun AppDetailsHeader(
 
 @Composable
 private fun AppDetailsActions(
-    appInfo: AppSummary,
     isAppInstalled: Boolean?,
-    actionLauncher: AppActionLauncher,
+    onShareClick: () -> Unit,
     onOpenAppClick: () -> Unit,
     onPlayStoreClick: () -> Unit,
 ) {
-    val scope = rememberCoroutineScope()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -275,16 +271,13 @@ private fun AppDetailsActions(
             true -> {
                 GeneralButton(
                     style = GeneralButtonStyle.Outlined,
-                    onClick = { actionLauncher.shareApp(appInfo.packageName, appInfo.name) },
+                    onClick = onShareClick,
                     icon = IconSource.Vector(imageVector = Icons.Outlined.Share),
                     label = stringResource(id = R.string.app_details_share),
                     modifier = Modifier.weight(1f),
                 )
                 GeneralButton(
-                    onClick = {
-                        onOpenAppClick()
-                        scope.launch { actionLauncher.openApp(appInfo.packageName) }
-                    },
+                    onClick = onOpenAppClick,
                     icon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.OpenInNew),
                     label = stringResource(id = R.string.app_details_open_app),
                     modifier = Modifier.weight(1f),
@@ -303,10 +296,8 @@ private fun AppDetailsActions(
                         .clickable(
                             interactionSource = remember { MutableInteractionSource() },
                             indication = null,
-                        ) {
-                            onPlayStoreClick()
-                            actionLauncher.openPlayStore(appInfo.packageName)
-                        },
+                            onClick = onPlayStoreClick,
+                        ),
                 )
             }
 

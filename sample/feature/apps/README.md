@@ -10,14 +10,15 @@ details, favorites and install state.
 - App interaction event names, parameters, schemas and builders in `ui/analytics`. `MoreAppsSection`
   reports the details sheet's Open, Play Store and copy actions through the sheet's callbacks, as it
   reports the list surfaces' interactions; the sheet itself reports nothing.
-- `ui/adapters/AppActionLauncher`, the bridge to Settings, Play Store, share and installed-app
-  launching. It reuses the Toolkit's `openInstalledApp`, `openPlayStoreForApp` and
-  `startActivitySafely`, and keeps the Play-pinned market intent, the feature's share text and the
-  per-package Settings pages the Toolkit lacks. The package-name copy and its "copied" toast live in
-  `ui/extensions/PackageNameClipboardExtensions.kt`, outside the launcher.
-- App-card launching through the Toolkit's `InstalledAppsRepository` and
-  `Context.openInstalledApp`; the sample keeps its Play Store fallback when a package is absent or
-  cannot be launched.
+- App launching and feature-specific fallbacks in `ui/effects/RememberOpenAppAction.kt`, reusing
+  the Toolkit's `Context.openInstalledApp`, `Context.openPlayStoreForApp`, and
+  `Context.openAppInfoSettings`. Carousel cards fall back to Google Play, while the details sheet
+  falls back to App info.
+- Localized Play Store listing sharing in `ui/extensions/ShareAppExtensions.kt` and package-name
+  copying with its fallback toast in `ui/extensions/PackageNameClipboardExtensions.kt`.
+- Per-package Settings actions reuse `:library:core:system`'s `Context.openAppNotificationSettings`
+  and `Context.openAppInfoSettings`, and package-name validation reuses
+  `String.isValidPackageName()`.
 - `FavoritesRepository` and its `Default` implementation. Installed-package queries use the
   Toolkit's `InstalledAppsRepository`, whose local data source owns PackageManager access.
 - `FavoritesPreferencesDataSource`, the favorited package names under the `favorite_apps` key of
@@ -94,8 +95,8 @@ flowchart TD
 - The ViewModel, not the repository, falls back to the saved catalogue. The section is a footer,
   so it shows the saved copy without a message of its own. A failed favorite update keeps the
   section and shows a message.
-- Opening an app needs a `Context`, so the section does it, through `rememberOpenAppAction`, which
-  falls back to the store page when the app cannot be launched.
+- Opening an app needs a `Context`, so `MoreAppsSection` wires `rememberOpenAppAction` with a
+  Google Play fallback for carousel taps and an App info fallback for the details sheet.
 - It reports as part of Quick Tools: `app_card_interaction` from the `more_apps` source, the
   sheet's actions from `app_details`, and `select_content` for the developer page.
 
@@ -104,8 +105,9 @@ flowchart TD
 The Toolkit's `InstalledAppsRepository` supplies batch installation checks and `AppInstallInfo`.
 The ViewModel keeps the installed status and version name in `InstalledAppUiInfo` for Compose.
 Version details stay in the existing `AppVersionMetadata` form, with no sample-only copy or mapper.
-The details launcher also uses this repository for launch intents and API 33+ launch tokens, then
-opens Android activities on the UI coroutine. A missing or denied lookup keeps the Settings fallback.
+Both carousel and details-sheet launches use this repository through `Context.openInstalledApp` on
+the UI coroutine. A missing or denied lookup keeps the carousel's Play Store fallback and the
+details sheet's App info fallback.
 
 ## Public contracts
 
@@ -113,9 +115,10 @@ opens Android activities on the UI coroutine. A missing or denied lookup keeps t
 
 ## Internal implementations
 
-- Favorites storage, UI mappers, validators, `moreAppsLabels` in `ui/formatters` (the section's
-  words for the library's `AppShowcase`) and `String.toDisplayRatio` in `ui/transformers` (a
-  screenshot's `width:height` text as a ratio).
+- Favorites storage, UI mappers, `ui/effects/RememberOpenAppAction.kt`,
+  `ui/extensions/ShareAppExtensions.kt`, `ui/extensions/PackageNameClipboardExtensions.kt`,
+  `moreAppsLabels` in `ui/formatters` (the section's words for the library's `AppShowcase`) and
+  `String.toDisplayRatio` in `ui/transformers` (a screenshot's `width:height` text as a ratio).
 
 ## Source of truth and failure behavior
 

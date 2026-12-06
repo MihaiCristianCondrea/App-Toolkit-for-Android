@@ -65,6 +65,11 @@
 - `Flow<T>.asStorageFlow()` in `core.datastore.data.local` (`StorageCalls.kt`) shares the
   `storageCall` exception mapping for storage streams, preserving coroutine cancellation, existing
   `StorageException` instances, and programming errors.
+- `Context.openAppInfoSettings(packageName)`, `Context.openAppNotificationSettings(packageName)`,
+  and `String.isValidPackageName()` in `core.system.ui.extensions` (`AppSettingsExtensions.kt`,
+  `PackageNameExtensions.kt`), backed by `AppActionConstants` (`core.system.ui.constants`), provide
+  reusable per-package App info and notification settings intents with OEM fallbacks and legacy
+  compatibility extras while preserving existing `core.common.ui.extensions` helpers.
 
 ### Changed
 

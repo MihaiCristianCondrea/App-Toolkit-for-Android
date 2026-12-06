@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects
 
+import android.content.Context
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
@@ -24,32 +25,58 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.models.AppLaunchResult
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openInstalledApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openInstalledApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.models.AppLaunchResult
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
-/** Opens the installed app and falls back to its Play Store listing. */
+/**
+ * Launches the installed app identified by [packageName], or runs [onFallback] when launching does
+ * not succeed. Returns `false` without querying [installedApps] or invoking [onFallback] when
+ * [packageName] is invalid.
+ */
+internal suspend fun Context.openAppWithFallback(
+    installedApps: InstalledAppsRepository,
+    packageName: String,
+    mainDispatcher: CoroutineDispatcher = Dispatchers.Main.immediate,
+    onFallback: Context.(String) -> Boolean,
+): Boolean {
+    if (!packageName.isValidPackageName()) return false
+
+    val result = openInstalledApp(
+        installedApps = installedApps,
+        packageName = packageName,
+        mainDispatcher = mainDispatcher,
+    )
+    return result is AppLaunchResult.Launched || onFallback(packageName)
+}
+
+/**
+ * Remembers a UI action that opens an installed app and runs [onFallback] when it cannot be
+ * launched. Defaults to opening the app's Google Play listing for carousel cards.
+ */
 @Composable
 internal fun rememberOpenAppAction(
     installedApps: InstalledAppsRepository,
+    onFallback: Context.(String) -> Boolean = { packageName -> openPlayStoreForApp(packageName) },
 ): (AppSummary) -> Unit {
     val context = LocalContext.current
     val currentContext by rememberUpdatedState(newValue = context)
+    val currentFallback by rememberUpdatedState(newValue = onFallback)
     val coroutineScope = rememberCoroutineScope()
     return remember(installedApps, coroutineScope) {
         { appInfo ->
-            if (appInfo.packageName.isNotEmpty()) {
+            if (appInfo.packageName.isValidPackageName()) {
                 coroutineScope.launch {
-                    val activeContext = currentContext
-                    val result = activeContext.openInstalledApp(
+                    currentContext.openAppWithFallback(
                         installedApps = installedApps,
                         packageName = appInfo.packageName,
+                        onFallback = currentFallback,
                     )
-                    if (result !is AppLaunchResult.Launched) {
-                        activeContext.openPlayStoreForApp(appInfo.packageName)
-                    }
                 }
             }
         }

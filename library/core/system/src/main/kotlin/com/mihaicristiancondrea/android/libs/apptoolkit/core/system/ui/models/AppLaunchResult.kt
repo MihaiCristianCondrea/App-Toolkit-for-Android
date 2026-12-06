@@ -22,7 +22,7 @@ sealed interface AppLaunchResult {
     /** The target app was started. */
     data object Launched : AppLaunchResult
 
-    /** The package name is blank, hidden by package visibility, or has no launchable activity. */
+    /** The package name is blank or invalid, hidden by package visibility, or has no launchable activity. */
     data object NotInstalled : AppLaunchResult
 
     /** A launch target existed, but starting it threw [cause]. */

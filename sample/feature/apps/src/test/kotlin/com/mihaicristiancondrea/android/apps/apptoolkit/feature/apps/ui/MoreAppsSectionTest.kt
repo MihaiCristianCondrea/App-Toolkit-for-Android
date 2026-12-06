@@ -30,12 +30,9 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import io.mockk.mockk
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.persistentSetOf
 import org.junit.Assert.assertEquals
@@ -70,9 +67,11 @@ class MoreAppsSectionTest {
                     onCardsVisibilityChanged = {},
                     onDetailsClosed = {},
                     onFavoriteToggle = {},
-                    detailsActionLauncher = mockk<AppActionLauncher>(relaxed = true),
                     onDetailsOpenApp = {},
                     onDetailsPlayStore = {},
+                    onDetailsShare = {},
+                    onDetailsOpenNotifications = {},
+                    onDetailsOpenAppInfo = {},
                     onDetailsCopyPackage = {},
                 )
             }

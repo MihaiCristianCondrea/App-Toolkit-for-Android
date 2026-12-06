@@ -15,10 +15,11 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.constants
 
-internal object AppActionLauncherConstants {
-    const val PLAY_STORE_PACKAGE_NAME: String = "com.android.vending"
+/** Constants shared by Android app settings and package-action intents. */
+internal object AppActionConstants {
+    const val PACKAGE_URI_SCHEME: String = "package"
     const val LEGACY_EXTRA_APP_PACKAGE: String = "app_package"
     const val LEGACY_PROVIDER_EXTRA_APP_PACKAGE: String = "android.provider.extra.APP_PACKAGE"
 }

@@ -40,7 +40,7 @@ suspend fun Context.openInstalledApp(
     packageName: String,
     mainDispatcher: CoroutineDispatcher = Dispatchers.Main.immediate,
 ): AppLaunchResult {
-    if (packageName.isBlank()) return AppLaunchResult.NotInstalled
+    if (!packageName.isValidPackageName()) return AppLaunchResult.NotInstalled
 
     var senderFailure: Throwable? = null
     val launchSender = installedApps.getLaunchIntentSender(packageName)

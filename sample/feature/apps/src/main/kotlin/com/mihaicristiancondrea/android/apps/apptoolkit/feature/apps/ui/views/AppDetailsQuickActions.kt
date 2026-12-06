@@ -19,8 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views
 
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.outlined.BatteryFull
 import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Notifications
@@ -35,13 +35,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.adapters.AppActionLauncher
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid.GroupedGrid
@@ -57,10 +55,10 @@ import kotlinx.collections.immutable.toImmutableList
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun AppDetailsQuickActions(
-    appInfo: AppSummary,
     isFavorite: Boolean,
     isAppInstalled: Boolean?,
-    actionLauncher: AppActionLauncher,
+    onOpenNotificationsClick: () -> Unit,
+    onOpenAppInfoClick: () -> Unit,
     onPlayStoreClick: () -> Unit,
     onCopyPackageClick: () -> Unit,
     onFavoriteClick: () -> Unit,
@@ -74,10 +72,10 @@ internal fun AppDetailsQuickActions(
     val copyPackageLabel: String = stringResource(id = R.string.app_details_copy_package)
 
     val quickActions: ImmutableList<GroupedGridItem> = remember(
-        appInfo,
         isFavorite,
         isAppInstalled,
-        actionLauncher,
+        onOpenNotificationsClick,
+        onOpenAppInfoClick,
         onPlayStoreClick,
         onCopyPackageClick,
         onFavoriteClick,
@@ -91,31 +89,29 @@ internal fun AppDetailsQuickActions(
     ) {
         val installed: Boolean = isAppInstalled == true
 
+        // Permissions, storage, and battery subpages have no stable public per-app intent across
+        // OEMs for third-party packages, so all three open the target app's App info screen.
         listOfNotNull(
             GroupedGridItem(
                 title = notificationsLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.Notifications),
-            ) {
-                actionLauncher.openNotifications(appInfo.packageName)
-            }.takeIf { installed },
+                onClick = onOpenNotificationsClick,
+            ).takeIf { installed },
             GroupedGridItem(
                 title = permissionsLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.Security),
-            ) {
-                actionLauncher.openPermissions(appInfo.packageName)
-            }.takeIf { installed },
+                onClick = onOpenAppInfoClick,
+            ).takeIf { installed },
             GroupedGridItem(
                 title = storageLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.Storage),
-            ) {
-                actionLauncher.openStorage(appInfo.packageName)
-            }.takeIf { installed },
+                onClick = onOpenAppInfoClick,
+            ).takeIf { installed },
             GroupedGridItem(
                 title = batteryLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.BatteryFull),
-            ) {
-                actionLauncher.openBattery(appInfo.packageName)
-            }.takeIf { installed },
+                onClick = onOpenAppInfoClick,
+            ).takeIf { installed },
             GroupedGridItem(
                 title = favoriteLabel,
                 // Use a visibly outlined star for the unselected state; the bundled Material variant appears filled.
@@ -127,16 +123,13 @@ internal fun AppDetailsQuickActions(
             GroupedGridItem(
                 title = playStoreLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.PlayArrow),
-            ) {
-                onPlayStoreClick()
-                actionLauncher.openPlayStore(appInfo.packageName)
-            }.takeIf { installed },
+                onClick = onPlayStoreClick,
+            ).takeIf { installed },
             GroupedGridItem(
                 title = copyPackageLabel,
                 icon = IconSource.Vector(imageVector = Icons.Outlined.ContentCopy),
-            ) {
-                onCopyPackageClick()
-            },
+                onClick = onCopyPackageClick,
+            ),
         ).toImmutableList()
     }
 

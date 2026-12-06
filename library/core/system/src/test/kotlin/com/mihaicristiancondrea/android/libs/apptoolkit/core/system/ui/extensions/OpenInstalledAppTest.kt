@@ -60,6 +60,23 @@ class OpenInstalledAppTest {
     }
 
     @Test
+    fun `malformed package name returns NotInstalled without querying repository`() = runTest {
+        val dispatcher = UnconfinedTestDispatcher(testScheduler)
+        val context = mockk<Context>()
+        val installedApps = mockk<InstalledAppsRepository>()
+
+        val result = context.openInstalledApp(
+            installedApps = installedApps,
+            packageName = "invalid-package",
+            mainDispatcher = dispatcher,
+        )
+
+        assertEquals(AppLaunchResult.NotInstalled, result)
+        coVerify(exactly = 0) { installedApps.getLaunchIntentSender(any()) }
+        coVerify(exactly = 0) { installedApps.getLaunchIntent(any()) }
+    }
+
+    @Test
     fun `launch token succeeds without fetching fallback intent`() = runTest {
         val dispatcher = UnconfinedTestDispatcher(testScheduler)
         val context = mockk<Context>()
