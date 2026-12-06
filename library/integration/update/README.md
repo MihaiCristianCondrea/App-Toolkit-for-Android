@@ -34,18 +34,18 @@ Encapsulates Google Play in-app update checks and update-flow launches behind a 
 flowchart TD
     Feature["Host caller, such as the sample's MainViewModel"] -->|check for update| Repo[InAppUpdateRepository]
     Repo --> PreCheck{Host activity available?}
-    PreCheck -->|no| Failed[InAppUpdateResult.Failed]
+    PreCheck -->|no| HostUnavailable[InAppUpdateResult.HostUnavailable]
     PreCheck -->|yes| Manager[Play AppUpdateManager]
     Manager --> Info[Async AppUpdateInfo response]
     Info --> PostCheck{Coroutine active and host available?}
-    PostCheck -->|no| Failed
+    PostCheck -->|no| HostUnavailable
     PostCheck -->|yes| Available{Immediate update available or in progress?}
     Available -->|no| Outcome[NotAvailable or NotAllowed]
     Available -->|yes| LaunchCheck{Host available at RESUMED?}
-    LaunchCheck -->|no| Failed
+    LaunchCheck -->|no| HostUnavailable
     LaunchCheck -->|yes| Launch[Launch Play immediate update flow]
     Launch --> LaunchResult[Started or Failed]
-    Failed --> Feature
+    HostUnavailable --> Feature
     Outcome --> Feature
     LaunchResult --> Feature
 ```
@@ -57,15 +57,17 @@ flowchart TD
 - The host boundary supplies only the lifecycle-capable activity needed by Play; navigation and
   changelog decisions remain with the caller.
 - Results are explicit values, allowing callers to distinguish unavailable, not allowed, started,
-  and failed outcomes without interpreting SDK callbacks.
+  host-unavailable, and failed outcomes without interpreting SDK callbacks.
 - `DefaultInAppUpdateRepository` validates `host.activity.isAvailable` before calling Play Core
   and again when the asynchronous `appUpdateInfo` callback arrives (after checking coroutine
   cancellation), then validates `host.activity.isAvailableAt(Lifecycle.State.RESUMED)` immediately
   before calling `startUpdateFlowForResult`. This covers both new immediate updates and resuming
   `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`.
 - When the host `Activity` is unavailable at any check point, the repository emits
-  `InAppUpdateResult.Failed` and completes the flow without launching Play UI, retrying
-  automatically, or substituting another `Activity`.
+  `InAppUpdateResult.HostUnavailable` and completes the flow without launching Play UI, retrying
+  automatically, or substituting another `Activity`. Genuine Play Core and launch failures emit
+  `InAppUpdateResult.Failed`. Callers can leave `HostUnavailable` unsettled so the next normal
+  activity resume checks again.
 
 ## Public contracts
 

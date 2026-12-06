@@ -110,6 +110,11 @@ The target SDK remains 37 and the minimum SDK remains 26.
   upgrading the library alone does not change their session guards. See
   [`MainViewModel`](src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/app/main/ui/MainViewModel.kt)
   and its `an unavailable consent host is silent and a later resume retries` regression test.
+- Automatic in-app update checks in `MainViewModel` keep the session unsettled on
+  `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume
+  can check again after a configuration change or resume an interrupted immediate update.
+  `InAppUpdateResult.Failed`, `InAppUpdateResult.NotAvailable`, and `InAppUpdateResult.NotAllowed`
+  settle the update check for the session.
 - The application module is the only place that knows the complete runtime graph, final manifest,
   and destination set; feature modules remain unaware of their siblings.
 - `sampleToolkitModules` loads the Toolkit defaults before the feature modules.

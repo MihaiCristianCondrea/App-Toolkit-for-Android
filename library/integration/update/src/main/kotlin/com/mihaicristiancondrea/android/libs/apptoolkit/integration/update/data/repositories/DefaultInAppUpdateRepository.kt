@@ -38,12 +38,14 @@ import kotlinx.coroutines.isActive
  * ignored. Because an active coroutine does not guarantee that its host activity is still alive,
  * this repository validates [isAvailable] before querying Play Core and after the asynchronous
  * response arrives, and requires [Lifecycle.State.RESUMED] via [isAvailableAt] immediately before
- * launching an immediate update flow.
+ * launching or resuming an immediate update flow. Activity availability failures emit
+ * [InAppUpdateResult.HostUnavailable], while Play Core and launch failures emit
+ * [InAppUpdateResult.Failed].
  */
 class DefaultInAppUpdateRepository : InAppUpdateRepository {
     override fun requestUpdate(host: InAppUpdateHost): Flow<InAppUpdateResult> = callbackFlow {
         if (!host.activity.isAvailable) {
-            trySend(element = InAppUpdateResult.Failed)
+            trySend(element = InAppUpdateResult.HostUnavailable)
             close()
             return@callbackFlow
         }
@@ -54,7 +56,7 @@ class DefaultInAppUpdateRepository : InAppUpdateRepository {
             .addOnSuccessListener { appUpdateInfo ->
                 if (!isActive) return@addOnSuccessListener
                 if (!host.activity.isAvailable) {
-                    trySend(element = InAppUpdateResult.Failed)
+                    trySend(element = InAppUpdateResult.HostUnavailable)
                     close()
                     return@addOnSuccessListener
                 }
@@ -70,7 +72,7 @@ class DefaultInAppUpdateRepository : InAppUpdateRepository {
                         if (!isImmediateAllowed) {
                             trySend(element = InAppUpdateResult.NotAllowed)
                         } else if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED)) {
-                            trySend(element = InAppUpdateResult.Failed)
+                            trySend(element = InAppUpdateResult.HostUnavailable)
                         } else {
                             val updateOptions =
                                 AppUpdateOptions.newBuilder(AppUpdateType.IMMEDIATE).build()

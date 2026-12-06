@@ -59,6 +59,9 @@
 - `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` in
   `core.common.data.extensions` (`ActivityAvailabilityExtensions.kt`) consolidate host activity
   availability and lifecycle state checks across billing, consent, support, and in-app updates.
+- `InAppUpdateResult.HostUnavailable` distinguishes a temporarily unavailable host activity from
+  Play Core and launch failures (`InAppUpdateResult.Failed`), so callers can leave the update check
+  eligible for a later activity resume.
 
 ### Changed
 
@@ -299,8 +302,9 @@
 - `DefaultInAppUpdateRepository` validates host activity availability before querying Google Play,
   after receiving the asynchronous update response, and at `Lifecycle.State.RESUMED` immediately
   before launching an immediate update flow (including resuming
-  `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`), emitting `InAppUpdateResult.Failed` instead of
-  launching Play UI against an unavailable activity.
+  `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`), emitting `InAppUpdateResult.HostUnavailable` instead
+  of launching Play UI against an unavailable activity while preserving `InAppUpdateResult.Failed`
+  for Play Core and launch failures.
 
 ### Removed
 

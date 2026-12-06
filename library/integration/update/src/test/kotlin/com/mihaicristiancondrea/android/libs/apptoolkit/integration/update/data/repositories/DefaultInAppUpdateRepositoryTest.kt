@@ -180,27 +180,49 @@ class DefaultInAppUpdateRepositoryTest {
     }
 
     @Test
-    fun `emits failed and skips Play Core when activity is unavailable before request`() = runTest {
-        mockkStatic(AppUpdateManagerFactory::class)
+    fun `emits failed when launching immediate update flow fails`() = runTest {
+        val activity = lifecycleActivity(state = Lifecycle.State.RESUMED)
         val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
-        val unavailableActivities = listOf(
-            plainActivity(isFinishing = true),
-            plainActivity(isDestroyed = true),
-            plainActivity(isChangingConfigurations = true),
-        )
+        val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
+        val manager = mockk<AppUpdateManager>()
+        val info = mockk<AppUpdateInfo>()
+        mockkStatic(AppUpdateManagerFactory::class)
+        every { AppUpdateManagerFactory.create(activity) } returns manager
+        every { manager.appUpdateInfo } returns successTask(info)
+        every { info.updateAvailability() } returns UpdateAvailability.UPDATE_AVAILABLE
+        every { info.isUpdateTypeAllowed(AppUpdateType.IMMEDIATE) } returns true
+        every {
+            manager.startUpdateFlowForResult(info, launcher, any<AppUpdateOptions>())
+        } returns false
 
-        unavailableActivities.forEach { activity ->
-            val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
+        val results = repository.requestUpdate(host = host).toList()
 
-            val results = repository.requestUpdate(host = host).toList()
-
-            assertEquals(listOf(InAppUpdateResult.Failed), results)
-        }
-        verify(exactly = 0) { AppUpdateManagerFactory.create(any()) }
+        assertEquals(listOf(InAppUpdateResult.Failed), results)
     }
 
     @Test
-    fun `emits failed without launching when activity becomes unavailable during async update info query`() =
+    fun `emits host unavailable and skips Play Core when activity is unavailable before request`() =
+        runTest {
+            mockkStatic(AppUpdateManagerFactory::class)
+            val launcher = mockk<ActivityResultLauncher<IntentSenderRequest>>(relaxed = true)
+            val unavailableActivities = listOf(
+                plainActivity(isFinishing = true),
+                plainActivity(isDestroyed = true),
+                plainActivity(isChangingConfigurations = true),
+            )
+
+            unavailableActivities.forEach { activity ->
+                val host = InAppUpdateHost(activity = activity, updateResultLauncher = launcher)
+
+                val results = repository.requestUpdate(host = host).toList()
+
+                assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
+            }
+            verify(exactly = 0) { AppUpdateManagerFactory.create(any()) }
+        }
+
+    @Test
+    fun `emits host unavailable without launching when activity becomes unavailable during async update info query`() =
         runTest {
             var isFinishingFlag = false
             val activity = mockk<Activity>(relaxed = true) {
@@ -231,14 +253,14 @@ class DefaultInAppUpdateRepositoryTest {
             advanceUntilIdle()
 
             assertTrue(job.isCompleted)
-            assertEquals(listOf(InAppUpdateResult.Failed), results)
+            assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
             verify(exactly = 0) {
                 manager.startUpdateFlowForResult(any(), any<ActivityResultLauncher<IntentSenderRequest>>(), any())
             }
         }
 
     @Test
-    fun `emits failed without launching when activity leaves RESUMED state before launching update flow`() =
+    fun `emits host unavailable without launching when activity leaves RESUMED state before launching update flow`() =
         runTest {
             var currentState = Lifecycle.State.RESUMED
             val lifecycle = mockk<Lifecycle> {
@@ -273,7 +295,7 @@ class DefaultInAppUpdateRepositoryTest {
             advanceUntilIdle()
 
             assertTrue(job.isCompleted)
-            assertEquals(listOf(InAppUpdateResult.Failed), results)
+            assertEquals(listOf(InAppUpdateResult.HostUnavailable), results)
             verify(exactly = 0) {
                 manager.startUpdateFlowForResult(any(), any<ActivityResultLauncher<IntentSenderRequest>>(), any())
             }

@@ -39,9 +39,9 @@ import kotlinx.coroutines.Job
 /**
  * Runs consent, review, and update requests raised on activity resume. Guards live in this
  * ViewModel so configuration changes do not repeat completed requests. Review and consent run
- * once per ViewModel session; consent with an unavailable host and an interrupted immediate update
- * remain eligible for a later resume. The repositories are main-safe, and the update flow talks
- * to Play on the main thread.
+ * once per ViewModel session; consent with an unavailable host, an interrupted immediate update,
+ * and an update request whose host became temporarily unavailable remain eligible for a later
+ * resume. The repositories are main-safe, and the update flow talks to Play on the main thread.
  */
 class MainViewModel(
     private val consentRepository: ConsentRepository,
@@ -169,7 +169,8 @@ class MainViewModel(
 
     /**
      * Checks for an update on each resume until Play gives a settled answer. A started immediate
-     * update stays unsettled, so the next resume can resume it as Play expects.
+     * update or a temporarily unavailable host stays unsettled, so the next normal activity resume
+     * can check or resume it as Play expects.
      */
     private fun requestInAppUpdate(host: InAppUpdateHost) {
         if (isUpdateSettledForSession) {
@@ -185,7 +186,16 @@ class MainViewModel(
                 action = MainOperationNames.REQUEST_UPDATE,
                 onError = { isUpdateSettledForSession = true },
             ) { result ->
-                isUpdateSettledForSession = result !is InAppUpdateResult.Started
+                isUpdateSettledForSession = when (result) {
+                    InAppUpdateResult.Started,
+                    InAppUpdateResult.HostUnavailable,
+                    -> false
+
+                    InAppUpdateResult.Failed,
+                    InAppUpdateResult.NotAvailable,
+                    InAppUpdateResult.NotAllowed,
+                    -> true
+                }
             }
         }
     }
