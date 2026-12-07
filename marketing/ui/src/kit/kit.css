@@ -864,7 +864,7 @@ mnw-android-screen,
   border-radius: 8px;
 }
 
-/* Bento Grouped Corners (NumbersScreen.kt: 28dp outer, 8dp inner seams, 4dp gap) */
+/* Bento Grouped Corners (MeasureScreen.kt: 28dp outer, 8dp inner seams, 4dp gap) */
 .bento-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -974,7 +974,7 @@ mnw-android-screen,
   flex-shrink: 0;
 }
 
-/* Quick Tools (ToolkitTilesScreen.kt, TileCatalogSections.kt, TileInfoCards.kt)
+/* Quick Tools (QuickToolsScreen.kt, TileCatalogSections.kt, TileInfoCards.kt)
    Grouped category surfaces (surfaceContainerLow, 28dp outer / 4dp inner seam, 2dp gap, NO border) */
 .qt-categories-group {
   display: flex;

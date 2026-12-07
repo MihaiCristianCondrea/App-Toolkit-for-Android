@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.NUMBERS_SCREEN
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.constants.CounterToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
@@ -37,7 +37,7 @@ class CounterToolViewModel(
 ) : LoggedScreenViewModel<CounterToolUiState, CounterToolEvent>(
     initialState = CounterToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = NUMBERS_SCREEN.name,
+    screenName = MEASURE_SCREEN.name,
     viewModelName = "CounterToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.COUNTER)

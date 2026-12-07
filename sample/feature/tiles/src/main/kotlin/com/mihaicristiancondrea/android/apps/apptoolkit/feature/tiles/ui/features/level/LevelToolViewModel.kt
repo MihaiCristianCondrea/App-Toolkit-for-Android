@@ -41,7 +41,7 @@ class LevelToolViewModel(
 ) : LoggedScreenViewModel<LevelToolUiState, LevelToolEvent>(
     initialState = LevelToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "LevelToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.BUBBLE_LEVEL)

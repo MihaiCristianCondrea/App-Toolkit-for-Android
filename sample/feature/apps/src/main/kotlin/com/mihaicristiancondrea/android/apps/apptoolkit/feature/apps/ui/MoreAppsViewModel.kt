@@ -61,7 +61,7 @@ class MoreAppsViewModel(
 ) : LoggedScreenViewModel<MoreAppsUiState, MoreAppsEvent>(
     initialState = MoreAppsUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "MoreAppsViewModel",
 ) {
     private var installRefreshJob: Job? = null

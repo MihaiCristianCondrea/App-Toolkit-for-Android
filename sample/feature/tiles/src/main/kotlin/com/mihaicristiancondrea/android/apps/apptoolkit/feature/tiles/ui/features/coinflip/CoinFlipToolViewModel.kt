@@ -37,7 +37,7 @@ class CoinFlipToolViewModel(
 ) : LoggedScreenViewModel<CoinFlipToolUiState, CoinFlipToolEvent>(
     initialState = CoinFlipToolUiState(side = CoinSide.entries.firstOrNull { it.name == savedStateHandle.get<String>("side") } ?: CoinSide.Heads),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "CoinFlipToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.COIN_FLIP)

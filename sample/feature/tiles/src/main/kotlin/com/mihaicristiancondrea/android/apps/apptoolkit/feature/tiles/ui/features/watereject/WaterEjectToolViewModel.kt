@@ -37,7 +37,7 @@ class WaterEjectToolViewModel(
 ) : LoggedScreenViewModel<WaterEjectToolUiState, WaterEjectToolEvent>(
     initialState = WaterEjectToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "WaterEjectToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.WATER_EJECT)

@@ -8,7 +8,7 @@ the shell saves its back stacks under. It is the sample's counterpart of
 
 ## Owns
 
-- `ToolkitTilesScreen`, `NumbersScreen` and `PlayScreen`, the three tabs, each with the `ROUTE_ID`
+- `QuickToolsScreen`, `MeasureScreen` and `PlayScreen`, the three tabs, each with the `ROUTE_ID`
   the startup-page setting stores.
 - `ComponentsScreen`, the debug components page, with its `ROUTE_ID`, and `ArticleDemoScreen`, the
   article app bar demo it opens.

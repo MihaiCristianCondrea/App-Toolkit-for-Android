@@ -40,7 +40,7 @@ class FlashDimmerToolViewModel(
 ) : LoggedScreenViewModel<FlashDimmerToolUiState, FlashDimmerToolEvent>(
     initialState = FlashDimmerToolUiState(torch = torchRepository.state.value),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "FlashDimmerToolViewModel",
 ) {
     private var controlJob: kotlinx.coroutines.Job? = null

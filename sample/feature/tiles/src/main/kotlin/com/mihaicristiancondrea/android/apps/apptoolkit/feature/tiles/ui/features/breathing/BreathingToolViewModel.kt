@@ -40,7 +40,7 @@ class BreathingToolViewModel(
 ) : LoggedScreenViewModel<BreathingToolUiState, BreathingToolEvent>(
     initialState = BreathingToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "BreathingToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.BREATHING)

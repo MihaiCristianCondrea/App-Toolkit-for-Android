@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.ARTICLE_DEMO_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.COMPONENTS_SCREEN
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.NUMBERS_SCREEN
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import org.junit.jupiter.api.Test
@@ -32,8 +32,8 @@ class ScreenTrackingTest {
 
     private val screens = listOf(
         MAIN_SCREEN,
-        AppScreenTracking.Screens.TOOLKIT_TILES,
-        NUMBERS_SCREEN,
+        AppScreenTracking.Screens.QUICK_TOOLS,
+        MEASURE_SCREEN,
         PLAY_SCREEN,
         COMPONENTS_SCREEN,
         ARTICLE_DEMO_SCREEN,

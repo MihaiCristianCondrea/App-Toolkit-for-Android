@@ -113,7 +113,7 @@ class ToolAnalyticsTest {
 
         assertEquals(listOf("flipCoin", "flipCoin"), startedActions(viewModelName = "CoinFlipToolViewModel"))
         val start: AnalyticsEvent = telemetryRepository.loggedEvents.first { it.name == "vm_op_start" }
-        assertEquals(AnalyticsValue.Str(AppScreenTracking.Screens.TOOLKIT_TILES.name), start.params["screen"])
+        assertEquals(AnalyticsValue.Str(AppScreenTracking.Screens.QUICK_TOOLS.name), start.params["screen"])
     }
 
     @Test

@@ -21,7 +21,7 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** The Play destination. */
+/** The Play tab. */
 @Serializable
 @SerialName("com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.PlayScreen")
 data object PlayScreen : NavKey {

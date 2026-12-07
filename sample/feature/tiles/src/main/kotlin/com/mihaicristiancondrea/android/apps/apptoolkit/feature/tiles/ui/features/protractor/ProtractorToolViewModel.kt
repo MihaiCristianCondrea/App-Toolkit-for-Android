@@ -33,7 +33,7 @@ class ProtractorToolViewModel(
 ) : LoggedScreenViewModel<ProtractorToolUiState, ProtractorToolEvent>(
     initialState = ProtractorToolUiState(angle = savedStateHandle["angle"] ?: 45f),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ProtractorToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.PROTRACTOR)

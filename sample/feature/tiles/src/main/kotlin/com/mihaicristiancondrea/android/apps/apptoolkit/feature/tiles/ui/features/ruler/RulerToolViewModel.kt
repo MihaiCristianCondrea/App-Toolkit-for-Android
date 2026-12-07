@@ -47,7 +47,7 @@ class RulerToolViewModel(
         end = savedStateHandle[END] ?: 0.5f,
     ),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "RulerToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.RULER)

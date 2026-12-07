@@ -41,7 +41,7 @@ class CompassToolViewModel(
 ) : LoggedScreenViewModel<CompassToolUiState, CompassToolEvent>(
     initialState = CompassToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "CompassToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.COMPASS)

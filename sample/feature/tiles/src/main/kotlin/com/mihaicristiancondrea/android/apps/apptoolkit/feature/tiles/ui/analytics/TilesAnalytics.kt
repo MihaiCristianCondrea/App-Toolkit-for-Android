@@ -19,8 +19,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
-/** The Numbers tab and the tools it opens. */
-val NUMBERS_SCREEN: TrackedScreen = TrackedScreen(name = "Numbers", className = "NumbersScreen")
+/**
+ * The Measure tab and the tools it opens. It still reports under the tab's earlier name, Numbers, so its
+ * history in analytics stays one series.
+ */
+val MEASURE_SCREEN: TrackedScreen = TrackedScreen(name = "Numbers", className = "NumbersScreen")
 
 /** The Play tab and the tools it opens. */
 val PLAY_SCREEN: TrackedScreen = TrackedScreen(name = "Play", className = "PlayScreen")

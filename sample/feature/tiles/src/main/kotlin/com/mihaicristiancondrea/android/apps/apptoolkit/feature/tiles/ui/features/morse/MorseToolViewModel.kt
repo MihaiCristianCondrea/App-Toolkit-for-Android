@@ -43,7 +43,7 @@ class MorseToolViewModel(
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
     initialState = MorseToolUiState(playback = repository.state.value, input = savedStateHandle["input"] ?: "", previewCode = repository.previewCode(savedStateHandle["input"] ?: "")),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "MorseToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.MORSE)

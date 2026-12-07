@@ -7,7 +7,7 @@ import { billSummary, conversionSummary } from "../kit/measure.js";
 import { APP } from "../config/identity.js";
 
 /**
- * The Measure tab (route id `numbers`, NumbersScreen.kt): length and angle, conversion and splitting, counting and
+ * The Measure tab (route id `numbers`, MeasureScreen.kt): length and angle, conversion and splitting, counting and
  * timing. Visuals follow ToolkitTileVisuals.kt.
  */
 const TOOLS = {

@@ -21,10 +21,13 @@ import androidx.navigation3.runtime.NavKey
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
-/** The Numbers tab. */
+/**
+ * The Measure tab. The serial name and [ROUTE_ID] keep the tab's earlier name, `NumbersScreen`, so
+ * saved back stacks and startup-page choices still restore.
+ */
 @Serializable
 @SerialName("com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation.NumbersScreen")
-data object NumbersScreen : NavKey {
+data object MeasureScreen : NavKey {
     /** Persisted identifier for this destination, shared by DI qualifiers and the startup-page setting. */
     const val ROUTE_ID: String = "toolkit_numbers"
 }

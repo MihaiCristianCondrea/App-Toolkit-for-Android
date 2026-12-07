@@ -28,9 +28,9 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
@@ -86,7 +86,7 @@ fun appGraph(
     defaults = AppDefaults.navigation,
 ) {
     tab(
-        key = ToolkitTilesScreen,
+        key = QuickToolsScreen,
         label = TilesR.string.tiles_title,
         icon = IconSource.AnimatedVector(
             resId = DesignSystemR.drawable.anim_grid_select,
@@ -100,7 +100,7 @@ fun appGraph(
         QuickToolsScreen(footer = { MoreAppsSection() })
     }
     tab(
-        key = NumbersScreen,
+        key = MeasureScreen,
         label = TilesR.string.measure_title,
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
         icon = IconSource.Vector(Icons.Outlined.Straighten),
@@ -156,13 +156,13 @@ fun appGraph(
 
 /**
  * The tab a launch opens on, from the startup page chosen in the display settings, which stores
- * the tab's [NumbersScreen.ROUTE_ID], [PlayScreen.ROUTE_ID] or [ToolkitTilesScreen.ROUTE_ID]. An
+ * the tab's [MeasureScreen.ROUTE_ID], [PlayScreen.ROUTE_ID] or [QuickToolsScreen.ROUTE_ID]. An
  * install that stored the removed Apps page, [AppNavigationConstants.LEGACY_APPS_ROUTE_ID], opens
  * Quick Tools, where its apps now are.
  */
 fun startKeyFor(route: String): NavKey = when (route) {
     PlayScreen.ROUTE_ID -> PlayScreen
-    NumbersScreen.ROUTE_ID -> NumbersScreen
-    AppNavigationConstants.LEGACY_APPS_ROUTE_ID -> ToolkitTilesScreen
-    else -> ToolkitTilesScreen
+    MeasureScreen.ROUTE_ID -> MeasureScreen
+    AppNavigationConstants.LEGACY_APPS_ROUTE_ID -> QuickToolsScreen
+    else -> QuickToolsScreen
 }

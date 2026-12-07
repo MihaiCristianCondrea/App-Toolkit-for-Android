@@ -57,7 +57,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /**
  * Stateful Quick Tools workspace screen. Coordinates [ToolkitTilesViewModel], live sensor and
  * flashlight overview ViewModels, Quick Settings tile addition requests, screen tracking under
- * [AppScreenTracking.Screens.TOOLKIT_TILES], and tab search queries.
+ * [AppScreenTracking.Screens.QUICK_TOOLS], and tab search queries.
  *
  * @param footer Optional host content rendered after the final section while no search query is
  * active.
@@ -117,7 +117,7 @@ fun QuickToolsScreen(footer: @Composable () -> Unit = {}) {
         errorDuration = Toast.LENGTH_SHORT,
     )
 
-    ScreenHost(screen = AppScreenTracking.Screens.TOOLKIT_TILES, status = state.categories) {
+    ScreenHost(screen = AppScreenTracking.Screens.QUICK_TOOLS, status = state.categories) {
         CompositionLocalProvider(
             LocalNativeAdViewFactory provides remember { ToolNativeAdViewFactory() },
         ) {

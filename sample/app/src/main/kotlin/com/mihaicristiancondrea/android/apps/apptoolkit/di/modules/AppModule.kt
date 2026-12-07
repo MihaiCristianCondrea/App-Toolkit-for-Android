@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 import android.Manifest
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
@@ -55,8 +55,8 @@ val appModule: Module = module {
     single {
         StartupDestinations(
             destinations = listOf(
-                StartupDestination(route = ToolkitTilesScreen.ROUTE_ID, label = TilesR.string.tiles_title),
-                StartupDestination(route = NumbersScreen.ROUTE_ID, label = TilesR.string.measure_title),
+                StartupDestination(route = QuickToolsScreen.ROUTE_ID, label = TilesR.string.tiles_title),
+                StartupDestination(route = MeasureScreen.ROUTE_ID, label = TilesR.string.measure_title),
                 StartupDestination(route = PlayScreen.ROUTE_ID, label = TilesR.string.play_title),
             ),
         )

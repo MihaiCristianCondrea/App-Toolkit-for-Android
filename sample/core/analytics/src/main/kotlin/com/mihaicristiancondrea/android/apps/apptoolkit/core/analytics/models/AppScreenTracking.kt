@@ -25,7 +25,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.Tr
  */
 object AppScreenTracking {
     object Screens {
-        /** The Tiles tab, shared by the tiles feature and the "More apps" section it hosts. */
-        val TOOLKIT_TILES = TrackedScreen(name = "ToolkitTiles", className = "ToolkitTilesScreen")
+        /**
+         * The Quick Tools tab, shared by the tiles feature and the "More apps" section it hosts. It still
+         * reports under the tab's earlier name, so its history in analytics stays one series.
+         */
+        val QUICK_TOOLS = TrackedScreen(name = "ToolkitTiles", className = "ToolkitTilesScreen")
     }
 }

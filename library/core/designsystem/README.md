@@ -547,13 +547,13 @@ replay mode.
 
 ```kotlin
 tab(
-    key = ToolkitTilesScreen,
+    key = QuickToolsScreen,
     label = R.string.tiles_title,
     icon = IconSource.AnimatedVector(
         resId = DesignSystemR.drawable.anim_grid_select,
         replayMode = IconReplayMode.Reverse,
     ),
-) { ToolkitTilesScreen() }
+) { QuickToolsScreen() }
 ```
 
 Pass a distinct `selectedIcon` when the two states need different artwork. Drawer and overflow

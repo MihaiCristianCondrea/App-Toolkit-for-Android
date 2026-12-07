@@ -41,7 +41,7 @@ class BellToolViewModel(
 ) : LoggedScreenViewModel<BellToolUiState, BellToolEvent>(
     initialState = BellToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "BellToolViewModel",
 ) {
     private val usage = ToolUsageTracker(

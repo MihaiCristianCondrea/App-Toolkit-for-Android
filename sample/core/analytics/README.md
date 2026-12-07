@@ -7,9 +7,9 @@ Firebase transport or Compose tracking APIs.
 
 ## Owns
 
-- `models.AppScreenTracking`, the screens more than one module reports under: the Tiles tab, which
+- `models.AppScreenTracking`, the screens more than one module reports under: the Quick Tools tab, which
   the tiles feature and the apps feature's "More apps" section share. A screen one module owns is a
-  `TrackedScreen` in that module's `ui/analytics`: `MAIN_SCREEN` in `:sample:app`, `NUMBERS_SCREEN`
+  `TrackedScreen` in that module's `ui/analytics`: `MAIN_SCREEN` in `:sample:app`, `MEASURE_SCREEN`
   and `PLAY_SCREEN` in tiles, `COMPONENTS_SCREEN` and `ARTICLE_DEMO_SCREEN` in components.
 - In its test fixtures, `contracts.AppGa4Contract`, the GA4 recommended event names, parameter
   names, required schemas, and forbidden parameter keys, and `contracts.AppGa4ContractValidator`,

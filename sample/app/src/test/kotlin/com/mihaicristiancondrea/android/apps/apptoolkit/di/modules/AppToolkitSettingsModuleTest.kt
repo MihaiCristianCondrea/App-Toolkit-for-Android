@@ -23,9 +23,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.reposit
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutDeviceReportQualifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
 import android.content.Context
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.local.AppSettingsLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
@@ -90,7 +90,7 @@ class AppToolkitSettingsModuleTest {
             )
             assertEquals(LegalLinks(), koin.get<LegalLinks>())
             assertEquals(
-                listOf(ToolkitTilesScreen.ROUTE_ID, NumbersScreen.ROUTE_ID, PlayScreen.ROUTE_ID),
+                listOf(QuickToolsScreen.ROUTE_ID, MeasureScreen.ROUTE_ID, PlayScreen.ROUTE_ID),
                 koin.get<StartupDestinations>().destinations.map { it.route },
             )
         } finally {

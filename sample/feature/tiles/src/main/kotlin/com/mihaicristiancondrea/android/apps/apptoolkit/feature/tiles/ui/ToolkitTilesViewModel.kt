@@ -54,7 +54,7 @@ class ToolkitTilesViewModel(
 ) : LoggedScreenViewModel<ToolkitTilesUiState, ToolkitTilesEvent>(
     initialState = ToolkitTilesUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ToolkitTilesViewModel",
 ) {
     private var loadJob: Job? = null

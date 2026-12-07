@@ -50,7 +50,7 @@ class ReactionTestToolViewModel(
 ) : LoggedScreenViewModel<ReactionTestToolUiState, ReactionTestToolEvent>(
     initialState = ReactionTestToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ReactionTestToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.REACTION_TEST)

@@ -20,9 +20,9 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation
 import android.content.Intent
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.NumbersScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ToolkitTilesScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
@@ -85,28 +85,40 @@ class AppGraphTest {
     }
 
     @Test
-    fun `the tabs are tiles, numbers, then apps, and a launch opens on tiles`() {
+    fun `the tabs are Quick Tools, Measure, then Play, and a launch opens on Quick Tools`() {
         val graph = graph()
 
-        assertEquals(listOf(ToolkitTilesScreen, NumbersScreen, PlayScreen), graph.tabs.map { it.key })
-        assertEquals(ToolkitTilesScreen, graph.start)
+        assertEquals(listOf(QuickToolsScreen, MeasureScreen, PlayScreen), graph.tabs.map { it.key })
+        assertEquals(QuickToolsScreen, graph.start)
+    }
+
+    @Test
+    fun `the tab keys keep the serial names and route ids saved before their rename`() {
+        // Back stacks and the startup-page setting store these values: changing one loses saved state.
+        val prefix = "com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation"
+        assertEquals("$prefix.ToolkitTilesScreen", QuickToolsScreen.serializer().descriptor.serialName)
+        assertEquals("$prefix.NumbersScreen", MeasureScreen.serializer().descriptor.serialName)
+        assertEquals("$prefix.PlayScreen", PlayScreen.serializer().descriptor.serialName)
+        assertEquals("toolkit_tiles", QuickToolsScreen.ROUTE_ID)
+        assertEquals("toolkit_numbers", MeasureScreen.ROUTE_ID)
+        assertEquals("toolkit_play", PlayScreen.ROUTE_ID)
     }
 
     @Test
     fun `the stored start page maps to its tab`() = runTest {
         suspend fun startFor(stored: String): Any {
             val dataStore = mockk<DisplayPreferencesRepository>()
-            every { dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID) } returns flowOf(stored)
-            return startKeyFor(dataStore.startupPage(default = ToolkitTilesScreen.ROUTE_ID).first())
+            every { dataStore.startupPage(default = QuickToolsScreen.ROUTE_ID) } returns flowOf(stored)
+            return startKeyFor(dataStore.startupPage(default = QuickToolsScreen.ROUTE_ID).first())
         }
 
-        assertEquals(ToolkitTilesScreen, startFor(AppNavigationConstants.LEGACY_APPS_ROUTE_ID))
+        assertEquals(QuickToolsScreen, startFor(AppNavigationConstants.LEGACY_APPS_ROUTE_ID))
         assertEquals(PlayScreen, startFor(PlayScreen.ROUTE_ID))
-        assertEquals(NumbersScreen, startFor(NumbersScreen.ROUTE_ID))
-        assertEquals(ToolkitTilesScreen, startFor(ToolkitTilesScreen.ROUTE_ID))
+        assertEquals(MeasureScreen, startFor(MeasureScreen.ROUTE_ID))
+        assertEquals(QuickToolsScreen, startFor(QuickToolsScreen.ROUTE_ID))
         // A blank value, or one a removed page left behind, opens the default tab.
-        assertEquals(ToolkitTilesScreen, startFor(""))
-        assertEquals(ToolkitTilesScreen, startFor("favorite_apps"))
+        assertEquals(QuickToolsScreen, startFor(""))
+        assertEquals(QuickToolsScreen, startFor("favorite_apps"))
     }
 
     @Test

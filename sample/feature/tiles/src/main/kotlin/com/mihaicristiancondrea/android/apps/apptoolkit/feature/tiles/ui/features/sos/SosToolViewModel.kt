@@ -37,7 +37,7 @@ class SosToolViewModel(
 ) : LoggedScreenViewModel<SosToolUiState, SosToolEvent>(
     initialState = SosToolUiState(isActive = repository.isActive),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "SosToolViewModel",
 ) {
     private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.SOS)
