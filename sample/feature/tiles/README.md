@@ -26,7 +26,20 @@ Material Colors uses a connected bento palette: one large primary swatch followe
 | Measure | Length & angle: Surface Ruler, Protractor. Convert & split: Unit Converter, Tip & Bill Splitter. Count & time: Counter, Reaction Test. |
 | Play & Decide | Chance: Decision Wheel, Random Number, Coin Flip, Dice Roll. Toys: Bell. |
 
-The widgets follow the marketing kit's (`marketing/ui`): `ui/features/quicktools/views/LiveWidget.kt` draws the Quick Tools live widget (a small uppercase label, the tool's face in its shape on a tint of its accent, a bold value and a note), and the tool accents in `iconColors()` are the kit's `--tk-*` tokens. `RedesignVisualTest` renders the three tabs, light and dark, to `build/outputs/redesign/` for side-by-side review with the kit.
+The widgets follow the marketing kit's (`marketing/ui`): `ui/features/quicktools/views/LiveWidget.kt` draws the Quick Tools live widget (a small uppercase label, the tool's face in its shape on the card's visual container, a bold value and a note).
+
+### Tool colours
+
+A tool's colour is separate from its icon. `toolAccentOf(toolId)` in `ui/mappers/ToolAccentMappers.kt` gives each tool a `ToolAccent`: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for Breathe, red for SOS and Morse, pink for Tip & Bill Splitter, and gold for the rest. `ToolCardDefaults.colors(accent)` in `ui/styles` turns an accent into `ToolCardColors`, light or dark as the host's surface is:
+
+| Role | Used for |
+| --- | --- |
+| `container`, `onContainer` | the card and its text |
+| `supporting` | labels and secondary lines on the card |
+| `visualContainer` | the inner shape: a live face, an icon badge, the counter |
+| `accent`, `accentContainer` | readings, notes and glyphs; the tool sheet's accent roles |
+
+Every Quick Tools, Measure and Play card, the badges and the tool sheets read these roles, so one tool has one colour wherever it appears. The values are fixed, as the tool theme's accents are, and they match the marketing kit's `--tk-card-*` tokens; `npm run qa` in `marketing/ui` fails when the two differ. Feedback colours stay out of the palette: the reaction test's green signal and error-red false start are in `ui/features/reactiontest/styles`. `RedesignVisualTest` renders the three tabs, light and dark, to `build/outputs/redesign/` for side-by-side review with the kit.
 
 Tool headings and individual overview cards join the shared screen entrance cascade. Sections do not animate as a second enclosing layer. Motion settings and reduced motion remain owned by the library. `ToolDesignTheme` supplies fixed light and dark product accent colours to the workspaces and their tool sheets. The app theme retains ownership of the screen background and neutral surfaces. ToolWorkspace reserves the shell padding outside its clipped scrolling viewport, so cards and their animations cannot draw under the navigation bars. The marketing preview uses the same roles in `src/theme/toolkit.css`.
 
@@ -62,7 +75,7 @@ Surface Ruler and Protractor use full-screen native dialogs. The ruler covers th
 
 ## Ads and Quick Settings
 
-The existing Quick Tools native placement follows Light & signals (or Sensors when torch tools are unavailable) and is suppressed during search. Its `QuickToolsNativeAdCard` is composed in place and draws nothing until an ad is bound, and a screen-owned `NativeAdCache` keeps that ad while a search hides the slot. One request fills it: the hidden preloader that loaded an ad and then requested a second one for the visible card is gone. `QuickToolsNativeAdViewFactory` lays it out as the marketing kit's `.qt-ad`: the disclosure label drawn as a "Sponsored content" section title inside the `NativeAdView`, then a card with the icon in a nine-sided cookie and a full-width tonal action. Measure adds one native placement between Convert & split and Count & time. Play & Decide adds one below the complete Chance group. Both use the existing general native ad unit, with separate screen-owned caches and placement keys. The shared ad state loads before exposing the slot, so loading or unavailable ads leave no gap and rendering reuses the loaded ad. Search suppresses both the request and placement. Tool sheets and full-screen tools add no placements. Native ad rendering and ownership remain in core UI.
+The existing Quick Tools native placement follows Light & signals (or Sensors when torch tools are unavailable) and is suppressed during search. Its `ToolNativeAdCard` is composed in place and draws nothing until an ad is bound, and a screen-owned `NativeAdCache` keeps that ad while a search hides the slot. One request fills it: the hidden preloader that loaded an ad and then requested a second one for the visible card is gone. `ToolNativeAdViewFactory` lays it out as the marketing kit's `.qt-ad`: the disclosure label drawn as a "Sponsored content" section title inside the `NativeAdView`, then a card with the icon in a nine-sided cookie and a full-width filled action. The card takes `ToolCardDefaults.sponsoredColors()`, a muted rosewood that no tool uses and that is not Material's error colour, so an ad never looks like a tool card or like SOS. Quick Tools, Measure and Play place the same card. Measure adds one native placement between Convert & split and Count & time. Play & Decide adds one below the complete Chance group. Both use the existing general native ad unit, with separate screen-owned caches and placement keys. The shared ad state loads before exposing the slot, so loading or unavailable ads leave no gap and rendering reuses the loaded ad. Search suppresses both the request and placement. Tool sheets and full-screen tools add no placements. Native ad rendering and ownership remain in core UI.
 
 Quick Settings service names, request keys and the released application ID remain unchanged. Android 13+ uses the existing system add-tile request. Older releases retain manual setup instructions. The catalogue still hides torch tools on devices without a torch. No new manifest permission is introduced by this redesign.
 

@@ -24,8 +24,12 @@ import android.view.Gravity
 import android.view.ViewGroup
 import android.widget.ImageView
 import android.widget.LinearLayout
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.toArgb
 import androidx.core.content.ContextCompat
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
@@ -44,29 +48,33 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.sponsoredLabelView
 
 /**
- * The Quick Tools ad as the marketing kit draws it (`.qt-ad` in marketing/ui/src/kit/kit.css): a
- * "Sponsored content" title like the sections' own, then a widget card with the advertiser's icon
- * in a shape, its headline, line and name, and one full-width tonal action.
+ * The tool overviews' ad as the marketing kit draws it (`.qt-ad` in marketing/ui/src/kit/kit.css): a
+ * "Sponsored content" title like the sections' own, then a card with the advertiser's icon in a
+ * shape, its headline, line and name, and one full-width filled action.
+ *
+ * The card, its title icon, the advertiser's name and the action take
+ * [ToolCardDefaults.sponsoredColors], light or dark as the host's surface is, so the ad stays apart
+ * from the tool cards around it. The title text keeps the host's `onSurface`, like the sections'.
  *
  * The title is the ad's disclosure label, so it stays inside the `NativeAdView` as AdMob requires;
  * it is only drawn as a section title instead of a chip. Every other presentation keeps the
  * library's layout.
  */
-class QuickToolsNativeAdViewFactory : NativeAdViewFactory {
+class ToolNativeAdViewFactory : NativeAdViewFactory {
     private val defaultFactory = DefaultNativeAdViewFactory()
 
     override fun createViewHolder(context: Context, presentation: NativeAdPresentation): NativeAdViewHolder =
-        if (presentation == NativeAdPresentation.Compact) createQuickToolsAd(context) else defaultFactory.createViewHolder(context, presentation)
+        if (presentation == NativeAdPresentation.Compact) createToolAd(context) else defaultFactory.createViewHolder(context, presentation)
 }
 
-private fun createQuickToolsAd(context: Context): NativeAdViewHolder {
+private fun createToolAd(context: Context): NativeAdViewHolder {
     val root = nativeAdRoot(context)
     val content = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
-    // The section title: a 20dp icon in the primary colour and the label in the title type, as ToolSection draws it.
+    // The section title: a 20dp icon and the label in the title type, as ToolSection draws it.
     val header = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -88,7 +96,7 @@ private fun createQuickToolsAd(context: Context): NativeAdViewHolder {
     header.addView(headerIcon)
     header.addView(label)
 
-    // The widget card: 20dp in, the face and the text side by side, the action across the bottom.
+    // The card: 20dp in, the face and the text side by side, the action across the bottom.
     val card = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         val padding = context.dp(20)
@@ -147,11 +155,16 @@ private fun createQuickToolsAd(context: Context): NativeAdViewHolder {
         advertiser = advertiser,
         callToAction = callToAction,
         decorate = { palette, _ ->
-            // The label reads as the section's title, not as a chip, and the card is the widgets' surface.
+            // The label reads as the section's title, not as a chip; the rest takes the sponsored colours.
+            val colors = ToolCardDefaults.sponsoredColors(dark = Color(palette.surface).luminance() < .5f)
             label.background = null
             label.setTextColor(palette.onSurface)
-            headerIcon.imageTintList = ColorStateList.valueOf(palette.primary)
-            card.background = roundedDrawable(color = palette.surfaceContainerHigh, radiusPx = context.dp(28))
+            headerIcon.imageTintList = ColorStateList.valueOf(colors.accent.toArgb())
+            card.background = roundedDrawable(color = colors.container.toArgb(), radiusPx = context.dp(28))
+            advertiser.setTextColor(colors.supporting.toArgb())
+            // Tint the library's filled pill so its shape and padding stay the library's own.
+            callToAction.backgroundTintList = ColorStateList.valueOf(colors.accent.toArgb())
+            callToAction.setTextColor(colors.container.toArgb())
         },
     )
 }

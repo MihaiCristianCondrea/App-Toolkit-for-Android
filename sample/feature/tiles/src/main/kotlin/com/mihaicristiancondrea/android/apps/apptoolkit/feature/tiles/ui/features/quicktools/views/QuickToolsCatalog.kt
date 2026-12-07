@@ -40,7 +40,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdCard
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.ToolNativeAdCard
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
@@ -114,7 +114,7 @@ internal fun QuickToolsCatalog(
                     }
                 }
                 if (category.id == adAfterCategoryId && showAds && searchQuery.isBlank()) {
-                    QuickToolsNativeAdCard(
+                    ToolNativeAdCard(
                         adUnitId = adUnitId,
                         cache = adCache,
                         cacheKey = QuickToolsCatalogConstants.NATIVE_AD_CACHE_KEY,

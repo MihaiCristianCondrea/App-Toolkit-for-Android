@@ -43,7 +43,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views.QuickToolsCatalog
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.ToolNativeAdViewFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
@@ -119,7 +119,7 @@ fun QuickToolsScreen(footer: @Composable () -> Unit = {}) {
 
     ScreenHost(screen = AppScreenTracking.Screens.TOOLKIT_TILES, status = state.categories) {
         CompositionLocalProvider(
-            LocalNativeAdViewFactory provides remember { QuickToolsNativeAdViewFactory() },
+            LocalNativeAdViewFactory provides remember { ToolNativeAdViewFactory() },
         ) {
             QuickToolsScreenContent(
                 state = state,

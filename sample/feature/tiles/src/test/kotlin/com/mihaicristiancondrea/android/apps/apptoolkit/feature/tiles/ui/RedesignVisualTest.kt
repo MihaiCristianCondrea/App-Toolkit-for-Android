@@ -68,6 +68,9 @@ class RedesignVisualTest {
     private fun capture(name: String) {
         val output = File("build/outputs/redesign/"+name+".png")
         output.parentFile?.mkdirs()
+        // Let the entrance cascade finish so the capture shows the settled screen.
+        compose.mainClock.advanceTimeBy(milliseconds = 3_000L)
+        compose.waitForIdle()
         output.outputStream().use { compose.onRoot().captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it) }
     }
     @Test fun measure() {
@@ -128,17 +131,13 @@ class RedesignVisualTest {
     @Test
     @Config(sdk = [36], qualifiers = "w430dp-h500dp")
     @OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
-    fun quickToolsAd() {
+    fun toolAd() {
         compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) { Surface {
             val palette = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.nativeAdPalette()
-            val style = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle(
-                badgeShape = com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.rememberNativeAdBadgeShape(androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(), 88.dp),
-                badgeColor = MaterialTheme.colorScheme.tertiaryContainer,
-                iconInsetDp = 16,
-            )
+            val style = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.toolNativeAdStyle()
             androidx.compose.foundation.layout.Column(androidx.compose.ui.Modifier.padding(16.dp)) {
                 androidx.compose.ui.viewinterop.AndroidView(factory = { context ->
-                    com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.QuickToolsNativeAdViewFactory()
+                    com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.ToolNativeAdViewFactory()
                         .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation.Compact).apply {
                             label.text = "Sponsored content"; headline.text = "Advertiser app name"
                             body?.text = "One short line from the advertiser about what the app does."

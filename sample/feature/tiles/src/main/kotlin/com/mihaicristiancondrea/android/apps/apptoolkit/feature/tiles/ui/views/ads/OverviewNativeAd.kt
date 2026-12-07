@@ -41,12 +41,12 @@ internal fun rememberOverviewNativeAd(
         cache = cache,
         cacheKey = placementKey,
     )
-    val factory = remember { QuickToolsNativeAdViewFactory() }
+    val factory = remember { ToolNativeAdViewFactory() }
     if (!enabled || !showAds || state.ad == null) return null
 
     val content: @Composable () -> Unit = {
         CompositionLocalProvider(LocalNativeAdViewFactory provides factory) {
-            QuickToolsNativeAdCard(
+            ToolNativeAdCard(
                 adUnitId = adUnitId,
                 cache = cache,
                 cacheKey = placementKey,

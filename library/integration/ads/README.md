@@ -337,11 +337,11 @@ beside the label), pass `decorate` to `NativeAdViewHolder`: it runs after the pa
 on every repaint, so those views follow theme changes too. `useAppFont(weight)` gives any
 `TextView` you add the app's typeface.
 
-The sample's Quick Tools screen is the worked example. `QuickToolsNativeAdViewFactory` in
+The sample's tool overviews are the worked example. `ToolNativeAdViewFactory` in
 `sample/feature/tiles` draws the disclosure label as a "Sponsored content" section title (passed as
 `NativeAdSlot(label = ...)`), keeps it inside the `NativeAdView` as AdMob requires, and puts the
-rest in a widget card painted by `decorate`: the advertiser's icon in a nine-sided cookie, the
-headline and line, and one full-width tonal action.
+rest in a card painted by `decorate` in the sample's own sponsored colours: the advertiser's icon in
+a nine-sided cookie, the headline and line, and one full-width filled action.
 
 This is the level most host apps want. It is the one to reach for when "the built-in ad does not
 look like my app".
@@ -410,7 +410,7 @@ The toolkit owns *primitives*; a feature owns its *placements*. The rule:
 | Loading, lifecycle, view tree, palette, disclosure       | this module, `ui/views/nativeads`       | `NativeAdSlot`, `NativeAdRenderer` |
 | A shape an ad can take                                   | `NativeAdPresentation`                   | `Featured`, `Compact`, `GridRow`  |
 | A card only one screen draws                             | that feature's own `ui/views/ads`        | `FaqNativeAdCard`                 |
-| A card only the sample draws                             | the sample feature's `ui/views/ads`      | `QuickToolsNativeAdCard`          |
+| A card only the sample draws                             | the sample feature's `ui/views/ads`      | `ToolNativeAdCard`                |
 
 A one-screen wrapper in shared UI looks harmless and is not: it makes the toolkit carry a layout
 decision that belongs to a screen, and it teaches hosts to look for their placement in the library
