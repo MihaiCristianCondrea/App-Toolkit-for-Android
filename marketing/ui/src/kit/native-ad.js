@@ -12,6 +12,6 @@ export const nativeAdPreview = () => html`
         <p class="qt-ad__body">One short line from the advertiser about what the app does.</p>
         <div class="qt-ad__meta"><md-icon>star</md-icon>4.6 · Free</div>
       </div>
-      <md-filled-tonal-button class="qt-ad__cta">Install</md-filled-tonal-button>
+      <md-filled-button class="qt-ad__cta">Install</md-filled-button>
     </div>
   </section>`;

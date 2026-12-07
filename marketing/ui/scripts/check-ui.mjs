@@ -780,6 +780,110 @@ try {
     assert.deepEqual(adErrors, []);
     await adPage.close();
   }
+  // Every tool card draws in its own tonal colours (src/kit/tool-cards.css, from ToolCardDefaults.kt), light
+  // and dark, and the ad draws in the sponsored ones; hover keeps the card's tone.
+  {
+    const cardPage = await browser.newPage({viewport: {width: 430, height: 1400}});
+    const cardErrors = [];
+    cardPage.on('pageerror', error => cardErrors.push(error.message));
+    const CARDS = {
+      'quick-tools': [
+        ['[data-accent="teal"]:has(.qt-live__label)', 'teal'],
+        ['.qt-live--signal[data-accent="gold"]', 'gold'],
+        ['.qt-live--signal[data-accent="red"]', 'red'],
+        ['[data-tool="water_eject"]', 'blue'],
+        ['.qt-breathe', 'orange'],
+        ['.qt-colors', 'gold'],
+      ],
+      numbers: [
+        ['[data-tool="ruler"]', 'gold'],
+        ['[data-tool="protractor"]', 'gold'],
+        ['[data-tool="unit_converter"]', 'gold'],
+        ['[data-tool="bill_splitter"]', 'magenta'],
+        ['[data-tool="counter"]', 'gold'],
+        ['[data-tool="reaction_test"]', 'gold'],
+      ],
+      play: [
+        ['.play-wheel-card', 'gold'],
+        ['.qt-chance[data-tool="random_number"]', 'gold'],
+        ['.qt-chance[data-tool="coin_flip"]', 'gold'],
+        ['.qt-chance[data-tool="dice_roll"]', 'gold'],
+        ['.play-bell-card', 'gold'],
+      ],
+    };
+    for (const theme of ['light', 'dark']) {
+      for (const [id, cards] of Object.entries(CARDS)) {
+        const params = new URLSearchParams({id, theme, window: 'phone', frame: 'none', panel: 'none', ads: 'on'});
+        await cardPage.goto(base + '/screen.html?' + params);
+        await cardPage.locator('mnw-android-screen').waitFor();
+        for (const [selector, accent] of cards) {
+          const card = cardPage.locator(selector).first();
+          await card.waitFor();
+          const colours = await card.evaluate((el, accent) => {
+            // Resolve a token to the rgb() string the browser would draw.
+            const probe = document.createElement('i');
+            el.append(probe);
+            const resolve = (token) => {
+              probe.style.color = `var(${token})`;
+              return getComputedStyle(probe).color;
+            };
+            const style = getComputedStyle(el);
+            const result = {
+              background: style.backgroundColor,
+              color: style.color,
+              container: resolve(`--tk-${accent}-card-container`),
+              onContainer: resolve(`--tk-${accent}-card-on-container`),
+              cardContainer: resolve('--tk-card-container'),
+            };
+            probe.remove();
+            return result;
+          }, accent);
+          assert.equal(colours.cardContainer, colours.container, `${id} ${theme} ${selector} resolves ${accent}`);
+          assert.equal(colours.background, colours.container, `${id} ${theme} ${selector} background`);
+          assert.equal(colours.color, colours.onContainer, `${id} ${theme} ${selector} text`);
+        }
+        // Hover lays the card's text colour over the card instead of switching to a neutral surface.
+        const [selector] = cards[0];
+        const card = cardPage.locator(selector).first();
+        const before = await card.evaluate(el => getComputedStyle(el).backgroundColor);
+        await card.hover({position: {x: 8, y: 8}});
+        await cardPage.waitForTimeout(250);
+        const hovered = await card.evaluate(el => getComputedStyle(el).backgroundColor);
+        assert.notEqual(hovered, before, `${id} ${theme} hover`);
+        assert.match(hovered, /^(rgb|color)\(/);
+        await cardPage.mouse.move(0, 0);
+        // The ad is sponsored content, not a tool card.
+        const ad = await cardPage.locator('.qt-ad').evaluate(el => {
+          const probe = document.createElement('i');
+          el.append(probe);
+          probe.style.color = 'var(--tk-sponsored-card-container)';
+          const sponsored = getComputedStyle(probe).color;
+          probe.remove();
+          return {background: getComputedStyle(el).backgroundColor, sponsored};
+        });
+        assert.equal(ad.background, ad.sponsored, `${id} ${theme} ad`);
+        checks++;
+      }
+      // Chance notes are the card's own accent, not the Compass teal.
+      await cardPage.goto(base + '/screen.html?' + new URLSearchParams({id: 'play', theme, window: 'phone', frame: 'none', panel: 'none'}));
+      const note = await cardPage.locator('.qt-chance .qt-live__note').first().evaluate(el => {
+        const probe = document.createElement('i');
+        el.append(probe);
+        probe.style.color = 'var(--tk-gold-content)';
+        const gold = getComputedStyle(probe).color;
+        probe.remove();
+        return {note: getComputedStyle(el).color, gold};
+      });
+      assert.equal(note.note, note.gold, `play ${theme} chance note`);
+      // The Compass sheet takes the teal of the card that opened it.
+      await cardPage.goto(base + '/screen.html?' + new URLSearchParams({id: 'quick-tools', theme, window: 'phone', frame: 'none', panel: 'none'}));
+      await cardPage.getByRole('button', {name: /^Compass,/}).click();
+      assert.equal(await cardPage.locator('mnw-android-screen > [slot="overlay"] .tk-sheet-content').getAttribute('data-accent'), 'teal');
+      checks++;
+    }
+    assert.deepEqual(cardErrors, []);
+    await cardPage.close();
+  }
   console.log(`${checks} marketing UI checks passed`);
 } finally {
   await browser.close();

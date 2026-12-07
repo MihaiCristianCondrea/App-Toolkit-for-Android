@@ -6,6 +6,9 @@
 
 ### Changed
 
+- Tool cards take their tool's tonal colours, as the app's do: Compass and Bubble Level are teal, Water Eject blue, Breathe a warm brown, SOS red, Tip & Bill Splitter pink and every other card gold. Labels, faces, notes, hover, press and focus use the card's own `--tk-card-*` roles. `src/kit/tool-cards.css` is generated from the app's `ToolCardDefaults.kt` by `npm run tool-cards`, and `npm run qa` fails when the two differ.
+- The sponsored-content preview uses its own muted rosewood palette and a filled Install button, apart from the tools and from error red.
+- Chance notes use the card's gold instead of the Compass teal, and the Compass sheet takes the teal of its card.
 - Use Material-Next 0.2.0 from npm: every framed phone, in the gallery, the prototype page, captures and the store listing, is Material-Next's own 3D Pixel 9 Pro XL. The BlenderKit model, its Draco decoder and `src/kit/pixel-3d.js` are gone, and three.js comes with Material-Next.
 - Use Material Next `0.0.7` from npm for launcher Edit-mode and drag animations and compact drawer alignment.
 - Use Material Next 0.0.6 from npm. The gallery and each screen's prototype are one page (`mountMarketingHub`): opening a screen no longer reloads, and All screens or Back return where the gallery was scrolled. The gallery and the reference pages have no drawer, menu button or footer; the reference pages get a back button. The device fills the stage height, and the palette menu no longer makes the settings panel scroll.

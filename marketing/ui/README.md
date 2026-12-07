@@ -97,9 +97,9 @@ on scroll, set the frame's `yaw` and `pitch`; for a scene of your own, use `crea
 
 ## Translated Screens (`src/screens/`)
 
-* `quick-tools.js` - `ToolkitTilesScreen.kt` (live sensor and torch widgets, Water Eject under Hardware & sound, Breathe, and Material Colors as the last section).
+* `quick-tools.js` - `QuickToolsScreen.kt` (live sensor and torch widgets, Water Eject under Hardware & sound, Breathe, and Material Colors as the last section).
 * `play.js` - `PlayScreen.kt` (the Decision Wheel, Random Number, Coin Flip and Dice Roll).
-* `numbers.js` - Measure: icon-led sections, ruler and protractor previews, live conversion and per-person bill readouts, Counter controls and Reaction Test. Grouped cards keep 28dp outer and 8dp inner corners; each opens its existing Compose-style tool surface.
+* `numbers.js` - `MeasureScreen.kt`: icon-led sections, ruler and protractor previews, live conversion and per-person bill readouts, Counter controls and Reaction Test. Grouped cards keep 28dp outer and 8dp inner corners; each opens its existing Compose-style tool surface.
 
 ## Opening the hub
 
@@ -114,9 +114,25 @@ Node.js and npm must be on PATH. The Windows window stays open on failure so the
 npm install
 npm run dev      # sync assets and start Vite dev server
 npm run build    # sync assets and build production bundle to dist/
-npm run qa       # sync assets and run browser checks (CHROMIUM_PATH can select a local Chromium)
+npm run qa       # sync assets, check the tool card colours and run browser checks (CHROMIUM_PATH can select a local Chromium)
 npm run palettes # regenerate src/theme/palettes.css from Kotlin Color.kt files
+npm run tool-cards # regenerate src/kit/tool-cards.css from ToolCardDefaults.kt
 ```
+
+## Tool card colours
+
+Every Quick Tools, Measure and Play & Decide card is drawn in its tool's own tonal colours, as the app's
+`ToolCardDefaults.kt` draws them: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for
+Breathe, red for SOS, pink for Tip & Bill Splitter and gold for the rest. `src/kit/tool-cards.css` is
+generated from that Kotlin file, so the app and the kit share one palette. Edit the Kotlin, then run
+`npm run tool-cards`; `npm run dev` and `npm run build` regenerate it too, and `npm run qa` fails when the
+CSS and the Kotlin differ.
+
+A card reads its roles through `--tk-card-*`: `container`, `on-container`, `supporting`,
+`visual-container` (the inner shape: a live face, a badge, the counter), `accent` and `accent-container`.
+They resolve to gold, or to the accent a card or a parent names with `data-accent`. Hover and press lay the
+card's text colour over the card at 8% and 10%, and focus rings use the card's accent, so a card keeps its
+tone in every state. The tool sheet a card opens takes the same accent, Compass included.
 
 Chance sheets preserve signed 64-bit ranges and presets from `RandomNumberTool.kt`, the six-sided die from `DiceRollTool.kt`, and the original coin vector paths from `CoinFlipTool.kt`. Random Number has an approved web redesign: a result-first tonal panel, experimental Material Web segmented presets and paired filled range fields. Browser motion approximates Compose animation; device screenshot parity has not been verified.
 
@@ -148,7 +164,7 @@ Decision Wheel no longer has preset chips. SOS uses separate SOS and Morse-messa
 
 ## Native ad previews
 
-The prototype's Show ads switch reveals one shared sponsored-content layout on each overview: Quick Tools after Sensors, Measure between Convert & split and Count & time, and Play & Decide below Chance. Search hides these previews. They are static layout samples, not live ad requests, and are absent when Show ads is off.
+The prototype's Show ads switch reveals one shared sponsored-content layout on each overview: Quick Tools after Sensors, Measure between Convert & split and Count & time, and Play & Decide below Chance. Search hides these previews. They are static layout samples, not live ad requests, and are absent when Show ads is off. The card uses the sponsored palette (`--tk-sponsored-*`), a muted rosewood that no tool uses and that is not Material's error colour, so an ad does not look like a tool or like SOS.
 
 ## Bell design preview
 

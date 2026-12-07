@@ -84,7 +84,7 @@ export default {
     const widget = (id, extra, visual, detail, actions = nothing) => {
       if (!matches(id)) return nothing;
       const tool = TOOLS[id];
-      return html`<article class="numbers-card mw-widget ${extra}" data-tool=${id}>
+      return html`<article class="numbers-card mw-widget ${extra}" data-tool=${id} data-accent=${tool.palette}>
         <h3 class="mw-title"><button class="mw-open" type="button" @click=${() => open(id)}>${tool.title}</button></h3>
         ${visual}
         <div class="mw-detail">${detail}</div>
@@ -130,7 +130,7 @@ export default {
         <section class="qt-section">
           ${sectionTitle("timer", "Count & time")}
           <div class="bento-stack">
-            ${matches("counter") ? html`<article class="numbers-card mw-widget mw-widget--counter corner-bento-top" data-tool="counter">
+            ${matches("counter") ? html`<article class="numbers-card mw-widget mw-widget--counter corner-bento-top" data-tool="counter" data-accent=${TOOLS.counter.palette}>
               <header class="mw-counter-header"><h3 class="mw-title"><button class="mw-open" type="button" @click=${() => open("counter")}>Counter</button></h3>
                 <md-text-button class="mw-counter-reset" ?disabled=${count === 0} @click=${() => s.set?.({counterValue: 0})}><md-icon slot="icon">refresh</md-icon>Reset</md-text-button>
               </header>

@@ -783,48 +783,24 @@ md-icon-button.ai-favorite {
 .ai-guide-ad__chip { padding-top: 12px; }
 
 /* ============================================================================
-   APP TOOLKIT SCREENS — NUMBERS, QUICK TOOLS, APPS & TOOL BOTTOM SHEET
-   Exact 1:1 translation of NumbersScreen.kt, ToolkitTilesScreen.kt,
-   TileBadges.kt, TileCatalogSections.kt, TileInfoCards.kt, AppCard.kt,
-   and ToolkitToolBottomSheet.kt.
+   APP TOOLKIT SCREENS — QUICK TOOLS, MEASURE, PLAY & DECIDE, TOOL BOTTOM SHEET
+   Translation of QuickToolsScreen.kt, MeasureScreen.kt, PlayScreen.kt and
+   ToolkitToolBottomSheet.kt in sample/feature/tiles.
    Zero 1px borders on cards or assist chips — pure M3 tonal surface hierarchy.
    ============================================================================ */
 
-/* Expressive Tool Palettes from ToolkitTileVisuals.kt (Light & Dark) */
+/* Amber has no tool card. Every tool accent's colours, --tk-<accent>-container and -content
+   included, are generated into tool-cards.css from ToolCardDefaults.kt. */
 mnw-android-screen,
 .sc-part {
-  --tk-gold-container: #e2c900;
-  --tk-gold-content: #6b5e00;
-  --tk-teal-container: #00a091;
-  --tk-teal-content: #006a60;
-  --tk-blue-container: #2d7df6;
-  --tk-blue-content: #0b4fa8;
-  --tk-orange-container: #ff8b26;
-  --tk-orange-content: #8b4100;
-  --tk-magenta-container: #e2008e;
-  --tk-magenta-content: #91005a;
   --tk-amber-container: #ffb84d;
   --tk-amber-content: #7a4e00;
-  --tk-red-container: #ee0000;
-  --tk-red-content: #b10000;
 }
 
 [data-theme="dark"] mnw-android-screen,
 [data-theme="dark"] .sc-part {
-  --tk-gold-container: #746528;
-  --tk-gold-content: #dccb7a;
-  --tk-teal-container: #225b53;
-  --tk-teal-content: #8fd3c7;
-  --tk-blue-container: #234b82;
-  --tk-blue-content: #a4c7f7;
-  --tk-orange-container: #79471d;
-  --tk-orange-content: #e7bc98;
-  --tk-magenta-container: #753354;
-  --tk-magenta-content: #e4b1ca;
   --tk-amber-container: #7a4e00;
   --tk-amber-content: #ffd599;
-  --tk-red-container: #b10000;
-  --tk-red-content: #ff897d;
 }
 
 .tk-screen-pad {
@@ -901,15 +877,14 @@ mnw-android-screen,
   gap: 4px;
 }
 
-/* NumbersToolCard & NumbersCounterFeatureCard:
-   CardDefaults.cardColors(containerColor = surfaceContainerHigh), ZERO border. */
+/* MeasureWidget: the tool's tonal card (--tk-card-*, tool-cards.css), ZERO border. */
 .numbers-card {
   appearance: none;
   border: 0;
   outline: none;
   position: relative;
-  background: var(--md-sys-color-surface-container-high);
-  color: var(--md-sys-color-on-surface);
+  background: var(--tk-card-container);
+  color: var(--tk-card-on-container);
   padding: 16px;
   display: flex;
   flex-direction: column;
@@ -923,7 +898,7 @@ mnw-android-screen,
     background-color 0.16s cubic-bezier(0.2, 0, 0, 1);
 }
 .numbers-card:hover {
-  background: var(--md-sys-color-surface-container-highest);
+  background: color-mix(in srgb, var(--tk-card-on-container) 8%, var(--tk-card-container));
 }
 .numbers-card:active {
   transform: scale(0.985);
@@ -1288,7 +1263,6 @@ mnw-android-screen,
 .numbers-card { gap: 14px; justify-content: flex-start; min-height: 168px; }
 .numbers-card > .tk-meta-chip-set { margin-top: auto; }
 .numbers-card--feature { min-height: 0; }
-.numbers-card:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 5%, var(--md-sys-color-surface-container-high)); }
 .numbers-counter-pill { background: color-mix(in srgb, var(--tk-gold-container) 45%, transparent); color: var(--md-sys-color-on-surface); font-size: 18px; }
 
 .qt-category-card { box-shadow: none; }
@@ -1440,18 +1414,16 @@ mnw-android-screen,
 /* Quick Tools live widgets: two equal cards per row, 28dp outer corners and 8dp seams, each tool working inside its
    own MaterialShape. Quick Tools cards do not scale when pressed. */
 .qt-live-row { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
-.qt-live { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px 20px; border-radius: 8px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); cursor: pointer; transition: background-color .15s ease; --qt-live-accent: var(--tk-teal-container); --qt-live-content: var(--tk-teal-content); }
+.qt-live { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 12px 20px; border-radius: 8px; background: var(--tk-card-container); color: var(--tk-card-on-container); cursor: pointer; transition: background-color .15s ease; --qt-live-accent: var(--tk-card-accent-container); --qt-live-content: var(--tk-card-accent); }
 .qt-live-row > :first-child { border-radius: 28px 8px 8px 28px; }
 .qt-live-row > :last-child { border-radius: 8px 28px 28px 8px; }
 .qt-live-row > :only-child { border-radius: 28px; }
-.qt-live[data-accent="gold"] { --qt-live-accent: var(--tk-gold-container); --qt-live-content: var(--tk-gold-content); }
-.qt-live[data-accent="blue"] { --qt-live-accent: var(--tk-blue-container); --qt-live-content: var(--tk-blue-content); }
-.qt-live[data-accent="magenta"] { --qt-live-accent: var(--tk-magenta-container); --qt-live-content: var(--tk-magenta-content); }
-.qt-live[data-accent="red"] { --qt-live-accent: var(--tk-red-container); --qt-live-content: var(--tk-red-content); }
-.qt-live:hover { background: var(--md-sys-color-surface-container-highest); }
-.qt-live:focus-visible, .qt-live__control:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
-.qt-live__label { align-self: flex-start; padding-left: 4px; font: 600 12px/16px "Space Grotesk", var(--md-ref-typeface-plain); letter-spacing: .5px; text-transform: uppercase; color: var(--md-sys-color-on-surface-variant); }
-.qt-live__face { position: relative; margin-top: 8px; width: 148px; height: 148px; display: grid; place-items: center; overflow: hidden; background: color-mix(in srgb, var(--qt-live-accent) 22%, var(--md-sys-color-surface-container-lowest)); color: var(--qt-live-content); }
+/* Hover and press lay the card's own text colour over it, as Compose's state layers do, so the tone stays the tool's. */
+.qt-live:hover { background: color-mix(in srgb, var(--tk-card-on-container) 8%, var(--tk-card-container)); }
+.qt-live:active { background: color-mix(in srgb, var(--tk-card-on-container) 10%, var(--tk-card-container)); }
+.qt-live:focus-visible, .qt-live__control:focus-visible { outline: 2px solid var(--tk-card-accent); outline-offset: 2px; }
+.qt-live__label { align-self: flex-start; padding-left: 4px; font: 600 12px/16px "Space Grotesk", var(--md-ref-typeface-plain); letter-spacing: .5px; text-transform: uppercase; color: var(--tk-card-supporting); }
+.qt-live__face { position: relative; margin-top: 8px; width: 148px; height: 148px; display: grid; place-items: center; overflow: hidden; background: var(--tk-card-visual-container); color: var(--qt-live-content); }
 .qt-live__face > * { grid-area: 1 / 1; }
 .qt-live__value { margin-top: 8px; font: 700 28px/34px "Space Grotesk", var(--md-ref-typeface-plain); font-variant-numeric: tabular-nums; }
 .qt-live__note { font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--qt-live-content); }
@@ -1459,27 +1431,26 @@ mnw-android-screen,
 
 /* Light & signals: the same widgets on their tool's own colour, read from the start edge, so they do not look like
    the sensors above them. */
-.qt-live--signal { align-items: stretch; padding: 0; background: color-mix(in srgb, var(--qt-live-accent) 16%, var(--md-sys-color-surface-container-high)); }
-.qt-live--signal:hover { background: color-mix(in srgb, var(--qt-live-accent) 24%, var(--md-sys-color-surface-container-high)); }
+.qt-live--signal { align-items: stretch; padding: 0; }
 .qt-live--signal, .qt-live--signal > .qt-live__control { display: flex; flex-direction: column; gap: 4px; }
 .qt-live--signal:not(:has(> .qt-live__control)), .qt-live--signal > .qt-live__control { padding: 16px 16px 20px; }
-.qt-live--signal .qt-live__face { align-self: center; width: 156px; height: 156px; background: color-mix(in srgb, var(--qt-live-accent) 30%, var(--md-sys-color-surface-container-lowest)); }
+.qt-live--signal .qt-live__face { align-self: center; width: 156px; height: 156px; }
 .qt-live--signal .qt-live__value { margin-top: 12px; font-size: 24px; line-height: 30px; }
-.qt-live--signal .qt-live__label { color: var(--qt-live-content); }
 .qt-live__control { border-radius: inherit; outline: none; cursor: pointer; }
 .qt-live__face--torch { touch-action: none; }
 .qt-live__fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--qt-live-accent); transition: height .18s cubic-bezier(.2, 0, 0, 1); }
-.qt-live__icon { position: relative; --md-icon-size: 48px; color: var(--md-sys-color-on-surface); }
+.qt-live__icon { position: relative; --md-icon-size: 48px; color: var(--tk-card-on-container); }
 .qt-live__sos { font: 800 30px/1 "Space Grotesk", var(--md-ref-typeface-plain); letter-spacing: 1px; }
 .qt-live__face--sending { background: var(--qt-live-accent); color: #fff; animation: qt-sos 1.2s steps(1, end) infinite; }
 @keyframes qt-sos { 50% { background: color-mix(in srgb, var(--qt-live-accent) 35%, var(--md-sys-color-surface-container-lowest)); color: var(--qt-live-content); } }
 
 /* Wellbeing: Breathe is one wide card. */
-.qt-breathe { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 28px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); cursor: pointer; transition: background-color .15s ease; }
-.qt-breathe:hover { background: var(--md-sys-color-surface-container-highest); }
-.qt-breathe:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
+.qt-breathe { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 28px; background: var(--tk-card-container); color: var(--tk-card-on-container); cursor: pointer; transition: background-color .15s ease; }
+.qt-breathe:hover { background: color-mix(in srgb, var(--tk-card-on-container) 8%, var(--tk-card-container)); }
+.qt-breathe:active { background: color-mix(in srgb, var(--tk-card-on-container) 10%, var(--tk-card-container)); }
+.qt-breathe:focus-visible { outline: 2px solid var(--tk-card-accent); outline-offset: 2px; }
 .qt-breathe__title { margin: 0; font: 600 18px/24px var(--md-ref-typeface-plain); }
-.qt-breathe__rhythm { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 13px/18px "Space Grotesk", var(--md-ref-typeface-plain); color: var(--tk-orange-content); }
+.qt-breathe__rhythm { margin: 4px 0 0; display: flex; flex-wrap: wrap; gap: 4px 12px; font: 600 13px/18px "Space Grotesk", var(--md-ref-typeface-plain); color: var(--tk-card-accent); }
 @media (prefers-reduced-motion: reduce) { .qt-live__fill { transition: none; } .qt-live__face--sending { animation: none; } }
 
 /* ResultPill.kt colours (primary container, headlineMedium), joined as a connected pair. */
@@ -1532,18 +1503,20 @@ mnw-android-screen,
 
 /* Native ad (between Sensors and Light & signals): the widgets' card, shape and type under a "Sponsored content"
    title, with one action, so it reads as part of the page but never as a tool. */
-.qt-ad { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "face text" "cta cta"; gap: 16px; padding: 20px; border-radius: 28px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); }
-.qt-ad__face { grid-area: face; width: 88px; height: 88px; display: grid; place-items: center; background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); --md-icon-size: 40px; }
+/* ToolNativeAdCard: sponsored content in its own muted rosewood (--tk-sponsored-*), apart from the tools and from error red. */
+.qt-ad { display: grid; grid-template-columns: auto 1fr; grid-template-areas: "face text" "cta cta"; gap: 16px; padding: 20px; border-radius: 28px; background: var(--tk-sponsored-card-container); color: var(--tk-sponsored-card-on-container); }
+.qt-ad__face { grid-area: face; width: 88px; height: 88px; display: grid; place-items: center; background: var(--tk-sponsored-card-visual-container); color: var(--tk-sponsored-content); --md-icon-size: 40px; }
 .qt-ad__text { grid-area: text; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
 .qt-ad__headline { margin: 0; font: 600 18px/24px var(--md-ref-typeface-plain); }
-.qt-ad__body { margin: 0; font: 400 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
-.qt-ad__meta { display: flex; align-items: center; gap: 4px; margin-top: 2px; font: 500 13px/18px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); --md-icon-size: 16px; }
-.qt-ad__meta md-icon { color: var(--md-sys-color-tertiary); font-variation-settings: "FILL" 1; }
-.qt-ad__cta { grid-area: cta; width: 100%; }
+.qt-ad__body { margin: 0; font: 400 14px/20px var(--md-ref-typeface-plain); color: var(--tk-sponsored-card-supporting); }
+.qt-ad__meta { display: flex; align-items: center; gap: 4px; margin-top: 2px; font: 500 13px/18px var(--md-ref-typeface-plain); color: var(--tk-sponsored-card-supporting); --md-icon-size: 16px; }
+.qt-ad__meta md-icon { color: var(--tk-sponsored-content); font-variation-settings: "FILL" 1; }
+.qt-ad__cta { grid-area: cta; width: 100%; --md-filled-button-container-color: var(--tk-sponsored-content); --md-filled-button-label-text-color: var(--tk-sponsored-card-container); --md-filled-button-hover-label-text-color: var(--tk-sponsored-card-container); --md-filled-button-focus-label-text-color: var(--tk-sponsored-card-container); --md-filled-button-pressed-label-text-color: var(--tk-sponsored-card-container); --md-filled-button-hover-state-layer-color: var(--tk-sponsored-card-container); --md-filled-button-pressed-state-layer-color: var(--tk-sponsored-card-container); }
+[data-native-ad] .qt-section__title md-icon { color: var(--tk-sponsored-content); }
 
 /* Chance: a wide number picker above a connected pair of tactile tools. */
 .qt-live-row--chance { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px; }
-.qt-live-row--chance .qt-chance { min-width:0; background:var(--md-sys-color-secondary-container); color:var(--md-sys-color-on-secondary-container); border-radius:8px; cursor:pointer; }
+.qt-live-row--chance .qt-chance { min-width:0; border-radius:8px; cursor:pointer; }
 .qt-live-row--chance .qt-chance:first-child { grid-column:1/-1; border-radius:28px 28px 8px 8px; display:grid; grid-template-columns:1fr auto; text-align:start; padding:24px; }
 .qt-live-row--chance .qt-chance:first-child .qt-chance__visual { grid-column:2; grid-row:1/4; }
 .qt-live-row--chance .qt-chance:nth-child(2) { border-bottom-left-radius:28px; }
@@ -1590,7 +1563,7 @@ mnw-android-screen,
 .chance-coin__face--back { transform:rotateY(180deg) translateZ(5px); background:var(--md-sys-color-secondary-container); color:var(--md-sys-color-on-secondary-container); }
 .chance-coin-stage--small svg { width:48px; height:48px; }
 .qt-chance__play { border:0; padding:0; background:transparent; color:inherit; cursor:pointer; border-radius:24px; display:grid; place-items:center; width:128px; height:128px; }
-.qt-chance__play:focus-visible { outline:3px solid var(--md-sys-color-primary); outline-offset:2px; }
+.qt-chance__play:focus-visible { outline:3px solid var(--tk-card-accent); outline-offset:2px; }
 .qt-chance[data-tossing] .qt-chance__play { cursor:wait; }
 .chance-body .chance-side { min-height:24px; line-height:24px; }
 .chance-body[data-tossing] .chance-side { visibility:hidden; position:relative; }
@@ -1696,12 +1669,9 @@ mnw-android-screen,
 /* ToolkitToolBottomSheet.kt: the header, the tool and the Quick Settings card 16 dp apart, inside the shell's sheet.
    ToolAccentTheme (ToolDesignTheme.kt) overrides the sheet's M3 accent roles for tools with their own accent. */
 .tk-sheet-content { display: flex; flex-direction: column; gap: 16px; }
-.tk-sheet-content[data-accent="teal"] { --_accent-container: var(--tk-teal-container); --_accent-content: var(--tk-teal-content); }
-.tk-sheet-content[data-accent="blue"] { --_accent-container: var(--tk-blue-container); --_accent-content: var(--tk-blue-content); }
-.tk-sheet-content[data-accent="orange"] { --_accent-container: var(--tk-orange-container); --_accent-content: var(--tk-orange-content); }
-.tk-sheet-content[data-accent="red"] { --_accent-container: var(--tk-red-container); --_accent-content: var(--tk-red-content); }
-.tk-sheet-content[data-accent="magenta"] { --_accent-container: var(--tk-magenta-container); --_accent-content: var(--tk-magenta-content); }
 .tk-sheet-content[data-accent] {
+  --_accent-container: var(--tk-card-accent-container);
+  --_accent-content: var(--tk-card-accent);
   --_on-accent: #ffffff;
   --_container: color-mix(in srgb, var(--_accent-container) 22%, var(--md-sys-color-surface-container-highest));
   --_quiet-container: color-mix(in srgb, var(--_accent-container) 14%, var(--md-sys-color-surface-container-highest));
@@ -1749,18 +1719,14 @@ mnw-android-screen,
 .mw-open { appearance: none; border: 0; background: none; padding: 0; color: inherit; font: inherit; text-align: inherit; cursor: pointer; }
 .mw-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
 .mw-open:focus-visible { outline: none; }
-.mw-widget:has(.mw-open:focus-visible) { outline: 3px solid var(--md-sys-color-primary); outline-offset: 2px; }
-.mw-visual { height: 104px; display: grid; place-items: center; color: var(--md-sys-color-primary); }
+.mw-widget:has(.mw-open:focus-visible) { outline: 3px solid var(--tk-card-accent); outline-offset: 2px; }
+.mw-visual { height: 104px; display: grid; place-items: center; color: var(--tk-card-accent); }
 .mw-visual svg { width: 100%; height: 100%; max-width: 200px; overflow: visible; }
 .mw-visual text { font: 500 12px var(--md-ref-typeface-plain); }
-.mw-detail { display: flex; flex-direction: column; gap: 4px; color: var(--md-sys-color-on-surface-variant); font: 400 12px/18px var(--md-ref-typeface-plain); }
+.mw-detail { display: flex; flex-direction: column; gap: 4px; color: var(--tk-card-supporting); font: 400 12px/18px var(--md-ref-typeface-plain); }
 .mw-detail:empty { display: none; }
-.mw-detail strong { font: 500 28px/34px var(--md-ref-typeface-brand); color: var(--md-sys-color-primary); }
-.mw-widget--convert { background: var(--md-sys-color-secondary-container); color: var(--md-sys-color-on-secondary-container); }
-.mw-widget--bill { background: var(--md-sys-color-tertiary-container); color: var(--md-sys-color-on-tertiary-container); }
+.mw-detail strong { font: 500 28px/34px var(--md-ref-typeface-brand); color: var(--tk-card-accent); }
 .mw-widget--convert .mw-detail, .mw-widget--bill .mw-detail { color: inherit; }
-.mw-widget--convert:hover { background: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 5%, var(--md-sys-color-secondary-container)); }
-.mw-widget--bill:hover { background: color-mix(in srgb, var(--md-sys-color-on-tertiary-container) 5%, var(--md-sys-color-tertiary-container)); }
 .mw-conversion { display: flex; flex-direction: column; gap: 6px; margin: auto 0; font: 500 16px/24px var(--md-ref-typeface-plain); }
 .mw-conversion span { overflow-wrap: anywhere; }
 .mw-conversion b { font: 500 26px/32px var(--md-ref-typeface-brand); }
@@ -1776,7 +1742,7 @@ mnw-android-screen,
 .mw-counter-panel > md-outlined-icon-button, .mw-counter-panel > md-filled-icon-button { position: relative; z-index: 1; width: 64px; height: 64px; --md-icon-size: 32px; }
 .mw-counter-panel > md-outlined-icon-button { --md-outlined-icon-button-container-size: 64px; --md-outlined-icon-button-icon-size: 32px; }
 .mw-counter-panel > md-filled-icon-button { --md-filled-icon-button-container-size: 64px; --md-filled-icon-button-icon-size: 32px; }
-.mw-count { justify-self: stretch; width: 100%; min-width: 0; margin: 8px 0; padding: 16px 12px; box-sizing: border-box; text-align: center; font-size: min(45px, calc((100cqi - 168px) / var(--count-digits) / .75)); line-height: 48px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mw-count { background: var(--tk-card-visual-container); color: var(--tk-card-on-container); justify-self: stretch; width: 100%; min-width: 0; margin: 8px 0; padding: 16px 12px; box-sizing: border-box; text-align: center; font-size: min(45px, calc((100cqi - 168px) / var(--count-digits) / .75)); line-height: 48px; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .mw-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .mw-actions > * { position: relative; z-index: 1; }
@@ -1787,7 +1753,8 @@ mnw-android-screen,
 .mw-reaction > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .mw-reaction strong { font: 500 24px/32px var(--md-ref-typeface-brand); font-variant-numeric: tabular-nums; }
 .mw-reaction small { font: 500 16px/24px var(--md-ref-typeface-plain); }
-.mw-reaction span { font: 400 12px/18px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
+.mw-reaction span { font: 400 12px/18px var(--md-ref-typeface-plain); color: var(--tk-card-supporting); }
+.mw-actions md-filled-tonal-button { --md-filled-tonal-button-container-color: var(--tk-card-visual-container); --md-filled-tonal-button-label-text-color: var(--tk-card-on-container); --md-filled-tonal-button-icon-color: var(--tk-card-on-container); --md-filled-tonal-button-hover-label-text-color: var(--tk-card-on-container); --md-filled-tonal-button-focus-label-text-color: var(--tk-card-on-container); --md-filled-tonal-button-pressed-label-text-color: var(--tk-card-on-container); --md-filled-tonal-button-hover-state-layer-color: var(--tk-card-on-container); --md-filled-tonal-button-pressed-state-layer-color: var(--tk-card-on-container); }
 @media (prefers-reduced-motion: reduce) { .mw-widget { transition: none; } }
 
 .bill-input-row { display: flex; align-items: center; gap: 8px; }
@@ -1869,9 +1836,10 @@ mnw-android-screen,
 .wheel-pointer { position:absolute; top:0; left:calc(50% - 10px); border-inline:10px solid transparent; border-top:20px solid var(--md-sys-color-primary); z-index:1; }
 .wheel-result { font:500 24px/32px var(--md-ref-typeface-brand); text-align:center; min-height:32px; overflow-wrap:anywhere; }
 .play-chance-group { container-type:inline-size; display:flex; flex-direction:column; gap:4px; }
-.play-wheel-card { display:grid; grid-template-columns:minmax(0,1fr) 136px; align-items:center; gap:16px; padding:24px; border:0; border-radius:28px 28px 8px 8px; background:var(--md-sys-color-secondary-container); color:var(--md-sys-color-on-secondary-container); cursor:pointer; text-align:start; font:inherit; }
-.play-wheel-card:focus-visible { outline:3px solid var(--md-sys-color-primary); outline-offset:2px; }
-.play-wheel-card:hover { background:color-mix(in srgb,var(--md-sys-color-on-secondary-container) 5%,var(--md-sys-color-secondary-container)); }
+.play-wheel-card { display:grid; grid-template-columns:minmax(0,1fr) 136px; align-items:center; gap:16px; padding:24px; border:0; border-radius:28px 28px 8px 8px; background:var(--tk-card-container); color:var(--tk-card-on-container); cursor:pointer; text-align:start; font:inherit; }
+.play-wheel-card:focus-visible { outline:3px solid var(--tk-card-accent); outline-offset:2px; }
+.play-wheel-card:hover { background:color-mix(in srgb,var(--tk-card-on-container) 8%,var(--tk-card-container)); }
+.play-wheel-card:active { background:color-mix(in srgb,var(--tk-card-on-container) 10%,var(--tk-card-container)); }
 .play-wheel-card .decision-wheel { width:136px; padding:6px; box-sizing:border-box; border-radius:50%; background:var(--md-sys-color-surface); }
 .play-wheel-card .wheel-plate text { display:none; }
 .play-wheel-card .wheel-plate path:nth-of-type(3n+1) { fill:var(--md-sys-color-primary); }
@@ -1879,7 +1847,7 @@ mnw-android-screen,
 .play-wheel-card .wheel-plate path:nth-of-type(3n) { fill:color-mix(in srgb,var(--md-sys-color-primary) 24%,var(--md-sys-color-surface)); }
 .play-wheel-card .wheel-pointer { top:-2px; left:calc(50% - 8px); border-inline-width:8px; border-top-width:16px; }
 .play-wheel-copy { display:flex; min-width:0; flex-direction:column; gap:10px; }
-.play-wheel-copy > .qt-live__label { font:600 12px/16px var(--md-ref-typeface-plain); letter-spacing:.8px; text-transform:uppercase; }
+.play-wheel-copy > .qt-live__label { color:var(--tk-card-supporting); font:600 12px/16px var(--md-ref-typeface-plain); letter-spacing:.8px; text-transform:uppercase; }
 .play-wheel-copy strong { font:500 26px/32px var(--md-ref-typeface-brand); overflow-wrap:anywhere; }
 .play-wheel-options { font:400 12px/18px var(--md-ref-typeface-plain); }
 .play-chance-group:has(.play-wheel-card) .qt-live-row--chance .qt-chance:first-child { border-top-left-radius:8px; border-top-right-radius:8px; }
@@ -1920,14 +1888,16 @@ mnw-android-screen,
 @media(prefers-reduced-motion:reduce) { .sos-signal[data-active="true"] .sos-signal-mark { animation:none; } }
 
 /* Material Colors: the last Quick Tools section, and its full-height sheet (MaterialColorsToolDialog.kt). */
-.qt-colors { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px; border-radius: 28px; background: var(--md-sys-color-surface-container-high); color: var(--md-sys-color-on-surface); cursor: pointer; transition: background-color .15s ease; }
-.qt-colors:hover { background: var(--md-sys-color-surface-container-highest); }
-.qt-colors:focus-visible { outline: 2px solid var(--md-sys-color-primary); outline-offset: 2px; }
-.qt-colors__strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 56px; }
+.qt-colors { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px; border-radius: 28px; background: var(--tk-card-container); color: var(--tk-card-on-container); cursor: pointer; transition: background-color .15s ease; }
+.qt-colors:hover { background: color-mix(in srgb, var(--tk-card-on-container) 8%, var(--tk-card-container)); }
+.qt-colors:active { background: color-mix(in srgb, var(--tk-card-on-container) 10%, var(--tk-card-container)); }
+.qt-colors:focus-visible { outline: 2px solid var(--tk-card-accent); outline-offset: 2px; }
+/* The strip sits on the card's visual container, so the secondary-container swatch (the gold card itself) stays visible. */
+.qt-colors__strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; height: 64px; box-sizing: border-box; padding: 4px; border-radius: 32px; background: var(--tk-card-visual-container); }
 .qt-colors__strip i { border-radius: 8px; }
 .qt-colors__strip i:first-child { border-radius: 28px 8px 8px 28px; }
 .qt-colors__strip i:last-child { border-radius: 8px 28px 28px 8px; }
-.qt-colors__note { padding-left: 4px; font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
+.qt-colors__note { padding-left: 4px; font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--tk-card-supporting); }
 .mc-sheet { display: flex; flex-direction: column; height: 100%; min-height: 0; background: var(--md-sys-color-surface-container-low); container-type: inline-size; }
 .mc-sheet__head { display: flex; align-items: center; gap: 16px; flex: none; padding: 16px 24px; }
 .mc-sheet__badge { display: flex; flex: none; }

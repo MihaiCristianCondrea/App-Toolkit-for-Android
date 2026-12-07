@@ -13,6 +13,17 @@ import {referenceShell} from "./reference-shell.js";
 import { PALETTES, paletteLabel } from "./controls.js";
 import { PRODUCT_CONFIG } from "./config/product.js";
 
+/** The tool card palettes in src/kit/tool-cards.css, with the tools that use each. */
+const TOOL_CARD_PALETTES = [
+  ["gold", "Gold", "Flash Dimmer, Measure, Play & Decide, Material Colors"],
+  ["teal", "Teal", "Compass, Bubble Level"],
+  ["blue", "Blue", "Water Eject"],
+  ["orange", "Warm brown", "Breathe"],
+  ["red", "Red", "SOS, Morse"],
+  ["magenta", "Pink", "Tip & Bill Splitter"],
+  ["sponsored", "Sponsored", "Native ads"],
+];
+
 const view = {
   theme: PRODUCT_CONFIG.theme.defaultTheme ?? "system",
 };
@@ -142,6 +153,41 @@ const draw = () => {
               <span class="g-spec-item__label">Edge-to-Edge Status Bar</span>
               <span class="g-spec-item__val">44 dp top inset with punch-hole camera</span>
             </div>
+          </div>
+        </div>
+
+        <!-- Tool card palettes: src/kit/tool-cards.css, generated from ToolCardDefaults.kt -->
+        <div class="g-surface-stack sc-part" style="margin-top:32px;">
+          <div>
+            <h3 class="t-title-medium" style="font-size:18px;font-weight:700;color:var(--g-text);">
+              Tool Card Palettes
+            </h3>
+            <p class="t-body-small c-variant" style="margin-top:4px;line-height:1.5;">
+              Each tool's tonal card, generated from ToolCardDefaults.kt: the card and its text, supporting text,
+              the inner visual container and the accent. Sponsored content has its own palette. Switch the theme to
+              see the dark values.
+            </p>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:8px;">
+            ${TOOL_CARD_PALETTES.map(
+              ([accent, label, tools]) => html`
+                <div
+                  style="background:var(--tk-${accent}-card-container);color:var(--tk-${accent}-card-on-container);border-radius:20px;padding:14px 16px;display:flex;align-items:center;gap:12px;"
+                >
+                  <div
+                    aria-hidden="true"
+                    style="flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--tk-${accent}-card-visual-container);"
+                  >
+                    <span style="width:16px;height:16px;border-radius:50%;background:var(--tk-${accent}-content);"></span>
+                  </div>
+                  <div style="min-width:0;">
+                    <div style="font-size:14px;font-weight:600;">${label}</div>
+                    <div style="font-size:12px;color:var(--tk-${accent}-card-supporting);">${tools}</div>
+                  </div>
+                </div>
+              `,
+            )}
           </div>
         </div>
 

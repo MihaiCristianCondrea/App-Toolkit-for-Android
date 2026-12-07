@@ -178,7 +178,7 @@ export default {
     const breathe = () => {
       const t = TOOLS.breathing;
       return html`
-        <div class="qt-breathe" role="button" tabindex="0" @click=${() => open("breathing")} @keydown=${activate("breathing")}>
+        <div class="qt-breathe" data-accent=${t.palette} role="button" tabindex="0" @click=${() => open("breathing")} @keydown=${activate("breathing")}>
           ${shapeBadge({ shape: t.shape, icon: t.icon, palette: t.palette, size: 72, iconSize: 32 })}
           <div class="qt-breathe__text">
             <h3 class="qt-breathe__title">${t.title}</h3>
