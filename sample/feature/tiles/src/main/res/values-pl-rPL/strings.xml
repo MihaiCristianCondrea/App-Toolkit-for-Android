@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse i SOS</string>
     <string name="morse_sos_summary">Wyślij wiadomość latarką</string>
     <string name="morse_mode">Wiadomość Morse’a</string>
+    <string name="morse_clear_message">Wyczyść wiadomość</string>
     <string name="bill_rounding">Udziały są zaokrąglane w górę do %1$d miejsc po przecinku.</string>
     <string name="water_failed">Nie udało się odtworzyć tonu. Spróbuj ponownie.</string>
     <string name="signal_guidance">Nie kieruj migającego światła w oczy.</string>

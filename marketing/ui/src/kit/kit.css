@@ -1868,24 +1868,21 @@ mnw-android-screen,
 .wheel-outcome .wheel-result { font:500 28px/36px var(--md-ref-typeface-brand); }
 .wheel-body > md-filled-button { min-height:56px; width:100%; margin-top:4px; --md-filled-button-container-shape:28px; --md-filled-button-label-text-size:16px; }
 
-.sos-body { display:flex; flex-direction:column; gap:8px; }
-.sos-body md-outlined-segmented-button-set { display:flex; width:100%; }
-.sos-body md-outlined-segmented-button { flex:1; min-width:0; }
-.sos-signal { display:flex; flex-direction:column; align-items:center; gap:6px; padding:16px; border-radius:28px 28px 8px 8px; background:var(--md-sys-color-tertiary-container); color:var(--md-sys-color-on-tertiary-container); }
-.sos-signal-mark { display:grid; place-items:center; width:56px; height:56px; border-radius:20px; background:var(--md-sys-color-surface); color:var(--md-sys-color-tertiary); }
-.sos-signal-mark md-icon { --md-icon-size:32px; }
-.sos-signal-label { font:600 11px/16px var(--md-ref-typeface-plain); letter-spacing:1px; }
-.sos-signal strong { font:500 48px/56px var(--md-ref-typeface-brand); }
-.sos-status { font:500 12px/16px var(--md-ref-typeface-plain); padding:6px 12px; border-radius:16px; background:var(--md-sys-color-surface); color:var(--md-sys-color-on-surface); }
-.sos-signal[data-active="true"] .sos-signal-mark { animation:sos-preview 1.4s ease-in-out infinite; }
+/* Morse & SOS (MorseTool.kt, SignalPanel.kt): one signal card in two segments 4dp apart, with small facing corners,
+   then the message field, whose supporting line holds the guidance or the error so the button below never moves. */
+.sos-body { display:flex; flex-direction:column; gap:12px; }
+.sos-card { display:flex; flex-direction:column; gap:4px; }
+.sos-signal { display:flex; flex-direction:column; align-items:center; gap:4px; padding:12px 16px; border-radius:28px 28px 8px 8px; background:var(--md-sys-color-tertiary-container); color:var(--md-sys-color-on-tertiary-container); text-align:center; }
+.sos-signal md-icon { --md-icon-size:32px; }
+.sos-signal strong { font:400 32px/40px var(--md-ref-typeface-brand); }
+.sos-status { font:500 14px/20px var(--md-ref-typeface-plain); letter-spacing:1.5px; }
+.sos-signal[data-active="true"] md-icon { animation:sos-preview 1.4s ease-in-out infinite; }
 @keyframes sos-preview { 50% { transform:scale(1.08); opacity:.55; } }
 .sos-code-panel { padding:12px 16px; border-radius:8px 8px 28px 28px; background:var(--md-sys-color-surface-container-high); text-align:center; }
-.sos-code-panel > span { font:500 10px/16px var(--md-ref-typeface-plain); letter-spacing:.6px; color:var(--md-sys-color-on-surface-variant); }
-.sos-code-panel .tk-morse { margin:4px 0 0; padding:0; background:transparent; font:500 26px/36px var(--md-ref-typeface-plain); overflow-wrap:anywhere; }
+.sos-code-panel .tk-morse { margin:0; padding:0; min-height:32px; background:transparent; font:400 24px/32px var(--md-ref-typeface-plain); letter-spacing:1.5px; }
+.sos-body md-outlined-text-field { --md-outlined-text-field-container-shape:24px; }
 .sos-primary { width:100%; min-height:56px; }
-.sos-guidance { display:flex; align-items:center; gap:8px; margin:0; font:400 12px/18px var(--md-ref-typeface-plain); color:var(--md-sys-color-on-surface-variant); }
-.sos-guidance md-icon { --md-icon-size:18px; }
-@media(prefers-reduced-motion:reduce) { .sos-signal[data-active="true"] .sos-signal-mark { animation:none; } }
+@media(prefers-reduced-motion:reduce) { .sos-signal[data-active="true"] md-icon { animation:none; } }
 
 /* Material Colors: the last Quick Tools section, and its full-height sheet (MaterialColorsToolDialog.kt). */
 .qt-colors { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 20px; border-radius: 28px; background: var(--tk-card-container); color: var(--tk-card-on-container); cursor: pointer; transition: background-color .15s ease; }

@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morze és SOS</string>
     <string name="morse_sos_summary">Üzenet küldése a zseblámpával</string>
     <string name="morse_mode">Morzeüzenet</string>
+    <string name="morse_clear_message">Üzenet törlése</string>
     <string name="bill_rounding">A részek %1$d tizedesjegyre felfelé kerekítve.</string>
     <string name="water_failed">A hang nem játszható le. Próbáld újra.</string>
     <string name="signal_guidance">Ne irányíts villogó fényt senki szemébe.</string>

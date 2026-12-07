@@ -223,6 +223,7 @@
     <string name="morse_sos_title">মোর্স ও SOS</string>
     <string name="morse_sos_summary">টর্চ দিয়ে বার্তা পাঠান</string>
     <string name="morse_mode">মোর্স বার্তা</string>
+    <string name="morse_clear_message">বার্তা মুছুন</string>
     <string name="bill_rounding">অংশগুলি %1$d দশমিক ঘর পর্যন্ত ঊর্ধ্বমুখী পূর্ণায়িত হয়।</string>
     <string name="water_failed">শব্দ বাজানো যায়নি। আবার চেষ্টা করুন।</string>
     <string name="signal_guidance">ঝলকানো আলো কারও চোখে ফেলবেন না।</string>

@@ -47,6 +47,47 @@ class DefaultMorseRepositoryTest {
     }
 
     @Test
+    fun `every spelling of SOS normalizes to SOS, and nothing else does`() {
+        for (input in listOf("SOS", "sos", "S.O.S.", "s.o.s", "S O S", " s o s ", "S. O. S.", "S\nO\tS")) {
+            assertTrue(MorseRepository.isSos(input), input)
+            assertEquals(MorseRepository.SOS_MESSAGE, MorseRepository.normalize(input), input)
+        }
+        for (input in listOf("Send SOS", "SOS now", "SOSO", "S.O.S.!", "", "...")) {
+            assertFalse(MorseRepository.isSos(input), input)
+        }
+    }
+
+    @Test
+    fun `other messages are upper-cased with whitespace runs read as one word gap`() {
+        assertEquals("SEND SOS", MorseRepository.normalize("  send   sos\n"))
+        assertEquals("HI THERE", MorseRepository.normalize("hi\tthere"))
+        assertEquals("", MorseRepository.normalize("   "))
+    }
+
+    @Test
+    fun `the preview separates characters with a space and words with a slash`() {
+        val repository = DefaultMorseRepository(MorseRecordingTorchRepository(), TestDispatchers(StandardTestDispatcher()))
+
+        assertEquals("... --- ...", repository.previewCode("S.O.S."))
+        assertEquals(".... .. / - .... . .-. .", repository.previewCode(" hi   there "))
+        assertEquals("", repository.previewCode(""))
+    }
+
+    @Test
+    fun `any spelling of SOS plays SOS`() = runTest {
+        val dispatcher = StandardTestDispatcher(testScheduler)
+        val repository = DefaultMorseRepository(MorseRecordingTorchRepository(), TestDispatchers(dispatcher))
+
+        assertTrue(repository.start("s.o.s."))
+        runCurrent()
+
+        assertEquals(MorseRepository.SOS_MESSAGE, repository.state.value.message)
+        assertEquals('S', repository.state.value.currentCharacter)
+        assertFalse(repository.start("S.O.S. now"))
+        repository.stop()
+    }
+
+    @Test
     fun `playback publishes current character and flashes maximum strength`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = MorseRecordingTorchRepository()

@@ -223,6 +223,7 @@
     <string name="morse_sos_title">मॉर्स और SOS</string>
     <string name="morse_sos_summary">टॉर्च से संदेश भेजें</string>
     <string name="morse_mode">मॉर्स संदेश</string>
+    <string name="morse_clear_message">संदेश साफ़ करें</string>
     <string name="bill_rounding">हिस्से %1$d दशमलव स्थानों तक ऊपर की ओर पूर्णांकित होते हैं।</string>
     <string name="water_failed">ध्वनि नहीं चल सकी। फिर कोशिश करें।</string>
     <string name="signal_guidance">चमकती रोशनी किसी की आँखों पर न डालें।</string>

@@ -17,11 +17,12 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts
 
-/** What the Morse tool asks its ViewModel to do. */
+/** What the Morse & SOS tool asks its ViewModel to do. */
 sealed interface MorseToolEvent {
+    /** The user typed in, or cleared, the message field. */
     data class InputChanged(val input: String) : MorseToolEvent
 
-    /** Sends the typed message, or stops the playback when a message is flashing. */
+    /** Flashes the typed message, or stops the playback when a message is flashing. */
     data object Toggle : MorseToolEvent
 
     /** The tool's sheet closed, which stops the playback. */

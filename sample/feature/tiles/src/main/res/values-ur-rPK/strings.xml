@@ -223,6 +223,7 @@
     <string name="morse_sos_title">مورس اور SOS</string>
     <string name="morse_sos_summary">ٹارچ سے پیغام بھیجیں</string>
     <string name="morse_mode">مورس پیغام</string>
+    <string name="morse_clear_message">پیغام صاف کریں</string>
     <string name="bill_rounding">حصے %1$d اعشاری مقامات تک اوپر کی طرف گول کیے جاتے ہیں۔</string>
     <string name="water_failed">آواز نہیں چل سکی۔ دوبارہ کوشش کریں۔</string>
     <string name="signal_guidance">چمکتی روشنی کسی کی آنکھوں میں نہ ڈالیں۔</string>

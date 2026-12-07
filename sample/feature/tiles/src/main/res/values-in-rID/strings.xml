@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse &amp; SOS</string>
     <string name="morse_sos_summary">Kirim pesan dengan senter</string>
     <string name="morse_mode">Pesan Morse</string>
+    <string name="morse_clear_message">Hapus pesan</string>
     <string name="bill_rounding">Bagian dibulatkan ke atas hingga %1$d angka desimal.</string>
     <string name="water_failed">Nada tidak dapat diputar. Coba lagi.</string>
     <string name="signal_guidance">Jangan arahkan cahaya berkedip ke mata siapa pun.</string>

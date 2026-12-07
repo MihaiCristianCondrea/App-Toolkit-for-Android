@@ -50,7 +50,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.RandomNumberToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolSheet
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.SosToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolSheet
@@ -138,8 +137,8 @@ private fun ToolInteractiveContent(
         ToolkitTileIds.COMPASS -> CompassToolSheet()
         ToolkitTileIds.BUBBLE_LEVEL -> LevelToolSheet()
         ToolkitTileIds.REACTION_TEST -> ReactionTestToolSheet(autoStart = startReaction)
-        ToolkitTileIds.SOS -> SosToolSheet()
-        ToolkitTileIds.MORSE -> MorseToolSheet()
+        // SOS and Morse are one tool: its message starts as SOS.
+        ToolkitTileIds.SOS, ToolkitTileIds.MORSE -> MorseToolSheet()
         ToolkitTileIds.BREATHING -> BreathingToolSheet()
         ToolkitTileIds.FLASH_DIMMER -> FlashDimmerToolSheet()
         ToolkitTileIds.PROTRACTOR -> Unit

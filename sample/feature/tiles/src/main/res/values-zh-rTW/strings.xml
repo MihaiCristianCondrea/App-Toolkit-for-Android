@@ -223,6 +223,7 @@
     <string name="morse_sos_title">摩斯與 SOS</string>
     <string name="morse_sos_summary">用手電筒傳送訊息</string>
     <string name="morse_mode">摩斯訊息</string>
+    <string name="morse_clear_message">清除訊息</string>
     <string name="bill_rounding">每人金額無條件進位至小數點後 %1$d 位。</string>
     <string name="water_failed">無法播放聲音。請再試一次。</string>
     <string name="signal_guidance">請勿將閃爍燈光照向任何人的眼睛。</string>

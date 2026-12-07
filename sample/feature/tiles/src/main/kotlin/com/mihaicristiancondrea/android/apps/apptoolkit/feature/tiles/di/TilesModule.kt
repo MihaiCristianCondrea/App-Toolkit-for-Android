@@ -35,7 +35,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultCounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
@@ -48,7 +47,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.AndroidSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SpeakerWaterEjectRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.TorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
@@ -67,7 +65,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.MorseToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.SosToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
@@ -127,11 +124,6 @@ val tilesModule: Module = module {
     viewModel { UnitConverterToolViewModel(convertUnit = get(), telemetryRepository = get(), savedStateHandle = get()) }
     viewModel { RulerToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
     single<CounterRepository> { DefaultCounterRepository(preferencesDataSource = get(), dispatchers = get()) }
-    single<SosRepository> {
-        DefaultSosRepository(
-            morseRepository = get(),
-        )
-    }
     viewModel {
         ToolkitTilesViewModel(
             toolkitTilesRepository = get(),
@@ -145,7 +137,6 @@ val tilesModule: Module = module {
     viewModel { CompassToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { LevelToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { BreathingToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { SosToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { MorseToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
     viewModel {
         FlashDimmerToolViewModel(

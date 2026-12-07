@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Морз и SOS</string>
     <string name="morse_sos_summary">Изпращане на съобщение с фенерчето</string>
     <string name="morse_mode">Морзово съобщение</string>
+    <string name="morse_clear_message">Изчистване на съобщението</string>
     <string name="bill_rounding">Дяловете се закръглят нагоре до %1$d знака след запетаята.</string>
     <string name="water_failed">Тонът не може да се възпроизведе. Опитайте отново.</string>
     <string name="signal_guidance">Не насочвайте мигаща светлина към очите.</string>

@@ -338,14 +338,35 @@ try {
   }
   {
     await page.goto(`${base}/screen.html?id=quick-tools&panel=none&state=${encodeURIComponent(JSON.stringify({activeToolId:'morse_sos'}))}`);
+    // One message field, prefilled with SOS; no SOS/Morse mode switch.
+    assert.equal(await page.locator('.sos-body md-outlined-segmented-button').count(),0,'Morse & SOS has no mode switch');
+    const field=page.locator('md-outlined-text-field[label="Message"]');
+    const title=async()=>(await page.locator('.sos-signal strong').innerText()).trim();
+    const code=async()=>(await page.locator('.sos-code-panel .tk-morse').innerText()).replace(/\u2060/g,'').trim();
+    assert.equal(await field.evaluate(el=>el.value),'SOS');
+    assert.equal(await title(),'SOS');
+    assert.equal(await code(),'\u00B7\u00B7\u00B7 \u2212\u2212\u2212 \u00B7\u00B7\u00B7');
     await page.locator('.sos-primary').click();
     assert.equal(await page.locator('.sos-signal').getAttribute('data-active'),'true');
     await page.locator('.sos-primary').click();
-    await page.locator('md-outlined-segmented-button[label="Morse message"]').click();
-    await page.locator('md-outlined-text-field[label="Message"]').locator('input').fill('HELP1');
-    assert.equal((await page.locator('.sos-code-panel .tk-morse').innerText()).trim(),'.... . .-.. .--. .----');
+    for (const spelling of ['s.o.s.','S O S']) {
+      await field.locator('input').fill(spelling);
+      assert.equal(await title(),'SOS',`${spelling} is SOS`);
+      assert.equal(await field.evaluate(el=>el.value),spelling,'the field keeps what was typed');
+    }
+    await field.locator('input').fill('Send SOS');
+    assert.equal(await title(),'Morse message','a message containing SOS is not SOS');
+    await field.locator('input').fill('Hi!');
+    assert.equal(await field.evaluate(el=>el.error),true);
+    assert.equal(await page.locator('.sos-primary').evaluate(el=>el.disabled),true,'an unsupported message cannot start');
+    await field.locator('[aria-label="Clear message"]').click();
+    assert.equal(await field.evaluate(el=>el.value),'');
+    assert.equal(await page.locator('.sos-primary').evaluate(el=>el.disabled),true,'an empty message cannot start');
+    await field.locator('input').fill('HELP1');
+    assert.equal(await code(),'\u00B7\u00B7\u00B7\u00B7 \u00B7 \u00B7\u2212\u00B7\u00B7 \u00B7\u2212\u2212\u00B7 \u00B7\u2212\u2212\u2212\u2212');
     await page.locator('.sos-primary').click();
-    assert.equal(await page.locator('md-outlined-text-field[label="Message"]').evaluate(el=>el.disabled),true);
+    assert.equal(await field.evaluate(el=>el.disabled),true);
+    assert.equal(await field.locator('[aria-label="Clear message"]').count(),0,'no clear action while flashing');
     await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
     checks++;
   }

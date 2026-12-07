@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse at SOS</string>
     <string name="morse_sos_summary">Magpadala ng mensahe gamit ang flashlight</string>
     <string name="morse_mode">Mensaheng Morse</string>
+    <string name="morse_clear_message">I-clear ang mensahe</string>
     <string name="bill_rounding">Ni-round up ang mga bahagi sa %1$d decimal place.</string>
     <string name="water_failed">Hindi mapatugtog ang tono. Subukan muli.</string>
     <string name="signal_guidance">Huwag itutok ang kumikislap na ilaw sa mga mata.</string>

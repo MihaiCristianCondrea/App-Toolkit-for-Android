@@ -223,6 +223,7 @@
     <string name="morse_sos_title">モールス・SOS</string>
     <string name="morse_sos_summary">ライトでメッセージを送信</string>
     <string name="morse_mode">モールスメッセージ</string>
+    <string name="morse_clear_message">メッセージを消去</string>
     <string name="bill_rounding">1人分の金額は小数点以下%1$d桁で切り上げます。</string>
     <string name="water_failed">音を再生できませんでした。もう一度お試しください。</string>
     <string name="signal_guidance">点滅する光を目に向けないでください。</string>

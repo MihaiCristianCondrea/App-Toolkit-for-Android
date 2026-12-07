@@ -223,6 +223,7 @@
     <string name="morse_sos_title">มอร์สและ SOS</string>
     <string name="morse_sos_summary">ส่งข้อความด้วยไฟฉาย</string>
     <string name="morse_mode">ข้อความมอร์ส</string>
+    <string name="morse_clear_message">ล้างข้อความ</string>
     <string name="bill_rounding">ปัดส่วนแบ่งขึ้นเป็นทศนิยม %1$d ตำแหน่ง</string>
     <string name="water_failed">เล่นเสียงไม่ได้ โปรดลองอีกครั้ง</string>
     <string name="signal_guidance">อย่าส่องไฟกะพริบเข้าตาของผู้อื่น</string>

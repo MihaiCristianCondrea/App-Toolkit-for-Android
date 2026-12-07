@@ -177,4 +177,41 @@ class RedesignVisualTest {
     @Config(sdk = [36], qualifiers = "w957dp-h430dp")
     fun rulerLandscape() = ruler("ruler-landscape", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(
         settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(countFromEnd = true), marker = .4f))
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun morseSosLight() = morse("morse-sos", dark = false, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState(
+        previewCode = "... --- ...", playback = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState(isAvailable = true)))
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun morseSosDark() = morse("morse-sos-dark", dark = true, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState(
+        previewCode = "... --- ...", playback = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState(isAvailable = true)))
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun morseMessageFlashing() = morse("morse-message-flashing", dark = false, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState(
+        input = "Meet me at the north gate at 7", isSos = false,
+        previewCode = "-- . . - / -- . / .- - / - .... . / -. --- .-. - .... / --. .- - . / .- - / --...",
+        playback = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState(
+            isAvailable = true, isActive = true, message = "MEET ME AT THE NORTH GATE AT 7", currentCharacter = 'G', currentCode = "--.")))
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun morseEmptyDark() = morse("morse-empty-dark", dark = true, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState(
+        input = "", isSos = false, inputError = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError.Empty,
+        playback = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState(isAvailable = true)))
+    /** The Morse & SOS sheet's body in the red tool theme it opens in. */
+    private fun morse(name: String, dark: Boolean, state: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState) {
+        compose.setContent { MaterialTheme(
+            colorScheme = if (dark) darkColorScheme() else androidx.compose.material3.lightColorScheme(),
+            typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography,
+        ) { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme {
+            com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolAccentTheme(com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent.Red) {
+                Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(16.dp)) {
+                        com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.views.MorseTool(state, {}, {})
+                    }
+                }
+            }
+        } } }
+        compose.waitForIdle()
+        capture(name)
+    }
 }

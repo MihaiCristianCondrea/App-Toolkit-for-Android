@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse e SOS</string>
     <string name="morse_sos_summary">Invia un messaggio con la torcia</string>
     <string name="morse_mode">Messaggio Morse</string>
+    <string name="morse_clear_message">Cancella messaggio</string>
     <string name="bill_rounding">Le quote sono arrotondate per eccesso a %1$d decimali.</string>
     <string name="water_failed">Impossibile riprodurre il tono. Riprova.</string>
     <string name="signal_guidance">Non dirigere la luce lampeggiante verso gli occhi.</string>

@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Mors ve SOS</string>
     <string name="morse_sos_summary">El feneriyle mesaj gönder</string>
     <string name="morse_mode">Mors mesajı</string>
+    <string name="morse_clear_message">Mesajı temizle</string>
     <string name="bill_rounding">Paylar %1$d ondalık basamağa yukarı yuvarlanır.</string>
     <string name="water_failed">Ton çalınamadı. Tekrar dene.</string>
     <string name="signal_guidance">Yanıp sönen ışığı kimsenin gözüne tutma.</string>

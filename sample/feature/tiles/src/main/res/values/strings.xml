@@ -236,6 +236,7 @@
     <string name="morse_sos_title">Morse &amp; SOS</string>
     <string name="morse_sos_summary">Send a message with the torch</string>
     <string name="morse_mode">Morse message</string>
+    <string name="morse_clear_message">Clear message</string>
     <string name="bill_rounding">Shares round up to %1$d decimal places.</string>
     <string name="water_failed">Could not play the speaker tone. Try again.</string>
     <string name="signal_guidance">Keep flashing light out of anyone\'s eyes.</string>

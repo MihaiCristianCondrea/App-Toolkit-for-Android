@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse och SOS</string>
     <string name="morse_sos_summary">Skicka ett meddelande med ficklampan</string>
     <string name="morse_mode">Morsemeddelande</string>
+    <string name="morse_clear_message">Rensa meddelandet</string>
     <string name="bill_rounding">Andelarna avrundas uppåt till %1$d decimaler.</string>
     <string name="water_failed">Kunde inte spela tonen. Försök igen.</string>
     <string name="signal_guidance">Rikta inte blinkande ljus mot ögonen.</string>

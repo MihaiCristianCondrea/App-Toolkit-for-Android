@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse și SOS</string>
     <string name="morse_sos_summary">Trimite un mesaj cu lanterna</string>
     <string name="morse_mode">Mesaj Morse</string>
+    <string name="morse_clear_message">Șterge mesajul</string>
     <string name="bill_rounding">Sumele se rotunjesc în sus la %1$d zecimale.</string>
     <string name="water_failed">Tonul nu a putut fi redat. Încearcă din nou.</string>
     <string name="signal_guidance">Nu îndrepta lumina intermitentă spre ochii nimănui.</string>

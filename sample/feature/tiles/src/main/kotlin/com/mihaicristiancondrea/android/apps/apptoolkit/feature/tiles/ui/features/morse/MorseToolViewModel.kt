@@ -18,35 +18,41 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse
 
 import androidx.lifecycle.SavedStateHandle
-
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.constants.MorseToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.constants.MorseToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import java.util.Locale
 
 /**
- * Flashes a typed message in Morse code through the shared playback, which SOS also drives. A
- * message that cannot be sent shows why in the state and is not counted as use. Closing the sheet
- * stops the playback.
+ * The Morse & SOS tool: one message field that starts as SOS and flashes whatever it holds through the
+ * shared Morse playback. Any spelling of SOS plays the SOS signal (see [MorseRepository.isSos]).
+ *
+ * The typed text survives process death, an emptied field included. Starting SOS counts as a use of
+ * the SOS tool and starting any other message as a use of Morse, as when the two had separate modes; a
+ * message that cannot be sent is not a use. Closing the sheet stops the playback.
  */
 class MorseToolViewModel(
     private val repository: MorseRepository,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
-    initialState = MorseToolUiState(playback = repository.state.value, input = savedStateHandle["input"] ?: "", previewCode = repository.previewCode(savedStateHandle["input"] ?: "")),
+    initialState = repository.stateFor(
+        input = savedStateHandle[INPUT_KEY] ?: MorseRepository.SOS_MESSAGE,
+        playback = repository.state.value,
+    ),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "MorseToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.MORSE)
+    private val sosUsage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.SOS)
+    private val morseUsage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.MORSE)
 
     init {
         observePlayback()
@@ -54,13 +60,18 @@ class MorseToolViewModel(
 
     override fun handleEvent(event: MorseToolEvent) {
         when (event) {
-            is MorseToolEvent.InputChanged -> {
-                setState { copy(input = event.input.take(200), previewCode = repository.previewCode(event.input.take(200)), inputError = null) }
-                savedStateHandle["input"] = currentState.input
-            }
+            is MorseToolEvent.InputChanged -> changeInput(event.input)
             MorseToolEvent.Toggle -> toggle()
             MorseToolEvent.Dismiss -> dismiss()
         }
+    }
+
+    private fun changeInput(input: String) {
+        // The field is locked while a message flashes, so the preview always shows what is playing.
+        if (currentState.playback.isActive) return
+        val message: String = input.take(MorseRepository.MAXIMUM_MESSAGE_LENGTH)
+        setState { repository.stateFor(input = message, playback = playback) }
+        savedStateHandle[INPUT_KEY] = message
     }
 
     private fun observePlayback() {
@@ -74,21 +85,20 @@ class MorseToolViewModel(
             stopMessage()
             return
         }
+        if (!currentState.canToggle) return
 
-        val message: String = currentState.input.trim()
-        val error: MorseInputError? = message.inputError()
-        setState { copy(inputError = error) }
-        if (error != null) return
-
+        val input: String = currentState.input
+        val usage: ToolUsageTracker = if (currentState.isSos) sosUsage else morseUsage
         launchReport(action = MorseToolOperationNames.START_MESSAGE) {
             // A message the torch could not send is not a use.
-            if (repository.start(message)) usage.markUsed()
+            if (repository.start(input)) usage.markUsed()
         }
     }
 
     private fun dismiss() {
         stopMessage()
-        usage.endSession()
+        sosUsage.endSession()
+        morseUsage.endSession()
     }
 
     private fun stopMessage() {
@@ -97,10 +107,30 @@ class MorseToolViewModel(
         }
     }
 
-    private fun String.inputError(): MorseInputError? = when {
-        isEmpty() -> MorseInputError.Empty
-        length > MorseRepository.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
-        !MorseRepository.isSupportedMessage(uppercase(Locale.ROOT)) -> MorseInputError.UnsupportedCharacters
+    private companion object {
+        /** The saved-state key of the typed message. */
+        const val INPUT_KEY: String = "input"
+    }
+}
+
+/**
+ * The tool's state for [input]: whether it is SOS, why it cannot be sent, and the code it would
+ * flash. Validation and the preview read the same normalized message that [MorseRepository.start]
+ * plays.
+ */
+private fun MorseRepository.stateFor(input: String, playback: MorsePlaybackState): MorseToolUiState {
+    val message: String = MorseRepository.normalize(input)
+    val error: MorseInputError? = when {
+        message.isEmpty() -> MorseInputError.Empty
+        message.length > MorseRepository.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
+        !MorseRepository.isSupportedMessage(message) -> MorseInputError.UnsupportedCharacters
         else -> null
     }
+    return MorseToolUiState(
+        input = input,
+        isSos = MorseRepository.isSos(input),
+        previewCode = if (error == null) previewCode(message) else "",
+        inputError = error,
+        playback = playback,
+    )
 }

@@ -160,7 +160,7 @@ Decision Wheel accepts 2–12 directly editable choices, one per line. Spinning 
 
 Quick Tools bounds its projected content to an explicit scroll viewport so tool hit regions cannot extend over the shell navigation. Touch regression checks switch tabs at five scroll offsets.
 
-Decision Wheel no longer has preset chips. SOS uses separate SOS and Morse-message modes with a signal preview, code panel and a prominent stop control. This marketing preview does not control the camera torch.
+Decision Wheel no longer has preset chips. Morse & SOS has one message field, prefilled with SOS, above one Start flashing / Stop button. The signal card is titled SOS whenever the whole message spells SOS (`sos`, `S.O.S.`, `S O S`) and Morse message otherwise, and its code segment draws dots and dashes as `·` and `−`, wrapping only between characters. This marketing preview does not control the camera torch.
 
 ## Native ad previews
 

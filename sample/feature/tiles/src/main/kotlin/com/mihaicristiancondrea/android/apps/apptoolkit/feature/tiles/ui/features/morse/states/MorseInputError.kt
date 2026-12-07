@@ -17,8 +17,16 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
+
+/** Why a typed message cannot be flashed. */
 enum class MorseInputError {
+    /** The message is empty or only whitespace. */
     Empty,
+
+    /** The message is longer than [MorseRepository.MAXIMUM_MESSAGE_LENGTH]. */
     TooLong,
+
+    /** The message has characters Morse code here cannot send: only letters, numbers and spaces can be. */
     UnsupportedCharacters,
 }

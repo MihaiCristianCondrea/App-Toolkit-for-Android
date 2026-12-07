@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse y SOS</string>
     <string name="morse_sos_summary">Envía un mensaje con la linterna</string>
     <string name="morse_mode">Mensaje Morse</string>
+    <string name="morse_clear_message">Borrar mensaje</string>
     <string name="bill_rounding">Las partes se redondean hacia arriba a %1$d decimales.</string>
     <string name="water_failed">No se pudo reproducir el tono. Inténtalo de nuevo.</string>
     <string name="signal_guidance">No dirijas la luz intermitente a los ojos.</string>

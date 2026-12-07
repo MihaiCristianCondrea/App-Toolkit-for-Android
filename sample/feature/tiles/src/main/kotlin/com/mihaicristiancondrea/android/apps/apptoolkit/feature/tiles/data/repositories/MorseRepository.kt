@@ -19,13 +19,26 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import kotlinx.coroutines.flow.StateFlow
+import java.util.Locale
 
-/** Plays Morse messages on the torch, one at a time. */
+/**
+ * Plays Morse messages on the torch, one at a time. SOS is one of those messages: any spelling of it
+ * (see [isSos]) plays as [SOS_MESSAGE].
+ */
 interface MorseRepository {
     val state: StateFlow<MorsePlaybackState>
 
+    /**
+     * Plays [message], read through [normalize], on a loop until [stop]. Returns false, and plays
+     * nothing, when the torch is unavailable or the normalized message is not [isSupportedMessage].
+     */
     suspend fun start(message: String): Boolean
 
+    /**
+     * The code [start] would play for [message]: each character's dots (`.`) and dashes (`-`), one
+     * space between characters and [WORD_SEPARATOR] between words. Characters outside
+     * [MORSE_ALPHABET] are left out.
+     */
     fun previewCode(message: String): String
 
     /** Waits for an in-flight torch call to finish before completing shutdown. */
@@ -47,8 +60,32 @@ interface MorseRepository {
             '8' to "---..", '9' to "----.", '0' to "-----",
         )
 
+        /** The message every spelling of SOS plays: the letters S, O and S. */
+        const val SOS_MESSAGE: String = "SOS"
+
+        /** What [previewCode] puts between two words, where the playback pauses for a word gap. */
+        const val WORD_SEPARATOR: String = " / "
+
+        private val WHITESPACE = Regex("\\s+")
+
         /** Whether [message] is not empty and every character is a space or in [MORSE_ALPHABET]. */
         fun isSupportedMessage(message: String): Boolean =
             message.isNotEmpty() && message.all { it == ' ' || it in MORSE_ALPHABET }
+
+        /**
+         * Whether all of [input] spells SOS once its case, whitespace and full stops are ignored, as in
+         * `sos`, `S.O.S.` or `S O S`. A message that only contains SOS, such as `Send SOS`, is not SOS.
+         */
+        fun isSos(input: String): Boolean =
+            input.filterNot { it.isWhitespace() || it == '.' }.equals(SOS_MESSAGE, ignoreCase = true)
+
+        /**
+         * The message [start] plays for [input]: [SOS_MESSAGE] when [isSos], otherwise [input]
+         * upper-cased, with its outer whitespace removed and each inner run of whitespace read as one
+         * word gap. The tool's preview and validation read the input through this too, so they agree
+         * with what the torch flashes.
+         */
+        fun normalize(input: String): String =
+            if (isSos(input)) SOS_MESSAGE else input.trim().uppercase(Locale.ROOT).replace(WHITESPACE, " ")
     }
 }

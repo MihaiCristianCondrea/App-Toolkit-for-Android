@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultSosRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
@@ -29,21 +28,18 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.DiceRollToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.MorseToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.SosToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.sos.contracts.SosToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
-import kotlinx.coroutines.runBlocking
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 import kotlin.test.assertEquals
@@ -135,21 +131,30 @@ class ToolAnalyticsTest {
     }
 
     @Test
-    fun `stopping SOS is not reported as another use`() {
-        val sos = DefaultSosRepository(morseRepository = morseRepository())
-        val viewModel = SosToolViewModel(repository = sos, telemetryRepository = telemetryRepository)
+    fun `starting SOS is a use of SOS, and stopping it is not another use`() {
+        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository)
 
-        viewModel.onEvent(SosToolEvent.Toggle)
-        assertTrue(viewModel.state.value.isActive)
-        viewModel.onEvent(SosToolEvent.Dismiss)
-        assertFalse(viewModel.state.value.isActive)
+        viewModel.onEvent(MorseToolEvent.Toggle)
+        assertTrue(viewModel.state.value.playback.isActive)
+        viewModel.onEvent(MorseToolEvent.Toggle)
 
-        runBlocking { sos.toggle() }
-        assertTrue(viewModel.state.value.isActive)
-        viewModel.onEvent(SosToolEvent.Toggle)
-
-        assertFalse(viewModel.state.value.isActive)
+        assertFalse(viewModel.state.value.playback.isActive)
         assertEquals(listOf(ToolkitTileIds.SOS), toolUses())
+    }
+
+    @Test
+    fun `a message is a use of SOS when it spells SOS, and of Morse otherwise`() {
+        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository)
+
+        viewModel.onEvent(MorseToolEvent.InputChanged(input = "Send SOS"))
+        viewModel.onEvent(MorseToolEvent.Toggle)
+        viewModel.onEvent(MorseToolEvent.Dismiss)
+        viewModel.onEvent(MorseToolEvent.InputChanged(input = "s.o.s."))
+        viewModel.onEvent(MorseToolEvent.Toggle)
+        // The test dispatcher outlives this test: leave no playback looping on it.
+        viewModel.onEvent(MorseToolEvent.Dismiss)
+
+        assertEquals(listOf(ToolkitTileIds.MORSE, ToolkitTileIds.SOS), toolUses())
     }
 
     @Test

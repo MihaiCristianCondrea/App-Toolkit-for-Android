@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse &amp; SOS</string>
     <string name="morse_sos_summary">Eine Nachricht mit der Taschenlampe senden</string>
     <string name="morse_mode">Morsenachricht</string>
+    <string name="morse_clear_message">Nachricht löschen</string>
     <string name="bill_rounding">Anteile werden auf %1$d Dezimalstellen aufgerundet.</string>
     <string name="water_failed">Der Ton konnte nicht abgespielt werden. Versuche es erneut.</string>
     <string name="signal_guidance">Richte blinkendes Licht nicht auf die Augen anderer.</string>

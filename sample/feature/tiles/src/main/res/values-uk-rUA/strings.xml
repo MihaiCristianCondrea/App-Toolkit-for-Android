@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Морзе й SOS</string>
     <string name="morse_sos_summary">Передати повідомлення ліхтариком</string>
     <string name="morse_mode">Повідомлення Морзе</string>
+    <string name="morse_clear_message">Очистити повідомлення</string>
     <string name="bill_rounding">Частки округлюються вгору до %1$d знаків після коми.</string>
     <string name="water_failed">Не вдалося відтворити тон. Спробуйте ще раз.</string>
     <string name="signal_guidance">Не спрямовуйте миготливе світло в очі.</string>

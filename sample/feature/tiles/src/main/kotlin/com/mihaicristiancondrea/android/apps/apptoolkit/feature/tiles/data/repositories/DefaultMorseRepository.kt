@@ -35,7 +35,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.util.Locale
 import kotlin.time.Duration.Companion.milliseconds
 
 /** Owns custom and SOS Morse playback so only one patterned torch job can run at a time. */
@@ -53,7 +52,7 @@ class DefaultMorseRepository(
     private val playbackMutex = Mutex()
 
     override suspend fun start(message: String): Boolean = playbackMutex.withLock {
-        val normalizedMessage = message.trim().uppercase(Locale.ROOT)
+        val normalizedMessage = MorseRepository.normalize(message)
         if (!state.value.isAvailable || !MorseRepository.isSupportedMessage(normalizedMessage)) return@withLock false
 
         stopPlayback()
@@ -78,7 +77,11 @@ class DefaultMorseRepository(
         true
     }
 
-    override fun previewCode(message: String): String = message.uppercase(Locale.ROOT).mapNotNull { MorseRepository.MORSE_ALPHABET[it] }.joinToString(" ")
+    override fun previewCode(message: String): String =
+        MorseRepository.normalize(message).split(' ')
+            .map { word -> word.mapNotNull { MorseRepository.MORSE_ALPHABET[it] }.joinToString(" ") }
+            .filter { code -> code.isNotEmpty() }
+            .joinToString(MorseRepository.WORD_SEPARATOR)
 
     override suspend fun stop() = playbackMutex.withLock { stopPlayback() }
 

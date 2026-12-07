@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse et SOS</string>
     <string name="morse_sos_summary">Envoyer un message avec la lampe</string>
     <string name="morse_mode">Message Morse</string>
+    <string name="morse_clear_message">Effacer le message</string>
     <string name="bill_rounding">Les parts sont arrondies au supérieur à %1$d décimales.</string>
     <string name="water_failed">Impossible de lire le son. Réessayez.</string>
     <string name="signal_guidance">Ne dirigez pas la lumière clignotante vers les yeux.</string>

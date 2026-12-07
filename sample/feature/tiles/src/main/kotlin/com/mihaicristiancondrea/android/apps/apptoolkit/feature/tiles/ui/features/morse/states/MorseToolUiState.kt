@@ -19,18 +19,28 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 
 /**
- * State rendered by the Morse tool.
+ * State rendered by the Morse & SOS tool.
  *
- * @property input The message the user typed.
- * @property inputError Why [input] cannot be sent, set when the user tries to send it.
- * @property playback The shared Morse playback, which SOS also drives.
+ * @property input The message as the user typed it, shown unchanged. A first launch starts with SOS.
+ * @property isSos Whether [input] spells SOS, so the signal card is titled SOS and the torch plays the
+ * SOS signal. See [MorseRepository.isSos].
+ * @property previewCode The code the torch would flash for [input], as [MorseRepository.previewCode]
+ * spells it. Empty while [inputError] is set, since nothing would flash.
+ * @property inputError Why [input] cannot be sent, or null when it can.
+ * @property playback The shared Morse playback.
  */
 @Immutable
 data class MorseToolUiState(
+    val input: String = MorseRepository.SOS_MESSAGE,
+    val isSos: Boolean = true,
     val previewCode: String = "",
-    val input: String = "",
     val inputError: MorseInputError? = null,
     val playback: MorsePlaybackState = MorsePlaybackState(),
-)
+) {
+    /** Whether the primary action is enabled: it stops a running message, or starts a valid one. */
+    val canToggle: Boolean
+        get() = playback.isActive || (playback.isAvailable && inputError == null)
+}

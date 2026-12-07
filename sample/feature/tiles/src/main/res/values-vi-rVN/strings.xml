@@ -223,6 +223,7 @@
     <string name="morse_sos_title">Morse và SOS</string>
     <string name="morse_sos_summary">Gửi tin nhắn bằng đèn pin</string>
     <string name="morse_mode">Tin nhắn Morse</string>
+    <string name="morse_clear_message">Xóa tin nhắn</string>
     <string name="bill_rounding">Phần chia được làm tròn lên đến %1$d chữ số thập phân.</string>
     <string name="water_failed">Không phát được âm. Hãy thử lại.</string>
     <string name="signal_guidance">Không chiếu ánh sáng nhấp nháy vào mắt.</string>

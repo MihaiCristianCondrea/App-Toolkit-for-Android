@@ -223,6 +223,7 @@
     <string name="morse_sos_title">مورس وSOS</string>
     <string name="morse_sos_summary">إرسال رسالة باستخدام المصباح</string>
     <string name="morse_mode">رسالة مورس</string>
+    <string name="morse_clear_message">مسح الرسالة</string>
     <string name="bill_rounding">تُقرّب الحصص لأعلى إلى %1$d منازل عشرية.</string>
     <string name="water_failed">تعذر تشغيل النغمة. حاول مجددًا.</string>
     <string name="signal_guidance">لا توجّه الضوء الوامض إلى عيون الآخرين.</string>
