@@ -31,13 +31,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetLabel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetNote
@@ -46,7 +46,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 
 /**
- * Renders the Play Toys section containing the Bell overview card.
+ * Renders the Play Toys section containing the Bell overview card, a tonal card in the Bell's own
+ * colours like the Chance cards above it.
  */
 @Composable
 internal fun PlayBellCard(
@@ -58,15 +59,15 @@ internal fun PlayBellCard(
         icon = ToolSymbols.Rounded.Toys,
         modifier = Modifier,
     ) {
-        val gold = tile.icon.iconColors()
-        val scheme = MaterialTheme.colorScheme
+        val colors = ToolCardDefaults.colors(accent = tile.accent)
         Surface(
             onClick = onOpen,
             modifier = Modifier
                 .fillMaxWidth()
                 .animateVisibility(),
             shape = MaterialTheme.shapes.extraLarge,
-            color = scheme.surfaceContainerHigh,
+            color = colors.container,
+            contentColor = colors.onContainer,
         ) {
             Column(
                 modifier = Modifier.padding(all = MaterialTheme.spacing.large),
@@ -76,30 +77,25 @@ internal fun PlayBellCard(
                 WidgetLabel(
                     text = stringResource(id = tile.titleResId),
                     modifier = Modifier.align(alignment = Alignment.Start),
+                    color = colors.supporting,
                 )
                 Box(
                     modifier = Modifier
                         .size(size = 88.dp)
                         .clip(shape = tile.icon.backgroundShape())
-                        .background(
-                            color = lerp(
-                                start = scheme.surfaceContainerHighest,
-                                stop = gold.container,
-                                fraction = 0.26f,
-                            ),
-                        ),
+                        .background(color = colors.visualContainer),
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
                         imageVector = ToolSymbols.Notifications,
                         contentDescription = null,
                         modifier = Modifier.size(size = 40.dp),
-                        tint = gold.content,
+                        tint = colors.accent,
                     )
                 }
                 WidgetNote(
                     text = stringResource(id = R.string.bell_card_note),
-                    color = gold.content,
+                    color = colors.accent,
                 )
             }
         }

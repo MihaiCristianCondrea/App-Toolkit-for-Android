@@ -31,10 +31,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.StatusColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetLabel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetNote
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetValue
@@ -45,16 +44,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Sm
 
 /**
  * Quick Tools live overview widget matching `.qt-live` in `marketing/ui/src/kit/kit.css`: an
- * uppercase [label], the tool's [face] clipped to [faceShape] over an sRGB accent-tinted surface,
- * a bold [value], and a supporting [note].
+ * uppercase [label], the tool's [face] clipped to [faceShape] on the visual container, a bold
+ * [value], and a supporting [note] in the accent, all on the tool's tonal card.
  *
- * @param signal Tints the card container with [accent] and left-aligns the value and note, as used
- * by Flashlight and SOS.
+ * @param colors The tool's card colours, from `ToolCardDefaults`.
+ * @param signal Lays the card out for a light or signal tool: a larger face, and the label, value
+ * and note read from the start edge. It does not change the colours.
  */
 @Composable
 internal fun LiveWidget(
     label: String,
-    accent: StatusColors,
+    colors: ToolCardColors,
     faceShape: Shape,
     value: String,
     note: String,
@@ -65,23 +65,14 @@ internal fun LiveWidget(
     faceModifier: Modifier = Modifier,
     face: @Composable BoxScope.() -> Unit,
 ) {
-    val scheme = MaterialTheme.colorScheme
-    val container = if (signal) {
-        accent.container.copy(alpha = 0.16f).compositeOver(background = scheme.surfaceContainerHigh)
-    } else {
-        scheme.surfaceContainerHigh
-    }
-    val faceColor = accent.container
-        .copy(alpha = if (signal) 0.30f else 0.22f)
-        .compositeOver(background = scheme.surfaceContainerLowest)
     val faceSize: Dp = if (signal) 156.dp else 148.dp
 
     Surface(
         onClick = onClick,
         modifier = modifier.animateVisibility(),
         shape = shape,
-        color = container,
-        contentColor = scheme.onSurface,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Column(
             modifier = Modifier.padding(
@@ -93,17 +84,18 @@ internal fun LiveWidget(
             verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraSmall),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            val textAlignment: Modifier = if (signal) Modifier.align(alignment = Alignment.Start) else Modifier
             WidgetLabel(
                 text = label,
                 modifier = Modifier.align(alignment = Alignment.Start),
-                color = if (signal) accent.content else scheme.onSurfaceVariant,
+                color = colors.supporting,
             )
             SmallVerticalSpacer()
             Box(
                 modifier = faceModifier
                     .size(size = faceSize)
                     .clip(shape = faceShape)
-                    .background(color = faceColor),
+                    .background(color = colors.visualContainer),
                 contentAlignment = Alignment.Center,
                 content = face,
             )
@@ -111,12 +103,12 @@ internal fun LiveWidget(
             WidgetValue(
                 text = value,
                 size = if (signal) 24 else 28,
-                modifier = if (signal) Modifier.align(alignment = Alignment.Start) else Modifier,
+                modifier = textAlignment,
             )
             WidgetNote(
                 text = note,
-                color = accent.content,
-                modifier = if (signal) Modifier.align(alignment = Alignment.Start) else Modifier,
+                color = colors.accent,
+                modifier = textAlignment,
             )
         }
     }

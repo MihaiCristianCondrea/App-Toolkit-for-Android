@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -37,7 +38,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.toolCorners
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetLabel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -45,7 +48,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 
 /**
  * Full-width Quick Tools card previewing the active Material color scheme's three accent roles and
- * their containers as a connected swatch strip.
+ * their containers as a connected swatch strip on the card's visual container. The card itself keeps the
+ * tool's own tonal colours, so the strip is the only part that follows the host scheme.
  */
 @Composable
 internal fun MaterialColorsCard(
@@ -53,6 +57,7 @@ internal fun MaterialColorsCard(
     onOpen: () -> Unit,
 ) {
     val scheme = MaterialTheme.colorScheme
+    val colors = ToolCardDefaults.colors(accent = tile.accent)
     val strip: List<Color> = listOf(
         scheme.primary,
         scheme.primaryContainer,
@@ -67,7 +72,8 @@ internal fun MaterialColorsCard(
             .fillMaxWidth()
             .animateVisibility(),
         shape = MaterialTheme.shapes.extraLarge,
-        color = scheme.surfaceContainerHigh,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Column(
             modifier = Modifier.padding(
@@ -78,10 +84,16 @@ internal fun MaterialColorsCard(
             ),
             verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.medium),
         ) {
-            WidgetLabel(text = stringResource(id = tile.titleResId))
+            WidgetLabel(text = stringResource(id = tile.titleResId), color = colors.supporting)
+            // The strip sits on the card's visual container: the tool theme's secondary container is the
+            // gold card itself, so on the bare card that swatch would vanish. The frame's corners stay
+            // concentric with the swatches' 28 dp ends, and the inset matches the gaps between them.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .clip(shape = RoundedCornerShape(size = 28.dp + MaterialTheme.spacing.extraSmall))
+                    .background(color = colors.visualContainer)
+                    .padding(all = MaterialTheme.spacing.extraSmall)
                     .height(height = 56.dp),
                 horizontalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraSmall),
             ) {
@@ -100,7 +112,7 @@ internal fun MaterialColorsCard(
                 modifier = Modifier.padding(start = MaterialTheme.spacing.extraSmall),
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium,
-                color = scheme.onSurfaceVariant,
+                color = colors.supporting,
             )
         }
     }

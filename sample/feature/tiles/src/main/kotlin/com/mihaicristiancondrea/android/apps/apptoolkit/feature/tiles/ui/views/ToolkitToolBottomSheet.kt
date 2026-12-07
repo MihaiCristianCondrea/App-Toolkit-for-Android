@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -97,7 +98,7 @@ fun ToolkitToolBottomSheet(
         onDismissRequest = onClose,
         dragHandle = null,
     ) {
-        ToolAccentTheme(tile.icon) {
+        ToolAccentTheme(accent = tile.accent) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

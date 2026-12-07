@@ -17,10 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -36,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.isDark
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -53,8 +55,7 @@ import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.compassDirection
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.Cookie8Shape
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import kotlin.math.roundToInt
@@ -68,7 +69,7 @@ import kotlin.math.roundToInt
 fun CompassTool(azimuth: Float, compact: Boolean = false) {
     val heading = azimuth.roundToInt().mod(FULL_TURN)
     val direction = compassDirection(azimuth)
-    val accent = ToolkitTileIcon.Compass.iconColors()
+    val colors = ToolCardDefaults.colors(accent = toolAccentOf(toolId = ToolkitTileIds.COMPASS))
 
     Column(
         modifier = Modifier.fillMaxWidth(),
@@ -85,7 +86,7 @@ fun CompassTool(azimuth: Float, compact: Boolean = false) {
             Text(
                 text = direction,
                 style = if (compact) MaterialTheme.typography.bodySmall else MaterialTheme.typography.headlineSmall,
-                color = accent.content,
+                color = colors.accent,
             )
             if (!compact) Text(
                 text = stringResource(R.string.tool_compass_magnetic_north),
@@ -114,10 +115,10 @@ internal fun CompassRose(azimuth: Float, modifier: Modifier = Modifier, face: Bo
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "compass-rose",
     )
-    val accent = ToolkitTileIcon.Compass.iconColors()
-    val north = if (isSystemInDarkTheme()) Color(0xFFFFB88E) else Color(0xFFFF8B26)
+    val accentColors = ToolCardDefaults.colors(accent = toolAccentOf(toolId = ToolkitTileIds.COMPASS))
+    val north = if (MaterialTheme.colorScheme.isDark()) Color(0xFFFFB88E) else Color(0xFFFF8B26)
     val colors = RoseColors(
-        face = if (face) accent.container.copy(alpha = 0.1f).compositeOver(MaterialTheme.colorScheme.surfaceContainerLowest) else Color.Transparent,
+        face = if (face) accentColors.accentContainer.copy(alpha = 0.1f).compositeOver(MaterialTheme.colorScheme.surfaceContainerLowest) else Color.Transparent,
         tick = MaterialTheme.colorScheme.onSurfaceVariant,
         majorTick = MaterialTheme.colorScheme.onSurface,
         north = north,

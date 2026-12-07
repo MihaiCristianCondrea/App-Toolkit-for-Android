@@ -25,10 +25,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.hasToolAccent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.StatusColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 
 /** Product accent roles, shared with the marketing preview. Host surface roles are preserved. */
 internal val ToolLightColors = lightColorScheme(
@@ -114,39 +112,43 @@ internal fun ToolDesignTheme(content: @Composable () -> Unit) {
 }
 
 /**
- * Draws a tool's sheet in the tool's own accent (see [hasToolAccent]) instead of gold, so the shapes, pills,
- * buttons and cards inside it match the badge and widget that opened it. Other tools keep the tool theme.
+ * Draws a tool's sheet in the tool's own [accent] instead of gold, so the shapes, pills, buttons and
+ * cards inside it match the badge and card that opened it. Gold tools keep the tool theme.
  */
 @Composable
-internal fun ToolAccentTheme(icon: ToolkitTileIcon, content: @Composable () -> Unit) {
-    if (!icon.hasToolAccent()) {
+internal fun ToolAccentTheme(accent: ToolAccent, content: @Composable () -> Unit) {
+    if (accent == ToolAccent.Gold) {
         content()
         return
     }
-    MaterialTheme(colorScheme = toolAccentScheme(MaterialTheme.colorScheme, icon.iconColors()), content = content)
+    MaterialTheme(
+        colorScheme = toolAccentScheme(host = MaterialTheme.colorScheme, colors = ToolCardDefaults.colors(accent)),
+        content = content,
+    )
 }
 
 /**
- * The tool roles as tints of one [accent]: containers mix the accent into the host's highest surface (22%
- * for primary and tertiary, 14% for secondary), and text on them is the accent pulled toward `onSurface`
- * so it stays readable. The marketing kit builds the same roles in `.tk-sheet-content[data-accent]`.
+ * The tool roles as tints of one accent: containers mix [ToolCardColors.accentContainer] into the
+ * host's highest surface (22% for primary and tertiary, 14% for secondary), and text on them is
+ * [ToolCardColors.accent] pulled toward `onSurface` so it stays readable. The marketing kit builds
+ * the same roles in `.tk-sheet-content[data-accent]`.
  */
-internal fun toolAccentScheme(host: ColorScheme, accent: StatusColors): ColorScheme {
-    val onAccent = if (host.surface.luminance() < .5f) host.surface else Color.White
-    val container = lerp(host.surfaceContainerHighest, accent.container, .22f)
-    val quietContainer = lerp(host.surfaceContainerHighest, accent.container, .14f)
-    val onContainer = lerp(accent.content, host.onSurface, .35f)
+internal fun toolAccentScheme(host: ColorScheme, colors: ToolCardColors): ColorScheme {
+    val onAccent = if (host.isDark()) host.surface else Color.White
+    val container = lerp(host.surfaceContainerHighest, colors.accentContainer, .22f)
+    val quietContainer = lerp(host.surfaceContainerHighest, colors.accentContainer, .14f)
+    val onContainer = lerp(colors.accent, host.onSurface, .35f)
     return host.copy(
-        primary = accent.content,
+        primary = colors.accent,
         onPrimary = onAccent,
         primaryContainer = container,
         onPrimaryContainer = onContainer,
-        inversePrimary = accent.container,
-        secondary = lerp(accent.content, host.onSurface, .45f),
+        inversePrimary = colors.accentContainer,
+        secondary = lerp(colors.accent, host.onSurface, .45f),
         onSecondary = onAccent,
         secondaryContainer = quietContainer,
         onSecondaryContainer = onContainer,
-        tertiary = accent.content,
+        tertiary = colors.accent,
         onTertiary = onAccent,
         tertiaryContainer = container,
         onTertiaryContainer = onContainer,
@@ -155,7 +157,7 @@ internal fun toolAccentScheme(host: ColorScheme, accent: StatusColors): ColorSch
 
 /** Keep the app's backdrop and neutral surfaces while fixing the coloured tool roles. */
 internal fun toolColorScheme(host: ColorScheme): ColorScheme {
-    val accents = if (host.surface.luminance() < .5f) ToolDarkColors else ToolLightColors
+    val accents = if (host.isDark()) ToolDarkColors else ToolLightColors
     return host.copy(
         primary = accents.primary,
         onPrimary = accents.onPrimary,
@@ -172,3 +174,9 @@ internal fun toolColorScheme(host: ColorScheme): ColorScheme {
         onTertiaryContainer = accents.onTertiaryContainer,
     )
 }
+
+/**
+ * Whether this is a dark scheme, read from its surface as the tool theme, the card palette and the
+ * sheet accents all do, so a host that forces a light or dark surface gets matching tool colours.
+ */
+internal fun ColorScheme.isDark(): Boolean = surface.luminance() < .5f

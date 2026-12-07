@@ -21,48 +21,43 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.badgeShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.imageVector
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 
 /**
- * Tool badge drawn with [icon] tinted by its accent color on a 26% accent-mixed surface clipped to
- * the tool's badge shape.
+ * Tool badge: [icon] in the [accent]'s colour on the accent's visual container, clipped to the
+ * tool's badge shape, as the marketing kit's `shapeBadge` draws it.
  *
- * @param icon Tool icon descriptor supplying the vector glyph, colors, and badge shape.
+ * @param icon Tool icon descriptor supplying the vector glyph and badge shape.
+ * @param accent The tool's colour identity.
  * @param large When true, renders the larger header size used by tool sheets and dialogs.
  */
 @Composable
 internal fun TileIconBadge(
     icon: ToolkitTileIcon,
+    accent: ToolAccent,
     large: Boolean = false,
 ) {
-    val colors = icon.iconColors()
+    val colors = ToolCardDefaults.colors(accent = accent)
     Box(
         modifier = Modifier
             .size(size = if (large) 64.dp else 44.dp)
             .clip(shape = icon.badgeShape())
-            .background(
-                color = lerp(
-                    start = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    stop = colors.container,
-                    fraction = 0.26f,
-                ),
-            ),
+            .background(color = colors.visualContainer),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
             imageVector = icon.imageVector(),
             contentDescription = null,
-            tint = colors.content,
+            tint = colors.accent,
             modifier = Modifier.size(size = if (large) 32.dp else 24.dp),
         )
     }

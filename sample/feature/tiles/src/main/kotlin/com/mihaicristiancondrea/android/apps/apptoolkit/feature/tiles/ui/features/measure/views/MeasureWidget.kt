@@ -30,18 +30,21 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.styles.MeasureWidgetTitleStyle
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 
 /**
  * Measure workspace card matching `.mw-widget` in `marketing/ui`: renders the tool title with an
- * optional trailing [headerAction], followed by tool-specific [content].
+ * optional trailing [headerAction], followed by tool-specific [content], on the tool's tonal
+ * [colors].
  */
 @Composable
 internal fun MeasureWidget(
@@ -49,7 +52,7 @@ internal fun MeasureWidget(
     onOpen: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = MaterialTheme.shapes.extraLarge,
-    color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    colors: ToolCardColors = ToolCardDefaults.colors(accent = tile.accent),
     headerAction: @Composable (() -> Unit)? = null,
     padding: PaddingValues = PaddingValues(
         horizontal = MaterialTheme.spacing.large,
@@ -62,7 +65,8 @@ internal fun MeasureWidget(
         onClick = onOpen,
         modifier = modifier.animateVisibility(),
         shape = shape,
-        color = color,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Column(
             modifier = Modifier.padding(paddingValues = padding),

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
 import android.os.Build
 import android.widget.Toast
 import androidx.annotation.ColorRes
@@ -120,7 +121,11 @@ fun MaterialColorsToolDialog(
                 modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                TileIconBadge(icon = ToolkitTileIcon.Palette, large = true)
+                TileIconBadge(
+                    icon = ToolkitTileIcon.Palette,
+                    accent = toolAccentOf(toolId = ToolkitTileIds.MATERIAL_COLORS),
+                    large = true,
+                )
                 LargeHorizontalSpacer()
                 Text(
                     text = stringResource(id = R.string.tool_material_colors_title),

@@ -44,7 +44,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -52,6 +51,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.styles.reactionContainerColor
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.styles.reactionContentColor
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestToolUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
@@ -79,22 +80,11 @@ fun ReactionTestTool(
     }
 
     val containerColor by animateColorAsState(
-        targetValue = when (state.phase) {
-            ReactionTestPhase.Idle -> MaterialTheme.colorScheme.surfaceContainerHigh
-            ReactionTestPhase.Waiting -> MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.3f)
-            ReactionTestPhase.Signal -> Color(0xFF2E7D32)
-            ReactionTestPhase.Result -> MaterialTheme.colorScheme.primaryContainer
-            ReactionTestPhase.FalseStart -> MaterialTheme.colorScheme.errorContainer
-        },
+        targetValue = reactionContainerColor(phase = state.phase, scheme = MaterialTheme.colorScheme),
         label = "reaction_test_container_color",
     )
 
-    val contentColor = when (state.phase) {
-        ReactionTestPhase.Signal -> Color.White
-        ReactionTestPhase.FalseStart -> MaterialTheme.colorScheme.onErrorContainer
-        ReactionTestPhase.Result -> MaterialTheme.colorScheme.onPrimaryContainer
-        else -> MaterialTheme.colorScheme.onSurface
-    }
+    val contentColor = reactionContentColor(phase = state.phase, scheme = MaterialTheme.colorScheme)
 
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Box(

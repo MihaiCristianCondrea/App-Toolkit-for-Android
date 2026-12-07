@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -37,7 +39,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.states.LiveToolsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.compassDirection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolPair
 import kotlin.math.abs
@@ -84,7 +85,7 @@ internal fun QuickToolsWidgets(
                 val heading = currentLive.heading.roundToInt().mod(360)
                 LiveWidget(
                     label = stringResource(id = tile.titleResId),
-                    accent = tile.icon.iconColors(),
+                    colors = ToolCardDefaults.colors(accent = tile.accent),
                     faceShape = tile.icon.backgroundShape(),
                     value = stringResource(id = R.string.tile_service_azimuth_format, heading),
                     note = compassDirection(azimuth = currentLive.heading),
@@ -106,7 +107,7 @@ internal fun QuickToolsWidgets(
                 val flat = abs(currentLive.pitch) < 1f && abs(currentLive.roll) < 1f
                 LiveWidget(
                     label = stringResource(id = tile.titleResId),
-                    accent = tile.icon.iconColors(),
+                    colors = ToolCardDefaults.colors(accent = tile.accent),
                     faceShape = tile.icon.backgroundShape(),
                     value = stringResource(
                         id = if (flat) R.string.tile_preview_level_result else R.string.widget_level_tilted,
@@ -139,27 +140,30 @@ internal fun QuickToolsWidgets(
                 onOpen = { onOpen(tile) },
             )
 
-            else -> LiveWidget(
-                label = stringResource(id = R.string.tile_sos_title),
-                accent = tile.icon.iconColors(),
-                faceShape = tile.icon.backgroundShape(),
-                value = stringResource(id = R.string.morse_ready),
-                note = stringResource(id = R.string.widget_sos_note),
-                onClick = { onOpen(tile) },
-                modifier = modifier,
-                shape = shape,
-                signal = true,
-            ) {
-                Text(
-                    text = "SOS",
-                    style = MaterialTheme.typography.headlineMedium.copy(
-                        fontSize = 30.sp,
-                        lineHeight = 30.sp,
-                        letterSpacing = 1.sp,
-                    ),
-                    fontWeight = FontWeight.ExtraBold,
-                    color = tile.icon.iconColors().content,
-                )
+            else -> {
+                val colors = ToolCardDefaults.colors(accent = tile.accent)
+                LiveWidget(
+                    label = stringResource(id = R.string.tile_sos_title),
+                    colors = colors,
+                    faceShape = tile.icon.backgroundShape(),
+                    value = stringResource(id = R.string.morse_ready),
+                    note = stringResource(id = R.string.widget_sos_note),
+                    onClick = { onOpen(tile) },
+                    modifier = modifier,
+                    shape = shape,
+                    signal = true,
+                ) {
+                    Text(
+                        text = "SOS",
+                        style = MaterialTheme.typography.headlineMedium.copy(
+                            fontSize = 30.sp,
+                            lineHeight = 30.sp,
+                            letterSpacing = 1.sp,
+                        ),
+                        fontWeight = FontWeight.ExtraBold,
+                        color = colors.accent,
+                    )
+                }
             }
         }
     }

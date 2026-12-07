@@ -17,10 +17,26 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models
 
-import androidx.compose.ui.graphics.Color
+/**
+ * A tool's colour identity, independent of its icon. Each accent names one of the marketing kit's
+ * `--tk-<accent>-*` token families, and `ToolCardDefaults` resolves it to [ToolCardColors].
+ */
+internal enum class ToolAccent {
+    /** The yellow of most tools, and of the tool theme itself. */
+    Gold,
 
-/** Container and content colors used by a tile badge or status chip. */
-internal data class StatusColors(
-    val container: Color,
-    val content: Color,
-)
+    /** The sensors: Compass and Bubble Level. */
+    Teal,
+
+    /** Water Eject. */
+    Blue,
+
+    /** Breathe, drawn as a warm brown card. */
+    Orange,
+
+    /** SOS and Morse: emergency signalling. */
+    Red,
+
+    /** Tip & Bill Splitter, drawn as a pink card. */
+    Magenta,
+}

@@ -34,7 +34,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -53,9 +52,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.views.DecisionWheelVisual
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.AnimatedWidgetValue
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.WidgetLabel
@@ -65,8 +64,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.i
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
- * Renders the Play Chance card group matching `marketing/ui/src/screens/play.js`: connected
- * secondary-container cards for Decision Wheel, Random Number, Coin Flip, and Dice Roll.
+ * Renders the Play Chance card group matching `marketing/ui/src/screens/play.js`: connected tonal
+ * cards for Decision Wheel, Random Number, Coin Flip, and Dice Roll, each in its tool's card colours.
  */
 @Composable
 internal fun PlayChanceSection(
@@ -103,7 +102,8 @@ internal fun PlayChanceSection(
                     outer = outer,
                     inner = inner,
                 )
-                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape) {
+                val colors = ToolCardDefaults.colors(accent = tile.accent)
+                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape, colors = colors) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -115,6 +115,7 @@ internal fun PlayChanceSection(
                         ) {
                             WidgetLabel(
                                 text = stringResource(id = tile.titleResId),
+                                color = colors.supporting,
                                 letterSpacing = 0.8f,
                             )
                             Text(
@@ -144,8 +145,8 @@ internal fun PlayChanceSection(
                     outer = outer,
                     inner = inner,
                 )
-                val gold = tile.icon.iconColors()
-                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape) {
+                val colors = ToolCardDefaults.colors(accent = tile.accent)
+                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape, colors = colors) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -155,7 +156,7 @@ internal fun PlayChanceSection(
                             modifier = Modifier.weight(weight = 1f),
                             verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraSmall),
                         ) {
-                            WidgetLabel(text = stringResource(id = tile.titleResId))
+                            WidgetLabel(text = stringResource(id = tile.titleResId), color = colors.supporting)
                             AnimatedWidgetValue(
                                 value = random.result?.toString() ?: "?",
                                 size = 48,
@@ -166,27 +167,21 @@ internal fun PlayChanceSection(
                                     random.minimum.toLongOrNull() ?: 1L,
                                     random.maximum.toLongOrNull() ?: 100L,
                                 ),
-                                color = ToolkitTileIcon.Compass.iconColors().content,
+                                color = colors.accent,
                             )
                         }
                         Box(
                             modifier = Modifier
                                 .size(size = 88.dp)
                                 .clip(shape = tile.icon.backgroundShape())
-                                .background(
-                                    color = lerp(
-                                        start = MaterialTheme.colorScheme.surfaceContainerLowest,
-                                        stop = gold.container,
-                                        fraction = 0.35f,
-                                    ),
-                                ),
+                                .background(color = colors.visualContainer),
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
                                 imageVector = ToolSymbols.Numbers,
                                 contentDescription = null,
                                 modifier = Modifier.size(size = 40.dp),
-                                tint = gold.content,
+                                tint = colors.accent,
                             )
                         }
                     }
@@ -213,9 +208,11 @@ internal fun PlayChanceSection(
                             rowShape = rowShape,
                             inner = inner,
                         )
+                        val colors = ToolCardDefaults.colors(accent = tile.accent)
                         ChanceCard(
                             onClick = { onOpenTool(tile.id) },
                             shape = cellShape,
+                            colors = colors,
                             modifier = Modifier
                                 .weight(weight = 1f)
                                 .fillMaxHeight(),
@@ -224,6 +221,7 @@ internal fun PlayChanceSection(
                             WidgetLabel(
                                 text = stringResource(id = tile.titleResId),
                                 modifier = Modifier.align(alignment = Alignment.Start),
+                                color = colors.supporting,
                             )
                             if (tile.id == ToolkitTileIds.COIN_FLIP) {
                                 Box(
@@ -249,7 +247,7 @@ internal fun PlayChanceSection(
                                 )
                                 WidgetNote(
                                     text = stringResource(id = R.string.widget_coin_note),
-                                    color = ToolkitTileIcon.Compass.iconColors().content,
+                                    color = colors.accent,
                                 )
                             } else {
                                 Box(
@@ -269,7 +267,7 @@ internal fun PlayChanceSection(
                                 )
                                 WidgetNote(
                                     text = stringResource(id = R.string.widget_dice_note),
-                                    color = ToolkitTileIcon.Compass.iconColors().content,
+                                    color = colors.accent,
                                 )
                             }
                         }

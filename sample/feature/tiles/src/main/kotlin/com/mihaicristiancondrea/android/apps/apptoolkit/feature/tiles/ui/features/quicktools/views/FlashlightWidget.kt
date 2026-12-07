@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Box
@@ -38,7 +40,6 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.states.LiveToolsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
@@ -70,7 +71,7 @@ internal fun FlashlightWidget(
         dims -> level.toFloat() / maximum
         else -> 1f
     }
-    val accent = tile.icon.iconColors()
+    val colors = ToolCardDefaults.colors(accent = tile.accent)
     val latestLevel by rememberUpdatedState(newValue = onLevel)
     val haptic = LocalHapticFeedback.current
     val swipe = if (dims) {
@@ -93,7 +94,7 @@ internal fun FlashlightWidget(
 
     LiveWidget(
         label = stringResource(id = R.string.widget_flashlight),
-        accent = accent,
+        colors = colors,
         faceShape = tile.icon.backgroundShape(),
         value = when {
             !torch.isEnabled -> stringResource(id = R.string.flash_dimmer_off)
@@ -114,13 +115,13 @@ internal fun FlashlightWidget(
                 .fillMaxWidth()
                 .fillMaxHeight(fraction = fraction)
                 .align(alignment = Alignment.BottomCenter)
-                .background(color = accent.container),
+                .background(color = colors.accentContainer),
         )
         Icon(
             imageVector = if (torch.isEnabled) ToolSymbols.FlashlightOn else ToolSymbols.FlashlightOff,
             contentDescription = null,
             modifier = Modifier.size(size = MaterialTheme.size.extraExtraLarge),
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = colors.onContainer,
         )
     }
 }

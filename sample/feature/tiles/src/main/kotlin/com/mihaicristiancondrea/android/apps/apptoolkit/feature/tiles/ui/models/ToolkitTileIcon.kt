@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models
 
+/**
+ * A tool's glyph and the shapes behind it. It carries no colour: a tool's colours come from its
+ * [ToolAccent], so tools that share an icon can still differ in colour.
+ */
 enum class ToolkitTileIcon {
     Wheel, Water, Bell, Toys, Protractor, BillSplitter, RandomNumber, Level, Compass, Coin, Dice, Counter, Breathing, Sos, Morse, FlashDimmer, Palette, Timer, Converter, Ruler,
 }

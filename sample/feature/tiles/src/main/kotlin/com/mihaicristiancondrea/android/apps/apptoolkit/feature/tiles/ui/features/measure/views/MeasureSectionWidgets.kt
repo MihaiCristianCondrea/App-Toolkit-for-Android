@@ -49,8 +49,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.formatBillAmount
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.labelResId
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.toolCorners
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolPair
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
@@ -115,11 +117,13 @@ private fun MeasureCountSectionWidgets(
                 bottom = index == visibleTools.lastIndex,
             )
             if (tile.id == ToolkitTileIds.COUNTER) {
+                val colors = ToolCardDefaults.colors(accent = tile.accent)
                 MeasureWidget(
                     tile = tile,
                     onOpen = { onOpenTool(tile.id) },
                     modifier = Modifier.fillMaxWidth(),
                     shape = shape,
+                    colors = colors,
                     headerAction = {
                         TextButton(
                             onClick = { onCounter(CounterToolEvent.Reset) },
@@ -144,6 +148,7 @@ private fun MeasureCountSectionWidgets(
                 ) {
                     CounterControls(
                         count = counterState.count,
+                        colors = colors,
                         onIncrement = { onCounter(CounterToolEvent.Increment) },
                         onDecrement = { onCounter(CounterToolEvent.Decrement) },
                     )
@@ -171,6 +176,7 @@ private fun MeasurePairedSectionWidgets(
     onOpenTool: (String) -> Unit,
 ) {
     ToolPair(tools = visibleTools) { tile, shape ->
+        val colors = ToolCardDefaults.colors(accent = tile.accent)
         MeasureWidget(
             tile = tile,
             onOpen = { onOpenTool(tile.id) },
@@ -178,29 +184,27 @@ private fun MeasurePairedSectionWidgets(
                 .weight(weight = 1f)
                 .fillMaxHeight(),
             shape = shape,
-            color = when (tile.id) {
-                ToolkitTileIds.UNIT_CONVERTER -> MaterialTheme.colorScheme.secondaryContainer
-                ToolkitTileIds.BILL_SPLITTER -> MaterialTheme.colorScheme.tertiaryContainer
-                else -> MaterialTheme.colorScheme.surfaceContainerHigh
-            },
+            colors = colors,
         ) {
             when (tile.id) {
                 ToolkitTileIds.RULER -> {
-                    MeasureFace(protractor = false)
+                    MeasureFace(protractor = false, color = colors.accent)
                     MeasureDetail(
                         value = "mm / in",
                         note = stringResource(id = R.string.widget_ruler_note),
+                        colors = colors,
                     )
                 }
 
                 ToolkitTileIds.PROTRACTOR -> {
-                    MeasureFace(protractor = true, angle = protractorAngle)
+                    MeasureFace(protractor = true, color = colors.accent, angle = protractorAngle)
                     MeasureDetail(
                         value = stringResource(
                             id = R.string.tile_service_azimuth_format,
                             protractorAngle.roundToInt(),
                         ),
                         note = stringResource(id = R.string.widget_protractor_note),
+                        colors = colors,
                     )
                 }
 

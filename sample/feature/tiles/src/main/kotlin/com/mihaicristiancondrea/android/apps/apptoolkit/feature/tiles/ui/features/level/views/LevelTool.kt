@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -35,8 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ResultPill
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.Cookie16Shape
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -83,7 +84,7 @@ fun LevelTool(pitch: Float, roll: Float, compact: Boolean = false) {
  */
 @Composable
 internal fun LevelFace(pitch: Float, roll: Float, modifier: Modifier = Modifier) {
-    val accent = ToolkitTileIcon.Level.iconColors()
+    val colors = ToolCardDefaults.colors(accent = toolAccentOf(toolId = ToolkitTileIds.BUBBLE_LEVEL))
     val animatedPitch = animateFloatAsState(
         targetValue = pitch,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
@@ -98,13 +99,13 @@ internal fun LevelFace(pitch: Float, roll: Float, modifier: Modifier = Modifier)
         val currentPitch = animatedPitch.value
         val currentRoll = animatedRoll.value
         val unit = size.minDimension / 100f
-        val guide = accent.content.copy(alpha = 0.5f)
+        val guide = colors.accent.copy(alpha = 0.5f)
         drawLine(guide, Offset(0f, center.y), Offset(size.width, center.y), unit)
         drawLine(guide, Offset(center.x, 0f), Offset(center.x, size.height), unit)
         drawCircle(guide, 18f * unit, style = Stroke(unit))
         val bubble = center + Offset(-(currentRoll / 10f).coerceIn(-1f, 1f), -(currentPitch / 10f).coerceIn(-1f, 1f)) * (30f * unit)
-        drawCircle(accent.container, 9f * unit, bubble)
-        drawCircle(accent.content, 9f * unit, bubble, style = Stroke(1.5f * unit))
+        drawCircle(colors.accentContainer, 9f * unit, bubble)
+        drawCircle(colors.accent, 9f * unit, bubble, style = Stroke(1.5f * unit))
     }
 }
 

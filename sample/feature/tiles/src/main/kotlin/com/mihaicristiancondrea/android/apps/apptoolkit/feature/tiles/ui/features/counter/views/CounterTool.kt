@@ -34,6 +34,7 @@ import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.AnimatedToolNumber
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
@@ -118,9 +119,12 @@ fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, on
     }
 }
 
-/** The overview counter fills the space between two 64 dp controls, including long counts. */
+/**
+ * The overview counter fills the space between two 64 dp controls, including long counts. The count
+ * sits on the card's [ToolCardColors.visualContainer] so it separates from the tonal card around it.
+ */
 @Composable
-internal fun CounterControls(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit) {
+internal fun CounterControls(count: Int, colors: ToolCardColors, onIncrement: () -> Unit, onDecrement: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
             GeneralButton(
@@ -134,7 +138,7 @@ internal fun CounterControls(count: Int, onIncrement: () -> Unit, onDecrement: (
                 contentDescription = stringResource(R.string.tool_counter_decrement),
                 feedback = ButtonFeedback(hapticFeedbackType = HapticFeedbackType.TextHandleMove),
             )
-            Surface(Modifier.weight(1f), shape = CircleShape, color = MaterialTheme.colorScheme.primaryContainer) {
+            Surface(Modifier.weight(1f), shape = CircleShape, color = colors.visualContainer, contentColor = colors.onContainer) {
                 BoxWithConstraints(
                     modifier = Modifier.padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.large),
                     contentAlignment = Alignment.Center,

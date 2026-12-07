@@ -22,32 +22,34 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.styles.MeasureWidgetDetailStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
- * Reading block rendered beneath a Measure preview face: the primary-colored [value] followed by a
- * supporting [note].
+ * Reading block rendered beneath a Measure preview face: the [value] in the card's accent followed by
+ * a supporting [note].
  */
 @Composable
 internal fun MeasureDetail(
     value: String,
     note: String,
+    colors: ToolCardColors,
 ) {
     Column(verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraSmall)) {
         Text(
             text = value,
             style = MaterialTheme.typography.headlineMedium.copy(lineHeight = 34.sp),
             fontWeight = FontWeight.Medium,
-            color = MaterialTheme.colorScheme.primary,
+            color = colors.accent,
             maxLines = 1,
         )
         Text(
             text = note,
             style = MeasureWidgetDetailStyle,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = colors.supporting,
         )
     }
 }

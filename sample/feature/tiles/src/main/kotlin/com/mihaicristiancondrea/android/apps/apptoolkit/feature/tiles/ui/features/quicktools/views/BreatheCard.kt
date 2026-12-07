@@ -41,24 +41,24 @@ import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.imageVector
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 
 /**
  * Full-width Quick Tools card for the Breathing tool, showing its icon badge, title, and box
- * breathing phase timings.
+ * breathing phase timings on the tool's warm tonal card.
  */
 @Composable
 internal fun BreatheCard(
     tile: ToolkitTile,
     onOpen: () -> Unit,
 ) {
-    val accent = ToolkitTileIcon.Breathing.iconColors()
+    val colors = ToolCardDefaults.colors(accent = tile.accent)
     val steps = listOf(
         R.string.breathe_inhale to BreathingRepository.DURATION_INHALE,
         R.string.breathe_hold to BreathingRepository.DURATION_HOLD_FULL,
@@ -71,7 +71,8 @@ internal fun BreatheCard(
             .fillMaxWidth()
             .animateVisibility(),
         shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Row(
             modifier = Modifier.padding(
@@ -85,14 +86,14 @@ internal fun BreatheCard(
                 modifier = Modifier
                     .size(size = 72.dp)
                     .clip(shape = tile.icon.backgroundShape())
-                    .background(color = accent.container.copy(alpha = 0.22f)),
+                    .background(color = colors.visualContainer),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = tile.icon.imageVector(),
                     contentDescription = null,
                     modifier = Modifier.size(size = MaterialTheme.size.large),
-                    tint = accent.content,
+                    tint = colors.accent,
                 )
             }
             Column(
@@ -120,7 +121,7 @@ internal fun BreatheCard(
                                 lineHeight = 18.sp,
                             ),
                             fontWeight = FontWeight.SemiBold,
-                            color = accent.content,
+                            color = colors.accent,
                         )
                     }
                 }

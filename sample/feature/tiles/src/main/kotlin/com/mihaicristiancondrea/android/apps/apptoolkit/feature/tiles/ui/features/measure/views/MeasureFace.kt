@@ -21,6 +21,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.Color
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -39,14 +40,15 @@ import kotlin.math.sin
 
 /**
  * Draws the Ruler or Protractor preview graphic on a centered 180 by 104 logical grid capped at
- * 200 dp wide, matching the Measure overview widgets in `marketing/ui/src/screens/numbers.js`.
+ * 200 dp wide in the card's [color], matching the Measure overview widgets in
+ * `marketing/ui/src/screens/numbers.js`.
  */
 @Composable
 internal fun MeasureFace(
     protractor: Boolean,
+    color: Color,
     angle: Float = 45f,
 ) {
-    val color = MaterialTheme.colorScheme.primary
     val textMeasurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelMedium.copy(
         color = color,

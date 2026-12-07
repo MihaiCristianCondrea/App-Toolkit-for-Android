@@ -28,16 +28,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 
 /**
- * Secondary-container surface card used for items inside the Play Chance group.
+ * Tonal card used for items inside the Play Chance group, drawn in the tool's card [colors].
  */
 @Composable
 internal fun ChanceCard(
     onClick: () -> Unit,
     shape: RoundedCornerShape,
+    colors: ToolCardColors,
     modifier: Modifier = Modifier,
     centered: Boolean = false,
     content: @Composable ColumnScope.() -> Unit,
@@ -48,7 +50,8 @@ internal fun ChanceCard(
             .fillMaxWidth()
             .animateVisibility(),
         shape = shape,
-        color = MaterialTheme.colorScheme.secondaryContainer,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Column(
             modifier = Modifier.padding(all = MaterialTheme.spacing.extraLargeCompact),

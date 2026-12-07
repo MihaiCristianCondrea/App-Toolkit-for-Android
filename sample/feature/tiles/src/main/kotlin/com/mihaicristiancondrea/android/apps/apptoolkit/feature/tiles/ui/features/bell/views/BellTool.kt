@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -61,7 +63,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.models.BellWaveRipple
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
@@ -188,7 +190,7 @@ private fun BellFace(
     staticWaves: () -> Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val colors = ToolkitTileIcon.Bell.iconColors()
+    val colors = ToolCardDefaults.colors(accent = toolAccentOf(toolId = ToolkitTileIds.BELL))
     Box(
         modifier = modifier.widthIn(max = 236.dp).fillMaxWidth().height(176.dp),
         contentAlignment = Alignment.Center,
@@ -202,7 +204,7 @@ private fun BellFace(
                     scaleY = scale
                 }
                 .background(
-                    color = colors.container.copy(alpha = .52f).compositeOver(MaterialTheme.colorScheme.surfaceContainerLow),
+                    color = colors.accentContainer.copy(alpha = .52f).compositeOver(MaterialTheme.colorScheme.surfaceContainerLow),
                     shape = ToolkitTileIcon.Bell.backgroundShape(),
                 ),
         )
@@ -213,7 +215,7 @@ private fun BellFace(
                         ring = ring,
                         scale = 1f,
                         strokeWidthDp = ring.staticStrokeDp,
-                        color = colors.content,
+                        color = colors.accent,
                         leftAlpha = ring.staticAlpha,
                         rightAlpha = ring.staticAlpha,
                     )
@@ -236,7 +238,7 @@ private fun BellFace(
                         ring = ring,
                         scale = ripple.scale,
                         strokeWidthDp = ripple.strokeWidthDp,
-                        color = colors.content,
+                        color = colors.accent,
                         leftAlpha = ripple.alpha * if (leadsLeft) 1f else TRAILING_SIDE_ALPHA,
                         rightAlpha = ripple.alpha * if (leadsLeft) TRAILING_SIDE_ALPHA else 1f,
                     )
@@ -250,7 +252,7 @@ private fun BellFace(
                 rotationZ = angle()
                 transformOrigin = TransformOrigin(.5f, .18f)
             },
-            tint = colors.content,
+            tint = colors.accent,
         )
     }
 }

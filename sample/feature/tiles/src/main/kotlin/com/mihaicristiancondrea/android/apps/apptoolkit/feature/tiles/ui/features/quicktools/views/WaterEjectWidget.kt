@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.iconColors
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
@@ -39,9 +40,10 @@ internal fun WaterEjectWidget(
     modifier: Modifier,
     onOpen: () -> Unit,
 ) {
+    val colors = ToolCardDefaults.colors(accent = tile.accent)
     LiveWidget(
         label = stringResource(id = tile.titleResId),
-        accent = tile.icon.iconColors(),
+        colors = colors,
         faceShape = tile.icon.backgroundShape(),
         value = "165 Hz",
         note = stringResource(id = R.string.widget_water_note),
@@ -52,7 +54,7 @@ internal fun WaterEjectWidget(
             imageVector = ToolSymbols.WaterDrop,
             contentDescription = null,
             modifier = Modifier.size(size = MaterialTheme.size.extraExtraLarge),
-            tint = MaterialTheme.colorScheme.onSurface,
+            tint = colors.onContainer,
         )
     }
 }

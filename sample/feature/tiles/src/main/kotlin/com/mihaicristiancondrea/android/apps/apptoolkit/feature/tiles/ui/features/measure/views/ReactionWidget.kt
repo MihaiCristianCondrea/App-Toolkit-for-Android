@@ -27,6 +27,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
@@ -46,7 +48,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 
 /**
  * Full-width Measure overview card for Reaction Test, showing either the best recorded time or a
- * ready prompt alongside a Start button that opens the tool with a round running.
+ * ready prompt alongside a Start button that opens the tool with a round running. The card takes the
+ * tool's tonal colours; the green and red round states stay inside the tool itself.
  */
 @Composable
 internal fun ReactionWidget(
@@ -56,13 +59,15 @@ internal fun ReactionWidget(
     onOpen: () -> Unit,
     onStart: () -> Unit,
 ) {
+    val colors = ToolCardDefaults.colors(accent = tile.accent)
     Surface(
         onClick = onOpen,
         modifier = Modifier
             .fillMaxWidth()
             .animateVisibility(),
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = colors.container,
+        contentColor = colors.onContainer,
     ) {
         Row(
             modifier = Modifier.padding(
@@ -100,7 +105,7 @@ internal fun ReactionWidget(
                             },
                         ),
                         style = MeasureWidgetDetailStyle,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = colors.supporting,
                         modifier = Modifier.padding(bottom = 5.dp),
                     )
                 }
@@ -108,6 +113,8 @@ internal fun ReactionWidget(
             GeneralButton(
                 onClick = onStart,
                 style = GeneralButtonStyle.Tonal,
+                containerColor = colors.visualContainer,
+                contentColor = colors.onContainer,
                 icon = IconSource.Vector(imageVector = ToolSymbols.PlayArrow),
                 iconSize = ButtonDefaults.IconSize,
                 label = stringResource(id = R.string.tool_reaction_test_start),
