@@ -26,11 +26,15 @@ import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material3.Text
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.dp
@@ -171,6 +175,32 @@ class HostSettingsSearchTest {
         compose.waitForIdle()
 
         compose.onNodeWithText("Host subpage body").assertExists()
+    }
+
+    @Test
+    fun `search submission clears focus and keeps the query`() {
+        openSettings()
+        val field = compose.onNode(hasSetTextAction())
+        field.performClick()
+        search("web ad")
+        field.assertIsFocused().performImeAction()
+        field.assertIsNotFocused().assertTextEquals("web ad")
+        compose.onNodeWithText(context.getString(SupportR.string.web_ad)).assertExists()
+    }
+
+    @Test
+    @Config(qualifiers = "w1400dp-h900dp-mdpi")
+    fun `opening a detail beside settings keeps the query without editor focus`() {
+        openSettings()
+        val field = compose.onNode(hasSetTextAction())
+        field.performClick()
+        search("web ad")
+        field.assertIsFocused()
+        compose.onNodeWithText(context.getString(SupportR.string.web_ad)).performClick()
+        compose.waitForIdle()
+
+        compose.onNodeWithText("Host page body").assertExists()
+        field.assertIsNotFocused().assertTextEquals("web ad")
     }
 
     @Test

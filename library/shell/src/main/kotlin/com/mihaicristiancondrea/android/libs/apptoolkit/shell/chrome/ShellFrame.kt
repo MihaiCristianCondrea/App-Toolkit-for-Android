@@ -42,6 +42,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
@@ -74,6 +76,8 @@ internal fun ShellFrame(
     val layout = LocalShellLayout.current
     val settings = LocalShellSettings.current
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val framed = layout.mode.keepsNavigationBeside && navigator.inShell
 
     LaunchedEffect(layout.mode) { state.railOverlayOpen = false }
@@ -118,10 +122,14 @@ internal fun ShellFrame(
     // pages, and an entry swaps them for its own page. Kept across recompositions, as the chrome's
     // are: this frame recomposes on every navigation, and new callbacks would recompose every rail
     // and drawer item with it.
-    val callbacks = remember(navigator, state, context) {
+    val callbacks = remember(navigator, state, context, focusManager, keyboardController) {
         NavigationCallbacks(
             onTabClick = { index ->
                 state.railOverlayOpen = false
+                if (index != navigator.currentTabIndex || navigator.isShowingChild || navigator.pages.size > 1) {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                }
                 navigator.closePages()
                 navigator.selectTab(index)
             },
@@ -129,6 +137,8 @@ internal fun ShellFrame(
                 state.railOverlayOpen = false
                 when (entry) {
                     is DrawerEntry.Link -> if (navigator.pages != listOf(navigator.pages.first(), entry.key)) {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
                         navigator.closePages()
                         navigator.navigate(entry.key)
                     }

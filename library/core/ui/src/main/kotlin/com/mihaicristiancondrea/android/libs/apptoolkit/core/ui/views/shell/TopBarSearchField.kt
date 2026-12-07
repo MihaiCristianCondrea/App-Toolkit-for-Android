@@ -41,18 +41,24 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
 
 @Composable
 internal fun TopBarSearchField(search: TopBarSearch) {
     val state = search.state
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     Surface(
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
@@ -83,13 +89,19 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                         )
                     }
                 }
-                BasicTextField(
-                    state = state.textFieldState,
-                    lineLimits = TextFieldLineLimits.SingleLine,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                )
+                SearchEditor(state = state) {
+                    BasicTextField(
+                        state = state.textFieldState,
+                        lineLimits = TextFieldLineLimits.SingleLine,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        onKeyboardAction = {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        },
+                    )
+                }
             }
             AnimatedVisibility(
                 visible = state.query.isNotEmpty(),
@@ -102,4 +114,13 @@ internal fun TopBarSearchField(search: TopBarSearch) {
             }
         }
     }
+}
+
+/**
+ * Retains the visual search slot across tabs, but not the editable node's focus or input session.
+ * The query and selection belong to [state] and remain available when its tab is revisited.
+ */
+@Composable
+private fun SearchEditor(state: ShellSearch, content: @Composable () -> Unit) {
+    key(state) { content() }
 }
