@@ -140,7 +140,7 @@ fun ShellTopAppBar(
         val motion = MaterialTheme.motionScheme
         AnimatedContent(
             targetState = TitleSlot(search, title, showsArticle),
-            // Share a content key across searching tabs to retain the field and avoid flicker.
+            // Share the visual search slot across tabs; the editor has its own per-tab identity.
             contentKey = { slot ->
                 when {
                     slot.search != null -> SearchFieldKey

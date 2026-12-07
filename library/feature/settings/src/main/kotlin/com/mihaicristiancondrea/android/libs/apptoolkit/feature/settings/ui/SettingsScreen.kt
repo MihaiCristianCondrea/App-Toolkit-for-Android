@@ -27,6 +27,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
@@ -81,6 +83,8 @@ fun SettingsScreen(
     val viewModel: SettingsViewModel = koinViewModel()
     val state: SettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val navigator = LocalShellNavigator.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val telemetry = LocalTelemetry.current
     val graph = LocalShellGraph.current
     val capabilities = LocalShellCapabilities.current
@@ -119,6 +123,8 @@ fun SettingsScreen(
         state.results?.mapNotNull { result -> result.toSettingsPreference(rootPreferences = rootPreferences) }
     }
     ShellBackHandler(enabled = config != null && state.query.isNotEmpty()) {
+        focusManager.clearFocus()
+        keyboardController?.hide()
         viewModel.onEvent(event = SettingsEvent.SetQuery(query = ""))
     }
 

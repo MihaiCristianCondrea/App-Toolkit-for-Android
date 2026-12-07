@@ -51,6 +51,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
@@ -85,6 +87,8 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     val layout = LocalShellLayout.current
     val frame = LocalShellFrame.current
     val context = LocalContext.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val playerExpansion = rememberPlayerExpansion()
@@ -132,16 +136,26 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     // Kept across recompositions: the bars and drawers they are passed to can then skip, and a new
     // controller would recompose everything under LocalShellChrome, a static local, on every
     // navigation.
-    val callbacks = remember(navigator, drawerState, scope, context) {
+    val callbacks = remember(navigator, drawerState, scope, context, focusManager, keyboardController) {
         NavigationCallbacks(
             onTabClick = { index ->
                 if (drawerState.isOpen) scope.launch { drawerState.close() }
+                if (index != navigator.currentTabIndex || navigator.isShowingChild) {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                }
                 navigator.selectTab(index)
             },
             onEntryClick = { entry ->
                 if (drawerState.isOpen) scope.launch { drawerState.close() }
                 when (entry) {
-                    is DrawerEntry.Link -> navigator.navigate(entry.key)
+                    is DrawerEntry.Link -> {
+                        if (navigator.currentKey != entry.key) {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        }
+                        navigator.navigate(entry.key)
+                    }
                     is DrawerEntry.Action -> entry.onClick(context)
                     DrawerEntry.Spacer -> Unit
                 }
@@ -267,7 +281,11 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
             }
             val search = searches[navigator.currentTabIndex]
             if (shellOnTop && !navigator.isShowingChild && graph.tabs[navigator.currentTabIndex].search != null && search.query.isNotEmpty()) {
-                ShellBackHandler { search.query = "" }
+                ShellBackHandler {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    search.query = ""
+                }
             }
         }
     }

@@ -24,6 +24,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
@@ -32,7 +34,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
@@ -69,6 +74,15 @@ fun SettingsList(
     onQueryChange: ((String) -> Unit)? = null,
     results: List<SettingsPreference>? = null,
 ) {
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
+    val onSelection: (SettingsPreference) -> Unit = { preference ->
+        if (onQueryChange != null) {
+            focusManager.clearFocus()
+            keyboardController?.hide()
+        }
+        onPreferenceClick(preference)
+    }
     LazyColumn(
         contentPadding = paddingValues,
         modifier = modifier.fillMaxSize(),
@@ -90,6 +104,11 @@ fun SettingsList(
                     trailingIconContentDescription = stringResource(id = CoreUiR.string.clear_search),
                     onTrailingIconClick = { onQueryChange("") },
                     singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                    keyboardActions = KeyboardActions(onSearch = {
+                        focusManager.clearFocus()
+                        keyboardController?.hide()
+                    }),
                     modifier = Modifier
                         .fillMaxWidth()
                         .padding(horizontal = MaterialTheme.spacing.large)
@@ -98,7 +117,7 @@ fun SettingsList(
             }
         }
         if (results != null) {
-            searchResults(results = results, onPreferenceClick = onPreferenceClick)
+            searchResults(results = results, onPreferenceClick = onSelection)
             return@LazyColumn
         }
         settingsConfig.categories.forEachIndexed { categoryIndex: Int, category: SettingsCategory ->
@@ -137,7 +156,7 @@ fun SettingsList(
                         ga4EventProvider = {
                             settingsPreferenceTapEvent(preferenceKey = preference.key)
                         },
-                        onClick = { onPreferenceClick(preference) },
+                        onClick = { onSelection(preference) },
                         modifier = Modifier.padding(
                             horizontal = MaterialTheme.spacing.large,
                             vertical = if (category.preferences.size == 1) MaterialTheme.spacing.extraTiny else MaterialTheme.spacing.none,

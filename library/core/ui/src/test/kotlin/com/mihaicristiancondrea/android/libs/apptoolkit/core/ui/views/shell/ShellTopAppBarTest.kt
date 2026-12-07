@@ -28,6 +28,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasSetTextAction
@@ -35,6 +37,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
@@ -111,6 +114,51 @@ class ShellTopAppBarTest {
         compose.onNodeWithContentDescription(compose.activity.getString(R.string.clear_search))
             .performClick()
         compose.runOnIdle { assertEquals("", search.query) }
+    }
+
+    @Test
+    fun `search tab changes retain queries without transferring editor focus`() {
+        val first = ShellSearch(initialQuery = "first")
+        val second = ShellSearch(initialQuery = "second")
+        var current by mutableStateOf(first)
+        compose.setContent {
+            MaterialTheme {
+                ShellTopAppBar(
+                    style = TopBarStyle.Small,
+                    title = "Tools",
+                    navigationIcon = {},
+                    actions = {},
+                    scrollBehavior = null,
+                    search = TopBarSearch(state = current, hint = "Search"),
+                )
+            }
+        }
+
+        val field = compose.onNode(hasSetTextAction())
+        field.performClick().assertIsFocused()
+        field.performTextReplacement("first edited")
+        compose.runOnIdle { current = second }
+        field.assertTextEquals("second").assertIsNotFocused()
+
+        field.performClick().assertIsFocused()
+        compose.runOnIdle { current = first }
+        field.assertTextEquals("first edited").assertIsNotFocused()
+        compose.runOnIdle { assertEquals("second", second.query) }
+    }
+
+    @Test
+    fun `search submission clears focus without clearing the query`() {
+        val search = ShellSearch(initialQuery = "query")
+        compose.setContent {
+            MaterialTheme {
+                TopBarSearchField(TopBarSearch(state = search, hint = "Search"))
+            }
+        }
+
+        val field = compose.onNode(hasSetTextAction())
+        field.performClick().assertIsFocused()
+        field.performImeAction()
+        field.assertIsNotFocused().assertTextEquals("query")
     }
 
     @Test

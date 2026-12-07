@@ -26,6 +26,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.test.assertCountEquals
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotFocused
+import androidx.compose.ui.test.assertTextEquals
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
@@ -35,6 +39,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTextReplacement
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -53,6 +58,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePrefere
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellPlayer
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TabSearch
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutPolicy
@@ -73,6 +79,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
 @RunWith(AndroidJUnit4::class)
@@ -156,6 +163,35 @@ class SingleTabShellTest {
         compose.onNodeWithText("Banner").assertExists()
         compose.onNodeWithText("Help & feedback").performClick()
         compose.onNodeWithText("Second tab content").assertExists()
+    }
+
+    @Test
+    fun `switching searchable tabs from the bottom bar does not restore focus`() {
+        assertSearchFocusAfterTabSwitch()
+    }
+
+    @Test
+    @Config(qualifiers = "w700dp-h1000dp-xhdpi")
+    fun `switching searchable tabs from the rail does not restore focus`() {
+        assertSearchFocusAfterTabSwitch()
+    }
+
+    private fun assertSearchFocusAfterTabSwitch() {
+        show(secondTab = true, searchable = true)
+        val field = compose.onNode(hasSetTextAction())
+        field.performClick().assertIsFocused()
+        field.performTextReplacement("first query")
+
+        compose.onNode(hasText("Help & feedback") and hasClickAction()).performClick()
+        field.assertIsNotFocused()
+        field.performClick().assertIsFocused()
+        field.performTextReplacement("second query")
+
+        compose.onNode(hasText("Updates") and hasClickAction()).performClick()
+        field.assertIsNotFocused().assertTextEquals("first query")
+
+        compose.onNode(hasText("Help & feedback") and hasClickAction()).performClick()
+        field.assertIsNotFocused().assertTextEquals("second query")
     }
 
     @Test
@@ -263,15 +299,18 @@ class SingleTabShellTest {
     private fun show(
         hideSingleTabBottomBar: Boolean = true,
         secondTab: Boolean = false,
+        searchable: Boolean = false,
         player: Boolean = false,
         settings: ShellSettings = ShellSettings(),
     ) {
         val icon = IconSource.Vector(Icons.Outlined.Home)
+        val search = if (searchable) TabSearch(hint = CoreUiR.string.search) else null
         val graph = shellGraph(appTitle = CommonR.string.app_name) {
             tab(SingleTabKey, NavigationR.string.updates, icon,
+                search = search,
                 fabs = { listOf(ToolkitFab(icon = icon, onClick = {}, label = "Run")) },
             ) { SingleTabContent() }
-            if (secondTab) tab(OtherTabKey, NavigationR.string.help_and_feedback, icon) { Text("Second tab content") }
+            if (secondTab) tab(OtherTabKey, NavigationR.string.help_and_feedback, icon, search = search) { Text("Second tab content") }
             page<SingleTabSettingsKey>(title = { "Preferences" }) { Text("Settings content") }
             drawer { link(SingleTabSettingsKey, NavigationR.string.settings, icon) }
             banner { Text("Banner") }
