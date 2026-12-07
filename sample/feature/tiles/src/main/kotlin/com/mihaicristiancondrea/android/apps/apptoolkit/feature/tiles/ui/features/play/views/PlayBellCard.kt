@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.trackToolExposure
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -64,6 +67,7 @@ internal fun PlayBellCard(
             onClick = onOpen,
             modifier = Modifier
                 .fillMaxWidth()
+                .trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id)
                 .animateVisibility(),
             shape = MaterialTheme.shapes.extraLarge,
             color = colors.container,

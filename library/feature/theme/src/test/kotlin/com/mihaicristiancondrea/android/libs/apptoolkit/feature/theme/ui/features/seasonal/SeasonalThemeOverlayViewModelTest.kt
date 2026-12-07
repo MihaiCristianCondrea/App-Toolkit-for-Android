@@ -216,11 +216,9 @@ class SeasonalThemeOverlayViewModelTest {
                 seasonal.calls,
             )
             assertNull(viewModel.state.value.greeting)
-            val failedActions = telemetryRepository.loggedEvents
-                .filter { it.name == "vm_op_error" }
-                .map { it.params["action"] }
+            val failedActions = telemetryRepository.failedOperations().map { it.action }
             assertEquals(
-                listOf(AnalyticsValue.Str("restoreThemeAfterHoliday"), AnalyticsValue.Str("pendingHolidayGreeting")),
+                listOf("restoreThemeAfterHoliday", "pendingHolidayGreeting"),
                 failedActions,
             )
         }
@@ -268,8 +266,7 @@ class SeasonalThemeOverlayViewModelTest {
 
         assertNull(viewModel.state.value.greeting)
         assertTrue(HolidayGreetingPresence.claim(), "a failed save frees the slot")
-        val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
-        assertEquals(AnalyticsValue.Str("answerHolidayGreeting"), error.params["action"])
+        assertEquals("answerHolidayGreeting", telemetryRepository.failedOperations().single().action)
     }
 
     private fun themeWith(paletteId: String, dynamic: Boolean) = ThemePreferencesState(

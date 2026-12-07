@@ -46,6 +46,8 @@ android {
 dependencies {
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:designsystem"))
+    // A drawer action can carry the analytics event the shell reports when it is tapped.
+    api(project(":library:core:telemetry"))
 
     // Navigation3. The shell's back stacks save their keys through kotlinx.serialization, so keys
     // declared here and by apps need the runtime on the API.

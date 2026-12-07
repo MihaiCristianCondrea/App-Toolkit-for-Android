@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
@@ -68,9 +70,10 @@ class DrawerBuilder internal constructor() {
         @StringRes label: Int,
         icon: IconSource,
         @StringRes shortLabel: Int? = null,
+        analyticsEvent: AnalyticsEvent? = null,
         onClick: (Context) -> Unit,
     ) {
-        entries += DrawerEntry.Action(label, icon, onClick, shortLabel)
+        entries += DrawerEntry.Action(label, icon, onClick, shortLabel, analyticsEvent)
     }
 
     /** The Support page: rating, sharing and donations. The support feature registers it. */

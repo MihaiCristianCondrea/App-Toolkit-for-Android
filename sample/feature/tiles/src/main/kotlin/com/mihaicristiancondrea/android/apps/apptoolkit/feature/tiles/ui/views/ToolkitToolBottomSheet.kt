@@ -30,10 +30,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
-import androidx.compose.runtime.LaunchedEffect
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.toolOpenedEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolSheetVisit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.BellToolSheet
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
@@ -73,10 +71,7 @@ fun ToolkitToolBottomSheet(
     onSetupTile: () -> Unit,
     startReaction: Boolean = false,
 ) {
-    val telemetry = LocalTelemetry.current
-    LaunchedEffect(tile.id) {
-        telemetry.logEvent(toolOpenedEvent(tile.id))
-    }
+    ToolSheetVisit(toolId = tile.id)
     when (tile.id) {
         ToolkitTileIds.PROTRACTOR -> {
             ProtractorToolSheet(onClose = onClose)

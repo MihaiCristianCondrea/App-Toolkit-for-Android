@@ -35,14 +35,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DISPLAY_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.LanguageDestinations
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayThemeModeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.extensions.openLanguageSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
@@ -73,7 +68,6 @@ import org.koin.compose.viewmodel.koinViewModel
 fun DisplaySettingsScreen() {
     val startup: StartupDestinations? = getKoin().getOrNull()
     val navigator = LocalShellNavigator.current
-    val telemetry = LocalTelemetry.current
     val viewModel: DisplaySettingsViewModel = koinViewModel()
     val state: DisplaySettingsUiState by viewModel.state.collectAsStateWithLifecycle()
     val settings: DisplaySettings? = (state.settings as? Loadable.Ready)?.value
@@ -98,29 +92,14 @@ fun DisplaySettingsScreen() {
                 } else {
                     ThemeMode.LIGHT
                 }
-                telemetry.logEvent(event = displayThemeModeEvent(mode = targetMode))
                 viewModel.onEvent(event = DisplaySettingsEvent.ThemeModeChanged(mode = targetMode))
             },
-            onOpenThemeSettings = {
-                telemetry.logEvent(
-                    event = displayActionEvent(
-                        actionName = DisplaySettingsActionNames.OPEN_THEME_SETTINGS,
-                        preferenceKey = DisplaySettingsPreferenceKeys.THEME_SETTINGS,
-                        value = DisplaySettingsActionNames.THEME_REDIRECT,
-                    ),
-                )
-                navigator.navigate(key = ThemeSettingsScreen)
-            },
+            onOpenThemeSettings = { navigator.navigate(key = ThemeSettingsScreen) },
             onOpenStartupPage = { showStartupDialog = true },
             onOpenLanguage = {
+                // A change made in the system's language settings is not seen here; the shell
+                // reports the language in use as the `app_language` user property.
                 val destination: String = context.openLanguageSettings()
-                telemetry.logEvent(
-                    event = displayActionEvent(
-                        actionName = DisplaySettingsActionNames.OPEN_LANGUAGE_SETTINGS,
-                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
-                        value = destination,
-                    ),
-                )
                 if (destination == LanguageDestinations.IN_APP_DIALOG) {
                     showLanguageDialog = true
                 }
@@ -136,13 +115,6 @@ fun DisplaySettingsScreen() {
             onDismiss = { showStartupDialog = false },
             onStartupSelected = { selectedDestination: String ->
                 viewModel.onEvent(event = DisplaySettingsEvent.StartupRouteChanged(route = selectedDestination))
-                telemetry.logEvent(
-                    event = displayActionEvent(
-                        actionName = DisplaySettingsActionNames.CHANGE_STARTUP_DESTINATION,
-                        preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
-                        value = selectedDestination,
-                    ),
-                )
             },
         )
     }
@@ -154,13 +126,6 @@ fun DisplaySettingsScreen() {
             onLanguageSelected = { newLanguageCode: String ->
                 viewModel.onEvent(event = DisplaySettingsEvent.LanguageChanged(language = newLanguageCode))
                 showLanguageDialog = false
-                telemetry.logEvent(
-                    event = displayActionEvent(
-                        actionName = DisplaySettingsActionNames.CHANGE_LANGUAGE,
-                        preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
-                        value = newLanguageCode,
-                    ),
-                )
                 AppCompatDelegate.setApplicationLocales(
                     LocaleListCompat.forLanguageTags(newLanguageCode),
                 )

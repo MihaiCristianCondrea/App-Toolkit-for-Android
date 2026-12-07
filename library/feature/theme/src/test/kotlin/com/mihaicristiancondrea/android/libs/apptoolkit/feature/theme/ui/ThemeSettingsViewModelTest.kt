@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
@@ -106,8 +105,7 @@ class ThemeSettingsViewModelTest {
         val failed = assertIs<Loadable.Failed>(viewModel.state.value.preferences)
         assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), failed.message)
         assertTrue(failed.retryable)
-        val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
-        assertEquals(AnalyticsValue.Str("observePreferences"), error.params["action"])
+        assertEquals("observePreferences", telemetryRepository.failedOperations().single().action)
     }
 
     @Test
@@ -221,9 +219,9 @@ class ThemeSettingsViewModelTest {
         assertEquals(UiText.StringResource(CoreUiR.string.screen_error_generic), message.text)
         assertTrue(message.isError)
         assertEquals(FakeThemePreferencesRepository.DefaultPreferences, viewModel.loadedPreferences())
-        val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
-        assertEquals(AnalyticsValue.Str("persistThemeSetting"), error.params["action"])
-        assertEquals(AnalyticsValue.Str("static_palette"), error.params["setting"])
+        val error = telemetryRepository.failedOperations().single()
+        assertEquals("persistThemeSetting", error.action)
+        assertEquals("static_palette", error.attributes["setting"])
     }
 
     @Test

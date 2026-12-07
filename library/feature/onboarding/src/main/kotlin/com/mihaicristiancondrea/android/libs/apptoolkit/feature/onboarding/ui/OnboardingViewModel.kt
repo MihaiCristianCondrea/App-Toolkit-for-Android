@@ -19,16 +19,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.ONBOARDING_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingStepViewEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingTutorialBeginEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingTutorialCompleteEvent
@@ -89,22 +85,6 @@ class OnboardingViewModel(
                 direction = event.direction.trackingLabel,
             ),
         )
-        if (event.direction == OnboardingStepDirection.BACKWARD) {
-            telemetryRepository.logEvent(
-                event = onboardingActionEvent(
-                    actionName = OnboardingActionNames.STEP_BACK,
-                    params = buildMap {
-                        put(
-                            OnboardingParams.STEP_INDEX,
-                            AnalyticsValue.LongVal(value = event.index.toLong()),
-                        )
-                        event.pageKey?.let { key ->
-                            put(OnboardingParams.PAGE_KEY, AnalyticsValue.Str(value = key))
-                        }
-                    },
-                ),
-            )
-        }
     }
 
     /** A failed read is reported and the flag reads as not completed. */
@@ -161,22 +141,6 @@ class OnboardingViewModel(
                         pageKey = pageKey,
                     ),
                 )
-                if (method == OnboardingCompletionMethod.SKIP) {
-                    telemetryRepository.logEvent(
-                        event = onboardingActionEvent(
-                            actionName = OnboardingActionNames.SKIP,
-                            params = buildMap {
-                                put(
-                                    OnboardingParams.STEP_INDEX,
-                                    AnalyticsValue.LongVal(value = pageIndex.toLong()),
-                                )
-                                pageKey?.let { key ->
-                                    put(OnboardingParams.PAGE_KEY, AnalyticsValue.Str(value = key))
-                                }
-                            },
-                        ),
-                    )
-                }
                 setState { copy(completion = OnboardingCompletion.Saved) }
             }
         }

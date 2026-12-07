@@ -21,5 +21,4 @@ internal object FaqParams {
     const val CONTENT_TYPE: String = "content_type"
     const val ITEM_ID: String = "item_id"
     const val FAQ_POSITION: String = "faq_position"
-    const val EXPANDED: String = "expanded"
 }

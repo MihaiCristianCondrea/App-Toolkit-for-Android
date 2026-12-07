@@ -49,10 +49,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.cont
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.models.FaqItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqContentTypes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqItemIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqQuestionSelectEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqSelectContentEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.contracts.FaqEvent
@@ -86,7 +84,6 @@ fun FaqScreen() {
 
     LaunchedEffect(key1 = state.openStoreListing) {
         if (state.openStoreListing) {
-            telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.STORE_LISTING_OPENED))
             context.openPlayStoreForApp(packageName = context.packageName)
             viewModel.onEvent(event = FaqEvent.StoreListingOpened)
         }
@@ -100,24 +97,15 @@ fun FaqScreen() {
             element = ToolkitFab(
                 icon = IconSource.Vector(imageVector = Icons.Outlined.RateReview),
                 label = stringResource(id = R.string.feedback),
-                onClick = {
-                    telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.FEEDBACK_SHEET_OPENED))
-                    showFeedbackSheet = true
-                },
+                onClick = { showFeedbackSheet = true },
             ),
         ),
     ) {
         FaqScreenContent(
             state = state,
             showFeedbackSheet = showFeedbackSheet,
-            onFeedbackSheetDismissed = {
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.FEEDBACK_SHEET_DISMISSED))
-                showFeedbackSheet = false
-            },
-            onRetry = {
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.RETRY_LOAD))
-                viewModel.onEvent(event = FaqEvent.Load)
-            },
+            onFeedbackSheetDismissed = { showFeedbackSheet = false },
+            onRetry = { viewModel.onEvent(event = FaqEvent.Load) },
             onRequestFeature = {
                 showFeedbackSheet = false
                 telemetry.logEvent(
@@ -139,19 +127,12 @@ fun FaqScreen() {
                 reviewHost?.let { host -> viewModel.onEvent(event = FaqEvent.RequestReview(host = host)) }
             },
             onQuestionToggled = { question, position, expanded ->
-                telemetry.logEvent(
-                    event = faqQuestionSelectEvent(
-                        faqId = question.id.value,
-                        position = position,
-                        expanded = expanded,
-                    ),
-                )
+                // Opening a question is the interest worth counting; closing it again is not another.
+                if (expanded) {
+                    telemetry.logEvent(event = faqQuestionSelectEvent(faqId = question.id.value, position = position))
+                }
             },
-            onShowMoreQuestions = {
-                telemetry.logEvent(
-                    event = faqActionEvent(actionName = FaqActionNames.SHOW_MORE_QUESTIONS),
-                )
-            },
+            onShowMoreQuestions = {},
             onContactUs = {
                 telemetry.logEvent(
                     event = faqSelectContentEvent(

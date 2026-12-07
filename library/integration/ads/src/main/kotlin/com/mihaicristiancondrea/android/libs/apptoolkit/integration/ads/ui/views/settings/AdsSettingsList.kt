@@ -35,7 +35,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.anim
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchCardItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsPrivacyPreferenceEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -88,7 +87,6 @@ internal fun AdsSettingsList(
                     enabled = preferences.adsEnabled,
                     summary = stringResource(id = R.string.summary_ads_personalized_ads),
                     onClick = onOpenPrivacyForm,
-                    ga4Event = adsPrivacyPreferenceEvent(),
                 )
             }
         }

@@ -19,8 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.lifecycle.viewModelScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
@@ -29,16 +27,20 @@ import kotlinx.coroutines.launch
 import kotlin.coroutines.cancellation.CancellationException
 
 /**
- * A [ScreenViewModel] that reports to Firebase: a breadcrumb when it is created and for every
- * event, and for each operation a start breadcrumb and `vm_op_start` event, and on failure an error
- * breadcrumb, a `vm_op_error` event and a Crashlytics report.
+ * A [ScreenViewModel] that reports its operations as crash diagnostics: a breadcrumb when it is
+ * created and for every event, a `vm_op_start` breadcrumb when an operation starts, and on failure
+ * a `vm_op_error` breadcrumb and a Crashlytics report carrying the ViewModel and action.
  *
- * The messages, keys and events are fixed: dashboards and Crashlytics filters read them.
+ * None of this reaches product analytics. Operations start for every load, stream and tap, so as
+ * GA4 events they once made up more than a third of all events and said nothing about what people
+ * do; a feature reports its product events itself, through [telemetryRepository].
  *
- * @param screenName The name reported as the `screen` key and parameter.
- * @param viewModelName The name reported as the breadcrumb `viewModel` key and the GA4
- * `view_model` parameter. It is passed in rather than read from the class because R8 renames
- * classes in release builds, which would make those values unreadable. Defaults to [screenName].
+ * The messages and keys are fixed: Crashlytics filters read them.
+ *
+ * @param screenName The name reported as the breadcrumb `screen` key.
+ * @param viewModelName The name reported as the breadcrumb `viewModel` key and the Crashlytics
+ * `view_model` key. It is passed in rather than read from the class because R8 renames classes in
+ * release builds, which would make those values unreadable. Defaults to [screenName].
  */
 abstract class LoggedScreenViewModel<S, E : Any>(
     initialState: S,
@@ -90,25 +92,14 @@ abstract class LoggedScreenViewModel<S, E : Any>(
             },
         )
 
-        telemetryRepository.logEvent(
-            AnalyticsEvent(
-                name = "vm_op_start",
-                params = buildMap {
-                    put("screen", AnalyticsValue.Str(screenName))
-                    put("view_model", AnalyticsValue.Str(viewModelName))
-                    put("action", AnalyticsValue.Str(action))
-                    putAll(extra.toAnalyticsParams())
-                },
-            ),
-        )
     }
 
     /**
-     * Shape A: runs [block] as the operation [action], now, in `viewModelScope`. Logs its start,
+     * Shape A: runs [block] as the operation [action], now, in `viewModelScope`. Logs its start as a breadcrumb,
      * and if it throws, reports the failure and calls [onError]. Cancellation is passed through,
      * never reported. Use it for one-shot work: a load, a save, a request.
      *
-     * @param extra Attributes added to the operation's breadcrumbs and events.
+     * @param extra Attributes added to the operation's breadcrumbs and Crashlytics report.
      */
     protected fun launchReport(
         action: String,
@@ -126,7 +117,7 @@ abstract class LoggedScreenViewModel<S, E : Any>(
      * Shape B for an expensive stream: follows this flow into state only while the screen collects
      * [state], the way `stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), initial)`
      * does. Collection starts when the screen starts collecting, stops [STOP_TIMEOUT_MILLIS] after it
-     * stops, and starts over when it returns, logging `vm_op_start` each time. A failure is reported
+     * stops, and starts over when it returns, logging a `vm_op_start` breadcrumb each time. A failure is reported
      * and handed to [onError]; the next return, or a restart of the returned [Job], collects again.
      *
      * Opt in for a stream that costs something while nobody looks: location, sensors, a socket,
@@ -134,7 +125,7 @@ abstract class LoggedScreenViewModel<S, E : Any>(
      * not miss a value; tests subscribe first, with `collectInBackground(viewModel.state)` from
      * `:library:core:testing`. A cheap stream, such as a DataStore preference, uses [collectReport].
      *
-     * @param extra Attributes added to the operation's breadcrumbs and events.
+     * @param extra Attributes added to the operation's breadcrumbs and Crashlytics report.
      */
     protected fun <V> Flow<V>.observeReport(
         action: String,
@@ -158,7 +149,7 @@ abstract class LoggedScreenViewModel<S, E : Any>(
      * flow that must not miss a value while the screen is in the background, such as a purchase's
      * results. A stream that is expensive to keep running opts into [observeReport].
      *
-     * @param extra Attributes added to the operation's breadcrumbs and events.
+     * @param extra Attributes added to the operation's breadcrumbs and Crashlytics report.
      */
     protected fun <V> Flow<V>.collectReport(
         action: String,
@@ -203,7 +194,7 @@ abstract class LoggedScreenViewModel<S, E : Any>(
         }
     }
 
-    /** Logs the error breadcrumb and the `vm_op_error` event, then reports [throwable]. */
+    /** Logs the error breadcrumb, then reports [throwable] to Crashlytics. */
     private fun reportOperationError(
         action: String,
         extra: Map<String, String>,
@@ -218,19 +209,6 @@ abstract class LoggedScreenViewModel<S, E : Any>(
                 put(Breadcrumb.Keys.ERROR, errorClass)
                 putAll(extra)
             },
-        )
-
-        telemetryRepository.logEvent(
-            AnalyticsEvent(
-                name = "vm_op_error",
-                params = buildMap {
-                    put("screen", AnalyticsValue.Str(screenName))
-                    put("view_model", AnalyticsValue.Str(viewModelName))
-                    put("action", AnalyticsValue.Str(action))
-                    put("error_class", AnalyticsValue.Str(errorClass))
-                    putAll(extra.toAnalyticsParams())
-                },
-            ),
         )
 
         telemetryRepository.reportViewModelError(
@@ -254,9 +232,6 @@ abstract class LoggedScreenViewModel<S, E : Any>(
             name.isNotEmpty() && name.none { it == '@' || it == '.' || it == '$' }
         return if (looksLikeSourceName) name else this::class.java.simpleName
     }
-
-    private fun Map<String, String>.toAnalyticsParams(): Map<String, AnalyticsValue> =
-        entries.associate { (key, value) -> key to AnalyticsValue.Str(value) }
 
     companion object {
         object Breadcrumb {

@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.trackToolExposure
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -78,6 +82,7 @@ internal fun PlayChanceSection(
     onRoll: () -> Unit,
     onOpenTool: (String) -> Unit,
 ) {
+    val exposure: ToolExposure? = LocalToolExposure.current
     val wheelTile = tools.firstOrNull { it.id == ToolkitTileIds.DECISION_WHEEL }
     val randomTile = tools.firstOrNull { it.id == ToolkitTileIds.RANDOM_NUMBER }
     val pair = tools.filter {
@@ -103,7 +108,12 @@ internal fun PlayChanceSection(
                     inner = inner,
                 )
                 val colors = ToolCardDefaults.colors(accent = tile.accent)
-                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape, colors = colors) {
+                ChanceCard(
+                    onClick = { onOpenTool(tile.id) },
+                    shape = shape,
+                    colors = colors,
+                    modifier = Modifier.trackToolExposure(exposure = exposure, toolId = tile.id),
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -146,7 +156,12 @@ internal fun PlayChanceSection(
                     inner = inner,
                 )
                 val colors = ToolCardDefaults.colors(accent = tile.accent)
-                ChanceCard(onClick = { onOpenTool(tile.id) }, shape = shape, colors = colors) {
+                ChanceCard(
+                    onClick = { onOpenTool(tile.id) },
+                    shape = shape,
+                    colors = colors,
+                    modifier = Modifier.trackToolExposure(exposure = exposure, toolId = tile.id),
+                ) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
@@ -215,7 +230,8 @@ internal fun PlayChanceSection(
                             colors = colors,
                             modifier = Modifier
                                 .weight(weight = 1f)
-                                .fillMaxHeight(),
+                                .fillMaxHeight()
+                                .trackToolExposure(exposure = exposure, toolId = tile.id),
                             centered = true,
                         ) {
                             WidgetLabel(

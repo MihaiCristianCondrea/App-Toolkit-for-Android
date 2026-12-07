@@ -48,11 +48,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.StateContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.ISSUE_REPORTER_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterFormatDescriptionEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterToggleDeviceInfoEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueSubmissionState
@@ -84,7 +81,6 @@ fun IssueReporterBottomSheet(
     val viewModel: IssueReporterViewModel = koinViewModel()
     val state: IssueReporterUiState by viewModel.state.collectAsStateWithLifecycle()
     val messages: ImmutableList<UiMessage> by viewModel.messages.collectAsStateWithLifecycle()
-    val telemetry = LocalTelemetry.current
 
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -114,13 +110,8 @@ fun IssueReporterBottomSheet(
                 onSend = { viewModel.onEvent(event = IssueReporterEvent.Send) },
                 onDeviceInfoExpandedChange = { expanded ->
                     if (expanded) viewModel.onEvent(event = IssueReporterEvent.RequestDeviceInfo)
-                    telemetry.logEvent(event = issueReporterToggleDeviceInfoEvent(expanded = expanded))
                 },
-                onMarkdownFormat = { action ->
-                    telemetry.logEvent(
-                        event = issueReporterFormatDescriptionEvent(format = action.analyticsName),
-                    )
-                },
+                onMarkdownFormat = {},
                 onDone = dismiss,
             )
         }

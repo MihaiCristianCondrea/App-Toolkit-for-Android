@@ -107,7 +107,7 @@ class StartupViewModelTest {
             advance()
 
             assertEquals(ConsentRequestStatus.Settled, viewModel.state.value.consent)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     /**
@@ -127,7 +127,7 @@ class StartupViewModelTest {
         runCurrent()
 
         assertEquals(ConsentRequestStatus.Settled, viewModel.state.value.consent)
-        assertTrue(telemetryRepository.loggedEvents.none { it.name == "vm_op_error" })
+        assertTrue(telemetryRepository.failedOperations().isEmpty())
     }
 
     @Test
@@ -143,7 +143,7 @@ class StartupViewModelTest {
 
             assertEquals(2, repository.requests)
             assertEquals(ConsentRequestStatus.Pending, viewModel.state.value.consent)
-            assertTrue(telemetryRepository.loggedEvents.none { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isEmpty())
             advance()
         }
 
@@ -216,7 +216,7 @@ class StartupViewModelTest {
             advance()
 
             assertEquals(emptyList(), viewModel.state.value.permissionRequest)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     private class FakeStartupPermissionsRepository(

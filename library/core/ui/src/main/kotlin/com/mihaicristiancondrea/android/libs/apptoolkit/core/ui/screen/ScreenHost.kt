@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
+
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
@@ -86,8 +88,9 @@ import kotlinx.coroutines.flow.first
  *
  * **Status.** [status], when given, is reported as a `screen_state` event at the start of each
  * visit and whenever its [TrackedStatus.trackingLabel] changes, never twice in a row for the same
- * label. A screen with nothing that loads passes none, and a screen with several loading sections
- * passes the one that says how the screen is doing, or a status of its own.
+ * label, and only when [TrackedStatus.isReported]: by default an error or an empty result. A
+ * screen with nothing that loads passes none, and a screen with several loading sections passes
+ * the one that says how the screen is doing, or a status of its own.
  *
  * @param screen the stable name and class reported for this screen.
  * @param status what the screen shows now, such as its main `Loadable`, or null.
@@ -126,7 +129,7 @@ fun ScreenHost(
     if (fabs != null) {
         ScaffoldFabs(fabs)
     }
-    CompositionLocalProvider(LocalScreenEntrance provides entrance) {
+    CompositionLocalProvider(LocalScreenEntrance provides entrance, LocalScreenVisit provides tracker) {
         // Watches the screen's scrolling, so rows a scroll brings in appear rather than enter.
         Box(Modifier.nestedScroll(entrance.scrollWatcher), propagateMinConstraints = true) {
             content()
@@ -143,7 +146,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity: Activity? = LocalActivity.current
     val label: String? = status?.trackingLabel
-    val currentLabel by rememberUpdatedState(label)
+    val currentStatus by rememberUpdatedState(status)
     val currentTelemetry by rememberUpdatedState(telemetry)
 
     DisposableEffect(lifecycleOwner, tracker) {
@@ -151,7 +154,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
-                    tracker.onResumed(currentLabel, currentTelemetry)
+                    tracker.onResumed(currentStatus, currentTelemetry)
                     entrance.resumed = true
                     entrance.settled = true
                 }
@@ -169,7 +172,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
             tracker.onDisposed(changingConfigurations())
         }
     }
-    LaunchedEffect(tracker, label) { tracker.onStatus(label, currentTelemetry) }
+    LaunchedEffect(tracker, label) { tracker.onStatus(currentStatus, currentTelemetry) }
     val cue: EntranceCue? = LocalEntranceCue.current
     if (cue != null) {
         // The entrance may begin before the transition ends: once the screen is started and the

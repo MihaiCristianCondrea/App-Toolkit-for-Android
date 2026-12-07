@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /**
@@ -107,10 +108,15 @@ fun AnalyticsReporter.logViewItem(
     )
 }
 
-/** Logs standard GA4 `view_item_list` event with optional parameters `item_list_id` and `item_list_name`. */
+/**
+ * Logs standard GA4 `view_item_list` event with optional parameters `item_list_id` and
+ * `item_list_name`, and the [items] shown. To report what scrolled into view rather than what the
+ * list holds, use `rememberItemListExposure` instead.
+ */
 fun AnalyticsReporter.logViewItemList(
     itemListId: String? = null,
     itemListName: String? = null,
+    items: List<AnalyticsItem> = emptyList(),
 ) {
     logEvent(
         AnalyticsEvent(
@@ -123,6 +129,7 @@ fun AnalyticsReporter.logViewItemList(
                     put("item_list_name", AnalyticsValue.Str(itemListName))
                 }
             },
+            items = items,
         )
     )
 }

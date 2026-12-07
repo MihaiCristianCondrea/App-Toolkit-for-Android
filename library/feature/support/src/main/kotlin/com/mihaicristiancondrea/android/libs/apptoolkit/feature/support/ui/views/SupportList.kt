@@ -41,7 +41,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Me
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportPreferenceKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.supportPreferenceTapEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.externalLinkEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.ShortenLinkConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.views.ads.SupportNativeAdCard
@@ -95,7 +96,6 @@ internal fun SupportList(
                     ) {
                         DonationButton(
                             productId = DonationProductIds.LOW_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_LOW,
                             option = donationOptions[DonationProductIds.LOW_DONATION],
                             isBillingInProgress = isBillingInProgress,
                             onDonate = onDonate,
@@ -104,7 +104,6 @@ internal fun SupportList(
                         MediumHorizontalSpacer()
                         DonationButton(
                             productId = DonationProductIds.NORMAL_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_NORMAL,
                             option = donationOptions[DonationProductIds.NORMAL_DONATION],
                             isBillingInProgress = isBillingInProgress,
                             onDonate = onDonate,
@@ -119,7 +118,6 @@ internal fun SupportList(
                     ) {
                         DonationButton(
                             productId = DonationProductIds.HIGH_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_HIGH,
                             option = donationOptions[DonationProductIds.HIGH_DONATION],
                             isBillingInProgress = isBillingInProgress,
                             onDonate = onDonate,
@@ -128,7 +126,6 @@ internal fun SupportList(
                         MediumHorizontalSpacer()
                         DonationButton(
                             productId = DonationProductIds.EXTREME_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_EXTREME,
                             option = donationOptions[DonationProductIds.EXTREME_DONATION],
                             isBillingInProgress = isBillingInProgress,
                             onDonate = onDonate,
@@ -152,10 +149,7 @@ internal fun SupportList(
                     .fillMaxWidth()
                     .padding(all = MaterialTheme.spacing.large),
                 onClick = onOpenWebAd,
-                ga4Event = supportPreferenceTapEvent(
-                    preferenceKey = SupportPreferenceKeys.WEB_AD,
-                    destination = ShortenLinkConstants.LINKVERTISE_APP_DIRECT_LINK,
-                ),
+                ga4Event = externalLinkEvent(screen = SUPPORT_SCREEN_NAME, link = SupportPreferenceKeys.WEB_AD),
                 icon = IconSource.Vector(imageVector = Icons.Outlined.Paid),
                 label = stringResource(id = R.string.web_ad),
             )
@@ -178,7 +172,6 @@ internal fun SupportList(
 @Composable
 private fun DonationButton(
     productId: String,
-    preferenceKey: String,
     option: DonationOption?,
     isBillingInProgress: Boolean,
     onDonate: (productId: String) -> Unit,
@@ -189,10 +182,6 @@ private fun DonationButton(
         style = GeneralButtonStyle.Tonal,
         modifier = modifier,
         onClick = { onDonate(productId) },
-        ga4Event = supportPreferenceTapEvent(
-            preferenceKey = preferenceKey,
-            productId = productId,
-        ),
         enabled = eligibleOption != null && !isBillingInProgress,
         icon = IconSource.Vector(imageVector = Icons.Outlined.Paid),
         label = if (eligibleOption != null) {

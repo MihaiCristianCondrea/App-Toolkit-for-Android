@@ -82,7 +82,7 @@ class ToolkitTilesViewModelTest {
             (categories.message as UiText.StringResource).resourceId,
         )
         assertTrue(categories.retryable)
-        assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+        assertTrue(telemetryRepository.failedOperations().isNotEmpty())
     }
 
     @Test

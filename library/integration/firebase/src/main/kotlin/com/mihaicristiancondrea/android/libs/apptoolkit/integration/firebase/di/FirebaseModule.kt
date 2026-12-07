@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.di
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.SettingsTestLabLocalDataSource
+import org.koin.android.ext.koin.androidContext
+
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsObserver
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.ObservedTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
@@ -32,7 +35,7 @@ val firebaseModule: Module = module {
     single<TelemetryRepository> {
         val scope = this
         ObservedTelemetryRepository(
-            delegate = FirebaseTelemetryRepository(),
+            delegate = FirebaseTelemetryRepository(testLab = SettingsTestLabLocalDataSource(androidContext())),
             observers = { scope.getAll<AnalyticsObserver>() },
         )
     }

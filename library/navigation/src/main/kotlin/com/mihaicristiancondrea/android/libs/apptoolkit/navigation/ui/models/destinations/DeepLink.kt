@@ -15,13 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations
 
-internal object DisplaySettingsActionNames {
-    const val OPEN_THEME_SETTINGS: String = "open_theme_settings"
-    const val THEME_REDIRECT: String = "theme_redirect"
-    const val OPEN_STARTUP_DIALOG: String = "open_startup_dialog"
-    const val CHANGE_STARTUP_DESTINATION: String = "change_startup_destination"
-    const val OPEN_LANGUAGE_SETTINGS: String = "open_language_settings"
-    const val CHANGE_LANGUAGE: String = "change_language"
-}
+import android.content.Intent
+import androidx.navigation3.runtime.NavKey
+
+/**
+ * One deep link of a graph: the destination [key] returns for an intent, and the [entryPoint] the
+ * app reports when an intent it matches opens the app.
+ */
+internal data class DeepLink(
+    val entryPoint: String,
+    val key: (Intent) -> NavKey?,
+)

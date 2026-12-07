@@ -23,6 +23,8 @@ import com.google.firebase.crashlytics.CustomKeysAndValues
 import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.TestLabLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import io.mockk.every
 import io.mockk.mockk
@@ -48,6 +50,7 @@ class FirebaseTelemetryRepositoryTest {
         every { anyConstructed<Bundle>().putString(any(), any()) } returns Unit
         every { anyConstructed<Bundle>().putLong(any(), any()) } returns Unit
         every { anyConstructed<Bundle>().putDouble(any(), any()) } returns Unit
+        every { anyConstructed<Bundle>().putParcelableArray(any(), any()) } returns Unit
 
         analytics = mockk(relaxed = true)
         crashlytics = mockk(relaxed = true)
@@ -71,6 +74,58 @@ class FirebaseTelemetryRepositoryTest {
 
         controller.setAnalyticsEnabled(false)
         verify { analytics.setAnalyticsCollectionEnabled(false) }
+    }
+
+    @Test
+    fun `logEvent sends items as GA4's items array, capped at 200`() {
+        val items = (0 until 205).map { index -> AnalyticsItem(itemId = "tool_$index", itemCategory = "play", index = index) }
+
+        controller.logEvent(AnalyticsEvent(name = "view_item_list", items = items))
+
+        val sent = slot<Array<android.os.Parcelable>>()
+        verify { anyConstructed<Bundle>().putParcelableArray(FirebaseAnalytics.Param.ITEMS, capture(sent)) }
+        assertEquals(200, sent.captured.size)
+        verify { anyConstructed<Bundle>().putString(FirebaseAnalytics.Param.ITEM_ID, "tool_0") }
+        verify { anyConstructed<Bundle>().putString(FirebaseAnalytics.Param.ITEM_CATEGORY, "play") }
+        verify { anyConstructed<Bundle>().putLong(FirebaseAnalytics.Param.INDEX, 0L) }
+    }
+
+    @Test
+    fun `an event without items sends no items array`() {
+        controller.logEvent(AnalyticsEvent(name = "tool_used"))
+
+        verify(exactly = 0) { anyConstructed<Bundle>().putParcelableArray(any(), any()) }
+    }
+
+    @Test
+    fun `on a Test Lab device analytics stays off and nothing is reported, while consent and crash reporting work`() {
+        val testLab = FirebaseTelemetryRepository(
+            analyticsProvider = { analytics },
+            crashlyticsProvider = { crashlytics },
+            performanceProvider = { performance },
+            testLab = object : TestLabLocalDataSource {
+                override val isTestLabDevice: Boolean = true
+            },
+        )
+
+        testLab.setAnalyticsEnabled(true)
+        testLab.logEvent(AnalyticsEvent(name = "tool_used"))
+        testLab.logScreenView(screenName = "Settings")
+        testLab.setUserProperty(name = "theme_mode", value = "dark")
+        testLab.setCrashlyticsEnabled(true)
+        testLab.updateConsent(
+            analyticsGranted = true,
+            adStorageGranted = false,
+            adUserDataGranted = false,
+            adPersonalizationGranted = false,
+        )
+
+        verify { analytics.setAnalyticsCollectionEnabled(false) }
+        verify(exactly = 0) { analytics.setAnalyticsCollectionEnabled(true) }
+        verify(exactly = 0) { analytics.logEvent(any(), any()) }
+        verify(exactly = 0) { analytics.setUserProperty(any(), any()) }
+        verify { crashlytics.isCrashlyticsCollectionEnabled = true }
+        verify { analytics.setConsent(any()) }
     }
 
     @Test

@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.a
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingStepDirection
 
@@ -72,20 +72,9 @@ internal fun onboardingStepViewEvent(
     },
 )
 
-internal fun onboardingActionEvent(
-    actionName: String,
-    params: Map<String, AnalyticsValue> = emptyMap(),
-): AnalyticsEvent = AnalyticsEvent(
-    name = OnboardingEventNames.ACTION,
-    params = buildMap {
-        put(OnboardingParams.SCREEN, AnalyticsValue.Str(value = ONBOARDING_SCREEN_NAME))
-        put(SettingsAnalytics.Params.ACTION_NAME, AnalyticsValue.Str(value = actionName))
-        putAll(params)
-    },
-)
-
-internal fun onboardingThemeCustomizedEvent(setting: String): AnalyticsEvent =
-    onboardingActionEvent(
-        actionName = OnboardingActionNames.THEME_CUSTOMIZED,
-        params = mapOf(OnboardingParams.SETTING to AnalyticsValue.Str(value = setting)),
-    )
+/**
+ * The `settings_change` event for a theme choice made on onboarding's theme page, under the same
+ * keys and values as the Theme screen, so the two are compared by `screen`.
+ */
+internal fun onboardingThemeSettingEvent(setting: String, value: String): AnalyticsEvent =
+    settingChangeEvent(screen = ONBOARDING_SCREEN_NAME, setting = setting, value = value)

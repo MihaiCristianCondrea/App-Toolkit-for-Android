@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
@@ -72,9 +71,7 @@ class PrivacyViewModelTest {
 
             assertEquals(loaded, viewModel.state.value)
             assertTrue(
-                telemetryRepository.loggedEvents.any { event ->
-                    event.name == "vm_op_start" && event.params["action"] == AnalyticsValue.Str("openPrivacyItem")
-                }
+                telemetryRepository.startedOperations().any { operation -> operation.action == "openPrivacyItem" }
             )
         }
 }

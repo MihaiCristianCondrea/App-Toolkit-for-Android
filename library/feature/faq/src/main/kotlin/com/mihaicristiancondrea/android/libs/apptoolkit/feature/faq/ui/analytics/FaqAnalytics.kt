@@ -47,33 +47,19 @@ internal fun faqSelectContentEvent(
     )
 }
 
-/** Builds a question selection event with its zero-based position and resulting expansion state. */
+/**
+ * The `select_content` event for opening question [faqId], at its zero-based [position]. Closing a
+ * question is not reported.
+ */
 internal fun faqQuestionSelectEvent(
     faqId: String,
     position: Int,
-    expanded: Boolean,
 ): AnalyticsEvent {
     return faqSelectContentEvent(
         contentType = FaqContentTypes.FAQ_ITEM,
         itemId = faqId,
         params = mapOf(
             FaqParams.FAQ_POSITION to AnalyticsValue.LongVal(value = position.toLong()),
-            FaqParams.EXPANDED to AnalyticsValue.Bool(value = expanded),
         ),
-    )
-}
-
-/** Builds a settings action event attributed to the help screen. */
-internal fun faqActionEvent(
-    actionName: String,
-    params: Map<String, AnalyticsValue> = emptyMap(),
-): AnalyticsEvent {
-    return AnalyticsEvent(
-        name = FaqEventNames.ACTION,
-        params = buildMap {
-            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = FAQ_SCREEN_NAME))
-            put(key = SettingsAnalytics.Params.ACTION_NAME, value = AnalyticsValue.Str(value = actionName))
-            putAll(from = params)
-        },
     )
 }

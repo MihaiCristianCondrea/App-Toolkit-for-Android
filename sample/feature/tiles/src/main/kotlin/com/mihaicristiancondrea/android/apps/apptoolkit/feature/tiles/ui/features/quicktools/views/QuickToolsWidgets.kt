@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.trackToolExposure
+
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -57,20 +61,25 @@ internal fun QuickToolsWidgets(
     onLevel: (Int) -> Unit,
 ) {
     val single = tools.singleOrNull()
+    val exposure: ToolExposure? = LocalToolExposure.current
     when (single?.id) {
         ToolkitTileIds.BREATHING -> return BreatheCard(
             tile = single,
             onOpen = { onOpen(single) },
+            modifier = Modifier.trackToolExposure(exposure = exposure, toolId = single.id),
         )
 
         ToolkitTileIds.MATERIAL_COLORS -> return MaterialColorsCard(
             tile = single,
             onOpen = { onOpen(single) },
+            modifier = Modifier.trackToolExposure(exposure = exposure, toolId = single.id),
         )
 
         ToolkitTileIds.WATER_EJECT -> return WaterEjectWidget(
             tile = single,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier
+                .fillMaxWidth()
+                .trackToolExposure(exposure = exposure, toolId = single.id),
             onOpen = { onOpen(single) },
         )
     }
@@ -79,6 +88,7 @@ internal fun QuickToolsWidgets(
         val modifier = Modifier
             .weight(weight = 1f)
             .fillMaxHeight()
+            .trackToolExposure(exposure = exposure, toolId = tile.id)
         when (tile.id) {
             ToolkitTileIds.COMPASS -> {
                 val currentLive = live()

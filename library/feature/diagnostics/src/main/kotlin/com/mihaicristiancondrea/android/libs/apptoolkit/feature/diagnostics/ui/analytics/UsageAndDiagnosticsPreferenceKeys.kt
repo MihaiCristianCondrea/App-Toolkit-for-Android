@@ -19,5 +19,4 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.
 
 internal object UsageAndDiagnosticsPreferenceKeys {
     const val USAGE_AND_DIAGNOSTICS: String = "usage_and_diagnostics"
-    const val PRIVACY_CHOICES: String = "advanced_privacy_settings"
 }

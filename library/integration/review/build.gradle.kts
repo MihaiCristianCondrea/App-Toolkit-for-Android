@@ -41,6 +41,8 @@ dependencies {
     implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
+    // The ready-made product analytics in `ui/analytics` report through its `AnalyticsReporter`.
+    api(project(":library:core:telemetry"))
     api(project(":library:core:datastore"))
     implementation(libs.google.play.review.ktx)
 }

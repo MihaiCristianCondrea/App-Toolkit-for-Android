@@ -18,6 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.WEATHER_EFFECT_SETTING
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.themeSettingEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
@@ -60,23 +64,44 @@ class ThemeSettingsViewModel(
         when (event) {
             is ThemeSettingsEvent.Load -> observePreferences()
 
-            is ThemeSettingsEvent.SelectThemeMode -> persist(setting = ThemeSettingsOperationNames.Settings.THEME_MODE) {
+            is ThemeSettingsEvent.SelectThemeMode -> persist(
+                setting = ThemeSettingsOperationNames.Settings.THEME_MODE,
+                change = themeSettingEvent(
+                    setting = SettingsAnalytics.Settings.THEME_MODE,
+                    value = SettingsAnalytics.themeModeValue(mode = event.mode),
+                ),
+            ) {
                 preferences.selectThemeMode(mode = event.mode)
             }
 
-            is ThemeSettingsEvent.SetAmoledMode -> persist(setting = ThemeSettingsOperationNames.Settings.AMOLED_MODE) {
+            is ThemeSettingsEvent.SetAmoledMode -> persist(
+                setting = ThemeSettingsOperationNames.Settings.AMOLED_MODE,
+                change = themeSettingEvent(setting = SettingsAnalytics.Settings.AMOLED_MODE, value = event.enabled.toString()),
+            ) {
                 preferences.setAmoledMode(enabled = event.enabled)
             }
 
-            is ThemeSettingsEvent.SetWeatherEffect -> persist(setting = ThemeSettingsOperationNames.Settings.WEATHER_EFFECT) {
+            is ThemeSettingsEvent.SetWeatherEffect -> persist(
+                setting = ThemeSettingsOperationNames.Settings.WEATHER_EFFECT,
+                change = themeSettingEvent(setting = WEATHER_EFFECT_SETTING, value = event.effect.name.lowercase()),
+            ) {
                 seasonal.setWeatherEffect(effect = event.effect)
             }
 
-            is ThemeSettingsEvent.SelectDynamicPalette -> persist(setting = ThemeSettingsOperationNames.Settings.DYNAMIC_PALETTE) {
+            is ThemeSettingsEvent.SelectDynamicPalette -> persist(
+                setting = ThemeSettingsOperationNames.Settings.DYNAMIC_PALETTE,
+                change = themeSettingEvent(
+                    setting = SettingsAnalytics.Settings.PALETTE,
+                    value = SettingsAnalytics.dynamicPaletteValue(variant = event.variant),
+                ),
+            ) {
                 preferences.selectDynamicPalette(variant = event.variant)
             }
 
-            is ThemeSettingsEvent.SelectStaticPalette -> persist(setting = ThemeSettingsOperationNames.Settings.STATIC_PALETTE) {
+            is ThemeSettingsEvent.SelectStaticPalette -> persist(
+                setting = ThemeSettingsOperationNames.Settings.STATIC_PALETTE,
+                change = themeSettingEvent(setting = SettingsAnalytics.Settings.PALETTE, value = event.id),
+            ) {
                 preferences.selectStaticPalette(id = event.id)
             }
         }
@@ -113,12 +138,15 @@ class ThemeSettingsViewModel(
      * Saves one theme setting as the [ThemeSettingsOperationNames.PERSIST_THEME_SETTING] operation. Every
      * write runs to completion, so a quick second tap never cancels the first.
      */
-    private fun persist(setting: String, write: suspend () -> Unit) {
+    private fun persist(setting: String, change: AnalyticsEvent, write: suspend () -> Unit) {
         launchReport(
             action = ThemeSettingsOperationNames.PERSIST_THEME_SETTING,
             extra = mapOf(ThemeSettingsOperationNames.ExtraKeys.SETTING to setting),
             onError = { error -> showMessage(error.toErrorMessage()) },
-            block = write,
-        )
+        ) {
+            write()
+            // Reported once stored, so a change that failed to save is not counted.
+            telemetryRepository.logEvent(event = change)
+        }
     }
 }

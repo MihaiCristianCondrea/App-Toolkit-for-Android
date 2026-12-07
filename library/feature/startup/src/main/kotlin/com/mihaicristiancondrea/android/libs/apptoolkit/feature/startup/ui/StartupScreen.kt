@@ -40,6 +40,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.Lo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TopAppBarScaffold
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.analytics.STARTUP_SCREEN
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.analytics.permissionRequestEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts.StartupEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.ConsentRequestStatus
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.StartupUiState
@@ -65,9 +67,14 @@ fun StartupScreen() {
     val legalLinks: LegalLinks = koinInject()
     val navigator = LocalShellNavigator.current
     val activity = LocalActivity.current
+    val telemetry = LocalTelemetry.current
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestMultiplePermissions(),
-    ) { }
+    ) { results: Map<String, Boolean> ->
+        results.forEach { (permission, granted) ->
+            telemetry.logEvent(event = permissionRequestEvent(permission = permission, granted = granted))
+        }
+    }
 
     LaunchedEffect(state.permissionRequest) {
         if (state.permissionRequest.isNotEmpty()) {

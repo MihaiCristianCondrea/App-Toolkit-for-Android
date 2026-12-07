@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
@@ -91,9 +90,7 @@ class DisplaySettingsViewModelTest {
 
         assertTrue(assertIs<Loadable.Failed>(viewModel.state.value.settings).retryable)
         assertTrue(
-            telemetryRepository.loggedEvents.any { event ->
-                event.name == "vm_op_error" && event.params["action"] == AnalyticsValue.Str("observePreferences")
-            }
+            telemetryRepository.failedOperations().any { operation -> operation.action == "observePreferences" }
         )
     }
 
@@ -160,9 +157,7 @@ class DisplaySettingsViewModelTest {
         assertTrue(message.isError)
         assertEquals(CoreUiR.string.screen_error_generic, (message.text as UiText.StringResource).resourceId)
         assertTrue(
-            telemetryRepository.loggedEvents.any { event ->
-                event.name == "vm_op_error" && event.params["action"] == AnalyticsValue.Str("setBouncyButtons")
-            }
+            telemetryRepository.failedOperations().any { operation -> operation.action == "setBouncyButtons" }
         )
     }
 

@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+
 import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -76,6 +78,7 @@ internal fun ShellFrame(
     val layout = LocalShellLayout.current
     val settings = LocalShellSettings.current
     val context = LocalContext.current
+    val drawerTelemetry = LocalTelemetry.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val framed = layout.mode.keepsNavigationBeside && navigator.inShell
@@ -142,7 +145,10 @@ internal fun ShellFrame(
                         navigator.closePages()
                         navigator.navigate(entry.key)
                     }
-                    is DrawerEntry.Action -> entry.onClick(context)
+                    is DrawerEntry.Action -> {
+                        entry.analyticsEvent?.let(drawerTelemetry::logEvent)
+                        entry.onClick(context)
+                    }
                     DrawerEntry.Spacer -> Unit
                 }
             },

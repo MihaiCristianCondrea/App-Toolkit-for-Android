@@ -15,10 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
-internal object DisplaySettingsPreferenceKeys {
-    const val THEME_SETTINGS: String = "theme_settings"
-    const val STARTUP_PAGE: String = "startup_page"
-    const val LANGUAGE: String = "language"
-}
+import androidx.compose.runtime.staticCompositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisitTracker
+
+/**
+ * The visits of the screen around this point, if it is inside a `ScreenHost`: what reports once
+ * per visit, such as an item list's exposure, reads its visit number and remembers per visit here.
+ */
+internal val LocalScreenVisit = staticCompositionLocalOf<ScreenVisitTracker?> { null }

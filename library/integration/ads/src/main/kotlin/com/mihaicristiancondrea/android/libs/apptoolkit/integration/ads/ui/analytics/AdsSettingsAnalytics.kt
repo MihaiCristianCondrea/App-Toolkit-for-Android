@@ -18,13 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 
 internal const val ADS_SETTINGS_SCREEN_NAME: String = "AdsSettings"
-
 private const val ADS_SETTINGS_SCREEN_CLASS: String = "AdsSettingsScreen"
 
 internal val ADS_SETTINGS_SCREEN: TrackedScreen = TrackedScreen(
@@ -32,24 +29,10 @@ internal val ADS_SETTINGS_SCREEN: TrackedScreen = TrackedScreen(
     className = ADS_SETTINGS_SCREEN_CLASS,
 )
 
-/** The `screen` and `preference_key` parameters every ads settings GA4 event carries. */
-private fun adsPreferenceParams(preferenceKey: String): Map<String, AnalyticsValue> = mapOf(
-    SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = preferenceKey),
-)
-
-internal fun adsLearnMoreEvent(): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.LEARN_MORE),
-)
-
-internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.PREFERENCE_TOGGLE,
-    params = adsPreferenceParams(preferenceKey = preferenceKey) +
-        (SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = enabled.toString())),
-)
-
-internal fun adsPrivacyPreferenceEvent(): Ga4EventData = Ga4EventData(
-    name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = adsPreferenceParams(preferenceKey = AdsSettingsPreferenceKeys.PERSONALIZED_ADS),
-)
+/**
+ * The `settings_change` event for the ads switch [preferenceKey] (`display_ads` or `reduce_ads`)
+ * turned on or off. Opening the privacy form is not reported: it is a consent choice, and the ad
+ * SDK records its own impressions and clicks, so nothing else here is either.
+ */
+internal fun adsToggleEvent(enabled: Boolean, preferenceKey: String): AnalyticsEvent =
+    settingChangeEvent(screen = ADS_SETTINGS_SCREEN_NAME, setting = preferenceKey, enabled = enabled)

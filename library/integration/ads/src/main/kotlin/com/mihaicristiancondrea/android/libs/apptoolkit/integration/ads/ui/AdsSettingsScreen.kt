@@ -33,7 +33,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenSta
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsLearnMoreEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.AdsSettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.settings.AdsSettingsList
@@ -68,7 +70,7 @@ fun AdsSettingsScreen() {
                 }
             },
             onLearnMore = {
-                telemetry.logEvent(event = adsLearnMoreEvent())
+                telemetry.logExternalLink(screen = ADS_SETTINGS_SCREEN_NAME, link = AdsSettingsPreferenceKeys.LEARN_MORE)
                 context.openUrl(url = AppLinks.ADS_HELP_CENTER)
             },
             contentPadding = contentPadding(),

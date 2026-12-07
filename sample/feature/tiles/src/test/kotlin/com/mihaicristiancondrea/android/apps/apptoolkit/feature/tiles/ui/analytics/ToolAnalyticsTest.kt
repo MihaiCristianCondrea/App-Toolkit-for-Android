@@ -62,9 +62,9 @@ class ToolAnalyticsTest {
         .filter { it.name == ToolGa4Contract.EventName.TOOL_USED }
         .map { (it.params.getValue(ToolGa4Contract.Param.TOOL_ID) as AnalyticsValue.Str).value }
 
-    private fun startedActions(viewModelName: String): List<String> = telemetryRepository.loggedEvents
-        .filter { it.name == "vm_op_start" && it.params["view_model"] == AnalyticsValue.Str(viewModelName) }
-        .map { (it.params.getValue("action") as AnalyticsValue.Str).value }
+    private fun startedActions(viewModelName: String): List<String> = telemetryRepository.startedOperations()
+        .filter { it.viewModel == viewModelName }
+        .map { it.action }
 
     private fun morseRepository(): MorseRepository = DefaultMorseRepository(
         torchRepository = FakeTorchRepository(),
@@ -101,15 +101,15 @@ class ToolAnalyticsTest {
     }
 
     @Test
-    fun `each flip is reported as an operation of the tiles screen`() {
+    fun `each flip is a breadcrumb of the tiles screen, not an analytics event`() {
         val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository)
 
         viewModel.onEvent(CoinFlipToolEvent.Flip)
         viewModel.onEvent(CoinFlipToolEvent.Flip)
 
         assertEquals(listOf("flipCoin", "flipCoin"), startedActions(viewModelName = "CoinFlipToolViewModel"))
-        val start: AnalyticsEvent = telemetryRepository.loggedEvents.first { it.name == "vm_op_start" }
-        assertEquals(AnalyticsValue.Str(AppScreenTracking.Screens.QUICK_TOOLS.name), start.params["screen"])
+        val start: FakeTelemetryRepository.LoggedOperation = telemetryRepository.startedOperations().first()
+        assertEquals(AppScreenTracking.Screens.QUICK_TOOLS.name, start.attributes["screen"])
     }
 
     @Test

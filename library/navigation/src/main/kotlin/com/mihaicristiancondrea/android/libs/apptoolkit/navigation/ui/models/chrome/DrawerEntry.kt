@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+
 import android.content.Context
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
@@ -53,13 +55,18 @@ sealed interface DrawerEntry {
         }
     }
 
-    /** Runs [onClick] instead of navigating, for entries such as Share that leave the app. */
+    /**
+     * Runs [onClick] instead of navigating, for entries such as Share that leave the app. The shell
+     * reports [analyticsEvent], when there is one, as the entry is tapped; a link needs none, since
+     * the page it opens reports its own screen view.
+     */
     @Immutable
     class Action(
         @param:StringRes val label: Int,
         val icon: IconSource,
         val onClick: (Context) -> Unit,
         @param:StringRes override val shortLabel: Int? = null,
+        val analyticsEvent: AnalyticsEvent? = null,
     ) : DrawerEntry
 
     /** Splits the entries in two and pins those after it to the bottom edge. A divider in a menu. */

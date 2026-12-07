@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertNull
 
 class UsageAndDiagnosticsAnalyticsTest {
 
@@ -31,36 +32,22 @@ class UsageAndDiagnosticsAnalyticsTest {
     }
 
     @Test
-    fun `diagnosticsToggleEvent formats preference toggle with enabled state`() {
-        val event = diagnosticsToggleEvent(enabled = true)
+    fun `turning usage and diagnostics on is a settings_change`() {
+        val event = diagnosticsToggleEvent(enabled = true)!!
 
-        assertEquals(expected = SettingsAnalytics.Events.PREFERENCE_TOGGLE, actual = event.name)
+        assertEquals(expected = SettingsAnalytics.Events.SETTING_CHANGE, actual = event.name)
         assertEquals(
-            expected = AnalyticsValue.Str(value = USAGE_DIAGNOSTICS_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = UsageAndDiagnosticsPreferenceKeys.USAGE_AND_DIAGNOSTICS),
-            actual = event.params[SettingsAnalytics.Params.PREFERENCE_KEY],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = "true"),
-            actual = event.params[SettingsAnalytics.Params.ENABLED],
+            expected = mapOf(
+                SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = USAGE_DIAGNOSTICS_SCREEN_NAME),
+                SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = UsageAndDiagnosticsPreferenceKeys.USAGE_AND_DIAGNOSTICS),
+                SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "true"),
+            ),
+            actual = event.params,
         )
     }
 
     @Test
-    fun `diagnosticsPrivacyChoicesEvent formats preference view for privacy choices`() {
-        val event = diagnosticsPrivacyChoicesEvent()
-
-        assertEquals(expected = SettingsAnalytics.Events.PREFERENCE_VIEW, actual = event.name)
-        assertEquals(
-            expected = AnalyticsValue.Str(value = USAGE_DIAGNOSTICS_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = UsageAndDiagnosticsPreferenceKeys.PRIVACY_CHOICES),
-            actual = event.params[SettingsAnalytics.Params.PREFERENCE_KEY],
-        )
+    fun `turning usage and diagnostics off reports nothing`() {
+        assertNull(diagnosticsToggleEvent(enabled = false))
     }
 }

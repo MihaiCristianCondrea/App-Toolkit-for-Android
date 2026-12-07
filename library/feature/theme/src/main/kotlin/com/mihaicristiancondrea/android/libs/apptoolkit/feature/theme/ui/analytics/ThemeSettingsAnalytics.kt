@@ -18,13 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 
 internal const val THEME_SCREEN_NAME: String = "Theme"
-
 private const val THEME_SCREEN_CLASS: String = "ThemeSettingsScreen"
 
 internal val THEME_SCREEN: TrackedScreen = TrackedScreen(
@@ -32,43 +29,15 @@ internal val THEME_SCREEN: TrackedScreen = TrackedScreen(
     className = THEME_SCREEN_CLASS,
 )
 
-private fun themeEvent(name: String, vararg params: Pair<String, String>): AnalyticsEvent = AnalyticsEvent(
-    name = name,
-    params = buildMap {
-        put(SettingsAnalytics.Params.SCREEN, AnalyticsValue.Str(THEME_SCREEN_NAME))
-        params.forEach { (key, value) -> put(key, AnalyticsValue.Str(value)) }
-    },
-)
+/**
+ * The `setting` key of the weather effect. The theme mode, AMOLED mode and palette use the shared
+ * keys in `SettingsAnalytics.Settings`, as onboarding and display settings do.
+ */
+internal const val WEATHER_EFFECT_SETTING: String = "weather_effect"
 
-internal fun paletteTabSelectEvent(page: Int): AnalyticsEvent = themeEvent(
-    "theme_tab_select",
-    "tab" to (if (page == ThemePaletteConstants.WALLPAPER_PAGE) "wallpaper" else "other"),
-)
-
-internal fun dynamicPaletteSelectEvent(variant: Int): AnalyticsEvent = themeEvent(
-    "theme_palette_select",
-    "palette_type" to "dynamic",
-    "variant" to variant.toString(),
-)
-
-internal fun staticPaletteSelectEvent(id: String, seasonal: Boolean): AnalyticsEvent = themeEvent(
-    "theme_palette_select",
-    "palette_type" to "static",
-    "palette_id" to id,
-    "seasonal" to seasonal.toString(),
-)
-
-internal fun themeModeSelectEvent(mode: String): AnalyticsEvent = themeEvent(
-    SettingsAnalytics.Events.THEME_SWITCH,
-    SettingsAnalytics.Params.THEME_MODE to mode,
-)
-
-internal fun amoledToggleEvent(enabled: Boolean): AnalyticsEvent = themeEvent(
-    "theme_toggle_amoled",
-    "enabled" to enabled.toString(),
-)
-
-internal fun openDisplaySettingsEvent(opened: Boolean): AnalyticsEvent = themeEvent(
-    "theme_open_display_settings",
-    "opened" to opened.toString(),
-)
+/**
+ * The `settings_change` event for [setting] changed to [value] on the Theme screen. A palette's
+ * value is its static ID, such as `christmas`, or `dynamic_<variant>`.
+ */
+internal fun themeSettingEvent(setting: String, value: String): AnalyticsEvent =
+    settingChangeEvent(screen = THEME_SCREEN_NAME, setting = setting, value = value)

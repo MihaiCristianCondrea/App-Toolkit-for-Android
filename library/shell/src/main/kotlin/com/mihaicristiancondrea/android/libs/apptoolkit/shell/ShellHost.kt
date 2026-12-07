@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ReportAppUserProperties
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.appEntryEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.appEntryPoint
+
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
 import android.content.Intent
@@ -224,6 +229,7 @@ fun ShellHost(
         initialTint = if (layoutInfo.mode.keepsNavigationBeside && current.navigationTint == NavigationTint.Always) 1f else 0f,
     )
     DeepLinks(graph, navigator, newIntents)
+    ReportAppUserProperties(telemetry = rememberTelemetry())
     val currentOnDestinationChanged by rememberUpdatedState(onDestinationChanged)
     LaunchedEffect(navigator) {
         snapshotFlow { navigator.currentKey }.distinctUntilChanged().collect { currentOnDestinationChanged(it) }
@@ -352,18 +358,31 @@ private fun rememberNewIntents(): Channel<Intent> {
 @Composable
 private fun DeepLinks(graph: ShellGraph, navigator: ShellNavigator, newIntents: ReceiveChannel<Intent>) {
     val activity = LocalActivity.current
+    val telemetry: AnalyticsReporter = rememberTelemetry()
     var launchHandled by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(navigator) {
         if (!launchHandled) {
             launchHandled = true
-            activity?.intent?.let(graph::keyFor)?.let(navigator::navigate)
+            activity?.intent?.let { intent -> openIntent(intent, graph, navigator, telemetry) }
         }
     }
     LaunchedEffect(graph, navigator, newIntents) {
         for (intent in newIntents) {
-            graph.keyFor(intent)?.let(navigator::navigate)
+            openIntent(intent, graph, navigator, telemetry)
         }
     }
+}
+
+/**
+ * Reports where [intent] opened the app from, when that is certain, and opens the destination it
+ * asks for. It runs once per intent: the launch intent is not seen again after a configuration
+ * change or process death, so neither counts as an entry.
+ */
+private fun openIntent(intent: Intent, graph: ShellGraph, navigator: ShellNavigator, telemetry: AnalyticsReporter) {
+    appEntryPoint(intent = intent, graph = graph)?.let { entryPoint ->
+        telemetry.logEvent(event = appEntryEvent(entryPoint = entryPoint))
+    }
+    graph.keyFor(intent)?.let(navigator::navigate)
 }
 
 /**

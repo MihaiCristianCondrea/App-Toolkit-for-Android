@@ -30,6 +30,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.contracts
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.states.FaqUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.InAppReviewAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.logInAppReview
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
@@ -103,9 +105,13 @@ class FaqViewModel(
         reviewJob = reviewJob.restart {
             launchReport(
                 action = FaqOperationNames.REQUEST_REVIEW,
-                onError = { setState { copy(openStoreListing = true) } },
+                onError = {
+                    telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.USER, outcome = ReviewOutcome.Failed)
+                    setState { copy(openStoreListing = true) }
+                },
             ) {
                 val outcome: ReviewOutcome = forceInAppReviewUseCase(host = host)
+                telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.USER, outcome = outcome)
                 if (outcome != ReviewOutcome.Launched) {
                     setState { copy(openStoreListing = true) }
                 }

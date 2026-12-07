@@ -17,12 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 
 internal object FaqEventNames {
     /** Recommended GA4 event for choosing an FAQ question or feedback sheet option. */
     const val SELECT_CONTENT: String = "select_content"
-
-    /** Custom action event for discrete buttons and menu clicks on the help page. */
-    const val ACTION: String = SettingsAnalytics.Events.ACTION
 }

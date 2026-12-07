@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
@@ -161,6 +166,11 @@ internal fun PlayScreenContent(
         }
         val bellTile = tools.firstOrNull { it.id == ToolkitTileIds.BELL }
 
+        val exposure: ToolExposure = rememberToolExposure(
+            workspace = PLAY_WORKSPACE,
+            toolOrder = PlayWorkspaceConstants.TOOL_IDS,
+        )
+        CompositionLocalProvider(LocalToolExposure provides exposure) {
         ToolWorkspace(padding = padding) {
             if (tools.isEmpty()) Text(text = stringResource(id = R.string.tiles_filter_empty))
             if (tools.any { it.id != ToolkitTileIds.BELL }) {
@@ -183,6 +193,7 @@ internal fun PlayScreenContent(
                 )
             }
         }
+        }
 
         catalogTools.firstOrNull { it.id == selectedId }?.let { tile ->
             ToolkitToolBottomSheet(
@@ -194,3 +205,6 @@ internal fun PlayScreenContent(
         }
     }
 }
+
+/** The list ID Play reports its cards' exposure under, as `tool_used` names the workspace. */
+private const val PLAY_WORKSPACE: String = "play"

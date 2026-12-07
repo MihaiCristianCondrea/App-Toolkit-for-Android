@@ -41,7 +41,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.ABOUT_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics.aboutPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItem
@@ -138,12 +137,6 @@ internal fun AboutScreenContent(
                             summary = item.summary.asString(),
                             shapes = PreferenceItemDefaults.segmentedShapes(index = item.index, count = item.count),
                             onClick = item.action?.let { action -> { onAction(action) } },
-                            ga4Event = when (item.action) {
-                                is AboutItemAction.CopyToClipboard,
-                                is AboutItemAction.OpenLicenses -> aboutPreferenceTapEvent(preferenceKey = item.key)
-
-                                is AboutItemAction.VersionTap, null -> null
-                            },
                             modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
                         )
                     }

@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.TrackedStatus
+
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
@@ -70,22 +75,37 @@ internal class ScreenVisitTracker(private val screen: TrackedScreen) {
         return openedIn
     }
 
+    /**
+     * Counts the visits: it changes when a visit starts, and only then, so code that does something
+     * once per visit keys on it. A configuration change keeps it, since it keeps the visit.
+     */
+    var visitNumber: Int by mutableIntStateOf(value = 0)
+        private set
+
+    /** The items each list reported as seen during this visit, by list ID; emptied when a visit starts. */
+    private val exposedItems: MutableMap<String, MutableSet<String>> = mutableMapOf()
+
+    /** The IDs of the items [itemListId] reported as seen during this visit. */
+    fun exposedIn(itemListId: String): MutableSet<String> = exposedItems.getOrPut(itemListId) { mutableSetOf() }
+
     /** The status label last reported in this visit. */
     private var reportedLabel: String? = null
 
     /** The screen is visible and active; starts a visit unless one is going on. */
-    fun onResumed(label: String?, telemetry: AnalyticsReporter) {
+    fun onResumed(status: TrackedStatus?, telemetry: AnalyticsReporter) {
         if (!inVisit) {
             inVisit = true
             reportedLabel = null
+            exposedItems.clear()
+            visitNumber++
             telemetry.logScreenView(screenName = screen.name, screenClass = screen.className)
         }
-        reportStatus(label, telemetry)
+        reportStatus(status, telemetry)
     }
 
     /** The status changed. Reported only during a visit; a visit's start reports its own. */
-    fun onStatus(label: String?, telemetry: AnalyticsReporter) {
-        if (inVisit) reportStatus(label, telemetry)
+    fun onStatus(status: TrackedStatus?, telemetry: AnalyticsReporter) {
+        if (inVisit) reportStatus(status, telemetry)
     }
 
     /** The screen left composition or the app stopped; a configuration change keeps the visit. */
@@ -98,9 +118,12 @@ internal class ScreenVisitTracker(private val screen: TrackedScreen) {
         if (!changingConfigurations) entranceId = nextEntranceId()
     }
 
-    private fun reportStatus(label: String?, telemetry: AnalyticsReporter) {
-        if (label == null || label == reportedLabel) return
+    private fun reportStatus(status: TrackedStatus?, telemetry: AnalyticsReporter) {
+        val label: String = status?.trackingLabel ?: return
+        if (label == reportedLabel) return
+        // Every label is remembered, so an error that comes back after a recovery is counted again.
         reportedLabel = label
+        if (!status.isReported) return
         telemetry.logEvent(
             AnalyticsEvent(
                 name = SCREEN_STATE_EVENT,

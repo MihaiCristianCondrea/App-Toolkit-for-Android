@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.startup
 
+import com.google.firebase.analytics.analytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.SettingsTestLabLocalDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.repositories.FirebaseTelemetryRepository
+
 import android.content.Context
 import com.google.firebase.Firebase
 import com.google.firebase.appcheck.appCheck
@@ -25,9 +29,16 @@ import com.google.firebase.initialize
 
 /** Starts the default Firebase app and configures its Play Integrity App Check provider. */
 object FirebaseStartup {
-    /** Ensures the default Firebase app is ready, including its Crashlytics handler. */
+    /**
+     * Ensures the default Firebase app is ready, including its Crashlytics handler. On a Test Lab or
+     * pre-launch report device it also turns analytics collection off before anything is reported,
+     * so a robot run never counts as a user; [FirebaseTelemetryRepository] keeps it off.
+     */
     fun initialize(context: Context) {
         Firebase.initialize(context = context)
+        if (SettingsTestLabLocalDataSource(context).isTestLabDevice) {
+            runCatching { Firebase.analytics.setAnalyticsCollectionEnabled(false) }
+        }
     }
 
     /** Installs App Check after [initialize] and before any App Check protected SDK work. */

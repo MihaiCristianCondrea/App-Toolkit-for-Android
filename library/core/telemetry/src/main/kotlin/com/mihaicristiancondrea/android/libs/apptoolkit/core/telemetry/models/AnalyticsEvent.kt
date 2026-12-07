@@ -18,11 +18,17 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models
 
 /**
- * One analytics event: an event [name] and its [params], keyed by parameter name.
+ * One analytics event: an event [name], its [params], keyed by parameter name, and the [items] it
+ * is about.
  *
  * Names and parameter keys must follow the rules of the analytics backend the app reports to.
+ *
+ * @property items The things the event concerns, for the events GA4 reads an `items` array from,
+ * such as `view_item_list`. GA4 reports them through its built-in item dimensions (item ID, name,
+ * category, list), which need no custom-dimension setup. Empty for every other event.
  */
 data class AnalyticsEvent(
     val name: String,
     val params: Map<String, AnalyticsValue> = emptyMap(),
+    val items: List<AnalyticsItem> = emptyList(),
 )

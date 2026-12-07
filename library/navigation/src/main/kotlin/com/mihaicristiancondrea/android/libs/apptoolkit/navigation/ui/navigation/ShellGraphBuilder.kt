@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.DeepLink
+
 import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.RowScope
@@ -65,7 +67,7 @@ class ShellGraphBuilder(
     private var transitions: ShellTransitions = ShellTransitions()
     private var start: NavKey? = null
     private val startScreens: MutableList<NavKey> = mutableListOf()
-    private val deepLinks: MutableList<(Intent) -> NavKey?> = mutableListOf()
+    private val deepLinks: MutableList<DeepLink> = mutableListOf()
 
     /**
      * Adds a root of the shell. Tabs appear in the order they are added, and the first is where

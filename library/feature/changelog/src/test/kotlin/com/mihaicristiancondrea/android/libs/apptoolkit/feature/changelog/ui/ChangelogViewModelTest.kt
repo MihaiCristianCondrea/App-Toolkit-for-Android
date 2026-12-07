@@ -139,7 +139,7 @@ class ChangelogViewModelTest {
             val releases = assertIs<Loadable.Failed>(viewModel.state.value.releases)
             assertEquals(R.string.error_loading_changelog_message, releases.resourceId)
             assertTrue(releases.retryable)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test

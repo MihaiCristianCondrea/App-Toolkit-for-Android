@@ -174,7 +174,7 @@ class AboutViewModelTest {
             val message = viewModel.onlyMessage()
             assertEquals(R.string.snack_copy_failed, message.resourceId)
             assertTrue(message.isError)
-            assertContains(telemetryRepository.loggedEvents.map { it.name }, "vm_op_error")
+            assertContains(telemetryRepository.breadcrumbs.map { it.first }, "vm_op_error")
         }
 
     @Test
@@ -253,7 +253,7 @@ class AboutViewModelTest {
                 (items.message as UiText.StringResource).resourceId
             )
             assertTrue(items.retryable)
-            assertContains(telemetryRepository.loggedEvents.map { it.name }, "vm_op_error")
+            assertContains(telemetryRepository.breadcrumbs.map { it.first }, "vm_op_error")
         }
 
     @Test
@@ -387,7 +387,7 @@ class AboutViewModelTest {
             advance()
 
             assertEquals(emptyList(), viewModel.messages.value)
-            assertContains(telemetryRepository.loggedEvents.map { it.name }, "vm_op_error")
+            assertContains(telemetryRepository.breadcrumbs.map { it.first }, "vm_op_error")
             assertFalse("unlock_achievement" in telemetryRepository.loggedEvents.map { it.name })
         }
 

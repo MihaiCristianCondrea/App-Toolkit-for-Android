@@ -58,11 +58,12 @@ internal fun ReactionWidget(
     shape: Shape,
     onOpen: () -> Unit,
     onStart: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = ToolCardDefaults.colors(accent = tile.accent)
     Surface(
         onClick = onOpen,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateVisibility(),
         shape = shape,

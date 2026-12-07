@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.InAppReviewAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.logInAppReview
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.analytics.logInAppUpdate
+
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
@@ -159,6 +163,7 @@ class MainViewModel(
         reviewJob = reviewJob.restart {
             launchReport(action = MainOperationNames.REQUEST_REVIEW, extra = hostAttributes) {
                 val outcome = requestInAppReviewUseCase(host = host)
+                telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.AUTOMATIC, outcome = outcome)
                 breadcrumb(
                     message = "review_outcome",
                     attributes = hostAttributes + (ExtraKeys.OUTCOME to outcome::class.java.simpleName),
@@ -186,6 +191,7 @@ class MainViewModel(
                 action = MainOperationNames.REQUEST_UPDATE,
                 onError = { isUpdateSettledForSession = true },
             ) { result ->
+                telemetryRepository.logInAppUpdate(result = result)
                 isUpdateSettledForSession = when (result) {
                     InAppUpdateResult.Started,
                     InAppUpdateResult.HostUnavailable,

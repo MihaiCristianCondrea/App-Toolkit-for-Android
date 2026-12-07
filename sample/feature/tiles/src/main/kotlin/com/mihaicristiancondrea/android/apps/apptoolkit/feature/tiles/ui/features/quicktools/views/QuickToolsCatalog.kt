@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -93,7 +98,10 @@ internal fun QuickToolsCatalog(
         selectedId = tile.id
     }
 
+    val toolOrder: List<String> = remember(categories) { categories.flatMap { category -> category.tiles.map { it.id } } }
+    val exposure: ToolExposure = rememberToolExposure(workspace = QUICK_TOOLS_WORKSPACE, toolOrder = toolOrder)
     Box(modifier = Modifier.fillMaxSize()) {
+        CompositionLocalProvider(LocalToolExposure provides exposure) {
         ToolWorkspace(
             padding = contentPadding,
             footer = { if (searchQuery.isBlank()) footer() },
@@ -122,6 +130,7 @@ internal fun QuickToolsCatalog(
                 }
             }
         }
+        }
     }
 
     val tile = remember(categories, selectedId) {
@@ -142,3 +151,6 @@ internal fun QuickToolsCatalog(
         )
     }
 }
+
+/** The list ID Quick Tools reports its cards' exposure under, as `tool_used` names the workspace. */
+private const val QUICK_TOOLS_WORKSPACE: String = "quick_tools"

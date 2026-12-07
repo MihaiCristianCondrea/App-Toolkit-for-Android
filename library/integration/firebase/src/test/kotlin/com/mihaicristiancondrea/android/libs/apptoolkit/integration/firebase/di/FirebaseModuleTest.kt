@@ -17,13 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.di
 
+import android.content.Context
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsObserver
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.ObservedTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import io.mockk.mockk
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import org.junit.jupiter.api.Test
+import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.bind
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
@@ -36,6 +39,8 @@ class FirebaseModuleTest {
         val observedScreens = mutableListOf<Pair<String, String?>>()
 
         val app = koinApplication {
+            // The Test Lab check reads a system setting through it; on the JVM that read fails, which counts as not Test Lab.
+            androidContext(mockk<Context>(relaxed = true))
             modules(
                 firebaseModule,
                 module {

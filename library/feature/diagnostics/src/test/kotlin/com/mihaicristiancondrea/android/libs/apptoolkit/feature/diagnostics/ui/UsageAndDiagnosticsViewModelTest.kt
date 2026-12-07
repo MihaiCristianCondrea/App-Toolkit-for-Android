@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -89,9 +88,7 @@ class UsageAndDiagnosticsViewModelTest {
             assertTrue(failed.retryable)
             assertEquals(R.string.error_an_error_occurred, (failed.message as UiText.StringResource).resourceId)
             assertTrue(
-                telemetryRepository.loggedEvents.any { event ->
-                    event.name == "vm_op_error" && event.params["action"] == AnalyticsValue.Str("observeConsents")
-                }
+                telemetryRepository.failedOperations().any { operation -> operation.action == "observeConsents" }
             )
         }
 

@@ -53,7 +53,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
@@ -153,9 +152,6 @@ fun SettingsList(
                             count = category.preferences.size,
                             outerShape = MaterialTheme.shapes.extraLarge,
                         ),
-                        ga4EventProvider = {
-                            settingsPreferenceTapEvent(preferenceKey = preference.key)
-                        },
                         onClick = { onSelection(preference) },
                         modifier = Modifier.padding(
                             horizontal = MaterialTheme.spacing.large,

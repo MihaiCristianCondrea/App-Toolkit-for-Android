@@ -17,20 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
+/**
+ * Advanced settings. Its rows open the issue reporter, storage and developer options, whose own
+ * screen views count those visits, so the rows report nothing themselves.
+ */
 internal val ADVANCED_SETTINGS_SCREEN =
     TrackedScreen(name = "AdvancedSettings", className = "AdvancedSettingsScreen")
-
-internal fun advancedPreferenceTapEvent(preferenceKey: String): Ga4EventData {
-    return Ga4EventData(
-        name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-        params = mapOf(
-            SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADVANCED_SETTINGS_SCREEN.name),
-            SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = preferenceKey),
-        ),
-    )
-}

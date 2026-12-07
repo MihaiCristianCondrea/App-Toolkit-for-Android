@@ -17,12 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 
 class DisplaySettingsAnalyticsTest {
 
@@ -33,72 +31,24 @@ class DisplaySettingsAnalyticsTest {
     }
 
     @Test
-    fun `displayActionEvent includes optional value only when supplied`() {
-        val withValue = displayActionEvent(
-            actionName = DisplaySettingsActionNames.OPEN_LANGUAGE_SETTINGS,
-            preferenceKey = DisplaySettingsPreferenceKeys.LANGUAGE,
-            value = LanguageDestinations.IN_APP_DIALOG,
-        )
+    fun `a display change is a settings_change on Display settings`() {
+        val event = displaySettingEvent(setting = SettingsAnalytics.Settings.STARTUP_PAGE, value = "toolkit_play")
 
-        assertEquals(expected = SettingsAnalytics.Events.ACTION, actual = withValue.name)
+        assertEquals(expected = SettingsAnalytics.Events.SETTING_CHANGE, actual = event.name)
         assertEquals(
-            expected = AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-            actual = withValue.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DisplaySettingsActionNames.OPEN_LANGUAGE_SETTINGS),
-            actual = withValue.params[SettingsAnalytics.Params.ACTION_NAME],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DisplaySettingsPreferenceKeys.LANGUAGE),
-            actual = withValue.params[SettingsAnalytics.Params.PREFERENCE_KEY],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = LanguageDestinations.IN_APP_DIALOG),
-            actual = withValue.params["value"],
-        )
-
-        val withoutValue = displayActionEvent(
-            actionName = DisplaySettingsActionNames.OPEN_STARTUP_DIALOG,
-            preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
-        )
-        assertFalse(actual = withoutValue.params.containsKey(key = "value"))
-    }
-
-    @Test
-    fun `displayActionGa4Event formats settings action for preference item`() {
-        val event = displayActionGa4Event(
-            actionName = DisplaySettingsActionNames.OPEN_STARTUP_DIALOG,
-            preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
-        )
-
-        assertEquals(expected = SettingsAnalytics.Events.ACTION, actual = event.name)
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DisplaySettingsActionNames.OPEN_STARTUP_DIALOG),
-            actual = event.params[SettingsAnalytics.Params.ACTION_NAME],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DisplaySettingsPreferenceKeys.STARTUP_PAGE),
-            actual = event.params[SettingsAnalytics.Params.PREFERENCE_KEY],
+            expected = mapOf(
+                SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = "DisplaySettings"),
+                SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = "startup_page"),
+                SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "toolkit_play"),
+            ),
+            actual = event.params,
         )
     }
 
     @Test
-    fun `displayThemeModeEvent formats theme switch event`() {
-        val event = displayThemeModeEvent(mode = ThemeMode.DARK)
+    fun `a switch reports true or false`() {
+        val event = displaySettingEvent(setting = DisplaySettingsAnalytics.BOUNCY_BUTTONS, enabled = false)
 
-        assertEquals(expected = SettingsAnalytics.Events.THEME_SWITCH, actual = event.name)
-        assertEquals(
-            expected = AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = "dark_mode"),
-            actual = event.params[SettingsAnalytics.Params.THEME_MODE],
-        )
+        assertEquals(expected = AnalyticsValue.Str(value = "false"), actual = event.params[SettingsAnalytics.Params.SETTING_VALUE])
     }
 }

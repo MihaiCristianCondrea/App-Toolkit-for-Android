@@ -62,7 +62,7 @@ class DeveloperOptionsViewModelTest {
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
     private fun savedEvents(): List<AnalyticsEvent> =
-        telemetry.loggedEvents.filter { event -> event.name == SettingsAnalytics.Events.ACTION }
+        telemetry.loggedEvents.filter { event -> event.name == SettingsAnalytics.Events.SETTING_CHANGE }
 
     @Test
     fun `Koin uses the repository passed by the host screen`() = runTest(context = dispatcherExtension.testDispatcher) {
@@ -99,7 +99,7 @@ class DeveloperOptionsViewModelTest {
                     AnalyticsValue.Str(value = "bottom_accessory"),
                     AnalyticsValue.Str(value = "start_override"),
                 ),
-                savedEvents().map { it.params[SettingsAnalytics.Params.PREFERENCE_KEY] },
+                savedEvents().map { it.params[SettingsAnalytics.Params.SETTING] },
             )
             assertTrue(viewModel.messages.value.isEmpty())
         }
@@ -118,11 +118,10 @@ class DeveloperOptionsViewModelTest {
             assertTrue(viewModel.messages.value.single().isError)
             assertTrue(savedEvents().isEmpty())
             assertEquals(1, telemetry.viewModelErrors.size)
-            val error = telemetry.loggedEvents.single { it.name == "vm_op_error" }
-            assertEquals(
-                AnalyticsValue.Str(value = "layout"),
-                error.params[SettingsAnalytics.Params.PREFERENCE_KEY],
-            )
+            // The failure is a crash-report breadcrumb, never an analytics event.
+            assertTrue(telemetry.loggedEvents.none { it.name == "vm_op_error" })
+            val error = telemetry.failedOperations().single()
+            assertEquals("layout", error.attributes[SettingsAnalytics.Params.SETTING])
 
             repository.failure = null
             viewModel.onEvent(event = event)

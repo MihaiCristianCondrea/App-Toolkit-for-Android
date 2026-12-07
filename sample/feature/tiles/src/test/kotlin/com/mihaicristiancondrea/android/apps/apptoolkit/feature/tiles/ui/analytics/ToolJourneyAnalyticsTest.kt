@@ -57,7 +57,7 @@ class ToolJourneyAnalyticsTest {
             .map { it.get(null) as String }
         assertTrue(ids.isNotEmpty())
         ids.forEach { id ->
-            val event = toolOpenedEvent(id)
+            val event = toolOpenedEvent(id, ToolGa4Contract.ToolOpenSource.CARD)
             assertEquals(ToolGa4Contract.EventName.TOOL_OPENED, event.name)
             assertEquals(ToolGa4Contract.requiredParams(event.name), event.params.keys)
             assertEquals(AnalyticsValue.Str(id), event.params[ToolGa4Contract.Param.TOOL_ID])
@@ -65,13 +65,25 @@ class ToolJourneyAnalyticsTest {
                 setOf("quick_tools", "measure", "play").map { AnalyticsValue.Str(it) })
             assertTrue(AppGa4ContractValidator.forbiddenParams(event.params.keys).isEmpty())
         }
-        assertEquals(AnalyticsValue.Str("measure"), toolOpenedEvent(ToolkitTileIds.RULER).params[ToolGa4Contract.Param.WORKSPACE])
-        assertEquals(AnalyticsValue.Str("play"), toolOpenedEvent(ToolkitTileIds.DECISION_WHEEL).params[ToolGa4Contract.Param.WORKSPACE])
+        assertEquals(AnalyticsValue.Str("measure"), toolOpenedEvent(ToolkitTileIds.RULER, ToolGa4Contract.ToolOpenSource.SEARCH).params[ToolGa4Contract.Param.WORKSPACE])
+        assertEquals(AnalyticsValue.Str("play"), toolOpenedEvent(ToolkitTileIds.DECISION_WHEEL, ToolGa4Contract.ToolOpenSource.CARD).params[ToolGa4Contract.Param.WORKSPACE])
+    }
+
+    @Test
+    fun aToolCardIsAnItemOfItsWorkspaceWithItsCatalogueSection() {
+        val item = toolItem(toolId = ToolkitTileIds.COMPASS, sectionId = "sensors", index = 0)
+
+        assertEquals(ToolkitTileIds.COMPASS, item.itemId)
+        assertEquals(ToolkitTileIds.COMPASS, item.itemName)
+        assertEquals("quick_tools", item.itemCategory)
+        assertEquals("sensors", item.itemCategory2)
+        assertEquals(0, item.index)
     }
 
     @Test
     fun arbitraryUserTextCannotBecomeAJourneyDimension() {
-        assertFailsWith<IllegalStateException> { toolOpenedEvent("private wheel choice") }
+        assertFailsWith<IllegalStateException> { toolOpenedEvent("private wheel choice", ToolGa4Contract.ToolOpenSource.CARD) }
+        assertFailsWith<IllegalArgumentException> { toolOpenedEvent(ToolkitTileIds.RULER, "notification") }
         assertFailsWith<IllegalArgumentException> {
             toolCycleFinishedEvent(ToolkitTileIds.WATER_EJECT, "raw exception message")
         }

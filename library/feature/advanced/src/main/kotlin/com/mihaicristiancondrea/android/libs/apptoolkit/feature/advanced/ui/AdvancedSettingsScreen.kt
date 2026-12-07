@@ -46,8 +46,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.sheets.Iss
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.ADVANCED_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.AdvancedSettingsPreferenceKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics.advancedPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.contracts.AdvancedSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.states.AdvancedSettingsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
@@ -138,7 +136,6 @@ internal fun AdvancedSettingsScreenContent(
                     title = stringResource(id = R.string.bug_report),
                     summary = stringResource(id = R.string.summary_preference_settings_bug_report),
                     onClick = onReportBug,
-                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.BUG_REPORT),
                     shapes = rowShapes,
                     modifier = rowModifier,
                 )
@@ -154,7 +151,6 @@ internal fun AdvancedSettingsScreenContent(
                 title = stringResource(id = R.string.storage_and_cache),
                 summary = stringResource(id = R.string.summary_preference_settings_storage),
                 onClick = onOpenStorageSettings,
-                ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.STORAGE_AND_CACHE),
                 shapes = rowShapes,
                 modifier = rowModifier,
             )
@@ -170,7 +166,6 @@ internal fun AdvancedSettingsScreenContent(
                     title = stringResource(id = R.string.developer_options),
                     summary = stringResource(id = R.string.summary_preference_settings_developer_options),
                     onClick = onOpenDeveloperOptions,
-                    ga4Event = advancedPreferenceTapEvent(preferenceKey = AdvancedSettingsPreferenceKeys.DEVELOPER_OPTIONS),
                     shapes = rowShapes,
                     modifier = rowModifier,
                 )

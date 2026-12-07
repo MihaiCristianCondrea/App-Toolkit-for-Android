@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -87,6 +89,7 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     val layout = LocalShellLayout.current
     val frame = LocalShellFrame.current
     val context = LocalContext.current
+    val drawerTelemetry = LocalTelemetry.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
@@ -156,7 +159,10 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                         }
                         navigator.navigate(entry.key)
                     }
-                    is DrawerEntry.Action -> entry.onClick(context)
+                    is DrawerEntry.Action -> {
+                        entry.analyticsEvent?.let(drawerTelemetry::logEvent)
+                        entry.onClick(context)
+                    }
                     DrawerEntry.Spacer -> Unit
                 }
             },

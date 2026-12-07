@@ -45,8 +45,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.dialogs.VersionInfoAlertDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.LicensesScreen
@@ -109,7 +110,7 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.Shop,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_PLAY_STORE))
+                telemetry.logExternalLink(screen = FAQ_SCREEN_NAME, link = SettingsAnalytics.Links.PLAY_STORE)
                 context.openUrl(
                     url = "${AppLinks.PLAY_STORE_APP}${context.packageName}"
                 )
@@ -121,7 +122,6 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.Info,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_VERSION_INFO))
                 onShowDialogChange(true)
             }
         )
@@ -131,7 +131,7 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.Science,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_BETA_PROGRAM))
+                telemetry.logExternalLink(screen = FAQ_SCREEN_NAME, link = SettingsAnalytics.Links.BETA_PROGRAM)
                 context.openUrl(
                     url = "${AppLinks.PLAY_STORE_BETA}${context.packageName}"
                 )
@@ -143,7 +143,7 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.Description,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_TERMS_OF_SERVICE))
+                telemetry.logExternalLink(screen = FAQ_SCREEN_NAME, link = SettingsAnalytics.Links.TERMS_OF_SERVICE)
                 context.openUrl(url = legalLinks.termsOfServiceUrl)
             }
         )
@@ -153,7 +153,7 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.PrivacyTip,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_PRIVACY_POLICY))
+                telemetry.logExternalLink(screen = FAQ_SCREEN_NAME, link = SettingsAnalytics.Links.PRIVACY_POLICY)
                 context.openUrl(url = legalLinks.privacyPolicyUrl)
             }
         )
@@ -163,7 +163,6 @@ fun FaqScreenMenuActions(
             icon = Icons.Outlined.Balance,
             onClick = {
                 closeMenu()
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.MENU_LICENSES))
                 navigator.navigate(key = LicensesScreen)
             }
         )

@@ -108,9 +108,12 @@ class ScreenHostTest {
         compose.waitForIdle()
         status = Loadable.Failed(UiText.DynamicString("offline"), retryable = true)
         compose.waitForIdle()
+        status = Loadable.Failed(UiText.DynamicString("still offline"), retryable = true)
+        compose.waitForIdle()
 
         assertEquals(1, views())
-        assertEquals(listOf("loading", "success", "error"), states())
+        // Loading and content are not reported; the error is, once.
+        assertEquals(listOf("error"), states())
     }
 
     @Test
@@ -118,7 +121,7 @@ class ScreenHostTest {
         var shown by mutableStateOf(true)
         compose.setContent {
             CompositionLocalProvider(LocalTelemetry provides telemetry) {
-                if (shown) ScreenHost(screen = screen, status = Loadable.Ready(Unit)) { Text("News content") }
+                if (shown) ScreenHost(screen = screen, status = Loadable.Empty()) { Text("News content") }
             }
         }
         compose.waitForIdle()
@@ -129,7 +132,7 @@ class ScreenHostTest {
         compose.waitForIdle()
 
         assertEquals(2, views())
-        assertEquals(listOf("success", "success"), states())
+        assertEquals(listOf("no_data", "no_data"), states())
     }
 
     @Test

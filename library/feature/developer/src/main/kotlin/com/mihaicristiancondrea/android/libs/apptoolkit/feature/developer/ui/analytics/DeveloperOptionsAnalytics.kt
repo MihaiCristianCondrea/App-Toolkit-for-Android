@@ -18,9 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 
 internal val DEVELOPER_OPTIONS_SCREEN: TrackedScreen =
@@ -44,19 +43,27 @@ internal fun developerOptionKey(option: DeveloperOption): String = when (option)
     DeveloperOption.BottomAccessory -> "bottom_accessory"
 }
 
-internal fun developerOptionSavedEvent(option: DeveloperOption): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.ACTION,
-    params = mapOf(
-        SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DEVELOPER_OPTIONS_SCREEN.name),
-        SettingsAnalytics.Params.ACTION_NAME to AnalyticsValue.Str(value = "save_developer_option"),
-        SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = developerOptionKey(option = option)),
-    ),
+/**
+ * The `settings_change` event for [option] saved as [value]. An enum reports its name in lower
+ * case, a switch `true` or `false`, a number itself; anything else reports `custom`, so no value
+ * that could hold free text is sent.
+ */
+internal fun developerOptionSavedEvent(option: DeveloperOption, value: Any): AnalyticsEvent = settingChangeEvent(
+    screen = DEVELOPER_OPTIONS_SCREEN.name,
+    setting = developerOptionKey(option = option),
+    value = when (value) {
+        is Enum<*> -> value.name.lowercase()
+        is Boolean, is Number -> value.toString()
+        else -> "custom"
+    },
 )
 
-internal fun developerOptionsResetEvent(): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.ACTION,
-    params = mapOf(
-        SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DEVELOPER_OPTIONS_SCREEN.name),
-        SettingsAnalytics.Params.ACTION_NAME to AnalyticsValue.Str(value = "reset_developer_options"),
-    ),
+/** The `settings_change` event for resetting every developer option, with the value `reset`. */
+internal fun developerOptionsResetEvent(): AnalyticsEvent = settingChangeEvent(
+    screen = DEVELOPER_OPTIONS_SCREEN.name,
+    setting = DEVELOPER_OPTIONS_SETTING,
+    value = "reset",
 )
+
+/** The `setting` key of a reset of all developer options. */
+private const val DEVELOPER_OPTIONS_SETTING: String = "developer_options"

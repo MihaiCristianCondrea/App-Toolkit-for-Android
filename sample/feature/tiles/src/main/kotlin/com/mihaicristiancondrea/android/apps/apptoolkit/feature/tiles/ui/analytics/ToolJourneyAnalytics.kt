@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /** Only catalogue identifiers may enter product analytics, never tool inputs or results. */
@@ -34,9 +35,24 @@ internal fun toolWorkspace(toolId: String): String = when (toolId) {
     else -> error("Unknown catalogue tool")
 }
 
-internal fun toolOpenedEvent(toolId: String): AnalyticsEvent = AnalyticsEvent(
-    name = ToolGa4Contract.EventName.TOOL_OPENED,
-    params = toolJourneyParams(toolId),
+/** The `tool_opened` event for [toolId]'s sheet, opened from [source], one of [ToolGa4Contract.ToolOpenSource]. */
+internal fun toolOpenedEvent(toolId: String, source: String): AnalyticsEvent {
+    require(source in ToolGa4Contract.ToolOpenSource.all)
+    return AnalyticsEvent(
+        name = ToolGa4Contract.EventName.TOOL_OPENED,
+        params = toolJourneyParams(toolId) + (ToolGa4Contract.Param.SOURCE to AnalyticsValue.Str(source)),
+    )
+}
+
+/**
+ * [toolId] as an item of its workspace's list, for the exposure of its card: GA4's item ID and name
+ * are the tool ID, its category the workspace and its second category the section it sits in.
+ */
+internal fun toolItem(toolId: String, sectionId: String?, index: Int?): AnalyticsItem = AnalyticsItem(
+    itemId = toolId,
+    itemCategory = toolWorkspace(toolId),
+    itemCategory2 = sectionId,
+    index = index,
 )
 
 internal fun toolCycleFinishedEvent(toolId: String, outcome: String): AnalyticsEvent {

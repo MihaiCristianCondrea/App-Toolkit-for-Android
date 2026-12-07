@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.EventNote
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
@@ -60,6 +63,15 @@ fun DrawerBuilder.toolkitFooter(onShowUpdates: (() -> Unit)?) {
         action(
             label = NavigationR.string.share,
             icon = IconSource.AnimatedVector(DesignSystemR.drawable.anim_share),
+            // GA4's recommended share event. Android's share sheet does not say whether a share was
+            // sent, so it counts the intent to share.
+            analyticsEvent = AnalyticsEvent(
+                name = "share",
+                params = mapOf(
+                    "method" to AnalyticsValue.Str("share_sheet"),
+                    "content_type" to AnalyticsValue.Str("app"),
+                ),
+            ),
         ) { context ->
             context.shareApp(shareMessageFormat = NavigationR.string.summary_share_message)
         }

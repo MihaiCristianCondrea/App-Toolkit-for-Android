@@ -17,9 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.externalLinkEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 internal val PRIVACY_SCREEN: TrackedScreen = TrackedScreen(
@@ -27,12 +26,10 @@ internal val PRIVACY_SCREEN: TrackedScreen = TrackedScreen(
     className = "PrivacyScreen",
 )
 
-internal fun privacyPreferenceTapEvent(preferenceKey: String): Ga4EventData {
-    return Ga4EventData(
-        name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-        params = mapOf(
-            SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = PRIVACY_SCREEN.name),
-            SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = preferenceKey),
-        ),
-    )
-}
+/**
+ * The `external_link_open` event of a row that opens a link, such as the privacy policy. [link] is
+ * the row's stable key (`privacy_policy`, `terms_of_service`, `code_of_conduct`, `legal_notices`,
+ * `license`).
+ */
+internal fun privacyLinkEvent(link: String): Ga4EventData =
+    externalLinkEvent(screen = PRIVACY_SCREEN.name, link = link)

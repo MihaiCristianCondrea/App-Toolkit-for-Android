@@ -17,7 +17,26 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics
 
+import androidx.navigation3.runtime.NavKey
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
 /** The main activity's screen, the one its ViewModel reports operations under. */
 val MAIN_SCREEN: TrackedScreen = TrackedScreen(name = "Main", className = "MainScreen")
+
+/** The `start_workspace` user property: the workspace the app opens on. */
+const val START_WORKSPACE_USER_PROPERTY: String = "start_workspace"
+
+/**
+ * The `start_workspace` value of the tab [key] the app opens on: `quick_tools`, `measure` or
+ * `play`, the names `tool_used` gives the workspaces. Null for anything else, such as the start
+ * screens before onboarding, which say nothing about a choice.
+ */
+fun startWorkspaceOf(key: NavKey): String? = when (key) {
+    QuickToolsScreen -> "quick_tools"
+    MeasureScreen -> "measure"
+    PlayScreen -> "play"
+    else -> null
+}

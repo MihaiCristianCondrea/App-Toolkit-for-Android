@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.trackToolExposure
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -121,7 +124,9 @@ private fun MeasureCountSectionWidgets(
                 MeasureWidget(
                     tile = tile,
                     onOpen = { onOpenTool(tile.id) },
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
                     shape = shape,
                     colors = colors,
                     headerAction = {
@@ -160,6 +165,7 @@ private fun MeasureCountSectionWidgets(
                     shape = shape,
                     onOpen = { onOpenTool(tile.id) },
                     onStart = { onStartReaction(tile.id) },
+                    modifier = Modifier.trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
                 )
             }
         }
@@ -182,7 +188,8 @@ private fun MeasurePairedSectionWidgets(
             onOpen = { onOpenTool(tile.id) },
             modifier = Modifier
                 .weight(weight = 1f)
-                .fillMaxHeight(),
+                .fillMaxHeight()
+                .trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
             shape = shape,
             colors = colors,
         ) {

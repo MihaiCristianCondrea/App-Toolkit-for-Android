@@ -40,6 +40,8 @@ android {
 dependencies {
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
+    // The ready-made product analytics in `ui/analytics` report through its `AnalyticsReporter`.
+    api(project(":library:core:telemetry"))
     // InAppUpdateHost exposes ActivityResultLauncher and IntentSenderRequest.
     api(libs.androidx.activity)
     implementation(libs.google.play.app.update.ktx)

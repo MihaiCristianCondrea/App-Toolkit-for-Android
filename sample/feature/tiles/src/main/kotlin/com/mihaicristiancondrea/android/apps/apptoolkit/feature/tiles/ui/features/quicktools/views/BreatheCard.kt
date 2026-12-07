@@ -57,6 +57,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 internal fun BreatheCard(
     tile: ToolkitTile,
     onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val colors = ToolCardDefaults.colors(accent = tile.accent)
     val steps = listOf(
@@ -67,7 +68,7 @@ internal fun BreatheCard(
     )
     Surface(
         onClick = onOpen,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateVisibility(),
         shape = MaterialTheme.shapes.extraLarge,

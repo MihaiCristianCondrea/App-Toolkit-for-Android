@@ -19,8 +19,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import kotlin.test.assertEquals
@@ -39,8 +37,8 @@ class CompassToolViewModelTest {
     private val telemetryRepository = FakeTelemetryRepository()
     private val sensors = FakeSensorRepository()
 
-    private fun operationErrors(): List<AnalyticsEvent> =
-        telemetryRepository.loggedEvents.filter { it.name == "vm_op_error" }
+    private fun operationErrors(): List<FakeTelemetryRepository.LoggedOperation> =
+        telemetryRepository.failedOperations()
 
     @Test
     fun `the compass shows readings only while its sensor runs`() {
@@ -71,9 +69,9 @@ class CompassToolViewModelTest {
 
         viewModel.onEvent(CompassToolEvent.StartSensor)
 
-        val error: AnalyticsEvent = operationErrors().single()
-        assertEquals(AnalyticsValue.Str("observeAzimuth"), error.params["action"])
-        assertEquals(AnalyticsValue.Str("CompassToolViewModel"), error.params["view_model"])
+        val error: FakeTelemetryRepository.LoggedOperation = operationErrors().single()
+        assertEquals("observeAzimuth", error.action)
+        assertEquals("CompassToolViewModel", error.viewModel)
         assertTrue(viewModel.messages.value.isEmpty())
 
         sensors.failure = null

@@ -95,11 +95,10 @@ class IssueReporterViewModelTest {
     private val UiMessage.resourceId: Int
         get() = (text as UiText.StringResource).resourceId
 
-    private fun sendAttempts(): List<AnalyticsEvent> = telemetryRepository.loggedEvents.filter { event ->
-        event.params["action_name"] == AnalyticsValue.Str("send_issue")
-    }
+    private fun sendAttempts(): List<AnalyticsEvent> =
+        telemetryRepository.loggedEvents.filter { event -> event.name == "issue_report_send" }
 
-    private fun AnalyticsEvent.validationFailure(): AnalyticsValue? = params["validation_failure"]
+    private fun AnalyticsEvent.result(): AnalyticsValue? = params["result"]
 
     @Test
     fun `the sheet opens with an empty draft and no message`() = runTest(dispatcherExtension.testDispatcher) {
@@ -303,7 +302,7 @@ class IssueReporterViewModelTest {
     }
 
     @Test
-    fun `each send attempt is logged with what stopped it, and never the text`() =
+    fun `each send is logged with how it ended, and never the text`() =
         runTest(dispatcherExtension.testDispatcher) {
             val history = FakeIssueReportHistoryRepository()
             val viewModel = createViewModel(historyRepository = history)
@@ -327,8 +326,8 @@ class IssueReporterViewModelTest {
 
             val attempts = sendAttempts()
             assertEquals(
-                listOf("email_invalid", "description_too_short", "duplicate", "none").map { AnalyticsValue.Str(it) },
-                attempts.map { it.validationFailure() },
+                listOf("email_invalid", "description_too_short", "duplicate", "sent").map { AnalyticsValue.Str(it) },
+                attempts.map { it.result() },
             )
             assertTrue(attempts.none { "has_email" in it.params })
             val logged: String = telemetryRepository.loggedEvents.joinToString { it.params.values.toString() }
@@ -423,7 +422,7 @@ class IssueReporterViewModelTest {
             advance()
 
             assertEquals(R.string.snack_report_failed, viewModel.onlyMessage().resourceId)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test

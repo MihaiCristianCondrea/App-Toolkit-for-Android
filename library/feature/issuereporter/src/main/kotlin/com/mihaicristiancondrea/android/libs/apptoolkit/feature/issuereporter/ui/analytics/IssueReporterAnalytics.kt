@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.u
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportFieldError
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
@@ -28,56 +27,40 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.do
 /** The screen name the sheet and its ViewModel report under. */
 internal const val ISSUE_REPORTER_SCREEN_NAME: String = "IssueReporter"
 
-/** The tracked screen identity reported by the issue reporter sheet. */
 internal val ISSUE_REPORTER_SCREEN: TrackedScreen = TrackedScreen(
     name = ISSUE_REPORTER_SCREEN_NAME,
     className = "IssueReporterContent",
 )
 
-/** A tap in the sheet, in the shared settings action shape. */
-internal fun issueReporterActionEvent(
-    actionName: String,
-    params: Map<String, AnalyticsValue> = emptyMap(),
-): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.ACTION,
-    params = buildMap {
-        put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = ISSUE_REPORTER_SCREEN_NAME))
-        put(key = SettingsAnalytics.Params.ACTION_NAME, value = AnalyticsValue.Str(value = actionName))
-        putAll(from = params)
-    },
-)
+/**
+ * The `issue_report_send` event: how a tap on Send ended. It carries only that bounded result,
+ * never the report's text, its length or the email.
+ */
+internal object IssueReporterAnalytics {
+    const val EVENT: String = "issue_report_send"
 
-/** Logs expanding or collapsing the device details panel. */
-internal fun issueReporterToggleDeviceInfoEvent(expanded: Boolean): AnalyticsEvent =
-    issueReporterActionEvent(
-        actionName = IssueReporterActionNames.TOGGLE_DEVICE_INFO,
-        params = mapOf(
-            IssueReporterParams.EXPANDED to AnalyticsValue.Bool(value = expanded),
-        ),
-    )
+    object Params {
+        /**
+         * [Results.SENT], [Results.FAILED], the first invalid field as `field_reason` (top first,
+         * such as `title_missing` or `email_invalid`), or `cooldown` or `duplicate` for a report
+         * held back.
+         */
+        const val RESULT: String = "result"
+    }
 
-/** Logs using a Markdown formatting control in the description editor. */
-internal fun issueReporterFormatDescriptionEvent(format: String): AnalyticsEvent =
-    issueReporterActionEvent(
-        actionName = IssueReporterActionNames.FORMAT_DESCRIPTION,
-        params = mapOf(
-            IssueReporterParams.FORMAT to AnalyticsValue.Str(value = format),
-        ),
-    )
+    object Results {
+        /** The report reached GitHub. */
+        const val SENT: String = "sent"
 
-/** Logs a send attempt with field lengths and the gate that stopped it, never the report content. */
-internal fun issueReporterSendAttemptEvent(
-    titleLength: Int,
-    descriptionLength: Int,
-    validationFailure: String?,
-): AnalyticsEvent = issueReporterActionEvent(
-    actionName = IssueReporterActionNames.SEND_ISSUE,
-    params = mapOf(
-        IssueReporterParams.TITLE_LENGTH to AnalyticsValue.LongVal(value = titleLength.toLong()),
-        IssueReporterParams.DESCRIPTION_LENGTH to AnalyticsValue.LongVal(value = descriptionLength.toLong()),
-        IssueReporterParams.VALIDATION_FAILURE to
-            AnalyticsValue.Str(value = validationFailure ?: IssueReporterParams.VALIDATION_PASSED),
-    ),
+        /** Sending failed, such as with no connection. */
+        const val FAILED: String = "failed"
+    }
+}
+
+/** The `issue_report_send` event for a send that ended in [result]. */
+internal fun issueReportSendEvent(result: String): AnalyticsEvent = AnalyticsEvent(
+    name = IssueReporterAnalytics.EVENT,
+    params = mapOf(IssueReporterAnalytics.Params.RESULT to AnalyticsValue.Str(value = result)),
 )
 
 /** The first invalid field, top first, as `field_reason`, or null when the report is valid. */

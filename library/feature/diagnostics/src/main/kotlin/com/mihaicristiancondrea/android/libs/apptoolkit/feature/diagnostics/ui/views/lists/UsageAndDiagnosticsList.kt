@@ -37,7 +37,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.analytics.diagnosticsPrivacyChoicesEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.analytics.diagnosticsToggleEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.contracts.UsageAndDiagnosticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -85,7 +84,6 @@ internal fun UsageAndDiagnosticsList(
                     title = stringResource(id = R.string.advanced_privacy_settings),
                     summary = stringResource(id = R.string.summary_advanced_privacy_settings),
                     onClick = onOpenPrivacyChoices,
-                    ga4Event = diagnosticsPrivacyChoicesEvent(),
                 )
             }
         }

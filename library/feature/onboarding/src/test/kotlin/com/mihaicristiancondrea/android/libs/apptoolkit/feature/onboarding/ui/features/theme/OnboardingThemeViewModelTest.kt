@@ -29,7 +29,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingThemeSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.constants.OnboardingOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.contracts.OnboardingThemeEvent
@@ -116,7 +115,7 @@ class OnboardingThemeViewModelTest {
 
             assertEquals(OnboardingThemeUiState(), viewModel.state.value)
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -135,11 +134,16 @@ class OnboardingThemeViewModelTest {
             listOf("themeMode=LIGHT", "amoled=false", "dynamicPalette=1", "staticPalette=green"),
             preferences.writes,
         )
-        val themeActions = telemetryRepository.loggedEvents.filter {
-            it.name == "settings_action" &&
-                it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.THEME_CUSTOMIZED)
+        val themeChanges = telemetryRepository.loggedEvents.filter {
+            it.name == "settings_change" && it.params["screen"] == AnalyticsValue.Str("Onboarding")
         }
-        assertEquals(4, themeActions.size)
+        assertEquals(
+            listOf("theme_mode" to "light", "amoled_mode" to "false", "palette" to "dynamic_1", "palette" to "green"),
+            themeChanges.map { event ->
+                (event.params.getValue("setting") as AnalyticsValue.Str).value to
+                    (event.params.getValue("setting_value") as AnalyticsValue.Str).value
+            },
+        )
         assertTrue(viewModel.messages.value.isEmpty())
     }
 
@@ -159,19 +163,16 @@ class OnboardingThemeViewModelTest {
                 (message.text as UiText.StringResource).resourceId,
             )
             assertTrue(message.isError)
-            assertTrue(
-                telemetryRepository.loggedEvents.none {
-                    it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.THEME_CUSTOMIZED)
-                }
-            )
-            val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_change" })
+            // The failure is a crash-report breadcrumb, never an analytics event.
+            val error = telemetryRepository.breadcrumbs.single { (message, _) -> message == "vm_op_error" }
             assertEquals(
-                AnalyticsValue.Str(OnboardingOperationNames.PERSIST_ONBOARDING_THEME),
-                error.params["action"],
+                OnboardingOperationNames.PERSIST_ONBOARDING_THEME,
+                error.second["action"],
             )
             assertEquals(
-                AnalyticsValue.Str(OnboardingThemeSettings.AMOLED_MODE),
-                error.params[OnboardingOperationNames.ExtraKeys.SETTING],
+                OnboardingThemeSettings.AMOLED_MODE,
+                error.second[OnboardingOperationNames.ExtraKeys.SETTING],
             )
         }
 

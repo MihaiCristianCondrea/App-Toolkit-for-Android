@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -25,6 +27,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DISPLAY_SETTINGS_SCREEN_NAME
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displaySettingEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.constants.DisplaySettingsOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
@@ -59,32 +63,53 @@ class DisplaySettingsViewModel(
             is DisplaySettingsEvent.Load -> observePreferences()
 
             is DisplaySettingsEvent.ThemeModeChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_THEME_MODE) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_THEME_MODE,
+                    change = displaySettingEvent(
+                        setting = SettingsAnalytics.Settings.THEME_MODE,
+                        value = SettingsAnalytics.themeModeValue(mode = event.mode),
+                    ),
+                ) {
                     themePreferences.selectThemeMode(mode = event.mode)
                 }
 
             is DisplaySettingsEvent.DynamicColorsChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_DYNAMIC_COLORS) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_DYNAMIC_COLORS,
+                    change = displaySettingEvent(setting = SettingsAnalytics.Settings.DYNAMIC_COLOR, enabled = event.enabled),
+                ) {
                     themePreferences.setDynamicColors(enabled = event.enabled)
                 }
 
             is DisplaySettingsEvent.BouncyButtonsChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_BOUNCY_BUTTONS) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_BOUNCY_BUTTONS,
+                    change = displaySettingEvent(setting = DisplaySettingsAnalytics.BOUNCY_BUTTONS, enabled = event.enabled),
+                ) {
                     displayPreferences.setBouncyButtons(enabled = event.enabled)
                 }
 
             is DisplaySettingsEvent.BottomBarLabelsChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_SHOW_BOTTOM_BAR_LABELS) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_SHOW_BOTTOM_BAR_LABELS,
+                    change = displaySettingEvent(setting = DisplaySettingsAnalytics.BOTTOM_BAR_LABELS, enabled = event.show),
+                ) {
                     displayPreferences.setShowBottomBarLabels(show = event.show)
                 }
 
             is DisplaySettingsEvent.LanguageChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_LANGUAGE) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_LANGUAGE,
+                    change = displaySettingEvent(setting = SettingsAnalytics.Settings.LANGUAGE, value = event.language),
+                ) {
                     displayPreferences.setLanguage(language = event.language)
                 }
 
             is DisplaySettingsEvent.StartupRouteChanged ->
-                persist(action = DisplaySettingsOperationNames.SET_STARTUP_PAGE) {
+                persist(
+                    action = DisplaySettingsOperationNames.SET_STARTUP_PAGE,
+                    change = displaySettingEvent(setting = SettingsAnalytics.Settings.STARTUP_PAGE, value = event.route),
+                ) {
                     displayPreferences.setStartupPage(route = event.route)
                 }
         }
@@ -124,14 +149,17 @@ class DisplaySettingsViewModel(
     }
 
     /**
-     * Runs one preference write as [action]. Every write completes on its own, since each one is
-     * a separate choice; a failure shows an error message and the stored value stays on screen.
+     * Runs one preference write as [action], then reports [change]. Every write completes on its
+     * own, since each one is a separate choice; a failure shows an error message, the stored value
+     * stays on screen and nothing is reported.
      */
-    private fun persist(action: String, write: suspend () -> Unit) {
+    private fun persist(action: String, change: AnalyticsEvent, write: suspend () -> Unit) {
         launchReport(
             action = action,
             onError = { error -> showMessage(message = error.toErrorMessage()) },
-            block = write,
-        )
+        ) {
+            write()
+            telemetryRepository.logEvent(event = change)
+        }
     }
 }

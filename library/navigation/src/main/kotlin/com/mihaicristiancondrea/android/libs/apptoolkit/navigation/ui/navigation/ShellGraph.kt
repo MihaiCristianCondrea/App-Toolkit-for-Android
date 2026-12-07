@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.DeepLink
+
 import android.content.Intent
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
@@ -68,7 +70,7 @@ class ShellGraph internal constructor(
     /** The app's defaults the graph was built with; `ShellHost` takes its layout policy from them. */
     val defaults: NavigationDefaults,
     /** Turns intents the app receives into destinations; see [ShellGraphBuilder.deepLinks]. */
-    private val deepLinks: List<(Intent) -> NavKey?>,
+    private val deepLinks: List<DeepLink>,
     private val destinations: Map<KClass<out NavKey>, Destination<*>>,
 ) {
     init {
@@ -96,8 +98,17 @@ class ShellGraph internal constructor(
      * The destination [intent] asks for, from the first deep link whose key the graph registers,
      * or null when none does. A link that returns a key the graph does not register is skipped.
      */
-    fun keyFor(intent: Intent): NavKey? =
-        deepLinks.asSequence().mapNotNull { it(intent) }.firstOrNull { it == ShellHomeScreen || contains(it) }
+    fun keyFor(intent: Intent): NavKey? = linkFor(intent)?.second
+
+    /**
+     * The entry point of the deep link that [keyFor] answers [intent] with, such as `shortcut`, or
+     * null when no link opens a destination for it.
+     */
+    fun entryPointFor(intent: Intent): String? = linkFor(intent)?.first
+
+    private fun linkFor(intent: Intent): Pair<String, NavKey>? = deepLinks.asSequence()
+        .mapNotNull { link -> link.key(intent)?.let { key -> link.entryPoint to key } }
+        .firstOrNull { (_, key) -> key == ShellHomeScreen || contains(key) }
 
     /** Every place the app can start: the tabs, then the start screens. */
     val startOptions: List<NavKey> get() = tabs.map { it.key } + startScreens

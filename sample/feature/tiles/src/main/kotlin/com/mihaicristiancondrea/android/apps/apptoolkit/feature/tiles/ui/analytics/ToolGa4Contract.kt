@@ -30,6 +30,8 @@ internal object ToolGa4Contract {
         const val WORKSPACE = "workspace"
         const val OUTCOME = "outcome"
         const val TILE_ID = "tile_id"
+        const val SOURCE = "source"
+        const val SURFACE = "surface"
         const val SCORE = "score"
         const val CHARACTER = "character"
     }
@@ -39,6 +41,32 @@ internal object ToolGa4Contract {
         const val FAILED = "failed"
         val all = setOf(COMPLETED, CANCELLED, FAILED)
     }
+    /** Where a tool sheet was opened from: the `source` of `tool_opened`. */
+    object ToolOpenSource {
+        /** A card on a workspace overview. */
+        const val CARD = "card"
+
+        /** A card the tab search showed. */
+        const val SEARCH = "search"
+        val all = setOf(CARD, SEARCH)
+    }
+
+    /** Where a tool was used: the `surface` of `tool_used`. */
+    object ToolUseSurface {
+        /** Straight on its card, such as flipping the coin on the Play overview. */
+        const val CARD = "card"
+
+        /** In its sheet or full-screen tool. */
+        const val SHEET = "sheet"
+        val all = setOf(CARD, SHEET)
+    }
+
+    /** User properties the tiles feature sets; a user-scoped custom dimension each. */
+    object UserProperty {
+        /** How many of the app's Quick Settings tiles are in the panel: `0` to the number of tiles. */
+        const val QS_TILES_ADDED = "qs_tiles_added"
+    }
+
     object TileRequestOutcome {
         const val ADDED = "added"
         const val ALREADY_ADDED = "already_added"
@@ -49,8 +77,8 @@ internal object ToolGa4Contract {
         val all = setOf(ADDED, ALREADY_ADDED, DECLINED, FAILED, UNSUPPORTED, UNAVAILABLE)
     }
     val requiredParamsByEvent = mapOf(
-        EventName.TOOL_OPENED to setOf(Param.TOOL_ID, Param.WORKSPACE),
-        EventName.TOOL_USED to setOf(Param.TOOL_ID),
+        EventName.TOOL_OPENED to setOf(Param.TOOL_ID, Param.WORKSPACE, Param.SOURCE),
+        EventName.TOOL_USED to setOf(Param.TOOL_ID, Param.WORKSPACE, Param.SURFACE),
         EventName.TOOL_CYCLE_FINISHED to setOf(Param.TOOL_ID, Param.WORKSPACE, Param.OUTCOME),
         EventName.QUICK_SETTINGS_TILE_REQUEST to setOf(Param.TILE_ID, Param.OUTCOME),
         EventName.POST_SCORE to setOf(Param.SCORE, Param.CHARACTER),

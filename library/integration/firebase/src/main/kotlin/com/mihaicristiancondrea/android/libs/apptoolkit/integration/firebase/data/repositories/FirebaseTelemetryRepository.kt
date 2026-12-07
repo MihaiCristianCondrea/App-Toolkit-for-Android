@@ -26,6 +26,8 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.TestLabLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.mappers.toFirebaseConsentStatus
 
@@ -34,12 +36,23 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.dat
  *
  * If Firebase is not initialized in the current process, SDK lookups fail closed and no-op so
  * telemetry calls never crash callers or mask an exception being reported.
+ *
+ * On a Firebase Test Lab device, which includes the Play pre-launch report robots, analytics stays
+ * off: [setAnalyticsEnabled] never turns collection on, and events, screen views and user
+ * properties are dropped, so robot runs never count as users. Consent, Crashlytics and Performance
+ * Monitoring behave as on any other device, and DebugView is unaffected.
+ *
+ * @param testLab Says whether this is a Test Lab device; null treats it as an ordinary device.
  */
 class FirebaseTelemetryRepository(
     private val analyticsProvider: () -> FirebaseAnalytics = { Firebase.analytics },
     private val crashlyticsProvider: () -> FirebaseCrashlytics = { FirebaseCrashlytics.getInstance() },
     private val performanceProvider: () -> FirebasePerformance = { FirebasePerformance.getInstance() },
+    private val testLab: TestLabLocalDataSource? = null,
 ) : TelemetryRepository {
+
+    private val isTestLabDevice: Boolean
+        get() = testLab?.isTestLabDevice == true
 
     private fun analyticsOrNull(): FirebaseAnalytics? =
         runCatching { analyticsProvider() }.getOrNull()
@@ -77,7 +90,7 @@ class FirebaseTelemetryRepository(
     }
 
     override fun setAnalyticsEnabled(enabled: Boolean) {
-        analyticsOrNull()?.setAnalyticsCollectionEnabled(enabled)
+        analyticsOrNull()?.setAnalyticsCollectionEnabled(enabled && !isTestLabDevice)
     }
 
     /**
@@ -150,6 +163,7 @@ class FirebaseTelemetryRepository(
             .build()
 
     override fun logEvent(event: AnalyticsEvent) {
+        if (isTestLabDevice) return
         val name = event.name
         if (!isValidEventName(name)) {
             logBreadcrumb(
@@ -198,11 +212,29 @@ class FirebaseTelemetryRepository(
             }
             count++
         }
+        if (event.items.isNotEmpty()) {
+            bundle.putParcelableArray(
+                FirebaseAnalytics.Param.ITEMS,
+                event.items.take(MAX_ITEMS).map { item -> item.toBundle() }.toTypedArray(),
+            )
+        }
 
         analytics.logEvent(name, bundle)
     }
 
+    /** One `items` entry, with GA4's item parameter names and the same string limit as parameters. */
+    private fun AnalyticsItem.toBundle(): Bundle = Bundle().apply {
+        putString(FirebaseAnalytics.Param.ITEM_ID, itemId.take(MAX_PARAM_STRING_LEN))
+        putString(FirebaseAnalytics.Param.ITEM_NAME, itemName.take(MAX_PARAM_STRING_LEN))
+        itemCategory?.let { putString(FirebaseAnalytics.Param.ITEM_CATEGORY, it.take(MAX_PARAM_STRING_LEN)) }
+        itemCategory2?.let { putString(FirebaseAnalytics.Param.ITEM_CATEGORY2, it.take(MAX_PARAM_STRING_LEN)) }
+        itemListId?.let { putString(FirebaseAnalytics.Param.ITEM_LIST_ID, it.take(MAX_PARAM_STRING_LEN)) }
+        itemListName?.let { putString(FirebaseAnalytics.Param.ITEM_LIST_NAME, it.take(MAX_PARAM_STRING_LEN)) }
+        index?.let { putLong(FirebaseAnalytics.Param.INDEX, it.toLong()) }
+    }
+
     override fun logScreenView(screenName: String, screenClass: String?) {
+        if (isTestLabDevice) return
         val safeName = screenName.trim().take(MAX_PARAM_STRING_LEN)
         if (safeName.isEmpty()) {
             logBreadcrumb(message = "analytics_drop_invalid_screen_view")
@@ -223,6 +255,7 @@ class FirebaseTelemetryRepository(
     }
 
     override fun setUserProperty(name: String, value: String?) {
+        if (isTestLabDevice) return
         if (!isValidUserPropertyName(name)) {
             logBreadcrumb(
                 message = "analytics_drop_invalid_user_property",
@@ -245,6 +278,7 @@ class FirebaseTelemetryRepository(
 
     private companion object {
         const val MAX_PARAMS = 25
+        const val MAX_ITEMS = 200
         const val MAX_PARAM_STRING_LEN = 100
         const val MAX_USER_PROP_VALUE_LEN = 36
 

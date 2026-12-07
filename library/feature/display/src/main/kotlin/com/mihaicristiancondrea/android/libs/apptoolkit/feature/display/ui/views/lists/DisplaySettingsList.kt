@@ -39,9 +39,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItemWithDivider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.DisplaySettingsPreferenceKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics.displayActionGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.formatters.summaryText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayCategory
@@ -135,10 +132,6 @@ internal fun DisplaySettingsList(
                         summary = row.summaryText(),
                         onClick = onOpenStartupPage,
                         shapes = rowShapes,
-                        ga4Event = displayActionGa4Event(
-                            actionName = DisplaySettingsActionNames.OPEN_STARTUP_DIALOG,
-                            preferenceKey = DisplaySettingsPreferenceKeys.STARTUP_PAGE,
-                        ),
                         modifier = rowModifier,
                     )
 

@@ -30,7 +30,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPages
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingEvent
@@ -134,7 +133,7 @@ class OnboardingViewModelTest {
             advance()
 
             assertFalse(viewModel.state.value.isOnboardingCompleted)
-            assertTrue("vm_op_error" in loggedEventNames)
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -172,10 +171,10 @@ class OnboardingViewModelTest {
                 )
             )
 
-            val stepBack = telemetryRepository.loggedEvents.single {
-                it.name == "settings_action" && it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.STEP_BACK)
-            }
-            assertEquals(AnalyticsValue.LongVal(1L), stepBack.params[OnboardingParams.STEP_INDEX])
+            // Going back is the step view's `direction`; no separate action is reported.
+            val back = telemetryRepository.loggedEvents.last { it.name == "onboarding_step_view" }
+            assertEquals(AnalyticsValue.Str("backward"), back.params[OnboardingParams.DIRECTION])
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 
     @Test
@@ -196,11 +195,8 @@ class OnboardingViewModelTest {
             assertEquals(AnalyticsValue.LongVal(1L), completeEvent.params[OnboardingParams.STEP_INDEX])
             assertEquals(AnalyticsValue.Str("theme"), completeEvent.params[OnboardingParams.PAGE_KEY])
 
-            val skipAction = telemetryRepository.loggedEvents.single {
-                it.name == "settings_action" && it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.SKIP)
-            }
-            assertEquals(AnalyticsValue.LongVal(1L), skipAction.params[OnboardingParams.STEP_INDEX])
-            assertEquals(AnalyticsValue.Str("theme"), skipAction.params[OnboardingParams.PAGE_KEY])
+            // The skip is tutorial_complete's method; no separate action is reported.
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 
     @Test
@@ -277,7 +273,7 @@ class OnboardingViewModelTest {
         assertEquals(OnboardingCompletion.Failed, viewModel.state.value.completion)
         assertFalse(repository.completion.value)
         assertFalse("tutorial_complete" in loggedEventNames)
-        assertTrue("vm_op_error" in loggedEventNames)
+        assertTrue(telemetryRepository.failedOperations().isNotEmpty())
     }
 
     @Test
@@ -335,7 +331,7 @@ class OnboardingViewModelTest {
 
             assertEquals(before, viewModel.state.value)
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue("vm_op_error" in loggedEventNames)
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     private class FakeOnboardingRepository(

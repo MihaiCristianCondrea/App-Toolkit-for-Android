@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
 import android.app.Activity
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -85,9 +84,7 @@ class MainViewModelTest {
 
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
-    private fun startsOf(action: String): Int = telemetryRepository.loggedEvents.count { event ->
-        event.name == "vm_op_start" && event.params["action"] == AnalyticsValue.Str(action)
-    }
+    private fun startsOf(action: String): Int = telemetryRepository.startedOperations().count { it.action == action }
 
     @Test
     fun `initialization applies persisted consent once`() = runTest(dispatcherExtension.testDispatcher) {
@@ -160,7 +157,7 @@ class MainViewModelTest {
             viewModel.onEvent(MainEvent.RequestConsent(host = consentHost))
             advance()
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue(telemetryRepository.loggedEvents.none { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isEmpty())
 
             unavailable = false
             viewModel.onEvent(MainEvent.RequestConsent(host = consentHost))
@@ -196,7 +193,7 @@ class MainViewModelTest {
                 R.string.error_failed_to_load_consent_info,
                 (message.text as UiText.StringResource).resourceId,
             )
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -210,7 +207,7 @@ class MainViewModelTest {
             advance()
 
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue(telemetryRepository.loggedEvents.none { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isEmpty())
         }
 
     @Test
@@ -306,7 +303,7 @@ class MainViewModelTest {
             }
 
             verify(exactly = 1) { inAppUpdateRepository.requestUpdate(host = updateHost) }
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     private class CountingConsentRepository(

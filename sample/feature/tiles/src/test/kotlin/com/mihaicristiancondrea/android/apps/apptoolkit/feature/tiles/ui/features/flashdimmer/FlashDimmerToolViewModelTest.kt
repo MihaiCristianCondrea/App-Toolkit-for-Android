@@ -25,7 +25,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.contracts.FlashDimmerToolEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
@@ -48,8 +47,8 @@ class FlashDimmerToolViewModelTest {
     private val telemetryRepository = FakeTelemetryRepository()
     private val sensors = FakeSensorRepository()
 
-    private fun operationErrors(): List<AnalyticsEvent> =
-        telemetryRepository.loggedEvents.filter { it.name == "vm_op_error" }
+    private fun operationErrors(): List<FakeTelemetryRepository.LoggedOperation> =
+        telemetryRepository.failedOperations()
 
     @Test
     fun `the dimmer stops Morse playback before it changes the torch, and turns it off on close`() {

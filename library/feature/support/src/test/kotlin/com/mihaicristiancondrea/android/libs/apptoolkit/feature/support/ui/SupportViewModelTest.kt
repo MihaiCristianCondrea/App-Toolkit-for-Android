@@ -155,7 +155,7 @@ class SupportViewModelTest {
             assertEquals(UiText.StringResource(R.string.error_failed_to_load_sku_details), failed.message)
             assertTrue(failed.retryable)
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue(events("vm_op_error").any { it.params["action"] == AnalyticsValue.Str("queryProductDetails") })
+            assertTrue(telemetryRepository.failedOperations().any { it.action == "queryProductDetails" })
         }
 
     @Test
@@ -405,7 +405,7 @@ class SupportViewModelTest {
             assertTrue(viewModel.readyOptions().isNotEmpty())
             val result = events("donation_result").single()
             assertEquals(AnalyticsValue.Str("failed"), result.params["outcome"])
-            assertTrue(events("vm_op_error").any { it.params["action"] == AnalyticsValue.Str("donateClicked") })
+            assertTrue(telemetryRepository.failedOperations().any { it.action == "donateClicked" })
         }
 
     @Test
@@ -468,14 +468,14 @@ class SupportViewModelTest {
             createViewModel()
             advance()
 
-            val starts = events("vm_op_start")
+            val starts = telemetryRepository.startedOperations()
             assertEquals(
                 setOf("observeProductDetails", "observePurchaseResult", "queryProductDetails"),
-                starts.map { (it.params["action"] as AnalyticsValue.Str).value }.toSet(),
+                starts.map { it.action }.toSet(),
             )
-            assertTrue(starts.all { it.params["screen"] == AnalyticsValue.Str("Support") })
-            assertTrue(starts.all { it.params["view_model"] == AnalyticsValue.Str("SupportViewModel") })
-            assertNull(starts.firstOrNull { it.params["action"] == AnalyticsValue.Str("donateClicked") })
+            assertTrue(starts.all { it.attributes["screen"] == "Support" })
+            assertTrue(starts.all { it.viewModel == "SupportViewModel" })
+            assertNull(starts.firstOrNull { it.action == "donateClicked" })
         }
 
     private fun readyActivity(): Activity = mockk(relaxed = true) {

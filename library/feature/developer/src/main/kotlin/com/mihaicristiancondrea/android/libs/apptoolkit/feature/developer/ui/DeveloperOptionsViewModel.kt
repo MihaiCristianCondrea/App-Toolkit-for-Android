@@ -60,21 +60,21 @@ class DeveloperOptionsViewModel(
         when (event) {
             is DeveloperOptionsEvent.Load -> observeSettings()
             is DeveloperOptionsEvent.Reset -> resetOptions()
-            is DeveloperOptionsEvent.SetLayout -> saveOption(option = DeveloperOption.Layout) { preferences.setLayoutMode(value = event.value) }
-            is DeveloperOptionsEvent.SetTopBarStyle -> saveOption(option = DeveloperOption.TopBarStyle) { preferences.setTopBarOverride(value = event.value) }
-            is DeveloperOptionsEvent.SetHideTopBarOnScroll -> saveOption(option = DeveloperOption.HideTopBarOnScroll) { preferences.setHideTopBarOnScroll(value = event.value) }
-            is DeveloperOptionsEvent.SetNavigationBarStyle -> saveOption(option = DeveloperOption.NavigationBarStyle) { preferences.setNavigationBarStyle(value = event.value) }
-            is DeveloperOptionsEvent.SetHideBottomBarOnScroll -> saveOption(option = DeveloperOption.HideBottomBarOnScroll) { preferences.setHideBottomBarOnScroll(value = event.value) }
-            is DeveloperOptionsEvent.SetNavigationTint -> saveOption(option = DeveloperOption.NavigationTint) { preferences.setNavigationTint(value = event.value) }
-            is DeveloperOptionsEvent.SetContentWidth -> saveOption(option = DeveloperOption.ContentWidth) { preferences.setLimitContentWidth(value = event.value) }
-            is DeveloperOptionsEvent.SetStartOverride -> saveOption(option = DeveloperOption.StartOverride) { preferences.setStartOverride(value = event.value) }
-            is DeveloperOptionsEvent.SetTabTransition -> saveOption(option = DeveloperOption.TabTransition) { preferences.setTabTransition(value = event.value) }
-            is DeveloperOptionsEvent.SetBackEdge -> saveOption(option = DeveloperOption.BackEdge) { preferences.setBackEdgeStyle(value = event.value) }
-            is DeveloperOptionsEvent.SetAnimationSpeed -> saveOption(option = DeveloperOption.AnimationSpeed) { preferences.setAnimationSpeed(value = event.value) }
-            is DeveloperOptionsEvent.SetEntranceStyle -> saveOption(option = DeveloperOption.EntranceStyle) { preferences.setEntranceStyle(value = event.value) }
-            is DeveloperOptionsEvent.SetMotionTempo -> saveOption(option = DeveloperOption.MotionTempo) { preferences.setMotionTempo(value = event.value) }
-            is DeveloperOptionsEvent.SetEntranceReplay -> saveOption(option = DeveloperOption.EntranceReplay) { preferences.setEntranceReplay(value = event.value) }
-            is DeveloperOptionsEvent.SetBottomAccessory -> saveOption(option = DeveloperOption.BottomAccessory) { preferences.setAccessoryMode(value = event.value) }
+            is DeveloperOptionsEvent.SetLayout -> saveOption(option = DeveloperOption.Layout, value = event.value) { preferences.setLayoutMode(value = event.value) }
+            is DeveloperOptionsEvent.SetTopBarStyle -> saveOption(option = DeveloperOption.TopBarStyle, value = event.value) { preferences.setTopBarOverride(value = event.value) }
+            is DeveloperOptionsEvent.SetHideTopBarOnScroll -> saveOption(option = DeveloperOption.HideTopBarOnScroll, value = event.value) { preferences.setHideTopBarOnScroll(value = event.value) }
+            is DeveloperOptionsEvent.SetNavigationBarStyle -> saveOption(option = DeveloperOption.NavigationBarStyle, value = event.value) { preferences.setNavigationBarStyle(value = event.value) }
+            is DeveloperOptionsEvent.SetHideBottomBarOnScroll -> saveOption(option = DeveloperOption.HideBottomBarOnScroll, value = event.value) { preferences.setHideBottomBarOnScroll(value = event.value) }
+            is DeveloperOptionsEvent.SetNavigationTint -> saveOption(option = DeveloperOption.NavigationTint, value = event.value) { preferences.setNavigationTint(value = event.value) }
+            is DeveloperOptionsEvent.SetContentWidth -> saveOption(option = DeveloperOption.ContentWidth, value = event.value) { preferences.setLimitContentWidth(value = event.value) }
+            is DeveloperOptionsEvent.SetStartOverride -> saveOption(option = DeveloperOption.StartOverride, value = event.value) { preferences.setStartOverride(value = event.value) }
+            is DeveloperOptionsEvent.SetTabTransition -> saveOption(option = DeveloperOption.TabTransition, value = event.value) { preferences.setTabTransition(value = event.value) }
+            is DeveloperOptionsEvent.SetBackEdge -> saveOption(option = DeveloperOption.BackEdge, value = event.value) { preferences.setBackEdgeStyle(value = event.value) }
+            is DeveloperOptionsEvent.SetAnimationSpeed -> saveOption(option = DeveloperOption.AnimationSpeed, value = event.value) { preferences.setAnimationSpeed(value = event.value) }
+            is DeveloperOptionsEvent.SetEntranceStyle -> saveOption(option = DeveloperOption.EntranceStyle, value = event.value) { preferences.setEntranceStyle(value = event.value) }
+            is DeveloperOptionsEvent.SetMotionTempo -> saveOption(option = DeveloperOption.MotionTempo, value = event.value) { preferences.setMotionTempo(value = event.value) }
+            is DeveloperOptionsEvent.SetEntranceReplay -> saveOption(option = DeveloperOption.EntranceReplay, value = event.value) { preferences.setEntranceReplay(value = event.value) }
+            is DeveloperOptionsEvent.SetBottomAccessory -> saveOption(option = DeveloperOption.BottomAccessory, value = event.value) { preferences.setAccessoryMode(value = event.value) }
         }
     }
 
@@ -88,14 +88,15 @@ class DeveloperOptionsViewModel(
         }
     }
 
-    private fun saveOption(option: DeveloperOption, write: suspend () -> Unit) {
+    /** Saves [option] as [value] and, once stored, reports it as a `settings_change`. */
+    private fun saveOption(option: DeveloperOption, value: Any, write: suspend () -> Unit) {
         launchReport(
             action = DeveloperOptionsOperationNames.SAVE_OPTION,
-            extra = mapOf(SettingsAnalytics.Params.PREFERENCE_KEY to developerOptionKey(option = option)),
+            extra = mapOf(SettingsAnalytics.Params.SETTING to developerOptionKey(option = option)),
             onError = { error -> showMessage(message = error.toErrorMessage()) },
         ) {
             write()
-            telemetryRepository.logEvent(event = developerOptionSavedEvent(option = option))
+            telemetryRepository.logEvent(event = developerOptionSavedEvent(option = option, value = value))
         }
     }
 

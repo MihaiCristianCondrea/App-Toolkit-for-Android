@@ -21,9 +21,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /**
- * Reports `tool_used` once per use-session, at the first meaningful action or watched interval.
+ * Reports `tool_used` once per use-session, at the first meaningful action or watched interval,
+ * with the `surface` it happened on: the tool's sheet when it is open, otherwise its card.
  *
  * ViewModels call [endSession] when their existing tool lifecycle ends. Shared overview controls
  * can begin use before a sheet opens; repeated taps do not inflate the number of use-sessions.
@@ -33,6 +35,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 class ToolUsageTracker(
     private val telemetryRepository: TelemetryRepository,
     private val toolId: String,
+    private val openSheets: OpenToolSheets = OpenToolSheets,
 ) {
     private var hasReportedUse: Boolean = false
 
@@ -43,7 +46,11 @@ class ToolUsageTracker(
         telemetryRepository.logEvent(
             AnalyticsEvent(
                 name = ToolGa4Contract.EventName.TOOL_USED,
-                params = toolJourneyParams(toolId),
+                params = toolJourneyParams(toolId) + (
+                    ToolGa4Contract.Param.SURFACE to AnalyticsValue.Str(
+                        if (openSheets.isOpen(toolId)) ToolGa4Contract.ToolUseSurface.SHEET else ToolGa4Contract.ToolUseSurface.CARD,
+                    )
+                ),
             ),
         )
     }

@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.selectAppEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.toAnalyticsItem
+
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
@@ -32,7 +35,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.M
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.InstalledAppUiInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
@@ -156,7 +158,12 @@ class MoreAppsViewModel(
     private fun reportCarouselExposure() {
         if (carouselExposed || (currentState.apps as? Loadable.Ready)?.value.isNullOrEmpty()) return
         carouselExposed = true
-        telemetryRepository.logViewItemList(itemListId = ITEM_LIST_ID, itemListName = ITEM_LIST_NAME)
+        val apps: List<AppSummary> = (currentState.apps as? Loadable.Ready)?.value.orEmpty()
+        telemetryRepository.logViewItemList(
+            itemListId = ITEM_LIST_ID,
+            itemListName = ITEM_LIST_NAME,
+            items = apps.mapIndexed { index, app -> app.toAnalyticsItem(index = index) },
+        )
     }
 
     private fun observeFavorites() {
@@ -178,15 +185,14 @@ class MoreAppsViewModel(
     private fun selectApp(packageName: String) {
         val loaded = (currentState.apps as? Loadable.Ready)?.value ?: return
         val selectedApp = loaded.firstOrNull { it.packageName == packageName } ?: return
-        telemetryRepository.logViewItem(
-            itemId = selectedApp.packageName,
-            itemName = selectedApp.name,
-            itemCategory = selectedApp.category?.label,
-        )
-        telemetryRepository.logAppInteraction(
-            source = INTERACTION_SOURCE,
-            appInfo = selectedApp,
-            interaction = AppInteractionType.OpenDetailsBottomSheet,
+        // One event per tap: GA4's recommended select_item, which its item reports count per app.
+        telemetryRepository.logEvent(
+            event = selectAppEvent(
+                app = selectedApp,
+                index = loaded.indexOf(selectedApp),
+                itemListId = ITEM_LIST_ID,
+                itemListName = ITEM_LIST_NAME,
+            ),
         )
         setState {
             copy(

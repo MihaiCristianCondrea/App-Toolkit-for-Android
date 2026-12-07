@@ -15,10 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local
 
-internal object OnboardingActionNames {
-    const val SKIP: String = "skip"
-    const val STEP_BACK: String = "step_back"
-    const val THEME_CUSTOMIZED: String = "theme_customized"
+/**
+ * Whether the app runs on a Firebase Test Lab device, which includes the Google Play pre-launch
+ * report robots. Those runs install the app afresh each time, so every run would count as a new
+ * user in analytics.
+ */
+interface TestLabLocalDataSource {
+    /** True on a Test Lab or pre-launch report device. Read once; it never changes while the app runs. */
+    val isTestLabDevice: Boolean
 }

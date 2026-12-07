@@ -55,6 +55,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 internal fun MaterialColorsCard(
     tile: ToolkitTile,
     onOpen: () -> Unit,
+    modifier: Modifier = Modifier,
 ) {
     val scheme = MaterialTheme.colorScheme
     val colors = ToolCardDefaults.colors(accent = tile.accent)
@@ -68,7 +69,7 @@ internal fun MaterialColorsCard(
     )
     Surface(
         onClick = onOpen,
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .animateVisibility(),
         shape = MaterialTheme.shapes.extraLarge,

@@ -20,6 +20,5 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.anal
 internal object AdsSettingsPreferenceKeys {
     const val DISPLAY_ADS: String = "display_ads"
     const val REDUCE_ADS: String = "reduce_ads"
-    const val PERSONALIZED_ADS: String = "personalized_ads"
     const val LEARN_MORE: String = "learn_more"
 }

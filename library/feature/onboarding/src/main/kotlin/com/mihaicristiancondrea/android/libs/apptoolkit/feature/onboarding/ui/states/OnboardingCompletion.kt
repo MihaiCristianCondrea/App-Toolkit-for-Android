@@ -21,8 +21,9 @@ import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.TrackedStatus
 
 /**
- * Where finishing onboarding stands, reported as the screen's `screen_state`: `success` while the
- * pages show, `loading` while completion is saved, and `error` once a save has failed.
+ * Where finishing onboarding stands, the screen's tracked status: `success` while the pages show,
+ * `loading` while completion is saved, and `error` once a save has failed. Only the error is sent
+ * as `screen_state`.
  */
 @Immutable
 sealed interface OnboardingCompletion : TrackedStatus {

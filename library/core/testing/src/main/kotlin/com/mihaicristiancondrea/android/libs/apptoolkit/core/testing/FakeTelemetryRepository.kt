@@ -32,6 +32,9 @@ class FakeTelemetryRepository : TelemetryRepository {
     val nonFatals: MutableList<Throwable> = mutableListOf()
     val viewModelErrors: MutableList<Throwable> = mutableListOf()
 
+    /** The user properties set, by name; a cleared property maps to null. */
+    val userProperties: MutableMap<String, String?> = mutableMapOf()
+
     /**
      * The last consent given to [updateConsent]: analytics, ad storage, ad user data and ad
      * personalization, in that order.
@@ -92,5 +95,42 @@ class FakeTelemetryRepository : TelemetryRepository {
     }
 
     override fun setUserProperty(name: String, value: String?) {
+        userProperties[name] = value
+    }
+
+    /**
+     * The operations `LoggedScreenViewModel` started, read from their `vm_op_start` breadcrumbs: they
+     * are crash diagnostics, not analytics events.
+     */
+    fun startedOperations(): List<LoggedOperation> = operations(message = VM_OP_START)
+
+    /** The operations that failed, read from their `vm_op_error` breadcrumbs. */
+    fun failedOperations(): List<LoggedOperation> = operations(message = VM_OP_ERROR)
+
+    private fun operations(message: String): List<LoggedOperation> = breadcrumbs
+        .filter { (crumb, _) -> crumb == message }
+        .map { (_, attributes) ->
+            LoggedOperation(
+                action = attributes[ACTION_KEY].orEmpty(),
+                viewModel = attributes[VIEW_MODEL_KEY],
+                attributes = attributes,
+            )
+        }
+
+    /**
+     * One operation of a `LoggedScreenViewModel`: its [action], the [viewModel] that ran it and every
+     * breadcrumb attribute, its extras included.
+     */
+    data class LoggedOperation(
+        val action: String,
+        val viewModel: String?,
+        val attributes: Map<String, String>,
+    )
+
+    private companion object {
+        const val VM_OP_START: String = "vm_op_start"
+        const val VM_OP_ERROR: String = "vm_op_error"
+        const val ACTION_KEY: String = "action"
+        const val VIEW_MODEL_KEY: String = "viewModel"
     }
 }

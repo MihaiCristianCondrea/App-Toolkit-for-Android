@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
@@ -165,6 +170,11 @@ internal fun MeasureScreenContent(
             catalogTools.search(query = query, text = resources::getString)
         }
 
+        val exposure: ToolExposure = rememberToolExposure(
+            workspace = MEASURE_WORKSPACE,
+            toolOrder = MeasureWorkspaceConstants.TOOL_IDS,
+        )
+        CompositionLocalProvider(LocalToolExposure provides exposure) {
         ToolWorkspace(padding = contentPadding) {
             if (tools.isEmpty()) Text(text = stringResource(id = R.string.tiles_filter_empty))
             MeasureWorkspaceConstants.SECTIONS.forEach { section ->
@@ -201,6 +211,7 @@ internal fun MeasureScreenContent(
                 }
             }
         }
+        }
 
         catalogTools.firstOrNull { it.id == selectedId }?.let { tile ->
             ToolkitToolBottomSheet(
@@ -216,3 +227,6 @@ internal fun MeasureScreenContent(
         }
     }
 }
+
+/** The list ID Measure reports its cards' exposure under, as `tool_used` names the workspace. */
+private const val MEASURE_WORKSPACE: String = "measure"

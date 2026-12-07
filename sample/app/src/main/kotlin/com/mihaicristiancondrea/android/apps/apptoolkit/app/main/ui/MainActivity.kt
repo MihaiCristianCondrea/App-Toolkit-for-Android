@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
@@ -65,6 +69,7 @@ class MainActivity : AppCompatActivity() {
 
     private val onboardingRepository: OnboardingRepository by inject()
     private val displayPreferences: DisplayPreferencesRepository by inject()
+    private val telemetry: TelemetryRepository by inject()
     private val viewModel: MainViewModel by viewModel()
     private var updateResultLauncher: ActivityResultLauncher<IntentSenderRequest> =
         registerForActivityResult(contract = ActivityResultContracts.StartIntentSenderForResult()) {}
@@ -115,7 +120,12 @@ class MainActivity : AppCompatActivity() {
                                 } else {
                                     startKeyFor(
                                         route = displayPreferences.startupPage(default = QuickToolsScreen.ROUTE_ID).first(),
-                                    )
+                                    ).also { key ->
+                                        // The tab the app opens on, as the person chose it in the display settings.
+                                        startWorkspaceOf(key)?.let { workspace ->
+                                            telemetry.setUserProperty(name = START_WORKSPACE_USER_PROPERTY, value = workspace)
+                                        }
+                                    }
                                 }
                             },
                             defaults = AppDefaults.shell,

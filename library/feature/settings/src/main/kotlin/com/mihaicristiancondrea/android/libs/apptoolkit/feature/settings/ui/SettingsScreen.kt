@@ -31,15 +31,11 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalResources
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.SettingsActionNames
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.analytics.settingsActionGa4Event
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.contracts.SettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.mappers.toSettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchEnvironment
@@ -85,7 +81,6 @@ fun SettingsScreen(
     val navigator = LocalShellNavigator.current
     val focusManager = LocalFocusManager.current
     val keyboardController = LocalSoftwareKeyboardController.current
-    val telemetry = LocalTelemetry.current
     val graph = LocalShellGraph.current
     val capabilities = LocalShellCapabilities.current
     val resources = LocalResources.current
@@ -142,12 +137,7 @@ fun SettingsScreen(
                     }
                 }
             },
-            onRetry = {
-                telemetry.logGa4Event(
-                    ga4Event = settingsActionGa4Event(actionName = SettingsActionNames.RETRY_LOAD),
-                )
-                viewModel.onEvent(event = SettingsEvent.Load)
-            },
+            onRetry = { viewModel.onEvent(event = SettingsEvent.Load) },
         )
     }
 }

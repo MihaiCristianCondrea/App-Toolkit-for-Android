@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.collectInBackground
@@ -36,6 +35,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertSame
+import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -51,7 +51,8 @@ class LoggedScreenViewModelTest {
 
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
-    private fun eventNames(): List<String> = telemetryRepository.loggedEvents.map { it.name }
+    /** The breadcrumb messages logged: operations are crash diagnostics, not analytics events. */
+    private fun breadcrumbMessages(): List<String> = telemetryRepository.breadcrumbs.map { (message, _) -> message }
 
     @Test
     fun `a one-shot operation logs its start and runs`() = runTest(dispatcherExtension.testDispatcher) {
@@ -61,9 +62,11 @@ class LoggedScreenViewModelTest {
         advance()
 
         assertEquals("loaded", viewModel.state.value)
-        val start = telemetryRepository.loggedEvents.single { it.name == "vm_op_start" }
-        assertEquals(AnalyticsValue.Str("load"), start.params["action"])
-        assertFalse("vm_op_error" in eventNames())
+        val start = telemetryRepository.startedOperations().single()
+        assertEquals("load", start.action)
+        assertEquals("Test", start.viewModel)
+        assertTrue(telemetryRepository.failedOperations().isEmpty())
+        assertTrue(telemetryRepository.loggedEvents.isEmpty(), "operations send no analytics events")
     }
 
     @Test
@@ -76,7 +79,7 @@ class LoggedScreenViewModelTest {
             advance()
 
             assertSame(failure, viewModel.handledError)
-            assertContains(eventNames(), "vm_op_error")
+            assertContains(breadcrumbMessages(), "vm_op_error")
         }
 
     @Test
@@ -90,7 +93,7 @@ class LoggedScreenViewModelTest {
         advance()
 
         assertNull(viewModel.handledError)
-        assertFalse("vm_op_error" in eventNames())
+        assertFalse("vm_op_error" in breadcrumbMessages())
     }
 
     @Test
@@ -101,7 +104,7 @@ class LoggedScreenViewModelTest {
         advance()
 
         assertEquals("second", viewModel.state.value)
-        assertContains(eventNames(), "vm_op_start")
+        assertContains(breadcrumbMessages(), "vm_op_start")
     }
 
     @Test
@@ -120,7 +123,7 @@ class LoggedScreenViewModelTest {
 
             assertEquals("first", viewModel.state.value)
             assertSame(failure, viewModel.handledError)
-            assertContains(eventNames(), "vm_op_error")
+            assertContains(breadcrumbMessages(), "vm_op_error")
         }
 
     @Test
@@ -175,7 +178,7 @@ class LoggedScreenViewModelTest {
             advance()
 
             assertEquals(2, stream.collections)
-            assertEquals(2, eventNames().count { it == "vm_op_start" })
+            assertEquals(2, telemetryRepository.startedOperations().size)
         }
 
     @Test
@@ -194,7 +197,7 @@ class LoggedScreenViewModelTest {
             viewModel.follow(stream)
             advance()
             assertSame(failure, viewModel.handledError)
-            assertContains(eventNames(), "vm_op_error")
+            assertContains(breadcrumbMessages(), "vm_op_error")
 
             viewModel.follow(stream)
             advance()

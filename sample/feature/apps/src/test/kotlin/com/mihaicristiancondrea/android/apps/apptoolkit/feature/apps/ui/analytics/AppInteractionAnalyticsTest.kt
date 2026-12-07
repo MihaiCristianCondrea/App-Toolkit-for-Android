@@ -30,9 +30,27 @@ class AppInteractionAnalyticsTest {
         telemetry.logAppInteraction("more_apps", AppSummary("App", "example.app", ""), AppInteractionType.AddFavorite)
         val event = telemetry.loggedEvents.single()
         assertEquals("app_card_interaction", event.name)
-        assertEquals(setOf("source", "interaction", "package_name", "app_name"), event.params.keys)
+        // The app's name changes with the language, so only its package identifies it.
+        assertEquals(setOf("source", "interaction", "package_name"), event.params.keys)
         assertTrue(event.params.keys.containsAll(AppInteractionGa4Contract.requiredParams))
         assertTrue(AppGa4ContractValidator.isValidEventName(event.name))
         assertTrue(AppGa4ContractValidator.forbiddenParams(event.params.keys).isEmpty())
+    }
+
+    @Test fun `opening an app is a select_item of its list, with the app as the item`() {
+        val event = selectAppEvent(
+            app = AppSummary("App", "example.app", ""),
+            index = 2,
+            itemListId = "more_apps",
+            itemListName = "developer_more_apps",
+        )
+
+        assertEquals("select_item", event.name)
+        val item = event.items.single()
+        assertEquals("example.app", item.itemId)
+        assertEquals("App", item.itemName)
+        assertEquals(2, item.index)
+        assertEquals("more_apps", item.itemListId)
+        assertEquals("developer_more_apps", item.itemListName)
     }
 }

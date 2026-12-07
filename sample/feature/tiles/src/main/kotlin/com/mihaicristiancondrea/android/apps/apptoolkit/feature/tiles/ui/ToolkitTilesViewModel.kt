@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
+
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
@@ -31,7 +35,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logViewItemList
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -59,7 +62,8 @@ class ToolkitTilesViewModel(
 ) {
     private var loadJob: Job? = null
     private var saveExpandedJob: Job? = null
-    private var hasLoggedCatalogueView: Boolean = false
+    /** The `qs_tiles_added` user property last reported, so a re-emission does not set it again. */
+    private var reportedTilesAdded: Int? = null
 
     init {
         onEvent(ToolkitTilesEvent.Load)
@@ -80,8 +84,8 @@ class ToolkitTilesViewModel(
     }
 
     /**
-     * Follows the catalogue and the expanded categories. The catalogue re-emits on every refresh
-     * and on every expand or collapse, so the list view is reported once rather than per emission.
+     * Follows the catalogue and the expanded categories, and reports the Quick Settings tiles in the
+     * panel whenever their number changes.
      */
     private fun loadTiles() {
         loadJob = loadJob.restart {
@@ -98,18 +102,24 @@ class ToolkitTilesViewModel(
                     action = ToolkitTilesOperationNames.LOAD_TILES,
                     onError = { error -> setState { copy(categories = error.toFailed(fallback = LoadFailedText)) } },
                 ) { (categories, expandedCategoryIds) ->
-                    if (!hasLoggedCatalogueView) {
-                        hasLoggedCatalogueView = true
-                        telemetryRepository.logViewItemList(
-                            itemListId = "all",
-                            itemListName = "quick_tools_catalog",
-                        )
-                    }
+                    reportQuickSettingsTiles(categories = categories)
                     setState {
                         copy(categories = Loadable.Ready(categories), expandedCategoryIds = expandedCategoryIds)
                     }
                 }
         }
+    }
+
+    /**
+     * Reports how many of the app's Quick Settings tiles are in the panel, as the `qs_tiles_added`
+     * user property, whenever that number changes. Membership is what the tile services record
+     * when System UI adds, starts or removes them, so it is known rather than guessed.
+     */
+    private fun reportQuickSettingsTiles(categories: List<ToolkitTileCategory>) {
+        val added: Int = categories.sumOf { category -> category.tiles.count { tile -> tile.status == ToolkitTileStatus.Added } }
+        if (added == reportedTilesAdded) return
+        reportedTilesAdded = added
+        telemetryRepository.setUserProperty(name = ToolGa4Contract.UserProperty.QS_TILES_ADDED, value = added.toString())
     }
 
     /**
@@ -121,26 +131,15 @@ class ToolkitTilesViewModel(
     }
 
     /**
-     * One event per filter tap: the list it shows already names the filter, so a separate
-     * `select_content` for the chip would count the same tap twice.
+     * The workspaces no longer offer filters or collapsible sections, so nothing sends these two
+     * events and they report nothing; the cards' exposure says what people see.
      */
     private fun selectFilter(filter: ToolkitTilesFilter) {
-        telemetryRepository.logViewItemList(
-            itemListId = filter.name.lowercase(),
-            itemListName = "quick_tools_${filter.name.lowercase()}",
-        )
         setState { copy(selectedFilter = filter) }
     }
 
-    /** Opening a category is the interest worth counting; closing it again is not a second one. */
     private fun toggleCategory(categoryId: String) {
         val expandedIds = state.value.expandedCategoryIds
-        if (categoryId !in expandedIds) {
-            telemetryRepository.logSelectContent(
-                contentType = "tile_category",
-                itemId = categoryId,
-            )
-        }
         val updated = expandedIds.mutate { if (categoryId in it) it.remove(categoryId) else it.add(categoryId) }
         setState { copy(expandedCategoryIds = updated) }
         saveExpandedJob = saveExpandedJob.restart {

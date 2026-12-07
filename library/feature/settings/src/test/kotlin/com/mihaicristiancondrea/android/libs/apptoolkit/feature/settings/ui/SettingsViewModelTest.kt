@@ -167,7 +167,7 @@ class SettingsViewModelTest {
         advance()
 
         assertIs<Loadable.Failed>(viewModel.state.value.catalog)
-        assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+        assertTrue(telemetryRepository.failedOperations().isNotEmpty())
     }
 
     @Test

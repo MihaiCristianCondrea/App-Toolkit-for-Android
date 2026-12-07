@@ -30,15 +30,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenActionHandler
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.THEME_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.amoledToggleEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.dynamicPaletteSelectEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.openDisplaySettingsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.paletteTabSelectEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.staticPaletteSelectEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.analytics.themeModeSelectEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.constants.ThemeLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
@@ -57,7 +50,6 @@ import org.koin.compose.viewmodel.koinViewModel
 fun ThemeSettingsScreen() {
     val viewModel: ThemeSettingsViewModel = koinViewModel()
     val state: ThemeSettingsUiState by viewModel.state.collectAsStateWithLifecycle()
-    val telemetry = LocalTelemetry.current
     val context: Context = LocalContext.current
 
     ScreenHost(screen = THEME_SCREEN, status = state.preferences, viewModel = viewModel) {
@@ -67,27 +59,22 @@ fun ThemeSettingsScreen() {
             handleAction = { action: ThemeSettingsAction, dispatch ->
                 when (action) {
                     is ThemeSettingsAction.Retry -> dispatch(ThemeSettingsEvent.Load)
-                    is ThemeSettingsAction.SelectPaletteTab ->
-                        telemetry.logEvent(event = paletteTabSelectEvent(page = action.page))
+                    // Which tab is browsed says nothing the palette chosen does not.
+                    is ThemeSettingsAction.SelectPaletteTab -> Unit
                     is ThemeSettingsAction.SelectDynamicPalette -> {
-                        telemetry.logEvent(event = dynamicPaletteSelectEvent(variant = action.variant))
                         dispatch(ThemeSettingsEvent.SelectDynamicPalette(variant = action.variant))
                     }
                     is ThemeSettingsAction.SelectStaticPalette -> {
-                        telemetry.logEvent(event = staticPaletteSelectEvent(id = action.id, seasonal = action.seasonal))
                         dispatch(ThemeSettingsEvent.SelectStaticPalette(id = action.id))
                     }
                     is ThemeSettingsAction.SelectThemeMode -> {
-                        telemetry.logEvent(event = themeModeSelectEvent(mode = action.mode.name))
                         dispatch(ThemeSettingsEvent.SelectThemeMode(mode = action.mode))
                     }
                     is ThemeSettingsAction.SetAmoledMode -> {
-                        telemetry.logEvent(event = amoledToggleEvent(enabled = action.enabled))
                         dispatch(ThemeSettingsEvent.SetAmoledMode(enabled = action.enabled))
                     }
                     is ThemeSettingsAction.OpenDisplaySettings -> {
                         val opened = context.openDisplaySettings()
-                        telemetry.logEvent(event = openDisplaySettingsEvent(opened = opened))
                         if (!opened) {
                             Log.w(ThemeLogTags.THEME_SETTINGS_SCREEN, "Failed to open display settings from theme page")
                         }

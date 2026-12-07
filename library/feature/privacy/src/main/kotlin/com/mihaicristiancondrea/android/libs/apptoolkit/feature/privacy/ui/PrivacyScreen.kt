@@ -41,7 +41,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.analytics.PRIVACY_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.analytics.privacyPreferenceTapEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.analytics.privacyLinkEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyItemAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.models.PrivacyItem
@@ -91,8 +91,9 @@ fun PrivacyScreen() {
 }
 
 /**
- * Renders the privacy rows for [state] and reports row actions and retry requests. Each row logs
- * its own tap through its `ga4Event`.
+ * Renders the privacy rows for [state] and reports row actions and retry requests. A row that
+ * opens a link reports it through its `ga4Event`; a row that opens a page leaves that to the page's
+ * screen view.
  *
  * @param onRetry Reloads the rows from the failure state.
  * @param onAction Receives the action of the tapped row.
@@ -129,7 +130,7 @@ internal fun PrivacyScreenContent(
                         summary = item.summary.asString(),
                         shapes = PreferenceItemDefaults.segmentedShapes(index = item.index, count = item.count),
                         onClick = { onAction(item.action) },
-                        ga4Event = privacyPreferenceTapEvent(preferenceKey = item.key),
+                        ga4Event = (item.action as? PrivacyItemAction.OpenUrl)?.let { privacyLinkEvent(link = item.key) },
                         modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
                     )
                 }

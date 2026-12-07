@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logShare
+
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -60,7 +64,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.reposit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppInfoSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppNotificationSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
@@ -74,6 +78,9 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /** Where the details sheet's own actions are reported from, as the former apps page reported them. */
 private const val APP_DETAILS_INTERACTION_SOURCE: String = "app_details"
+
+/** The `link` key of "View all", which opens the developer's page on Google Play. */
+private const val DEVELOPER_PAGE_LINK: String = "developer_page"
 
 /** The developer's page on Google Play, which "View all" opens. */
 internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
@@ -130,12 +137,10 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             openApp(app)
         },
         onViewAll = {
-            telemetry.logSelectContent(contentType = "developer_page", itemId = AppLinks.DEFAULT_DEVELOPER_ID)
+            telemetry.logExternalLink(screen = AppScreenTracking.Screens.QUICK_TOOLS.name, link = DEVELOPER_PAGE_LINK)
             context.openUrl(DeveloperPageUrl)
         },
-        onDetailsClosed = { app ->
-            telemetry.logAppInteraction(MoreAppsViewModel.INTERACTION_SOURCE, app, AppInteractionType.CloseDetailsBottomSheet)
-        },
+        onDetailsClosed = {},
         onFavoriteToggle = { app ->
             telemetry.logAppInteraction(
                 MoreAppsViewModel.INTERACTION_SOURCE,
@@ -155,6 +160,7 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             }
         },
         onDetailsShare = { app ->
+            telemetry.logShare(method = "share_sheet", contentType = "app", itemId = app.packageName)
             context.shareAppListing(packageName = app.packageName, appName = app.name)
         },
         onDetailsOpenNotifications = { app ->

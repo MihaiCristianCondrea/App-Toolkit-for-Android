@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingStepDirection
 import org.junit.jupiter.api.Test
@@ -84,35 +83,18 @@ class OnboardingAnalyticsTest {
     }
 
     @Test
-    fun `onboardingThemeCustomizedEvent formats settings_action with setting parameter`() {
-        val event = onboardingThemeCustomizedEvent(setting = "theme_mode")
+    fun `a theme choice is a settings_change on the Onboarding screen`() {
+        val event = onboardingThemeSettingEvent(setting = "theme_mode", value = "dark")
 
-        assertEquals("settings_action", event.name)
-        assertEquals(AnalyticsValue.Str("Onboarding"), event.params[OnboardingParams.SCREEN])
+        assertEquals("settings_change", event.name)
         assertEquals(
-            AnalyticsValue.Str(OnboardingActionNames.THEME_CUSTOMIZED),
-            event.params[SettingsAnalytics.Params.ACTION_NAME],
+            mapOf(
+                "screen" to AnalyticsValue.Str("Onboarding"),
+                "setting" to AnalyticsValue.Str("theme_mode"),
+                "setting_value" to AnalyticsValue.Str("dark"),
+            ),
+            event.params,
         )
-        assertEquals(AnalyticsValue.Str("theme_mode"), event.params[OnboardingParams.SETTING])
-    }
-
-    @Test
-    fun `all action names are unique and match GA4 naming conventions`() {
-        val actions = listOf(
-            OnboardingActionNames.SKIP,
-            OnboardingActionNames.STEP_BACK,
-            OnboardingActionNames.THEME_CUSTOMIZED,
-        )
-
-        assertEquals(actions.distinct().size, actions.size, "Action names must be unique")
-
-        val validIdentifierRegex = Regex("^[a-z][a-z0-9_]{1,39}$")
-        for (action in actions) {
-            assertTrue(
-                validIdentifierRegex.matches(action),
-                "Action name '$action' must be valid GA4 parameter format",
-            )
-        }
     }
 
     @Test

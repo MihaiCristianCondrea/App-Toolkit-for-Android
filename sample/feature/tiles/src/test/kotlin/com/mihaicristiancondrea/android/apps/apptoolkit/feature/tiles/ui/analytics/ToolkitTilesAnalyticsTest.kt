@@ -18,10 +18,11 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
@@ -99,33 +100,43 @@ class ToolkitTilesAnalyticsTest {
 
         viewModel.onEvent(ToolkitTilesEvent.AddTileClicked(requestKey = ToolkitTileIds.COUNTER))
 
-        // LoggedScreenViewModel's own operation telemetry (vm_op_*) is not product analytics.
-        val productEvents = telemetryRepository.loggedEvents
-            .filterNot { it.name.startsWith("vm_op_") }
-        assertTrue(productEvents.isEmpty(), productEvents.toString())
+        assertTrue(telemetryRepository.loggedEvents.isEmpty(), telemetryRepository.loggedEvents.toString())
     }
 
     @Test
-    fun `opening a category is reported and closing it again is not`() {
-        val viewModel = viewModel()
-
-        viewModel.onEvent(ToolkitTilesEvent.CategoryToggled(CATEGORY_ID))
-        viewModel.onEvent(ToolkitTilesEvent.CategoryToggled(CATEGORY_ID))
-
-        assertEquals(1, eventsNamed(AppGa4Contract.EventName.SELECT_CONTENT).size)
-    }
-
-    @Test
-    fun `a filter tap is one view_item_list and no select_content`() {
+    fun `filters and sections no longer report anything`() {
         val viewModel = viewModel()
         telemetryRepository.loggedEvents.clear()
 
+        viewModel.onEvent(ToolkitTilesEvent.CategoryToggled(CATEGORY_ID))
         viewModel.onEvent(ToolkitTilesEvent.FilterSelected(ToolkitTilesFilter.entries.last()))
 
-        assertEquals(
-            listOf(AppGa4Contract.EventName.VIEW_ITEM_LIST),
-            telemetryRepository.loggedEvents.map { it.name },
+        assertTrue(telemetryRepository.loggedEvents.isEmpty(), telemetryRepository.loggedEvents.toString())
+    }
+
+    @Test
+    fun `the tiles in Quick Settings are a user property, set again only when their number changes`() {
+        val scheduler = dispatcherExtension.testDispatcher.scheduler
+        fun measureWith(status: ToolkitTileStatus) = persistentListOf(
+            ToolkitTileCategoryData(
+                id = "measure",
+                tiles = persistentListOf(ToolkitTileData(id = ToolkitTileIds.COUNTER, status = status)),
+            ),
         )
+        categories.value = measureWith(ToolkitTileStatus.Available)
+        viewModel()
+        scheduler.advanceUntilIdle()
+        assertEquals("0", telemetryRepository.userProperties[ToolGa4Contract.UserProperty.QS_TILES_ADDED])
+
+        telemetryRepository.userProperties.clear()
+        // A new catalogue with the same number of tiles in the panel.
+        categories.value = measureWith(ToolkitTileStatus.NotAdded)
+        scheduler.advanceUntilIdle()
+        assertTrue(telemetryRepository.userProperties.isEmpty(), "the same number is not set again")
+
+        categories.value = measureWith(ToolkitTileStatus.Added)
+        scheduler.advanceUntilIdle()
+        assertEquals("1", telemetryRepository.userProperties[ToolGa4Contract.UserProperty.QS_TILES_ADDED])
     }
 
     @Test

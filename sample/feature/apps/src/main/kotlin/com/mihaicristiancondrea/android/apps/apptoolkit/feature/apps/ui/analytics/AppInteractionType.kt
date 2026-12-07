@@ -18,13 +18,12 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics
 
 /**
- * App list interaction types reported to GA4.
+ * What a person did with an app card or its details sheet, reported as `app_card_interaction`'s
+ * `interaction`. The values are the lower-case names production reported, so the series continue.
  */
-enum class AppInteractionType {
-    AddFavorite,
-    RemoveFavorite,
-    OpenDetailsBottomSheet,
-    OpenInPlayStore,
-    OpenInstalledApp,
-    CloseDetailsBottomSheet,
+enum class AppInteractionType(val trackingLabel: String) {
+    AddFavorite(trackingLabel = "addfavorite"),
+    RemoveFavorite(trackingLabel = "removefavorite"),
+    OpenInPlayStore(trackingLabel = "openinplaystore"),
+    OpenInstalledApp(trackingLabel = "openinstalledapp"),
 }

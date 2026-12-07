@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics
 
-/** Bounded setting identifiers reported when onboarding theme choices are saved. */
+/** Breadcrumb keys of the onboarding theme writes; analytics reports them under `SettingsAnalytics.Settings`. */
 internal object OnboardingThemeSettings {
     const val THEME_MODE: String = "theme_mode"
     const val AMOLED_MODE: String = "amoled_mode"

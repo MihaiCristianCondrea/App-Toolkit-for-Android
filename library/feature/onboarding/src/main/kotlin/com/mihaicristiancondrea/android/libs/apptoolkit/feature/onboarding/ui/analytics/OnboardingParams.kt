@@ -25,5 +25,4 @@ internal object OnboardingParams {
     const val PAGE_KEY: String = "page_key"
     const val DIRECTION: String = "direction"
     const val METHOD: String = "method"
-    const val SETTING: String = "setting"
 }

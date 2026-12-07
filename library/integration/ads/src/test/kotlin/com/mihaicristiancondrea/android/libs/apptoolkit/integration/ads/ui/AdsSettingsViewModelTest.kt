@@ -128,7 +128,7 @@ class AdsSettingsViewModelTest {
             val preferences = assertIs<Loadable.Failed>(viewModel.state.value.preferences)
             assertEquals(R.string.error_ads_settings_storage, preferences.message.resourceId)
             assertTrue(preferences.retryable)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -165,13 +165,13 @@ class AdsSettingsViewModelTest {
             assertTrue(viewModel.messages.value.isEmpty())
 
             val toggleEvent = telemetryRepository.loggedEvents.single {
-                it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                it.name == SettingsAnalytics.Events.SETTING_CHANGE
             }
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.DISPLAY_ADS),
-                    SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "false"),
+                    SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.DISPLAY_ADS),
+                    SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "false"),
                 ),
                 toggleEvent.params,
             )
@@ -190,13 +190,13 @@ class AdsSettingsViewModelTest {
             assertTrue(preferences.value.reduceAds)
 
             val toggleEvent = telemetryRepository.loggedEvents.single {
-                it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                it.name == SettingsAnalytics.Events.SETTING_CHANGE
             }
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.REDUCE_ADS),
-                    SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "true"),
+                    SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.REDUCE_ADS),
+                    SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "true"),
                 ),
                 toggleEvent.params,
             )
@@ -222,7 +222,7 @@ class AdsSettingsViewModelTest {
             assertEquals(R.string.error_ads_settings_storage, message.text.resourceId)
             assertTrue(
                 telemetryRepository.loggedEvents.none {
-                    it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                    it.name == SettingsAnalytics.Events.SETTING_CHANGE
                 },
             )
         }

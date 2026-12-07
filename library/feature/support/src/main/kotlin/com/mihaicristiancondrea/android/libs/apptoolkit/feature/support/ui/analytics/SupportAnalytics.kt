@@ -19,10 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.anal
 
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 
 internal const val SUPPORT_SCREEN_NAME: String = "Support"
@@ -89,6 +88,8 @@ internal fun beginCheckoutEvent(productId: String, details: ProductDetails): Ana
                 put(SupportAnalytics.Params.CURRENCY, AnalyticsValue.Str(currency))
             }
         },
+        // GA4's checkout reports read the product from `items`; `product_id` stays for continuity.
+        items = listOf(AnalyticsItem(itemId = productId, itemCategory = DONATION_ITEM_CATEGORY)),
     )
 }
 
@@ -104,18 +105,5 @@ internal fun donationResultEvent(productId: String, outcome: String): AnalyticsE
 
 private const val MICROS_PER_UNIT: Double = 1_000_000.0
 
-internal fun supportPreferenceTapEvent(
-    preferenceKey: String,
-    productId: String? = null,
-    destination: String? = null,
-): Ga4EventData {
-    return Ga4EventData(
-        name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-        params = buildMap {
-            put(SettingsAnalytics.Params.SCREEN, AnalyticsValue.Str(SUPPORT_SCREEN_NAME))
-            put(SettingsAnalytics.Params.PREFERENCE_KEY, AnalyticsValue.Str(preferenceKey))
-            productId?.let { put(SupportPreferenceKeys.PRODUCT_ID, AnalyticsValue.Str(it)) }
-            destination?.let { put(SupportPreferenceKeys.DESTINATION, AnalyticsValue.Str(it)) }
-        },
-    )
-}
+/** The `item_category` of a donation tier in `begin_checkout`. */
+private const val DONATION_ITEM_CATEGORY: String = "donation"

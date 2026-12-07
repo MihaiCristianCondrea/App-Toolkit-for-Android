@@ -17,12 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics
 
+/** The `link` key of the web ad button, reported as `external_link_open`. */
 internal object SupportPreferenceKeys {
-    const val DONATE_LOW: String = "donate_low"
-    const val DONATE_NORMAL: String = "donate_normal"
-    const val DONATE_HIGH: String = "donate_high"
-    const val DONATE_EXTREME: String = "donate_extreme"
     const val WEB_AD: String = "web_ad"
-    const val PRODUCT_ID: String = "product_id"
-    const val DESTINATION: String = "destination"
 }
