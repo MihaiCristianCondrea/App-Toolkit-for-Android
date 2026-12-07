@@ -21,7 +21,7 @@ FirebaseTelemetryRepository
 Firebase Analytics
 ```
 
-`TelemetryRepository` lives in App Toolkit's `core.common.telemetry`. Host features depend on this
+`TelemetryRepository` lives in App Toolkit's `:library:core:telemetry` (`core.telemetry.data.repositories`). Host features depend on this
 contract instead of importing the Firebase Analytics SDK directly. It combines three narrower
 contracts, each with its own owner:
 
@@ -109,7 +109,7 @@ when that behavior matters to the host app.
 
 `ScreenHost(screen, status, viewModel) { content }` is App Toolkit's screen boundary. It sends a
 screen view through `logScreenView()` for each visit, once the destination is visible and active,
-and shows the ViewModel's messages. `screen` is a `TrackedScreen` from `core.common.telemetry.models`,
+and shows the ViewModel's messages. `screen` is a `TrackedScreen` from `core.telemetry.models`,
 with a stable name and class.
 
 Use it at meaningful destinations, and around a sheet or dialog that is a screen of its own.
