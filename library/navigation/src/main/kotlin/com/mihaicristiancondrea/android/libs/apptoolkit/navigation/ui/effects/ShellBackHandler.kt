@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects
 
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -30,7 +33,9 @@ import androidx.navigationevent.compose.NavigationBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState
 
 /**
- * Handles back while [enabled], ahead of the displays composed before it.
+ * Handles back while [enabled] and the software keyboard is hidden, ahead of the displays
+ * composed before it. The system IME consumes its own Back gesture before the shell handles
+ * a query or overlay.
  *
  * The shell's overlays, the drawer, the modal rail, the expanded player and a search query, use
  * this rather than the activity's `BackHandler`, so they share the navigation event dispatcher
@@ -40,6 +45,7 @@ import androidx.navigationevent.compose.rememberNavigationEventState
  * after everything composed beside it, so a handler composed in the same pass as the display would
  * otherwise register first and lose to it.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun ShellBackHandler(enabled: Boolean = true, onBack: () -> Unit) {
     val currentOnBack by rememberUpdatedState(onBack)
@@ -51,7 +57,7 @@ fun ShellBackHandler(enabled: Boolean = true, onBack: () -> Unit) {
     if (!registered) return
     NavigationBackHandler(
         state = rememberNavigationEventState(NavigationEventInfo.None),
-        isBackEnabled = enabled,
+        isBackEnabled = enabled && !WindowInsets.isImeVisible,
         onBackCancelled = {},
         onBackCompleted = { currentOnBack() },
     )

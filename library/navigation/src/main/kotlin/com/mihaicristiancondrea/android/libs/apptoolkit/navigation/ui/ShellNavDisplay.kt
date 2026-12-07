@@ -23,6 +23,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -88,7 +91,8 @@ import kotlin.math.roundToInt
  * [backEnabled] false keeps the display from handling back at all. A display inside a scene that
  * is being covered, such as the tabs under a page that is still opening, is composed for the
  * length of the transition; without it, its handler, registered after the outer display's, would
- * take a back gesture meant for the page.
+ * take a back gesture meant for the page. While the software keyboard is visible, the system
+ * handles its dismissal instead of starting a destination transition.
  *
  * Handlers composed inside the display, such as an inner display or a drawer, still use the
  * system dispatcher, and win over this one while they are enabled.
@@ -96,6 +100,7 @@ import kotlin.math.roundToInt
  * Feeding a dispatcher through `DirectNavigationEventInput` is the technique of *3 unique
  * predictive back animations you can create with the Navigation Events library* (tunjid.com).
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun <T : Any> ShellNavDisplay(
     entries: List<NavEntry<T>>,
@@ -154,7 +159,7 @@ fun <T : Any> ShellNavDisplay(
     val systemBackState = rememberSystemBackState(NavigationEventInfo.None)
     SystemBackHandler(
         state = systemBackState,
-        isBackEnabled = backEnabled && sceneState.currentScene.previousEntries.isNotEmpty(),
+        isBackEnabled = backEnabled && !WindowInsets.isImeVisible && sceneState.currentScene.previousEntries.isNotEmpty(),
         onBackCancelled = { forwarder.cancel() },
         onBackCompleted = { forwarder.complete() },
     )
