@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
+package com.mihaicristiancondrea.android.libs.apptoolkit.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di.advancedSettingsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.developerOptionsModule

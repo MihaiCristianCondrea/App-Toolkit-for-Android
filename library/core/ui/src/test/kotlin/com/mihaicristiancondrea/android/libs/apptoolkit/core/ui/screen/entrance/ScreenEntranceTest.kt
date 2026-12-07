@@ -15,8 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.OpenedScreens
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box

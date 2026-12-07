@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits
 
 import androidx.lifecycle.ViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen

@@ -16,10 +16,16 @@ page frame, state handling, analytics hooks, and shared components.
   `AnalyticsReporter` (`RecommendedAnalyticsEvents`).
 - `Color.darken` (in `transformers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
-  `TrackedStatus`, `UiMessage`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates`, `StateContent`
-  and `MessageHost`. `MessageToastHost` presents the same queue above modal sheets when a
-  snackbar would be obscured. Toasts have no actions; errors default to a long duration. See
-  [Screen state](#screen-state) and [Screen visits](#screen-visits).
+  `TrackedStatus`, `StateSlot`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates` and
+  `StateContent`. Three subpackages hold the parts of that contract with one job each:
+  - `screen.messages`: `UiMessage`, `MessageHost` and `MessageToastHost`, which presents the same
+    queue above modal sheets when a snackbar would be obscured. Toasts have no actions; errors
+    default to a long duration.
+  - `screen.entrance`: `EntranceCue`, `EntranceReplay` and the internal `ScreenEntrance`.
+  - `screen.visits`: the internal `ScreenVisitTracker`, `ScreenVisits` and `OpenedScreens`, which
+    decide when a visit starts and what it reports.
+
+  See [Screen state](#screen-state) and [Screen visits](#screen-visits).
 - `ScreenActionHandler` gives content an action callback. The screen handles UI actions and sends
   ViewModel events through the supplied dispatcher. `rememberTapThreshold` saves a cumulative tap
   count and invokes a callback on each threshold multiple.

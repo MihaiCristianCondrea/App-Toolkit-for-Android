@@ -11,7 +11,7 @@ Defines App Toolkit's vendor-neutral telemetry contracts and the Koin bindings b
   `ObservedTelemetryRepository`. The latter reports through its delegate first, then passes
   events and screen visits to the app's on-device `AnalyticsObserver` bindings.
 - `AnalyticsEvent`, `AnalyticsValue` and `TrackedScreen` in `models`.
-- `telemetryModule` in `di.modules`. Its three narrow contract bindings resolve the same
+- `telemetryModule` in `di`. Its three narrow contract bindings resolve the same
   `TelemetryRepository` instance.
 
 ## Depends on

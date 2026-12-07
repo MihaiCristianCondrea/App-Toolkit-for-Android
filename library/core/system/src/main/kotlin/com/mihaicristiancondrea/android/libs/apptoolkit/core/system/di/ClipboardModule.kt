@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.local.ClipboardLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DefaultClipboardRepository

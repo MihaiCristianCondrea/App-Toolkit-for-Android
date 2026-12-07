@@ -73,6 +73,16 @@
 
 ### Changed
 
+- `core.ui.screen` is split by responsibility. `UiMessage`, `MessageHost` and `MessageToastHost`
+  moved to `core.ui.screen.messages`, and `EntranceCue` and `EntranceReplay` to
+  `core.ui.screen.entrance`. The ViewModel bases, `Loadable`, `TrackedStatus`, `ScreenHost` and the
+  state content stay in `core.ui.screen`. Update the imports.
+- The Koin module declarations of `:library:apptoolkit`, `:library:core:system` and
+  `:library:core:telemetry` moved from `di.modules` to `di`, because nothing else sits in their
+  `di` package: `appToolkitModules`, `appToolkitFoundationModules`, `appToolkitFeatureModules` and
+  `appToolkitSettingsModules` are in `...apptoolkit.di`, `clipboardModule`, `deviceInfoModule` and
+  `installedAppsModule` in `...core.system.di`, and `telemetryModule` in `...core.telemetry.di`.
+  Update the imports.
 - Refined `:library:integration:review` and `:library:integration:update` architecture: extracted
   Play Review SDK calls into `ReviewRemoteDataSource` / `DefaultReviewRemoteDataSource`
   (`integration.review.data.remote`) and Play Core update calls into internal
@@ -208,7 +218,7 @@
   manually assembled graphs. `PermissionsRepository` and `Permission` are in
   `feature.permissions.data`. `PermissionsScreenContent` still renders a host-supplied catalogue.
 - Vendor-neutral telemetry moved to `:library:core:telemetry`. Update `core.common.telemetry`
-  imports and import `telemetryModule` from `core.telemetry.di.modules`.
+  imports and import `telemetryModule` from `core.telemetry.di`.
 - Import `FaqMenuActions`
   from `feature.faq.ui.navigation` when registering a custom help page.
 

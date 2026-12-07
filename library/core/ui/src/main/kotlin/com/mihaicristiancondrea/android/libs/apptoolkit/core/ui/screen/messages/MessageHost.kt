@@ -15,8 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenViewModel
 import android.content.Context
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHostState

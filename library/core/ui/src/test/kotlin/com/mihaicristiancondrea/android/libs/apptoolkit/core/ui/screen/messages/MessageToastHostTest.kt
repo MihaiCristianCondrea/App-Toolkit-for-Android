@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages
 
 import android.widget.Toast
 import androidx.activity.ComponentActivity

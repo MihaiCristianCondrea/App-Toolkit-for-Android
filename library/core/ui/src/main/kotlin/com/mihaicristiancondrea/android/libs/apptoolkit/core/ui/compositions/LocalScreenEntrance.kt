@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
 
 /** The [ScreenEntrance] of the screen around this point, if it is inside a `ScreenHost`. */
 internal val LocalScreenEntrance = staticCompositionLocalOf<ScreenEntrance?> { null }

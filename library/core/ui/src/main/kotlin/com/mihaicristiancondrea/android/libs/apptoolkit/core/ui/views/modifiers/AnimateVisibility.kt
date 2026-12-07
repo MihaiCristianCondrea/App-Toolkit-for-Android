@@ -47,8 +47,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.Entran
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_DISTANCE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_INITIAL_SCALE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first

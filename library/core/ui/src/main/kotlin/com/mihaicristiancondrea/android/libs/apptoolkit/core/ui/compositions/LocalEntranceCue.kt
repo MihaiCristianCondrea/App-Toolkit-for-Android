@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
 
 /**
  * The [EntranceCue] of the screen here. Without one, a screen's entrance begins once it is

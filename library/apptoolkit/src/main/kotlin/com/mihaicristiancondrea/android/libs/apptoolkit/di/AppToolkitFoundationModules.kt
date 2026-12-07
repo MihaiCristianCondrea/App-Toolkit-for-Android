@@ -15,14 +15,14 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.di.modules
+package com.mihaicristiancondrea.android.libs.apptoolkit.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.clipboardModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.deviceInfoModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.modules.installedAppsModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.clipboardModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.deviceInfoModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.installedAppsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.di.modules.telemetryModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.di.telemetryModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.dataStoreModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.client.KtorClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
