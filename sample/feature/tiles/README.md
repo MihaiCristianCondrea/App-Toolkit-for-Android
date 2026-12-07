@@ -90,48 +90,46 @@ Quick Settings service names, request keys and the released application ID remai
 ## Product analytics
 
 Tool event names, parameters, outcomes and required schemas live in `ui/analytics` beside their
-builders. Feature tests check the schemas using the shared validation rules.
+builders. Feature tests check the schemas using the shared validation rules. Every event, with its
+GA4 setup and BigQuery queries, is in [the sample's analytics reference](../../../docs/analytics/sample-analytics.md).
 
 | Event | Parameters | Meaning |
 | --- | --- | --- |
-| `tool_opened` | `tool_id`, `workspace` | A sheet or full-screen tool entered composition. |
-| `tool_used` | `tool_id`, `workspace` (new payloads) | First meaningful use within the feature's use-session. |
+| `view_item_list` | `item_list_id` = workspace, `items[]` (tool, workspace, catalogue section, position) | Cards people actually saw: half on screen for a second, once per card per visit of the workspace. |
+| `tool_opened` | `tool_id`, `workspace`, `source` (`card`, `search`) | A tool's sheet or full-screen page opened. |
+| `tool_used` | `tool_id`, `workspace`, `surface` (`card`, `sheet`) | First meaningful use within the tool's use-session. |
 | `tool_cycle_finished` | `tool_id`, `workspace`, `outcome` | Water Eject cycle completed, cancelled or failed. |
+| `post_score` | `score`, `character` = `reaction_test` | A Reaction Test round's time in milliseconds. |
+| `quick_settings_tile_request` | `tile_id`, `outcome` | How Android answered a request to add a tile. |
 
-These custom events describe tool journeys rather than ecommerce. Existing screen names and other
-event names remain stable. The builders only accept known catalogue IDs and bounded outcomes, and
-deliver through `TelemetryRepository`, preserving centralized collection consent. Operational
-`vm_op_start` and `vm_op_error` remain diagnostics, not successful product outcomes.
+It also sets the `qs_tiles_added` user property: how many of the app's tiles are in the Quick
+Settings panel, set again only when the number changes.
 
-The shared tool sheet host emits one custom `tool_opened` event on entry, including full-screen
-ruler and protractor. It replaces Quick Tools' former `view_item` opening signal; Measure and Play
-now have the same coverage. Recomposition does not emit another opening. Restoring an open tool
-is a new visit. Material Colors has its own sheet and emits the same opening event there.
-Quick Tools' historical `view_item` opening series ends when `tool_opened` starts; do not add their
-counts together as separate funnel steps.
+- **Exposure** comes from the Toolkit's `rememberItemListExposure`. Each workspace provides
+  `rememberToolExposure(workspace, toolOrder)` through `LocalToolExposure`, and each card takes
+  `Modifier.trackToolExposure(LocalToolExposure.current, toolId)`. Recomposition, scrolling back,
+  rotation and the entrance animation never report a card again; coming back to the workspace does.
+- **Opening** is reported by `ToolSheetVisit`, which every tool sheet composes. It reports once per
+  opening: rotation and recreation keep the opening, closing and reopening is a new one. It also
+  registers the sheet in `OpenToolSheets` while it is shown.
+- **Use** is reported by `ToolUsageTracker`, once per use-session. Its `surface` is `sheet` when
+  `OpenToolSheets` has the tool's sheet open, otherwise `card`, as for Play's coin and dice or the
+  counter used on its card. A tool's ViewModel is shared by its card and its sheet, which is why the
+  sheet itself says where the use happened. SOS and Morse share one sheet.
+- Bell reports `tool_used` on its first successful strike per open session. Watched tools (the
+  compass, the bubble level) count once they have stayed open for `WATCHED_USE_DELAY_MS`.
+- Water Eject counts use only when playback publishes its first countdown. Stop, background or
+  dismissal resets its use-session. Each accepted playback job reports `tool_cycle_finished` with
+  `completed`, `cancelled` or `failed`, including failures before playback. Completion means the
+  audio cycle returned, not that water was removed.
 
-`tool_used` retains its once-per-use-session semantics and now includes the bounded `workspace`
-(`quick_tools`, `measure`, `play`). Inline coin, dice and counter actions also count as use;
-they do not manufacture a sheet opening. Bell reports `tool_used` on its first successful strike
-per open session. A use-session can include inline actions followed by a sheet visit until that
-tool's existing lifecycle resets its tracker.
+No audio, inputs, readings, wheel labels, winners, bill amounts, Morse messages or search text
+are attached to these events. `vm_op_start` and `vm_op_error` are Crashlytics breadcrumbs, not
+GA4 events. Consent, transport, screen views and ad impressions remain library-owned.
 
-Water Eject counts use only when playback publishes its first countdown. Stop, background or
-dismissal resets its use-session. Each accepted playback job reports `tool_cycle_finished` with
-`completed`, `cancelled` or `failed`, including failures before playback. Duplicate Start and idle
-Stop do not produce extra cycle results. Cancellation reasons are grouped, and completion means
-the audio cycle returned, not that water was removed. No audio, inputs, readings, wheel labels,
-winners, bill amounts or search text are attached to these events.
-
-Consent, transport, destination screen views and ad impressions remain library-owned.
-
-For reporting, register event-scoped dimensions for `tool_id`, `workspace` and `outcome` in GA4
-if they are not already registered. No property configuration or key-event designation is performed
-by the app. Compare opening-to-use and use-to-completion journeys by tool and workspace; inline
-use need not have a preceding sheet opening. Ad revenue remains supplied by the existing integration.
-
-Validate release-like consent on and off, each workspace, reopen/recomposition, inline use, and
-Water Eject completion/Stop/failure in Firebase DebugView on a development device. Enable with
+Validate each workspace in Firebase DebugView on a development device: scroll (one
+`view_item_list` per card), rotate and scroll back (nothing new), open a tool from a card and from
+search, and use one on its card and one in its sheet. Enable with
 `adb shell setprop debug.firebase.analytics.app PACKAGE_NAME` using the installed variant's ID;
 disable with `adb shell setprop debug.firebase.analytics.app .none.`.
 

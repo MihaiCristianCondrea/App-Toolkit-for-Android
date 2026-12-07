@@ -10,7 +10,9 @@ Defines App Toolkit's vendor-neutral telemetry contracts and the Koin bindings b
 - `TelemetryRepository` in `data.repositories`, its no-op implementation, and
   `ObservedTelemetryRepository`. The latter reports through its delegate first, then passes
   events and screen visits to the app's on-device `AnalyticsObserver` bindings.
-- `AnalyticsEvent`, `AnalyticsValue` and `TrackedScreen` in `models`.
+- `AnalyticsEvent`, `AnalyticsItem` (an entry of GA4's `items` array), `AnalyticsValue` and
+  `TrackedScreen` in `models`. What the Toolkit reports with them is in
+  [the analytics reference](../../../docs/analytics/app-toolkit-analytics.md).
 - `telemetryModule` in `di`. Its three narrow contract bindings resolve the same
   `TelemetryRepository` instance.
 

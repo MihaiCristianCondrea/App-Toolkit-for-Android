@@ -9,7 +9,8 @@ it means something in the app. The shell's own variations are developer options,
 
 ## Owns
 
-- Feature event builders and their bounded keys in `ui/analytics`; screens only report events.
+- Feature event builders and their bounded keys in `ui/analytics`; the ViewModel reports them once
+  a change is stored.
 - `DisplaySettingsScreen`, `DisplaySettingsViewModel`, `DisplaySettingsUiState` (whose `settings`
   is a `Loadable` of `DisplaySettings`) and `DisplaySettingsEvent`.
 - `DisplaySettingsScreenContent`, the stateless list with its loading and failure states.
@@ -111,9 +112,11 @@ flowchart TD
   bouncy buttons, bottom bar labels, language and startup page with one `collectReport`. A failed
   read is `Loadable.Failed` with Retry; a failed write keeps the preferences on screen and shows an
   error message. Every write is its own `launchReport`, so one never cancels another.
-- **The screen owns platform calls and tap events.** Opening the theme page, the system language
-  settings, the startup page dialog and the language dialog, and the GA4 events for each,
-  stay in `DisplaySettingsScreen`. `DisplaySettingsScreenContent` takes the rows as a value, so it
+- **The screen owns platform calls; the ViewModel reports changes.** Opening the theme page, the
+  system language settings, the startup page dialog and the language dialog stay in
+  `DisplaySettingsScreen` and report nothing. Each stored change (theme mode, dynamic colour,
+  bouncy buttons, bottom bar labels, language, startup page) is reported by the ViewModel as
+  `settings_change`, once the write has succeeded. `DisplaySettingsScreenContent` takes the rows as a value, so it
   renders in a preview.
 - **The host lists the startup pages; the Toolkit renders them.** The host binds one
   `StartupDestinations`, so the rows, the search and the dialog read the same routes and labels.

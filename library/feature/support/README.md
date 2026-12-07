@@ -87,7 +87,9 @@ flowchart TD
   callback cannot leave the page busy. A result that arrives after those 20 seconds is still
   shown and reported.
 - `SupportScreenContent` opens nothing. The donation and web ad taps reach `SupportScreen` as
-  callbacks, and each button logs the same GA4 tap event as before through its `ga4Event`.
+  callbacks. A donation reports `begin_checkout` (with the tier as its item) when Play's flow
+  launches and `donation_result` when it ends; Firebase's own `in_app_purchase` carries the revenue.
+  The web ad button reports `external_link_open` with `link` = `web_ad`.
 
 ## Public contracts
 

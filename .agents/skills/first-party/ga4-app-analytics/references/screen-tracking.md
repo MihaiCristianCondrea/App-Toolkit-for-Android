@@ -96,16 +96,18 @@ Look for:
 
 ## Screen state
 
-App Toolkit's `ScreenHost(status = ...)` reports bounded states, at the start of each visit and
-when the label changes, such as:
+App Toolkit's `ScreenHost(status = ...)` sends `screen_state` (`screen`, `state`) only for the
+states worth counting:
 
 ```text
-loading
-success
-no_data
 error
+no_data
 ```
 
-Use it when state transitions are useful for product or reliability analysis.
+`loading` and `success` are never sent: every visit loads, and a visit with content is the
+`screen_view` itself. Each state is sent once per visit, and again only after it changed in
+between. A feature's own `TrackedStatus` opts a label in by overriding `isReported`.
+
+Use it when errors and empty results are useful for product or reliability analysis.
 
 Do not treat screen state events as a substitute for product outcome events.

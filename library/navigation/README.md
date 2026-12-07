@@ -210,6 +210,10 @@ Screens then call `LocalShellNavigator.current.navigate(key)` with any registere
 - **Deep links are an entry point.** `deepLinks { }` lambdas receive intents from exported
   components, so any app can send one. Validate the caller before returning a key such as
   `DeveloperOptionsScreen`.
+- **A deep link names where the app was opened from.** `action(action, entryPoint = "widget")`
+  gives the shell's `app_entry` event that `entry_point`; without one it reports `deep_link`. A
+  drawer `action(…, analyticsEvent = …)` sends its event when tapped; an entry that opens a page
+  sends nothing, since the page's `screen_view` counts the visit.
 - **An unregistered key throws.** `navigate()` on a key the graph does not register fails with an
   error naming it, and a child in a graph of pages only has no tab to open on.
 - **Keys are serializable.** `rememberNavBackStack` saves keys with kotlinx.serialization, so the

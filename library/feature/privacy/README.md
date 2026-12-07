@@ -70,8 +70,8 @@ flowchart TD
   once built. A failure during row construction is reported and can be retried.
 - `PrivacyScreenContent` forwards the tapped row's `PrivacyItemAction` and the failure state's
   retry. `PrivacyScreen` handles the action through `ScreenActionHandler`: it sends
-  `PrivacyEvent.ItemClicked`, which the ViewModel reports as the `openPrivacyItem` operation the
-  dashboards already count, then opens the link with a `Context` or the page with the shell's
+  `PrivacyEvent.ItemClicked`, which the ViewModel records as the `openPrivacyItem` operation
+  breadcrumb, then opens the link with a `Context` or the page with the shell's
   navigator. The ViewModel does not navigate.
 - The permissions, ads and diagnostics rows open their Toolkit keys, and a host replaces one of those pages by registering its key.
 - `LegalLinks` defaults to `AppLinks`. A host can override individual URLs by binding an instance
@@ -86,7 +86,7 @@ flowchart TD
 ## Internal implementations
 
 - Privacy item assembly with grouped card position calculation (`PrivacyMappers`), operation
-  identifiers (`PrivacyOperationNames`), preference tap analytics (`PrivacyAnalytics`), and
+  identifiers (`PrivacyOperationNames`), the `external_link_open` event of rows that open a link (`PrivacyAnalytics`), and
   Compose previews (`PrivacyScreenPreview`).
 
 ## Current risks

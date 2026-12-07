@@ -9,7 +9,9 @@ libraries with the host's own feature modules.
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
 - `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
-  sends from `onResume`, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under.
+  sends from `onResume`, reporting `in_app_review` and `in_app_update` through the Toolkit's helpers,
+  and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under. `MainActivity` sets the
+  `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
 - `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI
   graph tests. `initializeKoin` stays in `di`.
 - `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds

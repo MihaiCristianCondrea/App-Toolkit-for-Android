@@ -126,9 +126,9 @@ flowchart TD
 - Submission is a state, not an inference. `IssueSubmissionState` names Editing, Sending, Failed
   and Submitted, and the sheet shows exactly one of them. Submitting replaces the editor outright,
   so the sheet shrinks to a confirmation and the shrinking is itself the signal that there is
-  nothing left to do. The state is also the `TrackedStatus` the sheet reports in `screen_state`,
-  with the labels it has always sent: `success` while editing or filed, `loading` while sending and
-  `error` after a failed send.
+  nothing left to do. The state is also the sheet's `TrackedStatus`: `success` while editing or
+  filed, `loading` while sending and `error` after a failed send. Only the error is sent as
+  `screen_state`.
 - A failure goes back to the editor with the report intact, as `Failed`, because the next thing
   the author does is fix it and send again. The form stays, and the failure goes out as a message.
 - The form fields survive submission and are cleared on dismissal. They are what the author wrote,
@@ -203,9 +203,10 @@ The cooldown and duplicate refusals are shown as a message because they belong t
   lifts neither guard. It stores the time of the last report and a SHA-256 hash of each of the last
   ten, never the text or the email. A history that cannot be read or written holds nothing back: the
   checks protect maintainers, and must not stop a real bug from being reported.
-- `send_issue` is logged by the ViewModel, once per attempt, with `validation_failure`: the first
-  failing field and its reason, such as `email_invalid` or `description_too_short`, then `cooldown`
-  or `duplicate`, or `none` for a report handed to GitHub. Only lengths and these names are sent.
+- `issue_report_send` is logged by the ViewModel once per tap on Send, with `result`: `sent`,
+  `failed`, the first failing field and its reason (such as `email_invalid` or
+  `description_too_short`), or `cooldown` or `duplicate`. Only these names are sent: never the
+  text, its length or the email.
 
 ## Platform metadata ownership
 

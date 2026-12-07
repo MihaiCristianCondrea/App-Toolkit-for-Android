@@ -124,7 +124,7 @@ flowchart TD
   facts. Ad slots wait and retry when readiness changes.
 - `AdBanner` routes load and startup failures through `AdLoadReporter` and invalidates superseded
   or disposed requests by generation so obsolete callbacks cannot mutate current UI state.
-- Ads settings logs `preference_toggle` analytics only after persistence succeeds and refreshes
+- Ads settings logs `settings_change` (`display_ads`, `reduce_ads`) only after persistence succeeds and refreshes
   already-loaded preferences in place without flashing `Loadable.Loading`.
 - Ad rendering fails closed: SDK exceptions or unavailable consent produce an empty slot, never a
   process-fatal composition error.

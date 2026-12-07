@@ -7,9 +7,13 @@ details, favorites and install state.
 
 ## Owns
 
-- App interaction event names, parameters, schemas and builders in `ui/analytics`. `MoreAppsSection`
-  reports the details sheet's Open, Play Store and copy actions through the sheet's callbacks, as it
-  reports the list surfaces' interactions; the sheet itself reports nothing.
+- App interaction event names, parameters, schemas and builders in `ui/analytics`: the carousel's
+  `view_item_list` with every app as an item, `select_item` when an app's details open,
+  `app_card_interaction` for favourites and opening an app, `share`, and `external_link_open` for
+  View all. Apps are identified by package name; names and category labels that change with the
+  language are not sent. `MoreAppsSection` reports the details sheet's actions through the sheet's
+  callbacks; the sheet itself reports nothing. See
+  [the sample's analytics reference](../../../docs/analytics/sample-analytics.md#more-apps).
 - App launching and feature-specific fallbacks in `ui/effects/RememberOpenAppAction.kt`, reusing
   the Toolkit's `Context.openInstalledApp`, `Context.openPlayStoreForApp`, and
   `Context.openAppInfoSettings`. Carousel cards fall back to Google Play, while the details sheet

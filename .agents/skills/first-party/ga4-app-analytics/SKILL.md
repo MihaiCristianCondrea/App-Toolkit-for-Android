@@ -299,9 +299,16 @@ When the host uses App Toolkit:
 - Events are reported where the action happens, never from a repository or use case. A data
   operation returns its outcome and the UI reports the event once it succeeded. Repositories
   report only diagnostics, through `DiagnosticsReporter`.
-- `LoggedScreenViewModel` provides standardized operation and error telemetry.
+- `LoggedScreenViewModel` records operations and failures as Crashlytics breadcrumbs
+  (`vm_op_start`, `vm_op_error`) and non-fatal reports. They are not GA4 events.
 - `ScreenHost` reports one screen view per visit to a Compose destination, once it is visible and
-  active, and its optional `status` records bounded screen state transitions.
+  active, and its optional `status` sends `screen_state` for errors and empty results only.
+- `rememberItemListExposure` and `Modifier.trackExposure` report which items of a list people
+  actually saw, as `view_item_list` with an `items` array, once per item per visit.
+- Settings changes go through `logSettingChange` (`settings_change`), links through
+  `logExternalLink` (`external_link_open`). A tap that opens another page is not an event.
+- The shell reports `app_entry` and the appearance user properties, and Firebase Test Lab devices
+  send nothing.
 - Reusable Toolkit UI components may already support `Ga4EventData` and direct interaction logging.
 
 Always inspect existing component analytics support before adding another manual event around the

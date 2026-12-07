@@ -134,8 +134,12 @@ flowchart TD
   key and direction, while skipping and confirmed theme writes record action events under the
   `Onboarding` screen.
 - A failed completion write shows an error message and leaves the pages on screen, since finishing
-  is the only way out. `screen_state` reports `success` while the pages show, `loading` while
-  saving and `error` after a failed save.
+  is the only way out. Its status reads `success` while the pages show, `loading` while saving and
+  `error` after a failed save; only the error is sent as `screen_state`.
+- Analytics: `tutorial_begin`, `onboarding_step_view` (`step_index`, `page_key`, `direction`) and
+  `tutorial_complete` (`method` = `done` or `skip`). A theme choice on the theme page is a
+  `settings_change` with `screen` = `Onboarding`, under the same keys and values as the Theme
+  screen. Moving back a page or tapping Skip is not reported on its own.
 - The screen provides its snackbar host as `LocalPageSnackbarHostState`, so a page's own ViewModel
   (the theme page, the diagnostics page) shows its messages above the footer.
 - The host supplies page data and renderers, but toolkit state holders persist confirmed

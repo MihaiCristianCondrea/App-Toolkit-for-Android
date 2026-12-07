@@ -14,8 +14,10 @@ on production runtime classpaths.
   ViewModel's state.
 - `TestDispatchers`, which maps every `DispatcherProvider` lane to one test dispatcher.
 - JUnit 5 extensions for installing standard or unconfined test dispatchers as `Dispatchers.Main`.
-- `FakeTelemetryRepository`, which records events, screen views, breadcrumbs, non-fatal reports
-  and collection switches. It stands in for any of the telemetry contracts.
+- `FakeTelemetryRepository`, which records events, screen views, user properties, breadcrumbs,
+  non-fatal reports and collection switches. `startedOperations()` and `failedOperations()` read a
+  `LoggedScreenViewModel`'s `vm_op_start` and `vm_op_error` breadcrumbs. It stands in for any of
+  the telemetry contracts.
 
 ## Does not own
 

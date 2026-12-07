@@ -7,11 +7,16 @@ service wiring.
 
 ## Owns
 
-- `data.repositories.FirebaseTelemetryRepository` for analytics events, breadcrumbs, and crash
-  reporting, with internal consent-status mapping in `data.mappers`.
+- `data.repositories.FirebaseTelemetryRepository` for analytics events (with their `items` array),
+  breadcrumbs, and crash reporting, with internal consent-status mapping in `data.mappers`.
+- `data.local.SettingsTestLabLocalDataSource`, which recognises Firebase Test Lab and Play
+  pre-launch devices by the `firebase.test.lab` system setting. On those devices Analytics
+  collection stays off and no event, screen view or user property is sent; Crashlytics,
+  Performance and DebugView are unaffected.
 - `firebaseModule` Koin bindings. Its `TelemetryRepository` is `FirebaseTelemetryRepository` inside an
   `ObservedTelemetryRepository`, so every event also reaches the app's bound `AnalyticsObserver`s.
-- `startup.FirebaseStartup` initializes Firebase and installs its Play Integrity App Check provider.
+- `startup.FirebaseStartup` initializes Firebase, turns Analytics collection off on Test Lab, and
+  installs its Play Integrity App Check provider.
 - `services.FirebaseNotificationsService`, the Firebase manifest metadata defaults and the Play
   Integrity license-check permission.
 

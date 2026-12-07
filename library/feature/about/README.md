@@ -152,8 +152,10 @@ Google Play services metadata now comes from `:library:integration:gms`.
 The former feature-owned provider is removed. Hosts constructing the repository directly must
 update that argument. Hosts using the assembled Toolkit graph receive the new binding automatically.
 
-The About tap-event builder lives in `ui/analytics/AboutAnalytics.kt`. Initial loading continues
-through `onEvent(event = AboutEvent.Load)`, preserving the event breadcrumb.
+`ui/analytics/AboutAnalytics.kt` holds the screen and the `seasonal_themes` achievement, reported as
+`unlock_achievement` the first time the easter egg is found. The rows report nothing: Licenses
+counts its own visit and copying build details says nothing about how the app is used. Initial
+loading continues through `onEvent(event = AboutEvent.Load)`, preserving the event breadcrumb.
 
 `AboutDeviceInfoDataSource` and `DefaultAboutDeviceInfoDataSource` are removed. A host whose
 binding only reported the standard device fields can remove it. Move custom report text to the

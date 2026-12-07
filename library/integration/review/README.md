@@ -15,6 +15,9 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
   calls in `ReviewRepository` and `DefaultReviewRepository` (`data/repositories`).
 - Normal and forced in-app review use cases (`RequestInAppReviewUseCase`,
   `ForceInAppReviewUseCase`) and domain models (`ReviewHost`, `ReviewOutcome`).
+- The `in_app_review` analytics vocabulary in `ui/analytics` (`InAppReviewAnalytics`,
+  `inAppReviewEvent`, `logInAppReview`): which trigger asked and how Play answered. An automatic
+  request that was not eligible is not reported.
 - The `ReviewHost(activity)` factory for the Play review flow, and the `Context` install source
   checks in `data/extensions` (`installingPackageNameOrNull`, `hasPlayStore`,
   `isInstalledFromPlayStore`) that decide whether to ask.

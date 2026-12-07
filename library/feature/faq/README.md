@@ -105,8 +105,11 @@ flowchart TD
 - `FaqScreenContent` renders the load states and forwards interactions. `FaqList` owns visual
   expansion and Show more state. `FaqScreen` logs the callbacks and performs the link, mail and
   store actions. The feedback button remains available while questions load or fail.
-- The screen retains the GA4 identity `Help`. It uses `select_content` for question, contact and
-  feedback-option selections, and action events for buttons and app bar items.
+- The screen retains the GA4 identity `Help`. It uses `select_content` for opening a question
+  (`faq_item`, with `faq_position`), the contact card and the feedback options, and
+  `external_link_open` for the app bar's store, beta, terms and privacy links. A review request
+  is reported by the ViewModel as `in_app_review` with `trigger` = `user`. Closing a question,
+  opening or dismissing the sheet, Show more and Retry are not reported.
 - An unavailable or failed in-app review requests the Play Store listing. The ViewModel retains
   that request in `FaqUiState.openStoreListing` across configuration changes until the screen
   sends `FaqEvent.StoreListingOpened`.

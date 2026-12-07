@@ -107,7 +107,10 @@ flowchart TD
   consent has settled.
 - Consent settles on any answer, on a failure, and after 15 seconds without one. This is the app's
   first screen and Agree is its only way forward, so a round trip that never reports back must not
-  keep the person on a spinner. `screen_state` reports `loading` until then and `success` after.
+  keep the person on a spinner. Its status reads `loading` until then and `success` after; neither
+  is sent as `screen_state`, which reports only errors and empty screens.
+- Each answer to Android's permission prompt is reported as `permission_request`, with the
+  permission's short name and `granted` or `denied`, read from the prompt's own result.
 - Agree is a callback from the content; the screen navigates with `continueStart(OnboardingScreen)`.
 - On large screens the content keeps to a column at most 640dp wide, centred, as onboarding's
   pages do.

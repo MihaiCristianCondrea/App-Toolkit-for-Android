@@ -13,6 +13,8 @@ internal remote data source.
   Core `AppUpdateManager` communication and immediate update launches.
 - `InAppUpdateRepository`, `DefaultInAppUpdateRepository` (`data/repositories`), and
   `InAppUpdateHost` / `InAppUpdateResult` (`data/models`).
+- The `in_app_update` analytics vocabulary in `ui/analytics` (`InAppUpdateAnalytics`,
+  `inAppUpdateEvent`, `logInAppUpdate`), reported only when Play says an update exists.
 
 ## Does not own
 

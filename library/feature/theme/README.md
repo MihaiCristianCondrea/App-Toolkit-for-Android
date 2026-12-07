@@ -66,7 +66,7 @@ flowchart TD
     Page[themeSettingsScreen: ThemeSettingsScreen] --> Screen[ThemeSettingsScreen]
     Page --> Action[WeatherEffectAction]
     Screen --> Content[ThemeSettingsScreenContent]
-    Screen -->|tap, logged to GA4| VM[ThemeSettingsViewModel]
+    Screen -->|ThemeSettingsEvent| VM[ThemeSettingsViewModel]
     Action --> VM
     VM --> Prefs[ThemePreferencesRepository]
     VM --> Seasonal[SeasonalThemeRepository]

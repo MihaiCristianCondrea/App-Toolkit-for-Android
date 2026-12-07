@@ -8,7 +8,8 @@ Draws the Toolkit's settings list and its search. The rows come from the app's
 
 ## Owns
 
-- Feature event builders and their bounded keys in `ui/analytics`; screens only report events.
+- The screen's analytics identity in `ui/analytics`. The list and its search report nothing: the
+  pages its rows open count their own visits, and a query is text the person typed.
 - The data layer:
   - `SettingsLocalDataSource`, the contract an app implements to describe its root settings;
   - `SettingsSearchDataSource`, the contract a settings page implements to list its searchable rows;

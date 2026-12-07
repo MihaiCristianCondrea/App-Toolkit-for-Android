@@ -12,8 +12,12 @@ page frame, state handling, analytics hooks, and shared components.
   `WindowSizeClassMappers` (`WindowSizeClass`, `Dp`, and `UiMediaScope` mappers in `mappers`) and
   `AppWindowWidthSizeClass` (in `models/window`).
 - `UiText` (in `models`), the text a state holder supplies without retaining a `Context`, and the
-  SDK-free analytics helpers in `analytics`: `SettingsAnalytics` and the GA4 recommended events on
-  `AnalyticsReporter` (`RecommendedAnalyticsEvents`).
+  SDK-free analytics helpers in `analytics`: `SettingsAnalytics` (`settings_change` and
+  `external_link_open`), the GA4 recommended events on `AnalyticsReporter`
+  (`RecommendedAnalyticsEvents`), and `ItemListExposure` with `Modifier.trackExposure` (in
+  `views.modifiers`), which reports the items of a list people actually saw as `view_item_list`,
+  once per item per screen visit. Every event is listed in
+  [the analytics reference](../../../docs/analytics/app-toolkit-analytics.md).
 - `Color.darken` (in `transformers`), the color step the preference rows use for their icon tint.
 - The screen contracts, in `screen`: `ScreenViewModel`, `LoggedScreenViewModel`, `Loadable`,
   `TrackedStatus`, `StateSlot`, `ScreenHost`, `ScreenStateHandler`, `ScreenStates` and
@@ -512,16 +516,19 @@ The file tree, templates and migration guidance are in the
   shows nothing until its content arrives starts at `Empty` and goes straight to `Ready`.
 - **`Loadable.Ready` can be `refreshing` or `stale`,** for a newer copy loading behind the shown one
   or a saved copy shown offline, without a case of its own.
-- **Other statuses** are a sealed type the feature declares. Implementing `TrackedStatus` has them
-  reported by `ScreenHost` like `Loadable`'s `loading`, `success`, `no_data` and `error`.
+- **Other statuses** are a sealed type the feature declares. Implementing `TrackedStatus` gives them
+  a `trackingLabel` like `Loadable`'s `loading`, `success`, `no_data` and `error`. `ScreenHost`
+  sends `screen_state` only for the labels worth counting, `error` and `no_data`, once per visit
+  until the state changes; a status of its own opts in by overriding `isReported`.
 - **Messages** go through `showMessage(UiMessage(...))` and `MessageHost`, which shows them one at a
   time and removes each once it has left. A screen needs no dismiss event.
 - **Job helpers** pair with launches such as `launchReport`. Assign the result back to the stored
   job. `ifIsActive { ... }` keeps the active job and launches only when the job is absent or inactive.
   `restart { ... }` cancels the previous job and starts new work.
-- **`LoggedScreenViewModel`** logs `vm_init` and `vm_event` itself; `launchReport`,
-  `collectReport` and `observeReport` take the same arguments and log `vm_op_start` and, on
-  failure, `vm_op_error` and a Crashlytics report before calling `onError`. `observeReport` logs a
+- **`LoggedScreenViewModel`** logs `vm_init` and `vm_event` breadcrumbs itself; `launchReport`,
+  `collectReport` and `observeReport` take the same arguments and log a `vm_op_start` breadcrumb
+  and, on failure, a `vm_op_error` breadcrumb and a Crashlytics report before calling `onError`.
+  These are crash diagnostics: none of them is a GA4 event. `observeReport` logs a
   start each time the screen comes back after five seconds away, and its tests subscribe first
   with `collectInBackground(viewModel.state)` from `:library:core:testing`. `catchReport` reports a failure of a flow that
   keeps going, and hands it to a block that can emit a fallback. The

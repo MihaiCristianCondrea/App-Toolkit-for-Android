@@ -90,7 +90,7 @@ flowchart TD
     Host --> Content["DeveloperOptionsScreenContent"]
     Content -->|"DeveloperOptionsEvent"| VM
     VM --> Repo["ShellPreferencesRepository"]
-    VM -->|"Saved/Reset analytics and vm_op_error"| Telemetry["TelemetryRepository"]
+    VM -->|"settings_change and the vm_op_error breadcrumb"| Telemetry["TelemetryRepository"]
     Repo -->|"Flow of ShellSettings"| VM
     VM -->|"DeveloperOptionsUiState and messages"| Host
     Host -->|"Load on Try again action"| VM

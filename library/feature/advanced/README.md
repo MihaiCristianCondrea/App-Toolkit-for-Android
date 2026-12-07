@@ -7,7 +7,8 @@ options entry once it is unlocked.
 
 ## Owns
 
-- Feature event builders and their bounded keys in `ui/analytics`; screens only report events.
+- The screen's analytics identity in `ui/analytics`. Its rows report nothing: the pages they open
+  count their own visits.
 - `AdvancedSettingsScreen`, which wires the ViewModel, tracking, messages, the issue reporter sheet
   and navigation, and `AdvancedSettingsScreenContent`, the stateless list of rows.
 - `AdvancedSettingsViewModel`, `AdvancedSettingsUiState` and `AdvancedSettingsEvent`.
@@ -67,8 +68,8 @@ flowchart TD
 - The Storage & cache row opens Android's storage settings using `Context.openAppStorageSettings()`.
   The direct AOSP action is optional; the helper falls back to the app's App info page. The OS
   owns storage statistics, cache deletion and any confirmation. The Toolkit never deletes files
-  for this action. The existing preference-view event records the tap with the
-  `storage_and_cache` key, not the result of a storage operation.
+  for this action. The tap is not reported: the rows open other pages, whose own visits are
+  counted.
 - The page is on `core.ui.screen`. Its rows are available immediately, and the ViewModel only
   observes the developer options unlock state.
 - The bug report row shows the `IssueReporterSheet` resolved from Koin with `getOrNull`. When no

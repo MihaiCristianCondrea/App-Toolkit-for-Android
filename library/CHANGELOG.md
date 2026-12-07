@@ -70,9 +70,64 @@
   `PackageNameExtensions.kt`), backed by `AppActionConstants` (`core.system.ui.constants`), provide
   reusable per-package App info and notification settings intents with OEM fallbacks and legacy
   compatibility extras while preserving existing `core.common.ui.extensions` helpers.
+- Analytics: every event, parameter and user property the Toolkit reports is documented in
+  `docs/analytics/`, with the GA4 and BigQuery setup and a comparison with the previous release.
+- `AnalyticsItem` in `core.telemetry.models` and `AnalyticsEvent.items`: an event can carry GA4's
+  `items` array (at most 200), so GA4's item dimensions and list metrics work without custom
+  dimensions. `logViewItemList` takes `items`.
+- `rememberItemListExposure(itemListId, itemListName)` and `Modifier.trackExposure(exposure, item)`
+  in `core.ui.analytics` and `core.ui.views.modifiers` report the items of a list people actually
+  saw as `view_item_list`: an item counts once at least half of it has stayed on screen for a
+  second, once per visit of its screen. Recomposition, scrolling back and rotation never report it
+  again.
+- `settings_change` and `external_link_open`, the shared settings vocabulary: `logSettingChange`,
+  `settingChangeEvent`, `logExternalLink`, `externalLinkEvent`, and the shared keys in
+  `SettingsAnalytics.Settings` and `SettingsAnalytics.Links`. Every Toolkit setting reports its new
+  value once it is stored.
+- `TrackedStatus.isReported`: which status labels `ScreenHost` sends as `screen_state`. By default
+  `error` and `no_data`.
+- `ShellAnalytics` in `:library:shell`: `app_entry` with the `entry_point` of each intent whose
+  origin is certain (`launcher`, `notification`, `deep_link`, or a deep link's own), and the user
+  properties `theme_mode`, `dynamic_color`, `amoled_mode`, `palette` and `app_language`, set again
+  whenever the appearance changes.
+- `DeepLinkBuilder.action(action, entryPoint, key)` names a deep link's entry point for
+  `app_entry`. The App info shortcut reports `app_settings`.
+- `DrawerBuilder.action(..., analyticsEvent)` and `DrawerEntry.Action.analyticsEvent`: an event the
+  drawer sends when the entry is tapped. The Toolkit's Share entry sends the recommended `share`.
+- `InAppReviewAnalytics` and `logInAppReview(trigger, outcome)` in `:library:integration:review`,
+  and `InAppUpdateAnalytics` and `logInAppUpdate(result)` in `:library:integration:update`, report
+  `in_app_review` and `in_app_update`. `:library:integration:review` and `:library:navigation`
+  expose `:library:core:telemetry` as an API dependency.
+- `permission_request` from the startup screen, `issue_report_send` from the issue reporter, and
+  `begin_checkout` now carries the donation tier as an item.
+- Firebase Test Lab and Play pre-launch devices send no analytics. `SettingsTestLabLocalDataSource`
+  recognises them by the `firebase.test.lab` system setting; `FirebaseStartup` and
+  `FirebaseTelemetryRepository` keep Analytics collection off there. Crashlytics, Performance and
+  DebugView are unaffected. `FirebaseTelemetryRepository` takes an optional `TestLabLocalDataSource`.
+- `FakeTelemetryRepository.userProperties`, `startedOperations()` and `failedOperations()`, which
+  read a `LoggedScreenViewModel`'s operation breadcrumbs.
 
 ### Changed
 
+- `LoggedScreenViewModel` no longer sends `vm_op_start` and `vm_op_error` to GA4. They stay
+  Crashlytics breadcrumbs, and a failure is still a non-fatal report. In production they were 38%
+  of all events. Tests read them through `FakeTelemetryRepository.startedOperations()` and
+  `failedOperations()`.
+- `ScreenHost` sends `screen_state` only for `error` and `no_data`, once per visit until the state
+  changes. `loading` and `success` are no longer sent.
+- Settings analytics are one event. `settings_preference_toggle`, `settings_theme_switch` and the
+  `settings_action` events of the settings, display, theme, onboarding, ads and developer screens
+  are replaced by `settings_change` (`screen`, `setting`, `setting_value`), sent by the ViewModel
+  after a successful write. Link rows send `external_link_open` (`screen`, `link`, never the URL).
+  Rows that open another page send nothing; the page's `screen_view` counts the visit.
+- Help reports opening a question only, links through `external_link_open`, and a review request
+  as `in_app_review` with `trigger` = `user`. Its sheet, Show more and Retry are not reported.
+- The issue reporter reports `issue_report_send` with `result` (`sent`, `failed`, the first invalid
+  field, `cooldown` or `duplicate`) instead of `settings_action` `send_issue` with lengths.
+- `SettingsAnalytics` (`core.ui.analytics`) is rewritten around `settings_change` and
+  `external_link_open`. Its former `Events`, `Params` and value constants are gone; use the new
+  ones or the helpers.
+- Turning usage and diagnostics off, the consent switches and the ads privacy form report nothing.
 - `core.ui.screen` is split by responsibility. `UiMessage`, `MessageHost` and `MessageToastHost`
   moved to `core.ui.screen.messages`, and `EntranceCue` and `EntranceReplay` to
   `core.ui.screen.entrance`. The ViewModel bases, `Loadable`, `TrackedStatus`, `ScreenHost` and the
@@ -369,6 +424,11 @@
 
 ### Removed
 
+- The analytics constant objects that only named removed events: `AdvancedSettingsPreferenceKeys`,
+  `DisplaySettingsActionNames`, `DisplaySettingsPreferenceKeys`, `FaqActionNames`,
+  `IssueReporterActionNames`, `IssueReporterParams`, `OnboardingActionNames` and
+  `SettingsActionNames`, with `OnboardingParams.SETTING`, `OnboardingEventNames.ACTION`,
+  `FaqEventNames.ACTION` and `FaqParams.EXPANDED`.
 - `CacheRepository`, `DefaultCacheRepository`, `CacheClearStatus`,
   `AdvancedSettingsEvent.ClearCache`, and `AdvancedSettingsUiState.cacheClear`. The
   `AdvancedSettingsViewModel` no longer takes a cache repository.
