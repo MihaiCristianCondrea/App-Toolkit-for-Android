@@ -138,33 +138,34 @@ Skills are guidance for the work, not documentation that must be reproduced in e
 
 The following are common entry points. This list is not exhaustive.
 
-| Work                                                            | Skill                                                                       |
-|-----------------------------------------------------------------|-----------------------------------------------------------------------------|
-| Build validation, Gradle checks, SDK setup                      | `.agents/skills/first-party/android-build-validation/SKILL.md`                 |
-| Repository, data source, model, threading and caching decisions | `.agents/skills/official/google/android-developers/android-data-layer/SKILL.md`          |
-| Domain layer and use-case decisions                             | `.agents/skills/official/google/android-developers/android-domain-layer/SKILL.md`        |
-| Google UI architecture, state, events and state holders          | `.agents/skills/official/google/android-developers/android-ui-layer/SKILL.md` |
-| Toolkit screen contracts, ViewModels and starter templates      | `.agents/skills/first-party/app-toolkit/SKILL.md` |
-| Module and package placement                                    | `.agents/skills/first-party/layered-tree-review/SKILL.md`         |
-| Navigation 3                                                    | `.agents/skills/official/google/android/navigation/navigation-3/SKILL.md`          |
-| Navigation events                                               | `.agents/skills/official/google/android/navigation/navigation-event/SKILL.md`      |
-| Adaptive Compose layouts                                        | `.agents/skills/official/google/android/jetpack-compose/adaptive/SKILL.md`         |
-| Compose styles and theming                                      | `marketing/.agents/skills/official/google/material-ui/SKILL.md`   |
-| Edge-to-edge and system UI                                      | `.agents/skills/official/google/android/system/edge-to-edge/SKILL.md`              |
-| DataStore                                                       | `.agents/skills/official/google/android-developers/android-datastore/SKILL.md`                        |
-| WorkManager                                                     | `.agents/skills/official/google/android-developers/android-workmanager/SKILL.md`                      |
-| Notifications                                                   | `.agents/skills/official/google/android-developers/android-notification-views/SKILL.md`               |
-| Glance widgets                                                  | `.agents/skills/official/google/android-developers/glance-widget/SKILL.md`                            |
-| Analytics and Firebase telemetry                                | `.agents/skills/first-party/ga4-app-analytics/SKILL.md`                        |
-| Localization                                                    | `.agents/skills/first-party/android-localization/SKILL.md`                     |
-| Testing                                                         | `.agents/skills/official/google/android/testing/testing-setup/SKILL.md`            |
-| R8 and keep rules                                               | `.agents/skills/official/google/android/performance/r8-analyzer/SKILL.md`          |
-| Intent and component security                                   | `.agents/skills/official/google/android/security/android-intent-security/SKILL.md` |
-| Runtime permissions                                             | `.agents/skills/official/google/android/security/android-permissions-security/SKILL.md` |
-| Play Billing Library upgrades                                   | `.agents/skills/official/google/android/play/play-billing-library-version-upgrade/SKILL.md` |
-| Kotlin call sites and readable control flow                     | `.agents/skills/first-party/code-style/traceable-code/SKILL.md`             |
-| Docs, KDoc, comments and commit messages                        | `.agents/skills/first-party/writing-style/SKILL.md`                         |
-| Changelog updates                                               | `.agents/skills/first-party/app-changelog/SKILL.md`                                |
+| Work                                                            | Skill                                                                                                                                      |
+|-----------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| Build validation, Gradle checks, SDK setup                      | `.agents/skills/first-party/android-build-validation/SKILL.md`                                                                             |
+| Repository, data source, model, threading and caching decisions | `.agents/skills/official/google/android-developers/android-data-layer/SKILL.md`                                                            |
+| Domain layer and use-case decisions                             | `.agents/skills/official/google/android-developers/android-domain-layer/SKILL.md`                                                          |
+| Google UI architecture, state, events and state holders         | `.agents/skills/official/google/android-developers/android-ui-layer/SKILL.md`                                                              |
+| Toolkit screen contracts, ViewModels and starter templates      | `.agents/skills/first-party/app-toolkit/SKILL.md`                                                                                          |
+| Module and package placement                                    | `.agents/skills/first-party/layered-tree-review/SKILL.md`                                                                                  |
+| Navigation 3                                                    | `.agents/skills/official/google/android/navigation/navigation-3/SKILL.md`                                                                  |
+| Navigation events                                               | `.agents/skills/official/google/android/navigation/navigation-event/SKILL.md`                                                              |
+| Adaptive Compose layouts                                        | `.agents/skills/official/google/android/jetpack-compose/adaptive/SKILL.md`                                                                 |
+| Compose styles and theming                                      | `marketing/.agents/skills/official/google/material-ui/SKILL.md`                                                                            |
+| Edge-to-edge and system UI                                      | `.agents/skills/official/google/android/system/edge-to-edge/SKILL.md`                                                                      |
+| DataStore                                                       | `.agents/skills/official/google/android-developers/android-datastore/SKILL.md`                                                             |
+| WorkManager                                                     | `.agents/skills/official/google/android-developers/android-workmanager/SKILL.md`                                                           |
+| Notifications                                                   | `.agents/skills/official/google/android-developers/android-notification-views/SKILL.md`                                                    |
+| Glance widgets                                                  | `.agents/skills/official/google/android-developers/glance-widget/SKILL.md`                                                                 |
+| Analytics and Firebase telemetry                                | `.agents/skills/first-party/ga4-app-analytics/SKILL.md`                                                                                    |
+| Localization                                                    | `.agents/skills/first-party/android-localization/SKILL.md`                                                                                 |
+| Testing                                                         | `.agents/skills/official/google/android/testing/testing-setup/SKILL.md`                                                                    |
+| R8 and keep rules                                               | `.agents/skills/official/google/android/performance/r8-analyzer/SKILL.md`                                                                  |
+| Intent and component security                                   | `.agents/skills/official/google/android/security/android-intent-security/SKILL.md`                                                         |
+| Runtime permissions                                             | `.agents/skills/official/google/android/security/android-permissions-security/SKILL.md`                                                    |
+| Play Billing Library upgrades                                   | `.agents/skills/official/google/android/play/play-billing-library-version-upgrade/SKILL.md`                                                |
+| Kotlin call sites and readable control flow                     | `.agents/skills/first-party/code-style/traceable-code/SKILL.md`                                                                            |
+| Docs, KDoc, comments and commit messages                        | `.agents/skills/first-party/writing-style/SKILL.md`                                                                                        |
+| Markdown layout, tables and Markdown checks                     | `.agents/skills/first-party/code-style/markdown-formatting/SKILL.md`, `.agents/skills/first-party/code-style/markdown-validation/SKILL.md` |
+| Changelog updates                                               | `.agents/skills/first-party/app-changelog/SKILL.md`                                                                                        |
 
 Additional specialized skills exist under `official/google/android/` (such as `build-system/`, `device-ai/`, `devtools/`, `play/`, `profilers/` and `wear/`) and under `official/jetbrains/kotlin/`.
 
@@ -174,13 +175,13 @@ Use `layered-tree-review` when creating, moving, renaming, or reorganizing Kotli
 
 ### Google developer tools and Rust migrations
 
-| Task | Skill |
-| --- | --- |
-| Choose or set up a Google service when the stack is open, or find guidance for a named Google product | [`finding-google-skills`](.agents/skills/official/google/google-developers/finding-google-skills/SKILL.md) |
-| Look up official Google API behavior, CLI syntax, permissions, or platform guidance | [`retrieving-developer-knowledge`](.agents/skills/official/google/google-developers/retrieving-developer-knowledge/SKILL.md) |
-| Inspect or manage a change hosted on Gerrit | [`gerrit-code-review`](.agents/skills/official/google/google-developers/gerrit-code-review/SKILL.md) |
-| Port a legacy codebase to safe Rust with baseline benchmarks, parity checks, and profile-guided optimization | [`migrate-to-rust`](.agents/skills/official/google/google-developers/migrate-to-rust/SKILL.md) |
-| Port a function, module, or app in stages using the Rust Anything CLI or MCP tools | [`rust-anything`](.agents/skills/third-party/erkamyaman/rust-anything/SKILL.md) |
+| Task                                                                                                         | Skill                                                                                                                        |
+|--------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
+| Choose or set up a Google service when the stack is open, or find guidance for a named Google product        | [`finding-google-skills`](.agents/skills/official/google/google-developers/finding-google-skills/SKILL.md)                   |
+| Look up official Google API behavior, CLI syntax, permissions, or platform guidance                          | [`retrieving-developer-knowledge`](.agents/skills/official/google/google-developers/retrieving-developer-knowledge/SKILL.md) |
+| Inspect or manage a change hosted on Gerrit                                                                  | [`gerrit-code-review`](.agents/skills/official/google/google-developers/gerrit-code-review/SKILL.md)                         |
+| Port a legacy codebase to safe Rust with baseline benchmarks, parity checks, and profile-guided optimization | [`migrate-to-rust`](.agents/skills/official/google/google-developers/migrate-to-rust/SKILL.md)                               |
+| Port a function, module, or app in stages using the Rust Anything CLI or MCP tools                           | [`rust-anything`](.agents/skills/third-party/erkamyaman/rust-anything/SKILL.md)                                              |
 
 Choose the Rust workflow that fits the requested scope and tools. For routine Android work, use the project's configured stack and the relevant Android skills.
 
@@ -192,16 +193,16 @@ Use the [Compose layout skills](.agents/skills/first-party/compose-layout-skills
 
 Do not load the entire skill collection or large third-party suites (such as `remotion/`, `tiktok-skills/`, or `imagegen-skills/`) unless the task explicitly requires them.
 
-| Task | Load `marketing/AGENTS.md`? | Select these skills | Exclude unless requested |
-| --- | --- | --- | --- |
-| New user-facing screen or substantial UI/UX redesign | Yes (for the prototype, approval, and parity phases) | `material-ui` (Material design phase), `layered-tree-review`, `android-ui-layer` (Google UI architecture), `app-toolkit` (Toolkit implementation), plus `android-data-layer` and `android-domain-layer` as needed, `ponytail`, `traceable-code`, `android-build-validation`, plus `marketing-ui` via `marketing/AGENTS.md` | `remotion/`, `social-captions`, `play-store-*`, `tiktok-skills/` |
-| Existing bug fix or nonvisual Android work (repository, data source, DataStore, WorkManager, refactor) | No | The relevant `android-developers` skill, `layered-tree-review`, `ponytail`, `traceable-code`, `android-build-validation` | All `marketing/` skills, `ga4-app-analytics` (unless telemetry changed) |
-| New feature needing repositories or use cases | Only if adding or redesigning UI | `layered-tree-review`, `android-data-layer`, `android-domain-layer` (only when justified), `ponytail`, `traceable-code`, `android-build-validation` | Pass-through use cases, empty layers, `marketing/` campaign skills |
-| Compose UI animation or transition | No (read the design skill directly if needed) | `material-ui` and `motion-design` (principles), `android-ui-layer` (screen state that drives the motion) | `motion-video`, `remotion/*`, `taste-skill` |
-| GA4 instrumentation review or implementation | No | `ga4-app-analytics`, `android-ui-layer`, `android-data-layer` (for telemetry boundaries) | `ga-gsc-skills` (unless reading existing reports); do not implement before approval |
-| GA4, Search Console, or Trends data analysis | Only if informing marketing work | The applicable `zenith779/ga-gsc-skills` skill | `ga4-app-analytics` edits, automatic tracking changes |
-| Marketing assets, promo video, Play Store listing or screenshots, social campaigns | Yes | Defer to the `marketing/AGENTS.md` routing table | Unrequested Compose or Android code changes |
-| `CHANGELOG.md` vs Play Store What's new | Play Store notes only | `app-changelog` for `CHANGELOG.md`; `play-store-changelog` for Play Store notes | Social captions for internal releases |
+| Task                                                                                                   | Load `marketing/AGENTS.md`?                          | Select these skills                                                                                                                                                                                                                                                                                                        | Exclude unless requested                                                            |
+|--------------------------------------------------------------------------------------------------------|------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| New user-facing screen or substantial UI/UX redesign                                                   | Yes (for the prototype, approval, and parity phases) | `material-ui` (Material design phase), `layered-tree-review`, `android-ui-layer` (Google UI architecture), `app-toolkit` (Toolkit implementation), plus `android-data-layer` and `android-domain-layer` as needed, `ponytail`, `traceable-code`, `android-build-validation`, plus `marketing-ui` via `marketing/AGENTS.md` | `remotion/`, `social-captions`, `play-store-*`, `tiktok-skills/`                    |
+| Existing bug fix or nonvisual Android work (repository, data source, DataStore, WorkManager, refactor) | No                                                   | The relevant `android-developers` skill, `layered-tree-review`, `ponytail`, `traceable-code`, `android-build-validation`                                                                                                                                                                                                   | All `marketing/` skills, `ga4-app-analytics` (unless telemetry changed)             |
+| New feature needing repositories or use cases                                                          | Only if adding or redesigning UI                     | `layered-tree-review`, `android-data-layer`, `android-domain-layer` (only when justified), `ponytail`, `traceable-code`, `android-build-validation`                                                                                                                                                                        | Pass-through use cases, empty layers, `marketing/` campaign skills                  |
+| Compose UI animation or transition                                                                     | No (read the design skill directly if needed)        | `material-ui` and `motion-design` (principles), `android-ui-layer` (screen state that drives the motion)                                                                                                                                                                                                                   | `motion-video`, `remotion/*`, `taste-skill`                                         |
+| GA4 instrumentation review or implementation                                                           | No                                                   | `ga4-app-analytics`, `android-ui-layer`, `android-data-layer` (for telemetry boundaries)                                                                                                                                                                                                                                   | `ga-gsc-skills` (unless reading existing reports); do not implement before approval |
+| GA4, Search Console, or Trends data analysis                                                           | Only if informing marketing work                     | The applicable `zenith779/ga-gsc-skills` skill                                                                                                                                                                                                                                                                             | `ga4-app-analytics` edits, automatic tracking changes                               |
+| Marketing assets, promo video, Play Store listing or screenshots, social campaigns                     | Yes                                                  | Defer to the `marketing/AGENTS.md` routing table                                                                                                                                                                                                                                                                           | Unrequested Compose or Android code changes                                         |
+| `CHANGELOG.md` vs Play Store What's new                                                                | Play Store notes only                                | `app-changelog` for `CHANGELOG.md`; `play-store-changelog` for Play Store notes                                                                                                                                                                                                                                            | Social captions for internal releases                                               |
 
 ### Writing and documentation
 
@@ -210,6 +211,12 @@ Use `writing-style` whenever writing or editing Markdown documentation and READM
 Use Humanizer throughout the task. Add [Cursor Unslop](.agents/skills/official/cursor/cursor-unslop/SKILL.md) for another cleanup pass when useful. Use [Unslop](.agents/skills/third-party/theclaymethod/unslop/SKILL.md) for a structured prose audit or voice calibration.
 
 Preserve technical meaning, resource placeholders, API names, and existing documentation contracts. Editorial cleanup must not change behavior or technical requirements.
+
+### Markdown files
+
+Markdown is never hard-wrapped. Write each paragraph, list item and blockquote paragraph as one line, and keep tables aligned. This holds for every Markdown file in a project: READMEs, changelogs, this file, documentation, marketing files, templates, and first-party, official and third-party skills.
+
+Format the Markdown you add or change with [`markdown-formatting`](.agents/skills/first-party/code-style/markdown-formatting/SKILL.md) and check it with [`markdown-validation`](.agents/skills/first-party/code-style/markdown-validation/SKILL.md). After importing an official or third-party skill update, run both on the imported files: only their line layout may change, never their guidance, authorship, metadata, attribution or examples.
 
 ### Code implementation
 

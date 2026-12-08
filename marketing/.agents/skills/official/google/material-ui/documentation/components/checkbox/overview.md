@@ -28,13 +28,13 @@ _Unselected, selected (hover), and indeterminate checkboxes_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
+| Type                   | Resource                    | Status    | URL                                                                                                        |
+|------------------------|-----------------------------|-----------|------------------------------------------------------------------------------------------------------------|
 | ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Checkbox.md |
-| LIT_IMPLEMENTATION | Web | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/checkbox.md |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/checkbox |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/Checkbox-class.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| LIT_IMPLEMENTATION     | Web                         | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/checkbox.md                  |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE | https://developer.android.com/develop/ui/compose/components/checkbox                                       |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE | https://api.flutter.dev/flutter/material/Checkbox-class.html                                               |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE | https://www.figma.com/community/file/1035203688168086460                                                   |
 
 ## Differences from M2
 
@@ -42,8 +42,7 @@ _Unselected, selected (hover), and indeterminate checkboxes_
 
 -   States: New indeterminate states as well as error states for unselected, selected, and indeterminate
 
-![Color mapping of a checkbox in M2.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmab66psf-2.png?alt=media&token=fadcebcc-29a3-4085-8fa0-d922c32e0670>)
+![Color mapping of a checkbox in M2. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmab66psf-2.png?alt=media&token=fadcebcc-29a3-4085-8fa0-d922c32e0670>)
 
 _M2_
 

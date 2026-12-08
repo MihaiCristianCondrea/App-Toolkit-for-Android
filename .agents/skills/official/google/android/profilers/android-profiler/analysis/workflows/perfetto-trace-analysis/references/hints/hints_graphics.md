@@ -1,6 +1,4 @@
-Expert hints for graphics performance, UI jank, GPU memory, and frame
-rendering.
-keywords:
+Expert hints for graphics performance, UI jank, GPU memory, and frame rendering. keywords:
 - graphics
 - ui jank
 - gpu

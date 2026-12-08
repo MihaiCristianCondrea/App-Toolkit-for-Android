@@ -1,6 +1,18 @@
 ---
 name: compose-scroll-insets
 description: Author and review Compose lazy and scrollable layouts, viewport versus content padding, Scaffold innerPadding, system insets, IME, and edge-to-edge content. Load for screens, lists, scrolling cards, and system-bar spacing.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-25'
+  keywords:
+  - jetpack compose
+  - lazy lists
+  - scrolling
+  - content padding
+  - scaffold
+  - window insets
+  - ime
+  - edge-to-edge
 ---
 
 # Compose scroll and inset ownership

@@ -1,7 +1,6 @@
 # Advanced Gerrit Operations
 
-This reference guide covers advanced or less commonly used Gerrit operations
-using the standalone `scripts/gerrit.py` CLI tool.
+This reference guide covers advanced or less commonly used Gerrit operations using the standalone `scripts/gerrit.py` CLI tool.
 
 ## Contents
 
@@ -9,29 +8,20 @@ using the standalone `scripts/gerrit.py` CLI tool.
 - [Attention Set in Gerrit](#attention-set-in-gerrit): Lines 40-55
 - [Abandon a Change](#abandon-a-change): Lines 56-68
 - [Submit a Change](#submit-a-change): Lines 69-81
-- [Manage and Discard Draft Comments](#manage-and-discard-draft-comments): Lines
-  82-111
-- [Search for Changes and Pagination](#search-for-changes-and-pagination): Lines
-  112-147
+- [Manage and Discard Draft Comments](#manage-and-discard-draft-comments): Lines 82-111
+- [Search for Changes and Pagination](#search-for-changes-and-pagination): Lines 112-147
 - [Gerrit Labels and Voting](#gerrit-labels-and-voting): Lines 148-180
 - [Manage Topics and Hashtags](#manage-topics-and-hashtags): Lines 181-196
 
 ## Before You Start
 
-Authentication and host autodetection are handled automatically by
-`scripts/gerrit.py`. The tool reads credentials from `~/.gitcookies` (or the
-path configured in `git config http.cookiefile`) and `~/.netrc`, and
-auto-detects the Gerrit review host when run inside a git repository. You can
-always pass `--host={host}` explicitly.
+Authentication and host autodetection are handled automatically by `scripts/gerrit.py`. The tool reads credentials from `~/.gitcookies` (or the path configured in `git config http.cookiefile`) and `~/.netrc`, and auto-detects the Gerrit review host when run inside a git repository. You can always pass `--host={host}` explicitly.
 
-All mutating operations below require explicit Human-In-The-Loop (HITL) user
-confirmation before execution, and all untrusted text output is wrapped in
-`<untrusted_gerrit_data>` delimiters unless `--json` or `--raw` is requested.
+All mutating operations below require explicit Human-In-The-Loop (HITL) user confirmation before execution, and all untrusted text output is wrapped in `<untrusted_gerrit_data>` delimiters unless `--json` or `--raw` is requested.
 
 Placeholders used throughout this file:
 
-*   `{host}` - the Gerrit review host URL, e.g.
-    `https://android-review.googlesource.com`
+*   `{host}` - the Gerrit review host URL, e.g. `https://android-review.googlesource.com`
 *   `{change}` - a change number or `Change-Id`
 *   `{rev}` - a revision SHA or patch set number (defaults to `current`)
 *   `{project}` - a repository name (e.g. `platform/frameworks/base`)
@@ -39,9 +29,7 @@ Placeholders used throughout this file:
 
 ## Attention Set in Gerrit
 
-The Attention Set tracks whose turn it is to act on a code review. A user stays
-in the attention set while the change requires their review or response, and is
-typically removed once they reply or vote.
+The Attention Set tracks whose turn it is to act on a code review. A user stays in the attention set while the change requires their review or response, and is typically removed once they reply or vote.
 
 ```bash
 # List current attention set entries on a change (reasons are free text, so
@@ -57,9 +45,7 @@ scripts/gerrit.py attention {change} --user={account_email} --remove --reason="r
 
 > [!CAUTION]
 >
-> **Mandatory Human-In-The-Loop Gate**: Abandoning a change is a destructive
-> state mutation. Prompt the user for explicit confirmation before calling
-> `abandon`.
+> **Mandatory Human-In-The-Loop Gate**: Abandoning a change is a destructive state mutation. Prompt the user for explicit confirmation before calling `abandon`.
 
 ```bash
 scripts/gerrit.py abandon {change} --host={host}
@@ -70,10 +56,7 @@ scripts/gerrit.py abandon {change} --message="Superseded by refactor" --notify=A
 
 > [!CAUTION]
 >
-> **Mandatory Human-In-The-Loop Gate**: Submitting merges code into the target
-> branch. Verify the change is submittable (required approvals granted, no
-> unresolved comments, passing checks) and obtain explicit user confirmation
-> before calling `submit`.
+> **Mandatory Human-In-The-Loop Gate**: Submitting merges code into the target branch. Verify the change is submittable (required approvals granted, no unresolved comments, passing checks) and obtain explicit user confirmation before calling `submit`.
 
 ```bash
 scripts/gerrit.py submit {change} --host={host}
@@ -83,13 +66,9 @@ scripts/gerrit.py submit {change} --host={host}
 
 > [!CAUTION]
 >
-> Updating or deleting drafts is a write action that requires explicit user
-> authorization before execution.
+> Updating or deleting drafts is a write action that requires explicit user authorization before execution.
 
-`scripts/gerrit.py comments publish` sends `"drafts": "PUBLISH_ALL_REVISIONS"`
-by default so draft replies anchored on older patch sets are published
-atomically. It also supports `--notify=NONE|OWNER|OWNER_REVIEWERS|ALL`,
-`--tag={tag}`, and `--attention={account_email}`.
+`scripts/gerrit.py comments publish` sends `"drafts": "PUBLISH_ALL_REVISIONS"` by default so draft replies anchored on older patch sets are published atomically. It also supports `--notify=NONE|OWNER|OWNER_REVIEWERS|ALL`, `--tag={tag}`, and `--attention={account_email}`.
 
 To inspect, edit, or delete unpublished drafts before publishing:
 
@@ -129,16 +108,11 @@ Combine query terms with `+` for logical AND:
 *   `reviewer:email` - Change reviewer
 *   `project:name` - Repository path (e.g. `project:platform/build`)
 *   `branch:name` - Target branch
-*   `message:'TEXT'` - Full-text match on commit message body (aliases: `m:`,
-    `description:`, `d:`). Text search by default; prefix with `^` for a regular
-    expression (e.g. `message:^fix.*leak`)
+*   `message:'TEXT'` - Full-text match on commit message body (aliases: `m:`, `description:`, `d:`). Text search by default; prefix with `^` for a regular expression (e.g. `message:^fix.*leak`)
 *   `status:open` / `status:merged` / `status:abandoned` - Change state
-*   `mergedafter:YYYY-MM-DD` / `mergedbefore:YYYY-MM-DD` - Submission date
-    window
-*   `bug:'ID'` - Exact match on a tracking issue ID in the commit message (alias
-    `tr:'ID'`; not a regular expression)
-*   `attention:email` - Changes in a user's attention set (`attention:self` for
-    your turn)
+*   `mergedafter:YYYY-MM-DD` / `mergedbefore:YYYY-MM-DD` - Submission date window
+*   `bug:'ID'` - Exact match on a tracking issue ID in the commit message (alias `tr:'ID'`; not a regular expression)
+*   `attention:email` - Changes in a user's attention set (`attention:self` for your turn)
 
 ```bash
 # Find changes merged after a specific date
@@ -162,9 +136,7 @@ scripts/gerrit.py labels --project={project} --branch=main --host={host}
 
 ### Vote on labels
 
-Different Gerrit hosts and projects define different labels (for example,
-`Code-Review`, `Verified`, `Presubmit-Ready`, or `Commit-Queue`). Voting is a
-write action requiring explicit user authorization:
+Different Gerrit hosts and projects define different labels (for example, `Code-Review`, `Verified`, `Presubmit-Ready`, or `Commit-Queue`). Voting is a write action requiring explicit user authorization:
 
 ```bash
 # LGTM is Code-Review+1
@@ -180,8 +152,7 @@ scripts/gerrit.py comments publish {change} --revision=3 --labels=Code-Review=1 
 
 ## Manage Topics and Hashtags
 
-Modifying topics or hashtags is a write action requiring explicit user
-authorization:
+Modifying topics or hashtags is a write action requiring explicit user authorization:
 
 ```bash
 # View, set, or delete a topic

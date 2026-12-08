@@ -18,24 +18,14 @@ Spend model attention on implementation and judgment. Move repeated, determinist
 
 ## Mark leaf reasoning needs without inventing host controls
 
-`Tier` is planner metadata for execution leaves, not a model name or a routing
-guarantee:
+`Tier` is planner metadata for execution leaves, not a model name or a routing guarantee:
 
-- Use `judgment` when the leaf's own artifact needs design, security or
-  compatibility reasoning, consequential manual review, or non-mechanical
-  verification.
-- Use `mechanical` only when the transformation pattern and acceptance gates are
-  already fixed.
+- Use `judgment` when the leaf's own artifact needs design, security or compatibility reasoning, consequential manual review, or non-mechanical verification.
+- Use `mechanical` only when the transformation pattern and acceptance gates are already fixed.
 
-If the host exposes a documented model or reasoning control, the driver may map
-these tiers through that host-specific control at launch. If no such control is
-available, retain the tier as a briefing and review requirement and do not claim
-that a particular model or reasoning level was selected.
+If the host exposes a documented model or reasoning control, the driver may map these tiers through that host-specific control at launch. If no such control is available, retain the tier as a briefing and review requirement and do not claim that a particular model or reasoning level was selected.
 
-Driver and branch duties are not leaf tiers. Contract and architecture work,
-dispatch decisions, parent re-verification, branch integration, and the final
-claim audit remain judgment responsibilities even when every execution leaf is
-mechanical.
+Driver and branch duties are not leaf tiers. Contract and architecture work, dispatch decisions, parent re-verification, branch integration, and the final claim audit remain judgment responsibilities even when every execution leaf is mechanical.
 
 ## Avoid false economy
 

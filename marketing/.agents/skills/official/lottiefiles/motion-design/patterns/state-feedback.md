@@ -16,13 +16,13 @@
 
 ## Hover States
 
-| Element | Effect | Duration |
-|---------|--------|----------|
-| Button | Scale 1.02-1.05 | <100ms |
-| Card | Scale 1.01-1.02 + shadow lift | <100ms |
-| Link | Color change + underline | <100ms |
-| Icon | Scale 1.1 + rotation 2-5° | <100ms |
-| Image | Scale 1.03 (overflow hidden) | 150ms |
+| Element | Effect                        | Duration |
+|---------|-------------------------------|----------|
+| Button  | Scale 1.02-1.05               | <100ms   |
+| Card    | Scale 1.01-1.02 + shadow lift | <100ms   |
+| Link    | Color change + underline      | <100ms   |
+| Icon    | Scale 1.1 + rotation 2-5°     | <100ms   |
+| Image   | Scale 1.03 (overflow hidden)  | 150ms    |
 
 Hover enter <100ms; hover exit 150-200ms (slower = polished).
 

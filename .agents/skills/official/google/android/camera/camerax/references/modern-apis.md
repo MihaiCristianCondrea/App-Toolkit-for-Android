@@ -1,15 +1,14 @@
-Always prefer these various abstractions over legacy Camera2 or early CameraX
-implementations.
+Always prefer these various abstractions over legacy Camera2 or early CameraX implementations.
 
 ## Compare APIs
 
-| Use case | Legacy or verbose way | Recommendation |
-|---|---|---|
-| QR or face scanning | `ImageAnalysis.Analyzer` and manual ByteBuffer math | **`MlKitAnalyzer`**, which automates coordinate mapping and multi-format support |
-| Post-processing | Custom OpenGL shaders or `SurfaceTexture` | **`Media3Effect`** for composable, declarative effects |
-| Dual camera | Manual binding of two UseCases | **`ConcurrentCamera`**, which provides built-in support in CameraX 1.3 and higher |
-| High dynamic range | Manual bit-depth and profile config | **`DynamicRange`** , which uses `DYNAMIC_RANGE_HLG10` or `SDR` |
-| Zoom and focus | `Camera2Interop` for CameraX-to-Camera2 mapping | **`CameraControl.setZoomRatio`** or **`setLinearZoom`** |
+| Use case            | Legacy or verbose way                               | Recommendation                                                                    |
+|---------------------|-----------------------------------------------------|-----------------------------------------------------------------------------------|
+| QR or face scanning | `ImageAnalysis.Analyzer` and manual ByteBuffer math | **`MlKitAnalyzer`**, which automates coordinate mapping and multi-format support  |
+| Post-processing     | Custom OpenGL shaders or `SurfaceTexture`           | **`Media3Effect`** for composable, declarative effects                            |
+| Dual camera         | Manual binding of two UseCases                      | **`ConcurrentCamera`**, which provides built-in support in CameraX 1.3 and higher |
+| High dynamic range  | Manual bit-depth and profile config                 | **`DynamicRange`** , which uses `DYNAMIC_RANGE_HLG10` or `SDR`                    |
+| Zoom and focus      | `Camera2Interop` for CameraX-to-Camera2 mapping     | **`CameraControl.setZoomRatio`** or **`setLinearZoom`**                           |
 
 ## Hardware awareness
 
@@ -40,5 +39,4 @@ androidx-camera-extensions = { group = "androidx.camera", name =
 "camera-extensions", version.ref = "camerax" }
 ```
 
-Refer to the official [CameraX Release Notes](https://developer.android.com/jetpack/androidx/releases/camera) for the
-stable versions.
+Refer to the official [CameraX Release Notes](https://developer.android.com/jetpack/androidx/releases/camera) for the stable versions.

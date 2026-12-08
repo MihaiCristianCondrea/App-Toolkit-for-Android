@@ -1,7 +1,6 @@
 # Material audit and verification
 
-How to review a screen, app, or page against Material 3, and how to verify a Material change before
-reporting it as done. The scoring scheme is the skill's own review method, not a Material standard.
+How to review a screen, app, or page against Material 3, and how to verify a Material change before reporting it as done. The scoring scheme is the skill's own review method, not a Material standard.
 
 ## When to audit
 
@@ -13,27 +12,25 @@ reporting it as done. The scoring scheme is the skill's own review method, not a
 
 1. Identify the target: source files, a running app, a URL, a screenshot, or a design file.
 2. Identify the platform and the Material library and version in use.
-3. Read the existing theme and shared components first. Judge the screen against the product's design
-   system as well as against Material.
-4. Inspect each category below. For each finding, cite the file and line (or screen region), the
-   Material rule with its `documentation/` path, and the fix.
+3. Read the existing theme and shared components first. Judge the screen against the product's design system as well as against Material.
+4. Inspect each category below. For each finding, cite the file and line (or screen region), the Material rule with its `documentation/` path, and the fix.
 5. Separate official rule violations from heuristic findings. Label heuristic findings as such.
 6. Write the report.
 
 ## Categories
 
-| Category | What to check |
-|---|---|
-| Color | Roles from the theme (`MaterialTheme.colorScheme`, theme attributes, `--md-sys-color-*`) instead of literal colors; correct pairs (`on X` on `X`); `outline` versus `outline variant`; dark theme; dynamic color fallback; contrast levels. |
-| Typography | Type roles from the theme; correct role per element (`typography.md`); emphasized styles used for emphasis only; font scaling preserved. |
-| Shape | Shape tokens instead of magic radii; component defaults respected; nested radii follow `inner = outer - padding`; abstract shapes kept off text containers. |
-| Elevation | Tonal surface roles for hierarchy; shadows only where overlap needs depth; no surface color derived from elevation. |
-| Components | The right component for each job (`design-quality.md`, `components/*.md`); correct variants and emphasis; no deprecated choices (navigation drawer, baseline navigation bar) in new work. |
-| Layout | Window size classes; canonical layouts where the content fits; margins and spacers from `layout.md`; constrained width on large windows; nothing across a hinge. |
-| Navigation | One navigation component per window class; consistent destinations; predictive back where applicable. |
-| Motion | Spatial versus effects springs; motion scheme instead of hand-written durations; transitions on the legacy easing tokens; reduced motion respected. |
-| Accessibility | Target sizes; semantics and labels; focus order and visibility; contrast in all themes; non-color cues; large text. See `accessibility.md`. |
-| Theming | One theme provider; light, dark, and dynamic schemes complete; no scattered overrides. |
+| Category      | What to check                                                                                                                                                                                                                               |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Color         | Roles from the theme (`MaterialTheme.colorScheme`, theme attributes, `--md-sys-color-*`) instead of literal colors; correct pairs (`on X` on `X`); `outline` versus `outline variant`; dark theme; dynamic color fallback; contrast levels. |
+| Typography    | Type roles from the theme; correct role per element (`typography.md`); emphasized styles used for emphasis only; font scaling preserved.                                                                                                    |
+| Shape         | Shape tokens instead of magic radii; component defaults respected; nested radii follow `inner = outer - padding`; abstract shapes kept off text containers.                                                                                 |
+| Elevation     | Tonal surface roles for hierarchy; shadows only where overlap needs depth; no surface color derived from elevation.                                                                                                                         |
+| Components    | The right component for each job (`design-quality.md`, `components/*.md`); correct variants and emphasis; no deprecated choices (navigation drawer, baseline navigation bar) in new work.                                                   |
+| Layout        | Window size classes; canonical layouts where the content fits; margins and spacers from `layout.md`; constrained width on large windows; nothing across a hinge.                                                                            |
+| Navigation    | One navigation component per window class; consistent destinations; predictive back where applicable.                                                                                                                                       |
+| Motion        | Spatial versus effects springs; motion scheme instead of hand-written durations; transitions on the legacy easing tokens; reduced motion respected.                                                                                         |
+| Accessibility | Target sizes; semantics and labels; focus order and visibility; contrast in all themes; non-color cues; large text. See `accessibility.md`.                                                                                                 |
+| Theming       | One theme provider; light, dark, and dynamic schemes complete; no scattered overrides.                                                                                                                                                      |
 
 Score each 0 to 10:
 
@@ -99,31 +96,24 @@ A match is a question, not a violation. Theme files legitimately contain literal
 For settings, admin, finance, or data-entry screens, check in this order:
 
 1. Can the user scan it? Lists and aligned rows beat card grids for homogeneous data.
-2. Count explicit containers and strokes. Remove any whose job is already done by spacing, alignment,
-   type, or one divider (`design-quality.md`).
+2. Count explicit containers and strokes. Remove any whose job is already done by spacing, alignment, type, or one divider (`design-quality.md`).
 3. Shadows, gradients, glass, and colored icon tiles: remove unless they carry meaning.
 4. Is there one clear primary action per region?
 5. Are type roles doing the hierarchy work, instead of color or containers?
 6. Motion: standard or fast springs on repeated actions; no decorative animation.
-7. Do not flatten it into a single gray surface. Keep surface tones, selected states, and the primary
-   action's emphasis.
+7. Do not flatten it into a single gray surface. Keep surface tones, selected states, and the primary action's emphasis.
 
 ## Verification before reporting
 
 For any visible UI change, compilation is not visual proof.
 
 - Run the smallest relevant compile, lint, or test task.
-- Render the exact target: a device or emulator, Compose previews, or a browser at the reported
-  viewport. For phone and tablet layouts, include a compact phone and every other affected window
-  class.
-- Check long localized text, large font scale, dark theme, dynamic or custom color, and the loading,
-  empty, and error states the feature can reach.
-- Run the platform checks in `android.md` (Android verification) or `web.md` (web verification).
-  Build and test commands belong to the `android-build-validation` skill.
+- Render the exact target: a device or emulator, Compose previews, or a browser at the reported viewport. For phone and tablet layouts, include a compact phone and every other affected window class.
+- Check long localized text, large font scale, dark theme, dynamic or custom color, and the loading, empty, and error states the feature can reach.
+- Run the platform checks in `android.md` (Android verification) or `web.md` (web verification). Build and test commands belong to the `android-build-validation` skill.
 - Confirm 48dp touch targets on Android and appropriate hit targets on the web.
 - Confirm contrast and that meaning does not depend on color alone.
-- Confirm there are no clipped labels, overlapping controls, accidental nested scrolling, or layout
-  jumps.
+- Confirm there are no clipped labels, overlapping controls, accidental nested scrolling, or layout jumps.
 
 ## Handoff report
 
@@ -136,5 +126,4 @@ State:
 - The checks that actually ran and the window sizes, devices, or browsers actually inspected.
 - Remaining risks: devices not tested, dependency or migration work deferred.
 
-Do not claim Material 3 Expressive, adaptive, accessible, or visually verified behavior from naming,
-dependency presence, or a successful build alone.
+Do not claim Material 3 Expressive, adaptive, accessible, or visually verified behavior from naming, dependency presence, or a successful build alone.

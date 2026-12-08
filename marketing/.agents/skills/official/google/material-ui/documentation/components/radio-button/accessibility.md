@@ -64,12 +64,12 @@ _Arrows move to next element in a list_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Moves focus into the group to the selected radio button, or the first if none are selected |
-| **Shift** + **Tab** | Moves focus into the group to the selected radio button, or the last if none are selected |
-| **Arrows** | Moves focus and selects the previous or next radio button. Wraps focus and selection between the first and last radio buttons. |
-| **Space** | Selects a focused radio button. If already selected, does nothing. |
+| Keys                | Actions                                                                                                                        |
+|---------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| **Tab**             | Moves focus into the group to the selected radio button, or the first if none are selected                                     |
+| **Shift** + **Tab** | Moves focus into the group to the selected radio button, or the last if none are selected                                      |
+| **Arrows**          | Moves focus and selects the previous or next radio button. Wraps focus and selection between the first and last radio buttons. |
+| **Space**           | Selects a focused radio button. If already selected, does nothing.                                                             |
 
 ## Labeling elements
 

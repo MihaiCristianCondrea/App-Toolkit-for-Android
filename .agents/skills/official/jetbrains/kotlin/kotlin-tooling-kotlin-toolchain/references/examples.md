@@ -2,8 +2,7 @@
 
 ## project.yaml — project-level config
 
-`project.yaml` lives at the repo root and declares the modules that make up the project, plus any local
-build plugins. Paths are relative to the project root.
+`project.yaml` lives at the repo root and declares the modules that make up the project, plus any local build plugins. Paths are relative to the project root.
 
 ```yaml
 # project.yaml
@@ -20,8 +19,5 @@ plugins:
 Notes:
 
 - Each `modules:` entry is the path to a directory containing a `module.yaml`.
-- The top-level `plugins:` block is what makes a local plugin's id resolvable from a consumer module. See the
-  [`kotlin-tooling-kotlin-toolchain-plugin-authoring` skill](../../kotlin-tooling-kotlin-toolchain-plugin-authoring/SKILL.md) for more details.
-- Project-wide settings do not live here — there is no project-level `settings:` block. Share configuration
-  (Kotlin language version, common test dependencies, repositories) via module templates instead (see the
-  [Templates](../SKILL.md#templates) section of the skill).
+- The top-level `plugins:` block is what makes a local plugin's id resolvable from a consumer module. See the [`kotlin-tooling-kotlin-toolchain-plugin-authoring` skill](../../kotlin-tooling-kotlin-toolchain-plugin-authoring/SKILL.md) for more details.
+- Project-wide settings do not live here — there is no project-level `settings:` block. Share configuration (Kotlin language version, common test dependencies, repositories) via module templates instead (see the [Templates](../SKILL.md#templates) section of the skill).

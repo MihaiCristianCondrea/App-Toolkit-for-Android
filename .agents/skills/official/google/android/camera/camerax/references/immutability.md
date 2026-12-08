@@ -1,18 +1,15 @@
-Many Android APIs are designed with immutability in mind to prevent race
-conditions in async environments. However, this often trips up developers used
-to mutable builder patterns.
+Many Android APIs are designed with immutability in mind to prevent race conditions in async environments. However, this often trips up developers used to mutable builder patterns.
 
 ## Common immutable classes
 
-The following classes use fluent APIs that **return a new instance**. You must
-reassign the variable.
+The following classes use fluent APIs that **return a new instance**. You must reassign the variable.
 
-| Class | Methods that return a new instance | Result if not reassigned |
-|---|---|---|
-| `PendingRecording` | `withAudioEnabled`, `asPersistentRecording` | Audio isn't recorded. |
-| `ImageCapture.Builder` | `setTargetRotation`, `setTargetResolution` | The output has the wrong orientation. |
-| `Recorder.Builder` | `setQualitySelector`, `setExecutor` | The recording uses the default quality. |
-| `Viewport.Builder` | `setScaleType`, `setLayoutDirection` | The viewfinder is stretched. |
+| Class                  | Methods that return a new instance          | Result if not reassigned                |
+|------------------------|---------------------------------------------|-----------------------------------------|
+| `PendingRecording`     | `withAudioEnabled`, `asPersistentRecording` | Audio isn't recorded.                   |
+| `ImageCapture.Builder` | `setTargetRotation`, `setTargetResolution`  | The output has the wrong orientation.   |
+| `Recorder.Builder`     | `setQualitySelector`, `setExecutor`         | The recording uses the default quality. |
+| `Viewport.Builder`     | `setScaleType`, `setLayoutDirection`        | The viewfinder is stretched.            |
 
 ## Use standard patterns
 

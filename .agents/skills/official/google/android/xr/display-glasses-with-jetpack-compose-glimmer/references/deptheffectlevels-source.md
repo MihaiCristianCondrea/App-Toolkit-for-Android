@@ -1,5 +1,4 @@
-When simulating depth on AI glasses using shadows, refer to the following source
-code in `DepthEffectLevels.kt`:
+When simulating depth on AI glasses using shadows, refer to the following source code in `DepthEffectLevels.kt`:
 
 
 ```kotlin

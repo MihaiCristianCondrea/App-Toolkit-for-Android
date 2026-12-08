@@ -40,10 +40,10 @@ Do not let two concurrent leaves own the same path. If shared work cannot be sep
 
 ## Completion hierarchy
 
-| Layer | Proof |
-|---|---|
-| Leaf | Current runnable evidence plus reviewed manual evidence |
-| Branch | Reverified children plus cross-child integration checks |
-| Root | Current request reread, every contract row reconciled, every branch integrated, regressions checked, final claims remeasured |
+| Layer  | Proof                                                                                                                        |
+|--------|------------------------------------------------------------------------------------------------------------------------------|
+| Leaf   | Current runnable evidence plus reviewed manual evidence                                                                      |
+| Branch | Reverified children plus cross-child integration checks                                                                      |
+| Root   | Current request reread, every contract row reconciled, every branch integrated, regressions checked, final claims remeasured |
 
 Local completion does not imply integration. Verify from leaves upward and report only after the root ledger and current contract inventory are satisfied. A missing owner or observation, stale reference, abandonment, deferment, or owner decision is a visible handoff, not completion.

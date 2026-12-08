@@ -34,29 +34,29 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Sheets - Bottom | md.comp.sheet.bottom | COMPONENT | 13 | For bottom sheets. |
+| Token set       | Name                 | Type      | Tokens | Description        |
+|-----------------|----------------------|-----------|--------|--------------------|
+| Sheets - Bottom | md.comp.sheet.bottom | COMPONENT | 13     | For bottom sheets. |
 
 #### Sheets - Bottom (md.comp.sheet.bottom)
 
 For bottom sheets.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.sheet.bottom.docked.container.color | COLOR | Enabled / Container | `md.sys.color.surface-container-low` |  |  |
-| md.comp.sheet.bottom.docked.container.surface-tint-layer.color | COLOR | Enabled / Container | `md.sys.color.surface-tint` |  | Deprecated as part of the update from opacity based surfaces to tonal surfaces. Surfaces no longer use surface-tint layers for tinting, please use the desired surface role directly as the container color. |
-| md.comp.sheet.bottom.docked.modal.container.elevation | ELEVATION | Enabled / Container | `md.sys.elevation.level1` |  |  |
-| md.comp.sheet.bottom.docked.standard.container.elevation | ELEVATION | Enabled / Container | `md.sys.elevation.level1` |  |  |
-| md.comp.sheet.bottom.docked.container.shape | SHAPE | Enabled / Container | `md.sys.shape.corner.extra-large.top` |  |  |
-| md.comp.sheet.bottom.docked.minimized.container.shape | SHAPE | Enabled / Container | `md.sys.shape.corner.none` |  |  |
-| md.comp.sheet.bottom.docked.drag-handle.color | COLOR | Enabled / Drag handle | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.sheet.bottom.docked.drag-handle.opacity | OPACITY | Enabled / Drag handle | 0.4 |  | Deprecated per b/278783477 |
-| md.comp.sheet.bottom.docked.drag-handle.width | LENGTH | Enabled / Drag handle | 32dp |  |  |
-| md.comp.sheet.bottom.docked.drag-handle.height | LENGTH | Enabled / Drag handle | 4dp |  |  |
-| md.comp.sheet.bottom.focus.indicator.color | COLOR | Enabled / Focus indicator | `md.sys.color.secondary` |  |  |
-| md.comp.sheet.bottom.focus.indicator.thickness | LENGTH | Enabled / Focus indicator | `md.sys.state.focus-indicator.thickness` |  |  |
-| md.comp.sheet.bottom.focus.indicator.outline.offset | LENGTH | Enabled / Focus indicator | `md.sys.state.focus-indicator.outer-offset` |  |  |
+| Token                                                          | Type      | Group                     | Value                                       | Context values | Description                                                                                                                                                                                                  |
+|----------------------------------------------------------------|-----------|---------------------------|---------------------------------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| md.comp.sheet.bottom.docked.container.color                    | COLOR     | Enabled / Container       | `md.sys.color.surface-container-low`        |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.container.surface-tint-layer.color | COLOR     | Enabled / Container       | `md.sys.color.surface-tint`                 |                | Deprecated as part of the update from opacity based surfaces to tonal surfaces. Surfaces no longer use surface-tint layers for tinting, please use the desired surface role directly as the container color. |
+| md.comp.sheet.bottom.docked.modal.container.elevation          | ELEVATION | Enabled / Container       | `md.sys.elevation.level1`                   |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.standard.container.elevation       | ELEVATION | Enabled / Container       | `md.sys.elevation.level1`                   |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.container.shape                    | SHAPE     | Enabled / Container       | `md.sys.shape.corner.extra-large.top`       |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.minimized.container.shape          | SHAPE     | Enabled / Container       | `md.sys.shape.corner.none`                  |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.drag-handle.color                  | COLOR     | Enabled / Drag handle     | `md.sys.color.on-surface-variant`           |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.drag-handle.opacity                | OPACITY   | Enabled / Drag handle     | 0.4                                         |                | Deprecated per b/278783477                                                                                                                                                                                   |
+| md.comp.sheet.bottom.docked.drag-handle.width                  | LENGTH    | Enabled / Drag handle     | 32dp                                        |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.docked.drag-handle.height                 | LENGTH    | Enabled / Drag handle     | 4dp                                         |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.focus.indicator.color                     | COLOR     | Enabled / Focus indicator | `md.sys.color.secondary`                    |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.focus.indicator.thickness                 | LENGTH    | Enabled / Focus indicator | `md.sys.state.focus-indicator.thickness`    |                |                                                                                                                                                                                                              |
+| md.comp.sheet.bottom.focus.indicator.outline.offset            | LENGTH    | Enabled / Focus indicator | `md.sys.state.focus-indicator.outer-offset` |                |                                                                                                                                                                                                              |
 
 ## Color
 
@@ -74,12 +74,12 @@ _Bottom sheet padding and size measurements_
 
 Bottom sheets span the full window width up to 640dp. When the window width exceeds 640dp, bottom sheets adjust to have a top margin of 56dp and side margins of 56dp. 
 
-| Attribute | Value |
-| --- | --- |
-| Drag handle alignment (horizontal) | Center |
-| Drag handle padding top/bottom | 22dp |
-| Top margin | 72dp |
-| Top margin (window width > 640dp) | 56dp |
-| Start/end margin (window width > 640dp) | 56dp |
-| Width | Full width, up to max-width 640dp |
-| Height | Variable |
+| Attribute                               | Value                             |
+|-----------------------------------------|-----------------------------------|
+| Drag handle alignment (horizontal)      | Center                            |
+| Drag handle padding top/bottom          | 22dp                              |
+| Top margin                              | 72dp                              |
+| Top margin (window width > 640dp)       | 56dp                              |
+| Start/end margin (window width > 640dp) | 56dp                              |
+| Width                                   | Full width, up to max-width 640dp |
+| Height                                  | Variable                          |

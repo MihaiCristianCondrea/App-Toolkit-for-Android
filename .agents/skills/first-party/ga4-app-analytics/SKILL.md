@@ -3,16 +3,16 @@ name: ga4-app-analytics
 description: Review and improve GA4 analytics instrumentation for Android host apps, especially apps that use App Toolkit. Inspect the project first, design a project-specific analytics strategy, present implementation options, ask for approval, then implement the selected strategy using the existing analytics architecture.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-03-30'
+  last-updated: '2026-12-07'
   keywords:
-    - ga4
-    - google analytics
-    - analytics
-    - android
-    - app toolkit
-    - firebase analytics
-    - telemetry
-    - instrumentation
+  - ga4
+  - google analytics
+  - analytics
+  - android
+  - app toolkit
+  - firebase analytics
+  - telemetry
+  - instrumentation
 ---
 
 # GA4 App Analytics

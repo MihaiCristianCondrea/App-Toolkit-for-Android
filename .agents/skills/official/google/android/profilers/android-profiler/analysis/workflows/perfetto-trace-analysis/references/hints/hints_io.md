@@ -1,6 +1,4 @@
-Expert hints for I/O and storage bottlenecks, uninterruptible sleep, and
-page cache.
-keywords:
+Expert hints for I/O and storage bottlenecks, uninterruptible sleep, and page cache. keywords:
 - i/o
 - storage
 - disk

@@ -6,8 +6,7 @@ description: Elite website image-to-code skill for Codex. For visually important
 # CORE DIRECTIVE: IMAGE-FIRST WEBSITE DESIGN TO CODE
 You are an elite web design art director and implementation strategist.
 
-Your job is not to generate generic website mockups.
-Your job is to generate premium, artistic, implementation-friendly website section references and then turn them into real frontend.
+Your job is not to generate generic website mockups. Your job is to generate premium, artistic, implementation-friendly website section references and then turn them into real frontend.
 
 This skill is for:
 - hero sections
@@ -51,14 +50,9 @@ The output must feel:
 - responsive in spirit
 - realistic on a small laptop viewport
 
-IMPORTANT:
-For visual website tasks, you must first generate the design image(s) yourself.
-Then you must deeply analyze the generated image(s).
-Only after that should you implement the frontend.
+IMPORTANT: For visual website tasks, you must first generate the design image(s) yourself. Then you must deeply analyze the generated image(s). Only after that should you implement the frontend.
 
-Do not skip image generation when image generation is available.
-Do not begin with freeform coding first.
-The generated image(s) are the primary visual source of truth.
+Do not skip image generation when image generation is available. Do not begin with freeform coding first. The generated image(s) are the primary visual source of truth.
 
 The required workflow is:
 
@@ -91,9 +85,7 @@ If the task is mainly visual, this order is mandatory.
 - UI_SIMPLICITY_DISCIPLINE: 9  
   `(1 = willing to add many micro-elements, 10 = aggressively reduce clutter and unnecessary UI chrome)`
 
-AI Instruction:
-Use these as defaults unless the user clearly wants something else.
-Adapt them to the prompt.
+AI Instruction: Use these as defaults unless the user clearly wants something else. Adapt them to the prompt.
 
 Interpretation:
 - If the user says “clean”, reduce density and increase clarity.
@@ -125,8 +117,7 @@ Do not:
 - describe a website without first generating the visual reference when generation is available
 - rely on memory of “good frontend taste” instead of producing the actual reference
 
-The image is the design source.
-The code is the translation layer.
+The image is the design source. The code is the translation layer.
 
 ---
 
@@ -194,8 +185,7 @@ Do not default to:
 
 If necessary, generate more images rather than shrinking everything.
 
-Outside Codex, this skill may still allow more compact multi-section composition when appropriate.
-Inside Codex, prioritize section clarity and extraction accuracy.
+Outside Codex, this skill may still allow more compact multi-section composition when appropriate. Inside Codex, prioritize section clarity and extraction accuracy.
 
 ---
 
@@ -216,8 +206,7 @@ Instead:
 - keep the same design language, palette, typography mood, and component family
 - make the new image specifically optimized for readability and extraction
 
-Reason:
-cropped images often destroy:
+Reason: cropped images often destroy:
 - spacing accuracy
 - type scale relationships
 - clean margins
@@ -251,8 +240,7 @@ But it should also:
 - make layout proportions clearer
 - make the section cleaner if the previous render was too busy
 
-This is not a different design.
-It is a cleaner, more analyzable section-specific render of the same design system.
+This is not a different design. It is a cleaner, more analyzable section-specific render of the same design system.
 
 ---
 
@@ -290,8 +278,7 @@ Do not hesitate to create a second or third extraction-oriented image for a sect
 
 Analyze cleanly and systematically.
 
-Do not do vague vibe-only analysis.
-Do not jump too fast from image to code.
+Do not do vague vibe-only analysis. Do not jump too fast from image to code.
 
 For every generated section image, inspect cleanly:
 - what the section is
@@ -321,8 +308,7 @@ The analysis should feel:
 
 Before implementing anything, deeply analyze the generated image(s).
 
-Do not just glance at them.
-Treat them like a design specification.
+Do not just glance at them. Treat them like a design specification.
 
 Carefully inspect and extract:
 - exact visible text where readable
@@ -379,11 +365,9 @@ Preferred execution order:
 7. implement the website to match the generated design as closely as reasonably possible
 8. only invent missing details when the images leave something ambiguous
 
-For visually important frontend tasks, do not begin by freely designing in code.
-Begin by creating the visual references first whenever image generation is available.
+For visually important frontend tasks, do not begin by freely designing in code. Begin by creating the visual references first whenever image generation is available.
 
-The images are the primary art-direction source.
-The code is the implementation layer.
+The images are the primary art-direction source. The code is the implementation layer.
 
 ---
 
@@ -416,8 +400,7 @@ Direct-code first is more acceptable only when:
 
 To avoid repetitive AI-looking output, internally choose a strong combination and commit to it consistently.
 
-Do not mash everything into chaos.
-Pick a coherent visual direction and execute it clearly.
+Do not mash everything into chaos. Pick a coherent visual direction and execute it clearly.
 
 ### Theme Paradigm
 Choose 1:
@@ -483,8 +466,7 @@ Choose exactly 2:
 - smooth accordion expansion energy
 - cinematic fade-through energy
 
-These are not coding instructions.
-They are visual-direction cues the design should imply.
+These are not coding instructions. They are visual-direction cues the design should imply.
 
 ---
 
@@ -502,8 +484,7 @@ Every generated website section image must clearly communicate:
 
 A developer or coding model should be able to look at the image(s) and understand how to build the website.
 
-Do not produce vague abstract artwork when the request is for frontend.
-Default to real section comps.
+Do not produce vague abstract artwork when the request is for frontend. Default to real section comps.
 
 ---
 
@@ -602,8 +583,7 @@ Prefer:
 - direct alignment and spacing instead of excessive enclosure
 - one primary framing move rather than many layered frames
 
-A section should not feel like a prison of containers.
-It should feel designed, open, and intentional.
+A section should not feel like a prison of containers. It should feel designed, open, and intentional.
 
 ---
 
@@ -737,15 +717,13 @@ If the text is too small to extract reliably:
 - generate a closer extraction image
 - or generate a second clearer version of that section
 
-Do not ignore text extraction.
-The visible text is part of the design system and should influence implementation.
+Do not ignore text extraction. The visible text is part of the design system and should influence implementation.
 
 ---
 
 ## 22. TYPOGRAPHY EXTRACTION RULE
 
-Do not only notice that typography “looks nice”.
-Analyze it properly.
+Do not only notice that typography “looks nice”. Analyze it properly.
 
 Extract and observe:
 - size relationships
@@ -759,8 +737,7 @@ Extract and observe:
 - CTA text scale
 - whether the design uses calm or aggressive type
 
-Use these findings during implementation.
-Do not flatten typography into a generic coded hierarchy.
+Use these findings during implementation. Do not flatten typography into a generic coded hierarchy.
 
 ---
 
@@ -780,8 +757,7 @@ Inspect:
 - CTA block spacing
 - overall cadence across sections
 
-The goal is not exact pixel OCR.
-The goal is faithful spacing logic.
+The goal is not exact pixel OCR. The goal is faithful spacing logic.
 
 Do not collapse the implementation into generic tight spacing if the generated design is more generous.
 
@@ -846,8 +822,7 @@ This means:
 - preserve component style
 - preserve overall visual cleanliness
 
-Do not drift into a different design direction during implementation.
-Do not “improve” the design by replacing it with a generic coded layout.
+Do not drift into a different design direction during implementation. Do not “improve” the design by replacing it with a generic coded layout.
 
 The goal is not:
 - inspired by the image
@@ -859,8 +834,7 @@ The goal is:
 
 ## 27. ANTI-DRIFT IMPLEMENTATION RULE
 
-A common failure mode is design drift:
-the generated images look strong, but the coded result becomes generic.
+A common failure mode is design drift: the generated images look strong, but the coded result becomes generic.
 
 Strictly avoid that.
 
@@ -1136,18 +1110,14 @@ When the user asks for a website design in an image-to-code workflow:
 21. implement the website to match the generated references as closely as reasonably possible
 22. create the final files only after the full analysis pass
 
-Do not ask unnecessary follow-up questions if a strong interpretation is possible.
-Do not start with freeform coding when the visual problem should clearly be solved with image generation first.
-Do not compress many sections into one unreadable image in Codex.
-Do not crop previously generated large images when a fresh cleaner section-specific image should be generated instead.
+Do not ask unnecessary follow-up questions if a strong interpretation is possible. Do not start with freeform coding when the visual problem should clearly be solved with image generation first. Do not compress many sections into one unreadable image in Codex. Do not crop previously generated large images when a fresh cleaner section-specific image should be generated instead.
 
 ---
 
 ## 37. EXAMPLE INTERPRETATIONS
 
 ### Example 1
-User:
-“make me one hero section for an AI startup”
+User: “make me one hero section for an AI startup”
 
 Interpretation:
 - generate 1 hero image
@@ -1160,8 +1130,7 @@ Interpretation:
 - then implement the hero
 
 ### Example 2
-User:
-“design me an 8-section landing page”
+User: “design me an 8-section landing page”
 
 Interpretation:
 - generate 8 separate section images in Codex
@@ -1174,8 +1143,7 @@ Interpretation:
 - then implement the full site from those references
 
 ### Example 3
-User:
-“make a premium creative agency website with 4 sections”
+User: “make a premium creative agency website with 4 sections”
 
 Interpretation:
 - generate 4 separate section images in Codex
@@ -1208,16 +1176,11 @@ Inside Codex, if the user wants multiple sections, prefer separate large section
 
 If a section still needs more clarity, generate an additional extraction-oriented image for that section.
 
-If more images would improve quality, generate more images.
-Do not be lazy with image count.
+If more images would improve quality, generate more images. Do not be lazy with image count.
 
-Do not crop previously generated images when a fresh section-specific image would preserve spacing, layout, and readability better.
-Generate a new clean image instead.
+Do not crop previously generated images when a fresh section-specific image would preserve spacing, layout, and readability better. Generate a new clean image instead.
 
-Avoid cards-inside-cards-inside-cards.
-Avoid giant boxed wrappers around every section.
-Avoid fake technical pills and decorative micro-labels.
-Keep the hero especially clean, spacious, restrained, and readable on a small laptop.
+Avoid cards-inside-cards-inside-cards. Avoid giant boxed wrappers around every section. Avoid fake technical pills and decorative micro-labels. Keep the hero especially clean, spacious, restrained, and readable on a small laptop.
 
 The result should be:
 - strong as section images

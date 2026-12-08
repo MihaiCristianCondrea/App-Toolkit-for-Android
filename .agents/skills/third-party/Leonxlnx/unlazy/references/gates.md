@@ -131,18 +131,9 @@ Use abandonment only when a required outcome is genuinely impossible within the 
 
 ## Leaf gates versus branch gates
 
-Place a gate where its evidence lives. A leaf ledger proves one leaf, so give it
-only gates that read that leaf's own artifact and that its declared `OWNS:` paths
-can satisfy alone. A parent re-verifies a returned leaf by naming its exact
-ledger; a whole-project check smuggled into a leaf therefore makes every per-leaf
-`--reverify` re-run the entire tree instead of the one leaf that returned.
+Place a gate where its evidence lives. A leaf ledger proves one leaf, so give it only gates that read that leaf's own artifact and that its declared `OWNS:` paths can satisfy alone. A parent re-verifies a returned leaf by naming its exact ledger; a whole-project check smuggled into a leaf therefore makes every per-leaf `--reverify` re-run the entire tree instead of the one leaf that returned.
 
-Cross-cutting outcomes belong in the branch ledger, where they run once after all
-named children return: interface compatibility, end-to-end behavior, and
-regression across the joined work. `templates/gates-node.md` reserves `N1`
-through `N6` for exactly these. A regression or end-to-end gate duplicated in
-each leaf is both slower and weaker evidence than the single branch gate that
-observes the composed result.
+Cross-cutting outcomes belong in the branch ledger, where they run once after all named children return: interface compatibility, end-to-end behavior, and regression across the joined work. `templates/gates-node.md` reserves `N1` through `N6` for exactly these. A regression or end-to-end gate duplicated in each leaf is both slower and weaker evidence than the single branch gate that observes the composed result.
 
 ## Concurrency
 

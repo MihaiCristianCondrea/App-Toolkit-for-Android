@@ -8,7 +8,7 @@ description: >
   rendered or exported, in every marketing workflow.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-10-16'
+  last-updated: '2026-11-22'
   keywords:
   - metadata
   - seo
@@ -28,11 +28,11 @@ Every file a campaign publishes carries its title, description, keywords, creato
 
 Three layers, later ones winning:
 
-| Layer | File | Holds |
-| --- | --- | --- |
-| Project | `marketing/README.md`, section "Project metadata" | App name, package, store and site URLs, repository, category, language, project keywords, credits |
-| Campaign | `marketing/creative/social-campaigns/<campaign-slug>/<campaign-slug>-metadata.json` | Campaign title and date, the copy (title, description, alt text, keywords, hashtags) |
-| File | the manifest's `files` map | Overrides for one file, keyed by its path relative to the manifest |
+| Layer    | File                                                                                | Holds                                                                                             |
+|----------|-------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| Project  | `marketing/README.md`, section "Project metadata"                                   | App name, package, store and site URLs, repository, category, language, project keywords, credits |
+| Campaign | `marketing/creative/social-campaigns/<campaign-slug>/<campaign-slug>-metadata.json` | Campaign title and date, the copy (title, description, alt text, keywords, hashtags)              |
+| File     | the manifest's `files` map                                                          | Overrides for one file, keyed by its path relative to the manifest                                |
 
 ### First run in a project: write the project block
 
@@ -128,23 +128,23 @@ The script is idempotent: run it again after every re-render.
 
 ## What gets written
 
-| Format | Written as | Main fields |
-| --- | --- | --- |
-| PNG | iTXt chunks and an XMP packet (pure Python) | Title, Author, Description, Copyright, Keywords, Comment, Source, URL; XMP dc, xmpRights, photoshop, IPTC alt text |
-| JPEG, TIFF | EXIF, IPTC and XMP (exiftool) | Artist, Copyright, ImageDescription, and the Windows XP fields (Title, Subject, Tags, Comments, Authors); IPTC ObjectName, By-line, Caption, Keywords; XMP as above |
-| WebP, AVIF, HEIC | EXIF and XMP (exiftool) | as above, without IPTC |
-| GIF | XMP (exiftool) | XMP as above |
-| PDF | Info dictionary and XMP (exiftool, incremental update) | Title, Author, Subject, Keywords, Creator |
-| SVG | `<title>`, `<desc>`, RDF `<metadata>`, `role="img"` | title, alt text, Dublin Core and rights |
-| HTML | `<title>`, meta description and keywords, Open Graph, Twitter card, canonical link, JSON-LD | everything a search engine and a link preview read |
-| WAV | RIFF LIST INFO and an ID3 chunk | INAM, IART, ICMT, ICOP, ICRD, IGNR, IKEY; ID3 as below |
-| MP3, AIFF | ID3v2.4 | TIT2, TPE1, TALB, TCOM, TCOP, TDRC, TCON, TPUB, COMM, keywords, WOAF, WOAR |
-| FLAC, OGG, Opus | Vorbis comments | TITLE, ARTIST, ALBUM, COPYRIGHT, DATE, GENRE, DESCRIPTION, KEYWORDS, LICENSE |
-| M4A, AAC | MP4 atoms | title, artist, album, composer, copyright, date, genre, comment, description, keywords |
-| MP4, MOV, M4V | container tags with `ffmpeg -c copy`, then exiftool for the iTunes item list, Microsoft's Xtra atom and XMP | everything Windows Explorer shows under Details: Title, Subtitle, Tags, Comments, Contributing artists, Year, Genre, Directors, Producers, Writers, Publisher, Content provider, Encoded by, Author URL, Promotion URL, Copyright; plus album, description, keywords and XMP rights |
-| WebM, MKV | Matroska tags, `ffmpeg -c copy` | as above |
-| SRT, VTT, ZIP, anything else | an XMP sidecar `<file>.xmp` | the full XMP packet |
-| all files | `--jsonld` writes one schema.org graph | ImageObject, VideoObject, AudioObject or WebPage, with the creator, copyright and the app as `about` |
+| Format                       | Written as                                                                                                  | Main fields                                                                                                                                                                                                                                                                         |
+|------------------------------|-------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| PNG                          | iTXt chunks and an XMP packet (pure Python)                                                                 | Title, Author, Description, Copyright, Keywords, Comment, Source, URL; XMP dc, xmpRights, photoshop, IPTC alt text                                                                                                                                                                  |
+| JPEG, TIFF                   | EXIF, IPTC and XMP (exiftool)                                                                               | Artist, Copyright, ImageDescription, and the Windows XP fields (Title, Subject, Tags, Comments, Authors); IPTC ObjectName, By-line, Caption, Keywords; XMP as above                                                                                                                 |
+| WebP, AVIF, HEIC             | EXIF and XMP (exiftool)                                                                                     | as above, without IPTC                                                                                                                                                                                                                                                              |
+| GIF                          | XMP (exiftool)                                                                                              | XMP as above                                                                                                                                                                                                                                                                        |
+| PDF                          | Info dictionary and XMP (exiftool, incremental update)                                                      | Title, Author, Subject, Keywords, Creator                                                                                                                                                                                                                                           |
+| SVG                          | `<title>`, `<desc>`, RDF `<metadata>`, `role="img"`                                                         | title, alt text, Dublin Core and rights                                                                                                                                                                                                                                             |
+| HTML                         | `<title>`, meta description and keywords, Open Graph, Twitter card, canonical link, JSON-LD                 | everything a search engine and a link preview read                                                                                                                                                                                                                                  |
+| WAV                          | RIFF LIST INFO and an ID3 chunk                                                                             | INAM, IART, ICMT, ICOP, ICRD, IGNR, IKEY; ID3 as below                                                                                                                                                                                                                              |
+| MP3, AIFF                    | ID3v2.4                                                                                                     | TIT2, TPE1, TALB, TCOM, TCOP, TDRC, TCON, TPUB, COMM, keywords, WOAF, WOAR                                                                                                                                                                                                          |
+| FLAC, OGG, Opus              | Vorbis comments                                                                                             | TITLE, ARTIST, ALBUM, COPYRIGHT, DATE, GENRE, DESCRIPTION, KEYWORDS, LICENSE                                                                                                                                                                                                        |
+| M4A, AAC                     | MP4 atoms                                                                                                   | title, artist, album, composer, copyright, date, genre, comment, description, keywords                                                                                                                                                                                              |
+| MP4, MOV, M4V                | container tags with `ffmpeg -c copy`, then exiftool for the iTunes item list, Microsoft's Xtra atom and XMP | everything Windows Explorer shows under Details: Title, Subtitle, Tags, Comments, Contributing artists, Year, Genre, Directors, Producers, Writers, Publisher, Content provider, Encoded by, Author URL, Promotion URL, Copyright; plus album, description, keywords and XMP rights |
+| WebM, MKV                    | Matroska tags, `ffmpeg -c copy`                                                                             | as above                                                                                                                                                                                                                                                                            |
+| SRT, VTT, ZIP, anything else | an XMP sidecar `<file>.xmp`                                                                                 | the full XMP packet                                                                                                                                                                                                                                                                 |
+| all files                    | `--jsonld` writes one schema.org graph                                                                      | ImageObject, VideoObject, AudioObject or WebPage, with the creator, copyright and the app as `about`                                                                                                                                                                                |
 
 Paste the JSON-LD entries into the page where a file is published (the site's video or press page), so search engines index it.
 

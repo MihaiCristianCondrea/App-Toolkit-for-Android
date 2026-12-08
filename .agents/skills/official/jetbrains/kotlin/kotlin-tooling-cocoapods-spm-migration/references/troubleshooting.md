@@ -315,12 +315,12 @@ See [common-pods-mapping.md](common-pods-mapping.md) for the full importedClangM
 
 **Solution:** Use the correct internal Clang module names:
 
-| SPM Product | Correct importedClangModules entry |
-|---|---|
-| FirebaseDatabase | `FirebaseDatabaseInternal` |
-| FirebaseFirestore | `FirebaseFirestoreInternal` |
-| FirebaseInAppMessaging-Beta | `FirebaseInAppMessagingInternal` |
-| FirebaseRemoteConfig | `FirebaseRemoteConfigInternal` |
+| SPM Product                 | Correct importedClangModules entry |
+|-----------------------------|------------------------------------|
+| FirebaseDatabase            | `FirebaseDatabaseInternal`         |
+| FirebaseFirestore           | `FirebaseFirestoreInternal`        |
+| FirebaseInAppMessaging-Beta | `FirebaseInAppMessagingInternal`   |
+| FirebaseRemoteConfig        | `FirebaseRemoteConfigInternal`     |
 
 ---
 

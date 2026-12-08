@@ -9,10 +9,10 @@ metadata:
   author: Mihai-Cristian Condrea
   last-updated: '2026-11-22'
   keywords:
-    - changelog
-    - releases
-    - release-notes
-    - versioning
+  - changelog
+  - releases
+  - release-notes
+  - versioning
 ---
 
 # Changelog

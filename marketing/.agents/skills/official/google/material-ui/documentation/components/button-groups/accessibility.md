@@ -50,9 +50,9 @@ _Initial focus; Selected button_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Navigates to the next button |
+| Keys           | Actions                      |
+|----------------|------------------------------|
+| Tab            | Navigates to the next button |
 | Space or Enter | Activates the focused button |
 
 ## Labeling elements

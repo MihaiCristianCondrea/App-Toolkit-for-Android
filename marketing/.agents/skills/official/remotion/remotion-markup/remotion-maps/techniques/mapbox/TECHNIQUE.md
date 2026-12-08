@@ -66,8 +66,7 @@ Mapbox requires a public access token. Replace `YOUR_MAPBOX_ACCESS_TOKEN` in the
 const mapboxAccessToken = 'YOUR_MAPBOX_ACCESS_TOKEN';
 ```
 
-When using the Remotion CLI, environment variables prefixed with `REMOTION_` are passed to the composition.
-See the [environment variables documentation](https://www.remotion.dev/docs/env-variables).
+When using the Remotion CLI, environment variables prefixed with `REMOTION_` are passed to the composition. See the [environment variables documentation](https://www.remotion.dev/docs/env-variables).
 
 ## Basic map example
 

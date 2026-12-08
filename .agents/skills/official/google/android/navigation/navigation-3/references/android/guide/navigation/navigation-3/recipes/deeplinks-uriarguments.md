@@ -37,8 +37,7 @@ The `MainActivity` has several backStack keys to demonstrate different types of 
 2. `UsersKey` - deeplink with path arguments
 3. `SearchKey` - deeplink with query arguments
 
-See `MainActivity.deepLinkMatchers` for the actual url pattern of each.
-[![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/deeplink/handlerequests/uriarguments)
+See `MainActivity.deepLinkMatchers` for the actual url pattern of each. [![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/deeplink/handlerequests/uriarguments)
 
 ```
 package com.example.nav3recipes.deeplink.handlerequests.uriarguments

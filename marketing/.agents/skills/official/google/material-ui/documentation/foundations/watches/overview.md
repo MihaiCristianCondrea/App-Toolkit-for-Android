@@ -19,13 +19,13 @@ Watches have special design considerations and interaction patterns
 
 ## Resources
 
-| Type | Resource |
-| --- | --- |
-| Design | [About M3 Expressive](../../index.md) |
-| [M3 Expressive on Wear OS](https://developer.android.com/design/ui/wear/guides/get-started) |  |
-| [Figma Design Kits for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-kits) |  |
-| Implementation | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
-| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3) |  |
+| Type                                                                                                         | Resource                                                                        |
+|--------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| Design                                                                                                       | [About M3 Expressive](../../index.md)                                           |
+| [M3 Expressive on Wear OS](https://developer.android.com/design/ui/wear/guides/get-started)                  |                                                                                 |
+| [Figma Design Kits for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-kits) |                                                                                 |
+| Implementation                                                                                               | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
+| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3)            |                                                                                 |
 
 ## New in M3 Expressive
 

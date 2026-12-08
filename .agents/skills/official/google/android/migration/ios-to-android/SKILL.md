@@ -45,26 +45,17 @@ metadata:
   - AndroidManifest
 ---
 
-This skill guides you through the structured process of migrating an Apple iOS
-application to modern Android. It provides an end-to-end 10-step engineering
-methodology that performs deep pre-flight project discovery, establishes Gradle
-infrastructure, and conditionally loads specialized reference documents from
-`references/` based on the specific subsystems detected in the source codebase.
+This skill guides you through the structured process of migrating an Apple iOS application to modern Android. It provides an end-to-end 10-step engineering methodology that performs deep pre-flight project discovery, establishes Gradle infrastructure, and conditionally loads specialized reference documents from `references/` based on the specific subsystems detected in the source codebase.
 
 ## Objective
 
-To systematically convert an iOS codebase into a clean, modern, and idiomatic
-Android application powered by **Jetpack Compose** , **Kotlin Coroutines \&
-Flow** , and **Android Architecture Components**, maintaining architectural
-integrity and visual parity without legacy Android view bloat, unverified
-stubbing, or proprietary vendor lock-in.
+To systematically convert an iOS codebase into a clean, modern, and idiomatic Android application powered by **Jetpack Compose** , **Kotlin Coroutines \& Flow** , and **Android Architecture Components**, maintaining architectural integrity and visual parity without legacy Android view bloat, unverified stubbing, or proprietary vendor lock-in.
 
 *** ** * ** ***
 
 ## Operational Scope Modes
 
-Before taking action, determine which operational mode matches the user's
-request and workspace:
+Before taking action, determine which operational mode matches the user's request and workspace:
 
 ### Mode A: Full Application Migration (End-to-End Greenfield)
 
@@ -86,16 +77,11 @@ request and workspace:
 > [!IMPORTANT]
 > **Important:** **This gate is mandatory.** Reading `SKILL.md` alone is **not** sufficient to complete a migration --- this root document is an index and a set of invariants; the reference guides hold the actual API-level implementation patterns. Skipping them is the single most common cause of mock-stub managers, missing runtime permissions, and non-idiomatic layouts that compile cleanly and then fail review.
 
-You **MUST** record the list of reference guides you actually opened in
-`.migration/migration_walkthrough.md` under a `## Reference Guides Consulted`
-heading. If a subsystem is present in the source app and its guide is absent
-from that list, the migration is **incomplete** --- go back and read it before
-concluding.
+You **MUST** record the list of reference guides you actually opened in `.migration/migration_walkthrough.md` under a `## Reference Guides Consulted` heading. If a subsystem is present in the source app and its guide is absent from that list, the migration is **incomplete** --- go back and read it before concluding.
 
 ### Mode B: Scoped Sub-Component \& Feature Migration (Contextual Integration)
 
-- **Trigger** : The user asks to migrate a specific subsystem, feature, screen, or capability (e.g., CoreData to Room, HealthKit to Health Connect, StoreKit to Play Billing, BLE, or a specific screen) into an **existing Android
-  project**.
+- **Trigger** : The user asks to migrate a specific subsystem, feature, screen, or capability (e.g., CoreData to Room, HealthKit to Health Connect, StoreKit to Play Billing, BLE, or a specific screen) into an **existing Android project**.
 - **Bypass Macro Overhead** : Do **NOT** perform a full 10-step audit of the entire iOS repository or generate a full `.migration/feature_specification.md`.
 - **Execute the 4-Phase Micro Workflow** :
   1. **Target Codebase Convention Discovery**: Inspect the target Android project to discover and adopt established architecture, package structure, dependency injection, and state patterns.
@@ -110,10 +96,7 @@ concluding.
 
 ## Target Codebase Convention Discovery Protocol (Mandatory for Mode B)
 
-When performing a sub-component migration into an existing Android codebase, you
-**MUST** inspect 2--3 existing files in `app/src/main/java/` and
-`gradle/libs.versions.toml` before creating or modifying files. Adopt the target
-project's established conventions across these 5 dimensions:
+When performing a sub-component migration into an existing Android codebase, you **MUST** inspect 2--3 existing files in `app/src/main/java/` and `gradle/libs.versions.toml` before creating or modifying files. Adopt the target project's established conventions across these 5 dimensions:
 
 1. **Package Organization** :
    - *Layer-based* (`data/`, `domain/`, `ui/`) vs. *Feature-based* (`feature/home/`, `feature/catalog/`). Place new files into the existing package hierarchy rather than inventing an incompatible tree.
@@ -135,16 +118,13 @@ project's established conventions across these 5 dimensions:
 1. **Deep Source Audit, Domain Discovery \& Migration Brief**
 2. **Subsystem \& Capability Decomposition**
 3. **Formulate and Approve Phased Migration Plan**
-4. **Project Infrastructure, Gradle \& DI Initialization** *(Mandatory Build
-   Gate 1)*
+4. **Project Infrastructure, Gradle \& DI Initialization** *(Mandatory Build Gate 1)*
 5. **Resource Catalog \& Localization Migration**
 6. **Local Persistence \& Storage Migration** *(Mandatory Build Gate 2)*
 7. **Core Architecture, Concurrency, State Hoisting \& Secrets Handling**
-8. **Declarative UI \& Navigation Porting to Jetpack Compose** *(Mandatory Build
-   Gate 3)*
+8. **Declarative UI \& Navigation Porting to Jetpack Compose** *(Mandatory Build Gate 3)*
 9. **Hardware, Platform Services \& Background Subsystems**
-10. **Build Verification, Test Porting, Quality Triage \& Walkthrough
-    Generation** *(Mandatory Build Gate 4)*
+10. **Build Verification, Test Porting, Quality Triage \& Walkthrough Generation** *(Mandatory Build Gate 4)*
 
 *** ** * ** ***
 
@@ -152,8 +132,7 @@ project's established conventions across these 5 dimensions:
 
 ### Step 1: Deep Source Audit, Domain Discovery \& Migration Brief
 
-Before writing any Android code, you **Must** perform an exhaustive audit of the
-iOS source tree.
+Before writing any Android code, you **Must** perform an exhaustive audit of the iOS source tree.
 
 - **Domain Grounding** : Deduce the application's true functional purpose (e.g., finance, healthcare, social, productivity) from actual code, data models, and API integrations. **Do NOT** guess visual motifs or architectures based solely on the app's name.
 - **Deep Functional Extraction**: Pay close attention to all functionality implemented in the source application, including non-obvious logic, background tasks, state synchronization, data flows, and lifecycle edge cases. Do not skim the surface.
@@ -163,37 +142,30 @@ iOS source tree.
 
 ### Step 2: Subsystem \& Capability Decomposition
 
-Map detected iOS capabilities to Android replacement frameworks. Use the
-**Heuristic Routing Table** below to determine which supplemental reference
-guides are required for the project. When conducting a full-app migration (Mode
-A), you **MUST** inspect the corresponding reference guide for every subsystem
-detected in the iOS app before writing implementation code.
+Map detected iOS capabilities to Android replacement frameworks. Use the **Heuristic Routing Table** below to determine which supplemental reference guides are required for the project. When conducting a full-app migration (Mode A), you **MUST** inspect the corresponding reference guide for every subsystem detected in the iOS app before writing implementation code.
 
 #### Heuristic Routing Table (Progressive Disclosure)
 
-| Detected iOS Indicator / Code Pattern | Supplemental Reference Guide | Android Target Architecture |
-|---|---|---|
-| `import SwiftUI` / `List` / `VStack` | [references/ui-layout-swiftui-to-compose.md](references/ui-layout-swiftui-to-compose.md) | Jetpack Compose (LazyColumn, Row, Column, Box) |
-| `import CoreData` / `.xcdatamodeld` | [references/database-coredata-to-room.md](references/database-coredata-to-room.md) | Jetpack Room, SQLite, KSP |
-| `import CoreLocation` / `NSLocation*` | [references/location-fusedprovider.md](references/location-fusedprovider.md) | FusedLocationProviderClient / LocationManager |
-| `import StoreKit` | [references/in-app-billing.md](references/in-app-billing.md) | Google Play Billing Library 8 |
-| `import HealthKit` / `HKHealthStore` | [references/health-connect.md](references/health-connect.md) | Jetpack Health Connect |
-| `import CoreBluetooth` / `CBCentralManager` | [references/bluetooth-ble.md](references/bluetooth-ble.md) | Android BLE GATT \& Scanner |
-| `import AVFoundation` / `AVCaptureSession` | [references/camera-camerax.md](references/camera-camerax.md) | Jetpack CameraX (PreviewView, ImageAnalysis) |
-| `import UserNotifications` / APNs | [references/push-notifications-fcm.md](references/push-notifications-fcm.md) | NotificationManager \& FCM |
-| `BGTaskScheduler` / `BGAppRefreshTask` | [references/background-tasks-workmanager.md](references/background-tasks-workmanager.md) | Android WorkManager (CoroutineWorker) |
-| `UserDefaults` / `@AppStorage` | [references/preferences-datastore.md](references/preferences-datastore.md) | Jetpack Preferences DataStore |
-| `NavigationStack` / `NavigationView` | [references/navigation-compose.md](references/navigation-compose.md) | Navigation Compose with Type-Safe Routing |
-| `withAnimation` / `.animation(` | [references/ui-animations.md](references/ui-animations.md) | Jetpack Compose Animation APIs |
-| `import XCTest` / `XCUITest` | [references/testing-unit-and-compose.md](references/testing-unit-and-compose.md) | JUnit5, MockK, ComposeTestRule |
-| `fastlane/Snapfile` / `snapshot(` | [references/screenshots-screengrab.md](references/screenshots-screengrab.md) | Fastlane Screengrab, UI Automator |
+| Detected iOS Indicator / Code Pattern       | Supplemental Reference Guide                                                             | Android Target Architecture                    |
+|---------------------------------------------|------------------------------------------------------------------------------------------|------------------------------------------------|
+| `import SwiftUI` / `List` / `VStack`        | [references/ui-layout-swiftui-to-compose.md](references/ui-layout-swiftui-to-compose.md) | Jetpack Compose (LazyColumn, Row, Column, Box) |
+| `import CoreData` / `.xcdatamodeld`         | [references/database-coredata-to-room.md](references/database-coredata-to-room.md)       | Jetpack Room, SQLite, KSP                      |
+| `import CoreLocation` / `NSLocation*`       | [references/location-fusedprovider.md](references/location-fusedprovider.md)             | FusedLocationProviderClient / LocationManager  |
+| `import StoreKit`                           | [references/in-app-billing.md](references/in-app-billing.md)                             | Google Play Billing Library 8                  |
+| `import HealthKit` / `HKHealthStore`        | [references/health-connect.md](references/health-connect.md)                             | Jetpack Health Connect                         |
+| `import CoreBluetooth` / `CBCentralManager` | [references/bluetooth-ble.md](references/bluetooth-ble.md)                               | Android BLE GATT \& Scanner                    |
+| `import AVFoundation` / `AVCaptureSession`  | [references/camera-camerax.md](references/camera-camerax.md)                             | Jetpack CameraX (PreviewView, ImageAnalysis)   |
+| `import UserNotifications` / APNs           | [references/push-notifications-fcm.md](references/push-notifications-fcm.md)             | NotificationManager \& FCM                     |
+| `BGTaskScheduler` / `BGAppRefreshTask`      | [references/background-tasks-workmanager.md](references/background-tasks-workmanager.md) | Android WorkManager (CoroutineWorker)          |
+| `UserDefaults` / `@AppStorage`              | [references/preferences-datastore.md](references/preferences-datastore.md)               | Jetpack Preferences DataStore                  |
+| `NavigationStack` / `NavigationView`        | [references/navigation-compose.md](references/navigation-compose.md)                     | Navigation Compose with Type-Safe Routing      |
+| `withAnimation` / `.animation(`             | [references/ui-animations.md](references/ui-animations.md)                               | Jetpack Compose Animation APIs                 |
+| `import XCTest` / `XCUITest`                | [references/testing-unit-and-compose.md](references/testing-unit-and-compose.md)         | JUnit5, MockK, ComposeTestRule                 |
+| `fastlane/Snapfile` / `snapshot(`           | [references/screenshots-screengrab.md](references/screenshots-screengrab.md)             | Fastlane Screengrab, UI Automator              |
 
 #### Universal Platform Capability \& ActivityResultContract Matrix
 
-On Android, different system capabilities require distinct runtime invocation
-mechanisms. When porting iOS system dialogs and authorization flows, you
-**MUST** use the dedicated Android contract rather than generic permission
-requests:
+On Android, different system capabilities require distinct runtime invocation mechanisms. When porting iOS system dialogs and authorization flows, you **MUST** use the dedicated Android contract rather than generic permission requests:
 
 | iOS Framework / Capability | Android Runtime Mechanism | Dedicated Android Contract / API |
 |---|---|---|
@@ -205,13 +177,11 @@ requests:
 | Android 14+ Foreground Services | Manifest Service Declaration | `<service android:foregroundServiceType="health|location|dataSync|connectedDevice" ... />` |
 
 > [!IMPORTANT]
-> **Important:** **Android 14+ (API 34+) Manifest \& Foreground Service Rules** : 1. **Foreground Service Types** : Any `<service>` tag in `AndroidManifest.xml` that runs in the foreground MUST specify `android:foregroundServiceType` matching the exact permissions and functionality used (e.g. `health`, `location`, `dataSync`, `camera`, `connectedDevice`). Omitting this attribute will trigger a runtime `SecurityException` on Android 14+. 2. **`Info.plist` HealthKit Mapping (`NSHealthShareUsageDescription` /
-> `NSHealthUpdateUsageDescription`)** : Always map iOS HealthKit privacy keys in `AndroidManifest.xml` to Android 14+ **Health Connect permissions** (`android.permission.health.READ_STEPS`, `android.permission.health.READ_HEART_RATE`, `android.permission.health.READ_ACTIVE_CALORIES_BURNED`, etc.) alongside `<queries><package android:name="com.google.android.apps.healthdata" /></queries>`.
+> **Important:** **Android 14+ (API 34+) Manifest \& Foreground Service Rules** : 1. **Foreground Service Types** : Any `<service>` tag in `AndroidManifest.xml` that runs in the foreground MUST specify `android:foregroundServiceType` matching the exact permissions and functionality used (e.g. `health`, `location`, `dataSync`, `camera`, `connectedDevice`). Omitting this attribute will trigger a runtime `SecurityException` on Android 14+. 2. **`Info.plist` HealthKit Mapping (`NSHealthShareUsageDescription` / `NSHealthUpdateUsageDescription`)** : Always map iOS HealthKit privacy keys in `AndroidManifest.xml` to Android 14+ **Health Connect permissions** (`android.permission.health.READ_STEPS`, `android.permission.health.READ_HEART_RATE`, `android.permission.health.READ_ACTIVE_CALORIES_BURNED`, etc.) alongside `<queries><package android:name="com.google.android.apps.healthdata" /></queries>`.
 
 ### Step 3: Formulate and Approve Phased Migration Plan
 
-Generate a structured Migration Assessment Report and migration backlog based on
-Steps 1 and 2.
+Generate a structured Migration Assessment Report and migration backlog based on Steps 1 and 2.
 
 - Detail the module breakdown, dependencies in `libs.versions.toml`, and sequential execution milestones.
 - Explicitly identify any proprietary or closed-source iOS APIs that lack 1:1 Android mappings, and document the fallback strategy (see Unsupported Element Protocol in [references/analysis-and-project-audit.md](references/analysis-and-project-audit.md)).
@@ -220,25 +190,19 @@ Steps 1 and 2.
 
 #### Contextual Architectural Scaling (By App Size \& Complexity)
 
-Before generating Android source files, evaluate the scale and complexity of the
-iOS source project and select the appropriate structural tier:
+Before generating Android source files, evaluate the scale and complexity of the iOS source project and select the appropriate structural tier:
 
-1. **Tier 1: Micro-Apps, Single-Feature Utilities, or Scoped Prototypes (\<
-   1,000 LOC / 1--2 Screens)**
+1. **Tier 1: Micro-Apps, Single-Feature Utilities, or Scoped Prototypes (\< 1,000 LOC / 1--2 Screens)**
    - *Consolidation Permitted*: When migrating a small, self-contained utility or single-screen component, consolidating domain models, state holders, and Compose UI into a compact package or single cohesive file is acceptable when it improves readability and avoids over-engineering.
-2. **Tier 2: Multi-Feature Production Applications (\> 1,000 LOC / 5+ Screens /
-   Multiple Subsystems such as CoreData, BLE, HealthKit, Maps)**
+2. **Tier 2: Multi-Feature Production Applications (\> 1,000 LOC / 5+ Screens / Multiple Subsystems such as CoreData, BLE, HealthKit, Maps)**
    - *Full Architectural Decomposition Mandatory* : When migrating a complex, multi-journey application (such as a production app), you **MUST NOT** collapse the application into a single monolithic file (`MainActivity.kt`) or substitute functional screens with barebones test-tag stubs.
    - **Mandatory Multi-Package Execution Protocol for Complex Apps** :
      - **Package Decomposition** : Organize code into logical packages (`data/local/`, `data/preferences/`, `domain/model/`, `ui/navigation/`, `ui/screens/`, `ui/theme/`). `MainActivity.kt` must only initialize `enableEdgeToEdge()`, runtime permission launchers, and the root `NavHost` scaffold.
-     - **Complete Local Persistence (`data/local/` \&
-       `data/preferences/`)** : Implement concrete `@Entity` classes for **all** core domain tables (e.g., both the catalog entity and the user-history entity), a `@Dao` interface exposing `Flow<List<T>>` queries, and a `RoomDatabase`. Implement asynchronous `DataStore<Preferences>` for user settings and authentication tokens.
-     - **Extracted Android Resources (`res/values/strings.xml` \&
-       `ui/theme/Theme.kt`)** : Extract user-facing strings into `res/values/strings.xml` and define both Light and Dark Material 3 `ColorScheme`s in `Theme.kt`.
+     - **Complete Local Persistence (`data/local/` \& `data/preferences/`)** : Implement concrete `@Entity` classes for **all** core domain tables (e.g., both the catalog entity and the user-history entity), a `@Dao` interface exposing `Flow<List<T>>` queries, and a `RoomDatabase`. Implement asynchronous `DataStore<Preferences>` for user settings and authentication tokens.
+     - **Extracted Android Resources (`res/values/strings.xml` \& `ui/theme/Theme.kt`)** : Extract user-facing strings into `res/values/strings.xml` and define both Light and Dark Material 3 `ColorScheme`s in `Theme.kt`.
      - **Complete Navigation Graph (`ui/navigation/NavGraph.kt`)** : Build a `NavHost` covering both top-level bottom navigation tabs (`launchSingleTop = true`, `restoreState = true`) AND distinct sub-flow destinations (e.g. onboarding, detail screens, full-screen task flows). Model onboarding / first-run flows as destinations inside that `NavHost` (choose the start destination from the persisted "onboarding complete" flag); never render them as a separate composable tree outside the `NavHost` that calls `navController.navigate(...)` before the graph has been set, which throws at runtime.
      - **Runtime Permission Launchers** : In addition to declaring the Android 14+ permissions for each capability the source app uses in `AndroidManifest.xml`, invoke `rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions())` at runtime in the Compose UI layer.
-     - **Feature-Complete Material 3 Screens (`ui/screens/*.kt`)** : Every screen must collect state from a Jetpack `ViewModel` via **`collectAsStateWithLifecycle()`** (never raw `collectAsState()`), render scrollable lists using **`LazyColumn` with explicit
-       `key = { ... }`** parameters, and present Material 3 content showing the real domain data from the source app's models (not placeholder text), matching the functional specification.
+     - **Feature-Complete Material 3 Screens (`ui/screens/*.kt`)** : Every screen must collect state from a Jetpack `ViewModel` via **`collectAsStateWithLifecycle()`** (never raw `collectAsState()`), render scrollable lists using **`LazyColumn` with explicit `key = { ... }`** parameters, and present Material 3 content showing the real domain data from the source app's models (not placeholder text), matching the functional specification.
 
 ### Step 4: Project Infrastructure, Gradle \& DI Initialization
 
@@ -259,8 +223,7 @@ Inspect the target Android directory before touching build configuration files:
 
 ### Step 5: Resource Catalog \& Localization Migration
 
-Extract and convert iOS asset catalogs and strings into Android resource
-directories.
+Extract and convert iOS asset catalogs and strings into Android resource directories.
 
 - Convert image assets and vector drawings in `.xcassets` into Android XML Drawables.
 - Map app icons to `res/mipmap-anydpi-v26/ic_launcher.xml` adaptive icons.
@@ -275,16 +238,13 @@ Port data models, local relational databases, and key-value preferences.
 - **IF** `UserDefaults` or `@AppStorage` is detected, replace with Preferences DataStore using [references/preferences-datastore.md](references/preferences-datastore.md).
 - **Initial Database Seeding** : If the iOS app ships bundled or preloaded data (sample records, catalog items, defaults), you **MUST** seed it on first launch. Otherwise list and detail screens render empty states and the app looks broken on first launch.
   - **Default strategy --- `RoomDatabase.Callback` seeding** : Read the iOS seed data (bundled JSON/plist, Swift sample-data arrays, or rows extracted at migration time from a bundled database such as a Core Data / SwiftData / GRDB / FMDB `.sqlite` or a Realm file) and insert equivalent domain rows through your DAOs in `onCreate()`. This cannot fail Room's schema validation.
-  - **NEVER copy a bundled iOS database file (Core Data / SwiftData / GRDB /
-    FMDB `.sqlite`) verbatim into `assets/` and pass it to
-    `createFromAsset()`** unless every `@Entity` was deliberately written to mirror that file's exact `Z*` tables, columns, types, nullability and indices (see [references/database-coredata-to-room.md](references/database-coredata-to-room.md)). Room validates pre-packaged databases on first open and throws `IllegalStateException: Pre-packaged database has an invalid schema`, crashing the app on launch. Adding extra tables to the copied file does **not** fix this.
+  - **NEVER copy a bundled iOS database file (Core Data / SwiftData / GRDB / FMDB `.sqlite`) verbatim into `assets/` and pass it to `createFromAsset()`** unless every `@Entity` was deliberately written to mirror that file's exact `Z*` tables, columns, types, nullability and indices (see [references/database-coredata-to-room.md](references/database-coredata-to-room.md)). Room validates pre-packaged databases on first open and throws `IllegalStateException: Pre-packaged database has an invalid schema`, crashing the app on launch. Adding extra tables to the copied file does **not** fix this.
   - **You usually cannot observe this crash** (no device/emulator; `assembleDebug` still succeeds). If you do use `createFromAsset()`, you **MUST** statically prove schema parity before finishing, using the no-device verification in section 0, "Choose a seeding strategy before writing entities", of [references/database-coredata-to-room.md](references/database-coredata-to-room.md).
 - **Room Threading** : Room throws `IllegalStateException` for any query on the main thread. Make DAO methods `suspend` or return `Flow`; never call the database from a ViewModel `init {}` body, from composition, or inside `runBlocking` on the main thread --- launch the work in `viewModelScope` (or a repository coroutine on `Dispatchers.IO`) instead. Run seeding from the `RoomDatabase.Callback` on a background dispatcher. **Never** use `allowMainThreadQueries()` in production code (it is acceptable only in tests).
 
 ### Step 7: Core Architecture, Concurrency, State Hoisting \& Secrets Handling
 
-Translate business logic, network services, reactive state management, and
-external API configurations.
+Translate business logic, network services, reactive state management, and external API configurations.
 
 - Map CocoaPods / Swift Package Manager libraries and Swift `async`/`await` to Kotlin Coroutines using [references/dependencies-and-concurrency.md](references/dependencies-and-concurrency.md).
 - Convert ObservableObjects into Android `ViewModel` instances with `SavedStateHandle` using [references/architecture-and-viewmodels.md](references/architecture-and-viewmodels.md).
@@ -307,8 +267,7 @@ Rebuild user interface screens and navigation hierarchies in Jetpack Compose.
 - Replicate layout transitions, physics-based springs, and shared elements using [references/ui-animations.md](references/ui-animations.md).
 - **Jetpack Compose Runtime Permission Protocol** :
   - In Jetpack Compose applications, runtime permissions **MUST** be requested inside `@Composable` screens using `rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions())` (or `PermissionController.createRequestPermissionResultContract()` for Health Connect).
-  - **NEVER** fall back to legacy Activity-level `registerForActivityResult()` inside `MainActivity.kt` **unless there is
-    no composable-compliant permission alternative** available for that specific platform capability.
+  - **NEVER** fall back to legacy Activity-level `registerForActivityResult()` inside `MainActivity.kt` **unless there is no composable-compliant permission alternative** available for that specific platform capability.
   - **NEVER** simulate platform permissions with mock boolean flags in repositories or bypass real permission checks.
 - **Compose Layout Anti-Squeeze Invariant** : In every `Row` that places flexible content (a title/description `Text` or `Column`) beside fixed-intent elements (a `Button`, price or badge `Text`, `FilterChip`, `SegmentedButton`, `IconButton`, `Switch`), apply `Modifier.weight(1f)` to the flexible side and `maxLines = 1` to the fixed element's `Text`; otherwise Compose squeezes the fixed element and wraps its label one character per line on a typical phone width (roughly 360--411dp). `Arrangement.SpaceBetween` is not a substitute for a weight. Put multi-option selectors (segmented buttons, chip groups) on their own full-width row below the section title, each option `Modifier.weight(1f)`. Worked examples: [references/ui-layout-swiftui-to-compose.md](references/ui-layout-swiftui-to-compose.md).
 - **String Resources Are Referenced, Not Just Declared** : SwiftUI `Text("Literal")` is an implicit `LocalizedStringKey` lookup; Compose `Text("Literal")` is not. Every user-facing string --- text, button and chip labels, titles, `contentDescription`, snackbar/dialog text, and custom-component `text`/`title`/`label` arguments, including strings the iOS code wrote inline --- must come from `stringResource(R.string....)`. A `strings.xml` the UI never references does not count. Also:
@@ -320,12 +279,9 @@ Rebuild user interface screens and navigation hierarchies in Jetpack Compose.
 
 ### Step 9: Hardware, Platform Services \& Background Subsystems
 
-Conditionally load and execute domain-specific platform services when identified
-during Step 2:
+Conditionally load and execute domain-specific platform services when identified during Step 2:
 
-- **Runtime Permissions** : Consult [references/permissions-runtime.md](references/permissions-runtime.md) for the iOS `Info.plist` → Android 14+ permission mapping table, the `rememberPermissionRequest` hook pattern, Health Connect's dedicated permission contract, and the two-step background location flow. **Every
-  dangerous permission declared in `AndroidManifest.xml` requires a matching
-  runtime request** --- a manifest entry alone grants nothing, and the request must surface the real system dialog rather than an in-app substitute.
+- **Runtime Permissions** : Consult [references/permissions-runtime.md](references/permissions-runtime.md) for the iOS `Info.plist` → Android 14+ permission mapping table, the `rememberPermissionRequest` hook pattern, Health Connect's dedicated permission contract, and the two-step background location flow. **Every dangerous permission declared in `AndroidManifest.xml` requires a matching runtime request** --- a manifest entry alone grants nothing, and the request must surface the real system dialog rather than an in-app substitute.
 - **Camera** : Consult [references/camera-camerax.md](references/camera-camerax.md) for CameraX preview (`PreviewView` inside Compose `AndroidView`) and `ImageCapture`.
 - **Location \& Geofencing** : Consult [references/location-fusedprovider.md](references/location-fusedprovider.md) for Google Play Fused Location Provider and runtime permission flows.
 - **Bluetooth LE** : Consult [references/bluetooth-ble.md](references/bluetooth-ble.md) for BLE scanning and GATT callbacks.
@@ -335,23 +291,14 @@ during Step 2:
 - **Background Tasks** : Consult [references/background-tasks-workmanager.md](references/background-tasks-workmanager.md) for `WorkManager` constraints and periodic jobs.
 
 > [!CAUTION]
-> **Caution:** **Non-Negotiable Real Platform SDK Contract (Never Write Pure Mock
-> Managers)** : iOS codebases often include Simulator fallbacks or dummy data inside their platform-service managers (for example HealthKit, CoreBluetooth, StoreKit, CoreLocation, background tasks, camera, push notifications, MapKit or CloudKit). When migrating (including full-app Mode A migrations), you **MUST NOT** replace platform SDKs with pure mock timers or `SharedPreferences`. Implement the real Android SDK in each manager/service class. Wrap hardware/SDK calls in `try/catch` so JVM unit tests and devices without the hardware or SDK don't crash; this covers missing *hardware* , never missing *permissions* --- check the permission first, then call inside `try/catch`. Sample/demo data is allowed **only** as a fallback when the SDK is unavailable or the user denies permission: never mixed into real results, and never granting an entitlement. If the source gates sample/demo data behind a user setting, debug flag or `#if targetEnvironment(simulator)`, port that gate (a DataStore preference or `BuildConfig.DEBUG`); never call a demo-data loader unconditionally from `init` or from a scan/read entry point. 1. **Runtime permissions** : see *Runtime Permission Invariants* below. `@SuppressLint("MissingPermission")` is not a permission implementation; it is allowed only on a call site guarded by `ContextCompat.checkSelfPermission(...) == PackageManager.PERMISSION_GRANTED`. 2. **Health Connect** : `HealthConnectClient.getOrCreate(context)`, `HealthPermission.getReadPermission(...)` / `getWritePermission(...)` for the record types matching the HealthKit types the source app reads and writes, `readRecords(ReadRecordsRequest(...))` and `insertRecords(...)`. See [references/health-connect.md](references/health-connect.md). 3. **Google Play Billing** : `BillingClient.newBuilder(context).setListener(purchasesUpdatedListener).enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()).build()`; a `BillingClientStateListener` whose `onBillingServiceDisconnected()` **actually reconnects** (for example with exponential backoff, or reconnect-on-next-request) rather than only logging; `queryProductDetailsAsync`, `launchBillingFlow(activity, params)`, and `acknowledgePurchase`. Placeholder prices may be displayed as a fallback, but a purchase with no ready client or no Activity fails --- delete mock purchase code rather than keeping it as an `else` branch. See [references/in-app-billing.md](references/in-app-billing.md). 4. **Bluetooth LE** : `BluetoothManager` → `BluetoothLeScanner.startScan(filters, settings, scanCallback)` with a concrete `ScanCallback`, and a concrete `BluetoothGattCallback` (`onConnectionStateChange`, `onServicesDiscovered`, `onCharacteristicChanged` parsing the GATT characteristics the iOS code reads). Manifest: `BLUETOOTH_SCAN` (with `android:usesPermissionFlags="neverForLocation"` unless location is derived from scans) and `BLUETOOTH_CONNECT`, both requested at runtime; legacy `BLUETOOTH` / `BLUETOOTH_ADMIN` and any scan-only `ACCESS_FINE_LOCATION` limited with `android:maxSdkVersion="30"`. See [references/bluetooth-ble.md](references/bluetooth-ble.md). 5. **Location** : `LocationServices.getFusedLocationProviderClient(context)` with `LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, intervalMillis)` and a `LocationCallback` (`requestLocationUpdates` / `removeLocationUpdates`). When tracking must continue after the UI leaves the screen (iOS `allowsBackgroundLocationUpdates` / `UIBackgroundModes: location`), add a `Service` that calls `startForeground` with an ongoing notification, declared with `android:foregroundServiceType="location"` plus `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_LOCATION`. Don't declare `ACCESS_BACKGROUND_LOCATION` unless a code path reads location with no visible UI and no foreground service; never declare permissions the migrated code doesn't use. See [references/location-fusedprovider.md](references/location-fusedprovider.md). 6. **WorkManager** : a `CoroutineWorker` scheduled with `WorkManager.getInstance(context).enqueueUniquePeriodicWork(..., ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<...>(...).setConstraints(...).build())`, mirroring the iOS task's cadence and constraints. See [references/background-tasks-workmanager.md](references/background-tasks-workmanager.md).
+> **Caution:** **Non-Negotiable Real Platform SDK Contract (Never Write Pure Mock Managers)** : iOS codebases often include Simulator fallbacks or dummy data inside their platform-service managers (for example HealthKit, CoreBluetooth, StoreKit, CoreLocation, background tasks, camera, push notifications, MapKit or CloudKit). When migrating (including full-app Mode A migrations), you **MUST NOT** replace platform SDKs with pure mock timers or `SharedPreferences`. Implement the real Android SDK in each manager/service class. Wrap hardware/SDK calls in `try/catch` so JVM unit tests and devices without the hardware or SDK don't crash; this covers missing *hardware* , never missing *permissions* --- check the permission first, then call inside `try/catch`. Sample/demo data is allowed **only** as a fallback when the SDK is unavailable or the user denies permission: never mixed into real results, and never granting an entitlement. If the source gates sample/demo data behind a user setting, debug flag or `#if targetEnvironment(simulator)`, port that gate (a DataStore preference or `BuildConfig.DEBUG`); never call a demo-data loader unconditionally from `init` or from a scan/read entry point. 1. **Runtime permissions** : see *Runtime Permission Invariants* below. `@SuppressLint("MissingPermission")` is not a permission implementation; it is allowed only on a call site guarded by `ContextCompat.checkSelfPermission(...) == PackageManager.PERMISSION_GRANTED`. 2. **Health Connect** : `HealthConnectClient.getOrCreate(context)`, `HealthPermission.getReadPermission(...)` / `getWritePermission(...)` for the record types matching the HealthKit types the source app reads and writes, `readRecords(ReadRecordsRequest(...))` and `insertRecords(...)`. See [references/health-connect.md](references/health-connect.md). 3. **Google Play Billing** : `BillingClient.newBuilder(context).setListener(purchasesUpdatedListener).enablePendingPurchases(PendingPurchasesParams.newBuilder().enableOneTimeProducts().build()).build()`; a `BillingClientStateListener` whose `onBillingServiceDisconnected()` **actually reconnects** (for example with exponential backoff, or reconnect-on-next-request) rather than only logging; `queryProductDetailsAsync`, `launchBillingFlow(activity, params)`, and `acknowledgePurchase`. Placeholder prices may be displayed as a fallback, but a purchase with no ready client or no Activity fails --- delete mock purchase code rather than keeping it as an `else` branch. See [references/in-app-billing.md](references/in-app-billing.md). 4. **Bluetooth LE** : `BluetoothManager` → `BluetoothLeScanner.startScan(filters, settings, scanCallback)` with a concrete `ScanCallback`, and a concrete `BluetoothGattCallback` (`onConnectionStateChange`, `onServicesDiscovered`, `onCharacteristicChanged` parsing the GATT characteristics the iOS code reads). Manifest: `BLUETOOTH_SCAN` (with `android:usesPermissionFlags="neverForLocation"` unless location is derived from scans) and `BLUETOOTH_CONNECT`, both requested at runtime; legacy `BLUETOOTH` / `BLUETOOTH_ADMIN` and any scan-only `ACCESS_FINE_LOCATION` limited with `android:maxSdkVersion="30"`. See [references/bluetooth-ble.md](references/bluetooth-ble.md). 5. **Location** : `LocationServices.getFusedLocationProviderClient(context)` with `LocationRequest.Builder(Priority.PRIORITY_HIGH_ACCURACY, intervalMillis)` and a `LocationCallback` (`requestLocationUpdates` / `removeLocationUpdates`). When tracking must continue after the UI leaves the screen (iOS `allowsBackgroundLocationUpdates` / `UIBackgroundModes: location`), add a `Service` that calls `startForeground` with an ongoing notification, declared with `android:foregroundServiceType="location"` plus `FOREGROUND_SERVICE` and `FOREGROUND_SERVICE_LOCATION`. Don't declare `ACCESS_BACKGROUND_LOCATION` unless a code path reads location with no visible UI and no foreground service; never declare permissions the migrated code doesn't use. See [references/location-fusedprovider.md](references/location-fusedprovider.md). 6. **WorkManager** : a `CoroutineWorker` scheduled with `WorkManager.getInstance(context).enqueueUniquePeriodicWork(..., ExistingPeriodicWorkPolicy.KEEP, PeriodicWorkRequestBuilder<...>(...).setConstraints(...).build())`, mirroring the iOS task's cadence and constraints. See [references/background-tasks-workmanager.md](references/background-tasks-workmanager.md).
 
 #### Runtime Permission Invariants
 
-The permission layer is the most frequently omitted part of an iOS→Android
-migration, because a manifest-only port compiles cleanly and fails only at
-runtime. The full pattern --- a `rememberPermissionRequest` state hook, call-site
-guards, Health Connect's contract, two-step background location, and a
-verification checklist --- is in [references/permissions-runtime.md](references/permissions-runtime.md). Read it
-before writing permission code.
+The permission layer is the most frequently omitted part of an iOS→Android migration, because a manifest-only port compiles cleanly and fails only at runtime. The full pattern --- a `rememberPermissionRequest` state hook, call-site guards, Health Connect's contract, two-step background location, and a verification checklist --- is in [references/permissions-runtime.md](references/permissions-runtime.md). Read it before writing permission code.
 
 > [!CAUTION]
-> **Caution:** **The runtime prompt MUST be the real Android system dialog, launched
-> through `rememberLauncherForActivityResult` from the user action that needs the
-> permission, and a screen MUST still render its content when a permission is not
-> granted.** These shapes are a **failed migration** : \* ❌ A utility object of static `hasXPermission()` helpers. Checking is not requesting. \* ❌ A permission helper or launcher that is defined or imported but never invoked from a screen. \* ❌ `if (granted) ScreenContent() else PermissionScreen()`. Permission state may disable a control or populate an empty state; it must never replace the screen.
+> **Caution:** **The runtime prompt MUST be the real Android system dialog, launched through `rememberLauncherForActivityResult` from the user action that needs the permission, and a screen MUST still render its content when a permission is not granted.** These shapes are a **failed migration** : \* ❌ A utility object of static `hasXPermission()` helpers. Checking is not requesting. \* ❌ A permission helper or launcher that is defined or imported but never invoked from a screen. \* ❌ `if (granted) ScreenContent() else PermissionScreen()`. Permission state may disable a control or populate an empty state; it must never replace the screen.
 
 - **Point of use** : request each dangerous permission from the action that needs it --- e.g. the control that starts location tracking → fine/coarse location; the control that scans for BLE devices → `BLUETOOTH_SCAN` + `BLUETOOTH_CONNECT`; the screen or sheet that opens the camera → `CAMERA`, before binding CameraX (the most commonly missed request); app entry → `POST_NOTIFICATIONS` on API 33+ (from a `LaunchedEffect`, without gating content).
 - **Health Connect** uses `PermissionController.createRequestPermissionResultContract()`, not `RequestMultiplePermissions()`. The action that reads health data must first call `permissionController.getGrantedPermissions()` and launch the request if anything is missing. Fall back to sample data **only** after denial or when the SDK is unavailable --- never instead of requesting.
@@ -361,8 +308,7 @@ before writing permission code.
 
 ### Step 10: Build Verification, Test Porting, Quality Triage \& Walkthrough Generation
 
-Verify that the migrated Android application is fully functional, tested, and
-documented.
+Verify that the migrated Android application is fully functional, tested, and documented.
 
 - **INCREMENTAL LAYER COMPILATION \& VERTICAL SLICING GATES** :
   - To prevent late-stage compilation cascades across large multi-file migrations, adhere to incremental compilation gates:
@@ -370,8 +316,7 @@ documented.
     2. **Vertical Feature Slicing for UI** : Author UI feature-by-feature (`ViewModel` ➡️ `Screen Composable` ➡️ `Route`). Before implementing a screen, inspect the corresponding `ViewModel` state data class and domain models to ensure 100% property name and type fidelity.
     3. **Per-Slice Verification** : Run `./gradlew compileDebugKotlin` after completing each feature slice (or every 2 screens). Catching a property mismatch or syntax error immediately takes seconds and guarantees a clean final build.
   - At the conclusion of migration, execute `./gradlew :app:assembleDebug` and `./gradlew :app:testDebugUnitTest`. Both **MUST** exit 0.
-- **Pre-Completion Checklist (run every item before finishing; each is a
-  search, not a recollection)** :
+- **Pre-Completion Checklist (run every item before finishing; each is a search, not a recollection)** :
   1. **Debugging stubs restored** : anything you stubbed, moved or commented out to isolate a failure (e.g. a minimal `setContent { Text("test") }`) is restored; `MainActivity.kt` hosts the real theme and navigation graph; no temporary directories or placeholder composables remain.
   2. **Permissions** : every permission helper has a call site outside its own definition, and every dangerous permission in `AndroidManifest.xml` (e.g. `CAMERA`, location, Bluetooth, notifications, Health Connect) appears in a runtime request reached from a screen.
   3. **Strings** : search UI and notification code for `Text("`, `text = "`, `title = "`, `label = "`, `contentDescription = "`, `setContentTitle("` / `setContentText("`, and string templates containing `$` in UI files; move every user-facing hit into `strings.xml` per Step 8.
@@ -384,8 +329,7 @@ documented.
 - **Prioritized Quality Gate \& Refinement Triage** : Follow this strict 3-tier feedback protocol when validating:
   1. **Priority #1: Stability (Crashes)**: Fix all unhandled exceptions, KSP annotation crashes, or runtime crashes immediately. Iterate until the app is stable.
   2. **Priority #2: Core Feature Parity** : Check that all CUJs and top-level navigation tabs in `feature_specification.md` are implemented with complete, functional Material 3 screens across the full navigation graph. Trigger at most a **single (one-time) refinement loop** per feature.
-  3. **Priority #3: Critical UI Defects** : Resolve obvious layout breakage (padding, clipping, margins), jarring unstyled default colors, missing drawables, and Edge-to-Edge compliance. **Ignore minor cosmetic or
-     typography nitpicks** to avoid thrashing.
+  3. **Priority #3: Critical UI Defects** : Resolve obvious layout breakage (padding, clipping, margins), jarring unstyled default colors, missing drawables, and Edge-to-Edge compliance. **Ignore minor cosmetic or typography nitpicks** to avoid thrashing.
 - **Generate Migration Walkthrough** : Write `.migration/migration_walkthrough.md` documenting all transformed components, verification outcomes, and architectural decisions. Every "implemented X" claim **MUST** name the file where X is actually *used* (not just defined) --- e.g. the screen/button that invokes a permission request. If you cannot point to a call site, the feature is not implemented; go back and wire it.
 
 *** ** * ** ***

@@ -18,8 +18,7 @@ The core of this recipe is the custom `AppBackStack` class, which encapsulates t
 
 - **Handling Logout** : When the `logout` function is called, it sets the user's status to logged out and removes any destinations from the back stack that require the user to be logged in.
 
-This approach provides a clean way to handle conditional navigation by centralizing the logic in a custom back stack implementation.
-[![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/conditional)
+This approach provides a clean way to handle conditional navigation by centralizing the logic in a custom back stack implementation. [![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/conditional)
 
 ```
 /*

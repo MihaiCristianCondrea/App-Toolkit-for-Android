@@ -31,9 +31,7 @@ metadata:
 
 - Inspect `build.gradle`, `build.gradle.kts`, `settings.gradle`, `settings.gradle.kts`, `gradle.properties`, and `libs.versions.toml` to get the AGP and R8 versions. An R8 version pinned in `settings.gradle(.kts)` replaces the R8 bundled with AGP.
 - Find the app module (usually `app`) and a build variant with R8 enabled (usually `release`). The following commands use them as `<module>` and `<Variant>`, for example `:app:minifyReleaseWithR8`.
-- The helper scripts are in this skill's `scripts/` directory. In the following
-  commands, `<skill_dir>` is this skill's directory. Run every command from the
-  project root.
+- The helper scripts are in this skill's `scripts/` directory. In the following commands, `<skill_dir>` is this skill's directory. Run every command from the project root.
 
 - **If AGP \>= 9.3.0** : Proceed to **Path A (Standalone Task)**.
 

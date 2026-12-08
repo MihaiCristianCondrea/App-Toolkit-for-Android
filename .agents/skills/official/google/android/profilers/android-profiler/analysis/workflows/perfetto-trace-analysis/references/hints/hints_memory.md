@@ -1,5 +1,4 @@
-Expert hints for memory pressure, Low Memory Killer (LMK), and allocations.
-keywords:
+Expert hints for memory pressure, Low Memory Killer (LMK), and allocations. keywords:
 - memory
 - lmk
 - lmkd

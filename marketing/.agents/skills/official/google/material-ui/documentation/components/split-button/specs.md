@@ -28,9 +28,9 @@ Split buttons open a menu to give people more options related to an action
 
 _/_
 
-| Variant | M3 | M3 Expressive |
-| --- | --- | --- |
-| Split button | \-- | Available |
+| Variant      | M3  | M3 Expressive |
+|--------------|-----|---------------|
+| Split button | \-- | Available     |
 
 ## Configurations
 
@@ -38,10 +38,10 @@ _/_
 
 _Color configurations: Elevated, filled, tonal, outlined; Size configurations: XS, S, M, L, XL_
 
-| Category | Configuration | M3 | M3 Expressive |
-| --- | --- | --- | --- |
-| Size | XS, S, M, L, XL | \-- | Available |
-| Color | Elevated, filled, tonal, outlined | \-- | Available |
+| Category | Configuration                     | M3  | M3 Expressive |
+|----------|-----------------------------------|-----|---------------|
+| Size     | XS, S, M, L, XL                   | \-- | Available     |
+| Color    | Elevated, filled, tonal, outlined | \-- | Available     |
 
 ## Tokens & specs
 
@@ -55,109 +55,109 @@ Configured context tags: None, Medium contrast, Default, High contrast, Compose,
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Split button - Size - Xsmall | md.comp.split-button.xsmall | COMPONENT | 13 | For XS split buttons. |
-| Split button - Size - Small | md.comp.split-button.small | COMPONENT | 12 | For small split buttons. |
-| Split button - Size - Medium | md.comp.split-button.medium | COMPONENT | 12 | For medium split buttons. |
-| Split button - Size - Large | md.comp.split-button.large | COMPONENT | 12 | For large split buttons. |
-| Split button - Size - Xlarge | md.comp.split-button.xlarge | COMPONENT | 12 | For XL split buttons. |
+| Token set                    | Name                        | Type      | Tokens | Description               |
+|------------------------------|-----------------------------|-----------|--------|---------------------------|
+| Split button - Size - Xsmall | md.comp.split-button.xsmall | COMPONENT | 13     | For XS split buttons.     |
+| Split button - Size - Small  | md.comp.split-button.small  | COMPONENT | 12     | For small split buttons.  |
+| Split button - Size - Medium | md.comp.split-button.medium | COMPONENT | 12     | For medium split buttons. |
+| Split button - Size - Large  | md.comp.split-button.large  | COMPONENT | 12     | For large split buttons.  |
+| Split button - Size - Xlarge | md.comp.split-button.xlarge | COMPONENT | 12     | For XL split buttons.     |
 
 #### Split button - Size - Xsmall (md.comp.split-button.xsmall)
 
 For XS split buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.split-button.xsmall.container.height | LENGTH |  | 32dp |  |  |
-| md.comp.split-button.xsmall.between-space | LENGTH |  | 2dp |  |  |
-| md.comp.split-button.xsmall.container.shape | SHAPE |  | `md.sys.shape.corner.full` |  |  |
-| md.comp.split-button.xsmall.inner-corner.corner-size | SHAPE |  | `md.sys.shape.corner-value.extra-small` |  |  |
-| md.comp.split-button.xsmall.outer-corner.corner-size | LENGTH |  | 50 percent |  |  |
-| md.comp.split-button.xsmall.leading-button.leading-space | LENGTH |  | 12dp |  |  |
-| md.comp.split-button.xsmall.leading-button.trailing-space | LENGTH |  | 10dp |  |  |
-| md.comp.split-button.xsmall.trailing-button.icon.size | LENGTH |  | 22dp |  |  |
-| md.comp.split-button.xsmall.trailing-button.leading-space | LENGTH |  | 13dp |  |  |
-| md.comp.split-button.xsmall.trailing-button.trailing-space | LENGTH |  | 13dp |  |  |
-| md.comp.split-button.xsmall.inner-corner.hovered.corner-size | SHAPE |  | `md.sys.shape.corner-value.small` |  |  |
-| md.comp.split-button.xsmall.inner-corner.pressed.corner-size | SHAPE |  | `md.sys.shape.corner-value.small` |  |  |
-| md.comp.split-button.xsmall.trailing-button.inner-corner.selected.corner-size | LENGTH |  | 50 percent |  |  |
+| Token                                                                         | Type   | Group | Value                                   | Context values | Description |
+|-------------------------------------------------------------------------------|--------|-------|-----------------------------------------|----------------|-------------|
+| md.comp.split-button.xsmall.container.height                                  | LENGTH |       | 32dp                                    |                |             |
+| md.comp.split-button.xsmall.between-space                                     | LENGTH |       | 2dp                                     |                |             |
+| md.comp.split-button.xsmall.container.shape                                   | SHAPE  |       | `md.sys.shape.corner.full`              |                |             |
+| md.comp.split-button.xsmall.inner-corner.corner-size                          | SHAPE  |       | `md.sys.shape.corner-value.extra-small` |                |             |
+| md.comp.split-button.xsmall.outer-corner.corner-size                          | LENGTH |       | 50 percent                              |                |             |
+| md.comp.split-button.xsmall.leading-button.leading-space                      | LENGTH |       | 12dp                                    |                |             |
+| md.comp.split-button.xsmall.leading-button.trailing-space                     | LENGTH |       | 10dp                                    |                |             |
+| md.comp.split-button.xsmall.trailing-button.icon.size                         | LENGTH |       | 22dp                                    |                |             |
+| md.comp.split-button.xsmall.trailing-button.leading-space                     | LENGTH |       | 13dp                                    |                |             |
+| md.comp.split-button.xsmall.trailing-button.trailing-space                    | LENGTH |       | 13dp                                    |                |             |
+| md.comp.split-button.xsmall.inner-corner.hovered.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.small`       |                |             |
+| md.comp.split-button.xsmall.inner-corner.pressed.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.small`       |                |             |
+| md.comp.split-button.xsmall.trailing-button.inner-corner.selected.corner-size | LENGTH |       | 50 percent                              |                |             |
 
 #### Split button - Size - Small (md.comp.split-button.small)
 
 For small split buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.split-button.small.container.height | LENGTH |  | 40dp |  |  |
-| md.comp.split-button.small.between-space | LENGTH |  | 2dp |  |  |
-| md.comp.split-button.small.container.shape | SHAPE |  | `md.sys.shape.corner.full` |  |  |
-| md.comp.split-button.small.inner-corner.corner-size | SHAPE |  | `md.sys.shape.corner-value.extra-small` |  |  |
-| md.comp.split-button.small.leading-button.leading-space | LENGTH |  | 16dp |  |  |
-| md.comp.split-button.small.leading-button.trailing-space | LENGTH |  | 12dp |  |  |
-| md.comp.split-button.small.trailing-button.icon.size | LENGTH |  | 22dp |  |  |
-| md.comp.split-button.small.trailing-button.leading-space | LENGTH |  | 13dp |  |  |
-| md.comp.split-button.small.trailing-button.trailing-space | LENGTH |  | 13dp |  |  |
-| md.comp.split-button.small.inner-corner.hovered.corner-size | SHAPE |  | `md.sys.shape.corner-value.medium` |  |  |
-| md.comp.split-button.small.inner-corner.pressed.corner-size | SHAPE |  | `md.sys.shape.corner-value.medium` |  |  |
-| md.comp.split-button.small.trailing-button.inner-corner.selected.corner-size | LENGTH |  | 50 percent |  |  |
+| Token                                                                        | Type   | Group | Value                                   | Context values | Description |
+|------------------------------------------------------------------------------|--------|-------|-----------------------------------------|----------------|-------------|
+| md.comp.split-button.small.container.height                                  | LENGTH |       | 40dp                                    |                |             |
+| md.comp.split-button.small.between-space                                     | LENGTH |       | 2dp                                     |                |             |
+| md.comp.split-button.small.container.shape                                   | SHAPE  |       | `md.sys.shape.corner.full`              |                |             |
+| md.comp.split-button.small.inner-corner.corner-size                          | SHAPE  |       | `md.sys.shape.corner-value.extra-small` |                |             |
+| md.comp.split-button.small.leading-button.leading-space                      | LENGTH |       | 16dp                                    |                |             |
+| md.comp.split-button.small.leading-button.trailing-space                     | LENGTH |       | 12dp                                    |                |             |
+| md.comp.split-button.small.trailing-button.icon.size                         | LENGTH |       | 22dp                                    |                |             |
+| md.comp.split-button.small.trailing-button.leading-space                     | LENGTH |       | 13dp                                    |                |             |
+| md.comp.split-button.small.trailing-button.trailing-space                    | LENGTH |       | 13dp                                    |                |             |
+| md.comp.split-button.small.inner-corner.hovered.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.medium`      |                |             |
+| md.comp.split-button.small.inner-corner.pressed.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.medium`      |                |             |
+| md.comp.split-button.small.trailing-button.inner-corner.selected.corner-size | LENGTH |       | 50 percent                              |                |             |
 
 #### Split button - Size - Medium (md.comp.split-button.medium)
 
 For medium split buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.split-button.medium.container.height | LENGTH |  | 56dp |  |  |
-| md.comp.split-button.medium.between-space | LENGTH |  | 2dp |  |  |
-| md.comp.split-button.medium.container.shape | SHAPE |  | `md.sys.shape.corner.full` |  |  |
-| md.comp.split-button.medium.inner-corner.corner-size | SHAPE |  | `md.sys.shape.corner-value.extra-small` |  |  |
-| md.comp.split-button.medium.leading-button.leading-space | LENGTH |  | 24dp |  |  |
-| md.comp.split-button.medium.leading-button.trailing-space | LENGTH |  | 24dp |  |  |
-| md.comp.split-button.medium.trailing-button.icon.size | LENGTH |  | 26dp |  |  |
-| md.comp.split-button.medium.trailing-button.leading-space | LENGTH |  | 15dp |  |  |
-| md.comp.split-button.medium.trailing-button.trailing-space | LENGTH |  | 15dp |  |  |
-| md.comp.split-button.medium.inner-corner.hovered.corner-size | SHAPE |  | `md.sys.shape.corner-value.medium` |  |  |
-| md.comp.split-button.medium.inner-corner.pressed.corner-size | SHAPE |  | `md.sys.shape.corner-value.medium` |  |  |
-| md.comp.split-button.medium.trailing-button.inner-corner.selected.corner-size | LENGTH |  | 50 percent |  |  |
+| Token                                                                         | Type   | Group | Value                                   | Context values | Description |
+|-------------------------------------------------------------------------------|--------|-------|-----------------------------------------|----------------|-------------|
+| md.comp.split-button.medium.container.height                                  | LENGTH |       | 56dp                                    |                |             |
+| md.comp.split-button.medium.between-space                                     | LENGTH |       | 2dp                                     |                |             |
+| md.comp.split-button.medium.container.shape                                   | SHAPE  |       | `md.sys.shape.corner.full`              |                |             |
+| md.comp.split-button.medium.inner-corner.corner-size                          | SHAPE  |       | `md.sys.shape.corner-value.extra-small` |                |             |
+| md.comp.split-button.medium.leading-button.leading-space                      | LENGTH |       | 24dp                                    |                |             |
+| md.comp.split-button.medium.leading-button.trailing-space                     | LENGTH |       | 24dp                                    |                |             |
+| md.comp.split-button.medium.trailing-button.icon.size                         | LENGTH |       | 26dp                                    |                |             |
+| md.comp.split-button.medium.trailing-button.leading-space                     | LENGTH |       | 15dp                                    |                |             |
+| md.comp.split-button.medium.trailing-button.trailing-space                    | LENGTH |       | 15dp                                    |                |             |
+| md.comp.split-button.medium.inner-corner.hovered.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.medium`      |                |             |
+| md.comp.split-button.medium.inner-corner.pressed.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.medium`      |                |             |
+| md.comp.split-button.medium.trailing-button.inner-corner.selected.corner-size | LENGTH |       | 50 percent                              |                |             |
 
 #### Split button - Size - Large (md.comp.split-button.large)
 
 For large split buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.split-button.large.container.height | LENGTH |  | 96dp |  |  |
-| md.comp.split-button.large.between-space | LENGTH |  | 2dp |  |  |
-| md.comp.split-button.large.container.shape | SHAPE |  | `md.sys.shape.corner.full` |  |  |
-| md.comp.split-button.large.inner-corner.corner-size | SHAPE |  | `md.sys.shape.corner-value.small` |  |  |
-| md.comp.split-button.large.leading-button.leading-space | LENGTH |  | 48dp |  |  |
-| md.comp.split-button.large.leading-button.trailing-space | LENGTH |  | 48dp |  |  |
-| md.comp.split-button.large.trailing-button.icon.size | LENGTH |  | 38dp |  |  |
-| md.comp.split-button.large.trailing-button.leading-space | LENGTH |  | 29dp |  |  |
-| md.comp.split-button.large.trailing-button.trailing-space | LENGTH |  | 29dp |  |  |
-| md.comp.split-button.large.inner-corner.hovered.corner-size | SHAPE |  | `md.sys.shape.corner-value.large-increased` |  |  |
-| md.comp.split-button.large.inner-corner.pressed.corner-size | SHAPE |  | `md.sys.shape.corner-value.large-increased` |  |  |
-| md.comp.split-button.large.trailing-button.inner-corner.selected.corner-size | LENGTH |  | 50 percent |  |  |
+| Token                                                                        | Type   | Group | Value                                       | Context values | Description |
+|------------------------------------------------------------------------------|--------|-------|---------------------------------------------|----------------|-------------|
+| md.comp.split-button.large.container.height                                  | LENGTH |       | 96dp                                        |                |             |
+| md.comp.split-button.large.between-space                                     | LENGTH |       | 2dp                                         |                |             |
+| md.comp.split-button.large.container.shape                                   | SHAPE  |       | `md.sys.shape.corner.full`                  |                |             |
+| md.comp.split-button.large.inner-corner.corner-size                          | SHAPE  |       | `md.sys.shape.corner-value.small`           |                |             |
+| md.comp.split-button.large.leading-button.leading-space                      | LENGTH |       | 48dp                                        |                |             |
+| md.comp.split-button.large.leading-button.trailing-space                     | LENGTH |       | 48dp                                        |                |             |
+| md.comp.split-button.large.trailing-button.icon.size                         | LENGTH |       | 38dp                                        |                |             |
+| md.comp.split-button.large.trailing-button.leading-space                     | LENGTH |       | 29dp                                        |                |             |
+| md.comp.split-button.large.trailing-button.trailing-space                    | LENGTH |       | 29dp                                        |                |             |
+| md.comp.split-button.large.inner-corner.hovered.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.large-increased` |                |             |
+| md.comp.split-button.large.inner-corner.pressed.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.large-increased` |                |             |
+| md.comp.split-button.large.trailing-button.inner-corner.selected.corner-size | LENGTH |       | 50 percent                                  |                |             |
 
 #### Split button - Size - Xlarge (md.comp.split-button.xlarge)
 
 For XL split buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.split-button.xlarge.container.height | LENGTH |  | 136dp |  |  |
-| md.comp.split-button.xlarge.between-space | LENGTH |  | 2dp |  |  |
-| md.comp.split-button.xlarge.container.shape | SHAPE |  | `md.sys.shape.corner.full` |  |  |
-| md.comp.split-button.xlarge.inner-corner.corner-size | SHAPE |  | `md.sys.shape.corner-value.medium` |  |  |
-| md.comp.split-button.xlarge.leading-button.leading-space | LENGTH |  | 64dp |  |  |
-| md.comp.split-button.xlarge.leading-button.trailing-space | LENGTH |  | 64dp |  |  |
-| md.comp.split-button.xlarge.trailing-button.icon.size | LENGTH |  | 50dp |  |  |
-| md.comp.split-button.xlarge.trailing-button.leading-space | LENGTH |  | 43dp |  |  |
-| md.comp.split-button.xlarge.trailing-button.trailing-space | LENGTH |  | 43dp |  |  |
-| md.comp.split-button.xlarge.inner-corner.hovered.corner-size | SHAPE |  | `md.sys.shape.corner-value.large-increased` |  |  |
-| md.comp.split-button.xlarge.inner-corner.pressed.corner-size | SHAPE |  | `md.sys.shape.corner-value.large-increased` |  |  |
-| md.comp.split-button.xlarge.trailing-button.inner-corner.selected.corner-size | LENGTH |  | 50 percent |  |  |
+| Token                                                                         | Type   | Group | Value                                       | Context values | Description |
+|-------------------------------------------------------------------------------|--------|-------|---------------------------------------------|----------------|-------------|
+| md.comp.split-button.xlarge.container.height                                  | LENGTH |       | 136dp                                       |                |             |
+| md.comp.split-button.xlarge.between-space                                     | LENGTH |       | 2dp                                         |                |             |
+| md.comp.split-button.xlarge.container.shape                                   | SHAPE  |       | `md.sys.shape.corner.full`                  |                |             |
+| md.comp.split-button.xlarge.inner-corner.corner-size                          | SHAPE  |       | `md.sys.shape.corner-value.medium`          |                |             |
+| md.comp.split-button.xlarge.leading-button.leading-space                      | LENGTH |       | 64dp                                        |                |             |
+| md.comp.split-button.xlarge.leading-button.trailing-space                     | LENGTH |       | 64dp                                        |                |             |
+| md.comp.split-button.xlarge.trailing-button.icon.size                         | LENGTH |       | 50dp                                        |                |             |
+| md.comp.split-button.xlarge.trailing-button.leading-space                     | LENGTH |       | 43dp                                        |                |             |
+| md.comp.split-button.xlarge.trailing-button.trailing-space                    | LENGTH |       | 43dp                                        |                |             |
+| md.comp.split-button.xlarge.inner-corner.hovered.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.large-increased` |                |             |
+| md.comp.split-button.xlarge.inner-corner.pressed.corner-size                  | SHAPE  |       | `md.sys.shape.corner-value.large-increased` |                |             |
+| md.comp.split-button.xlarge.trailing-button.inner-corner.selected.corner-size | LENGTH |       | 50 percent                                  |                |             |
 
 ## Anatomy
 
@@ -191,245 +191,245 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Button - Color - Elevated | md.comp.button.elevated | COMPONENT | 51 | For elevated buttons. |
-| Button - Color - Filled | md.comp.button.filled | COMPONENT | 51 | For filled buttons. |
-| Button - Color - Tonal | md.comp.button.tonal | COMPONENT | 51 | For tonal buttons. |
-| Button - Color - Outlined | md.comp.button.outlined | COMPONENT | 52 | For outlined buttons. |
+| Token set                 | Name                    | Type      | Tokens | Description           |
+|---------------------------|-------------------------|-----------|--------|-----------------------|
+| Button - Color - Elevated | md.comp.button.elevated | COMPONENT | 51     | For elevated buttons. |
+| Button - Color - Filled   | md.comp.button.filled   | COMPONENT | 51     | For filled buttons.   |
+| Button - Color - Tonal    | md.comp.button.tonal    | COMPONENT | 51     | For tonal buttons.    |
+| Button - Color - Outlined | md.comp.button.outlined | COMPONENT | 52     | For outlined buttons. |
 
 #### Button - Color - Elevated (md.comp.button.elevated)
 
 For elevated buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.button.elevated.container.color | COLOR | Enabled | `md.sys.color.surface-container-low` |  |  |
-| md.comp.button.elevated.unselected.container.color | COLOR | Enabled | `md.sys.color.surface-container-low` |  |  |
-| md.comp.button.elevated.selected.container.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.container.shadow-color | COLOR | Enabled | `md.sys.color.shadow` |  |  |
-| md.comp.button.elevated.container.elevation | ELEVATION | Enabled | `md.sys.elevation.level1` |  |  |
-| md.comp.button.elevated.label-text.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.label-text.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.label-text.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.icon.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.icon.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.icon.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.disabled.container.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.elevated.disabled.container.opacity | OPACITY | Disabled | 0.1 |  |  |
-| md.comp.button.elevated.disabled.container.elevation | ELEVATION | Disabled | `md.sys.elevation.level0` |  |  |
-| md.comp.button.elevated.disabled.label-text.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.elevated.disabled.label-text.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.elevated.disabled.icon.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.elevated.disabled.icon.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.elevated.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.hovered.state-layer.opacity | OPACITY | Hovered | `md.sys.state.hover.state-layer-opacity` |  |  |
-| md.comp.button.elevated.hovered.container.elevation | ELEVATION | Hovered | `md.sys.elevation.level2` |  | No longer part of the design spec |
-| md.comp.button.elevated.hovered.label-text.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.hovered.icon.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.hovered.icon.color | COLOR | Hovered | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.focused.state-layer.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.focused.state-layer.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.focused.state-layer.opacity | OPACITY | Focused | `md.sys.state.focus.state-layer-opacity` |  |  |
-| md.comp.button.elevated.focused.container.elevation | ELEVATION | Focused | `md.sys.elevation.level1` |  |  |
-| md.comp.button.elevated.focused.label-text.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.focused.label-text.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.focused.icon.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.focused.icon.color | COLOR | Focused | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.focused.icon.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.pressed.state-layer.opacity | OPACITY | Pressed | `md.sys.state.pressed.state-layer-opacity` |  |  |
-| md.comp.button.elevated.pressed.container.elevation | ELEVATION | Pressed | `md.sys.elevation.level1` |  |  |
-| md.comp.button.elevated.pressed.label-text.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.elevated.pressed.icon.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.unselected.pressed.icon.color | COLOR | Pressed | `md.sys.color.primary` |  |  |
-| md.comp.button.elevated.selected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
+| Token                                                        | Type      | Group    | Value                                      | Context values | Description                       |
+|--------------------------------------------------------------|-----------|----------|--------------------------------------------|----------------|-----------------------------------|
+| md.comp.button.elevated.container.color                      | COLOR     | Enabled  | `md.sys.color.surface-container-low`       |                |                                   |
+| md.comp.button.elevated.unselected.container.color           | COLOR     | Enabled  | `md.sys.color.surface-container-low`       |                |                                   |
+| md.comp.button.elevated.selected.container.color             | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.container.shadow-color               | COLOR     | Enabled  | `md.sys.color.shadow`                      |                |                                   |
+| md.comp.button.elevated.container.elevation                  | ELEVATION | Enabled  | `md.sys.elevation.level1`                  |                |                                   |
+| md.comp.button.elevated.label-text.color                     | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.label-text.color          | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.label-text.color            | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.icon.color                           | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.icon.color                | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.icon.color                  | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.disabled.container.color             | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.elevated.disabled.container.opacity           | OPACITY   | Disabled | 0.1                                        |                |                                   |
+| md.comp.button.elevated.disabled.container.elevation         | ELEVATION | Disabled | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.elevated.disabled.label-text.color            | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.elevated.disabled.label-text.opacity          | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.elevated.disabled.icon.color                  | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.elevated.disabled.icon.opacity                | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.elevated.hovered.state-layer.color            | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.hovered.state-layer.color | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.hovered.state-layer.color   | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.hovered.state-layer.opacity          | OPACITY   | Hovered  | `md.sys.state.hover.state-layer-opacity`   |                |                                   |
+| md.comp.button.elevated.hovered.container.elevation          | ELEVATION | Hovered  | `md.sys.elevation.level2`                  |                | No longer part of the design spec |
+| md.comp.button.elevated.hovered.label-text.color             | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.hovered.label-text.color  | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.hovered.label-text.color    | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.hovered.icon.color                   | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.hovered.icon.color        | COLOR     | Hovered  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.hovered.icon.color          | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.focused.state-layer.color            | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.focused.state-layer.color | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.focused.state-layer.color   | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.focused.state-layer.opacity          | OPACITY   | Focused  | `md.sys.state.focus.state-layer-opacity`   |                |                                   |
+| md.comp.button.elevated.focused.container.elevation          | ELEVATION | Focused  | `md.sys.elevation.level1`                  |                |                                   |
+| md.comp.button.elevated.focused.label-text.color             | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.focused.label-text.color  | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.focused.label-text.color    | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.focused.icon.color                   | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.focused.icon.color        | COLOR     | Focused  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.focused.icon.color          | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.pressed.state-layer.color            | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.pressed.state-layer.color | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.pressed.state-layer.color   | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.pressed.state-layer.opacity          | OPACITY   | Pressed  | `md.sys.state.pressed.state-layer-opacity` |                |                                   |
+| md.comp.button.elevated.pressed.container.elevation          | ELEVATION | Pressed  | `md.sys.elevation.level1`                  |                |                                   |
+| md.comp.button.elevated.pressed.label-text.color             | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.pressed.label-text.color  | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.pressed.label-text.color    | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.elevated.pressed.icon.color                   | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.unselected.pressed.icon.color        | COLOR     | Pressed  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.elevated.selected.pressed.icon.color          | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
 
 #### Button - Color - Filled (md.comp.button.filled)
 
 For filled buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.button.filled.container.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.filled.unselected.container.color | COLOR | Enabled | `md.sys.color.surface-container` |  |  |
-| md.comp.button.filled.selected.container.color | COLOR | Enabled | `md.sys.color.primary` |  |  |
-| md.comp.button.filled.container.shadow-color | COLOR | Enabled | `md.sys.color.shadow` |  |  |
-| md.comp.button.filled.container.elevation | ELEVATION | Enabled | `md.sys.elevation.level0` |  |  |
-| md.comp.button.filled.label-text.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.label-text.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.label-text.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.icon.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.icon.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.icon.color | COLOR | Enabled | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.disabled.container.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.filled.disabled.container.opacity | OPACITY | Disabled | 0.1 |  |  |
-| md.comp.button.filled.disabled.container.elevation | ELEVATION | Disabled | `md.sys.elevation.level0` |  |  |
-| md.comp.button.filled.disabled.label-text.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.filled.disabled.label-text.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.filled.disabled.icon.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.filled.disabled.icon.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.filled.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.hovered.state-layer.opacity | OPACITY | Hovered | `md.sys.state.hover.state-layer-opacity` |  |  |
-| md.comp.button.filled.hovered.container.elevation | ELEVATION | Hovered | `md.sys.elevation.level1` |  | No longer part of the design spec |
-| md.comp.button.filled.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.focused.state-layer.opacity | OPACITY | Focused | `md.sys.state.focus.state-layer-opacity` |  |  |
-| md.comp.button.filled.focused.container.elevation | ELEVATION | Focused | `md.sys.elevation.level0` |  |  |
-| md.comp.button.filled.focused.label-text.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.focused.icon.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.focused.icon.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.focused.icon.color | COLOR | Focused | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.pressed.state-layer.opacity | OPACITY | Pressed | `md.sys.state.pressed.state-layer-opacity` |  |  |
-| md.comp.button.filled.pressed.container.elevation | ELEVATION | Pressed | `md.sys.elevation.level0` |  |  |
-| md.comp.button.filled.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
-| md.comp.button.filled.unselected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.filled.selected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-primary` |  |  |
+| Token                                                      | Type      | Group    | Value                                      | Context values | Description                       |
+|------------------------------------------------------------|-----------|----------|--------------------------------------------|----------------|-----------------------------------|
+| md.comp.button.filled.container.color                      | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.filled.unselected.container.color           | COLOR     | Enabled  | `md.sys.color.surface-container`           |                |                                   |
+| md.comp.button.filled.selected.container.color             | COLOR     | Enabled  | `md.sys.color.primary`                     |                |                                   |
+| md.comp.button.filled.container.shadow-color               | COLOR     | Enabled  | `md.sys.color.shadow`                      |                |                                   |
+| md.comp.button.filled.container.elevation                  | ELEVATION | Enabled  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.filled.label-text.color                     | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.label-text.color          | COLOR     | Enabled  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.label-text.color            | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.icon.color                           | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.icon.color                | COLOR     | Enabled  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.icon.color                  | COLOR     | Enabled  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.disabled.container.color             | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.filled.disabled.container.opacity           | OPACITY   | Disabled | 0.1                                        |                |                                   |
+| md.comp.button.filled.disabled.container.elevation         | ELEVATION | Disabled | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.filled.disabled.label-text.color            | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.filled.disabled.label-text.opacity          | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.filled.disabled.icon.color                  | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.filled.disabled.icon.opacity                | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.filled.hovered.state-layer.color            | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.hovered.state-layer.color | COLOR     | Hovered  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.hovered.state-layer.color   | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.hovered.state-layer.opacity          | OPACITY   | Hovered  | `md.sys.state.hover.state-layer-opacity`   |                |                                   |
+| md.comp.button.filled.hovered.container.elevation          | ELEVATION | Hovered  | `md.sys.elevation.level1`                  |                | No longer part of the design spec |
+| md.comp.button.filled.hovered.label-text.color             | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.hovered.label-text.color  | COLOR     | Hovered  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.hovered.label-text.color    | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.hovered.icon.color                   | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.hovered.icon.color        | COLOR     | Hovered  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.hovered.icon.color          | COLOR     | Hovered  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.focused.state-layer.color            | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.focused.state-layer.color | COLOR     | Focused  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.focused.state-layer.color   | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.focused.state-layer.opacity          | OPACITY   | Focused  | `md.sys.state.focus.state-layer-opacity`   |                |                                   |
+| md.comp.button.filled.focused.container.elevation          | ELEVATION | Focused  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.filled.focused.label-text.color             | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.focused.label-text.color  | COLOR     | Focused  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.focused.label-text.color    | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.focused.icon.color                   | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.focused.icon.color        | COLOR     | Focused  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.focused.icon.color          | COLOR     | Focused  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.pressed.state-layer.color            | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.pressed.state-layer.color | COLOR     | Pressed  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.pressed.state-layer.color   | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.pressed.state-layer.opacity          | OPACITY   | Pressed  | `md.sys.state.pressed.state-layer-opacity` |                |                                   |
+| md.comp.button.filled.pressed.container.elevation          | ELEVATION | Pressed  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.filled.pressed.label-text.color             | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.pressed.label-text.color  | COLOR     | Pressed  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.pressed.label-text.color    | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.pressed.icon.color                   | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
+| md.comp.button.filled.unselected.pressed.icon.color        | COLOR     | Pressed  | `md.sys.color.on-surface-variant`          |                |                                   |
+| md.comp.button.filled.selected.pressed.icon.color          | COLOR     | Pressed  | `md.sys.color.on-primary`                  |                |                                   |
 
 #### Button - Color - Tonal (md.comp.button.tonal)
 
 For tonal buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.button.tonal.container.color | COLOR | Enabled | `md.sys.color.secondary-container` |  |  |
-| md.comp.button.tonal.unselected.container.color | COLOR | Enabled | `md.sys.color.secondary-container` |  |  |
-| md.comp.button.tonal.selected.container.color | COLOR | Enabled | `md.sys.color.secondary` |  |  |
-| md.comp.button.tonal.container.shadow-color | COLOR | Enabled | `md.sys.color.shadow` |  |  |
-| md.comp.button.tonal.container.elevation | ELEVATION | Enabled | `md.sys.elevation.level0` |  |  |
-| md.comp.button.tonal.label-text.color | COLOR | Enabled | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.label-text.color | COLOR | Enabled | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.label-text.color | COLOR | Enabled | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.icon.color | COLOR | Enabled | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.icon.color | COLOR | Enabled | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.icon.color | COLOR | Enabled | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.disabled.container.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.tonal.disabled.container.opacity | OPACITY | Disabled | 0.1 |  |  |
-| md.comp.button.tonal.disabled.container.elevation | ELEVATION | Disabled | `md.sys.elevation.level0` |  |  |
-| md.comp.button.tonal.disabled.label-text.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.tonal.disabled.label-text.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.tonal.disabled.icon.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.tonal.disabled.icon.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.tonal.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.hovered.state-layer.opacity | OPACITY | Hovered | `md.sys.state.hover.state-layer-opacity` |  |  |
-| md.comp.button.tonal.hovered.container.elevation | ELEVATION | Hovered | `md.sys.elevation.level1` |  | No longer part of the design spec |
-| md.comp.button.tonal.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.focused.state-layer.opacity | OPACITY | Focused | `md.sys.state.focus.state-layer-opacity` |  |  |
-| md.comp.button.tonal.focused.container.elevation | ELEVATION | Focused | `md.sys.elevation.level0` |  |  |
-| md.comp.button.tonal.focused.label-text.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.focused.icon.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.focused.icon.color | COLOR | Focused | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.focused.icon.color | COLOR | Focused | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.pressed.state-layer.opacity | OPACITY | Pressed | `md.sys.state.pressed.state-layer-opacity` |  |  |
-| md.comp.button.tonal.pressed.container.elevation | ELEVATION | Pressed | `md.sys.elevation.level0` |  |  |
-| md.comp.button.tonal.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-secondary` |  |  |
-| md.comp.button.tonal.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.unselected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-secondary-container` |  |  |
-| md.comp.button.tonal.selected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-secondary` |  |  |
+| Token                                                     | Type      | Group    | Value                                      | Context values | Description                       |
+|-----------------------------------------------------------|-----------|----------|--------------------------------------------|----------------|-----------------------------------|
+| md.comp.button.tonal.container.color                      | COLOR     | Enabled  | `md.sys.color.secondary-container`         |                |                                   |
+| md.comp.button.tonal.unselected.container.color           | COLOR     | Enabled  | `md.sys.color.secondary-container`         |                |                                   |
+| md.comp.button.tonal.selected.container.color             | COLOR     | Enabled  | `md.sys.color.secondary`                   |                |                                   |
+| md.comp.button.tonal.container.shadow-color               | COLOR     | Enabled  | `md.sys.color.shadow`                      |                |                                   |
+| md.comp.button.tonal.container.elevation                  | ELEVATION | Enabled  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.tonal.label-text.color                     | COLOR     | Enabled  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.label-text.color          | COLOR     | Enabled  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.label-text.color            | COLOR     | Enabled  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.icon.color                           | COLOR     | Enabled  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.icon.color                | COLOR     | Enabled  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.icon.color                  | COLOR     | Enabled  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.disabled.container.color             | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.tonal.disabled.container.opacity           | OPACITY   | Disabled | 0.1                                        |                |                                   |
+| md.comp.button.tonal.disabled.container.elevation         | ELEVATION | Disabled | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.tonal.disabled.label-text.color            | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.tonal.disabled.label-text.opacity          | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.tonal.disabled.icon.color                  | COLOR     | Disabled | `md.sys.color.on-surface`                  |                |                                   |
+| md.comp.button.tonal.disabled.icon.opacity                | OPACITY   | Disabled | 0.38                                       |                |                                   |
+| md.comp.button.tonal.hovered.state-layer.color            | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.hovered.state-layer.color | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.hovered.state-layer.color   | COLOR     | Hovered  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.hovered.state-layer.opacity          | OPACITY   | Hovered  | `md.sys.state.hover.state-layer-opacity`   |                |                                   |
+| md.comp.button.tonal.hovered.container.elevation          | ELEVATION | Hovered  | `md.sys.elevation.level1`                  |                | No longer part of the design spec |
+| md.comp.button.tonal.hovered.label-text.color             | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.hovered.label-text.color  | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.hovered.label-text.color    | COLOR     | Hovered  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.hovered.icon.color                   | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.hovered.icon.color        | COLOR     | Hovered  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.hovered.icon.color          | COLOR     | Hovered  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.focused.state-layer.color            | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.focused.state-layer.color | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.focused.state-layer.color   | COLOR     | Focused  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.focused.state-layer.opacity          | OPACITY   | Focused  | `md.sys.state.focus.state-layer-opacity`   |                |                                   |
+| md.comp.button.tonal.focused.container.elevation          | ELEVATION | Focused  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.tonal.focused.label-text.color             | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.focused.label-text.color  | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.focused.label-text.color    | COLOR     | Focused  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.focused.icon.color                   | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.focused.icon.color        | COLOR     | Focused  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.focused.icon.color          | COLOR     | Focused  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.pressed.state-layer.color            | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.pressed.state-layer.color | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.pressed.state-layer.color   | COLOR     | Pressed  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.pressed.state-layer.opacity          | OPACITY   | Pressed  | `md.sys.state.pressed.state-layer-opacity` |                |                                   |
+| md.comp.button.tonal.pressed.container.elevation          | ELEVATION | Pressed  | `md.sys.elevation.level0`                  |                |                                   |
+| md.comp.button.tonal.pressed.label-text.color             | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.pressed.label-text.color  | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.pressed.label-text.color    | COLOR     | Pressed  | `md.sys.color.on-secondary`                |                |                                   |
+| md.comp.button.tonal.pressed.icon.color                   | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.unselected.pressed.icon.color        | COLOR     | Pressed  | `md.sys.color.on-secondary-container`      |                |                                   |
+| md.comp.button.tonal.selected.pressed.icon.color          | COLOR     | Pressed  | `md.sys.color.on-secondary`                |                |                                   |
 
 #### Button - Color - Outlined (md.comp.button.outlined)
 
 For outlined buttons.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.button.outlined.outline.color | COLOR | Enabled | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.selected.container.color | COLOR | Enabled | `md.sys.color.inverse-surface` |  |  |
-| md.comp.button.outlined.label-text.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.label-text.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.label-text.color | COLOR | Enabled | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.icon.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.icon.color | COLOR | Enabled | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.icon.color | COLOR | Enabled | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.disabled.outline.color | COLOR | Disabled | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.unselected.disabled.outline.color | COLOR | Disabled | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.selected.disabled.container.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.outlined.disabled.container.opacity | OPACITY | Disabled | 0.1 |  |  |
-| md.comp.button.outlined.disabled.label-text.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.outlined.disabled.label-text.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.outlined.disabled.icon.color | COLOR | Disabled | `md.sys.color.on-surface` |  |  |
-| md.comp.button.outlined.disabled.icon.opacity | OPACITY | Disabled | 0.38 |  |  |
-| md.comp.button.outlined.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.hovered.state-layer.color | COLOR | Hovered | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.hovered.state-layer.opacity | OPACITY | Hovered | `md.sys.state.hover.state-layer-opacity` |  |  |
-| md.comp.button.outlined.hovered.outline.color | COLOR | Hovered | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.unselected.hovered.outline.color | COLOR | Hovered | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.hovered.label-text.color | COLOR | Hovered | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.hovered.icon.color | COLOR | Hovered | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.hovered.icon.color | COLOR | Hovered | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.focused.state-layer.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.focused.state-layer.color | COLOR | Focused | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.focused.state-layer.opacity | OPACITY | Focused | `md.sys.state.focus.state-layer-opacity` |  |  |
-| md.comp.button.outlined.focused.outline.color | COLOR | Focused | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.unselected.focused.outline.color | COLOR | Focused | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.focused.label-text.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.focused.label-text.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.focused.label-text.color | COLOR | Focused | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.focused.icon.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.focused.icon.color | COLOR | Focused | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.focused.icon.color | COLOR | Focused | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.pressed.state-layer.color | COLOR | Pressed | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.pressed.state-layer.opacity | OPACITY | Pressed | `md.sys.state.pressed.state-layer-opacity` |  |  |
-| md.comp.button.outlined.pressed.outline.color | COLOR | Pressed | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.unselected.pressed.outline.color | COLOR | Pressed | `md.sys.color.outline-variant` |  |  |
-| md.comp.button.outlined.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.pressed.label-text.color | COLOR | Pressed | `md.sys.color.inverse-on-surface` |  |  |
-| md.comp.button.outlined.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.unselected.pressed.icon.color | COLOR | Pressed | `md.sys.color.on-surface-variant` |  |  |
-| md.comp.button.outlined.selected.pressed.icon.color | COLOR | Pressed | `md.sys.color.inverse-on-surface` |  |  |
+| Token                                                        | Type    | Group    | Value                                      | Context values | Description |
+|--------------------------------------------------------------|---------|----------|--------------------------------------------|----------------|-------------|
+| md.comp.button.outlined.outline.color                        | COLOR   | Enabled  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.selected.container.color             | COLOR   | Enabled  | `md.sys.color.inverse-surface`             |                |             |
+| md.comp.button.outlined.label-text.color                     | COLOR   | Enabled  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.label-text.color          | COLOR   | Enabled  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.label-text.color            | COLOR   | Enabled  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.icon.color                           | COLOR   | Enabled  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.icon.color                | COLOR   | Enabled  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.icon.color                  | COLOR   | Enabled  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.disabled.outline.color               | COLOR   | Disabled | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.unselected.disabled.outline.color    | COLOR   | Disabled | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.selected.disabled.container.color    | COLOR   | Disabled | `md.sys.color.on-surface`                  |                |             |
+| md.comp.button.outlined.disabled.container.opacity           | OPACITY | Disabled | 0.1                                        |                |             |
+| md.comp.button.outlined.disabled.label-text.color            | COLOR   | Disabled | `md.sys.color.on-surface`                  |                |             |
+| md.comp.button.outlined.disabled.label-text.opacity          | OPACITY | Disabled | 0.38                                       |                |             |
+| md.comp.button.outlined.disabled.icon.color                  | COLOR   | Disabled | `md.sys.color.on-surface`                  |                |             |
+| md.comp.button.outlined.disabled.icon.opacity                | OPACITY | Disabled | 0.38                                       |                |             |
+| md.comp.button.outlined.hovered.state-layer.color            | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.hovered.state-layer.color | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.hovered.state-layer.color   | COLOR   | Hovered  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.hovered.state-layer.opacity          | OPACITY | Hovered  | `md.sys.state.hover.state-layer-opacity`   |                |             |
+| md.comp.button.outlined.hovered.outline.color                | COLOR   | Hovered  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.unselected.hovered.outline.color     | COLOR   | Hovered  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.hovered.label-text.color             | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.hovered.label-text.color  | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.hovered.label-text.color    | COLOR   | Hovered  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.hovered.icon.color                   | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.hovered.icon.color        | COLOR   | Hovered  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.hovered.icon.color          | COLOR   | Hovered  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.focused.state-layer.color            | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.focused.state-layer.color | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.focused.state-layer.color   | COLOR   | Focused  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.focused.state-layer.opacity          | OPACITY | Focused  | `md.sys.state.focus.state-layer-opacity`   |                |             |
+| md.comp.button.outlined.focused.outline.color                | COLOR   | Focused  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.unselected.focused.outline.color     | COLOR   | Focused  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.focused.label-text.color             | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.focused.label-text.color  | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.focused.label-text.color    | COLOR   | Focused  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.focused.icon.color                   | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.focused.icon.color        | COLOR   | Focused  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.focused.icon.color          | COLOR   | Focused  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.pressed.state-layer.color            | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.pressed.state-layer.color | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.pressed.state-layer.color   | COLOR   | Pressed  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.pressed.state-layer.opacity          | OPACITY | Pressed  | `md.sys.state.pressed.state-layer-opacity` |                |             |
+| md.comp.button.outlined.pressed.outline.color                | COLOR   | Pressed  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.unselected.pressed.outline.color     | COLOR   | Pressed  | `md.sys.color.outline-variant`             |                |             |
+| md.comp.button.outlined.pressed.label-text.color             | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.pressed.label-text.color  | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.pressed.label-text.color    | COLOR   | Pressed  | `md.sys.color.inverse-on-surface`          |                |             |
+| md.comp.button.outlined.pressed.icon.color                   | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.unselected.pressed.icon.color        | COLOR   | Pressed  | `md.sys.color.on-surface-variant`          |                |             |
+| md.comp.button.outlined.selected.pressed.icon.color          | COLOR   | Pressed  | `md.sys.color.inverse-on-surface`          |                |             |
 
 ## States
 

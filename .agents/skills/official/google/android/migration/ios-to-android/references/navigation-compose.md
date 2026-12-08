@@ -1,8 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill maps iOS SwiftUI navigation constructs to their Android Jetpack
-Compose equivalents.
+This skill maps iOS SwiftUI navigation constructs to their Android Jetpack Compose equivalents.
 
 **Official Reference Links:**
 
@@ -10,8 +9,7 @@ Compose equivalents.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS SwiftUI implementation (using `NavigationStack` or `NavigationView`) is **Mandatory**.
 - **Software Requirements:** Kotlin 1.9.20+ (or Kotlin 2.0+), Kotlin Serialization Plugin (`org.jetbrains.kotlin.plugin.serialization`), Android Gradle Plugin (AGP) 8.0+, and Jetpack Compose Navigation (`androidx.navigation:navigation-compose:2.8.0+`, required for type-safe route serialization) are **Mandatory**.
@@ -26,19 +24,18 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Term | Android/Compose Equivalent | Definition |
-|---|---|---|
-| `NavigationStack` | `NavHost` | The component that renders the UI based on the current navigation state and defines the navigation graph. |
-| `NavigationLink` | `navController.navigate()` | The action that triggers a transition to a new screen. |
-| `UINavigationController` | `NavController` | The central API that manages app navigation, holding the backstack. |
-| `navigationDestination` | `composable<T>` destination | The mapping of a route key to a specific Composable screen in the graph. |
-| `Environment(\.dismiss)` | `navController.popBackStack()` | The action to navigate back or dismiss the current screen. |
-| `.navigationDestination(for:)` | `@Serializable` data class | The definition of a route and its parameters using serialization. |
+| iOS Term                       | Android/Compose Equivalent     | Definition                                                                                                |
+|--------------------------------|--------------------------------|-----------------------------------------------------------------------------------------------------------|
+| `NavigationStack`              | `NavHost`                      | The component that renders the UI based on the current navigation state and defines the navigation graph. |
+| `NavigationLink`               | `navController.navigate()`     | The action that triggers a transition to a new screen.                                                    |
+| `UINavigationController`       | `NavController`                | The central API that manages app navigation, holding the backstack.                                       |
+| `navigationDestination`        | `composable<T>` destination    | The mapping of a route key to a specific Composable screen in the graph.                                  |
+| `Environment(\.dismiss)`       | `navController.popBackStack()` | The action to navigate back or dismiss the current screen.                                                |
+| `.navigationDestination(for:)` | `@Serializable` data class     | The definition of a route and its parameters using serialization.                                         |
 
 ## Setup \& Dependencies
 
-You **Must** add the following dependencies to your `build.gradle.kts` file to
-enable type-safe navigation:
+You **Must** add the following dependencies to your `build.gradle.kts` file to enable type-safe navigation:
 
 ```kotlin
 dependencies {
@@ -48,39 +45,22 @@ dependencies {
 }
 ```
 
-You **Must** also apply the Kotlin Serialization plugin in your
-`build.gradle.kts`:
-`kotlin
-plugins {
-kotlin("plugin.serialization") version "1.9.20" // Match your Kotlin version
-}`
+You **Must** also apply the Kotlin Serialization plugin in your `build.gradle.kts`: `kotlin plugins { kotlin("plugin.serialization") version "1.9.20" // Match your Kotlin version }`
 
 ## Instructions: Mapping Concepts
 
 ### 1. Defining Routes
 
-Map iOS dynamic destination resolution to Android `@Serializable` data classes
-for type safety.
+Map iOS dynamic destination resolution to Android `@Serializable` data classes for type safety.
 
 - **Input:** A destination identifier and its parameters.
 - **Output:** A type-safe route definition.
 
-**iOS**
-`swift
-// In iOS, routes are often resolved dynamically via types
-.navigationDestination(for: Profile.self) { profile in
-ProfileView(id: profile.id)
-}`
+**iOS** `swift // In iOS, routes are often resolved dynamically via types .navigationDestination(for: Profile.self) { profile in ProfileView(id: profile.id) }`
 
-**Android**
-\`\`\`kotlin
-// In Compose 2.8.0+, routes are defined by serializable objects
-@Serializable
-data class ProfileRoute(val id: String)
+**Android** \`\`\`kotlin // In Compose 2.8.0+, routes are defined by serializable objects @Serializable data class ProfileRoute(val id: String)
 
-@Serializable
-object HomeRoute
-\`\`\`
+@Serializable object HomeRoute \`\`\`
 
 ### 2. Setting up the Navigation Graph
 
@@ -89,18 +69,11 @@ Map iOS `NavigationStack` to Android `NavHost`.
 - **Input:** A `NavController` instance and a start destination.
 - **Output:** A rendered UI based on the current destination in the graph.
 
-**iOS**
-`swift
-NavigationStack {
-ContentView()
-}`
+**iOS** `swift NavigationStack { ContentView() }`
 
-**Android**
-\`\`\`kotlin
-val navController = rememberNavController()
+**Android** \`\`\`kotlin val navController = rememberNavController()
 
-NavHost(navController = navController, startDestination = HomeRoute) {
-composable { HomeScreen( onProfileClick = { id -\> navController.navigate(ProfileRoute(id)) } ) } composable { backStackEntry -\> // Extract arguments type-safely val profile = backStackEntry.toRoute() ProfileScreen(id = profile.id) } } \`\`\`
+NavHost(navController = navController, startDestination = HomeRoute) { composable { HomeScreen( onProfileClick = { id -\> navController.navigate(ProfileRoute(id)) } ) } composable { backStackEntry -\> // Extract arguments type-safely val profile = backStackEntry.toRoute() ProfileScreen(id = profile.id) } } \`\`\`
 
 ### 3. Navigating to a Destination
 
@@ -109,18 +82,9 @@ Map iOS `NavigationLink` to `navController.navigate()`.
 - **Input:** The target route object with arguments.
 - **Output:** The backstack is updated, and the app navigates to the new screen.
 
-**iOS**
-`swift
-NavigationLink(value: user) {
-Text("View Profile")
-}`
+**iOS** `swift NavigationLink(value: user) { Text("View Profile") }`
 
-**Android**
-`kotlin
-// Triggered via callback from the View to maintain decoupling
-onProfileClick = { id ->
-navController.navigate(ProfileRoute(id))
-}`
+**Android** `kotlin // Triggered via callback from the View to maintain decoupling onProfileClick = { id -> navController.navigate(ProfileRoute(id)) }`
 
 ### 4. Back Navigation
 
@@ -129,15 +93,9 @@ Map iOS dismiss environment to Android `popBackStack()`.
 - **Input:** None.
 - **Output:** The top screen is removed from the backstack.
 
-**iOS**
-`swift
-@Environment(\.dismiss) var dismiss
-// ...
-dismiss()`
+**iOS** `swift @Environment(\.dismiss) var dismiss // ... dismiss()`
 
-**Android**
-`kotlin
-navController.popBackStack()`
+**Android** `kotlin navController.popBackStack()`
 
 ### 5. Handling Deep Links
 
@@ -146,15 +104,9 @@ Map iOS deep link handling to Compose type-safe deep links.
 - **Input:** A deep link URL pattern.
 - **Output:** Automatic navigation to the screen when the app is opened via link.
 
-**iOS**
-`swift
-.onOpenURL { url in
-// Handle URL manually
-}`
+**iOS** `swift .onOpenURL { url in // Handle URL manually }`
 
-**Android**
-\`\`\`kotlin
-val deepLinkUri = "https://example.com/profile/{id}"
+**Android** \`\`\`kotlin val deepLinkUri = "https://example.com/profile/{id}"
 
 composable( deepLinks = listOf( navDeepLink(basePath = "https://example.com/profile") ) ) { backStackEntry -\> val profile = backStackEntry.toRoute() ProfileScreen(id = profile.id) } \`\`\`
 
@@ -165,25 +117,11 @@ Map iOS `TabView` to Android Compose `NavigationBar` with state preservation.
 - **Input:** A list of top-level destinations and the `NavController`.
 - **Output:** A persistent bottom bar that switches screens while retaining their scroll state.
 
-**iOS**
-`swift
-TabView {
-HomeView()
-.tabItem { Label("Home", systemImage: "house") }
-SettingsView()
-.tabItem { Label("Settings", systemImage: "gear") }
-}`
+**iOS** `swift TabView { HomeView() .tabItem { Label("Home", systemImage: "house") } SettingsView() .tabItem { Label("Settings", systemImage: "gear") } }`
 
-**Android**
-\`\`\`kotlin
-val items = listOf(HomeRoute, SettingsRoute)
-val navController = rememberNavController()
+**Android** \`\`\`kotlin val items = listOf(HomeRoute, SettingsRoute) val navController = rememberNavController()
 
-Scaffold(
-bottomBar = {
-NavigationBar {
-val navBackStackEntry by navController.currentBackStackEntryAsState()
-val currentDestination = navBackStackEntry?.destination
+Scaffold( bottomBar = { NavigationBar { val navBackStackEntry by navController.currentBackStackEntryAsState() val currentDestination = navBackStackEntry?.destination
 
            items.forEach { screen ->
                NavigationBarItem(
@@ -211,10 +149,7 @@ val currentDestination = navBackStackEntry?.destination
            }
        }
 
-}
-) { innerPadding -\>
-NavHost(navController, startDestination = HomeRoute, Modifier.padding(innerPadding)) {
-composable { HomeScreen() } composable { SettingsScreen() } } } \`\`\`
+} ) { innerPadding -\> NavHost(navController, startDestination = HomeRoute, Modifier.padding(innerPadding)) { composable { HomeScreen() } composable { SettingsScreen() } } } \`\`\`
 
 ### 7. Custom Transitions
 
@@ -223,70 +158,24 @@ Map iOS transition animations to Compose Navigation transition parameters.
 - **Input:** Navigation action triggering a screen change.
 - **Output:** Visual transition effect (e.g., slide, fade) applied to the entering and exiting screens.
 
-**iOS**
-`swift
-// iOS typically uses system defaults or complex UIViewControllerTransitioningDelegate
-NavigationStack {
-// ...
-}
-// SwiftUI transitions are often defined on the view itself
-.transition(.slide)`
+**iOS** `swift // iOS typically uses system defaults or complex UIViewControllerTransitioningDelegate NavigationStack { // ... } // SwiftUI transitions are often defined on the view itself .transition(.slide)`
 
-**Android**
-`kotlin
-composable<ProfileRoute>(
-enterTransition = {
-slideIntoContainer(
-AnimatedContentTransitionScope.SlideDirection.Left,
-animationSpec = tween(500)
-)
-},
-exitTransition = {
-slideOutOfContainer(
-AnimatedContentTransitionScope.SlideDirection.Left,
-animationSpec = tween(500)
-)
-},
-popEnterTransition = {
-slideIntoContainer(
-AnimatedContentTransitionScope.SlideDirection.Right,
-animationSpec = tween(500)
-)
-},
-popExitTransition = {
-slideOutOfContainer(
-AnimatedContentTransitionScope.SlideDirection.Right,
-animationSpec = tween(500)
-)
-}
-) { backStackEntry ->
-val profile = backStackEntry.toRoute<ProfileRoute>()
-ProfileScreen(id = profile.id)
-}`
+**Android** `kotlin composable<ProfileRoute>( enterTransition = { slideIntoContainer( AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(500) ) }, exitTransition = { slideOutOfContainer( AnimatedContentTransitionScope.SlideDirection.Left, animationSpec = tween(500) ) }, popEnterTransition = { slideIntoContainer( AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(500) ) }, popExitTransition = { slideOutOfContainer( AnimatedContentTransitionScope.SlideDirection.Right, animationSpec = tween(500) ) } ) { backStackEntry -> val profile = backStackEntry.toRoute<ProfileRoute>() ProfileScreen(id = profile.id) }`
 
 ### 8. Nested Navigation Graphs
 
-Map iOS child coordinators or separate flows to Compose nested navigation
-graphs.
+Map iOS child coordinators or separate flows to Compose nested navigation graphs.
 
 - **Input:** A group of related destinations.
 - **Output:** A modular, nested graph within the main navigation graph.
 
-**iOS**
-`swift
-// iOS handles this via child coordinators or separate NavigationStacks`
+**iOS** `swift // iOS handles this via child coordinators or separate NavigationStacks`
 
-**Android**
-\`\`\`kotlin
-// Define a route for the graph itself
-@Serializable
-object ProfileGraph
+**Android** \`\`\`kotlin // Define a route for the graph itself @Serializable object ProfileGraph
 
-NavHost(navController, startDestination = HomeRoute) {
-composable { /\* ... \*/ }
+NavHost(navController, startDestination = HomeRoute) { composable { /\* ... \*/ }
 
-// Nested graph
-navigation(startDestination = ProfileRoute) { composable { backStackEntry -\> val profile = backStackEntry.toRoute() ProfileScreen(id = profile.id) } composable { ProfileSettingsScreen() } } } \`\`\`
+// Nested graph navigation(startDestination = ProfileRoute) { composable { backStackEntry -\> val profile = backStackEntry.toRoute() ProfileScreen(id = profile.id) } composable { ProfileSettingsScreen() } } } \`\`\`
 
 ### 9. Returning a Result to the Previous Screen
 
@@ -295,27 +184,13 @@ Map iOS callback patterns or delegates to Compose saved state handle results.
 - **Input:** A screen that needs to return data.
 - **Output:** Data is passed back to the previous screen in the backstack.
 
-**iOS**
-`swift
-// iOS typically uses delegates or closures to return data`
+**iOS** `swift // iOS typically uses delegates or closures to return data`
 
-**Android**
-\`\`\`kotlin
-// In the destination screen that returns a result
-val result = "New Data"
-navController.previousBackStackEntry?.savedStateHandle?.set("key", result)
-navController.popBackStack()
+**Android** \`\`\`kotlin // In the destination screen that returns a result val result = "New Data" navController.previousBackStackEntry?.savedStateHandle?.set("key", result) navController.popBackStack()
 
-// In the source screen that is waiting for a result
-val navBackStackEntry = navController.currentBackStackEntry
-val resultFlow = navBackStackEntry?.savedStateHandle?.getStateFlow("key", null) val result by resultFlow.collectAsStateWithLifecycle()
+// In the source screen that is waiting for a result val navBackStackEntry = navController.currentBackStackEntry val resultFlow = navBackStackEntry?.savedStateHandle?.getStateFlow("key", null) val result by resultFlow.collectAsStateWithLifecycle()
 
-LaunchedEffect(result) {
-if (result != null) {
-// Process the result
-// ...
-// Clear the result after consuming it
-navBackStackEntry?.savedStateHandle?.remove("key") } } \`\`\`
+LaunchedEffect(result) { if (result != null) { // Process the result // ... // Clear the result after consuming it navBackStackEntry?.savedStateHandle?.remove("key") } } \`\`\`
 
 ## Quality Control: Antipatterns
 

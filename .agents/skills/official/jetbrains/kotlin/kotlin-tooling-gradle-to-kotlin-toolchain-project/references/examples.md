@@ -1,7 +1,6 @@
 # Migration patterns
 
-Lifted from one real migration (Gradle + Ktor + Exposed + MongoDB + Postgres service). Adapt names, scopes,
-and versions.
+Lifted from one real migration (Gradle + Ktor + Exposed + MongoDB + Postgres service). Adapt names, scopes, and versions.
 
 ## 1. `project.yaml`
 
@@ -25,8 +24,7 @@ plugins:
 
 ## 2. Root `module.yaml` — JVM/Ktor app
 
-`layout: maven-like` keeps `src/main/kotlin` and friends where Gradle had them. `release`/`ktlint`/`package`
-use the `enabled` shorthand; `jib`/`detekt` must use the long form because they carry settings.
+`layout: maven-like` keeps `src/main/kotlin` and friends where Gradle had them. `release`/`ktlint`/`package` use the `enabled` shorthand; `jib`/`detekt` must use the long form because they carry settings.
 
 ```yaml
 product: jvm/app
@@ -96,8 +94,7 @@ test-dependencies:
 // so Dependabot's `package-ecosystem: gradle` detector finds the project. See .github/dependabot.yml.
 ```
 
-Dependabot gates on `SUPPORTED_BUILD_FILE_NAMES = %w(build.gradle build.gradle.kts)` —
-<https://github.com/dependabot/dependabot-core/blob/main/gradle/lib/dependabot/gradle/file_fetcher.rb>.
+Dependabot gates on `SUPPORTED_BUILD_FILE_NAMES = %w(build.gradle build.gradle.kts)` — <https://github.com/dependabot/dependabot-core/blob/main/gradle/lib/dependabot/gradle/file_fetcher.rb>.
 
 ## 4. `.sdkmanrc`
 
@@ -111,9 +108,7 @@ kotlintoolchain=0.11.0
 
 ## 5. `gradle/libs.versions.toml` cleanup
 
-Remove the whole `[plugins]` block and any `[versions]` key that only fed it (`kotlin`,
-`axion-release-plugin`, `jib-plugin`, `ktlint-plugin`, `detekt-plugin`). Then add entries for every
-coordinate the local plugins use, so Dependabot tracks them:
+Remove the whole `[plugins]` block and any `[versions]` key that only fed it (`kotlin`, `axion-release-plugin`, `jib-plugin`, `ktlint-plugin`, `detekt-plugin`). Then add entries for every coordinate the local plugins use, so Dependabot tracks them:
 
 ```toml
 # Linters
@@ -143,9 +138,7 @@ slf4j-nop = { module = "org.slf4j:slf4j-nop", version.ref = "slf4j" }
 
 ### `[bundles]` → module templates
 
-`$libs.bundles.*` doesn't exist. Each bundle with 2+ consumers becomes a root-level
-`<name>.module-template.yaml` that also carries the settings, test deps, and repositories that used to sit
-next to the bundle in `build.gradle.kts`. Delete the `[bundles]` block afterwards.
+`$libs.bundles.*` doesn't exist. Each bundle with 2+ consumers becomes a root-level `<name>.module-template.yaml` that also carries the settings, test deps, and repositories that used to sit next to the bundle in `build.gradle.kts`. Delete the `[bundles]` block afterwards.
 
 ```toml
 # gradle/libs.versions.toml — before
@@ -221,15 +214,11 @@ dependencies:
   - $libs.arrow.core                   # appended to the template's list
 ```
 
-Check the result with `./kotlin show dependencies -m orders` and diff it against the Gradle build's
-configuration — a missing template `apply:` looks exactly like a dropped bundle.
+Check the result with `./kotlin show dependencies -m orders` and diff it against the Gradle build's configuration — a missing template `apply:` looks exactly like a dropped bundle.
 
 ## 6. The smallest plugin: `package`
 
-Stages the application JAR at `${module.rootDir}/build/libs/${module.name}.jar` — the stable path Gradle's
-`application` plugin used to publish, so CI never touches Toolchain internals
-(`build/tasks/_<module>_jarJvm/<module>-jvm.jar`). `${module.jar}` auto-wires the `:jarJvm` dependency, so
-`./kotlin do package` builds the JAR first.
+Stages the application JAR at `${module.rootDir}/build/libs/${module.name}.jar` — the stable path Gradle's `application` plugin used to publish, so CI never touches Toolchain internals (`build/tasks/_<module>_jarJvm/<module>-jvm.jar`). `${module.jar}` auto-wires the `:jarJvm` dependency, so `./kotlin do package` builds the JAR first.
 
 ```yaml
 # plugins/package/module.yaml
@@ -297,8 +286,7 @@ commands:
 
 ## 7. Detekt `useTypeResolution` patch
 
-Gates the vendored plugin's unconditional `--classpath` behind an opt-in so the default matches Gradle's
-default `detekt` task.
+Gates the vendored plugin's unconditional `--classpath` behind an opt-in so the default matches Gradle's default `detekt` task.
 
 ```kotlin
 // plugins/detekt/src/Settings.kt
@@ -332,8 +320,7 @@ if (commonParameters.settings.useTypeResolution) {
 
 ## 8. Preserving a legacy `release.properties` contract
 
-If application source already reads its version from `release.properties` (key=value), add a sibling task
-that writes that exact format instead of changing the source.
+If application source already reads its version from `release.properties` (key=value), add a sibling task that writes that exact format instead of changing the source.
 
 ```kotlin
 // plugins/release/src/tasks/WriteReleaseProperties.kt
@@ -390,9 +377,7 @@ generated:
 
 ## 9. Release plugin on the root module — break the task loop
 
-When `${module.rootDir}` is the project root (which contains `build/`), dependency inference treats every
-build output as an input of any task taking `@Input moduleRootDir: Path`, giving
-"Task dependency loop detected" on `./kotlin show modules` or `build`. Opt out on every such parameter:
+When `${module.rootDir}` is the project root (which contains `build/`), dependency inference treats every build output as an input of any task taking `@Input moduleRootDir: Path`, giving "Task dependency loop detected" on `./kotlin show modules` or `build`. Opt out on every such parameter:
 
 ```kotlin
 @TaskAction
@@ -404,8 +389,7 @@ fun currentVersion(
 
 ## 10. `.github/workflows/ci.yml`
 
-No `setup-java`; the wrapper provisions its JDK. The upload path is the stable `build/libs/` from the
-`package` plugin.
+No `setup-java`; the wrapper provisions its JDK. The upload path is the stable `build/libs/` from the `package` plugin.
 
 ```yaml
 name: CI
@@ -443,8 +427,7 @@ jobs:
 
 ## 11. `.github/workflows/release.yml` — the version-capture step
 
-Full workflow: registry login → `checkout` with `fetch-depth: 0` → verify → tag → capture version → publish.
-The only non-obvious part:
+Full workflow: registry login → `checkout` with `fetch-depth: 0` → verify → tag → capture version → publish. The only non-obvious part:
 
 ```yaml
       - name: Tag release
@@ -462,13 +445,11 @@ The only non-obvious part:
         run: ./kotlin do jib
 ```
 
-Dynamic image tags reach the plugin through an env var read inside the task action (no `-P`/`-D`). Document
-the variable in the plugin's README.
+Dynamic image tags reach the plugin through an env var read inside the task action (no `-P`/`-D`). Document the variable in the plugin's README.
 
 ## 12. `.github/dependabot.yml`
 
-Group the new local-plugin runtime libraries so Dependabot consolidates PRs, and drop pre-existing groups
-whose patterns no longer match the catalog.
+Group the new local-plugin runtime libraries so Dependabot consolidates PRs, and drop pre-existing groups whose patterns no longer match the catalog.
 
 ```yaml
 version: 2
@@ -503,5 +484,4 @@ Replace the Gradle-specific lines with:
 build/
 ```
 
-The Toolchain's other caches live outside the repo (`~/Library/Caches/JetBrains/Kotlin/`,
-`~/.cache/JetBrains/Kotlin/` on Mac).
+The Toolchain's other caches live outside the repo (`~/Library/Caches/JetBrains/Kotlin/`, `~/.cache/JetBrains/Kotlin/` on Mac).

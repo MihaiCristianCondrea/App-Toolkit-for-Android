@@ -1,46 +1,18 @@
-When you start an activity from a notification, you must preserve the user's
-expected navigation experience. Tapping the Back button must take the user back
-through the app's normal work flow to the Home screen, and opening the Recents
-screen must show the activity as a separate task. To preserve this navigation
-experience, start the activity in a fresh task.
+When you start an activity from a notification, you must preserve the user's expected navigation experience. Tapping the Back button must take the user back through the app's normal work flow to the Home screen, and opening the Recents screen must show the activity as a separate task. To preserve this navigation experience, start the activity in a fresh task.
 
-The basic approach to set the tap behavior for your notification is described in
-[Create a basic
-notification](https://developer.android.com/develop/ui/views/notifications/build-notification#SimpleNotification).
-This page describes how to set up a
-[`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) for your
-notification's action so it creates a fresh [task and back
-stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack). How you do
-this
-depends on which type of activity you're starting:
+The basic approach to set the tap behavior for your notification is described in [Create a basic notification](https://developer.android.com/develop/ui/views/notifications/build-notification#SimpleNotification). This page describes how to set up a [`PendingIntent`](https://developer.android.com/reference/android/app/PendingIntent) for your notification's action so it creates a fresh [task and back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack). How you do this depends on which type of activity you're starting:
 
-Regular activity
-:   This is an activity that exists as a part of your app's normal UX flow. When
-the user arrives in the activity from the notification, the new task must
-include a complete back stack, letting the user tap the Back button to navigate
-up the app hierarchy.
+Regular activity :   This is an activity that exists as a part of your app's normal UX flow. When the user arrives in the activity from the notification, the new task must include a complete back stack, letting the user tap the Back button to navigate up the app hierarchy.
 
-Special activity
-:   The user only sees this activity if it's started from a notification. In a
-sense, this activity extends the notification UI by providing information that
-is difficult to display in the notification itself. This activity doesn't need a
-back stack.
+Special activity :   The user only sees this activity if it's started from a notification. In a sense, this activity extends the notification UI by providing information that is difficult to display in the notification itself. This activity doesn't need a back stack.
 
 ## Set up a regular activity PendingIntent
 
-To start a regular activity from your notification, set up the `PendingIntent`
-using [
-`TaskStackBuilder`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder)
-so that it creates a new back stack as follows.
+To start a regular activity from your notification, set up the `PendingIntent` using [ `TaskStackBuilder`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder) so that it creates a new back stack as follows.
 
 ### Define your app's Activity hierarchy
 
-Define the natural hierarchy for your activities by adding the
-[
-`android:parentActivityName`](https://developer.android.com/guide/topics/manifest/activity-element#parent)
-attribute to each [
-`<activity>`](https://developer.android.com/guide/topics/manifest/activity-element)
-element in your app manifest file. See the following example:
+Define the natural hierarchy for your activities by adding the [ `android:parentActivityName`](https://developer.android.com/guide/topics/manifest/activity-element#parent) attribute to each [ `<activity>`](https://developer.android.com/guide/topics/manifest/activity-element) element in your app manifest file. See the following example:
 
 ```xml
 
@@ -55,18 +27,9 @@ element in your app manifest file. See the following example:
 
 ### Build a PendingIntent with a back stack
 
-To start an activity that includes a back stack of activities, create an
-instance of `TaskStackBuilder` and call
-[
-`addNextIntentWithParentStack()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#addNextIntentWithParentStack(android.content.Intent)),
-passing it the [`Intent`](https://developer.android.com/reference/android/content/Intent) for the
-activity you want to start.
+To start an activity that includes a back stack of activities, create an instance of `TaskStackBuilder` and call [ `addNextIntentWithParentStack()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#addNextIntentWithParentStack(android.content.Intent)), passing it the [`Intent`](https://developer.android.com/reference/android/content/Intent) for the activity you want to start.
 
-As long as you define the parent activity for each activity as described
-earlier, you can call
-[
-`getPendingIntent()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#getPendingIntent(int,int))
-to receive a `PendingIntent` that includes the entire back stack.
+As long as you define the parent activity for each activity as described earlier, you can call [ `getPendingIntent()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#getPendingIntent(int,int)) to receive a `PendingIntent` that includes the entire back stack.
 
 ### Kotlin
 
@@ -101,11 +64,7 @@ PendingIntent resultPendingIntent =
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
 ```
 
-If necessary, you can add arguments to `Intent` objects in the stack by calling
-[
-`TaskStackBuilder.editIntentAt()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#editIntentAt(int)).
-This is sometimes necessary to ensure that an activity in the back stack
-displays meaningful data when the user navigates to it.
+If necessary, you can add arguments to `Intent` objects in the stack by calling [ `TaskStackBuilder.editIntentAt()`](https://developer.android.com/reference/androidx/core/app/TaskStackBuilder#editIntentAt(int)). This is sometimes necessary to ensure that an activity in the back stack displays meaningful data when the user navigates to it.
 
 Then you can pass the `PendingIntent` to the notification as usual:
 
@@ -133,27 +92,13 @@ notificationManager.notify(NOTIFICATION_ID, builder.build());
 
 ## Set up a special activity PendingIntent
 
-Because a special activity that starts from a notification doesn't need a back
-stack, you can create the `PendingIntent` by calling
-[
-`getActivity()`](https://developer.android.com/reference/android/app/PendingIntent#getActivity(android.content.Context,%20int,%20android.content.Intent,%20int)).
-However, define the appropriate task options in the manifest.
+Because a special activity that starts from a notification doesn't need a back stack, you can create the `PendingIntent` by calling [ `getActivity()`](https://developer.android.com/reference/android/app/PendingIntent#getActivity(android.content.Context,%20int,%20android.content.Intent,%20int)). However, define the appropriate task options in the manifest.
 
 1. In your manifest, add the following attributes to the `<activity>` element.
 
-[`android:taskAffinity=""`](https://developer.android.com/guide/topics/manifest/activity-element#aff)
-:
-Combined with the
-[`FLAG_ACTIVITY_NEW_TASK`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK)
-flag that you use in code, set this attribute blank to ensure
-this activity doesn't go into the app's default task. Any
-existing tasks that have the app's default affinity aren't
-affected.
+[`android:taskAffinity=""`](https://developer.android.com/guide/topics/manifest/activity-element#aff) : Combined with the [`FLAG_ACTIVITY_NEW_TASK`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_NEW_TASK) flag that you use in code, set this attribute blank to ensure this activity doesn't go into the app's default task. Any existing tasks that have the app's default affinity aren't affected.
 
-[`android:excludeFromRecents="true"`](https://developer.android.com/guide/topics/manifest/activity-element#exclude)
-:
-Excludes the new task from the Recents screen so that the user
-can't accidentally navigate back to it.
+[`android:excludeFromRecents="true"`](https://developer.android.com/guide/topics/manifest/activity-element#exclude) : Excludes the new task from the Recents screen so that the user can't accidentally navigate back to it.
 
 This is shown in the following example:
 
@@ -166,12 +111,8 @@ This is shown in the following example:
    ```
 
 2. Build and issue the notification:
-    1. Create an `Intent` that starts the
-       [`Activity`](https://developer.android.com/reference/android/app/Activity).
-    2. Set the `Activity` to start in a new, empty task by calling
-       [`setFlags()`](https://developer.android.com/reference/android/content/Intent#setFlags(int)) with the flags
-       `FLAG_ACTIVITY_NEW_TASK` and
-       [`FLAG_ACTIVITY_CLEAR_TASK`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_TASK).
+    1. Create an `Intent` that starts the [`Activity`](https://developer.android.com/reference/android/app/Activity).
+    2. Set the `Activity` to start in a new, empty task by calling [`setFlags()`](https://developer.android.com/reference/android/content/Intent#setFlags(int)) with the flags `FLAG_ACTIVITY_NEW_TASK` and [`FLAG_ACTIVITY_CLEAR_TASK`](https://developer.android.com/reference/android/content/Intent#FLAG_ACTIVITY_CLEAR_TASK).
     3. Create a `PendingIntent` by calling `getActivity()`.
 
 This is shown in the following example:
@@ -227,6 +168,4 @@ PendingIntent notifyPendingIntent = PendingIntent.getActivity(
    notificationManager.notify(NOTIFICATION_ID, builder.build());
    ```
 
-For more information about the various task options and how the back stack
-works,
-see [Tasks and the back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack).
+For more information about the various task options and how the back stack works, see [Tasks and the back stack](https://developer.android.com/guide/components/activities/tasks-and-back-stack).

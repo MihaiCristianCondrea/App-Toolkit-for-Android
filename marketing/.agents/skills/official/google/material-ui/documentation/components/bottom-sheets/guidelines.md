@@ -85,21 +85,17 @@ _Bottom sheet containing a list with icons_
 
 Dividers can be used to separate related content in bottom sheets.
 
-![Bottom sheet with image action buttons and contact list separated by an inset divider.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7t324-7.png?alt=media&token=3415430e-1af4-44bb-9b80-a419efd68993>)
+![Bottom sheet with image action buttons and contact list separated by an inset divider. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7t324-7.png?alt=media&token=3415430e-1af4-44bb-9b80-a419efd68993>)
 
 _Bottom sheet with a divider separating kinds of actions_
 
 ### Media (optional)
 
-**Thumbnail**
-Bottom sheets can include thumbnails for an avatar or logo.
+**Thumbnail** Bottom sheets can include thumbnails for an avatar or logo.
 
-**Image**
-Bottom sheets can include photos, illustrations, and other graphics, such as weather icons.
+**Image** Bottom sheets can include photos, illustrations, and other graphics, such as weather icons.
 
-**Video**
-Bottom sheets can include video.
+**Video** Bottom sheets can include video.
 
 ![A bottom sheet displaying various media formats, including thumbnails, images, and video.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvp7tqb3-8.png?alt=media&token=ec559377-ab42-40ae-b622-14e39ed36b06>)
 

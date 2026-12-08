@@ -2,31 +2,17 @@
 
 Scope: integrate children <explicit child ids> into one verified result
 
-- [ ] N1: every named direct child is reverified from its exact ledger
-  CHECK: node <skill-dir>/scripts/gate-check.mjs --root . --cwd . --reverify --jobs 1 .unlazy/<scope>/gates/leaf-<a>.md .unlazy/<scope>/gates/node-<b>.md
-  EXPECT: ALL MET
-  EVIDENCE: pending
+- [ ] N1: every named direct child is reverified from its exact ledger CHECK: node <skill-dir>/scripts/gate-check.mjs --root . --cwd . --reverify --jobs 1 .unlazy/<scope>/gates/leaf-<a>.md .unlazy/<scope>/gates/node-<b>.md EXPECT: ALL MET EVIDENCE: pending
 
-- [ ] N2: child interfaces match the contract in PLAN.md
-  CHECK: node scripts/verify-interfaces.mjs
-  EXPECT: interface verification passed
-  EVIDENCE: pending
+- [ ] N2: child interfaces match the contract in PLAN.md CHECK: node scripts/verify-interfaces.mjs EXPECT: interface verification passed EVIDENCE: pending
 
-- [ ] N3: cross-child behavior works end to end
-  CHECK: node scripts/verify-integration.mjs
-  EXPECT: integration verification passed
-  EVIDENCE: pending
+- [ ] N3: cross-child behavior works end to end CHECK: node scripts/verify-integration.mjs EXPECT: integration verification passed EVIDENCE: pending
 
-- [ ] N4: affected sibling behavior has not regressed
-  CHECK: node scripts/verify-regressions.mjs
-  EXPECT: regression verification passed
-  EVIDENCE: pending
+- [ ] N4: affected sibling behavior has not regressed CHECK: node scripts/verify-regressions.mjs EXPECT: regression verification passed EVIDENCE: pending
 
-- [ ] N5: every direct leaf child's ownership lease was released after parent verification
-  EVIDENCE: pending
+- [ ] N5: every direct leaf child's ownership lease was released after parent verification EVIDENCE: pending
 
-- [ ] N6: consequential manual outcomes from the children were reviewed at branch level
-  EVIDENCE: pending
+- [ ] N6: consequential manual outcomes from the children were reviewed at branch level EVIDENCE: pending
 
 <!--
 Replace every placeholder before running the checker.

@@ -170,8 +170,7 @@ Density-independent pixels, written as dp, are flexible units that scale to have
 
 A dp is equal to one physical pixel on a screen with a density of 160.
 
-To calculate dp:
-dp = (width in pixels \* 160) / screen density
+To calculate dp: dp = (width in pixels \* 160) / screen density
 
 ![Screen with grid representing a low number of pixels.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmp57upl7-18.png?alt=media&token=d73cdac2-1ff8-4a67-8808-f40ba6ffc395>)
 
@@ -182,7 +181,7 @@ _Low-density screen displayed with density independence_
 _High-density screen displayed with density independence_
 
 | Screen physical width | Screen density | Screen width in pixels | Screen width in dps |
-| --- | --- | --- | --- |
-| 1.5 in | 120 | 180 px | 240dp |
-| 1.5 in | 160 | 240 px |  |
-| 1.5 in | 240 | 360 px |  |
+|-----------------------|----------------|------------------------|---------------------|
+| 1.5 in                | 120            | 180 px                 | 240dp               |
+| 1.5 in                | 160            | 240 px                 |                     |
+| 1.5 in                | 240            | 360 px                 |                     |

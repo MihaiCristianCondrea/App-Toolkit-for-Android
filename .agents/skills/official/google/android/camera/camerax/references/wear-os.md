@@ -1,15 +1,13 @@
-Developing camera features for Wear OS is rarely about the watch's own lens, if
-it even has one. It's almost always about creating a **Remote Viewfinder** to
-control the phone's camera.
+Developing camera features for Wear OS is rarely about the watch's own lens, if it even has one. It's almost always about creating a **Remote Viewfinder** to control the phone's camera.
 
 ## The Wear OS remote mindset
 
-| Feature | Phone camera app | Wear OS remote app |
-|---|---|---|
-| **Screen** | Rectangular (Large) | **Circular and less than 2 inches in size** |
-| **Connectivity** | Local Hardware | **Bluetooth or Wi-Fi data layer API** |
-| **Latency** | Direct and less than 20 ms | **Networked, 100 ms to 500 ms** |
-| **Interaction** | Multi-touch gestures | **Rotary input or single taps** |
+| Feature          | Phone camera app           | Wear OS remote app                          |
+|------------------|----------------------------|---------------------------------------------|
+| **Screen**       | Rectangular (Large)        | **Circular and less than 2 inches in size** |
+| **Connectivity** | Local Hardware             | **Bluetooth or Wi-Fi data layer API**       |
+| **Latency**      | Direct and less than 20 ms | **Networked, 100 ms to 500 ms**             |
+| **Interaction**  | Multi-touch gestures       | **Rotary input or single taps**             |
 
 *** ** * ** ***
 
@@ -17,8 +15,7 @@ control the phone's camera.
 
 ### The circular UI challenge
 
-Wear OS devices are often round. Standard rectangular layouts clip corner
-buttons.
+Wear OS devices are often round. Standard rectangular layouts clip corner buttons.
 
 Follow these blueprint recommendations:
 
@@ -50,13 +47,11 @@ suspend fun sendPreviewFrame(context: Context, previewView: PreviewView) {
 
 <br />
 
-**Optimization** : Cap the watch preview at **10-15 fps** to preserve battery and
-bandwidth.
+**Optimization** : Cap the watch preview at **10-15 fps** to preserve battery and bandwidth.
 
 ### Remote triggers and syncing
 
-Use the `MessageClient` for low-latency commands like "Take Photo" or "Switch
-Camera."
+Use the `MessageClient` for low-latency commands like "Take Photo" or "Switch Camera."
 
 
 ```kotlin
@@ -70,8 +65,7 @@ fun sendCaptureTrigger(context: Context, phoneNodeId: String) {
 
 ### Rotary input support
 
-On devices that support it, use the physical crown, Rotary Input, to control
-**Zoom** or **Exposure**.
+On devices that support it, use the physical crown, Rotary Input, to control **Zoom** or **Exposure**.
 
 *** ** * ** ***
 

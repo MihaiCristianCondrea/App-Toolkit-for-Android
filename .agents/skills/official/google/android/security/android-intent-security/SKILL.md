@@ -25,9 +25,7 @@ metadata:
   - Vulnerability
 ---
 
-This skill provides guidelines and patterns to secure Android components
-(Activities, Services, Broadcast Receivers, Content Providers) and handle
-Intents safely, preventing privilege escalation and unauthorized access.
+This skill provides guidelines and patterns to secure Android components (Activities, Services, Broadcast Receivers, Content Providers) and handle Intents safely, preventing privilege escalation and unauthorized access.
 
 ## Glossary
 
@@ -67,89 +65,39 @@ Intents safely, preventing privilege escalation and unauthorized access.
 
 Evaluate the security features of different intent delivery methods:
 
-| Intent Delivery Method | Scope | Recommended Use Case |
-|---|---|---|
-| Explicit Intent (Internal) | App Private | Launching internal activities/services |
-| Implicit Intent | System Wide | Launching system camera, dialer, or sharing |
+| Intent Delivery Method                                | Scope       | Recommended Use Case                                                                                                                            |
+|-------------------------------------------------------|-------------|-------------------------------------------------------------------------------------------------------------------------------------------------|
+| Explicit Intent (Internal)                            | App Private | Launching internal activities/services                                                                                                          |
+| Implicit Intent                                       | System Wide | Launching system camera, dialer, or sharing                                                                                                     |
 | Local Broadcasts (LocalBroadcastManager) (DEPRECATED) | App Private | Internal asynchronous event routing. **Deprecated**: Use in-app observers like Kotlin Flows/SharedFlow, LiveData, or reactive patterns instead. |
-| System Broadcasts | System Wide | Receiving system events (NFC, Bluetooth) |
+| System Broadcasts                                     | System Wide | Receiving system events (NFC, Bluetooth)                                                                                                        |
 
 ### 2. PendingIntent mutability flag options
 
 Evaluate the security implications of PendingIntent mutability flags:
 
-| Flag Name | Mutability | Recommended Use Case |
-|---|---|---|
-| `PendingIntent.FLAG_IMMUTABLE` | Immutable | Default for almost all PendingIntents, such as alarms and notifications |
-| `PendingIntent.FLAG_MUTABLE` | Mutable | Inline notifications replies, slice actions (requires explicit target intent) |
+| Flag Name                      | Mutability | Recommended Use Case                                                          |
+|--------------------------------|------------|-------------------------------------------------------------------------------|
+| `PendingIntent.FLAG_IMMUTABLE` | Immutable  | Default for almost all PendingIntents, such as alarms and notifications       |
+| `PendingIntent.FLAG_MUTABLE`   | Mutable    | Inline notifications replies, slice actions (requires explicit target intent) |
 
 ### 3. Intent handling and redirection logic
 
-IF (the component receives a nested Intent as an extra) {
-IF (AndroidX Core 1.9.0+ and higher is available) {
-MUST construct an `IntentSanitizer` with an explicit allowlist of
-components, actions, data, and extras.
-MUST call `sanitizeByThrowing()` or `sanitizeByFiltering()` before
-launching.
-} ELSE {
-MUST reject or strip URI permission grant flags
-(`FLAG_GRANT_READ_URI_PERMISSION`, `FLAG_GRANT_WRITE_URI_PERMISSION`,
-`FLAG_GRANT_PERSISTABLE_URI_PERMISSION`,
-`FLAG_GRANT_PREFIX_URI_PERMISSION`).
-MUST resolve the target component using `resolveActivity()` and verify
-that both its `packageName` and `className` are on an explicit
-allowlist.
-}
-NEVER launch the nested Intent directly without validation.
-}
+IF (the component receives a nested Intent as an extra) { IF (AndroidX Core 1.9.0+ and higher is available) { MUST construct an `IntentSanitizer` with an explicit allowlist of components, actions, data, and extras. MUST call `sanitizeByThrowing()` or `sanitizeByFiltering()` before launching. } ELSE { MUST reject or strip URI permission grant flags (`FLAG_GRANT_READ_URI_PERMISSION`, `FLAG_GRANT_WRITE_URI_PERMISSION`, `FLAG_GRANT_PERSISTABLE_URI_PERMISSION`, `FLAG_GRANT_PREFIX_URI_PERMISSION`). MUST resolve the target component using `resolveActivity()` and verify that both its `packageName` and `className` are on an explicit allowlist. } NEVER launch the nested Intent directly without validation. }
 
-IF (the component handles broadcasts) {
-MUST rely on the system's Protected Broadcast mechanism for system events
-(which verifies that the sender is the system framework).
-MUST protect custom receivers with signature-level permissions or use
-`RECEIVER_NOT_EXPORTED` for dynamic receivers to restrict the sender.
-IF (using `ContextCompat.registerReceiver` with `RECEIVER_NOT_EXPORTED` AND
-`minSdk < 33`) {
-MUST verify that the
-`${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION`
-`<permission>` (with `android:protectionLevel="signature"`) and
-`<uses-permission>` elements are declared in `AndroidManifest.xml`.
-}
-}
+IF (the component handles broadcasts) { MUST rely on the system's Protected Broadcast mechanism for system events (which verifies that the sender is the system framework). MUST protect custom receivers with signature-level permissions or use `RECEIVER_NOT_EXPORTED` for dynamic receivers to restrict the sender. IF (using `ContextCompat.registerReceiver` with `RECEIVER_NOT_EXPORTED` AND `minSdk < 33`) { MUST verify that the `${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` `<permission>` (with `android:protectionLevel="signature"`) and `<uses-permission>` elements are declared in `AndroidManifest.xml`. } }
 
 ### 4. PendingIntent security logic
 
-IF (a PendingIntent is created for delivery to another application) {
-MUST use `PendingIntent.FLAG_IMMUTABLE` by default.
-IF (the PendingIntent must be mutable) {
-MUST set the explicit target component or package name on the base
-`Intent`.
-NEVER create an implicit, mutable `PendingIntent`.
-}
-}
+IF (a PendingIntent is created for delivery to another application) { MUST use `PendingIntent.FLAG_IMMUTABLE` by default. IF (the PendingIntent must be mutable) { MUST set the explicit target component or package name on the base `Intent`. NEVER create an implicit, mutable `PendingIntent`. } }
 
 ### 5. ContentProvider security logic
 
-IF (the ContentProvider is only for internal app use) {
-MUST set `android:exported="false"`.
-} ELSE {
-MUST protect it with `android:readPermission` and `android:writePermission`.
-MUST set `android:grantUriPermissions="false"` unless temporary URL access
-is strictly required.
-}
+IF (the ContentProvider is only for internal app use) { MUST set `android:exported="false"`. } ELSE { MUST protect it with `android:readPermission` and `android:writePermission`. MUST set `android:grantUriPermissions="false"` unless temporary URL access is strictly required. }
 
 ### 6. Service caller verification logic
 
-IF (an exported service communicates with trusted sister or partner apps) {
-MUST expose a cross-process interface (such as an AIDL `Stub` or
-`Messenger`) instead of a local `Binder` subclass.
-MUST read the caller UID on every IPC request using
-`Binder.getCallingUid()` in AIDL or `Message.sendingUid` in `Messenger`.
-MUST reject `callingUid == Process.myUid()` so calls outside an active IPC
-transaction fail closed.
-MUST verify that the calling package signing certificate matches the
-trusted certificate hash.
-}
+IF (an exported service communicates with trusted sister or partner apps) { MUST expose a cross-process interface (such as an AIDL `Stub` or `Messenger`) instead of a local `Binder` subclass. MUST read the caller UID on every IPC request using `Binder.getCallingUid()` in AIDL or `Message.sendingUid` in `Messenger`. MUST reject `callingUid == Process.myUid()` so calls outside an active IPC transaction fail closed. MUST verify that the calling package signing certificate matches the trusted certificate hash. }
 
 *** ** * ** ***
 
@@ -157,8 +105,7 @@ trusted certificate hash.
 
 ### 1. Safe intent redirection (manual verification)
 
-Validate the target of a nested intent before launching it when modern
-sanitization libraries are unavailable.
+Validate the target of a nested intent before launching it when modern sanitization libraries are unavailable.
 
 - **Expected Inputs:**
   - An incoming `Intent` containing a nested `Intent` extra named `EXTRA_NESTED_INTENT`.
@@ -207,8 +154,7 @@ fun safeIntentRedirectionManual() {
 
 ### 2. Safe intent redirection using IntentSanitizer
 
-Filter or reject dynamic intents using AndroidX `IntentSanitizer` (AndroidX Core
-1.9.0+).
+Filter or reject dynamic intents using AndroidX `IntentSanitizer` (AndroidX Core 1.9.0+).
 
 - **Expected Inputs:**
   - An untrusted incoming `Intent`.
@@ -253,8 +199,7 @@ fun safeIntentRedirectionSanitizer() {
 
 ### 3. Custom signature permission protection
 
-Declare a custom signature-level permission in the manifest to secure family app
-communication.
+Declare a custom signature-level permission in the manifest to secure family app communication.
 
 - **Expected Inputs:** Manifest configuration.
 - **Expected Outputs:** An activity restricted to apps signed with the same developer certificate.
@@ -285,8 +230,7 @@ communication.
 
 ### 4. Safe onNewIntent lifecycle verification (warm boot protection)
 
-Ensure that activities reusing dynamic intents (for example, in background
-launch paths) apply the same strict security filters inside `onNewIntent`.
+Ensure that activities reusing dynamic intents (for example, in background launch paths) apply the same strict security filters inside `onNewIntent`.
 
 - **Expected Inputs:**
   - `newIntent` (`Intent`): The newly delivered intent.
@@ -355,8 +299,7 @@ fun createPendingIntents(context: Context) {
 
 ### 6. Secure ContentProvider configuration and queries
 
-Expose a ContentProvider securely and parameterize queries to prevent SQL
-injection.
+Expose a ContentProvider securely and parameterize queries to prevent SQL injection.
 
 - **Expected Inputs:**
   - `uri` (`Uri`): The query URI.
@@ -410,8 +353,7 @@ override fun query(
 
 ### 7. Service caller signature verification
 
-Verify the calling application's signing certificate on incoming cross-process
-IPC calls in an exported bound service.
+Verify the calling application's signing certificate on incoming cross-process IPC calls in an exported bound service.
 
 - **Expected Inputs:**
   - An incoming cross-process Binder transaction (for example, an AIDL `Stub` method call or `onTransact()`).
@@ -472,8 +414,7 @@ class SecureBoundService : Service() {
 
 ## Error handling
 
-Handle component binding, database queries, and intent redirection failures
-securely to avoid exposing internal structures.
+Handle component binding, database queries, and intent redirection failures securely to avoid exposing internal structures.
 
 
 ```kotlin
@@ -498,18 +439,13 @@ fun safeErrorHandling(callingPackage: String?) {
 
 <br />
 
-When querying a `ContentProvider` on the client side, catch `SQLiteException`
-and log a generic error message rather than exposing raw query syntax details
-to the user interface.
+When querying a `ContentProvider` on the client side, catch `SQLiteException` and log a generic error message rather than exposing raw query syntax details to the user interface.
 
 *** ** * ** ***
 
 ## Reporting guidelines
 
-When this skill is executed to apply security hardening updates to a codebase,
-the agent **MUST** generate a structured "Security Hardening and Alignment
-Update" report for the developer. The report **must** be written to the session
-artifact folder (or printed in the final response) and include:
+When this skill is executed to apply security hardening updates to a codebase, the agent **MUST** generate a structured "Security Hardening and Alignment Update" report for the developer. The report **must** be written to the session artifact folder (or printed in the final response) and include:
 
 1. **Security alignment area:** The category of improvement applied (for example, Safe Intent Redirection, Secure PendingIntent Configuration, ContentProvider Data Guarding).
 2. **Impact and priority:** The potential safety risk addressed by the update (for example, Component Hijacking Prevention, Private Data Isolation).

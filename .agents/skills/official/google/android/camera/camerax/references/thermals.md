@@ -1,14 +1,12 @@
-Camera operations are among the most power-intensive tasks on mobile devices.
-Without proactive management, the system throttle hardware, drop frames, or
-force-close the camera app.
+Camera operations are among the most power-intensive tasks on mobile devices. Without proactive management, the system throttle hardware, drop frames, or force-close the camera app.
 
 ## The thermal management strategy
 
-| Priority | Strategy | Implementation |
-|---|---|---|
-| **1. Inform** | Use case hints | Provide `StreamUseCase` to allow the OS to optimize hardware. |
-| **2. Monitor** | Thermal state listener | Observe `PowerManager.addThermalStatusListener`. |
-| **3. Act** | Graceful degradation | Dynamically reduce FPS, resolution, or disable demanding effects such as HDR. |
+| Priority       | Strategy               | Implementation                                                                |
+|----------------|------------------------|-------------------------------------------------------------------------------|
+| **1. Inform**  | Use case hints         | Provide `StreamUseCase` to allow the OS to optimize hardware.                 |
+| **2. Monitor** | Thermal state listener | Observe `PowerManager.addThermalStatusListener`.                              |
+| **3. Act**     | Graceful degradation   | Dynamically reduce FPS, resolution, or disable demanding effects such as HDR. |
 
 *** ** * ** ***
 
@@ -16,8 +14,7 @@ force-close the camera app.
 
 ### Stream use case optimization
 
-Android 13 (API level 33) introduced `StreamUseCase`. This is the **single most
-effective** way to tell the hardware how to balance quality versus power.
+Android 13 (API level 33) introduced `StreamUseCase`. This is the **single most effective** way to tell the hardware how to balance quality versus power.
 
 
 ```kotlin
@@ -45,8 +42,7 @@ Review the following key use cases for stream optimization:
 
 ### Monitor thermal status
 
-Don't wait for a crash. Monitor the `PowerManager` status and react before
-`THERMAL_STATUS_CRITICAL`.
+Don't wait for a crash. Monitor the `PowerManager` status and react before `THERMAL_STATUS_CRITICAL`.
 
 
 ```kotlin
@@ -77,12 +73,12 @@ fun registerThermalListener(context: Context): PowerManager.OnThermalStatusChang
 
 ### Graceful degradation tiers
 
-| Tier | Action | User impact |
-|---|---|---|
-| **Mild** | Stop background analysis using ML Kit | Minimal |
-| **Moderate** | Cap frame rate to 30 FPS | Noticeable but smooth |
-| **Severe** | Drop resolution from 1080p to 720p | Significant visual change |
-| **Critical** | Shut down the session | App unusable in safe mode |
+| Tier         | Action                                | User impact               |
+|--------------|---------------------------------------|---------------------------|
+| **Mild**     | Stop background analysis using ML Kit | Minimal                   |
+| **Moderate** | Cap frame rate to 30 FPS              | Noticeable but smooth     |
+| **Severe**   | Drop resolution from 1080p to 720p    | Significant visual change |
+| **Critical** | Shut down the session                 | App unusable in safe mode |
 
 *** ** * ** ***
 

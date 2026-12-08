@@ -1,7 +1,6 @@
 # Transcribing audio
 
-To transcribe audio to generate captions in Remotion, use the [`transcribe()`](https://www.remotion.dev/docs/whisper-webgpu/transcribe.md) function from the [`@remotion/whisper-webgpu`](https://www.remotion.dev/docs/whisper-webgpu.md) package.
-It runs Whisper locally on the GPU and works in both Node.js and the browser.
+To transcribe audio to generate captions in Remotion, use the [`transcribe()`](https://www.remotion.dev/docs/whisper-webgpu/transcribe.md) function from the [`@remotion/whisper-webgpu`](https://www.remotion.dev/docs/whisper-webgpu.md) package. It runs Whisper locally on the GPU and works in both Node.js and the browser.
 
 ## Prerequisites
 

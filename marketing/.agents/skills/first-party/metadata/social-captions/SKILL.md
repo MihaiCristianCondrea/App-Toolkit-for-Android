@@ -9,7 +9,7 @@ description: >
   Use when a video, carousel or image campaign is ready to publish.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-10-16'
+  last-updated: '2026-11-25'
   keywords:
   - captions
   - social-media
@@ -22,8 +22,7 @@ metadata:
 
 # Social captions
 
-Use the campaign's verified facts and prepare one caption file per requested platform. Follow
-[Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md).
+Use the campaign's verified facts and prepare one caption file per requested platform. Follow [Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md).
 
 ## 1. Ask first
 
@@ -32,15 +31,15 @@ Before writing, ask the developer two things, with the usual answers as defaults
 1. **Captions for this campaign?** Usually yes. If no, stop here.
 2. **Which platforms?** Offer the list below; preselect the ones earlier campaigns in `creative/social-campaigns/` used.
 
-| Platform | File | Template and example |
-| --- | --- | --- |
-| YouTube | `youtube.txt`, `youtube-tags.txt` | [`references/youtube.md`](references/youtube.md) |
-| Instagram | `instagram.txt` | [`references/instagram.md`](references/instagram.md) |
-| X | `x.txt` | [`references/x.md`](references/x.md) |
-| LinkedIn | `linkedin.txt` | [`references/linkedin.md`](references/linkedin.md) |
-| TikTok | `tiktok.txt` | [`references/tiktok.md`](references/tiktok.md) |
-| Facebook | `facebook.txt` | [`references/facebook.md`](references/facebook.md) |
-| Threads | `threads.txt` | [`references/threads.md`](references/threads.md) |
+| Platform  | File                              | Template and example                                 |
+|-----------|-----------------------------------|------------------------------------------------------|
+| YouTube   | `youtube.txt`, `youtube-tags.txt` | [`references/youtube.md`](references/youtube.md)     |
+| Instagram | `instagram.txt`                   | [`references/instagram.md`](references/instagram.md) |
+| X         | `x.txt`                           | [`references/x.md`](references/x.md)                 |
+| LinkedIn  | `linkedin.txt`                    | [`references/linkedin.md`](references/linkedin.md)   |
+| TikTok    | `tiktok.txt`                      | [`references/tiktok.md`](references/tiktok.md)       |
+| Facebook  | `facebook.txt`                    | [`references/facebook.md`](references/facebook.md)   |
+| Threads   | `threads.txt`                     | [`references/threads.md`](references/threads.md)     |
 
 Write only the files for the platforms chosen. For a platform not in the list, follow the closest one and the platform's own limits.
 

@@ -24,13 +24,13 @@ Watches have special design considerations and interaction patterns
 
 ## Resources
 
-| Type | Resource |
-| --- | --- |
-| Design | [Get Started with M3 Expressive](../../get-started.md) |
-| [UI Design for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-for-wearables) |  |
-| [Figma Design Kits for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-kits) |  |
-| Implementation | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
-| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3) |  |
+| Type                                                                                                          | Resource                                                                        |
+|---------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------|
+| Design                                                                                                        | [Get Started with M3 Expressive](../../get-started.md)                          |
+| [UI Design for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-for-wearables) |                                                                                 |
+| [Figma Design Kits for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/design-kits)  |                                                                                 |
+| Implementation                                                                                                | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
+| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3)             |                                                                                 |
 
 ## Anatomy
 

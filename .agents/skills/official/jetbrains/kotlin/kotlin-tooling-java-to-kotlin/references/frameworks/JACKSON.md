@@ -9,15 +9,11 @@ Detected when imports match `com.fasterxml.jackson.*`.
 1. **Annotation site targets**:
    - `@JsonProperty` on a Java field → `@field:JsonProperty` in Kotlin.
    - `@JsonProperty` on a Java getter → `@get:JsonProperty` in Kotlin.
-   - When converting to Kotlin properties, apply BOTH `@field:` and `@get:` targets to
-     match Java's dual annotation on field + getter.
+   - When converting to Kotlin properties, apply BOTH `@field:` and `@get:` targets to match Java's dual annotation on field + getter.
 
-2. **@JsonCreator**: Java's `@JsonCreator` static factory or constructor → Kotlin primary
-   constructor. The `@JsonCreator` annotation is often unnecessary on Kotlin's primary
-   constructor if using the Jackson Kotlin module, but preserve it for safety.
+2. **@JsonCreator**: Java's `@JsonCreator` static factory or constructor → Kotlin primary constructor. The `@JsonCreator` annotation is often unnecessary on Kotlin's primary constructor if using the Jackson Kotlin module, but preserve it for safety.
 
-3. **@JsonIgnore**: Preserve exactly. Use `@get:JsonIgnore` or `@field:JsonIgnore`
-   depending on original target.
+3. **@JsonIgnore**: Preserve exactly. Use `@get:JsonIgnore` or `@field:JsonIgnore` depending on original target.
 
 4. **@JsonDeserialize / @JsonSerialize**: Preserve exactly with correct site targets.
 
@@ -25,13 +21,9 @@ Detected when imports match `com.fasterxml.jackson.*`.
 
 6. **@JsonFormat**: Preserve with `@field:JsonFormat` site target.
 
-7. **Jackson Kotlin Module**: Note that projects using Jackson with Kotlin should add
-   `jackson-module-kotlin` for proper Kotlin support (data classes, default values,
-   nullable types). This is NOT something to add during conversion — just note it if
-   missing.
+7. **Jackson Kotlin Module**: Note that projects using Jackson with Kotlin should add `jackson-module-kotlin` for proper Kotlin support (data classes, default values, nullable types). This is NOT something to add during conversion — just note it if missing.
 
-8. **Builder pattern with @JsonPOJOBuilder**: Replace with primary constructor +
-   `@JsonCreator` if converting to data class. Otherwise preserve.
+8. **Builder pattern with @JsonPOJOBuilder**: Replace with primary constructor + `@JsonCreator` if converting to data class. Otherwise preserve.
 
 ---
 
@@ -136,8 +128,7 @@ open class OrderSummaryDto(
 
 **Key points:**
 - `@JsonInclude` stays at class level — no site target needed.
-- `@JsonProperty` gets both `@field:` and `@get:` to match the Java field + getter
-  annotations.
+- `@JsonProperty` gets both `@field:` and `@get:` to match the Java field + getter annotations.
 - `@JsonFormat` also gets both `@field:` and `@get:` since Java had it on both.
 - `@JsonIgnore` gets both `@field:` and `@get:` to suppress serialization fully.
 
@@ -238,11 +229,7 @@ data class ConfigEntry @JsonCreator constructor(
 ```
 
 **Key points:**
-- The Java `@JsonCreator` static factory is converted to a Kotlin primary constructor
-  with `@JsonCreator`. The companion object factory is preserved for backward
-  compatibility but the primary constructor handles deserialization.
+- The Java `@JsonCreator` static factory is converted to a Kotlin primary constructor with `@JsonCreator`. The companion object factory is preserved for backward compatibility but the primary constructor handles deserialization.
 - The class becomes a `data class` since it is immutable and value-oriented.
-- `@JsonCreator` is kept on the primary constructor for safety, ensuring Jackson can
-  deserialize even without the Jackson Kotlin module.
-- String parameters remain nullable (`String?`) since Java strings are nullable by
-  default and there is no `@NonNull` or `Objects.requireNonNull` evidence.
+- `@JsonCreator` is kept on the primary constructor for safety, ensuring Jackson can deserialize even without the Jackson Kotlin module.
+- String parameters remain nullable (`String?`) since Java strings are nullable by default and there is no `@NonNull` or `Objects.requireNonNull` evidence.

@@ -1,20 +1,14 @@
-This reference details patterns for registering and executing local tools with
-the **ML Kit GenAI Agent API** on Android (AICore Developer Preview).
+This reference details patterns for registering and executing local tools with the **ML Kit GenAI Agent API** on Android (AICore Developer Preview).
 
 *** ** * ** ***
 
 ## 1. Android AppFunctions (@AppFunctionDeclaration)
 
-The primary declarative mechanism for defining on-device tools is **Android
-AppFunctions** (`androidx.appfunctions`). AppFunctions provide a standardized
-platform model for declaring typed in-app capabilities with automatic schema
-generation.
+The primary declarative mechanism for defining on-device tools is **Android AppFunctions** (`androidx.appfunctions`). AppFunctions provide a standardized platform model for declaring typed in-app capabilities with automatic schema generation.
 
 ### 1.1 Declaring an AppFunction
 
-Annotate public methods with
-`@androidx.appfunctions.AppFunctionDeclaration(isDescribedByKDoc = true)`. Tool
-parameter descriptions are extracted automatically from KDoc `@param` tags:
+Annotate public methods with `@androidx.appfunctions.AppFunctionDeclaration(isDescribedByKDoc = true)`. Tool parameter descriptions are extracted automatically from KDoc `@param` tags:
 
 ```kotlin
 package com.example.ai.agent.tools
@@ -50,17 +44,11 @@ class CalendarTools {
     }
 }
 ```
-> \[!NOTE\] **AppFunction Parameter and Return Rules** : 1. **Parameters** : Tool
-> methods take domain parameters directly (such as `date`). You don't need a
-> framework context parameter. 2. **Return Types** : AppFunctions must return
-> primitive types (`String`, `Int`, `Boolean`, and other primitives) or data
-> classes annotated with `@AppFunctionSerializable`. Arbitrary `Map<String,
-> Any?>` dictionaries aren't supported by the AppFunctions compiler.
+> \[!NOTE\] **AppFunction Parameter and Return Rules** : 1. **Parameters** : Tool methods take domain parameters directly (such as `date`). You don't need a framework context parameter. 2. **Return Types** : AppFunctions must return primitive types (`String`, `Int`, `Boolean`, and other primitives) or data classes annotated with `@AppFunctionSerializable`. Arbitrary `Map<String, Any?>` dictionaries aren't supported by the AppFunctions compiler.
 
 ### 1.2 Declarative path: whole-app discovery and scoping
 
-For apps where all or specific AppFunctions must execute automatically
-when the model calls them:
+For apps where all or specific AppFunctions must execute automatically when the model calls them:
 
 ```kotlin
 import com.google.mlkit.genai.agent.Agent
@@ -85,9 +73,7 @@ val runner = AgentRunner(agent)
 
 ### 1.3 Advanced path: programmatic discovery
 
-When your app needs to inspect discovered AppFunctions, filter them, or decorate
-them (for example, adding Human-in-the-Loop confirmation dialogs) before
-registering them with the agent:
+When your app needs to inspect discovered AppFunctions, filter them, or decorate them (for example, adding Human-in-the-Loop confirmation dialogs) before registering them with the agent:
 
 ```kotlin
 import com.google.mlkit.genai.agent.Agent
@@ -113,25 +99,13 @@ val agent = Agent.builder()
 
 val runner = AgentRunner(agent)
 ```
-> \[!WARNING\] **Mutual exclusivity guard** : Use either the declarative path
-> (`enableAppFunctions(true)` or `addAppFunctionIds` on `Agent.Builder`) or the
-> advanced path (`AppFunctionAgentTools.discover` passed to `addTools`), but
-> not both. Registering both emits a runtime warning and exposes duplicate
-> tool schemas to the model.
+> \[!WARNING\] **Mutual exclusivity guard** : Use either the declarative path (`enableAppFunctions(true)` or `addAppFunctionIds` on `Agent.Builder`) or the advanced path (`AppFunctionAgentTools.discover` passed to `addTools`), but not both. Registering both emits a runtime warning and exposes duplicate tool schemas to the model.
 
 ### 1.4 Caller scoping and access levels
 
-AppFunctions do not have to be public to the system or third-party assistants.
-In Android, access control is handled through caller access levels rather than
-manual caller identity checks (see Android AppFunctions caller scoping
-documentation).
+AppFunctions do not have to be public to the system or third-party assistants. In Android, access control is handled through caller access levels rather than manual caller identity checks (see Android AppFunctions caller scoping documentation).
 
-By default (`ACCESS_LEVEL_ANDROID_TRUSTED`), platform-certified on-device
-assistants holding `android.permission.EXECUTE_APP_FUNCTIONS` discover and
-execute an AppFunction. However, for functions intended exclusively for your
-app's internal agent (for example, querying private local databases, modifying
-user preferences, or invoking transactional APIs), restrict caller access
-using `ACCESS_LEVEL_SELF`:
+By default (`ACCESS_LEVEL_ANDROID_TRUSTED`), platform-certified on-device assistants holding `android.permission.EXECUTE_APP_FUNCTIONS` discover and execute an AppFunction. However, for functions intended exclusively for your app's internal agent (for example, querying private local databases, modifying user preferences, or invoking transactional APIs), restrict caller access using `ACCESS_LEVEL_SELF`:
 
 ```kotlin
 import androidx.appfunctions.AppFunctionAccessLevel
@@ -163,36 +137,24 @@ class SecureAccountTools {
 
 #### Access level hierarchy
 
-| Access level | Constant | Scope and permissions |
-|---|---|---|
-| **Self Only** | `AppFunctionMetadata.ACCESS_LEVEL_SELF` (`100`) | Restricted strictly to the host app itself. External assistants, system surfaces, and other apps cannot discover or invoke the function over IPC. |
-| **System** | `AppFunctionMetadata.ACCESS_LEVEL_SYSTEM` (`200`) | Restricted to privileged system callers holding `android.Manifest.permission#EXECUTE_APP_FUNCTIONS_SYSTEM` (for example, Launcher, Recents) and self. |
-| **App Trusted** | `AppFunctionMetadata.ACCESS_LEVEL_APP_TRUSTED` | Restricted to explicit agent package names declared in your application's manifest. |
-| **Android Trusted (Default)** | `AppFunctionMetadata.ACCESS_LEVEL_ANDROID_TRUSTED` (`300`) | Open to platform-certified on-device assistants holding `EXECUTE_APP_FUNCTIONS`, system callers, and self. |
+| Access level                  | Constant                                                   | Scope and permissions                                                                                                                                 |
+|-------------------------------|------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Self Only**                 | `AppFunctionMetadata.ACCESS_LEVEL_SELF` (`100`)            | Restricted strictly to the host app itself. External assistants, system surfaces, and other apps cannot discover or invoke the function over IPC.     |
+| **System**                    | `AppFunctionMetadata.ACCESS_LEVEL_SYSTEM` (`200`)          | Restricted to privileged system callers holding `android.Manifest.permission#EXECUTE_APP_FUNCTIONS_SYSTEM` (for example, Launcher, Recents) and self. |
+| **App Trusted**               | `AppFunctionMetadata.ACCESS_LEVEL_APP_TRUSTED`             | Restricted to explicit agent package names declared in your application's manifest.                                                                   |
+| **Android Trusted (Default)** | `AppFunctionMetadata.ACCESS_LEVEL_ANDROID_TRUSTED` (`300`) | Open to platform-certified on-device assistants holding `EXECUTE_APP_FUNCTIONS`, system callers, and self.                                            |
 
-> \[!NOTE\] **HITL Interception and Platform IPC** : When an AppFunction is
-> invoked externally by a system assistant over IPC, the request routes
-> directly to your app's `AppFunctionService`, completely bypassing any
-> in-process `HitlConfirmationTool` wrappers. To require sensitive operations
-> to run through your confirmation UI, restrict the AppFunction to
-> `ACCESS_LEVEL_SELF` so that only your in-app agent invokes it.
+> \[!NOTE\] **HITL Interception and Platform IPC** : When an AppFunction is invoked externally by a system assistant over IPC, the request routes directly to your app's `AppFunctionService`, completely bypassing any in-process `HitlConfirmationTool` wrappers. To require sensitive operations to run through your confirmation UI, restrict the AppFunction to `ACCESS_LEVEL_SELF` so that only your in-app agent invokes it.
 
 *** ** * ** ***
 
 ## 2. Decorator pattern and human-in-the-loop (HITL)
 
-Sensitive tools---such as financial transfers, data deletion, or outbound
-communication---MUST NOT execute autonomously without user consent. The Agent
-API provides built-in support for the **Decorator pattern** on `AgentTool`.
+Sensitive tools---such as financial transfers, data deletion, or outbound communication---MUST NOT execute autonomously without user consent. The Agent API provides built-in support for the **Decorator pattern** on `AgentTool`.
 
 ### 2.1 Tool delegation
 
-All tools registered with `Agent` must originate from Android AppFunctions
-(validated at construction time). `AgentTool` provides a public delegating
-constructor `AgentTool(delegate: AgentTool, name: String = delegate.name,
-description: String = delegate.description)` that wraps an underlying
-AppFunction tool discovered using `AppFunctionAgentTools.discover` (or another
-decorator wrapping one).
+All tools registered with `Agent` must originate from Android AppFunctions (validated at construction time). `AgentTool` provides a public delegating constructor `AgentTool(delegate: AgentTool, name: String = delegate.name, description: String = delegate.description)` that wraps an underlying AppFunction tool discovered using `AppFunctionAgentTools.discover` (or another decorator wrapping one).
 
 ### 2.2 Implementing a confirmation wrapper
 
@@ -253,9 +215,7 @@ val runner = AgentRunner(agent)
 
 ## 3. Automated orchestration loop
 
-Unlike manual function calling where the app must parse raw function call
-responses and manually craft follow-up turns, `AgentRunner` handles the complete
-loop internally:
+Unlike manual function calling where the app must parse raw function call responses and manually craft follow-up turns, `AgentRunner` handles the complete loop internally:
 
 1. The model analyzes user prompt context and decides to invoke a tool.
 2. `AgentRunner` emits `AgentEvent.FunctionCall(name, args)`.
@@ -282,23 +242,15 @@ session.runAsync(content).collect { event ->
 
 ## 4. Deprecated and removed tool patterns
 
-The annotations `@Tool` and `@Param` from package
-`com.google.mlkit.genai.schema.annotations.*`, reflection-based registration
-using `AgentTool.fromAnnotatedObject` and
-`Agent.Builder.addTools(annotatedObject: Any)`, and dynamic `FunctionTool`
-have been deprecated or removed. All tools added to `Agent` must be backed by
-Android AppFunctions.
+The annotations `@Tool` and `@Param` from package `com.google.mlkit.genai.schema.annotations.*`, reflection-based registration using `AgentTool.fromAnnotatedObject` and `Agent.Builder.addTools(annotatedObject: Any)`, and dynamic `FunctionTool` have been deprecated or removed. All tools added to `Agent` must be backed by Android AppFunctions.
 
 ### Migration guide
 
-| Legacy pattern (`@Tool`) | AppFunctions pattern (`@AppFunctionDeclaration`) |
-|---|---|
-| `@Tool(description = "...")` | `@androidx.appfunctions.AppFunctionDeclaration(isDescribedByKDoc = true)` |
-| `@Param(description = "...")` | KDoc `@param` tags or AppFunctions metadata |
-| `Agent.builder().addTools(MyTools())` | `Agent.builder().enableAppFunctions(true)` |
-| `AgentTool.fromAnnotatedObject(instance)` | `AppFunctionAgentTools.discover(context)` |
+| Legacy pattern (`@Tool`)                  | AppFunctions pattern (`@AppFunctionDeclaration`)                          |
+|-------------------------------------------|---------------------------------------------------------------------------|
+| `@Tool(description = "...")`              | `@androidx.appfunctions.AppFunctionDeclaration(isDescribedByKDoc = true)` |
+| `@Param(description = "...")`             | KDoc `@param` tags or AppFunctions metadata                               |
+| `Agent.builder().addTools(MyTools())`     | `Agent.builder().enableAppFunctions(true)`                                |
+| `AgentTool.fromAnnotatedObject(instance)` | `AppFunctionAgentTools.discover(context)`                                 |
 
-Migrate existing code to `@androidx.appfunctions.AppFunctionDeclaration`
-with `Agent.Builder.enableAppFunctions(true)` and `AgentRunner(agent)`
-for declarative registration, or `AppFunctionAgentTools.discover` for
-custom filtering and decoration.
+Migrate existing code to `@androidx.appfunctions.AppFunctionDeclaration` with `Agent.Builder.enableAppFunctions(true)` and `AgentRunner(agent)` for declarative registration, or `AppFunctionAgentTools.discover` for custom filtering and decoration.

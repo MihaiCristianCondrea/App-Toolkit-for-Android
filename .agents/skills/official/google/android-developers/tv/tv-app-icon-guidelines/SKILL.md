@@ -25,25 +25,20 @@ The following are the key takeaways from this page:
 
 ## Overview
 
-Google TV and Android OS make use of iconography provided through your
-`AndroidManifest.xml` in three ways:
+Google TV and Android OS make use of iconography provided through your `AndroidManifest.xml` in three ways:
 
 - Launcher icon (1x1 aspect ratio)
 - Round launcher icon (1x1 aspect ratio, but circular)
 - Banner logo (16x9 aspect ratio)
 
-These are used in different places for different use cases, such as the
-**Your apps** row, Settings, or installation progress.
+These are used in different places for different use cases, such as the **Your apps** row, Settings, or installation progress.
 
 ## Banner
 
-The Banner logo is a 16x9 aspect ratio logo that is used in Android TV OS to
-show your app launcher. We recommend that TV apps provide an adaptive
-16:9 banner with the following specifications. You can also provide
-xhdpi resources with size of `320 x 180px` when using API level 25 or lower.  
+The Banner logo is a 16x9 aspect ratio logo that is used in Android TV OS to show your app launcher. We recommend that TV apps provide an adaptive 16:9 banner with the following specifications. You can also provide xhdpi resources with size of `320 x 180px` when using API level 25 or lower.  
 ![TV Banner icon sizes](https://developer.android.com/static/design/ui/tv/guides/system/images/icons/banner-sizes.webp)
 
-| Density |  Min Size  | Folder location (under res) | Pixel Ratio |
+| Density | Min Size   | Folder location (under res) | Pixel Ratio |
 |---------|------------|-----------------------------|-------------|
 | mdpi    | 160x90 px  | mipmap-mdpi                 | 1           |
 | hdpi    | 240x135 px | mipmap-hdpi                 | 1.5         |
@@ -55,13 +50,10 @@ xhdpi resources with size of `320 x 180px` when using API level 25 or lower.
 
 ## Launcher icon
 
-The Launcher icon is a 1x1 aspect ratio resource that is used in multiple
-places such as Settings and Media session integrations (Now playing card)
-on Android TV. The launcher icon can also be used in **Your apps** row
-on Google TV.  
+The Launcher icon is a 1x1 aspect ratio resource that is used in multiple places such as Settings and Media session integrations (Now playing card) on Android TV. The launcher icon can also be used in **Your apps** row on Google TV.  
 ![Launcher icon sizes](https://developer.android.com/static/design/ui/tv/guides/system/images/icons/launcher-sizes.webp)
 
-| Density |  Min Size  | Folder location (under res) | Pixel Ratio |
+| Density | Min Size   | Folder location (under res) | Pixel Ratio |
 |---------|------------|-----------------------------|-------------|
 | mdpi    | 80x80 px   | mipmap-mdpi                 | 1           |
 | hdpi    | 120x120 px | mipmap-hdpi                 | 1.5         |
@@ -71,32 +63,23 @@ on Google TV.
 
 ## Adaptive icons
 
-As of the Android 8.0 release (API level 26), there is support for
-adaptive launcher icons, which allows for more flexibility and interesting
-visual effects when it comes to app icons. For developers, that means that
-your app icon is made up of two layers: a foreground and a background layer.
+As of the Android 8.0 release (API level 26), there is support for adaptive launcher icons, which allows for more flexibility and interesting visual effects when it comes to app icons. For developers, that means that your app icon is made up of two layers: a foreground and a background layer.
 
 ### Adaptive banner
 
-You can also provide an adaptive banner along with a legacy banners,
-similar to launcher icon banners that also have two layers.  
+You can also provide an adaptive banner along with a legacy banners, similar to launcher icon banners that also have two layers.  
 ![TV Adaptive Banner](https://developer.android.com/static/design/ui/tv/guides/system/images/icons/banner-adaptive-safe.webp)
 
 ### Adaptive launcher icon
 
-To ensure that your adaptive icon supports different shapes, and visual
-effects the design must meet the following requirements:
+To ensure that your adaptive icon supports different shapes, and visual effects the design must meet the following requirements:
 
-Provide two layers for the color version of the icon:
-one for the foreground, and one for the background.  
+Provide two layers for the color version of the icon: one for the foreground, and one for the background.  
 ![TV Adaptive Launcher Icon](https://developer.android.com/static/design/ui/tv/guides/system/images/icons/launcher-adaptive-safe.webp)
 
-Adaptive icons are defined using foreground and background layers. The 72 x 72
-safe zone in the first image shows where your icon and foreground layers are
-never clipped by a shaped mask.
+Adaptive icons are defined using foreground and background layers. The 72 x 72 safe zone in the first image shows where your icon and foreground layers are never clipped by a shaped mask.
 
-A monochrome version of the icon is not required as Android TV
-does not support themed icons.
+A monochrome version of the icon is not required as Android TV does not support themed icons.
 > **Note:** Android or Google TV don't support themed icons.
 
 ## Examples

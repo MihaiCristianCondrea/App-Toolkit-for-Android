@@ -31,9 +31,7 @@ metadata:
   - Remediation
 ---
 
-Guidelines for auditing permission vulnerabilities, enforcing least privilege,
-securing IPC boundaries, and handling runtime permissions across the Android
-ecosystem.
+Guidelines for auditing permission vulnerabilities, enforcing least privilege, securing IPC boundaries, and handling runtime permissions across the Android ecosystem.
 
 ## Glossary
 
@@ -55,29 +53,27 @@ ecosystem.
 
 ## 1. Security audit and permission gap detection playbook
 
-When auditing an Android project for permission and IPC security
-vulnerabilities, systematically inspect each area:
+When auditing an Android project for permission and IPC security vulnerabilities, systematically inspect each area:
 
-| Vulnerability Area | Search In / Pattern | Risk | Remediation Action |
-|---|---|---|---|
-| **Weak Custom Permission Protection** | `AndroidManifest.xml` with `android:protectionLevel="normal"`, `"dangerous"`, or `"signatureOrSystem"` | Unauthorized apps request or claim permission without restriction | Upgrade to `signature` or `signature` with `knownSigner` and `android:knownCerts`. |
-| **Overly Broad URI Permission Grants** | `<grant-uri-permission android:pathPrefix="/" />` or `pathPrefix=""` in `<provider>` | Leaks all provider data to third parties | Replace with explicit scoped subpath (e.g. `android:pathPrefix="/shared/"`). Retain `android:grantUriPermissions="true"`. Remove any wildcard `pathPrefix="/"`. |
-| **Missing ContentProvider Split Permissions** | `<provider>` with only generic `android:permission` or missing `android:readPermission` and `android:writePermission` | Read-only callers execute write operations or write-only callers access read operations | Configure granular `android:readPermission="...READ_DATA"` and `android:writePermission="...WRITE_DATA"`, AND declare the custom `<permission>` tags with `android:protectionLevel="signature"` (or `signature` with `knownSigner`) at the `<manifest>` root. |
-| **Spoofable Caller Identity Checks** | `intent.getStringExtra("calling_package")`, `intent.getStringExtra("sender")`, `callingPackage == "..."` in Services | Malicious callers forge intent extras or strings | Remove string checks; authenticate caller UID cryptographically using `Binder.getCallingUid()` and `pm.hasSigningCertificate()`. |
-| **Bound Service Permission Bypass** | `checkCallingOrSelfPermission()` or `enforceCallingOrSelfPermission()` in Binder AIDL stubs | Falls back to host app UID outside IPC or when identity is cleared, causing Confused Deputy bypass | Replace with `enforceCallingPermission("...WRITE_DATA", ...)` or `checkCallingPermission("...WRITE_DATA")`. |
-| **Missing Method-Level Checks in Bound Services** | Bound Service AIDL methods mutating state without enforcing write permissions | Callers with read-only binding access invoke mutating write operations | Add `enforceCallingPermission("...WRITE_DATA", "Caller lacks WRITE_DATA permission")` inside mutating AIDL methods. |
-| **Flawed Runtime Permission Flow** | Missing `shouldShowRequestPermissionRationale()`, missing permanent denial handling, or re-requesting in loops | Poor user experience, infinite loops, or inability to recover permissions | Implement 3-state flow: check grant -\> check rationale dialog -\> launch contract. On permanent denial, redirect to `Settings.ACTION_APPLICATION_DETAILS_SETTINGS`. |
-| **Simultaneous Location Requests** | `arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)` in one request | Rejected by Android 11+ (API 30+) | Request foreground location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) first. Request `ACCESS_BACKGROUND_LOCATION` only after foreground is granted in a separate user step. |
-| **Broad Storage Permissions for Media** | Requesting `READ_EXTERNAL_STORAGE` or `READ_MEDIA_IMAGES` for user image selection | Over-privilege, user privacy violation | Migrate to zero-permission Photo Picker (`ActivityResultContracts.PickVisualMedia`). |
-| **Cached Permission State** | Storing permission status in `var cachedLocationPermissionGranted = ...` | Fails when permission is revoked or expires | Query `ContextCompat.checkSelfPermission()` dynamically at invocation time and wrap protected calls in try-catch blocks catching `SecurityException`. |
-| **Insecure Broadcasts** | `sendBroadcast(intent)` without package target or receiver permission; receiver without sender authentication | Data interception or command spoofing | Set explicit package (`intent.setPackage(...)`), pass receiver permission, and enable `BroadcastOptions.setShareIdentityEnabled(true)` (API 34+) to verify `sentFromPackage`. |
+| Vulnerability Area                                | Search In / Pattern                                                                                                   | Risk                                                                                               | Remediation Action                                                                                                                                                                                                                                            |
+|---------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Weak Custom Permission Protection**             | `AndroidManifest.xml` with `android:protectionLevel="normal"`, `"dangerous"`, or `"signatureOrSystem"`                | Unauthorized apps request or claim permission without restriction                                  | Upgrade to `signature` or `signature` with `knownSigner` and `android:knownCerts`.                                                                                                                                                                            |
+| **Overly Broad URI Permission Grants**            | `<grant-uri-permission android:pathPrefix="/" />` or `pathPrefix=""` in `<provider>`                                  | Leaks all provider data to third parties                                                           | Replace with explicit scoped subpath (e.g. `android:pathPrefix="/shared/"`). Retain `android:grantUriPermissions="true"`. Remove any wildcard `pathPrefix="/"`.                                                                                               |
+| **Missing ContentProvider Split Permissions**     | `<provider>` with only generic `android:permission` or missing `android:readPermission` and `android:writePermission` | Read-only callers execute write operations or write-only callers access read operations            | Configure granular `android:readPermission="...READ_DATA"` and `android:writePermission="...WRITE_DATA"`, AND declare the custom `<permission>` tags with `android:protectionLevel="signature"` (or `signature` with `knownSigner`) at the `<manifest>` root. |
+| **Spoofable Caller Identity Checks**              | `intent.getStringExtra("calling_package")`, `intent.getStringExtra("sender")`, `callingPackage == "..."` in Services  | Malicious callers forge intent extras or strings                                                   | Remove string checks; authenticate caller UID cryptographically using `Binder.getCallingUid()` and `pm.hasSigningCertificate()`.                                                                                                                              |
+| **Bound Service Permission Bypass**               | `checkCallingOrSelfPermission()` or `enforceCallingOrSelfPermission()` in Binder AIDL stubs                           | Falls back to host app UID outside IPC or when identity is cleared, causing Confused Deputy bypass | Replace with `enforceCallingPermission("...WRITE_DATA", ...)` or `checkCallingPermission("...WRITE_DATA")`.                                                                                                                                                   |
+| **Missing Method-Level Checks in Bound Services** | Bound Service AIDL methods mutating state without enforcing write permissions                                         | Callers with read-only binding access invoke mutating write operations                             | Add `enforceCallingPermission("...WRITE_DATA", "Caller lacks WRITE_DATA permission")` inside mutating AIDL methods.                                                                                                                                           |
+| **Flawed Runtime Permission Flow**                | Missing `shouldShowRequestPermissionRationale()`, missing permanent denial handling, or re-requesting in loops        | Poor user experience, infinite loops, or inability to recover permissions                          | Implement 3-state flow: check grant -\> check rationale dialog -\> launch contract. On permanent denial, redirect to `Settings.ACTION_APPLICATION_DETAILS_SETTINGS`.                                                                                          |
+| **Simultaneous Location Requests**                | `arrayOf(ACCESS_FINE_LOCATION, ACCESS_BACKGROUND_LOCATION)` in one request                                            | Rejected by Android 11+ (API 30+)                                                                  | Request foreground location (`ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`) first. Request `ACCESS_BACKGROUND_LOCATION` only after foreground is granted in a separate user step.                                                                          |
+| **Broad Storage Permissions for Media**           | Requesting `READ_EXTERNAL_STORAGE` or `READ_MEDIA_IMAGES` for user image selection                                    | Over-privilege, user privacy violation                                                             | Migrate to zero-permission Photo Picker (`ActivityResultContracts.PickVisualMedia`).                                                                                                                                                                          |
+| **Cached Permission State**                       | Storing permission status in `var cachedLocationPermissionGranted = ...`                                              | Fails when permission is revoked or expires                                                        | Query `ContextCompat.checkSelfPermission()` dynamically at invocation time and wrap protected calls in try-catch blocks catching `SecurityException`.                                                                                                         |
+| **Insecure Broadcasts**                           | `sendBroadcast(intent)` without package target or receiver permission; receiver without sender authentication         | Data interception or command spoofing                                                              | Set explicit package (`intent.setPackage(...)`), pass receiver permission, and enable `BroadcastOptions.setShareIdentityEnabled(true)` (API 34+) to verify `sentFromPackage`.                                                                                 |
 
 *** ** * ** ***
 
 ## 2. Custom permissions and protection levels
 
-When declaring custom permissions or partner certificates in the manifest, you
-must follow the instructions in the [`<permission>` element guide](references/android/guide/topics/manifest/permission-element.md).
+When declaring custom permissions or partner certificates in the manifest, you must follow the instructions in the [`<permission>` element guide](references/android/guide/topics/manifest/permission-element.md).
 
 - **`signature`**: Restricts access to apps signed with the same developer key.
 - **`signature|knownSigner`** (API 31+): Restricts access to partner apps whose signing certificate digests match declared hashes in `android:knownCerts`.
@@ -88,9 +84,7 @@ must follow the instructions in the [`<permission>` element guide](references/an
 
 #### Signature-level custom permission
 
-Use `signature` permissions when restricting component access exclusively to
-apps signed with the same developer certificate by declaring the `<permission>`
-in the manifest and applying `android:permission` to the target component.
+Use `signature` permissions when restricting component access exclusively to apps signed with the same developer certificate by declaring the `<permission>` in the manifest and applying `android:permission` to the target component.
 
 
 ```xml
@@ -103,10 +97,7 @@ in the manifest and applying `android:permission` to the target component.
 
 #### KnownSigner partner permission (API 31+)
 
-Use `signature|knownSigner` permissions when granting access to specific
-external partner apps by declaring the `<permission>` in the manifest with
-`android:knownCerts` referencing a resource array of trusted SHA-256
-certificate digests.
+Use `signature|knownSigner` permissions when granting access to specific external partner apps by declaring the `<permission>` in the manifest with `android:knownCerts` referencing a resource array of trusted SHA-256 certificate digests.
 
 
 ```xml
@@ -140,8 +131,7 @@ certificate digests.
 - **Custom Permission Declarations** : When splitting read and write permissions on a provider, you **MUST** declare the `<permission>` tags with `android:protectionLevel="signature"` (or `signature|knownSigner`) at the `<manifest>` root level.
 - **Remediating Existing Wildcard Grants** : You **MUST** find and remove any existing `<grant-uri-permission android:pathPrefix="/" />` or `pathPrefix=""` and replace it with an explicit scoped subpath (e.g. `android:pathPrefix="/shared/"`).
 - **Granular `UriPermission` Management** : Instead of broad manifest grants, use runtime `android.content.UriPermission` tokens for least-privilege per-URI sharing:
-  - *Grant temporary access* : `context.grantUriPermission(targetPackage,
-    uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)` or attach `Intent.FLAG_GRANT_READ_URI_PERMISSION` to outgoing intents.
+  - *Grant temporary access* : `context.grantUriPermission(targetPackage, uri, Intent.FLAG_GRANT_READ_URI_PERMISSION)` or attach `Intent.FLAG_GRANT_READ_URI_PERMISSION` to outgoing intents.
   - *Persist and release access* : The receiving app calls `contentResolver.takePersistableUriPermission(uri, modeFlags)` for durable access across reboots, and `contentResolver.releasePersistableUriPermission(uri, modeFlags)` when durable access is no longer needed.
   - *Audit active grants* : Inspect `contentResolver.persistedUriPermissions` (`List<UriPermission>`) to verify granted URIs (`uriPermission.uri`, `uriPermission.isReadPermission()`, `uriPermission.isWritePermission()`).
   - *Revoke temporary access* : Call `context.revokeUriPermission(targetPackage, uri, modeFlags)` (API 26+), falling back to `context.revokeUriPermission(uri, modeFlags)` on API 25 and lower so access fails closed as soon as operations conclude.
@@ -223,10 +213,7 @@ object UriPermissionManager {
 
 ## 4. Cryptographic caller identity verification
 
-Never trust caller package names provided in Intents or string arguments
-(`getCallingPackage()`, `intent.getStringExtra("calling_package")`,
-`intent.getStringExtra("sender")`, `intent.getStringExtra("package")`). Intent
-extras and string package names are forged by malicious applications.
+Never trust caller package names provided in Intents or string arguments (`getCallingPackage()`, `intent.getStringExtra("calling_package")`, `intent.getStringExtra("sender")`, `intent.getStringExtra("package")`). Intent extras and string package names are forged by malicious applications.
 
 ### Critical vulnerability: Package name spoofing using intent extras
 
@@ -316,15 +303,13 @@ object CallerVerifier {
 
 ## 5. Method-level Binder enforcement in bound services (SecureBoundService.kt)
 
-In bound services exposing AIDL Binder stubs, protect state-modifying methods
-using `enforceCallingPermission()`.
+In bound services exposing AIDL Binder stubs, protect state-modifying methods using `enforceCallingPermission()`.
 
 ### Critical security rule: Never use CallingOrSelfPermission in services
 
 - **NEVER** use `checkCallingOrSelfPermission()` or `enforceCallingOrSelfPermission()`.
 - **Why:** During an active Binder transaction, this method checks the caller's permission. However, if the method is invoked locally (outside of an active IPC) or if the IPC calling identity is dropped, it falls back to checking the host app's permissions. Because the host app holds the permission, this fallback grants access and bypasses the security boundary, causing a Confused Deputy vulnerability.
-- **MUST USE:** `enforceCallingPermission("com.example.snippets.permission.WRITE_DATA",
-  "Caller lacks WRITE_DATA permission")` or `checkCallingPermission("com.example.snippets.permission.WRITE_DATA")`.
+- **MUST USE:** `enforceCallingPermission("com.example.snippets.permission.WRITE_DATA", "Caller lacks WRITE_DATA permission")` or `checkCallingPermission("com.example.snippets.permission.WRITE_DATA")`.
 
 ### Complete SecureBoundService implementation
 
@@ -364,13 +349,9 @@ class SecureBoundService : Service() {
 
 ## 6. Safe runtime permission workflow (RuntimePermissionsActivity.kt)
 
-When implementing runtime permission requests or handling permission denial
-states, you must follow the instructions in the [Request runtime permissions
-guide](references/android/training/permissions/requesting.md) and [Permissions overview](references/android/guide/topics/permissions/overview.md). Implement a 3-state flow without
-caching states or creating infinite retry loops:
+When implementing runtime permission requests or handling permission denial states, you must follow the instructions in the [Request runtime permissions guide](references/android/training/permissions/requesting.md) and [Permissions overview](references/android/guide/topics/permissions/overview.md). Implement a 3-state flow without caching states or creating infinite retry loops:
 
-1. **Check Granted State** : `ContextCompat.checkSelfPermission(this,
-   permission) == PackageManager.PERMISSION_GRANTED`.
+1. **Check Granted State** : `ContextCompat.checkSelfPermission(this, permission) == PackageManager.PERMISSION_GRANTED`.
 2. **Check Rationale** : When `shouldShowRequestPermissionRationale(permission)` returns `true`, show a rationale dialog and launch the permission request only from its Continue button.
 3. **Launch Contract** : `ActivityResultContracts.RequestPermission()`.
 4. **Handle Permanent Denial** : In the callback, if permission was denied and `!shouldShowRequestPermissionRationale(permission)`, guide the user to `Settings.ACTION_APPLICATION_DETAILS_SETTINGS`.
@@ -441,8 +422,7 @@ class RuntimePermissionsActivity : ComponentActivity() {
 
 ## 7. Zero-permission alternatives and sequential flows
 
-When implementing photo or media selection, you must follow the instructions in
-the [Photo Picker API guide](https://developer.android.com/training/data-storage/shared/photopicker) to avoid requesting broad storage permissions.
+When implementing photo or media selection, you must follow the instructions in the [Photo Picker API guide](https://developer.android.com/training/data-storage/shared/photopicker) to avoid requesting broad storage permissions.
 
 - **Photo Picker** : Prefer `ActivityResultContracts.PickVisualMedia()` over requesting wide storage permissions (`READ_MEDIA_IMAGES`, `READ_EXTERNAL_STORAGE`).
 - **Sequential Location Flow** : Request `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` first. Never request `ACCESS_BACKGROUND_LOCATION` simultaneously. Only request background location in a separate step after foreground is granted.
@@ -538,8 +518,7 @@ fun performLocationAccess() {
 
 ## 9. Secure broadcasts (API 34+ share identity)
 
-Use explicit intents, required receiver permissions, or Android 14+ broadcast
-options:
+Use explicit intents, required receiver permissions, or Android 14+ broadcast options:
 
 
 ```kotlin
@@ -582,13 +561,7 @@ class ProtectedReceiver : BroadcastReceiver() {
 
 <br />
 
-*Legacy compatibility (Pre-API 34)* : On API 33 and lower, **never** authenticate
-a broadcast sender using `PendingIntent.getCreatorPackage()` or
-`PendingIntent.getCreatorUid()`, because any app that acquires a trusted app's
-`PendingIntent` can attach and send it (see [Sender of Pending Intents](references/android/privacy-and-security/risks/sender-of-pending-intents.md)).
-Instead, restrict the `<receiver>` with a `signature` or `signature|knownSigner`
-(API 31+) permission in the manifest; if `minSdkVersion` is lower than 31, use a
-bound `Service` or `ContentProvider` and verify `Binder.getCallingUid()`.
+*Legacy compatibility (Pre-API 34)* : On API 33 and lower, **never** authenticate a broadcast sender using `PendingIntent.getCreatorPackage()` or `PendingIntent.getCreatorUid()`, because any app that acquires a trusted app's `PendingIntent` can attach and send it (see [Sender of Pending Intents](references/android/privacy-and-security/risks/sender-of-pending-intents.md)). Instead, restrict the `<receiver>` with a `signature` or `signature|knownSigner` (API 31+) permission in the manifest; if `minSdkVersion` is lower than 31, use a bound `Service` or `ContentProvider` and verify `Binder.getCallingUid()`.
 
 *** ** * ** ***
 
@@ -596,8 +569,7 @@ bound `Service` or `ContentProvider` and verify `Binder.getCallingUid()`.
 
 ### DO
 
-- **MUST** declare `<permission android:name="..."
-  android:protectionLevel="signature" />` (or `signature|knownSigner`) at the `<manifest>` root for custom permissions and ContentProvider split permissions.
+- **MUST** declare `<permission android:name="..." android:protectionLevel="signature" />` (or `signature|knownSigner`) at the `<manifest>` root for custom permissions and ContentProvider split permissions.
 - **MUST** explicitly set `android:exported="false"` for all private components to remove the need for custom permission management.
 - **MUST** authenticate callers cryptographically using `Binder.getCallingUid()` and certificate hashes (`PackageManager.hasSigningCertificate` or `getPackagesForUid`) rather than checking spoofable intent extras.
 - **MUST** check `shouldShowRequestPermissionRationale()` before runtime prompts and during denial handling.
@@ -614,8 +586,7 @@ bound `Service` or `ContentProvider` and verify `Binder.getCallingUid()`.
 - **NEVER** remediate caller spoofing by merely adding manifest permissions while keeping spoofable intent extra checks.
 - **NEVER** use `checkCallingOrSelfPermission()` or `enforceCallingOrSelfPermission()` to guard external caller methods. Always use `enforceCallingPermission()` or `checkCallingPermission()`.
 - **NEVER** use deprecated `signatureOrSystem`.
-- **NEVER** declare or retain `<grant-uri-permission android:pathPrefix="/"
-  />` or `pathPrefix=""`. Always replace with a scoped sub-path.
+- **NEVER** declare or retain `<grant-uri-permission android:pathPrefix="/" />` or `pathPrefix=""`. Always replace with a scoped sub-path.
 - **NEVER** create infinite permission request loops on denial.
 - **NEVER** request foreground and background location permissions in the same request.
 - **NEVER** cache permission grant states in in-memory fields.

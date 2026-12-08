@@ -31,20 +31,15 @@ metadata:
 
 # Android Notification Views
 
-Build Android notifications that use the platform correctly, remain understandable across Android
-versions, and fit the actual product behavior.
+Build Android notifications that use the platform correctly, remain understandable across Android versions, and fit the actual product behavior.
 
-Use standard Android notification templates whenever they can represent the required experience. Use
-a custom notification layout only when the system templates do not provide the content or
-interaction model the feature needs.
+Use standard Android notification templates whenever they can represent the required experience. Use a custom notification layout only when the system templates do not provide the content or interaction model the feature needs.
 
-The notification shade is system UI. The application controls the notification data and supported
-layout APIs, but Android controls the final presentation.
+The notification shade is system UI. The application controls the notification data and supported layout APIs, but Android controls the final presentation.
 
 ## Start by inspecting the project
 
-Before changing notification code, understand how the application currently creates, updates,
-groups, and opens notifications.
+Before changing notification code, understand how the application currently creates, updates, groups, and opens notifications.
 
 Inspect:
 
@@ -153,9 +148,7 @@ Read the matching reference before implementing the chosen model.
 
 ## Reference guide
 
-Read the reference that matches the notification behavior being changed. Several references may
-apply to the same notification. For example, a custom notification may also need channel,
-permission, navigation, grouping, or Live Update guidance.
+Read the reference that matches the notification behavior being changed. Several references may apply to the same notification. For example, a custom notification may also need channel, permission, navigation, grouping, or Live Update guidance.
 
 ### MetricStyle
 
@@ -171,8 +164,7 @@ Current Android documentation describes `MetricStyle` as a platform template for
 - timers
 - travel
 
-Check the project's `compileSdk`, runtime Android version, and compatibility requirements before
-using it.
+Check the project's `compileSdk`, runtime Android version, and compatibility requirements before using it.
 
 Do not recreate a metric layout with `RemoteViews` when the platform style is the better match.
 
@@ -227,8 +219,7 @@ Read:
 
 [`references/custom-notification.md`](references/custom-notification.md)
 
-Use custom layouts only when the standard Android notification templates cannot represent the
-required content.
+Use custom layouts only when the standard Android notification templates cannot represent the required content.
 
 Prefer:
 
@@ -256,8 +247,7 @@ A custom notification must be designed for restricted system space. Test:
 - different Android versions
 - relevant OEM devices when the feature is important
 
-Do not assume a normal application layout will behave correctly when used as a notification
-`RemoteViews`.
+Do not assume a normal application layout will behave correctly when used as a notification `RemoteViews`.
 
 ### Notification channels
 
@@ -278,8 +268,7 @@ Use it when working with:
 
 Notification channels are part of the public behavior of the app.
 
-Inspect the existing channels before adding another one, and create channels around stable categories
-that users can understand.
+Inspect the existing channels before adding another one, and create channels around stable categories that users can understand.
 
 Examples:
 
@@ -295,8 +284,7 @@ Do not create a new channel for each notification.
 
 Do not encode temporary state, timestamps, IDs, or user content into channel IDs.
 
-Remember that after a channel is created, the user controls many of its behaviors. Changing builder
-priority does not replace channel importance on Android 8.0 and newer.
+Remember that after a channel is created, the user controls many of its behaviors. Changing builder priority does not replace channel importance on Android 8.0 and newer.
 
 ### Notification permission
 
@@ -304,9 +292,7 @@ Read:
 
 [`references/notification-permission.md`](references/notification-permission.md)
 
-Use it when working with Android 13 and newer notification permission behavior. On those versions a
-posted notification is not necessarily visible: `POST_NOTIFICATIONS` is a runtime permission the
-user can deny or revoke in system settings.
+Use it when working with Android 13 and newer notification permission behavior. On those versions a posted notification is not necessarily visible: `POST_NOTIFICATIONS` is a runtime permission the user can deny or revoke in system settings.
 
 Review:
 
@@ -331,8 +317,7 @@ Read:
 
 [`references/live-update.md`](references/live-update.md)
 
-Use it when a notification represents an ongoing, user-visible activity that may qualify for Android
-Live Updates or promoted ongoing presentation.
+Use it when a notification represents an ongoing, user-visible activity that may qualify for Android Live Updates or promoted ongoing presentation.
 
 Examples can include:
 
@@ -356,8 +341,7 @@ Before using Live Update behavior, inspect:
 
 Do not assume every ongoing notification should become a Live Update.
 
-Do not combine a custom `RemoteViews` layout with Live Update behavior when current Android guidance
-does not support that combination.
+Do not combine a custom `RemoteViews` layout with Live Update behavior when current Android guidance does not support that combination.
 
 ### Notification groups
 
@@ -365,8 +349,7 @@ Read:
 
 [`references/group.md`](references/group.md)
 
-Group notifications when several related child notifications are still useful as individual
-notifications.
+Group notifications when several related child notifications are still useful as individual notifications.
 
 Examples include:
 
@@ -377,8 +360,7 @@ Examples include:
 
 A group is not the same thing as a notification channel group.
 
-Before creating several child notifications, consider whether updating one existing notification
-would communicate the state more clearly.
+Before creating several child notifications, consider whether updating one existing notification would communicate the state more clearly.
 
 When grouping, review:
 
@@ -397,8 +379,7 @@ Read:
 
 [`references/navigation.md`](references/navigation.md)
 
-Every actionable notification should open the correct application destination and preserve expected
-navigation behavior.
+Every actionable notification should open the correct application destination and preserve expected navigation behavior.
 
 Inspect whether the destination is:
 
@@ -421,8 +402,7 @@ Review:
 - authentication or permission gates
 - destination validity after process death
 
-Do not route every notification tap to the application home screen when the notification represents
-a specific destination.
+Do not route every notification tap to the application home screen when the notification represents a specific destination.
 
 ## Custom views should remain notification-sized
 
@@ -465,8 +445,7 @@ Avoid timestamp-derived IDs unless every event intentionally needs a separate no
 
 ## Updating notifications
 
-When the state changes, update the existing notification instead of posting a new notification when
-it represents the same ongoing item.
+When the state changes, update the existing notification instead of posting a new notification when it represents the same ongoing item.
 
 Consider:
 
@@ -504,8 +483,7 @@ Review:
 
 Prefer immutable pending intents unless mutability is required by the Android API or feature.
 
-Do not reuse one `PendingIntent` identity for unrelated notification actions when their destinations
-or extras differ.
+Do not reuse one `PendingIntent` identity for unrelated notification actions when their destinations or extras differ.
 
 ## Actions
 
@@ -528,13 +506,11 @@ Avoid actions that:
 - depend on an Activity already being alive
 - lose required state after process death
 
-When an action can be completed without opening the app, consider a receiver, service, worker, or
-other appropriate component instead of launching UI only to execute the action.
+When an action can be completed without opening the app, consider a receiver, service, worker, or other appropriate component instead of launching UI only to execute the action.
 
 ## Foreground services
 
-When the notification belongs to a foreground service, treat the notification as part of the service
-contract.
+When the notification belongs to a foreground service, treat the notification as part of the service contract.
 
 Review:
 
@@ -605,8 +581,7 @@ For every platform-specific feature:
 4. use AndroidX compatibility APIs where appropriate
 5. test the fallback behavior
 
-Avoid version checks scattered throughout the UI when the notification construction can be
-centralized.
+Avoid version checks scattered throughout the UI when the notification construction can be centralized.
 
 ## Testing
 
@@ -666,8 +641,7 @@ Before finishing, confirm:
 
 ## References
 
-The files under `references` are intended to contain the corresponding Android Developers
-documentation.
+The files under `references` are intended to contain the corresponding Android Developers documentation.
 
 Keep the copied documentation aligned with the official pages:
 
@@ -681,5 +655,4 @@ Keep the copied documentation aligned with the official pages:
 - `notification-permission.md`
 - `live-update.md`
 
-When the platform documentation changes, update the corresponding reference rather than duplicating
-the full documentation inside this file.
+When the platform documentation changes, update the corresponding reference rather than duplicating the full documentation inside this file.

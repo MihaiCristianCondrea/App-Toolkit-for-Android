@@ -30,8 +30,7 @@ People should be able to:
 -   Enter dates manually by inputting text, without using the picker
 -   Use multiple input methods, making it accessible to those using assistive technology
 
-On the docked date picker, the text field can be used for input.
-On the modal date picker, the date input option should be available using the edit icon.
+On the docked date picker, the text field can be used for input. On the modal date picker, the date input option should be available using the edit icon.
 
 ## Interaction & style
 
@@ -112,15 +111,15 @@ _Dates pass the 4.5:1 contrast minimum_
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| Enter/return | Enter/return |
-| Enter/return | Closes the calendar and saves the selected date |
-| Page up/down | Move to the same date on next/previous month |
-| Home/End | Move to the first day of the month |
+| **Keys**             | **Actions**                                      |
+|----------------------|--------------------------------------------------|
+| Enter/return         | Enter/return                                     |
+| Enter/return         | Closes the calendar and saves the selected date  |
+| Page up/down         | Move to the same date on next/previous month     |
+| Home/End             | Move to the first day of the month               |
 | Shift + Page up/down | Moves to the same date in the next/previous year |
-| Shift + M | Moves to the month list dropdown |
-| Shift + Y | Moves to the year list dropdown |
+| Shift + M            | Moves to the month list dropdown                 |
+| Shift + Y            | Moves to the year list dropdown                  |
 
 ## Labeling elements
 
@@ -132,12 +131,12 @@ The helper text (below the text field) should specify the date format (for examp
 
 _The accessibility label clearly states the kind of input as an event date_
 
-| **Element** | **A11y label** | **Role** |
-| --- | --- | --- |
-| Previous / next month and year | “{label}” | Button |
-| Month and year dropdowns | “{label}” | Button |
-| Days of the week | Column header |  |
-| Month grid | Grid |  |
+| **Element**                    | **A11y label** | **Role** |
+|--------------------------------|----------------|----------|
+| Previous / next month and year | “{label}”      | Button   |
+| Month and year dropdowns       | “{label}”      | Button   |
+| Days of the week               | Column header  |          |
+| Month grid                     | Grid           |          |
 
 ## Screen reader verbalizations
 

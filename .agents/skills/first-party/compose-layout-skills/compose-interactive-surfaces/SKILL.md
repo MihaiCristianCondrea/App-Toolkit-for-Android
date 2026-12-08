@@ -1,6 +1,18 @@
 ---
 name: compose-interactive-surfaces
 description: Author and review Compose clickable, selectable, and toggleable surfaces, ripple coverage, shape clipping, minimum touch targets, and modifier ordering. Load for any list-shaped item in a Column, LazyColumn or other layout (interactive or static), cards, settings items, menus, and custom Material components.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-25'
+  keywords:
+  - jetpack compose
+  - clickable
+  - selectable
+  - toggleable
+  - ripple
+  - touch targets
+  - modifier order
+  - list items
 ---
 
 # Compose interactive surfaces

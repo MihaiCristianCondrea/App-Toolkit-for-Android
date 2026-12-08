@@ -33,13 +33,13 @@ _Column; Fold; Margin; Bar; Drag handle; Pane; Rail_
 
 ## Availability & resources
 
-| **Type** | **Resource** | **Status** |
-| --- | --- | --- |
-| Design | [M3 Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma) | Available |
-| [Spacing system & tokens](../../../styles/spacing/overview.md) | Available |  |
-| Implementation | [Jetpack Compose: Canonical layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) | Available |
-| [Jetpack Compose: Rulers](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/Ruler) | Available |  |
-| [Android Views (MDC-Android): Canonical layouts](https://github.com/android/user-interface-samples/tree/main/CanonicalLayouts) | Available |  |
+| **Type**                                                                                                                       | **Resource**                                                                                                              | **Status** |
+|--------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|------------|
+| Design                                                                                                                         | [M3 Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma)                                         | Available  |
+| [Spacing system & tokens](../../../styles/spacing/overview.md)                                                                 | Available                                                                                                                 |            |
+| Implementation                                                                                                                 | [Jetpack Compose: Canonical layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) | Available  |
+| [Jetpack Compose: Rulers](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/Ruler)                     | Available                                                                                                                 |            |
+| [Android Views (MDC-Android): Canonical layouts](https://github.com/android/user-interface-samples/tree/main/CanonicalLayouts) | Available                                                                                                                 |            |
 
 ## What's new
 

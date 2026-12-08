@@ -1,7 +1,6 @@
 # Plugin Compatibility: AGP 9.0
 
-AGP 9.0 introduces breaking changes that affect many third-party plugins. **Before migrating, check
-which plugins the project uses and whether they are compatible.**
+AGP 9.0 introduces breaking changes that affect many third-party plugins. **Before migrating, check which plugins the project uses and whether they are compatible.**
 
 ---
 

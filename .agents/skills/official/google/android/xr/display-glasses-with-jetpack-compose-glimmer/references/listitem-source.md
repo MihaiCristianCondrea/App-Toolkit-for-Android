@@ -1,5 +1,4 @@
-When creating a Glimmer Icon Sizes component, refer to the following source
-code in `ListItem.kt` for list items:
+When creating a Glimmer Icon Sizes component, refer to the following source code in `ListItem.kt` for list items:
 
 
 ```kotlin

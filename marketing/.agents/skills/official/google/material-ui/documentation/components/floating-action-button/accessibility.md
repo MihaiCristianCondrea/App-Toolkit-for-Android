@@ -83,9 +83,9 @@ _Don’t completely obscure an actionable element and its focus indicator_
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| **Tab** | Focus lands on the FAB |
+| **Keys**               | **Actions**                           |
+|------------------------|---------------------------------------|
+| **Tab**                | Focus lands on the FAB                |
 | **Space** or **Enter** | Perform the default action on an item |
 
 ## Labeling elements

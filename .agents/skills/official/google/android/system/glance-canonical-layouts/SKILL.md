@@ -26,8 +26,7 @@ metadata:
   - standard-toolbar
 ---
 
-To implement a widget Canonical Layout that follows the recommended design
-patterns:
+To implement a widget Canonical Layout that follows the recommended design patterns:
 
 1. The project **MUST** use Jetpack Glance.
 2. You **MUST** locate the requested layout from the list under **Canonical Layout Reference Files**.
@@ -55,23 +54,16 @@ patterns:
 
 ## Dependencies
 
-Add Jetpack Glance dependencies to the app module's `build.gradle.kts`
-(`dependencies` block):
+Add Jetpack Glance dependencies to the app module's `build.gradle.kts` (`dependencies` block):
 
 - `androidx.glance:glance-appwidget:1.2.0` or higher
 - `androidx.glance:glance-material3:1.2.0` or higher
 - `androidx.glance:glance-appwidget-preview:1.2.0` or higher
 - `androidx.glance:glance-preview:1.2.0` or higher
 
-Use version `1.3.0-alpha02` or higher with `compileSdk = 37` and Android Gradle
-Plugin (AGP) 9.1.0 or higher (for example, `agp = "9.1.0"` in
-`gradle/libs.versions.toml`) when implementing Snap Scrolling.
+Use version `1.3.0-alpha02` or higher with `compileSdk = 37` and Android Gradle Plugin (AGP) 9.1.0 or higher (for example, `agp = "9.1.0"` in `gradle/libs.versions.toml`) when implementing Snap Scrolling.
 
-If copying sample data repositories that load bitmaps with Coil (such as
-`FakeImageGridDataRepository.kt`, `FakeImageTextListDataRepository.kt`, or
-`FakeTextWithImageRepository.kt`), also add an image loading library dependency
-such as `io.coil-kt:coil` (e.g., `implementation("io.coil-kt:coil:2.7.0")`) if
-one doesn't already exist.
+If copying sample data repositories that load bitmaps with Coil (such as `FakeImageGridDataRepository.kt`, `FakeImageTextListDataRepository.kt`, or `FakeTextWithImageRepository.kt`), also add an image loading library dependency such as `io.coil-kt:coil` (e.g., `implementation("io.coil-kt:coil:2.7.0")`) if one doesn't already exist.
 
 ## Canonical layout reference files
 
@@ -194,8 +186,7 @@ one doesn't already exist.
 - **Utilities** : [FontUtils.kt](references/utils/FontUtils.kt), [ImageAspectRatio.kt](references/utils/ImageAspectRatio.kt), [PreviewAnnotations.kt](references/utils/PreviewAnnotations.kt)
 - **Theme** : [Color.kt](references/ui/theme/Color.kt), [Theme.kt](references/ui/theme/Theme.kt), [Type.kt](references/ui/theme/Type.kt)
 - **Guidance** :
-  - Set `verticalScrollMode =
-    VerticalScrollMode.SnapScrollMatchHeight(size.height)` on `LazyColumn` for Snap Scrolling.
+  - Set `verticalScrollMode = VerticalScrollMode.SnapScrollMatchHeight(size.height)` on `LazyColumn` for Snap Scrolling.
   - Glance 1.3.0-alpha02 (or higher), Compile SDK 37 (Baklava) or higher, and Android Gradle Plugin (AGP) 9.1.0 or higher are required if implementing Snap Scrolling.
   - Set override val sizeMode: SizeMode = SizeMode.Exact in the widget provider class.
 

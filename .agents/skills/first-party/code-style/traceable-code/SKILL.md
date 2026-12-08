@@ -3,12 +3,12 @@ name: traceable-code
 description: Write, refactor, and review application code in a direct, easy-to-follow style. Use for Kotlin/Android and other programming tasks when choosing control flow, simplifying code, or improving readability. Prefer visible cause-and-effect, idiomatic language constructs, and minimal mental indirection over clever brevity. Use this skill for Kotlin named arguments and call-site readability.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-21'
+  last-updated: '2026-11-30'
   keywords:
-    - kotlin
-    - named arguments
-    - readability
-    - control flow
+  - kotlin
+  - named arguments
+  - readability
+  - control flow
 ---
 
 # Traceable Code

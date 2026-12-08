@@ -30,11 +30,11 @@ Icons are small symbols to easily identify actions and categories
 
 ## Resources
 
-| Type | Link | Status |
-| --- | --- | --- |
-| Design | [Icons catalog](https://fonts.google.com/icons) | Available |
-| [Material Symbols Figma plugin](http://goo.gle/material-symbols-figma) | Available |  |
-| [Icon keyline template (ZIP)](https://storage.googleapis.com/material-io-design/downloads/gm_icon_template.ai.zip) | Available |  |
+| Type                                                                                                               | Link                                            | Status    |
+|--------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|-----------|
+| Design                                                                                                             | [Icons catalog](https://fonts.google.com/icons) | Available |
+| [Material Symbols Figma plugin](http://goo.gle/material-symbols-figma)                                             | Available                                       |           |
+| [Icon keyline template (ZIP)](https://storage.googleapis.com/material-io-design/downloads/gm_icon_template.ai.zip) | Available                                       |           |
 
 ## What's new
 

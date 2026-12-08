@@ -383,8 +383,7 @@ Templates and visual editors also produce clean formatting. The tell is decorati
 > ## Strategic negotiations and global partnerships
 
 **Before (emojis):**
-> 🚀 **Launch Phase:** The product launches in Q3
-> 💡 **Key Insight:** Users prefer simplicity
+> 🚀 **Launch Phase:** The product launches in Q3 💡 **Key Insight:** Users prefer simplicity
 
 **After:**
 > The product launches in Q3. Users prefer simplicity.

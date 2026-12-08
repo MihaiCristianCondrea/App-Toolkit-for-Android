@@ -70,8 +70,7 @@ Credential setup checklist:
 - add the service account email to the target GA4 property with read access
 - copy the numeric GA4 `Property ID` from `Admin` -> `Property details`
 
-The same shared service account can be reused across this repository's Google skills.
-For setup details, see [docs/google-service-account-setup.md](../docs/google-service-account-setup.md).
+The same shared service account can be reused across this repository's Google skills. For setup details, see [docs/google-service-account-setup.md](../docs/google-service-account-setup.md).
 
 Install dependencies:
 

@@ -1,25 +1,16 @@
 # ViewModel Scoping APIs
 Part of [Android Jetpack](https://developer.android.com/jetpack).
 
-Scope is key to using ViewModels effectively. Each ViewModel is scoped to an
-object that implements the [`ViewModelStoreOwner`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModelStoreOwner) interface. There are
-several APIs that allow you to more easily manage the scope of your ViewModels.
-This document outlines some of the key techniques you should know.
+Scope is key to using ViewModels effectively. Each ViewModel is scoped to an object that implements the [`ViewModelStoreOwner`](https://developer.android.com/reference/kotlin/androidx/lifecycle/ViewModelStoreOwner) interface. There are several APIs that allow you to more easily manage the scope of your ViewModels. This document outlines some of the key techniques you should know.
 
 > [!NOTE]
 > **Note:** For more information on scope and ViewModel lifecycle, see the [ViewModel Overview](https://developer.android.com/topic/libraries/architecture/viewmodel#scope).
 
-The `ViewModelProvider.get()` method lets you obtain an instance of a ViewModel
-scoped to any `ViewModelStoreOwner`. For Kotlin users, there are different
-extension functions available for the most common use cases. All Kotlin
-extension function implementations use the ViewModelProvider API under the hood.
+The `ViewModelProvider.get()` method lets you obtain an instance of a ViewModel scoped to any `ViewModelStoreOwner`. For Kotlin users, there are different extension functions available for the most common use cases. All Kotlin extension function implementations use the ViewModelProvider API under the hood.
 
 ## ViewModels scoped to the closest ViewModelStoreOwner
 
-You can scope a ViewModel to a [composable](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-apis#vm-api-composable), Activity, or
-destination of a Navigation graph. The
-`viewModel()` function in Compose allows you to get an instance of the ViewModel
-scoped to the closest `ViewModelStoreOwner`.
+You can scope a ViewModel to a [composable](https://developer.android.com/topic/libraries/architecture/viewmodel/viewmodel-apis#vm-api-composable), Activity, or destination of a Navigation graph. The `viewModel()` function in Compose allows you to get an instance of the ViewModel scoped to the closest `ViewModelStoreOwner`.
 
 ```kotlin
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -41,9 +32,7 @@ fun MyScreen(
 
 ## ViewModels scoped to any ViewModelStoreOwner
 
-The `viewModel()` function takes an optional
-`viewModelStoreOwner` parameter that you can use to specify which
-`ViewModelStoreOwner` the instance of the ViewModel is scoped to.
+The `viewModel()` function takes an optional `viewModelStoreOwner` parameter that you can use to specify which `ViewModelStoreOwner` the instance of the ViewModel is scoped to.
 
 ```kotlin
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -65,15 +54,9 @@ fun MyScreen(
 
 ## ViewModels scoped to a composable
 
-You can use `rememberViewModelStoreOwner()` to scope a ViewModel directly to
-the call site of a composable. This is especially useful for UI components that
-are dynamically added to or removed from the screen based on state, such as the
-items of a page or lazy list. When the composable that owns the
-`ViewModelStoreOwner` leaves the composition, the associated `ViewModelStore`
-is cleared and the ViewModel is destroyed.
+You can use `rememberViewModelStoreOwner()` to scope a ViewModel directly to the call site of a composable. This is especially useful for UI components that are dynamically added to or removed from the screen based on state, such as the items of a page or lazy list. When the composable that owns the `ViewModelStoreOwner` leaves the composition, the associated `ViewModelStore` is cleared and the ViewModel is destroyed.
 
-Use `rememberViewModelStoreOwner()` to create a lifecycle-aware store that
-survives configuration changes.
+Use `rememberViewModelStoreOwner()` to create a lifecycle-aware store that survives configuration changes.
 
     @Composable
     fun RememberViewModelStoreOwnerSample() {
@@ -91,11 +74,7 @@ survives configuration changes.
         }
     }
 
-For more complex implementations, such as a `HorizontalPager` or cases
-requiring multiple independent scopes, use `rememberViewModelStoreProvider()`.
-This lets you generate distinct `ViewModelStoreOwner` instances for different
-keys (like page indices). This way, each page maintains its own independent
-ViewModel state.
+For more complex implementations, such as a `HorizontalPager` or cases requiring multiple independent scopes, use `rememberViewModelStoreProvider()`. This lets you generate distinct `ViewModelStoreOwner` instances for different keys (like page indices). This way, each page maintains its own independent ViewModel state.
 
     @Composable
     fun RememberViewModelStoreProviderSample() {
@@ -115,16 +94,9 @@ ViewModel state.
 
 ## ViewModels scoped to the Navigation graph
 
-Navigation graphs are also ViewModel store owners. If you're using
-[Navigation Compose](https://developer.android.com/jetpack/compose/navigation), you can get an instance of a
-ViewModel scoped to a Navigation graph with the
-[`getBackStackEntry()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavController#getBackStackEntry(kotlin.String)) function.
+Navigation graphs are also ViewModel store owners. If you're using [Navigation Compose](https://developer.android.com/jetpack/compose/navigation), you can get an instance of a ViewModel scoped to a Navigation graph with the [`getBackStackEntry()`](https://developer.android.com/reference/kotlin/androidx/navigation/NavController#getBackStackEntry(kotlin.String)) function.
 
-`viewModel()` retrieves the instance from the nearest `ViewModelStoreOwner`
-provided by the `LocalViewModelStoreOwner` `CompositionLocal`. In a typical
-Compose application using Jetpack Navigation, this owner is the current
-Navigation back stack entry. This means the ViewModel remains in memory as long
-as that destination is present in the back stack.
+`viewModel()` retrieves the instance from the nearest `ViewModelStoreOwner` provided by the `LocalViewModelStoreOwner` `CompositionLocal`. In a typical Compose application using Jetpack Navigation, this owner is the current Navigation back stack entry. This means the ViewModel remains in memory as long as that destination is present in the back stack.
 
 ```kotlin
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -144,9 +116,7 @@ fun MyAppNavHost() {
 }
 ```
 
-If you're using Hilt in addition to Jetpack Navigation, you can use the
-[`hiltNavGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/hilt/navigation/fragment/package-summary#hiltnavgraphviewmodels)
-API as follows.
+If you're using Hilt in addition to Jetpack Navigation, you can use the [`hiltNavGraphViewModels(graphId)`](https://developer.android.com/reference/kotlin/androidx/hilt/navigation/fragment/package-summary#hiltnavgraphviewmodels) API as follows.
 
 ```kotlin
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -170,8 +140,7 @@ fun MyAppNavHost() {
 
 ## Additional resources
 
-To learn more about ViewModels and scope, see the following additional
-resources:
+To learn more about ViewModels and scope, see the following additional resources:
 
 ### Documentation
 

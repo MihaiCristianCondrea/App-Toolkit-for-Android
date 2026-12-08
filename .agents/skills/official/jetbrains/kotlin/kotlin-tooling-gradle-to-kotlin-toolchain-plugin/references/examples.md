@@ -1,14 +1,10 @@
 # Conversion patterns — concrete code
 
-Lifted from a real conversion: `allegro/axion-release-plugin` ported to a Kotlin Toolchain local release
-plugin. Adapt names, types, and imports. The constructs themselves (`project.yaml`, `Settings`,
-`@TaskAction`, `plugin.yaml`) are in the skill body.
+Lifted from a real conversion: `allegro/axion-release-plugin` ported to a Kotlin Toolchain local release plugin. Adapt names, types, and imports. The constructs themselves (`project.yaml`, `Settings`, `@TaskAction`, `plugin.yaml`) are in the skill body.
 
 ## 1. `plugins/<name>/module.yaml`
 
-Declare the Maven coordinates of every library the plugin uses, including transitive optionals that only fire
-at runtime. `pluginInfo.id` is what tasks are addressed by (`...@release`) and what consumers key their
-`plugins:` block on; `pluginInfo.settingsClass` is the fully-qualified `@Configurable` interface.
+Declare the Maven coordinates of every library the plugin uses, including transitive optionals that only fire at runtime. `pluginInfo.id` is what tasks are addressed by (`...@release`) and what consumers key their `plugins:` block on; `pluginInfo.settingsClass` is the fully-qualified `@Configurable` interface.
 
 ```yaml
 product: jvm/amper-plugin
@@ -37,9 +33,7 @@ settings:
 
 ## 2. File-based publication — the `project.version` analog
 
-The Gradle idiom `version = scmVersion.version` shares one value across the whole build. Replace it with a
-`@TaskAction` that writes a file. `ExecutionAvoidance.Disabled` is required because the real input (Git
-history, branch name, working-tree state) cannot be fingerprinted.
+The Gradle idiom `version = scmVersion.version` shares one value across the whole build. Replace it with a `@TaskAction` that writes a file. `ExecutionAvoidance.Disabled` is required because the real input (Git history, branch name, working-tree state) cannot be fingerprinted.
 
 ```kotlin
 package com.example.release.tasks
@@ -77,8 +71,7 @@ fun writeVersion(
 
 That one `@Output` directory feeds two consumption paths.
 
-**Build-time.** Any other task — in this plugin, another plugin, or user code — declares `@Input` on the same
-path, and the dependency is inferred from the match:
+**Build-time.** Any other task — in this plugin, another plugin, or user code — declares `@Input` on the same path, and the dependency is inferred from the match:
 
 ```kotlin
 @TaskAction

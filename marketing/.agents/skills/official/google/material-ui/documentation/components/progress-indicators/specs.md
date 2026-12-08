@@ -26,10 +26,10 @@ assets:
 
 _Linear progress indicator; Circular progress indicator_
 
-| Variant | M3 | M3 Expressive |
-| --- | --- | --- |
-| Linear progress indicator | Available | Available |
-| Circular progress indicator | Available | Available |
+| Variant                     | M3        | M3 Expressive |
+|-----------------------------|-----------|---------------|
+| Linear progress indicator   | Available | Available     |
+| Circular progress indicator | Available | Available     |
 
 ## Configurations
 
@@ -37,13 +37,13 @@ _Linear progress indicator; Circular progress indicator_
 
 _Behavior: Determinate and indeterminate; Thickness: Default (4dp) and variable; Shape: Flat and wavy_
 
-| Category | Configuration | M3 | M3 Expressive |
-| --- | --- | --- | --- |
-| Behavior | Determinate (default), Indeterminate | Available | Available |
-| Track thickness | Fixed (4dp) | Available | Available |
-| Configurable | \-- | Available |  |
-| Shape | Flat (default) | Available | Available |
-| Wavy | \-- | Available |  |
+| Category        | Configuration                        | M3        | M3 Expressive |
+|-----------------|--------------------------------------|-----------|---------------|
+| Behavior        | Determinate (default), Indeterminate | Available | Available     |
+| Track thickness | Fixed (4dp)                          | Available | Available     |
+| Configurable    | \--                                  | Available |               |
+| Shape           | Flat (default)                       | Available | Available     |
+| Wavy            | \--                                  | Available |               |
 
 ## Tokens & specs
 
@@ -57,70 +57,70 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Progress Indicator - Common | md.comp.progress-indicator | COMPONENT | 10 | Common tokens for circular and linear progress indicators. |
-| Progress indicator - Linear | md.comp.progress-indicator.linear | COMPONENT | 17 | For linear progress indicators. |
-| Progress indicator - Circular | md.comp.progress-indicator.circular | COMPONENT | 11 | For circular progress indicators. |
+| Token set                     | Name                                | Type      | Tokens | Description                                                |
+|-------------------------------|-------------------------------------|-----------|--------|------------------------------------------------------------|
+| Progress Indicator - Common   | md.comp.progress-indicator          | COMPONENT | 10     | Common tokens for circular and linear progress indicators. |
+| Progress indicator - Linear   | md.comp.progress-indicator.linear   | COMPONENT | 17     | For linear progress indicators.                            |
+| Progress indicator - Circular | md.comp.progress-indicator.circular | COMPONENT | 11     | For circular progress indicators.                          |
 
 #### Progress Indicator - Common (md.comp.progress-indicator)
 
 Common tokens for circular and linear progress indicators.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.progress-indicator.active-indicator.color | COLOR | Color | `md.sys.color.primary` |  |  |
-| md.comp.progress-indicator.track.color | COLOR | Color | `md.sys.color.secondary-container` |  |  |
-| md.comp.progress-indicator.stop-indicator.color | COLOR | Color | `md.sys.color.primary` |  |  |
-| md.comp.progress-indicator.active-indicator.shape | SHAPE | Shape | `md.sys.shape.corner.full` |  |  |
-| md.comp.progress-indicator.track.shape | SHAPE | Shape | `md.sys.shape.corner.full` |  |  |
-| md.comp.progress-indicator.stop-indicator.shape | SHAPE | Shape | `md.sys.shape.corner.full` |  |  |
-| md.comp.progress-indicator.active-indicator.thickness | LENGTH | [Deprecated] Enabled / [Deprecated] Active Indicator | 4dp |  | Token is deprecated. |
-| md.comp.progress-indicator.track.thickness | LENGTH | [Deprecated] Enabled / [Deprecated] Track | 4dp |  | Token is deprecated. |
-| md.comp.progress-indicator.stop-indicator.size | LENGTH | [Deprecated] Enabled / [Deprecated] Stop indicator | 4dp |  | Token is deprecated. |
-| md.comp.progress-indicator.active-indicator-track-space | LENGTH | [Deprecated] Enabled / [Deprecated] Spacing | 4dp |  | Token is deprecated. |
+| Token                                                   | Type   | Group                                                | Value                              | Context values | Description          |
+|---------------------------------------------------------|--------|------------------------------------------------------|------------------------------------|----------------|----------------------|
+| md.comp.progress-indicator.active-indicator.color       | COLOR  | Color                                                | `md.sys.color.primary`             |                |                      |
+| md.comp.progress-indicator.track.color                  | COLOR  | Color                                                | `md.sys.color.secondary-container` |                |                      |
+| md.comp.progress-indicator.stop-indicator.color         | COLOR  | Color                                                | `md.sys.color.primary`             |                |                      |
+| md.comp.progress-indicator.active-indicator.shape       | SHAPE  | Shape                                                | `md.sys.shape.corner.full`         |                |                      |
+| md.comp.progress-indicator.track.shape                  | SHAPE  | Shape                                                | `md.sys.shape.corner.full`         |                |                      |
+| md.comp.progress-indicator.stop-indicator.shape         | SHAPE  | Shape                                                | `md.sys.shape.corner.full`         |                |                      |
+| md.comp.progress-indicator.active-indicator.thickness   | LENGTH | [Deprecated] Enabled / [Deprecated] Active Indicator | 4dp                                |                | Token is deprecated. |
+| md.comp.progress-indicator.track.thickness              | LENGTH | [Deprecated] Enabled / [Deprecated] Track            | 4dp                                |                | Token is deprecated. |
+| md.comp.progress-indicator.stop-indicator.size          | LENGTH | [Deprecated] Enabled / [Deprecated] Stop indicator   | 4dp                                |                | Token is deprecated. |
+| md.comp.progress-indicator.active-indicator-track-space | LENGTH | [Deprecated] Enabled / [Deprecated] Spacing          | 4dp                                |                | Token is deprecated. |
 
 #### Progress indicator - Linear (md.comp.progress-indicator.linear)
 
 For linear progress indicators.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.progress-indicator.linear.height | LENGTH | Linear - baseline | 4dp |  |  |
-| md.comp.progress-indicator.linear.with-wave.height | LENGTH | Linear - baseline | 10dp |  |  |
-| md.comp.progress-indicator.linear.active-indicator.thickness | LENGTH | Linear - baseline | 4dp |  |  |
-| md.comp.progress-indicator.linear.track.thickness | LENGTH | Linear - baseline | 4dp |  |  |
-| md.comp.progress-indicator.linear.stop-indicator.size | LENGTH | Linear - baseline | 4dp |  |  |
-| md.comp.progress-indicator.linear.track-active-indicator-space | LENGTH | Linear - baseline | 4dp |  |  |
-| md.comp.progress-indicator.linear.stop-indicator.trailing-space | LENGTH | Linear - baseline | 0dp |  |  |
-| md.comp.progress-indicator.linear.active-indicator.wave.amplitude | LENGTH | Linear - baseline | 3dp |  |  |
-| md.comp.progress-indicator.linear.active-indicator.wave.wavelength | LENGTH | Linear - baseline | 40dp |  |  |
-| md.comp.progress-indicator.linear.indeterminate.active-indicator.wave.wavelength | LENGTH | Linear - baseline | 20dp |  |  |
-| md.comp.progress-indicator.linear.thick.height | LENGTH | [Deprecated] Linear - thick | 8dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.active-indicator.thickness | LENGTH | [Deprecated] Linear - thick | 8dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.with-wave.height | LENGTH | [Deprecated] Linear - thick | 14dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.track.thickness | LENGTH | [Deprecated] Linear - thick | 8dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.stop-indicator.size | LENGTH | [Deprecated] Linear - thick | 4dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.track-active-indicator-space | LENGTH | [Deprecated] Linear - thick | 4dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.linear.thick.stop-indicator.trailing-space | LENGTH | [Deprecated] Linear - thick | 2dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
+| Token                                                                            | Type   | Group                       | Value | Context values | Description                                                                 |
+|----------------------------------------------------------------------------------|--------|-----------------------------|-------|----------------|-----------------------------------------------------------------------------|
+| md.comp.progress-indicator.linear.height                                         | LENGTH | Linear - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.with-wave.height                               | LENGTH | Linear - baseline           | 10dp  |                |                                                                             |
+| md.comp.progress-indicator.linear.active-indicator.thickness                     | LENGTH | Linear - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.track.thickness                                | LENGTH | Linear - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.stop-indicator.size                            | LENGTH | Linear - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.track-active-indicator-space                   | LENGTH | Linear - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.stop-indicator.trailing-space                  | LENGTH | Linear - baseline           | 0dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.active-indicator.wave.amplitude                | LENGTH | Linear - baseline           | 3dp   |                |                                                                             |
+| md.comp.progress-indicator.linear.active-indicator.wave.wavelength               | LENGTH | Linear - baseline           | 40dp  |                |                                                                             |
+| md.comp.progress-indicator.linear.indeterminate.active-indicator.wave.wavelength | LENGTH | Linear - baseline           | 20dp  |                |                                                                             |
+| md.comp.progress-indicator.linear.thick.height                                   | LENGTH | [Deprecated] Linear - thick | 8dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.active-indicator.thickness               | LENGTH | [Deprecated] Linear - thick | 8dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.with-wave.height                         | LENGTH | [Deprecated] Linear - thick | 14dp  |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.track.thickness                          | LENGTH | [Deprecated] Linear - thick | 8dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.stop-indicator.size                      | LENGTH | [Deprecated] Linear - thick | 4dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.track-active-indicator-space             | LENGTH | [Deprecated] Linear - thick | 4dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.linear.thick.stop-indicator.trailing-space            | LENGTH | [Deprecated] Linear - thick | 2dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
 
 #### Progress indicator - Circular (md.comp.progress-indicator.circular)
 
 For circular progress indicators.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.progress-indicator.circular.size | LENGTH | Circular - baseline | 40dp |  |  |
-| md.comp.progress-indicator.circular.with-wave.size | LENGTH | Circular - baseline | 48dp |  |  |
-| md.comp.progress-indicator.circular.active-indicator.thickness | LENGTH | Circular - baseline | 4dp |  |  |
-| md.comp.progress-indicator.circular.track.thickness | LENGTH | Circular - baseline | 4dp |  |  |
-| md.comp.progress-indicator.circular.track-active-indicator-space | LENGTH | Circular - baseline | 4dp |  |  |
-| md.comp.progress-indicator.circular.active-indicator.wave.amplitude | LENGTH | Circular - baseline | 1.6dp |  |  |
-| md.comp.progress-indicator.circular.active-indicator.wave.wavelength | LENGTH | Circular - baseline | 15dp |  |  |
-| md.comp.progress-indicator.circular.thick.size | LENGTH | [Deprecated] Circular - thick | 52dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.circular.thick.active-indicator.thickness | LENGTH | [Deprecated] Circular - thick | 8dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.circular.thick.track.thickness | LENGTH | [Deprecated] Circular - thick | 8dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
-| md.comp.progress-indicator.circular.thick.track-active-indicator-space | LENGTH | [Deprecated] Circular - thick | 4dp |  | No longer tokenized as a variant, but rather a sample configuration in code |
+| Token                                                                  | Type   | Group                         | Value | Context values | Description                                                                 |
+|------------------------------------------------------------------------|--------|-------------------------------|-------|----------------|-----------------------------------------------------------------------------|
+| md.comp.progress-indicator.circular.size                               | LENGTH | Circular - baseline           | 40dp  |                |                                                                             |
+| md.comp.progress-indicator.circular.with-wave.size                     | LENGTH | Circular - baseline           | 48dp  |                |                                                                             |
+| md.comp.progress-indicator.circular.active-indicator.thickness         | LENGTH | Circular - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.circular.track.thickness                    | LENGTH | Circular - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.circular.track-active-indicator-space       | LENGTH | Circular - baseline           | 4dp   |                |                                                                             |
+| md.comp.progress-indicator.circular.active-indicator.wave.amplitude    | LENGTH | Circular - baseline           | 1.6dp |                |                                                                             |
+| md.comp.progress-indicator.circular.active-indicator.wave.wavelength   | LENGTH | Circular - baseline           | 15dp  |                |                                                                             |
+| md.comp.progress-indicator.circular.thick.size                         | LENGTH | [Deprecated] Circular - thick | 52dp  |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.circular.thick.active-indicator.thickness   | LENGTH | [Deprecated] Circular - thick | 8dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.circular.thick.track.thickness              | LENGTH | [Deprecated] Circular - thick | 8dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
+| md.comp.progress-indicator.circular.thick.track-active-indicator-space | LENGTH | [Deprecated] Circular - thick | 4dp   |                | No longer tokenized as a variant, but rather a sample configuration in code |
 
 ## Anatomy
 
@@ -170,39 +170,39 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| [Deprecated] Progress indicator - Circular | md.comp.circular-progress-indicator | COMPONENT | 8 | This token set is deprecated. Use `md.comp.progress-indicator.circular` instead. Original tokens for the circular progress indicator. |
-| [Deprecated] Progress indicator - Linear | md.comp.linear-progress-indicator | COMPONENT | 10 | This token set is deprecated. Use `md.comp.progress-indicator.linear` instead. Original tokens for the linear progress indicator. |
+| Token set                                  | Name                                | Type      | Tokens | Description                                                                                                                           |
+|--------------------------------------------|-------------------------------------|-----------|--------|---------------------------------------------------------------------------------------------------------------------------------------|
+| [Deprecated] Progress indicator - Circular | md.comp.circular-progress-indicator | COMPONENT | 8      | This token set is deprecated. Use `md.comp.progress-indicator.circular` instead. Original tokens for the circular progress indicator. |
+| [Deprecated] Progress indicator - Linear   | md.comp.linear-progress-indicator   | COMPONENT | 10     | This token set is deprecated. Use `md.comp.progress-indicator.linear` instead. Original tokens for the linear progress indicator.     |
 
 #### [Deprecated] Progress indicator - Circular (md.comp.circular-progress-indicator)
 
 This token set is deprecated. Use `md.comp.progress-indicator.circular` instead. Original tokens for the circular progress indicator.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.circular-progress-indicator.size | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 48dp |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.active-indicator.width | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 4dp |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.active-indicator.shape | SHAPE | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.shape.corner.none` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.active-indicator.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.color.primary` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.four-color.active-indicator.one.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.blue` | Audience: 3P: `md.sys.color.primary` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.four-color.active-indicator.two.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.red` | Audience: 3P: `md.sys.color.primary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.four-color.active-indicator.three.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.yellow` | Audience: 3P: `md.sys.color.tertiary` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.circular-progress-indicator.four-color.active-indicator.four.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.green` | Audience: 3P: `md.sys.color.tertiary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| Token                                                                       | Type   | Group                                                | Value                         | Context values                                  | Description                                                                                                                                                            |
+|-----------------------------------------------------------------------------|--------|------------------------------------------------------|-------------------------------|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| md.comp.circular-progress-indicator.size                                    | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 48dp                          |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.active-indicator.width                  | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 4dp                           |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.active-indicator.shape                  | SHAPE  | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.shape.corner.none`    |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.active-indicator.color                  | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.color.primary`        |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.four-color.active-indicator.one.color   | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.blue`   | Audience: 3P: `md.sys.color.primary`            | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.four-color.active-indicator.two.color   | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.red`    | Audience: 3P: `md.sys.color.primary-container`  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.four-color.active-indicator.three.color | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.yellow` | Audience: 3P: `md.sys.color.tertiary`           | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.circular-progress-indicator.four-color.active-indicator.four.color  | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.green`  | Audience: 3P: `md.sys.color.tertiary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
 
 #### [Deprecated] Progress indicator - Linear (md.comp.linear-progress-indicator)
 
 This token set is deprecated. Use `md.comp.progress-indicator.linear` instead. Original tokens for the linear progress indicator.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.linear-progress-indicator.track.height | LENGTH | [Deprecated] Enabled / [Deprecated] Track | 4dp |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.track.shape | SHAPE | [Deprecated] Enabled / [Deprecated] Track | `md.sys.shape.corner.none` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.track.color | COLOR | [Deprecated] Enabled / [Deprecated] Track | `md.sys.color.surface-container-highest` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.active-indicator.height | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 4dp |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.active-indicator.shape | SHAPE | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.shape.corner.none` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.active-indicator.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.color.primary` |  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.four-color.active-indicator.one.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.blue` | Audience: 3P: `md.sys.color.primary` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.four-color.active-indicator.two.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.red` | Audience: 3P: `md.sys.color.primary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.four-color.active-indicator.three.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.yellow` | Audience: 3P: `md.sys.color.tertiary` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
-| md.comp.linear-progress-indicator.four-color.active-indicator.four.color | COLOR | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.green` | Audience: 3P: `md.sys.color.tertiary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| Token                                                                     | Type   | Group                                                | Value                                    | Context values                                  | Description                                                                                                                                                            |
+|---------------------------------------------------------------------------|--------|------------------------------------------------------|------------------------------------------|-------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| md.comp.linear-progress-indicator.track.height                            | LENGTH | [Deprecated] Enabled / [Deprecated] Track            | 4dp                                      |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.track.shape                             | SHAPE  | [Deprecated] Enabled / [Deprecated] Track            | `md.sys.shape.corner.none`               |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.track.color                             | COLOR  | [Deprecated] Enabled / [Deprecated] Track            | `md.sys.color.surface-container-highest` |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.active-indicator.height                 | LENGTH | [Deprecated] Enabled / [Deprecated] Active indicator | 4dp                                      |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.active-indicator.shape                  | SHAPE  | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.shape.corner.none`               |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.active-indicator.color                  | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `md.sys.color.primary`                   |                                                 | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.four-color.active-indicator.one.color   | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.blue`              | Audience: 3P: `md.sys.color.primary`            | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.four-color.active-indicator.two.color   | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.red`               | Audience: 3P: `md.sys.color.primary-container`  | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.four-color.active-indicator.three.color | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.yellow`            | Audience: 3P: `md.sys.color.tertiary`           | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |
+| md.comp.linear-progress-indicator.four-color.active-indicator.four.color  | COLOR  | [Deprecated] Enabled / [Deprecated] Active indicator | `goog.ref.brand-color.green`             | Audience: 3P: `md.sys.color.tertiary-container` | Token set deprecated in favour of a merged token set which combines the circular and linear progress indicator. Please use "md.com.progress-indicator" tokens instead. |

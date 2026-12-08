@@ -1,9 +1,4 @@
-Goal: decide whether code **in the file under review** stalls the main thread
-(or a Binder thread that a caller waits on synchronously) long enough to cause
-an ANR, and point to the exact lines. Work through the steps in order. A
-candidate becomes a finding only if it passes Steps 2, 3, and 5. The one
-exception is Step 4 (View threading): its proof is off-main execution on an
-attached View, followed by Step 5.
+Goal: decide whether code **in the file under review** stalls the main thread (or a Binder thread that a caller waits on synchronously) long enough to cause an ANR, and point to the exact lines. Work through the steps in order. A candidate becomes a finding only if it passes Steps 2, 3, and 5. The one exception is Step 4 (View threading): its proof is off-main execution on an attached View, followed by Step 5.
 
 ## Step 1: List candidates in the file
 
@@ -31,13 +26,11 @@ Establish which thread actually executes each candidate rather than assuming:
 
 ## Step 4: View threading violations (sync barrier leak)
 
-Treat off-main-thread UI access on an **attached** View as a **Sync Barrier
-Leak ANR** risk, not merely a `CalledFromWrongThreadException` crash risk.
+Treat off-main-thread UI access on an **attached** View as a **Sync Barrier Leak ANR** risk, not merely a `CalledFromWrongThreadException` crash risk.
 
 - **Mechanism** : `ViewRootImpl.requestLayout()` calls `checkThread()`, but invalidation paths (`invalidate()` -\> `onDescendantInvalidated()` -\> `scheduleTraversals()`) don't, allowing a background thread to enter `scheduleTraversals()` concurrently with the main thread. Both call `mHandler.getLooper().getQueue().postSyncBarrier()` and overwrite the unsynchronized `mTraversalBarrier` token; `doTraversal()` removes only one token, leaking an orphaned synchronization barrier in `MessageQueue` (freezing synchronous main-thread messages between VSYNC frames or throwing `IllegalStateException` at `MessageQueue.removeSyncBarrier`). Android 17 fixed this platform race; Android 16 and older remain vulnerable, so apps shipping to those versions must still remove the violation. Creating or configuring a *detached* View off-main doesn't trigger this race.
 - **What to check** : View or adapter mutations inside background coroutine scopes (`Dispatchers.Default`/`IO`), background Rx schedulers, executors or threads, or asynchronous callbacks invoked on worker threads (such as network, image-loading, media, sensor, or Binder listeners).
-- **Detection** : Android 17's `View#registerCalledFromWrongThreadListener` (requires `compileSdk 37`; guard calls with `Build.VERSION.SDK_INT >= 37`), `adb shell am compat enable ENFORCE_THREAD_CHECKS_ON_VIEW_ROOT_IMPL_APIS
-  <package>` (debuggable builds), or the Robolectric unit-test flag `-Drobolectric.enforceViewMethodsCalledOnMainThread=true`.
+- **Detection** : Android 17's `View#registerCalledFromWrongThreadListener` (requires `compileSdk 37`; guard calls with `Build.VERSION.SDK_INT >= 37`), `adb shell am compat enable ENFORCE_THREAD_CHECKS_ON_VIEW_ROOT_IMPL_APIS <package>` (debuggable builds), or the Robolectric unit-test flag `-Drobolectric.enforceViewMethodsCalledOnMainThread=true`.
 - **Remediation** : fix the threading context at the **root scope** :
   - *Coroutines* : start UI flows on `Dispatchers.Main` (`lifecycleScope` or `viewModelScope`) and wrap only slow I/O or compute work in `withContext(Dispatchers.IO)` or `Dispatchers.Default`.
   - *Threads, executors, and callbacks* : keep in-memory UI reads and mutations on the main thread before submitting background work, or configure the upstream stream, callback executor, or target API to deliver results on the main thread (`AndroidSchedulers.mainThread()`, main-thread UI targets, or main executor).
@@ -52,7 +45,6 @@ Leak ANR** risk, not merely a `CalledFromWrongThreadException` crash risk.
 
 ## Output
 
-1. One-line verdict first: `ANR risk: yes (<highest severity>)` or `ANR risk:
-   none found in this file`.
+1. One-line verdict first: `ANR risk: yes (<highest severity>)` or `ANR risk: none found in this file`.
 2. For each finding: line range, executing thread and verified call chain, why it blocks (or, for Step 4, why it leaks the sync barrier), severity, and suggested fix.
 3. **Dismissed candidates**: one line each with the reason (for example, "thread not established", "seeded relay, returns immediately", "runs on IO through caller X", "owned by caller or host file").

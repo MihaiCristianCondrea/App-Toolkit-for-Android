@@ -5,13 +5,11 @@ description: Create a deterministic static locator map in Remotion when neither 
 
 # Static map
 
-Use a static image when the map only provides location context. This is the smallest, fastest, and
-most deterministic map technique.
+Use a static image when the map only provides location context. This is the smallest, fastest, and most deterministic map technique.
 
 ## Build
 
-1. Export or request a map image at the composition's final aspect ratio and at least its rendered
-   pixel dimensions.
+1. Export or request a map image at the composition's final aspect ratio and at least its rendered pixel dimensions.
 2. Store the image in the Remotion project's `public/` directory.
 3. Render it with `CanvasImage` and `staticFile()`.
 4. Add labels or markers as ordinary Remotion elements if they remain fixed.

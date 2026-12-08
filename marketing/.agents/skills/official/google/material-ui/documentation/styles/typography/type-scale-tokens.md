@@ -163,33 +163,33 @@ _If the default sizes from the Material Design type scale do not meet your needs
 
 The following units are used to express font size on Android and the web.
 
-| Platform | Android | Web |
-| --- | --- | --- |
-| Font size unit | sp | rem |
-| Conversion ratio | 1.0 | 0.0625 |
+| Platform         | Android | Web    |
+|------------------|---------|--------|
+| Font size unit   | sp      | rem    |
+| Conversion ratio | 1.0     | 0.0625 |
 
 Web browsers calculate the REM (the root em size) based on the root element size. The default for modern web browsers is 16px, so the conversion is SP\_SIZE/16 = rem.
 
 #### Example conversions
 
-| Android | Web |
-| --- | --- |
-| 10sp | 0.625rem |
-| 12sp | 0.75rem |
-| 24sp | 1.5rem |
-| 60sp | 3.75rem |
+| Android | Web      |
+|---------|----------|
+| 10sp    | 0.625rem |
+| 12sp    | 0.75rem  |
+| 24sp    | 1.5rem   |
+| 60sp    | 3.75rem  |
 
 ### Letter spacing units
 
 The following units are for spacing letters in a UI.
 
-| Platform | Android | Web |
-| --- | --- | --- |
-| Letter spacing unit | em | rem |
-| Conversion ratio | (Tracking value in px / font size in sp) = letter spacing | (Tracking value in px / font size in sp) = letter spacing |
+| Platform            | Android                                                   | Web                                                       |
+|---------------------|-----------------------------------------------------------|-----------------------------------------------------------|
+| Letter spacing unit | em                                                        | rem                                                       |
+| Conversion ratio    | (Tracking value in px / font size in sp) = letter spacing | (Tracking value in px / font size in sp) = letter spacing |
 
 #### Letter spacing examples
 
-| Android | Web |
-| --- | --- |
+| Android                                    | Web                                         |
+|--------------------------------------------|---------------------------------------------|
 | (.2 tracking / 16sp font size) = 0.0125 em | (.2 tracking / 16px font size) = 0.0125 rem |

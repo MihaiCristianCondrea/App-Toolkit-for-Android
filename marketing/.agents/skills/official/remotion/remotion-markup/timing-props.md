@@ -1,16 +1,12 @@
 ## Delaying, trimming
 
-In the component that renders these items, get `const {fps} = useVideoConfig()`.
-Use this `fps` for seconds-to-frames expressions on the JSX node, rather than
-a fixed FPS constant.
+In the component that renders these items, get `const {fps} = useVideoConfig()`. Use this `fps` for seconds-to-frames expressions on the JSX node, rather than a fixed FPS constant.
 
-The following timing props are supported by built-in components (`<AbsoluteFill>`, `<Interactive.*>`, `<Img>`, `<AnimatedImage>`, `<CanvasImage>`, `<HtmlInCanvas>`, `<Solid>`, `<Sequence>`, `<Track>` from `remotion`, `<Video>` and `<Audio>` from `@remotion/media`, `<Gif>`, and more).
-Custom components made with `Interactive.create()` accept them too, see Prefer interactive components with their own timelines (`remotion-interactivity` skill).
+The following timing props are supported by built-in components (`<AbsoluteFill>`, `<Interactive.*>`, `<Img>`, `<AnimatedImage>`, `<CanvasImage>`, `<HtmlInCanvas>`, `<Solid>`, `<Sequence>`, `<Track>` from `remotion`, `<Video>` and `<Audio>` from `@remotion/media`, `<Gif>`, and more). Custom components made with `Interactive.create()` accept them too, see Prefer interactive components with their own timelines (`remotion-interactivity` skill).
 
 ### `from`
 
-When the item starts appearing in the timeline.
-Its children start at frame `0` when it appears.
+When the item starts appearing in the timeline. Its children start at frame `0` when it appears.
 
 ```tsx
 <Img from={1 * fps} {/* ... */}/>
@@ -33,8 +29,7 @@ Sets the first frame of the item's own timeline:
 
 ### `durationInFrames`
 
-How many frames of the item's own timeline are shown, starting at `trimBefore`.
-Use it to end media early instead of cutting the file:
+How many frames of the item's own timeline are shown, starting at `trimBefore`. Use it to end media early instead of cutting the file:
 
 ```tsx
 // Play the footage from second 2 to second 5
@@ -45,9 +40,7 @@ Use it to end media early instead of cutting the file:
 
 ### `playbackRate`
 
-Changes the speed of the item.
-Children calling `useCurrentFrame()` advance `playbackRate` frames per frame of the parent.
-The item occupies `durationInFrames / playbackRate` frames in its parent timeline.
+Changes the speed of the item. Children calling `useCurrentFrame()` advance `playbackRate` frames per frame of the parent. The item occupies `durationInFrames / playbackRate` frames in its parent timeline.
 
 ```tsx
 // 2x speed
@@ -57,9 +50,7 @@ The item occupies `durationInFrames / playbackRate` frames in its parent timelin
 
 ### `loop`
 
-Repeats the range selected by `trimBefore` and `durationInFrames` until the parent ends.
-`<Video>`, `<Audio>`, `<Gif>` and `<AnimatedImage>` may omit `durationInFrames`; the media's own duration after `trimBefore` then defines the loop range.
-Other items need `durationInFrames` to define the loop range:
+Repeats the range selected by `trimBefore` and `durationInFrames` until the parent ends. `<Video>`, `<Audio>`, `<Gif>` and `<AnimatedImage>` may omit `durationInFrames`; the media's own duration after `trimBefore` then defines the loop range. Other items need `durationInFrames` to define the loop range:
 
 ```tsx
 <Video loop {/* ... */} />

@@ -70,27 +70,23 @@ Overlap detection is deliberately conservative. It may reject two globs that a f
 
 Examples:
 
-| First declaration | Second declaration | Result |
-|---|---|---|
-| `src/api/**` | `src/web/**` | disjoint |
-| `src/shared/**` | `src/shared/util.mjs` | conflict |
-| `src/a*.mjs` | `src/ab*.mjs` | conflict because intersection is possible |
-| `**` | `docs/**` | conflict |
+| First declaration | Second declaration    | Result                                    |
+|-------------------|-----------------------|-------------------------------------------|
+| `src/api/**`      | `src/web/**`          | disjoint                                  |
+| `src/shared/**`   | `src/shared/util.mjs` | conflict                                  |
+| `src/a*.mjs`      | `src/ab*.mjs`         | conflict because intersection is possible |
+| `**`              | `docs/**`             | conflict                                  |
 
 Leases cover only declared paths and only participants that honor them. They are coordination records, not write isolation.
 
-After parent re-verification and manual review, release only that exact leaf and
-record the release before promoting any dependent:
+After parent re-verification and manual review, release only that exact leaf and record the release before promoting any dependent:
 
 ```text
 node <skill-dir>/scripts/gate-check.mjs --scope api --release --leaf leaf-1.2.1
 node <skill-dir>/scripts/gate-check.mjs --scope api --log "leaf-1.2.1 lease released"
 ```
 
-Release the whole scope only after every leaf has settled, all dispatch waves
-are terminal, and branch, root, and final aggregate verification have run. The
-scope-wide form is otherwise only for explicit recovery after verifying the
-recorded owner is gone:
+Release the whole scope only after every leaf has settled, all dispatch waves are terminal, and branch, root, and final aggregate verification have run. The scope-wide form is otherwise only for explicit recovery after verifying the recorded owner is gone:
 
 ```text
 node <skill-dir>/scripts/gate-check.mjs --scope api --release

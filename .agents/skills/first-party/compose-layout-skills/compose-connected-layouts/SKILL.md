@@ -1,6 +1,18 @@
 ---
 name: compose-connected-layouts
 description: Author, migrate and review Material 3 Expressive connected components, segmented lists, connected buttons, grouped grids and bento compositions. Load for grouped corners, shape morphing, positional radii, shared seams, tile spans, or removal of redundant custom Material layout implementations.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-25'
+  keywords:
+  - jetpack compose
+  - material 3 expressive
+  - connected buttons
+  - segmented lists
+  - grouped corners
+  - shape morphing
+  - bento
+  - grids
 ---
 
 # Compose connected layouts

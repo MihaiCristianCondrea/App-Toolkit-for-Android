@@ -56,12 +56,8 @@ So, how did we add a dark theme to such a setup? The challenge is that there is 
 
 1.  We created a theme toggle component and a theme toggle service that adds `.gf-dark-theme` class to the body element.
 2.  We created an SCSS file with dark-theme-related color variables, similar to the one we already had.
-3.  We defined a custom angular dark theme using the `mat-dark-theme` Angular Material function and included it inside the `.gf-dark-theme` class
-    `.gf-dark-theme {`
-       `@include mat-dark-theme(...);`
-       `}`
-4.  We added dark theme styles to the theme mixins when needed, by using the `$theme` config parameter.
-    `$is-dark-theme: map-get($color-config, is-dark);`
+3.  We defined a custom angular dark theme using the `mat-dark-theme` Angular Material function and included it inside the `.gf-dark-theme` class `.gf-dark-theme {`    `@include mat-dark-theme(...);`    `}`
+4.  We added dark theme styles to the theme mixins when needed, by using the `$theme` config parameter. `$is-dark-theme: map-get($color-config, is-dark);`
 5.  In custom scoped components, we used `:host-context(.gf-dark-theme)` to style them when needed.
 
 Finally, we made our existing visual regression tests parameterized, to be able to run them for both light and dark themes. For that we used the [parameterized runner](https://github.com/junit-team/junit4/wiki/parameterized-tests), a JUnit 4 feature. Visual regression tests validate the correctness of the UI changes introduced by a new code by comparing the old and new screenshots of our rendered elements. By adding a theme parameter to them, the exact same set of tests is executed twice – once when UI elements are rendered in the light theme and once – in the dark theme.

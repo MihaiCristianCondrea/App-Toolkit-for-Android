@@ -1,8 +1,6 @@
 # Transitions, easing, and the legacy motion system
 
-> Extracted from m3.material.io: `styles/motion/transitions`, `styles/motion/easing-and-duration`, and the
-> `m3-expressive-motion-theming` blog. For the physics system itself see `motion.md`; for spring and
-> easing numeric values see `tokens.md`.
+> Extracted from m3.material.io: `styles/motion/transitions`, `styles/motion/easing-and-duration`, and the `m3-expressive-motion-theming` blog. For the physics system itself see `motion.md`; for spring and easing numeric values see `tokens.md`.
 
 ## Motion: transitions
 
@@ -14,14 +12,14 @@ Transitions are short animations that connect individual elements or full-screen
 
 **Six common transition patterns**, with the discriminating rule for each:
 
-| Pattern | Use for | Commonly used with |
-|---|---|---|
-| **Container transform** | Seamlessly transform an element to show more detail (a Card expanding into a details page). Strongest relationship between elements of all patterns; perceived as the most expressive. | Cards, lists, image galleries, search boxes, sheets, FABs, chips |
-| **Forward and backward** | Navigating between screens at **consecutive levels of hierarchy** (inbox → message thread). | Lists, cards, buttons, links |
-| **Lateral** | Navigating between **peer content at the same level of hierarchy** (swiping between tabs of a content library). | Tabs, carousels, image galleries |
-| **Top level** | Navigating between **top-level destinations** (tapping a destination in a Navigation bar). | Navigation bar, navigation rail, navigation drawer |
-| **Enter and exit** | Introducing or removing a **component** on screen — within screen bounds (dialog over an app) or crossing screen bounds (nav drawer, bottom sheet). | Within bounds: FABs, dialogs, menus, snackbars, time pickers, tooltips. Beyond bounds: app bars, banners, navigation bar, navigation rail, navigation drawer, sheets |
-| **Skeleton loaders** | Transitioning from a temporary loading state to a fully loaded UI. | — |
+| Pattern                  | Use for                                                                                                                                                                                | Commonly used with                                                                                                                                                   |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Container transform**  | Seamlessly transform an element to show more detail (a Card expanding into a details page). Strongest relationship between elements of all patterns; perceived as the most expressive. | Cards, lists, image galleries, search boxes, sheets, FABs, chips                                                                                                     |
+| **Forward and backward** | Navigating between screens at **consecutive levels of hierarchy** (inbox → message thread).                                                                                            | Lists, cards, buttons, links                                                                                                                                         |
+| **Lateral**              | Navigating between **peer content at the same level of hierarchy** (swiping between tabs of a content library).                                                                        | Tabs, carousels, image galleries                                                                                                                                     |
+| **Top level**            | Navigating between **top-level destinations** (tapping a destination in a Navigation bar).                                                                                             | Navigation bar, navigation rail, navigation drawer                                                                                                                   |
+| **Enter and exit**       | Introducing or removing a **component** on screen — within screen bounds (dialog over an app) or crossing screen bounds (nav drawer, bottom sheet).                                    | Within bounds: FABs, dialogs, menus, snackbars, time pickers, tooltips. Beyond bounds: app bars, banners, navigation bar, navigation rail, navigation drawer, sheets |
+| **Skeleton loaders**     | Transitioning from a temporary loading state to a fully loaded UI.                                                                                                                     | —                                                                                                                                                                    |
 
 **Android (MDC-Android) implementation names** for the patterns that have one: container transform → `container-transform`; forward and backward → **`shared-axis`**; top level → **`fade-through`**. (Lateral, enter/exit, and skeleton loaders have no Android implementation link on the source page.)
 
@@ -108,14 +106,14 @@ Easing and duration create responsive and expressive motion. In the physical wor
 
 Choosing the right combination of easing and duration **can be complicated**; the table below is the source's set of **sensible defaults that will work for most transitions** — use it as a starting point.
 
-| Easing | Duration | Transition type |
-|---|---|---|
-| Emphasized | 500ms | Begin and end on screen |
-| Emphasized decelerate | 400ms | Enter the screen |
-| Emphasized accelerate | 200ms | Exit the screen |
-| Standard | 300ms | Begin and end on screen |
-| Standard decelerate | 250ms | Enter the screen |
-| Standard accelerate | 200ms | Exit the screen |
+| Easing                | Duration | Transition type         |
+|-----------------------|----------|-------------------------|
+| Emphasized            | 500ms    | Begin and end on screen |
+| Emphasized decelerate | 400ms    | Enter the screen        |
+| Emphasized accelerate | 200ms    | Exit the screen         |
+| Standard              | 300ms    | Begin and end on screen |
+| Standard decelerate   | 250ms    | Enter the screen        |
+| Standard accelerate   | 200ms    | Exit the screen         |
 
 **Choosing an easing type** — chosen by how a transition moves in relation to the screen:
 - **Begin and end on screen** → **Emphasized**. Speeds up quickly then comes to a gentle rest, emphasizing the end of the transition.
@@ -127,25 +125,25 @@ Choosing the right combination of easing and duration **can be complicated**; th
 
 **Emphasized easing set**
 
-| Info/Platform | Emphasized | Emphasized decelerate | Emphasized accelerate |
-|---|---|---|---|
-| Token | `md.sys.motion.easing.emphasized` | `md.sys.motion.easing.emphasized.decelerate` | `md.sys.motion.easing.emphasized.accelerate` |
-| Android | `pathInterpolator(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)` | `PathInterpolator(0.05f, 0.7f, 0.1f, 1f)` | `PathInterpolator(0.3f, 0f, 0.8f, 0.15f)` |
-| CSS | N/A (Use Standard as a fallback) | `cubic-bezier(0.05, 0.7, 0.1, 1.0)` | `cubic-bezier(0.3, 0.0, 0.8, 0.15)` |
-| Flutter | `easeInOutCubicEmphasized` | `Cubic(0.05, 0.7, 0.1, 1.0);` | `Cubic(0.3, 0.0, 0.8, 0.15);` |
-| iOS | N/A (Use Standard as a fallback) | `ControlPoints:0.05f:0.7f:0.1f:1.0f];` | `ControlPoints:0.3f:0.0f:0.8f:0.15f];` |
-| After Effects | Use After Effects Easing Panel (download) | — | — |
+| Info/Platform | Emphasized                                                                                         | Emphasized decelerate                        | Emphasized accelerate                        |
+|---------------|----------------------------------------------------------------------------------------------------|----------------------------------------------|----------------------------------------------|
+| Token         | `md.sys.motion.easing.emphasized`                                                                  | `md.sys.motion.easing.emphasized.decelerate` | `md.sys.motion.easing.emphasized.accelerate` |
+| Android       | `pathInterpolator(M 0,0 C 0.05, 0, 0.133333, 0.06, 0.166666, 0.4 C 0.208333, 0.82, 0.25, 1, 1, 1)` | `PathInterpolator(0.05f, 0.7f, 0.1f, 1f)`    | `PathInterpolator(0.3f, 0f, 0.8f, 0.15f)`    |
+| CSS           | N/A (Use Standard as a fallback)                                                                   | `cubic-bezier(0.05, 0.7, 0.1, 1.0)`          | `cubic-bezier(0.3, 0.0, 0.8, 0.15)`          |
+| Flutter       | `easeInOutCubicEmphasized`                                                                         | `Cubic(0.05, 0.7, 0.1, 1.0);`                | `Cubic(0.3, 0.0, 0.8, 0.15);`                |
+| iOS           | N/A (Use Standard as a fallback)                                                                   | `ControlPoints:0.05f:0.7f:0.1f:1.0f];`       | `ControlPoints:0.3f:0.0f:0.8f:0.15f];`       |
+| After Effects | Use After Effects Easing Panel (download)                                                          | —                                            | —                                            |
 
 **Standard easing set**
 
-| Info/Platform | Standard | Standard decelerate | Standard accelerate |
-|---|---|---|---|
-| Token | `md.sys.motion.easing.standard` | `md.sys.motion.easing.standard.decelerate` | `md.sys.motion.easing.standard.accelerate` |
-| Android | `PathInterpolator(0.2f, 0f, 0f, 1f)` | `PathInterpolator(0f, 0f, 0f, 1f)` | `PathInterpolator(0.3f, 0f, 1f, 1f)` |
-| CSS | `cubic-bezier(0.2, 0.0, 0, 1.0);` | `cubic-bezier(0, 0, 0, 1);` | `cubic-bezier(0.3, 0, 1, 1);` |
-| Flutter | `Cubic(0.2, 0.0, 0, 1.0);` | `Cubic(0, 0, 0, 1);` | `Cubic(0.3, 0, 1, 1);` |
-| iOS | `ControlPoints:0.2f:0.0f:0.0f:1.0f` | `ControlPoints:0.0f:0.0f:0.0f:1.0f` | `ControlPoints:0.3f:0.0f:1.0f:1.0f];` |
-| After Effects | Use After Effects Easing Panel (download) | — | — |
+| Info/Platform | Standard                                  | Standard decelerate                        | Standard accelerate                        |
+|---------------|-------------------------------------------|--------------------------------------------|--------------------------------------------|
+| Token         | `md.sys.motion.easing.standard`           | `md.sys.motion.easing.standard.decelerate` | `md.sys.motion.easing.standard.accelerate` |
+| Android       | `PathInterpolator(0.2f, 0f, 0f, 1f)`      | `PathInterpolator(0f, 0f, 0f, 1f)`         | `PathInterpolator(0.3f, 0f, 1f, 1f)`       |
+| CSS           | `cubic-bezier(0.2, 0.0, 0, 1.0);`         | `cubic-bezier(0, 0, 0, 1);`                | `cubic-bezier(0.3, 0, 1, 1);`              |
+| Flutter       | `Cubic(0.2, 0.0, 0, 1.0);`                | `Cubic(0, 0, 0, 1);`                       | `Cubic(0.3, 0, 1, 1);`                     |
+| iOS           | `ControlPoints:0.2f:0.0f:0.0f:1.0f`       | `ControlPoints:0.0f:0.0f:0.0f:1.0f`        | `ControlPoints:0.3f:0.0f:1.0f:1.0f];`      |
+| After Effects | Use After Effects Easing Panel (download) | —                                          | —                                          |
 
 ### 3b. Duration tokens
 
@@ -153,36 +151,36 @@ Choosing the right combination of easing and duration **can be complicated**; th
 - **Transition size** — transitions covering **small areas** have **short** durations; those traversing **large areas** have **long** durations. Scaling duration with the size of the transition area gives a consistent sense of speed. (Example: a small-area transition uses **200ms**; a large-area, screen-takeover transition uses **500ms**.)
 - **Enter vs. exit** — transitions that **exit, dismiss, or collapse** use **shorter** durations, because they require less attention than the user's next task. Transitions that **enter or remain persistent** use **longer** durations, helping users focus on what's new. (Example pairing repeated twice: **Enter = 500ms, Exit = 200ms**.)
 
-| Group | Token | Value |
-|---|---|---|
-| Short — small utility-focused transitions | `md.sys.motion.duration.short1` | 50ms |
-| | `md.sys.motion.duration.short2` | 100ms |
-| | `md.sys.motion.duration.short3` | 150ms |
-| | `md.sys.motion.duration.short4` | 200ms |
-| Medium — transitions traversing a medium area of the screen | `md.sys.motion.duration.medium1` | 250ms |
-| | `md.sys.motion.duration.medium2` | 300ms |
-| | `md.sys.motion.duration.medium3` | 350ms |
-| | `md.sys.motion.duration.medium4` | 400ms |
-| Long — often paired with Emphasized easing; large expressive transitions | `md.sys.motion.duration.long1` | 450ms |
-| | `md.sys.motion.duration.long2` | 500ms |
-| | `md.sys.motion.duration.long3` | 550ms |
-| | `md.sys.motion.duration.long4` | 600ms |
-| Extra long — rare; above 600ms; usually **ambient transitions that don't involve user input** | `md.sys.motion.duration.extra-long1` | 700ms |
-| | `md.sys.motion.duration.extra-long2` | 800ms |
-| | `md.sys.motion.duration.extra-long3` | 900ms |
-| | `md.sys.motion.duration.extra-long4` | 1000ms |
+| Group                                                                                         | Token                                | Value  |
+|-----------------------------------------------------------------------------------------------|--------------------------------------|--------|
+| Short — small utility-focused transitions                                                     | `md.sys.motion.duration.short1`      | 50ms   |
+|                                                                                               | `md.sys.motion.duration.short2`      | 100ms  |
+|                                                                                               | `md.sys.motion.duration.short3`      | 150ms  |
+|                                                                                               | `md.sys.motion.duration.short4`      | 200ms  |
+| Medium — transitions traversing a medium area of the screen                                   | `md.sys.motion.duration.medium1`     | 250ms  |
+|                                                                                               | `md.sys.motion.duration.medium2`     | 300ms  |
+|                                                                                               | `md.sys.motion.duration.medium3`     | 350ms  |
+|                                                                                               | `md.sys.motion.duration.medium4`     | 400ms  |
+| Long — often paired with Emphasized easing; large expressive transitions                      | `md.sys.motion.duration.long1`       | 450ms  |
+|                                                                                               | `md.sys.motion.duration.long2`       | 500ms  |
+|                                                                                               | `md.sys.motion.duration.long3`       | 550ms  |
+|                                                                                               | `md.sys.motion.duration.long4`       | 600ms  |
+| Extra long — rare; above 600ms; usually **ambient transitions that don't involve user input** | `md.sys.motion.duration.extra-long1` | 700ms  |
+|                                                                                               | `md.sys.motion.duration.extra-long2` | 800ms  |
+|                                                                                               | `md.sys.motion.duration.extra-long3` | 900ms  |
+|                                                                                               | `md.sys.motion.duration.extra-long4` | 1000ms |
 
 **Worked component examples given:**
 
-| Case | Duration | Easing |
-|---|---|---|
-| Selection controls | 200ms | Standard |
-| FAB expanding into a Sheet | 400ms | Emphasized |
-| Card expanding to full screen | 500ms | Emphasized |
-| Ambient carousel auto-advance | 1000ms | Emphasized |
-| Text field transition on Web | — | Standard (simple style fits the utility of this component) |
-| Full-screen transition / expanding card in a note-taking app | — | Emphasized |
-| Bottom sheet | enter / exit | Emphasized decelerate (enter) + Emphasized accelerate (exit permanently) |
+| Case                                                         | Duration     | Easing                                                                   |
+|--------------------------------------------------------------|--------------|--------------------------------------------------------------------------|
+| Selection controls                                           | 200ms        | Standard                                                                 |
+| FAB expanding into a Sheet                                   | 400ms        | Emphasized                                                               |
+| Card expanding to full screen                                | 500ms        | Emphasized                                                               |
+| Ambient carousel auto-advance                                | 1000ms       | Emphasized                                                               |
+| Text field transition on Web                                 | —            | Standard (simple style fits the utility of this component)               |
+| Full-screen transition / expanding card in a note-taking app | —            | Emphasized                                                               |
+| Bottom sheet                                                 | enter / exit | Emphasized decelerate (enter) + Emphasized accelerate (exit permanently) |
 
 ### 9. Do / Don't
 
@@ -213,27 +211,27 @@ Benefits:
 
 **Motion schemes (two presets):**
 
-| Scheme | Behavior | When to use |
-|---|---|---|
-| **Expressive** | **Overshoots the final values to add bounce.** | **Material's recommended motion scheme**; use for most situations, particularly **hero moments and key interactions**. |
-| **Standard** | **Eases into the final values**; a small/minimal amount of bounce (still springs under the hood). | Feels more **functional**; use for **utilitarian products**. |
+| Scheme         | Behavior                                                                                          | When to use                                                                                                            |
+|----------------|---------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------|
+| **Expressive** | **Overshoots the final values to add bounce.**                                                    | **Material's recommended motion scheme**; use for most situations, particularly **hero moments and key interactions**. |
+| **Standard**   | **Eases into the final values**; a small/minimal amount of bounce (still springs under the hood). | Feels more **functional**; use for **utilitarian products**.                                                           |
 
 **The scheme you choose will define how your product feels.** Most motion in a product should use the same scheme; **advanced customizations allow you to swap the scheme to emphasize key moments.** Both schemes are **presets of opinionated motion values** that share the same underlying property names, which makes swapping schemes easy.
 
 **Animation specs (two kinds):**
 
-| Spec kind | Animates | Overshoot |
-|---|---|---|
+| Spec kind   | Animates                                                          | Overshoot                                                        |
+|-------------|-------------------------------------------------------------------|------------------------------------------------------------------|
 | **Spatial** | Changes in an object's **position, orientation, size, and shape** | **The spring overshoots the final value and bounces into place** |
-| **Effect** | An object's properties such as **color and opacity** | **There shouldn't be any overshoot** |
+| **Effect**  | An object's properties such as **color and opacity**              | **There shouldn't be any overshoot**                             |
 
 **Speeds (three): default, fast, slow.** Most motion should use the **default** speed; **smaller elements may benefit from fast** and **larger elements from slow**.
 
-| Speed | Spatial example | Effects example |
-|---|---|---|
+| Speed       | Spatial example                                                                                        | Effects example                                 |
+|-------------|--------------------------------------------------------------------------------------------------------|-------------------------------------------------|
 | **Default** | Animations that partially cover the screen, such as **bottom sheets** or **expanded navigation rails** | Opacity of the content within a navigation rail |
-| **Fast** | Animations for small components such as **switches** and **buttons** | Color change of the switch handle |
-| **Slow** | **Full-screen animations** | Full-screen content refresh |
+| **Fast**    | Animations for small components such as **switches** and **buttons**                                   | Color change of the switch handle               |
+| **Slow**    | **Full-screen animations**                                                                             | Full-screen content refresh                     |
 
 **Speed tokens work across devices.** The **Spatial "fast"** token will always be faster than **"default"** or **"slow"**, but the **exact values of each token differ depending on whether the device is a wearable, phone, or tablet** — ensuring movement feels fast in the context of the device. This also applies when using spring tokens in a custom motion scheme.
 

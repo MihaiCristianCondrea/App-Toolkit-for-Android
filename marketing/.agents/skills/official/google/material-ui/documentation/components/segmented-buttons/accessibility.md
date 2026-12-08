@@ -74,10 +74,10 @@ _Focus begins on the left for left-to-right languages and on the right for right
 
 ### Keyboard navigation
 
-| Keys | Actions (single select) | Actions (multi select) |
-| --- | --- | --- |
-| **Tab** | Focus lands on next enabled segment | Focus lands on next enabled segment |
-| **Space** or **Enter** | Select focused segment | Select and unselect focused segment |
+| Keys                   | Actions (single select)             | Actions (multi select)              |
+|------------------------|-------------------------------------|-------------------------------------|
+| **Tab**                | Focus lands on next enabled segment | Focus lands on next enabled segment |
+| **Space** or **Enter** | Select focused segment              | Select and unselect focused segment |
 
 ### Labeling elements
 

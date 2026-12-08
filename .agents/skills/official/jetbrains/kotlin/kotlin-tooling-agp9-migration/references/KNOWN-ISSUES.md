@@ -40,8 +40,7 @@ Inject `AppConfiguration` via your DI framework (Koin, kotlin-inject, manual DI)
 
 **Alternative A — BuildKonfig plugin** ([github.com/yshrsmz/BuildKonfig](https://github.com/yshrsmz/BuildKonfig)):
 
-Generates `expect`/`actual` BuildConfig objects across all KMP targets. Supports typed fields
-(String, Int, Long, Float, Boolean), target-specific overrides, and a flavor system via Gradle properties.
+Generates `expect`/`actual` BuildConfig objects across all KMP targets. Supports typed fields (String, Int, Long, Float, Boolean), target-specific overrides, and a flavor system via Gradle properties.
 
 ```kotlin
 // build.gradle.kts
@@ -70,8 +69,7 @@ buildkonfig {
 }
 ```
 
-Use flavors for debug/release by setting `buildkonfig.flavor=dev` in `gradle.properties`
-or passing `-Pbuildkonfig.flavor=release` on CLI:
+Use flavors for debug/release by setting `buildkonfig.flavor=dev` in `gradle.properties` or passing `-Pbuildkonfig.flavor=release` on CLI:
 
 ```kotlin
 defaultConfigs("dev") {
@@ -86,8 +84,7 @@ defaultConfigs("release") {
 
 **Alternative B — gradle-buildconfig-plugin** ([github.com/gmazzo/gradle-buildconfig-plugin](https://github.com/gmazzo/gradle-buildconfig-plugin)):
 
-More general-purpose; supports Java, Kotlin, Groovy, and KMP. Richer type support (arrays, maps,
-Files, URIs). Uses `expect`/`actual` for KMP via explicit `expect()` calls.
+More general-purpose; supports Java, Kotlin, Groovy, and KMP. Richer type support (arrays, maps, Files, URIs). Uses `expect`/`actual` for KMP via explicit `expect()` calls.
 
 ```kotlin
 // build.gradle.kts
@@ -115,10 +112,7 @@ sourceSets.named("iosMain") {
 }
 ```
 
-**Important limitation:** Neither plugin replaces Android build variants fully. They provide
-compile-time constants only. Build type-specific dependencies, resources, source sets, signing
-configs, and minification settings must be handled in the application module (which still supports
-variants) or via runtime configuration.
+**Important limitation:** Neither plugin replaces Android build variants fully. They provide compile-time constants only. Build type-specific dependencies, resources, source sets, signing configs, and minification settings must be handled in the application module (which still supports variants) or via runtime configuration.
 
 ---
 
@@ -360,12 +354,12 @@ android.builtInKotlin=false
 
 ## 12. IDE Support Matrix
 
-| IDE | KMP Library Plugin Support | Notes                                                     |
-|---|---|-----------------------------------------------------------|
-| Android Studio Otter 3 (2025.2.3) | Full | First version with full AGP 9.0 support                   |
-| Android Studio Narwhal (2025.1) | Partial | Can build but limited code insight for new DSL            |
-| Android Studio Meerkat (2024.3) | None | Does not recognize the KMP library plugin                 |
-| IntelliJ IDEA | Not supported | Does not support AGP 9.0 as of 2025.3, use Android Studio |
+| IDE                               | KMP Library Plugin Support | Notes                                                     |
+|-----------------------------------|----------------------------|-----------------------------------------------------------|
+| Android Studio Otter 3 (2025.2.3) | Full                       | First version with full AGP 9.0 support                   |
+| Android Studio Narwhal (2025.1)   | Partial                    | Can build but limited code insight for new DSL            |
+| Android Studio Meerkat (2024.3)   | None                       | Does not recognize the KMP library plugin                 |
+| IntelliJ IDEA                     | Not supported              | Does not support AGP 9.0 as of 2025.3, use Android Studio |
 
 ### Recommended IDE Setup
 

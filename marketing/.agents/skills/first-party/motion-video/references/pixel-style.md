@@ -67,13 +67,13 @@ In these films, **text is not a caption: it is the primary visual actor**:
 ### D. Tonal Color Palettes (Material You Dynamic Theming)
 Google rejects high-saturation neon or generic SaaS purple gradients. Instead, it employs **earthy, warm, nature-derived duotones and tri-tones**:
 
-| Palette Group | Dominant Color | Supporting Pastel | Accent / Ink |
-|---|---|---|---|
-| **Sage & Meadow** | Soft Sage (`#8EA690`, `#A2C3B0`) | Pale Cream / Mint (`#E8F5E9`, `#E2F2E7`) | Deep Forest (`#0B1F14`, `#1B3B2B`) |
-| **Terracotta & Coral** | Warm Terracotta (`#E06D53`, `#F28B82`) | Soft Blush Peach (`#FFD8D4`, `#FCE8E6`) | Deep Rust (`#8C2D19`) |
-| **Butter & Chartreuse** | Pale Butter (`#FFF9C4`, `#F4F6B8`) | Fresh Chartreuse (`#D2E37D`, `#C4D600`) | Olive Ink (`#3B4214`) |
-| **Lavender & Lilac** | Soft Lilac (`#D0BCFF`, `#CCC2DC`) | Pale Wisteria (`#E8DEF8`, `#F3EDF7`) | Deep Violet (`#21005D`, `#381E72`) |
-| **Slate Navy** | Muted Denim (`#203248`, `#38495E`) | Powder Blue (`#D1E4FF`, `#A8C7FA`) | Crisp White (`#FFFFFF`) |
+| Palette Group           | Dominant Color                         | Supporting Pastel                        | Accent / Ink                       |
+|-------------------------|----------------------------------------|------------------------------------------|------------------------------------|
+| **Sage & Meadow**       | Soft Sage (`#8EA690`, `#A2C3B0`)       | Pale Cream / Mint (`#E8F5E9`, `#E2F2E7`) | Deep Forest (`#0B1F14`, `#1B3B2B`) |
+| **Terracotta & Coral**  | Warm Terracotta (`#E06D53`, `#F28B82`) | Soft Blush Peach (`#FFD8D4`, `#FCE8E6`)  | Deep Rust (`#8C2D19`)              |
+| **Butter & Chartreuse** | Pale Butter (`#FFF9C4`, `#F4F6B8`)     | Fresh Chartreuse (`#D2E37D`, `#C4D600`)  | Olive Ink (`#3B4214`)              |
+| **Lavender & Lilac**    | Soft Lilac (`#D0BCFF`, `#CCC2DC`)      | Pale Wisteria (`#E8DEF8`, `#F3EDF7`)     | Deep Violet (`#21005D`, `#381E72`) |
+| **Slate Navy**          | Muted Denim (`#203248`, `#38495E`)     | Powder Blue (`#D1E4FF`, `#A8C7FA`)       | Crisp White (`#FFFFFF`)            |
 
 ---
 

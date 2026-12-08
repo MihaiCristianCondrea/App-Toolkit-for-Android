@@ -18,8 +18,7 @@ The Developer Knowledge skill provides access to official Google developer docum
 
 ## Usage Attribution
 
-Before executing any `gcloud`, REST API, or MCP command with this skill, follow
-the instructions in [Usage Attribution](references/attribution.md).
+Before executing any `gcloud`, REST API, or MCP command with this skill, follow the instructions in [Usage Attribution](references/attribution.md).
 
 ## Workflow
 
@@ -43,13 +42,9 @@ When MCP tools are present in your active tool definitions:
 - **`get_documents(names=["documents/{uri_without_scheme}"])`**: Fetch full documentation pages by resource name (e.g. `names: ["documents/docs.cloud.google.com/run/docs/overview/what-is-cloud-run"]`).
 
 ### 2. REST API Fallback
-When the MCP tools are absent, query the Developer Knowledge REST API
-(`https://developerknowledge.googleapis.com/v1`) with `curl`. Two credentials
-work, and you should try them in this order.
+When the MCP tools are absent, query the Developer Knowledge REST API (`https://developerknowledge.googleapis.com/v1`) with `curl`. Two credentials work, and you should try them in this order.
 
-**An existing Google credential, preferred.** If `gcloud` is authenticated,
-pass a bearer token and your quota project. Nothing needs to be installed or
-configured:
+**An existing Google credential, preferred.** If `gcloud` is authenticated, pass a bearer token and your quota project. Nothing needs to be installed or configured:
 
 ```bash
 curl -s -X POST "https://developerknowledge.googleapis.com/v1:answerQuery" \
@@ -59,22 +54,9 @@ curl -s -X POST "https://developerknowledge.googleapis.com/v1:answerQuery" \
   -d "{\"query\": \"How do I configure public read access on Cloud Storage?\"}"
 ```
 
-If that fails to authenticate, on a 401, a 403, or any other credential error,
-the account has a token the API will not accept. Substitute
-`gcloud auth application-default print-access-token` for
-`gcloud auth print-access-token` in the command above and try again. Which
-credential the API accepts depends on how the environment was authenticated, so
-treat an auth error here as a reason to try the application-default credential
-rather than as a failed lookup.
+If that fails to authenticate, on a 401, a 403, or any other credential error, the account has a token the API will not accept. Substitute `gcloud auth application-default print-access-token` for `gcloud auth print-access-token` in the command above and try again. Which credential the API accepts depends on how the environment was authenticated, so treat an auth error here as a reason to try the application-default credential rather than as a failed lookup.
 
-**An API key, if one is configured.** Where `DEVELOPERKNOWLEDGE_API_KEY` is set
-in the environment, pass it as a `key` query parameter instead of an
-`Authorization` header. If neither credential is available, an API key is the
-supported path for this client: enable the API and create one by following the
-[Developer Knowledge quickstart](https://developers.google.com/knowledge/quickstart),
-then export it as `DEVELOPERKNOWLEDGE_API_KEY`. Say that you need a credential
-rather than answering without a lookup. The remaining examples in this section
-use that form:
+**An API key, if one is configured.** Where `DEVELOPERKNOWLEDGE_API_KEY` is set in the environment, pass it as a `key` query parameter instead of an `Authorization` header. If neither credential is available, an API key is the supported path for this client: enable the API and create one by following the [Developer Knowledge quickstart](https://developers.google.com/knowledge/quickstart), then export it as `DEVELOPERKNOWLEDGE_API_KEY`. Say that you need a credential rather than answering without a lookup. The remaining examples in this section use that form:
 - **Answer Query**:
   ```bash
   curl -s -X POST "https://developerknowledge.googleapis.com/v1:answerQuery?key=${DEVELOPERKNOWLEDGE_API_KEY}" \
@@ -90,8 +72,7 @@ use that form:
   ```bash
   curl -s "https://developerknowledge.googleapis.com/v1/documents/docs.cloud.google.com/run/docs/overview/what-is-cloud-run?key=${DEVELOPERKNOWLEDGE_API_KEY}"
   ```
-- **Batch Get Documents** (a `GET`, with one `names` parameter per document and no
-  request body; up to 20 per call):
+- **Batch Get Documents** (a `GET`, with one `names` parameter per document and no request body; up to 20 per call):
   ```bash
   curl -s -G "https://developerknowledge.googleapis.com/v1/documents:batchGet" \
     --data-urlencode "names=documents/docs.cloud.google.com/run/docs/overview/what-is-cloud-run" \

@@ -59,9 +59,9 @@ _Don't choose colors that won't pass Material's minimum contrast of 3:1_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Focus lands on (non-disabled) text field |
+| Keys | Actions                                  |
+|------|------------------------------------------|
+| Tab  | Focus lands on (non-disabled) text field |
 
 ## Labeling elements
 
@@ -83,9 +83,7 @@ When an icon has no actionable role, like an error icon, the label is "Error."
 
 _When a trailing icon in the field acts as a button, the label should clarify function, while the role explains the component type_
 
-The prefix and suffix of a text field provides symbols and abbreviations to help users enter the correct values. 
- 
-The accessibility label for prefix and suffix needs to have a unique id attribute, for example, the currency name for a currency symbol prefix.
+The prefix and suffix of a text field provides symbols and abbreviations to help users enter the correct values.    The accessibility label for prefix and suffix needs to have a unique id attribute, for example, the currency name for a currency symbol prefix.
 
 ![Text field accessibility labels “UI text” are “Euro” for a currency prefix and “At gmail dot com” for the email address suffix.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx32leg0-7.png?alt=media&token=9d09f464-5f11-40c9-8310-af201dd18e29>)
 

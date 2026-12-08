@@ -32,13 +32,13 @@ _Docked date picker; Modal date picker; Modal date input_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/DatePicker.md |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/DatePickerDialog-class.html |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/datepickers |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                    | Status      | URL                                                                                                          |
+|------------------------|-----------------------------|-------------|--------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/DatePicker.md |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                                                              |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE   | https://api.flutter.dev/flutter/material/DatePickerDialog-class.html                                         |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/datepickers                                      |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                     |
 
 ## Differences from M2
 

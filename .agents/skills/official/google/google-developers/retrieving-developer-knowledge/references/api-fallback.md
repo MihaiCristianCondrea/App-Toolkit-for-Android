@@ -12,15 +12,13 @@ When the Developer Knowledge MCP server tools (`search_documents`, `get_document
 
 Before issuing REST requests, resolve authentication credentials using one of the following methods in order of precedence:
 
-1. **OAuth 2.0 Access Token (Recommended)**:
-   If `gcloud` or ambient Google Cloud credentials are present, nothing needs to be installed or configured.
+1. **OAuth 2.0 Access Token (Recommended)**: If `gcloud` or ambient Google Cloud credentials are present, nothing needs to be installed or configured.
    - Obtain access token: `ACCESS_TOKEN=$(gcloud auth print-access-token)`
    - Pass via header: `-H "Authorization: Bearer ${ACCESS_TOKEN}"`
    - Also pass your quota project: `-H "X-Goog-User-Project: $(gcloud config get-value project 2>/dev/null)"`
    - If this fails to authenticate, on a 401, a 403, or any other credential error, the account has a token the API will not accept. Substitute `gcloud auth application-default print-access-token` and retry; which credential the API accepts depends on how the environment was authenticated.
 
-2. **API Key**:
-   If a key is already provisioned, check the environment for `DEVELOPERKNOWLEDGE_API_KEY` or `GOOGLE_API_KEY`.
+2. **API Key**: If a key is already provisioned, check the environment for `DEVELOPERKNOWLEDGE_API_KEY` or `GOOGLE_API_KEY`.
    - Pass via query parameter: `?key=${DEVELOPERKNOWLEDGE_API_KEY}`
    - Or pass via header: `-H "X-Goog-Api-Key: ${DEVELOPERKNOWLEDGE_API_KEY}"`
    - If no key is set and no Google credential is available, an API key is the supported path for this client. Enable the API and create a key by following the [Developer Knowledge quickstart](https://developers.google.com/knowledge/quickstart), then export it as `DEVELOPERKNOWLEDGE_API_KEY`. Report that you need a credential rather than answering from memory.
@@ -29,8 +27,7 @@ Before issuing REST requests, resolve authentication credentials using one of th
 
 ## Endpoints & Operations
 
-Include the `User-Agent` attribution header specified in
-[Usage Attribution](attribution.md) on every direct REST request below.
+Include the `User-Agent` attribution header specified in [Usage Attribution](attribution.md) on every direct REST request below.
 
 ### 1. `answerQuery` (Broad Conceptual Q&A & Multi-Step Guides)
 
@@ -91,21 +88,12 @@ Use to retrieve the full Markdown content of a specific documentation page when 
 Use to retrieve multiple documentation pages in a single roundtrip.
 
 - **Method & Path**: `GET https://developerknowledge.googleapis.com/v1/documents:batchGet`
-- **No request body.** The names travel in the query string. A `POST` with a JSON
-  `names` array is not a defined method on this service and returns a 404 from the
-  Google frontend.
+- **No request body.** The names travel in the query string. A `POST` with a JSON `names` array is not a defined method on this service and returns a 404 from the Google frontend.
 - **Query Parameters**:
-  - `names` (required): repeat once per document, up to 20 per call. Format
-    `documents/{uri_without_scheme}`, each value 500 characters or fewer. Documents
-    are returned in the order requested.
-  - `view` (optional): `DOCUMENT_VIEW_BASIC`, `DOCUMENT_VIEW_CONTENT`, or
-    `DOCUMENT_VIEW_FULL`. Defaults to `DOCUMENT_VIEW_CONTENT`. Use
-    `DOCUMENT_VIEW_BASIC` when you need only titles and URIs, since full Markdown
-    content is large.
+  - `names` (required): repeat once per document, up to 20 per call. Format `documents/{uri_without_scheme}`, each value 500 characters or fewer. Documents are returned in the order requested.
+  - `view` (optional): `DOCUMENT_VIEW_BASIC`, `DOCUMENT_VIEW_CONTENT`, or `DOCUMENT_VIEW_FULL`. Defaults to `DOCUMENT_VIEW_CONTENT`. Use `DOCUMENT_VIEW_BASIC` when you need only titles and URIs, since full Markdown content is large.
   - `key`: API Key.
-- **Response**: `{"documents": [ ... ]}`, each entry carrying `name`, `uri`, `title`,
-  `description`, `dataSource`, `updateTime`, `contentLengthBytes`, and the full
-  Markdown in `content`.
+- **Response**: `{"documents": [ ... ]}`, each entry carrying `name`, `uri`, `title`, `description`, `dataSource`, `updateTime`, `contentLengthBytes`, and the full Markdown in `content`.
 - **Example `curl`**:
   ```bash
   curl -s -G "https://developerknowledge.googleapis.com/v1/documents:batchGet" \

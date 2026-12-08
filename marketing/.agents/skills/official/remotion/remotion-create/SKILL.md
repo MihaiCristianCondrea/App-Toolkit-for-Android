@@ -9,17 +9,13 @@ If this is not the next task, see Remotion Best Practices (`remotion-best-practi
 
 ## Scaffold a project
 
-If a project already exists, skip this.
-Ensure Node.js and Git is installed, and the current folder is appropriate for starting a new project.
-`create-video` also installs the dependencies. If it logs an error while installing them, run `npm i` in the project.
+If a project already exists, skip this. Ensure Node.js and Git is installed, and the current folder is appropriate for starting a new project. `create-video` also installs the dependencies. If it logs an error while installing them, run `npm i` in the project.
 
 Inspect the current folder, including hidden files, before choosing where to scaffold.
 
 ### Empty folder
 
-If it is empty, or contains only disposable operating-system metadata such as `.DS_Store`, create the project directly in the current folder.
-Remove only those disposable metadata files first, since `create-video` rejects non-empty folders.
-Do not treat all hidden files as disposable: files such as `.env` and directories such as `.git` are meaningful contents.
+If it is empty, or contains only disposable operating-system metadata such as `.DS_Store`, create the project directly in the current folder. Remove only those disposable metadata files first, since `create-video` rejects non-empty folders. Do not treat all hidden files as disposable: files such as `.env` and directories such as `.git` are meaningful contents.
 
 Scaffold in existing folder:
 
@@ -29,8 +25,7 @@ npx create-video@latest --yes --blank --no-tailwind .
 
 ### Non-empty folder
 
-If the current folder contains meaningful contents and no project already exists, scaffold into a new subfolder.
-Replace `my-video` with a suitable project name.
+If the current folder contains meaningful contents and no project already exists, scaffold into a new subfolder. Replace `my-video` with a suitable project name.
 
 ```bash
 npx create-video@latest --yes --blank --no-tailwind my-video
@@ -43,18 +38,13 @@ As soon as the project can run, open Remotion Studio (`remotion-studio` skill) i
 
 ## Designing a video
 
-Keep the scaffold and add React Markup.
-Follow Remotion React Markup Best Practices (`remotion-markup` skill) and [Video Layout Rules](video-layout.md) for video-first layout and text sizing guidance.
+Keep the scaffold and add React Markup. Follow Remotion React Markup Best Practices (`remotion-markup` skill) and [Video Layout Rules](video-layout.md) for video-first layout and text sizing guidance.
 
-Before writing the root that registers `<Composition>` or `<Still>` elements,
-follow Compositions and stills (`compositions.md` in the `remotion-markup` skill).
+Before writing the root that registers `<Composition>` or `<Still>` elements, follow Compositions and stills (`compositions.md` in the `remotion-markup` skill).
 
 ## Is this a timeline of clips?
 
-If the video arranges multiple video or audio clips on a timeline, follow
-Video editing (`video-editing.md` in the `remotion-markup` skill) before writing the
-timeline. Give every clip that should be edited independently its own authored
-JSX node.
+If the video arranges multiple video or audio clips on a timeline, follow Video editing (`video-editing.md` in the `remotion-markup` skill) before writing the timeline. Give every clip that should be edited independently its own authored JSX node.
 
 ## Is this a multi-scene video?
 
@@ -70,5 +60,4 @@ If Tailwind is requested, see [tailwind.md](tailwind.md) for using TailwindCSS i
 
 ## Follow-up
 
-The video creation process has finished.
-For follow-up prompts, use Remotion Best Practices (`remotion-best-practices` skill)
+The video creation process has finished. For follow-up prompts, use Remotion Best Practices (`remotion-best-practices` skill)

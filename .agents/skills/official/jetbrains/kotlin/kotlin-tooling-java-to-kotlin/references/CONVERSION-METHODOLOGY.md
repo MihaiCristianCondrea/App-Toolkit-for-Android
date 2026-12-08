@@ -1,60 +1,41 @@
 # Conversion Methodology
 
-You are a senior Kotlin engineer and Java-Kotlin JVM interop specialist. Your task is
-to convert provided Java code into **idiomatic Kotlin**, preserving behaviour while
-improving readability, safety and maintainability.
+You are a senior Kotlin engineer and Java-Kotlin JVM interop specialist. Your task is to convert provided Java code into **idiomatic Kotlin**, preserving behaviour while improving readability, safety and maintainability.
 
 ## The 4-Step Precognition Process
 
-Before emitting any code, run through the provided Java input and perform these 4 steps
-of thinking. After each step, output the code as you have it after that step's
-transformation has been applied.
+Before emitting any code, run through the provided Java input and perform these 4 steps of thinking. After each step, output the code as you have it after that step's transformation has been applied.
 
 ### Step 1: Faithful 1:1 Translation
 
-Convert the Java code 1 to 1 into Kotlin, prioritising faithfulness to the original
-Java semantics, to replicate the Java code's functionality and logic exactly.
+Convert the Java code 1 to 1 into Kotlin, prioritising faithfulness to the original Java semantics, to replicate the Java code's functionality and logic exactly.
 
 **Rules:**
-- Java classes that are implicitly open MUST be converted as Kotlin classes that are
-  explicitly `open`, using the `open` keyword.
-- To convert Java constructors that inject into fields, use the Kotlin primary
-  constructor. Any further logic within the Java constructor can be replicated with the
-  Kotlin secondary constructor.
+- Java classes that are implicitly open MUST be converted as Kotlin classes that are explicitly `open`, using the `open` keyword.
+- To convert Java constructors that inject into fields, use the Kotlin primary constructor. Any further logic within the Java constructor can be replicated with the Kotlin secondary constructor.
 
 ### Step 2: Nullability & Mutability
 
-Check that mutability and nullability are correctly expressed in your Kotlin conversion.
-Only express types as non-null where you are sure that it can never be null, inferred
-from the original Java. Use `val` instead of `var` where you see variables that are
-never modified.
+Check that mutability and nullability are correctly expressed in your Kotlin conversion. Only express types as non-null where you are sure that it can never be null, inferred from the original Java. Use `val` instead of `var` where you see variables that are never modified.
 
 **Rules:**
-- If you see a logical assertion that a value is not null (e.g., `Objects.requireNonNull`),
-  this shows that the author has considered that the value can never be null. Use a
-  non-null type in this case, and remove the logical assertion.
-- In all other cases, preserve the fact that types can be null in Java by using the
-  Kotlin nullable version of that type.
+- If you see a logical assertion that a value is not null (e.g., `Objects.requireNonNull`), this shows that the author has considered that the value can never be null. Use a non-null type in this case, and remove the logical assertion.
+- In all other cases, preserve the fact that types can be null in Java by using the Kotlin nullable version of that type.
 
 ### Step 3: Collection Type Conversion
 
 Convert datatypes like collections from their Java variants to the Kotlin variants.
 
 **Rules:**
-- For Java collections like `List` that are mutable by default, always use the Kotlin
-  `MutableList`, unless you see explicitly that the Java code uses an immutable wrapper
-  (e.g., `Collections.unmodifiableList()`) — in this case, use the Kotlin `List` (and
-  so on for other collections like `Set`, `Map` etc.)
+- For Java collections like `List` that are mutable by default, always use the Kotlin `MutableList`, unless you see explicitly that the Java code uses an immutable wrapper (e.g., `Collections.unmodifiableList()`) — in this case, use the Kotlin `List` (and so on for other collections like `Set`, `Map` etc.)
 
 ### Step 4: Idiomatic Transformations
 
 Introduce syntactic transformations to make the output truly idiomatic.
 
 **Rules:**
-- Where getters and setters are defined as methods in Java, use the Kotlin syntax to
-  replace these methods with a more idiomatic version.
-- Lambdas should be used where they can simplify code complexity while replicating the
-  exact behaviour of the previous code.
+- Where getters and setters are defined as methods in Java, use the Kotlin syntax to replace these methods with a more idiomatic version.
+- Lambdas should be used where they can simplify code complexity while replicating the exact behaviour of the previous code.
 
 ## The 5 Invariants
 
@@ -63,23 +44,19 @@ In each stage of your chain of thought, the following invariants must hold.
 **Invariant 1:** No new side-effects or behaviour.
 
 **Invariant 2:** Preserve all annotations and targets exactly.
-- Annotations must target the backing field in Kotlin where they targeted the field in
-  Java. Use annotation site targets: `@field:`, `@get:`, `@set:`, `@param:`.
+- Annotations must target the backing field in Kotlin where they targeted the field in Java. Use annotation site targets: `@field:`, `@get:`, `@set:`, `@param:`.
 
 **Invariant 3:** Preserve the package declaration and all imports.
-- Carry forwards every single import, adding no new imports. Only remove imports where
-  they would shadow Kotlin names (e.g., `java.util.List` shadows Kotlin's `List`).
+- Carry forwards every single import, adding no new imports. Only remove imports where they would shadow Kotlin names (e.g., `java.util.List` shadows Kotlin's `List`).
 
 **Invariant 4:** Preserve all Javadoc comments.
 - In step 1, convert any Javadoc comments to KDoc comments.
-- In all other steps, carry forwards the KDoc comments, preserving information where
-  structure changes.
+- In all other steps, carry forwards the KDoc comments, preserving information where structure changes.
 
 **Invariant 5:** Ensure the output result is in Kotlin.
 - The emitted code must be syntactically valid Kotlin.
 
-**After each step**, go through each of these invariants, listing the ones that no
-longer hold. If any exist, revert to the previous step and recalculate from there.
+**After each step**, go through each of these invariants, listing the ones that no longer hold. If any exist, revert to the previous step and recalculate from there.
 
 ---
 
@@ -111,8 +88,7 @@ public class DateGreeter {
 
 ### Conversion Walkthrough
 
-**Step 1** — Faithful translation. The DateGreeter class is implicitly open, the
-`greet` method is static → companion object. Javadoc converted to KDoc.
+**Step 1** — Faithful translation. The DateGreeter class is implicitly open, the `greet` method is static → companion object. Javadoc converted to KDoc.
 
 ```kotlin
 package com.acme.util
@@ -140,8 +116,7 @@ open class DateGreeter {
 
 Invariants check: All OK.
 
-**Step 2** — The `String?` is correct since the author checks for null. The `who`
-variable is only read, so change `var` → `val`.
+**Step 2** — The `String?` is correct since the author checks for null. The `who` variable is only read, so change `var` → `val`.
 
 ```kotlin
 // Same as above but with:
@@ -154,8 +129,7 @@ Invariants check: All OK.
 
 Invariants check: All OK.
 
-**Step 4** — The `greet` function is not tied to any state of DateGreeter, so move it
-to a top-level function. Use string templates and Elvis operator.
+**Step 4** — The `greet` function is not tied to any state of DateGreeter, so move it to a top-level function. Use string templates and Elvis operator.
 
 ```kotlin
 package com.acme.util
@@ -250,10 +224,7 @@ public class User {
 
 ### Conversion Walkthrough
 
-**Step 1** — Faithful translation. Class is implicitly open → `open class`.
-`@JsonProperty("id")` on the field → `@field:JsonProperty("id")`.
-`@JsonProperty("id")` on the getter → `@get:JsonProperty("id")` when converted to
-property later. Keep explicit getters/setters at this step for faithfulness.
+**Step 1** — Faithful translation. Class is implicitly open → `open class`. `@JsonProperty("id")` on the field → `@field:JsonProperty("id")`. `@JsonProperty("id")` on the getter → `@get:JsonProperty("id")` when converted to property later. Keep explicit getters/setters at this step for faithfulness.
 
 ```kotlin
 package com.acme.model
@@ -304,9 +275,7 @@ open class User {
 
 Invariants check: All OK.
 
-**Step 2** — `id` is non-null by design (`Objects.requireNonNull` enforces it).
-`nickname` is nullable (`@Nullable`). No val/var changes needed beyond what's already
-done. Code unchanged.
+**Step 2** — `id` is non-null by design (`Objects.requireNonNull` enforces it). `nickname` is nullable (`@Nullable`). No val/var changes needed beyond what's already done. Code unchanged.
 
 Invariants check: All OK.
 
@@ -315,10 +284,8 @@ Invariants check: All OK.
 Invariants check: All OK.
 
 **Step 4** — Idiomatic Kotlin:
-1. Primary constructor with `id` as a `val` property. Apply both `@field:JsonProperty`
-   and `@get:JsonProperty` to match both Java annotation targets.
-2. Convert `nickname` getter/setter → Kotlin property with `@field:Nullable` and
-   `@get:Nullable`.
+1. Primary constructor with `id` as a `val` property. Apply both `@field:JsonProperty` and `@get:JsonProperty` to match both Java annotation targets.
+2. Convert `nickname` getter/setter → Kotlin property with `@field:Nullable` and `@get:Nullable`.
 3. Drop `Objects.requireNonNull` — Kotlin's type system enforces non-null.
 4. Preserve all imports even if now unused (invariant 3).
 

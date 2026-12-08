@@ -27,14 +27,14 @@ Watches have special design considerations and interaction patterns
 
 ## Resources
 
-| Type | Resource |
-| --- | --- |
-| Design | [M3 Expressive on Wear OS](https://developer.android.com/design/ui/wear/guides/get-started) |
-| [Typography for Wear OS](https://developer.android.com/design/ui/wear/guides/styles/typography) |  |
-| [Color for Wear OS](https://developer.android.com/design/ui/wear/guides/styles/color) |  |
-| [Motion for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/apply#shape-motion) |  |
-| Implementation | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
-| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3) |  |
+| Type                                                                                                     | Resource                                                                                    |
+|----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|
+| Design                                                                                                   | [M3 Expressive on Wear OS](https://developer.android.com/design/ui/wear/guides/get-started) |
+| [Typography for Wear OS](https://developer.android.com/design/ui/wear/guides/styles/typography)          |                                                                                             |
+| [Color for Wear OS](https://developer.android.com/design/ui/wear/guides/styles/color)                    |                                                                                             |
+| [Motion for Wear OS](https://developer.android.com/design/ui/wear/guides/get-started/apply#shape-motion) |                                                                                             |
+| Implementation                                                                                           | [Android Developers: Wear OS](https://developer.android.com/training/wearables)             |
+| [Jetpack Compose for Wear OS](https://developer.android.com/training/wearables/compose?version=3)        |                                                                                             |
 
 ## Typography
 

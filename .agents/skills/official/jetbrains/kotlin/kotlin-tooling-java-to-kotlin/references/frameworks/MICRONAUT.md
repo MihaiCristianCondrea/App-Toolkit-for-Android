@@ -2,21 +2,17 @@
 
 ## When This Applies
 
-This guide applies when the Java source contains imports matching `io.micronaut.*`.
-This covers Micronaut HTTP, Micronaut Data, and Micronaut Security.
+This guide applies when the Java source contains imports matching `io.micronaut.*`. This covers Micronaut HTTP, Micronaut Data, and Micronaut Security.
 
 ## Key Rules
 
 ### 1. Constructor injection is the default
 
-Micronaut uses compile-time dependency injection via constructor injection by default.
-This maps naturally to Kotlin's primary constructor. Remove `@Inject` when there is
-only one constructor — Micronaut discovers it automatically.
+Micronaut uses compile-time dependency injection via constructor injection by default. This maps naturally to Kotlin's primary constructor. Remove `@Inject` when there is only one constructor — Micronaut discovers it automatically.
 
 ### 2. Stereotype annotations
 
-`@Singleton`, `@Controller`, `@Client`, `@Repository` — preserve these exactly.
-No annotation site target is needed.
+`@Singleton`, `@Controller`, `@Client`, `@Repository` — preserve these exactly. No annotation site target is needed.
 
 ### 3. @Value annotation
 
@@ -28,23 +24,19 @@ Escape `$` in Kotlin to prevent string template interpretation:
 
 ### 4. @Inject field injection → constructor injection
 
-Replace `@Inject` on fields with constructor parameters in Kotlin's primary constructor.
-This eliminates `lateinit var` and makes dependencies immutable.
+Replace `@Inject` on fields with constructor parameters in Kotlin's primary constructor. This eliminates `lateinit var` and makes dependencies immutable.
 
 ### 5. AOP interceptors require open classes
 
-Classes using AOP annotations (`@Around`, `@Introduction`, `@Cacheable`) must be `open`
-in Kotlin because Micronaut generates subclass proxies for them at compile time.
+Classes using AOP annotations (`@Around`, `@Introduction`, `@Cacheable`) must be `open` in Kotlin because Micronaut generates subclass proxies for them at compile time.
 
 ### 6. Bean factories
 
-`@Factory` classes and their `@Bean`-annotated methods should be `open` so Micronaut
-can manage their lifecycle through subclassing.
+`@Factory` classes and their `@Bean`-annotated methods should be `open` so Micronaut can manage their lifecycle through subclassing.
 
 ### 7. @ConfigurationProperties
 
-Convert to a class with mutable properties. Use `lateinit var` for required `String`
-properties and `var` with defaults for primitives. The class must be `open`.
+Convert to a class with mutable properties. Use `lateinit var` for required `String` properties and `var` with defaults for primitives. The class must be `open`.
 
 ---
 

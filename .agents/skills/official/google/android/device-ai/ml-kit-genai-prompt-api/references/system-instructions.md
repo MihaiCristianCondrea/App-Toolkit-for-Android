@@ -1,7 +1,4 @@
-System instructions let you give the model a persona, set the tone of its
-responses, or provide specific rules it must follow. These instructions are
-separate from the user's prompt and are treated with higher priority by the
-model to ensure it behaves as expected.
+System instructions let you give the model a persona, set the tone of its responses, or provide specific rules it must follow. These instructions are separate from the user's prompt and are treated with higher priority by the model to ensure it behaves as expected.
 
 Common use cases include:
 
@@ -11,21 +8,15 @@ Common use cases include:
 
 ## Prerequisites
 
-System instructions work on devices running Gemini Nano V3 and higher. For a
-list of supported devices, see [Prompt API device support](https://developer.android.com/ml-kit/genai#prompt-device).
+System instructions work on devices running Gemini Nano V3 and higher. For a list of supported devices, see [Prompt API device support](https://developer.android.com/ml-kit/genai#prompt-device).
 
 ## Limitations
 
-We don't recommend using system instructions with
-[prefix caching](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prefix-caching). In general, use system instructions for
-short instructions that define how the model should behave; use prefix
-caching if you need to repeat a large part of your prompt across queries and
-need to optimize performance.
+We don't recommend using system instructions with [prefix caching](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prefix-caching). In general, use system instructions for short instructions that define how the model should behave; use prefix caching if you need to repeat a large part of your prompt across queries and need to optimize performance.
 
 ## How to use system instructions
 
-To provide system instructions, create a `SystemInstruction` object and pass it
-to the `GenerateContentRequest` builder:
+To provide system instructions, create a `SystemInstruction` object and pass it to the `GenerateContentRequest` builder:
 
 ```kotlin
 import com.google.mlkit.genai.prompt.SystemInstruction
@@ -50,8 +41,7 @@ try {
 }
 ```
 
-You can further simplify the code by passing the system instructions directly
-into the `generateContentRequest` request builder:
+You can further simplify the code by passing the system instructions directly into the `generateContentRequest` request builder:
 
 ```kotlin
 val request = generateContentRequest(

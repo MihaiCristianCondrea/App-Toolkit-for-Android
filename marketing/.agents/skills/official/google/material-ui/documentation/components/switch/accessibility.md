@@ -33,11 +33,9 @@ People should be able to do the following with assistive technology:
 
 The switch handle increases in size to indicate interactivity for both touch and cursor control interactions.
 
-**Touch**
-When tapped or dragged, the handle size grows, providing interaction feedback.
+**Touch** When tapped or dragged, the handle size grows, providing interaction feedback.
 
-**Cursor**
-When hovered (in both on and off states), the hover area grows, providing a visual cue that the handle is interactive. When clicked, the handle size grows.
+**Cursor** When hovered (in both on and off states), the hover area grows, providing a visual cue that the handle is interactive. When clicked, the handle size grows.
 
 ![The switch handle increases in size when tapped and dragged.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmg68ycaw-01.png?alt=media&token=9c11889d-7f24-4d5a-bb90-9b469937fc21>)
 
@@ -57,8 +55,7 @@ To ensure that this density setting can easily be reverted when it's active, kee
 
 Initial focus lands directly on the switch’s handle, since it’s the primary interactive element of the component.
 
-![The focus is on the switch handle, which is toggled on.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmg692flh-03.png?alt=media&token=ab8f62a5-12ae-463c-9d74-a96cdbdb270c>)
+![The focus is on the switch handle, which is toggled on. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmg692flh-03.png?alt=media&token=ab8f62a5-12ae-463c-9d74-a96cdbdb270c>)
 
 _Focus lands on the switch handle_
 
@@ -68,10 +65,10 @@ _The switch is toggled using Space or Enter_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Focus lands on the switch handle |
-| **Space** or **Enter** | Toggles the handle on and off |
+| Keys                   | Actions                          |
+|------------------------|----------------------------------|
+| **Tab**                | Focus lands on the switch handle |
+| **Space** or **Enter** | Toggles the handle on and off    |
 
 ## Labeling elements
 

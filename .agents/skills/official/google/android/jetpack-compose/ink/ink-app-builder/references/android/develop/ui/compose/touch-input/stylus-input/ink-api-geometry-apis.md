@@ -1,5 +1,4 @@
-The Geometry APIs let you create interactive tools such as selection
-mechanisms and erasers.
+The Geometry APIs let you create interactive tools such as selection mechanisms and erasers.
 
 This section shows how to use the Geometry APIs to implement an eraser.
 

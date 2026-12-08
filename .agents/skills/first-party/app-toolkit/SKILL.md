@@ -6,17 +6,17 @@ description: >
   conventions in standalone Android projects using their existing AndroidX stack.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-22'
+  last-updated: '2026-12-07'
   keywords:
-    - app toolkit
-    - android architecture
-    - jetpack compose
-    - viewmodel
-    - navigation
-    - consumer integration
-    - feature templates
-    - typed events
-    - module documentation
+  - app toolkit
+  - android architecture
+  - jetpack compose
+  - viewmodel
+  - navigation
+  - consumer integration
+  - feature templates
+  - typed events
+  - module documentation
 ---
 
 # App Toolkit

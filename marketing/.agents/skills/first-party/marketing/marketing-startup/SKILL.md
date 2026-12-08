@@ -9,7 +9,7 @@ description: >
   marketing context.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-20'
+  last-updated: '2026-11-25'
   keywords:
   - marketing
   - startup
@@ -23,9 +23,7 @@ metadata:
 
 # Marketing startup
 
-Inspect the app before setting up its marketing folder or starting a campaign. Follow the
-[marketing routing table](../../../../../AGENTS.md) for the task and
-[Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md) for project text.
+Inspect the app before setting up its marketing folder or starting a campaign. Follow the [marketing routing table](../../../../../AGENTS.md) for the task and [Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md) for project text.
 
 ## Always
 
@@ -74,9 +72,7 @@ marketing/
         └── third-party/      # community skills by author: never edit
 ```
 
-Make a folder only when it gets its first file; an empty `creative/templates/` or `research/` is not added.
-`research/` is input, not output: analytics and concept exports inform the briefs and the screens, but their numbers
-never appear in copy, captions or store text.
+Make a folder only when it gets its first file; an empty `creative/templates/` or `research/` is not added. `research/` is input, not output: analytics and concept exports inform the briefs and the screens, but their numbers never appear in copy, captions or store text.
 
 Skills under `.agents/skills/official/` and `.agents/skills/third-party/` stay exactly as their creators published them; `marketing/AGENTS.md` names the one maintained exception (`official/google/material-ui`). To change how the others are used, update a first-party skill, not them.
 

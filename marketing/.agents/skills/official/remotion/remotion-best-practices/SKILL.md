@@ -30,8 +30,7 @@ For static maps, animated routes and markers, geographic explainers, Mapbox, Map
 
 For achieving multimedia tasks in the browser, such as trimming, cropping videos, or getting metadata from them, load [Remotion Multimedia](./remotion-multimedia/REFERENCE.md)
 
-For video matting, background removal, or placing content behind a subject,
-load [Remotion Markup](./remotion-markup/REFERENCE.md).
+For video matting, background removal, or placing content behind a subject, load [Remotion Markup](./remotion-markup/REFERENCE.md).
 
 ## Interactivity
 
@@ -58,13 +57,9 @@ npx remotion studio --no-open
 ```
 
 This will start a long-running process and print the server URL for the preview.  
-If the server is already started, it will print the URL.
-If you use `--no-open`, open the exact printed URL in the in-app browser and verify that Studio loads. Once a composition exists, verify that its video preview loads. If you cannot open it there, run Studio without `--no-open`.
-You can visit a specific composition by navigating to `/[composition-id]`, for example `http://localhost:3000/MapAnimation`.
+If the server is already started, it will print the URL. If you use `--no-open`, open the exact printed URL in the in-app browser and verify that Studio loads. Once a composition exists, verify that its video preview loads. If you cannot open it there, run Studio without `--no-open`. You can visit a specific composition by navigating to `/[composition-id]`, for example `http://localhost:3000/MapAnimation`.
 
-:::note
-The Studio supports WebMCP tools.
-:::
+:::note The Studio supports WebMCP tools. :::
 
 ### If you do not have an in-app browser
 

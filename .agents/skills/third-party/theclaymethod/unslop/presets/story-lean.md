@@ -126,11 +126,11 @@ Not:
 
 ## Common Mistakes
 
-| Mistake | Fix |
-|---------|-----|
-| Starting with "Let me tell you a story" | Start with the story |
-| "And that's when I realized..." | Let the action show the realization |
-| Explaining what the story means | Trust the reader |
+| Mistake                                 | Fix                                                        |
+|-----------------------------------------|------------------------------------------------------------|
+| Starting with "Let me tell you a story" | Start with the story                                       |
+| "And that's when I realized..."         | Let the action show the realization                        |
+| Explaining what the story means         | Trust the reader                                           |
 | Generic details ("a team," "a project") | Specific details ("the API team," "the invoicing rewrite") |
-| Multiple stories stacked | One story, fully developed |
-| Ending with explicit lesson | End with the image or moment |
+| Multiple stories stacked                | One story, fully developed                                 |
+| Ending with explicit lesson             | End with the image or moment                               |

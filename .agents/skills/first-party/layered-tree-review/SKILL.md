@@ -2,22 +2,22 @@
 name: layered-tree-review
 description: Review and decide Android/Kotlin file, package, and module placement and naming. Use when creating or moving screens, ViewModels, repositories, data sources, DTOs, entities, models, mappers, reducers, transformers, validators, formatters, converters, adapters, extensions, layer-local constants, use cases, navigation, DI modules, or UI state, when deciding package ownership or naming, whether a domain package should exist, or when auditing a project tree. Structure and naming only; the data, domain and UI layer skills own behavior.
 metadata:
-   author: Mihai-Cristian Condrea
-   last-updated: '2026-11-22'
-   keywords:
-      - android
-      - feature organization
-      - file placement
-      - layered architecture
-      - module structure
-      - package organization
-      - project structure
-      - mapper naming
-      - reducer placement
-      - extensions
-      - validators
-      - layer constants
-      - code conventions
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-12-08'
+  keywords:
+  - android
+  - feature organization
+  - file placement
+  - layered architecture
+  - module structure
+  - package organization
+  - project structure
+  - mapper naming
+  - reducer placement
+  - extensions
+  - validators
+  - layer constants
+  - code conventions
 ---
 
 # Android Project Tree

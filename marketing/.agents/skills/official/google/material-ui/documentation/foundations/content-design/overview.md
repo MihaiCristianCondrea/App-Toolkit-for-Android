@@ -19,8 +19,8 @@ UX writing and information design make UIs easy to use
 
 ## Resources
 
-| Type | Resource |
-| --- | --- |
+| Type   | Resource                                     |
+|--------|----------------------------------------------|
 | Design | [AP Stylebook](https://www.apstylebook.com/) |
 
 ## What’s new

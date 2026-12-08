@@ -39,29 +39,29 @@ Configured context tags: None, Medium contrast, Default, High contrast, Static, 
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Badges | md.comp.badge | COMPONENT | 13 | For badges. |
+| Token set | Name          | Type      | Tokens | Description |
+|-----------|---------------|-----------|--------|-------------|
+| Badges    | md.comp.badge | COMPONENT | 13     | For badges. |
 
 #### Badges (md.comp.badge)
 
 For badges.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.badge.color | COLOR | Enabled / Container | `md.sys.color.error` |  |  |
-| md.comp.badge.shape | SHAPE | Enabled / Container | `md.sys.shape.corner.full` |  |  |
-| md.comp.badge.size | LENGTH | Enabled / Container | 6dp |  |  |
-| md.comp.badge.large.color | COLOR | Enabled / Container | `md.sys.color.error` |  |  |
-| md.comp.badge.large.shape | SHAPE | Enabled / Container | `md.sys.shape.corner.full` |  |  |
-| md.comp.badge.large.size | LENGTH | Enabled / Container | 16dp |  |  |
-| md.comp.badge.large.label-text.color | COLOR | Enabled / Label text | `md.sys.color.on-error` |  |  |
-| md.comp.badge.large.label-text.font | FONT_NAMES | Enabled / Label text | `md.sys.typescale.label-small.font` |  |  |
-| md.comp.badge.large.label-text.line-height | LINE_HEIGHT | Enabled / Label text | `md.sys.typescale.label-small.line-height` |  |  |
-| md.comp.badge.large.label-text.size | FONT_SIZE | Enabled / Label text | `md.sys.typescale.label-small.size` |  |  |
-| md.comp.badge.large.label-text.tracking | FONT_TRACKING | Enabled / Label text | `md.sys.typescale.label-small.tracking` |  |  |
-| md.comp.badge.large.label-text.weight | FONT_WEIGHT | Enabled / Label text | `md.sys.typescale.label-small.weight` |  |  |
-| md.comp.badge.large.label-text.type | TYPOGRAPHY | Enabled / Label text | font name: `md.comp.badge.large.label-text.font`, font weight: `md.comp.badge.large.label-text.weight`, font size: `md.comp.badge.large.label-text.size`, font tracking: `md.comp.badge.large.label-text.tracking`, line height: `md.comp.badge.large.label-text.line-height` |  |  |
+| Token                                      | Type          | Group                | Value                                                                                                                                                                                                                                                                         | Context values | Description |
+|--------------------------------------------|---------------|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------|-------------|
+| md.comp.badge.color                        | COLOR         | Enabled / Container  | `md.sys.color.error`                                                                                                                                                                                                                                                          |                |             |
+| md.comp.badge.shape                        | SHAPE         | Enabled / Container  | `md.sys.shape.corner.full`                                                                                                                                                                                                                                                    |                |             |
+| md.comp.badge.size                         | LENGTH        | Enabled / Container  | 6dp                                                                                                                                                                                                                                                                           |                |             |
+| md.comp.badge.large.color                  | COLOR         | Enabled / Container  | `md.sys.color.error`                                                                                                                                                                                                                                                          |                |             |
+| md.comp.badge.large.shape                  | SHAPE         | Enabled / Container  | `md.sys.shape.corner.full`                                                                                                                                                                                                                                                    |                |             |
+| md.comp.badge.large.size                   | LENGTH        | Enabled / Container  | 16dp                                                                                                                                                                                                                                                                          |                |             |
+| md.comp.badge.large.label-text.color       | COLOR         | Enabled / Label text | `md.sys.color.on-error`                                                                                                                                                                                                                                                       |                |             |
+| md.comp.badge.large.label-text.font        | FONT_NAMES    | Enabled / Label text | `md.sys.typescale.label-small.font`                                                                                                                                                                                                                                           |                |             |
+| md.comp.badge.large.label-text.line-height | LINE_HEIGHT   | Enabled / Label text | `md.sys.typescale.label-small.line-height`                                                                                                                                                                                                                                    |                |             |
+| md.comp.badge.large.label-text.size        | FONT_SIZE     | Enabled / Label text | `md.sys.typescale.label-small.size`                                                                                                                                                                                                                                           |                |             |
+| md.comp.badge.large.label-text.tracking    | FONT_TRACKING | Enabled / Label text | `md.sys.typescale.label-small.tracking`                                                                                                                                                                                                                                       |                |             |
+| md.comp.badge.large.label-text.weight      | FONT_WEIGHT   | Enabled / Label text | `md.sys.typescale.label-small.weight`                                                                                                                                                                                                                                         |                |             |
+| md.comp.badge.large.label-text.type        | TYPOGRAPHY    | Enabled / Label text | font name: `md.comp.badge.large.label-text.font`, font weight: `md.comp.badge.large.label-text.weight`, font size: `md.comp.badge.large.label-text.size`, font tracking: `md.comp.badge.large.label-text.tracking`, line height: `md.comp.badge.large.label-text.line-height` |                |             |
 
 ## Color
 
@@ -81,16 +81,16 @@ _Badge color roles used for light and dark schemes in navigation rail: Error; On
 
 _Badge padding and size measurements_
 
-| Attribute | Value |
-| --- | --- |
-| Small badge shape | 3dp corner radius |
-| Small badge size (HxW) | 6dp |
-| Large badge shape | 8dp corner radius |
-| Large badge one digit size (HxW) | 16dp |
-| Large badge max character count size (HxW) | 16x34dp |
-| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp |
-| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp |
-| Large badge padding between badge and text container | 4dp |
+| Attribute                                                                                | Value             |
+|------------------------------------------------------------------------------------------|-------------------|
+| Small badge shape                                                                        | 3dp corner radius |
+| Small badge size (HxW)                                                                   | 6dp               |
+| Large badge shape                                                                        | 8dp corner radius |
+| Large badge one digit size (HxW)                                                         | 16dp              |
+| Large badge max character count size (HxW)                                               | 16x34dp           |
+| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp             |
+| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp           |
+| Large badge padding between badge and text container                                     | 4dp               |
 
 ## Configuration
 

@@ -3,7 +3,17 @@ name: play-store-changelog
 description: Convert raw Android changelogs, Git commits, PR summaries, and release notes into concise, accurate, user-friendly Google Play Store What's new text. Use when asked to write, shorten, format, translate, or validate Play Console release notes, including multi-language locale blocks, 500-character limits, and Fastlane metadata changelogs.
 compatibility: Python 3.9+ is optional for the bundled validator; writing instructions work without Python.
 metadata:
-  version: "1.0.0"
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-25'
+  keywords:
+  - google play
+  - release notes
+  - what's new
+  - play console
+  - localization
+  - fastlane
+  - android-publishing
+  version: 1.0.0
   category: android-publishing
 ---
 

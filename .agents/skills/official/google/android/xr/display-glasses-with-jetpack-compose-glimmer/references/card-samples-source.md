@@ -1,5 +1,4 @@
-When creating a Glimmer Card component, refer to the following implementation
-samples in `CardSamples.kt`:
+When creating a Glimmer Card component, refer to the following implementation samples in `CardSamples.kt`:
 
 
 ```kotlin

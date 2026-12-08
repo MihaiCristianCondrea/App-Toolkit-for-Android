@@ -37,16 +37,11 @@ _Colors are static in the baseline color scheme_
 
 **What you get:**
 
-✓ Accessible colors
-✓ Pre-made baseline color scheme
-✓ Colors that won't break an M2 app
-✓ Ability to easily update to dynamic color in the future
+✓ Accessible colors ✓ Pre-made baseline color scheme ✓ Colors that won't break an M2 app ✓ Ability to easily update to dynamic color in the future
 
 **What you _don't_ get:**
 
-✗ Personalized colors
-✗ Colors that change based on user's wallpaper or in-app content
-✗ User-controlled contrast settings
+✗ Personalized colors ✗ Colors that change based on user's wallpaper or in-app content ✗ User-controlled contrast settings
 
 ### **Use static (baseline) color if**
 
@@ -70,10 +65,7 @@ _While the actual colors may change, the color role mappings remain the same acr
 
 **What you get:**
 
-✓ Accessible colors
-✓ Personalized colors that change based on a user's wallpaper or in-app content
-✓ Ability to use advanced customizations like chroma fidelity to alter the dynamic color output
-✓ User-controlled contrast settings
+✓ Accessible colors ✓ Personalized colors that change based on a user's wallpaper or in-app content ✓ Ability to use advanced customizations like chroma fidelity to alter the dynamic color output ✓ User-controlled contrast settings
 
 **What you _don't_ get:**
 

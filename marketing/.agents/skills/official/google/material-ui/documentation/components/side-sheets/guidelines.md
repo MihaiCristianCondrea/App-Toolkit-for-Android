@@ -84,9 +84,7 @@ _Back icon button (optional); Headline; Container; Close icon button; Divider (o
 
 ### Container
 
-Side sheet containers hold all side sheet elements. Their size is determined by the space those elements occupy.
- 
-The container is the only required element of a side sheet.
+Side sheet containers hold all side sheet elements. Their size is determined by the space those elements occupy.   The container is the only required element of a side sheet.
 
 ![A modal side sheet’s container.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmeqsampe-08.png?alt=media&token=6de272f2-1434-4002-8037-f40e904d54b8>)
 

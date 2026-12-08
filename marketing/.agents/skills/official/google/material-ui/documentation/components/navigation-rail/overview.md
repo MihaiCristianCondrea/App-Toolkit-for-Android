@@ -29,16 +29,16 @@ Navigation rails let people switch between UI views on mid-sized devices
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/navigation-rail |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| LIT_IMPLEMENTATION | Web: Expressive | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#NavigationRail(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,androidx.compose.foundation.layout.WindowInsets,kotlin.Function1) |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/NavigationRail-class.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                                | Status      | URL                                                                                                                                                                                                                                                                                            |
+|------------------------|-----------------------------------------|-------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md                                                                                                                                                                               |
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android)             | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationRail.md                                                                                                                                                                               |
+| JETPACK_IMPLEMENTATION | Jetpack Compose                         | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/navigation-rail                                                                                                                                                                                                                    |
+| LIT_IMPLEMENTATION     | Web                                     | UNAVAILABLE |                                                                                                                                                                                                                                                                                                |
+| LIT_IMPLEMENTATION     | Web: Expressive                         | UNAVAILABLE |                                                                                                                                                                                                                                                                                                |
+| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive             | AVAILABLE   | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#NavigationRail(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,androidx.compose.ui.graphics.Color,kotlin.Function1,androidx.compose.foundation.layout.WindowInsets,kotlin.Function1) |
+| FLUTTER_IMPLEMENTATION | Flutter                                 | AVAILABLE   | https://api.flutter.dev/flutter/material/NavigationRail-class.html                                                                                                                                                                                                                             |
+| FIGMA                  | Design Kit (Figma)                      | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                                                                                                                                                                                                       |
 
 ## M3 Expressive update
 

@@ -1,13 +1,17 @@
 ---
 name: android-build-validation
 description: >
-   Use when validating Android project changes, running Gradle tests, working in Linux or CI-style environments, fixing a missing Android SDK, preparing Android build tooling, checking repository verification tasks, separating regressions from existing failures, or deciding when a device or emulator is required. Inspect the repository first, prepare the environment when needed, run targeted tests while iterating, then run the broadest applicable repository validation before reporting the result. metadata: author: Mihai-Cristian Condrea last-updated: '2026-08-13' keywords:
-    - build validation
-    - gradle
-    - testing
-    - android sdk
-    - ci
-    - verification
+  Use when validating Android project changes, running Gradle tests, working in Linux or CI-style environments, fixing a missing Android SDK, preparing Android build tooling, checking repository verification tasks, separating regressions from existing failures, or deciding when a device or emulator is required. Inspect the repository first, prepare the environment when needed, run targeted tests while iterating, then run the broadest applicable repository validation before reporting the result.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-08-13'
+  keywords:
+  - build validation
+  - gradle
+  - testing
+  - android sdk
+  - ci
+  - verification
 ---
 
 # Android Build Validation

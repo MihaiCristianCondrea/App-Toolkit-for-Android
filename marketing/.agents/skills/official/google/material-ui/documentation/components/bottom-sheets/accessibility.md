@@ -58,9 +58,9 @@ _A bottom sheet can automatically resize to another height after interacting wit
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Focus lands on drag handle |
+| Keys          | Actions                           |
+|---------------|-----------------------------------|
+| Tab           | Focus lands on drag handle        |
 | Space / Enter | Toggles between available heights |
 
 ## Labeling

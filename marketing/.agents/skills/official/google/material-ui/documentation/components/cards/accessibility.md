@@ -103,10 +103,10 @@ _Card layouts can change on different devices_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Move to the next actionable element **Directly actionable cards:** Move to next card container **Non-actionable cards with actionable elements:** Move to next actionable element |
-| **Space** or **Enter** | Confirm action |
+| Keys                   | Actions                                                                                                                                                                           |
+|------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Tab**                | Move to the next actionable element **Directly actionable cards:** Move to next card container **Non-actionable cards with actionable elements:** Move to next actionable element |
+| **Space** or **Enter** | Confirm action                                                                                                                                                                    |
 
 ## Labeling elements
 

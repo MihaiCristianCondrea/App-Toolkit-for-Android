@@ -65,8 +65,7 @@ To complete this step, you **MUST** ensure the following:
 > [!WARNING]
 > **Warning:** Compose APIs perform teardown automatically. When using Compose APIs such as `NavigationBackHandler` and `rememberNavigationEventDispatcherOwner()`, handler removal and dispatcher disposal occur automatically when the composable leaves the composition.
 
-You **MUST** perform explicit manual cleanup only when managing custom
-dispatchers or non-Compose handlers:
+You **MUST** perform explicit manual cleanup only when managing custom dispatchers or non-Compose handlers:
 
 - Call `remove()` on active handlers during teardown.
 - Call `isEnabled = false` to temporarily disable navigation subtrees.
@@ -76,15 +75,11 @@ dispatchers or non-Compose handlers:
 
 ### 1. Activity dispatcher setup (StackOverflowError recursion)
 
-`ComponentActivity` implements `NavigationEventDispatcherOwner` automatically
-out-of-the-box. Don't override `navigationEventDispatcher` or wrap it in an
-anonymous delegate owner.
+`ComponentActivity` implements `NavigationEventDispatcherOwner` automatically out-of-the-box. Don't override `navigationEventDispatcher` or wrap it in an anonymous delegate owner.
 
 #### RIGHT
 
-**Why this is RIGHT** : Compose apps use `ComponentActivity` as the host.
-`LocalNavigationEventDispatcherOwner.current` automatically resolves the
-Activity's built-in dispatcher.
+**Why this is RIGHT** : Compose apps use `ComponentActivity` as the host. `LocalNavigationEventDispatcherOwner.current` automatically resolves the Activity's built-in dispatcher.
 
 
 ```kotlin
@@ -103,11 +98,7 @@ class MainActivity : ComponentActivity() {
 
 #### WRONG
 
-**Why this is WRONG** : Implementing `NavigationEventDispatcherOwner` directly on
-`MainActivity` and overriding `navigationEventDispatcher` with a new instance
-shadows the library's extension property, causing a recursive infinite loop
-crash on launch (`StackOverflowError`). Creating redundant anonymous delegate
-owners (`object : NavigationEventDispatcherOwner`) is unnecessary.
+**Why this is WRONG** : Implementing `NavigationEventDispatcherOwner` directly on `MainActivity` and overriding `navigationEventDispatcher` with a new instance shadows the library's extension property, causing a recursive infinite loop crash on launch (`StackOverflowError`). Creating redundant anonymous delegate owners (`object : NavigationEventDispatcherOwner`) is unnecessary.
 
 
 ```kotlin
@@ -127,16 +118,11 @@ class MainActivity : ComponentActivity(), NavigationEventDispatcherOwner {
 
 ### 2. Floating window and dialog scoping (automatic ComponentDialog owner)
 
-Floating windows (Compose `Dialog`, `ModalBottomSheet`, and any window backed by
-`ComponentDialog`) automatically provide a `NavigationEventDispatcherOwner`.
-Don't manually re-provide `LocalNavigationEventDispatcherOwner` using
-`CompositionLocalProvider` inside dialogs.
+Floating windows (Compose `Dialog`, `ModalBottomSheet`, and any window backed by `ComponentDialog`) automatically provide a `NavigationEventDispatcherOwner`. Don't manually re-provide `LocalNavigationEventDispatcherOwner` using `CompositionLocalProvider` inside dialogs.
 
 #### RIGHT
 
-**Why this is RIGHT** : `ComponentDialog` handles navigation dispatchers
-automatically. Compose `Dialog` components resolve their dispatcher owner
-out-of-the-box without manual propagation.
+**Why this is RIGHT** : `ComponentDialog` handles navigation dispatchers automatically. Compose `Dialog` components resolve their dispatcher owner out-of-the-box without manual propagation.
 
 
 ```kotlin
@@ -157,9 +143,7 @@ fun MyDialog(onDismiss: () -> Unit) {
 
 #### WRONG
 
-**Why this is WRONG** : Wrapping dialog content in a manual
-`CompositionLocalProvider` creates redundant boilerplate and obscures the
-automatic dispatcher resolution provided by `ComponentDialog`.
+**Why this is WRONG** : Wrapping dialog content in a manual `CompositionLocalProvider` creates redundant boilerplate and obscures the automatic dispatcher resolution provided by `ComponentDialog`.
 
 
 ```kotlin
@@ -184,19 +168,11 @@ fun MyDialog(onDismiss: () -> Unit) {
 
 ### 3. Parent-child dispatcher hierarchy (`ViewPagers` and nested navigation)
 
-When managing nested UI hierarchies such as `ViewPagers`, tabbed
-interfaces, or custom navigation containers in Compose, use
-`rememberNavigationEventDispatcherOwner()` to create a child owner linked to the
-composition hierarchy. Setting `enabled = false` on the child owner
-automatically disables its dispatcher and all registered child handlers.
+When managing nested UI hierarchies such as `ViewPagers`, tabbed interfaces, or custom navigation containers in Compose, use `rememberNavigationEventDispatcherOwner()` to create a child owner linked to the composition hierarchy. Setting `enabled = false` on the child owner automatically disables its dispatcher and all registered child handlers.
 
 #### RIGHT
 
-**Why this is RIGHT** : Using `rememberNavigationEventDispatcherOwner(enabled =
-isSelected)` creates a scoped child dispatcher linked to the parent from
-`LocalNavigationEventDispatcherOwner.current`. Providing it using
-`CompositionLocalProvider` ensures non-visible tabs or pages automatically stop
-intercepting back gestures without leaking handlers.
+**Why this is RIGHT** : Using `rememberNavigationEventDispatcherOwner(enabled = isSelected)` creates a scoped child dispatcher linked to the parent from `LocalNavigationEventDispatcherOwner.current`. Providing it using `CompositionLocalProvider` ensures non-visible tabs or pages automatically stop intercepting back gestures without leaking handlers.
 
 
 ```kotlin
@@ -219,10 +195,7 @@ fun TabPage(isSelected: Boolean) {
 
 #### WRONG
 
-**Why this is WRONG** : Creating unlinked standalone dispatchers, instantiating
-raw dispatchers without remembering them across recompositions, or attempting to
-use non-existent methods like `.addChild()` breaks hierarchy routing and leaves
-child handlers active even when the page is inactive.
+**Why this is WRONG** : Creating unlinked standalone dispatchers, instantiating raw dispatchers without remembering them across recompositions, or attempting to use non-existent methods like `.addChild()` breaks hierarchy routing and leaves child handlers active even when the page is inactive.
 
 
 ```kotlin
@@ -240,17 +213,11 @@ fun TabPage(isSelected: Boolean) {
 
 ### 4. Compose multi-handler registration (IllegalArgumentException)
 
-You must not bind the same `NavigationEventState` to multiple active
-`NavigationBackHandler` instances, as this throws an `IllegalArgumentException`
-at runtime. To handle conditional workflows (such as checking for unsaved
-changes versus navigating back immediately), you must register a single unified
-handler and branch logic inside `onBackCompleted`.
+You must not bind the same `NavigationEventState` to multiple active `NavigationBackHandler` instances, as this throws an `IllegalArgumentException` at runtime. To handle conditional workflows (such as checking for unsaved changes versus navigating back immediately), you must register a single unified handler and branch logic inside `onBackCompleted`.
 
 #### RIGHT
 
-**Why this is RIGHT** : Using a single `NavigationBackHandler` with internal
-branching logic inside `onBackCompleted` maintains a strict 1:1 mapping between
-`NavigationEventState` and the handler, preventing state collisions.
+**Why this is RIGHT** : Using a single `NavigationBackHandler` with internal branching logic inside `onBackCompleted` maintains a strict 1:1 mapping between `NavigationEventState` and the handler, preventing state collisions.
 
 
 ```kotlin
@@ -273,9 +240,7 @@ NavigationBackHandler(
 
 #### WRONG
 
-**Why this is WRONG** : Attaching multiple `NavigationBackHandler` composables to
-the same `navigationState` instance attempts to bind duplicate handlers to a
-single state object, which throws an `IllegalArgumentException` at runtime.
+**Why this is WRONG** : Attaching multiple `NavigationBackHandler` composables to the same `navigationState` instance attempts to bind duplicate handlers to a single state object, which throws an `IllegalArgumentException` at runtime.
 
 
 ```kotlin

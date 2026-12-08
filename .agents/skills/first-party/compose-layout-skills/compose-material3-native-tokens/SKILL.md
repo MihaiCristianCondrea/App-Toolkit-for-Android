@@ -1,6 +1,17 @@
 ---
 name: compose-material3-native-tokens
 description: Review and implement Jetpack Compose Material 3 styling with public AndroidX component defaults and semantic theme roles. Use when choosing or auditing colors, shapes, typography, motion, spacing, dimensions, borders, elevation, or insets, especially when replacing redundant hardcoded values, defaults, or token wrappers.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-30'
+  keywords:
+  - jetpack compose
+  - material 3
+  - component defaults
+  - color roles
+  - shapes
+  - typography
+  - design tokens
 ---
 
 # Native Material 3 tokens

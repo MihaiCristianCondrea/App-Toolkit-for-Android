@@ -24,30 +24,19 @@ metadata:
   - MCP
 ---
 
-Analyzes Android apps to identify key user workflows to expose as AppFunctions,
-such as creating a note, playing media, or sending a message, for AI agents,
-voice commands, and system shortcuts to run without opening the app UI.
+Analyzes Android apps to identify key user workflows to expose as AppFunctions, such as creating a note, playing media, or sending a message, for AI agents, voice commands, and system shortcuts to run without opening the app UI.
 
-Generates Kotlin code to expose these workflows to the Android system,
-allowing agents to discover and execute them on-device.
+Generates Kotlin code to expose these workflows to the Android system, allowing agents to discover and execute them on-device.
 
-Also refines KDoc documentation and the app description so AI agents correctly
-understand and use the provided functionality.
+Also refines KDoc documentation and the app description so AI agents correctly understand and use the provided functionality.
 
 ## Prerequisites
 
-The app must **`targetSdk 36`** or newer and use **`compileSdk 37`** or newer as
-AppFunctions, part of the Android platform API, are available from Android 16
-onwards.
-Always use the Jetpack library because it handles backward compatibility.
-Use `androidx.appfunctions:appfunctions` and the KSP compiler
-`androidx.appfunctions:appfunctions-compiler`, version 1.0.0-beta01 or later.
+The app must **`targetSdk 36`** or newer and use **`compileSdk 37`** or newer as AppFunctions, part of the Android platform API, are available from Android 16 onwards. Always use the Jetpack library because it handles backward compatibility. Use `androidx.appfunctions:appfunctions` and the KSP compiler `androidx.appfunctions:appfunctions-compiler`, version 1.0.0-beta01 or later.
 
 ## Workflows
 
-This skill enables the caller to discover features that will be provided to
-system agents, implement these with AppFunctions, improve function description
-for agents, and use ADB commands for local evaluation and testing.
+This skill enables the caller to discover features that will be provided to system agents, implement these with AppFunctions, improve function description for agents, and use ADB commands for local evaluation and testing.
 
 The full AppFunction development flow consists of these four steps:
 
@@ -56,9 +45,7 @@ The full AppFunction development flow consists of these four steps:
 - *[Step 3: KDoc refinement](references/kdoc-refinement-optimization.md)*: Optimize AppFunction KDoc and the app description for AI agents and Model Context Protocol. If a user asks to "write KDoc", "optimize for MCP", or "refactor tool descriptions for LLMs", use this step.
 - *[Step 4: Testing and debugging](references/adb-interaction-testing.md)*: Provide commands to interact with AppFunctions using ADB for testing and debugging. If a user wants to "list app functions", "invoke an app function", or "verify app function registration" on a device, use this step.
 
-When the user asks for a subset of the steps, run those steps and any step
-that the critical constraints require. Then list the skipped steps and ask
-whether to run them.
+When the user asks for a subset of the steps, run those steps and any step that the critical constraints require. Then list the skipped steps and ask whether to run them.
 
 If they apply, you must load the following references:
 

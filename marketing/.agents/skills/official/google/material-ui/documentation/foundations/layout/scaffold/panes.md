@@ -50,13 +50,13 @@ _Layouts often include multiple panes that work together_
 
 All layouts are made up of 1–3 visible panes. The type of layout and amount of panes you choose should depend on the breakpoint and the type of product you're building.
 
-| Breakpoint | Recommended pane total | Other pane totals |
-| --- | --- | --- |
-| Compact | 1 | \-- |
-| Medium | 1 | 2 |
-| Expanded | 2 | 1 |
-| Large | 2 | 1 |
-| Extra-large | 2 | 1, 3 |
+| Breakpoint  | Recommended pane total | Other pane totals |
+|-------------|------------------------|-------------------|
+| Compact     | 1                      | \--               |
+| Medium      | 1                      | 2                 |
+| Expanded    | 2                      | 1                 |
+| Large       | 2                      | 1                 |
+| Extra-large | 2                      | 1, 3              |
 
 Panes can be:
 

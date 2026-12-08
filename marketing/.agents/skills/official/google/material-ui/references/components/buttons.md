@@ -12,18 +12,18 @@ There are **10 types of buttons in Material 3**: Button, Toggle button, Icon but
 
 Discriminating rule = **level of emphasis**.
 
-| Emphasis | Component | Discriminating rationale | Example actions |
-|---|---|---|---|
-| **High** — primary, most important, or most common action on a screen | Extended FAB, FAB, FAB menu | Largest and most visually prominent buttons; designed for a page's primary action. Extended FAB is best on large screens. FAB menu provides multiple options. | Create, Compose, New thread, New file |
-| High | Button (filled) | Primary color palette makes it the most prominent button **after the FAB**. Used for final or unblocking actions in a flow. | Save, Confirm, Done |
-| High | Split button | Primary color palette + menu icon; best for key actions **with multiple options**. | Send, Add, Create |
-| High | Button group (standard) | Uses color, motion, and shape to capture attention. Use to show **multiple key actions**. | Back, Pause, Next |
-| **Medium** — important actions that don't distract from the main task | Button (tonal) | Secondary color palette; less prominent than filled. For final/unblocking actions, or supporting actions. | Save, Confirm, Done |
-| Medium | Button (elevated) | Secondary color palette **plus a shadow**. Only use when a button requires visual separation from a **patterned background**. | Reply, View all, Add to cart, Take out of trash |
-| Medium | Button (outlined) | For actions that need attention but aren't primary ("See all", "Add to cart"); also the button for **giving someone the opportunity to change their mind or escape a flow**. | Reply, View all, Add to cart, Take out of trash |
-| **Low** — optional/supplementary, least prominence | Connected button group | Shows multiple related options. Use for **changing the content visible on a page**. | Walk, Bike, Drive |
-| Low | Button (text) | No outline or fill. For actions **not essential to the user journey**. | Learn more, View all, Change account, Turn on |
-| Low | Icon button | **Most compact and subtle** type of button; optional supplementary actions such as "Bookmark" or "Star." | Add to Favorites, Print |
+| Emphasis                                                              | Component                   | Discriminating rationale                                                                                                                                                     | Example actions                                 |
+|-----------------------------------------------------------------------|-----------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------|
+| **High** — primary, most important, or most common action on a screen | Extended FAB, FAB, FAB menu | Largest and most visually prominent buttons; designed for a page's primary action. Extended FAB is best on large screens. FAB menu provides multiple options.                | Create, Compose, New thread, New file           |
+| High                                                                  | Button (filled)             | Primary color palette makes it the most prominent button **after the FAB**. Used for final or unblocking actions in a flow.                                                  | Save, Confirm, Done                             |
+| High                                                                  | Split button                | Primary color palette + menu icon; best for key actions **with multiple options**.                                                                                           | Send, Add, Create                               |
+| High                                                                  | Button group (standard)     | Uses color, motion, and shape to capture attention. Use to show **multiple key actions**.                                                                                    | Back, Pause, Next                               |
+| **Medium** — important actions that don't distract from the main task | Button (tonal)              | Secondary color palette; less prominent than filled. For final/unblocking actions, or supporting actions.                                                                    | Save, Confirm, Done                             |
+| Medium                                                                | Button (elevated)           | Secondary color palette **plus a shadow**. Only use when a button requires visual separation from a **patterned background**.                                                | Reply, View all, Add to cart, Take out of trash |
+| Medium                                                                | Button (outlined)           | For actions that need attention but aren't primary ("See all", "Add to cart"); also the button for **giving someone the opportunity to change their mind or escape a flow**. | Reply, View all, Add to cart, Take out of trash |
+| **Low** — optional/supplementary, least prominence                    | Connected button group      | Shows multiple related options. Use for **changing the content visible on a page**.                                                                                          | Walk, Bike, Drive                               |
+| Low                                                                   | Button (text)               | No outline or fill. For actions **not essential to the user journey**.                                                                                                       | Learn more, View all, Change account, Turn on   |
+| Low                                                                   | Icon button                 | **Most compact and subtle** type of button; optional supplementary actions such as "Bookmark" or "Star."                                                                     | Add to Favorites, Print                         |
 
 ### 4. Placement (hierarchy)
 
@@ -74,30 +74,30 @@ Three parts: **Container**, **Label text**, **Icon (optional)**.
 
 Variants:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Default | Available | Available |
-| Toggle (selection) | -- | Available |
+| Variant            | M3        | M3 Expressive |
+|--------------------|-----------|---------------|
+| Default            | Available | Available     |
+| Toggle (selection) | --        | Available     |
 
 Configurations:
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Size | Small (default) | Available | Available |
-| Size | XS, M, L, XL | -- | Available |
-| Shape | Round (default) | Available | Available |
-| Shape | Square | -- | Available |
-| Color | Elevated, filled (default), tonal, outlined, text | Available | Available |
-| Small button padding | 24dp | Available | **Not recommended. Use 16dp** |
-| Small button padding | 16dp | -- | Available |
+| Category             | Configuration                                     | M3        | M3 Expressive                 |
+|----------------------|---------------------------------------------------|-----------|-------------------------------|
+| Size                 | Small (default)                                   | Available | Available                     |
+| Size                 | XS, M, L, XL                                      | --        | Available                     |
+| Shape                | Round (default)                                   | Available | Available                     |
+| Shape                | Square                                            | --        | Available                     |
+| Color                | Elevated, filled (default), tonal, outlined, text | Available | Available                     |
+| Small button padding | 24dp                                              | Available | **Not recommended. Use 16dp** |
+| Small button padding | 16dp                                              | --        | Available                     |
 
 Corner sizes (radius) by size:
 
-| | XS | S | M | L | XL |
-|---|---|---|---|---|---|
-| A. Round button | Full | Full | Full | Full | Full |
+|                  | XS   | S    | M    | L    | XL   |
+|------------------|------|------|------|------|------|
+| A. Round button  | Full | Full | Full | Full | Full |
 | B. Square button | 12dp | 12dp | 16dp | 28dp | 28dp |
-| C. Pressed state | 8dp | 8dp | 12dp | 16dp | 16dp |
+| C. Pressed state | 8dp  | 8dp  | 12dp | 16dp | 16dp |
 
 Height: M3 default buttons are **40dp** tall with fully rounded corners (M2 was 36dp with slightly rounded corner radius).
 
@@ -135,13 +135,13 @@ States documented for every color style (default and toggle): **Enabled, Disable
 
 Five built-in color styles: elevated, filled, tonal, outlined, text. Default and toggle buttons use different colors. **Toggle buttons don't use the text style.** Icons and labels now share the same color (change from M2). Neutral text button is no longer recommended.
 
-| Part | 1. Default | 2. Toggle unselected | 3. Toggle selected |
-|---|---|---|---|
-| Elevated container / Elevated icon & label | Surface container low / Primary | Surface container low / Primary | Primary / On primary |
-| Filled container / Filled icon & label | Primary / On primary | Surface container / On surface variant | Primary / On primary |
-| Tonal container / Tonal icon & label | Secondary container / On secondary container | Secondary container / On secondary container | Secondary / On secondary |
+| Part                                       | 1. Default                                     | 2. Toggle unselected                           | 3. Toggle selected                   |
+|--------------------------------------------|------------------------------------------------|------------------------------------------------|--------------------------------------|
+| Elevated container / Elevated icon & label | Surface container low / Primary                | Surface container low / Primary                | Primary / On primary                 |
+| Filled container / Filled icon & label     | Primary / On primary                           | Surface container / On surface variant         | Primary / On primary                 |
+| Tonal container / Tonal icon & label       | Secondary container / On secondary container   | Secondary container / On secondary container   | Secondary / On secondary             |
 | Outlined container / Outlined icon & label | Outline variant (outline) / On surface variant | Outline variant (outline) / On surface variant | Inverse surface / Inverse on surface |
-| Text icon & label | Primary | -- | -- |
+| Text icon & label                          | Primary                                        | --                                             | --                                   |
 
 Note: these color roles were chosen for design coherence and familiarity. **Other color roles can be used as long as the container and text have a 3:1 contrast ratio** (e.g. tertiary and on tertiary). Color values are implemented through design tokens.
 
@@ -223,22 +223,22 @@ Two parts: **Icon**, **Container**.
 
 Variants:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Default | Available | Available |
-| Toggle (selection) | Available | Available |
+| Variant            | M3        | M3 Expressive |
+|--------------------|-----------|---------------|
+| Default            | Available | Available     |
+| Toggle (selection) | Available | Available     |
 
 Configurations:
 
-| Category | Options | M3 | M3 Expressive |
-|---|---|---|---|
-| Size | Small (default) | Available | Available |
-| Size | XS, M, L, XL | -- | Available |
-| Shape | Round (default) | Available | Available |
-| Shape | Square | -- | Available |
-| Color | Filled (default), tonal, outlined, standard | Available | Available |
-| Width | Default | Available | Available |
-| Width | Narrow, wide | -- | Available |
+| Category | Options                                     | M3        | M3 Expressive |
+|----------|---------------------------------------------|-----------|---------------|
+| Size     | Small (default)                             | Available | Available     |
+| Size     | XS, M, L, XL                                | --        | Available     |
+| Shape    | Round (default)                             | Available | Available     |
+| Shape    | Square                                      | --        | Available     |
+| Color    | Filled (default), tonal, outlined, standard | Available | Available     |
+| Width    | Default                                     | Available | Available     |
+| Width    | Narrow, wide                                | --        | Available     |
 
 **Five sizes with heights:**
 - Extra small — **32dp**
@@ -251,11 +251,11 @@ Configurations:
 
 Corner radius:
 
-| | XS | S | M | L | XL |
-|---|---|---|---|---|---|
-| A. Round button | Full | Full | Full | Full | Full |
+|                  | XS   | S    | M    | L    | XL   |
+|------------------|------|------|------|------|------|
+| A. Round button  | Full | Full | Full | Full | Full |
 | B. Square button | 12dp | 12dp | 16dp | 28dp | 28dp |
-| C. Pressed state | 8dp | 8dp | 12dp | 16dp | 16dp |
+| C. Pressed state | 8dp  | 8dp  | 12dp | 16dp | 16dp |
 
 Token sets organized by **common tokens, color, and size**. Filled, tonal, and outlined icon button tokens are **deprecated** in favor of the new token sets; all other tokens remain available.
 
@@ -282,12 +282,12 @@ States per color style (default and toggle): **Enabled; Disabled (10% state laye
 
 Four built-in color styles: filled, tonal, outlined, standard. Default and toggle buttons use different color roles per style.
 
-| Part | 1. Default | 2. Toggle, unselected | 3. Toggle, selected |
-|---|---|---|---|
-| Filled container / Filled icon | Primary / On primary | Surface container / On surface variant | Primary / On primary |
-| Tonal container / Tonal icon | Secondary container / On secondary container | Secondary container / On secondary container | Secondary / On secondary |
+| Part                               | 1. Default                                     | 2. Toggle, unselected                          | 3. Toggle, selected                  |
+|------------------------------------|------------------------------------------------|------------------------------------------------|--------------------------------------|
+| Filled container / Filled icon     | Primary / On primary                           | Surface container / On surface variant         | Primary / On primary                 |
+| Tonal container / Tonal icon       | Secondary container / On secondary container   | Secondary container / On secondary container   | Secondary / On secondary             |
 | Outlined container / Outlined icon | Outline variant (outline) / On surface variant | Outline variant (outline) / On surface variant | Inverse surface / Inverse on surface |
-| Standard icon | On surface variant | On surface variant | Primary |
+| Standard icon                      | On surface variant                             | On surface variant                             | Primary                              |
 
 Note: other color roles can be used as long as the container and text have a **3:1 contrast ratio** (e.g. tertiary and on tertiary).
 
@@ -350,28 +350,28 @@ One part: **Container**. Button groups are **invisible containers** that add pad
 
 Variants:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Standard button group | -- | Available |
-| Connected button group | Available as segmented button | Available |
+| Variant                | M3                            | M3 Expressive |
+|------------------------|-------------------------------|---------------|
+| Standard button group  | --                            | Available     |
+| Connected button group | Available as segmented button | Available     |
 
 Configurations:
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Size | XS, S, M, L, XL | -- | Available |
-| Default shape | Round, square | -- | Available |
-| Selection | Single-select, multi-select, selection-required | Available as segmented button | Available |
+| Category      | Configuration                                   | M3                            | M3 Expressive |
+|---------------|-------------------------------------------------|-------------------------------|---------------|
+| Size          | XS, S, M, L, XL                                 | --                            | Available     |
+| Default shape | Round, square                                   | --                            | Available     |
+| Selection     | Single-select, multi-select, selection-required | Available as segmented button | Available     |
 
 **Standard button group inner padding** (changes by button size to ensure a minimum accessible target of 48dp):
 
 | Size | Inner padding |
-|---|---|
-| XS | 18dp |
-| S | 12dp |
-| M | 8dp |
-| L | 8dp |
-| XL | 8dp |
+|------|---------------|
+| XS   | 18dp          |
+| S    | 12dp          |
+| M    | 8dp           |
+| L    | 8dp           |
+| XL   | 8dp           |
 
 **Connected button group**: use **2dp** padding for all connected button groups at every size — this provides visual consistency at scale.
 - **Round** connected group: outer shape is **fully round**; inner shape remains square with corner sizes XS **4dp**, S **8dp**, M **8dp**, L **16dp**, XL **20dp**.
@@ -456,16 +456,16 @@ Four elements: **Leading button**, **Icon**, **Label text**, **Trailing button**
 
 Variants:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Split button | -- | Available |
+| Variant      | M3 | M3 Expressive |
+|--------------|----|---------------|
+| Split button | -- | Available     |
 
 Configurations:
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Size | XS, S, M, L, XL | -- | Available |
-| Color | Elevated, filled, tonal, outlined | -- | Available |
+| Category | Configuration                     | M3 | M3 Expressive |
+|----------|-----------------------------------|----|---------------|
+| Size     | XS, S, M, L, XL                   | -- | Available     |
+| Color    | Elevated, filled, tonal, outlined | -- | Available     |
 
 Five recommended sizes matching buttons and icon buttons: **Extra small; Small (default); Medium; Large; Extra large.**
 
@@ -474,22 +474,22 @@ Five recommended sizes matching buttons and icon buttons: **Extra small; Small (
 Menu icon offset when unselected:
 
 | Size | Offset from center |
-|---|---|
-| XS | -1dp |
-| S | -1dp |
-| M | -2dp |
-| L | -3dp |
-| XL | -6dp |
+|------|--------------------|
+| XS   | -1dp               |
+| S    | -1dp               |
+| M    | -2dp               |
+| L    | -3dp               |
+| XL   | -6dp               |
 
 Inner corner radius (changes depending on button sizing; **the space should always be 2dp**):
 
-| Size | Inner corner radius |
-|---|---|
-| Extra small | 4dp |
-| Small | 4dp |
-| Medium | 4dp |
-| Large | 8dp |
-| Extra large | 12dp |
+| Size        | Inner corner radius |
+|-------------|---------------------|
+| Extra small | 4dp                 |
+| Small       | 4dp                 |
+| Medium      | 4dp                 |
+| Large       | 8dp                 |
+| Extra large | 12dp                |
 
 Tokens: split button token sets are organized **by size**.
 
@@ -559,16 +559,16 @@ Five parts: **Segment**, **Container**, **Icon (optional)**, **Label text (optio
 
 ### 3. Sizes / measurements
 
-| Attribute | Value |
-|---|---|
-| Container width | Dynamic based on labels |
-| Segment width | Container width / total segments (Example: 1/3) |
-| Height | 40dp |
-| Outline width | 1dp |
-| Label alignment | Center |
-| Left/right padding | Min 12dp |
-| Padding between elements | 8dp |
-| Target size | 48dp |
+| Attribute                | Value                                           |
+|--------------------------|-------------------------------------------------|
+| Container width          | Dynamic based on labels                         |
+| Segment width            | Container width / total segments (Example: 1/3) |
+| Height                   | 40dp                                            |
+| Outline width            | 1dp                                             |
+| Label alignment          | Center                                          |
+| Left/right padding       | Min 12dp                                        |
+| Padding between elements | 8dp                                             |
+| Target size              | 48dp                                            |
 
 **Density**: can be used in denser UIs where space is limited; applied **only to the height**. Each step down in density removes **4dp** from the height.
 

@@ -1,13 +1,8 @@
-Remote Compose uses dedicated `@RemoteComposable` layout containers, modifiers,
-and state wrappers in `androidx.compose.remote.creation.compose.*` and
-Material 3 components in `androidx.wear.compose.remote.material3.*`.
+Remote Compose uses dedicated `@RemoteComposable` layout containers, modifiers, and state wrappers in `androidx.compose.remote.creation.compose.*` and Material 3 components in `androidx.wear.compose.remote.material3.*`.
 
 ## 1. Adaptive container sizing (`SMALL` versus `LARGE`)
 
-Inspect `params.containerType` in `provideWidgetData` to distinguish
-`ContainerInfo.CONTAINER_TYPE_SMALL` (`1x1` cards) from
-`ContainerInfo.CONTAINER_TYPE_LARGE` (`2x1` cards). Adapt layout density,
-padding, visible rows, and typography for each container size:
+Inspect `params.containerType` in `provideWidgetData` to distinguish `ContainerInfo.CONTAINER_TYPE_SMALL` (`1x1` cards) from `ContainerInfo.CONTAINER_TYPE_LARGE` (`2x1` cards). Adapt layout density, padding, visible rows, and typography for each container size:
 
 ```kotlin
 import androidx.compose.remote.creation.compose.layout.RemoteAlignment
@@ -106,11 +101,7 @@ fun FullBleedBackgroundLayout(
 
 ## 3. Responsive multi-item grids and rows
 
-Combine `RemoteColumn` and `RemoteRow` with `RemoteArrangement.spacedBy` to
-arrange avatars, quick actions, or status badges with a bottom action button.
-Display fewer items in `SMALL` containers and the full grid in `LARGE`
-containers. Wrap each item in a `.clickable(onItemClick)` container so both
-`RemoteImage` and fallback `RemoteText` branches respond to clicks:
+Combine `RemoteColumn` and `RemoteRow` with `RemoteArrangement.spacedBy` to arrange avatars, quick actions, or status badges with a bottom action button. Display fewer items in `SMALL` containers and the full grid in `LARGE` containers. Wrap each item in a `.clickable(onItemClick)` container so both `RemoteImage` and fallback `RemoteText` branches respond to clicks:
 
 ```kotlin
 import android.graphics.Bitmap

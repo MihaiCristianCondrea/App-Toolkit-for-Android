@@ -13,13 +13,13 @@ For the validated implementation scope, see [references/current-status.md](refer
 
 ## Quick Map
 
-| Need | Entry Point | Notes |
-|------|-------------|-------|
-| Raw GA4 report | `scripts/ga_client.py` | Custom metrics, dimensions, sorting, and one string dimension filter |
-| Period comparison | `scripts/analyze.py --analysis-type overview --compare` | Returns JSON summary with change percentages |
-| Source / medium analysis | `scripts/analyze.py --analysis-type sources` | Includes recommendations |
-| Content diagnosis | `scripts/analyze.py --analysis-type content` | Flags high-bounce pages |
-| Device comparison | `scripts/analyze.py --analysis-type devices` | Highlights mobile vs desktop gaps |
+| Need                     | Entry Point                                             | Notes                                                                |
+|--------------------------|---------------------------------------------------------|----------------------------------------------------------------------|
+| Raw GA4 report           | `scripts/ga_client.py`                                  | Custom metrics, dimensions, sorting, and one string dimension filter |
+| Period comparison        | `scripts/analyze.py --analysis-type overview --compare` | Returns JSON summary with change percentages                         |
+| Source / medium analysis | `scripts/analyze.py --analysis-type sources`            | Includes recommendations                                             |
+| Content diagnosis        | `scripts/analyze.py --analysis-type content`            | Flags high-bounce pages                                              |
+| Device comparison        | `scripts/analyze.py --analysis-type devices`            | Highlights mobile vs desktop gaps                                    |
 
 ## Implemented Analysis Types
 
@@ -114,27 +114,27 @@ google-analytics/.venv/Scripts/python google-analytics/scripts/ga_client.py ^
 
 These are the metrics already used by this repository's scripts and analyses:
 
-| Metric | Used In | Typical Meaning |
-|--------|---------|-----------------|
-| `sessions` | `ga_client.py`, `analyze.py` | Traffic volume |
-| `activeUsers` | `ga_client.py`, `analyze.py` | Engaged audience size |
-| `newUsers` | `analyze.py` | New-user acquisition |
-| `bounceRate` | `ga_client.py`, `analyze.py` | Single-page or weak session behavior |
-| `engagementRate` | `analyze.py` | Quality of visits |
-| `averageSessionDuration` | `analyze.py` | Time spent in session |
-| `conversions` | `analyze.py` | Conversion volume |
-| `screenPageViews` | `analyze.py` | Page view volume |
+| Metric                   | Used In                      | Typical Meaning                      |
+|--------------------------|------------------------------|--------------------------------------|
+| `sessions`               | `ga_client.py`, `analyze.py` | Traffic volume                       |
+| `activeUsers`            | `ga_client.py`, `analyze.py` | Engaged audience size                |
+| `newUsers`               | `analyze.py`                 | New-user acquisition                 |
+| `bounceRate`             | `ga_client.py`, `analyze.py` | Single-page or weak session behavior |
+| `engagementRate`         | `analyze.py`                 | Quality of visits                    |
+| `averageSessionDuration` | `analyze.py`                 | Time spent in session                |
+| `conversions`            | `analyze.py`                 | Conversion volume                    |
+| `screenPageViews`        | `analyze.py`                 | Page view volume                     |
 
 ## Repo-Used Dimensions
 
 These are the dimensions already used by this repository's scripts and analyses:
 
-| Dimension | Used In | Typical Meaning |
-|-----------|---------|-----------------|
-| `sessionSource` | `analyze.py` | Source of session traffic |
-| `sessionMedium` | `analyze.py` | Medium of session traffic |
-| `pagePath` | `analyze.py` | Page path |
-| `pageTitle` | `analyze.py` | Page title |
+| Dimension        | Used In      | Typical Meaning                       |
+|------------------|--------------|---------------------------------------|
+| `sessionSource`  | `analyze.py` | Source of session traffic             |
+| `sessionMedium`  | `analyze.py` | Medium of session traffic             |
+| `pagePath`       | `analyze.py` | Page path                             |
+| `pageTitle`      | `analyze.py` | Page title                            |
 | `deviceCategory` | `analyze.py` | Device type such as mobile or desktop |
 
 The generic report CLI can also request other valid GA4 dimensions, but this document only lists fields already exercised by the repository code.
@@ -289,8 +289,7 @@ Not supported today:
 
 ### Treating `analyze.py` as a raw report API
 
-`analyze.py` is an opinionated diagnosis helper.
-Use `ga_client.py` when you need a custom metric / dimension report.
+`analyze.py` is an opinionated diagnosis helper. Use `ga_client.py` when you need a custom metric / dimension report.
 
 ### Forgetting the credential path is local
 

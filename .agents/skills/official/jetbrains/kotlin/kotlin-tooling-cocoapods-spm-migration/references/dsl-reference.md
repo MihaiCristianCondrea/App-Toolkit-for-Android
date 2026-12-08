@@ -109,14 +109,14 @@ fun useLocalPackage() {
 
 ## Version Specification
 
-| Syntax | Description | Use Case |
-|--------|-------------|----------|
-| `version = "1.0.0"` (simple API) | Minimum version — equivalent to `from("1.0.0")` | Most packages |
-| `version = exact("1.0")` | Exact version pin | Strict dependencies, migration |
-| `version = from("1.0")` | Minimum version (explicit) | Same as simple string |
-| `version = branch("name")` | Git branch | Development, testing |
-| `version = revision("hash")` | Git commit hash | Pinning specific commits |
-| `version = range("1.0", "2.0")` | Version range | Constraining upper bound |
+| Syntax                           | Description                                     | Use Case                       |
+|----------------------------------|-------------------------------------------------|--------------------------------|
+| `version = "1.0.0"` (simple API) | Minimum version — equivalent to `from("1.0.0")` | Most packages                  |
+| `version = exact("1.0")`         | Exact version pin                               | Strict dependencies, migration |
+| `version = from("1.0")`          | Minimum version (explicit)                      | Same as simple string          |
+| `version = branch("name")`       | Git branch                                      | Development, testing           |
+| `version = revision("hash")`     | Git commit hash                                 | Pinning specific commits       |
+| `version = range("1.0", "2.0")`  | Version range                                   | Constraining upper bound       |
 
 **Important for migration:** The simple string `version = "X.Y.Z"` resolves to a minimum version (`from()`), which may pull a newer version than what was in CocoaPods. For exact version preservation during migration, use the typed API: `version = exact("X.Y.Z")`.
 
@@ -190,12 +190,12 @@ swiftPMDependencies {
 
 ### When to Use importedClangModules
 
-| Scenario | Use importedClangModules? |
-|----------|---------------------|
+| Scenario                                     | Use importedClangModules?         |
+|----------------------------------------------|-----------------------------------|
 | Simple API, product name = Clang module name | No (auto-defaulted from products) |
-| Product name != Clang module name | Yes (typed API) |
-| Multiple modules per product | Yes (typed API) |
-| Using discoverClangModulesImplicitly = false | Yes (typed API) |
+| Product name != Clang module name            | Yes (typed API)                   |
+| Multiple modules per product                 | Yes (typed API)                   |
+| Using discoverClangModulesImplicitly = false | Yes (typed API)                   |
 
 ---
 

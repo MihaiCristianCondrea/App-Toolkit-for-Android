@@ -4,10 +4,7 @@ This page describes how to do the following:
 - Provide text-only input and receive a response
 - Provide an image input with related text input and receive a response
 
-For more details about the Prompt API, see the
-reference documentation for Kotlin ([com.google.mlkit.genai.prompt](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/package-summary)) and
-Java ([com.google.mlkit.genai.prompt.java](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/java/package-summary),
-[com.google.mlkit.genai.prompt](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/package-summary)).
+For more details about the Prompt API, see the reference documentation for Kotlin ([com.google.mlkit.genai.prompt](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/package-summary)) and Java ([com.google.mlkit.genai.prompt.java](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/java/package-summary), [com.google.mlkit.genai.prompt](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/package-summary)).
 
 ## Configure project
 
@@ -18,9 +15,7 @@ Add the ML Kit Prompt API as a dependency in your `build.gradle` configuration:
 
     implementation("com.google.mlkit:genai-prompt:1.0.0-beta2")
 
-If you need your responses in a certain format using the Structured Output API,
-you need to configure KSP and add additional dependencies. For details, see
-[Generate structured output](https://developer.android.com/agents/skills/device-ai/prompt-api/references/structured-output).
+If you need your responses in a certain format using the Structured Output API, you need to configure KSP and add additional dependencies. For details, see [Generate structured output](https://developer.android.com/agents/skills/device-ai/prompt-api/references/structured-output).
 
 ## Implement generative model
 
@@ -42,8 +37,7 @@ To implement the code in your project, follow these steps:
   GenerativeModelFutures generativeModelFutures = GenerativeModelFutures
       .from(Generation.INSTANCE.getClient());
   ```
-- Check if Gemini Nano is `AVAILABLE,` `DOWNLOADABLE`, or `UNAVAILABLE`. Then,
-  download the feature if it is downloadable:
+- Check if Gemini Nano is `AVAILABLE,` `DOWNLOADABLE`, or `UNAVAILABLE`. Then, download the feature if it is downloadable:
 
   ### Kotlin
 
@@ -181,14 +175,11 @@ GenerateContentResponse response =
         generativeModelFutures.generateContent(requestBuilder.build()).get();
 ```
 
-For more information about the optional parameters, see [Optional
-configurations](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started#optional-configurations).
+For more information about the optional parameters, see [Optional configurations](https://developer.android.com/agents/skills/device-ai/ml-kit-genai-prompt-api/references/get-started#optional-configurations).
 
 ## Provide multimodal (image and text) input
 
-Bundle an image and a text input together in the `generateContentRequest()`
-function, with the text prompt being a question or command related to the
-image. You can bundle multiple images and text together in the same request.
+Bundle an image and a text input together in the `generateContentRequest()` function, with the text prompt being a question or command related to the image. You can bundle multiple images and text together in the same request.
 
 ### Kotlin
 
@@ -215,12 +206,9 @@ GenerateContentResponse response = generativeModelFutures.generateContent(
 
 ## Process inference result
 
-- Run the inference and retrieve the result. You can choose to either wait for
-  the full result or stream the response as it's generated for both text-only
-  and multimodal prompts.
+- Run the inference and retrieve the result. You can choose to either wait for the full result or stream the response as it's generated for both text-only and multimodal prompts.
 
-  - This uses non-streaming inference, which retrieves the entire result from
-    the AI model before returning the result:
+  - This uses non-streaming inference, which retrieves the entire result from the AI model before returning the result:
 
   ### Kotlin
 
@@ -239,8 +227,7 @@ GenerateContentResponse response = generativeModelFutures.generateContent(
                   .build())
           .get();
   ```
-  - The following snippets are examples of using streaming inference, which
-    retrieves the result in chunks as it's being generated:
+  - The following snippets are examples of using streaming inference, which retrieves the result in chunks as it's being generated:
 
   ### Kotlin
 
@@ -267,19 +254,15 @@ GenerateContentResponse response = generativeModelFutures.generateContent(
           });
   ```
 
-For more information about streaming and non-streaming inference, see [Streaming
-versus non-streaming](https://developer.android.com/ml-kit/genai#streaming-vs-non).
+For more information about streaming and non-streaming inference, see [Streaming versus non-streaming](https://developer.android.com/ml-kit/genai#streaming-vs-non).
 
 ## Latency optimization
 
-To optimize for the first inference call, your application may optionally call
-`warmup()`. This loads Gemini Nano into memory and initializes runtime
-components.
+To optimize for the first inference call, your application may optionally call `warmup()`. This loads Gemini Nano into memory and initializes runtime components.
 
 ## Optional configurations
 
-As part of each `GenerateContentRequest`, you can set the following optional
-parameters:
+As part of each `GenerateContentRequest`, you can set the following optional parameters:
 
 - `temperature` : Controls the degree of randomness in token selection.
 - `seed` : Enables generating stable and deterministic results.
@@ -287,12 +270,10 @@ parameters:
 - `candidateCount` : Requests the number of unique responses returned. Note that the exact number of responses may not be the same as `candidateCount` because duplicate responses are automatically removed.
 - `maxOutputTokens` : Defines the maximum number of tokens that can be generated in the response.
 
-For more guidance on setting optional configurations, see
-[`GenerateContentRequest`](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/GenerateContentRequest).
+For more guidance on setting optional configurations, see [`GenerateContentRequest`](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/GenerateContentRequest).
 
 ## Supported features and limitations
 
 - Input must be under 4000 tokens (or approximately 3000 English words). For more information, see the [`countTokens`](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/GenerativeModel#countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest)) reference.
 - Use cases that require long output (more than 4K tokens) should be avoided.
-- AICore enforces an inference quota per app. For more information, see [Quota
-  per application](https://developer.android.com/ml-kit/genai#quota-per).
+- AICore enforces an inference quota per app. For more information, see [Quota per application](https://developer.android.com/ml-kit/genai#quota-per).

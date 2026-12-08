@@ -8,7 +8,7 @@ description: >
   captures, and the parity check against the app.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-02'
+  last-updated: '2026-11-25'
   keywords:
   - marketing-ui
   - material-web
@@ -21,9 +21,7 @@ metadata:
 
 # Marketing UI
 
-The hub in `marketing/ui` renders app screens from state. Mount the same screens in videos,
-carousels, store graphics, and press images. Use
-[Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md) for copy.
+The hub in `marketing/ui` renders app screens from state. Mount the same screens in videos, carousels, store graphics, and press images. Use [Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md) for copy.
 
 Built on [Material Web](https://github.com/material-components/material-web) (`@material/web`), Google's Material 3 web components, with [Lit](https://lit.dev). Component docs: https://material-web.dev.
 
@@ -40,15 +38,9 @@ Prototypes are proposals. Do not treat a concept screen in the kit as evidence t
 
 ## 1. Bootstrap a hub in a new repository
 
-The hub itself (gallery, prototype page, preview settings, device frames, captures, the embed lifecycle) comes from
-[Material Next](https://github.com/MihaiCristianCondrea/material-next-web-components) (`material-next-web-components`
-on npm). The repository writes only what is the app's: its theme, its screens and their state controls. Do not build a
-gallery, a prototype page or device frames by hand.
+The hub itself (gallery, prototype page, preview settings, device frames, captures, the embed lifecycle) comes from [Material Next](https://github.com/MihaiCristianCondrea/material-next-web-components) (`material-next-web-components` on npm). The repository writes only what is the app's: its theme, its screens and their state controls. Do not build a gallery, a prototype page or device frames by hand.
 
-What is personal to the author stays in the app, never in Material Next: a hub that shows `<mnw-product-launcher>`
-passes its own `catalog` (its products, admin consoles and links, built with `createLauncherCatalog()`, spreading
-`DEFAULT_LAUNCHER_ITEMS` to keep the public consoles), and a page that wants the Google mark on the phone's back passes
-it as the frame's `logo`. The library's defaults name no one's products and carry no logo.
+What is personal to the author stays in the app, never in Material Next: a hub that shows `<mnw-product-launcher>` passes its own `catalog` (its products, admin consoles and links, built with `createLauncherCatalog()`, spreading `DEFAULT_LAUNCHER_ITEMS` to keep the public consoles), and a page that wants the Google mark on the phone's back passes it as the frame's `logo`. The library's defaults name no one's products and carry no logo.
 
 ```bash
 mkdir -p marketing/ui && cd marketing/ui
@@ -81,8 +73,7 @@ marketing/ui/
     └── qa-parity.mjs        # npm run parity: side-by-side sheets, app renders vs kit
 ```
 
-`src/gallery-page.js` is the whole hub: the gallery and each screen's prototype in one page, a card opening its screen at
-`?id=<screen>` without a page load.
+`src/gallery-page.js` is the whole hub: the gallery and each screen's prototype in one page, a card opening its screen at `?id=<screen>` without a page load.
 
 ```js
 import {mountMarketingHub} from "material-next-web-components/marketing.js";
@@ -101,9 +92,7 @@ mountMarketingHub({
 });
 ```
 
-`src/screen-page.js` mounts `mountScreenPrototype()` with the same options, so `screen.html?id=<screen>&panel=none` stays
-a bare screen for captures. `src/embed.js` wraps `createMarketingEmbed({screens, parts, loadTheme})` and exports its
-`setup`, `mount` and `mountPart`.
+`src/screen-page.js` mounts `mountScreenPrototype()` with the same options, so `screen.html?id=<screen>&panel=none` stays a bare screen for captures. `src/embed.js` wraps `createMarketingEmbed({screens, parts, loadTheme})` and exports its `setup`, `mount` and `mountPart`.
 
 `package.json` scripts:
 
@@ -141,32 +130,30 @@ npm install --no-fund
 exec npm run dev -- --open
 ```
 
-When you have access to them, App Toolkit's `marketing/ui` is the reference hub for `check-ui.mjs`, Smart Cleaner's
-for `capture.mjs` and Android Insider's for `qa-parity.mjs`; copy them and adjust the screen list. Otherwise write the
-scripts from the descriptions above.
+When you have access to them, App Toolkit's `marketing/ui` is the reference hub for `check-ui.mjs`, Smart Cleaner's for `capture.mjs` and Android Insider's for `qa-parity.mjs`; copy them and adjust the screen list. Otherwise write the scripts from the descriptions above.
 
 ## 2. Translate Compose to Material Web
 
 Translate from the app's source, not from screenshots. For each screen, open its Composable and map it piece by piece.
 
-| Compose | Material Web or kit |
-| --- | --- |
-| `MaterialTheme.colorScheme` roles | `--md-sys-color-*` custom properties generated from the app's color scheme |
-| `MaterialTheme.typography` styles | `--md-sys-typescale-*` with the app's fonts and sizes |
-| `MaterialTheme.shapes` | `--md-sys-shape-corner-*` |
+| Compose                                                       | Material Web or kit                                                                  |
+|---------------------------------------------------------------|--------------------------------------------------------------------------------------|
+| `MaterialTheme.colorScheme` roles                             | `--md-sys-color-*` custom properties generated from the app's color scheme           |
+| `MaterialTheme.typography` styles                             | `--md-sys-typescale-*` with the app's fonts and sizes                                |
+| `MaterialTheme.shapes`                                        | `--md-sys-shape-corner-*`                                                            |
 | `Button`, `FilledTonalButton`, `OutlinedButton`, `TextButton` | `md-filled-button`, `md-filled-tonal-button`, `md-outlined-button`, `md-text-button` |
-| `IconButton`, `FilledIconButton` | `md-icon-button`, `md-filled-icon-button` |
-| `FloatingActionButton` | `md-fab` |
-| `Card`, `ElevatedCard`, `OutlinedCard` | a `div` with the card's surface role, shape and `md-elevation` |
-| `FilterChip`, `AssistChip`, `SuggestionChip` | `md-filter-chip`, `md-assist-chip`, `md-suggestion-chip` in `md-chip-set` |
-| `OutlinedTextField`, `TextField` | `md-outlined-text-field`, `md-filled-text-field` |
-| `NavigationBar`, `NavigationRail` | kit shell components (Material Web has no navigation bar yet) |
-| `TopAppBar` variants | kit app bar: 64 dp, `title-large`, 48 dp action slots |
-| `ListItem` | `md-list` and `md-list-item` |
-| `Switch`, `Checkbox`, `RadioButton`, `Slider` | `md-switch`, `md-checkbox`, `md-radio`, `md-slider` |
-| `CircularProgressIndicator`, `LinearProgressIndicator` | `md-circular-progress`, `md-linear-progress` |
-| `Icon(Icons.*)` | Material Symbols, self-hosted, the same style and fill as the app |
-| `LazyColumn` and `Arrangement`, `Modifier.padding` | flex or grid with the same order, alignment and dp values |
+| `IconButton`, `FilledIconButton`                              | `md-icon-button`, `md-filled-icon-button`                                            |
+| `FloatingActionButton`                                        | `md-fab`                                                                             |
+| `Card`, `ElevatedCard`, `OutlinedCard`                        | a `div` with the card's surface role, shape and `md-elevation`                       |
+| `FilterChip`, `AssistChip`, `SuggestionChip`                  | `md-filter-chip`, `md-assist-chip`, `md-suggestion-chip` in `md-chip-set`            |
+| `OutlinedTextField`, `TextField`                              | `md-outlined-text-field`, `md-filled-text-field`                                     |
+| `NavigationBar`, `NavigationRail`                             | kit shell components (Material Web has no navigation bar yet)                        |
+| `TopAppBar` variants                                          | kit app bar: 64 dp, `title-large`, 48 dp action slots                                |
+| `ListItem`                                                    | `md-list` and `md-list-item`                                                         |
+| `Switch`, `Checkbox`, `RadioButton`, `Slider`                 | `md-switch`, `md-checkbox`, `md-radio`, `md-slider`                                  |
+| `CircularProgressIndicator`, `LinearProgressIndicator`        | `md-circular-progress`, `md-linear-progress`                                         |
+| `Icon(Icons.*)`                                               | Material Symbols, self-hosted, the same style and fill as the app                    |
+| `LazyColumn` and `Arrangement`, `Modifier.padding`            | flex or grid with the same order, alignment and dp values                            |
 
 Rules:
 
@@ -208,50 +195,22 @@ A screen that fails parity is not used in a campaign until it is fixed.
 
 ## 3D device
 
-The phone is our own Pixel 9 Pro XL, built in three.js from Google's published measurements and
-product photos, shipped by Material Next (0.2.0 and later). No third-party model or file is needed.
+The phone is our own Pixel 9 Pro XL, built in three.js from Google's published measurements and product photos, shipped by Material Next (0.2.0 and later). No third-party model or file is needed.
 
-1. **A phone with a live screen: `<mnw-device-frame>`.** It draws the phone and lays the real screen
-   over its display, head on or turned (`yaw`, `pitch`), in any finish (`obsidian`, `porcelain`,
-   `hazel`, `rose-quartz`). Head on, the screen is not transformed, so screenshots stay sharp. Every
-   frame on a page shares one WebGL context and one picture per pose; without WebGL it draws the
-   phone's outline in CSS, so a page is always complete. Await `frame.updateComplete` before a capture.
-2. **The back mark is the host's.** The model carries no logo. Pass `logo` (the URL of a
-   white-on-transparent mask) only on your own pages; the mark is drawn polished, in the back's colour.
-3. **A phone that turns on scroll: still the frame.** Set the frame's `yaw` and `pitch` from scroll
-   progress. While the pose keeps changing, the frame draws straight into a canvas once per animation
-   frame at one device pixel per CSS pixel, with no picture encoded, and swaps in the sharp picture
-   280 ms after it settles; off screen it draws nothing. Move one phone at a time; still phones cost
-   nothing after their first picture.
-4. **A scene of your own: the model itself.** For a film or a scene with more than a phone, import
-   `createPixelModel()`, `createStudio()` and `disposePixelModel()` from
-   `material-next-web-components/marketing/ui/pixel-model.js` and render it in your own three.js
-   scene, with the light `createStudio()` gives as the environment. The model is in millimetres,
-   display towards +Z. Lay the live screen over it with a `CSS3DRenderer` layer drawn with the same
-   camera: place a frameless `ScreenHost` (430 x 957) on the display plane, 0.1 mm above the glass,
-   inset 2.9 mm from the sides and 2.6 mm from the top and bottom, its corners 8.2 mm round
-   (`PIXEL_9_PRO_XL` has every number), with `backface-visibility: hidden`.
-5. **Performance in your own scene.** Import three.js on demand; render only when the pose or the
-   size changes, never in an idle loop; cap the pixel ratio at 2 and lower it to 1 while the phone
-   moves; stop while the canvas is off screen; keep one WebGL context per page. With reduced motion
-   or without WebGL show `<mnw-device-frame>` head on.
-6. **Own the lifecycle.** `disposePixelModel(phone)` frees every geometry, material and texture the
-   model made (the logo texture stays yours); dispose the renderer and the environment with it.
-7. **Motion.** Turn the phone in as it arrives (from edge-on through three quarters to the front,
-   with a tilt that settles), driven by scroll progress so it reverses cleanly.
+1. **A phone with a live screen: `<mnw-device-frame>`.** It draws the phone and lays the real screen over its display, head on or turned (`yaw`, `pitch`), in any finish (`obsidian`, `porcelain`, `hazel`, `rose-quartz`). Head on, the screen is not transformed, so screenshots stay sharp. Every frame on a page shares one WebGL context and one picture per pose; without WebGL it draws the phone's outline in CSS, so a page is always complete. Await `frame.updateComplete` before a capture.
+2. **The back mark is the host's.** The model carries no logo. Pass `logo` (the URL of a white-on-transparent mask) only on your own pages; the mark is drawn polished, in the back's colour.
+3. **A phone that turns on scroll: still the frame.** Set the frame's `yaw` and `pitch` from scroll progress. While the pose keeps changing, the frame draws straight into a canvas once per animation frame at one device pixel per CSS pixel, with no picture encoded, and swaps in the sharp picture 280 ms after it settles; off screen it draws nothing. Move one phone at a time; still phones cost nothing after their first picture.
+4. **A scene of your own: the model itself.** For a film or a scene with more than a phone, import `createPixelModel()`, `createStudio()` and `disposePixelModel()` from `material-next-web-components/marketing/ui/pixel-model.js` and render it in your own three.js scene, with the light `createStudio()` gives as the environment. The model is in millimetres, display towards +Z. Lay the live screen over it with a `CSS3DRenderer` layer drawn with the same camera: place a frameless `ScreenHost` (430 x 957) on the display plane, 0.1 mm above the glass, inset 2.9 mm from the sides and 2.6 mm from the top and bottom, its corners 8.2 mm round (`PIXEL_9_PRO_XL` has every number), with `backface-visibility: hidden`.
+5. **Performance in your own scene.** Import three.js on demand; render only when the pose or the size changes, never in an idle loop; cap the pixel ratio at 2 and lower it to 1 while the phone moves; stop while the canvas is off screen; keep one WebGL context per page. With reduced motion or without WebGL show `<mnw-device-frame>` head on.
+6. **Own the lifecycle.** `disposePixelModel(phone)` frees every geometry, material and texture the model made (the logo texture stays yours); dispose the renderer and the environment with it.
+7. **Motion.** Turn the phone in as it arrives (from edge-on through three quarters to the front, with a tilt that settles), driven by scroll progress so it reverses cleanly.
 
 ### Scroll-built pages
 
 A presentation page built from the kit follows the Pixel film rules translated to the web:
 
-- Scroll is the timeline. Give each scene a tall section with a sticky stage and publish its progress
-  (0 to 1) as a CSS variable; every transform is a function of it, so scrolling back plays it in reverse.
-- Drive the real screens from that progress (a scan's `progress`, a swipe card's `drag`), never a
-  recording of them.
-- Do not use the kit's `embed.js` `setup()` on a live page: it marks the document `data-motion="frame"`
-  and freezes every CSS animation, which is right for video and wrong for the web. Host screens with
-  Material Next's `ScreenHost`.
-- The kit's `scrollArea` cancels the wheel over a screen. Hand the wheel back to the page when the
-  screen did not move, or a phone traps page scroll.
+- Scroll is the timeline. Give each scene a tall section with a sticky stage and publish its progress (0 to 1) as a CSS variable; every transform is a function of it, so scrolling back plays it in reverse.
+- Drive the real screens from that progress (a scan's `progress`, a swipe card's `drag`), never a recording of them.
+- Do not use the kit's `embed.js` `setup()` on a live page: it marks the document `data-motion="frame"` and freezes every CSS animation, which is right for video and wrong for the web. Host screens with Material Next's `ScreenHost`.
+- The kit's `scrollArea` cancels the wheel over a screen. Hand the wheel back to the page when the screen did not move, or a phone traps page scroll.
 - With reduced motion, show every scene at its final state in normal flow.
-

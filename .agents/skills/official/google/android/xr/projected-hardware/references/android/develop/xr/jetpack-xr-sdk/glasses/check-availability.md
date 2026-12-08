@@ -6,33 +6,23 @@ Display Glasses [](https://developer.android.com/develop/xr/devices#audio-displa
 
 <br />
 
-As a user goes through their day, their audio glasses or display glasses might
-lose their connection to the host device (such as the user's phone) or their
-glasses might be temporarily unavailable if they take their glasses off. To
-account for these kinds of changes in device availability, your app can use the
-XR Device Availability API, which consolidates device availability signals into
-the standard Android [`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State) values. Use this API to help manage
-audio routing, hotword activation, and to know when to expect user input based
-on when the glasses are available.
+As a user goes through their day, their audio glasses or display glasses might lose their connection to the host device (such as the user's phone) or their glasses might be temporarily unavailable if they take their glasses off. To account for these kinds of changes in device availability, your app can use the XR Device Availability API, which consolidates device availability signals into the standard Android [`Lifecycle.State`](https://developer.android.com/reference/kotlin/androidx/lifecycle/Lifecycle.State) values. Use this API to help manage audio routing, hotword activation, and to know when to expect user input based on when the glasses are available.
 
 ## Understand lifecycle states
 
-The following table lists how device availability signals map to the
-`Lifecycle.State` values.
+The following table lists how device availability signals map to the `Lifecycle.State` values.
 
-| Lifecycle state | Device status | Description |
-|---|---|---|
-| `INITIALIZED` | Created | The lifecycle object is created but not yet observed. |
-| `CREATED` | Inactive | The service is connected, but the user is not wearing the device. |
-| `STARTED` | Active | The user is wearing the device. |
-| `DESTROYED` | Disconnected | The device is disconnected or the service connection is lost. |
-| `RESUMED` | N/A | The device lifecycle doesn't currently use or emit this state. |
+| Lifecycle state | Device status | Description                                                       |
+|-----------------|---------------|-------------------------------------------------------------------|
+| `INITIALIZED`   | Created       | The lifecycle object is created but not yet observed.             |
+| `CREATED`       | Inactive      | The service is connected, but the user is not wearing the device. |
+| `STARTED`       | Active        | The user is wearing the device.                                   |
+| `DESTROYED`     | Disconnected  | The device is disconnected or the service connection is lost.     |
+| `RESUMED`       | N/A           | The device lifecycle doesn't currently use or emit this state.    |
 
 ## Check and monitor device availability
 
-To check and monitor a device's availability, you'll use a projected context
-together with the lifecycle state to determine how your app should handle each
-case:
+To check and monitor a device's availability, you'll use a projected context together with the lifecycle state to determine how your app should handle each case:
 
 
 ```kotlin

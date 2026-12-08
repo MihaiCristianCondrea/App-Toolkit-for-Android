@@ -45,8 +45,7 @@ Do **not** use this skill when the user primarily needs:
 
 ## Prerequisites
 
-This skill discovers `.env` from the current working directory chain first, then the home directory chain.
-Start by copying [`.env.example`](../.env.example) to `.env` in your project directory or one of its parent directories.
+This skill discovers `.env` from the current working directory chain first, then the home directory chain. Start by copying [`.env.example`](../.env.example) to `.env` in your project directory or one of its parent directories.
 
 Recommended variables:
 

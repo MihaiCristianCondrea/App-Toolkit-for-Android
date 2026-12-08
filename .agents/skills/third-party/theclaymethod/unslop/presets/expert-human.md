@@ -112,9 +112,9 @@ Not:
 
 ## Common Transformations
 
-| Generic | Expert |
-|---------|--------|
-| "Teams should communicate better" | "Engineering teams should document decisions in ADRs, not Slack threads" |
-| "Data is important" | "Customer cohort analysis reveals retention problems six months before churn" |
-| "Move fast" | "Ship weekly in early-stage; bi-weekly after you hit 50K users" |
-| "Hire good people" | "Hire for judgment, not just skills—you can teach React, you can't teach taste" |
+| Generic                           | Expert                                                                          |
+|-----------------------------------|---------------------------------------------------------------------------------|
+| "Teams should communicate better" | "Engineering teams should document decisions in ADRs, not Slack threads"        |
+| "Data is important"               | "Customer cohort analysis reveals retention problems six months before churn"   |
+| "Move fast"                       | "Ship weekly in early-stage; bi-weekly after you hit 50K users"                 |
+| "Hire good people"                | "Hire for judgment, not just skills—you can teach React, you can't teach taste" |

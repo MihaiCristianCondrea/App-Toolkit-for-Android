@@ -25,14 +25,11 @@ metadata:
   - compose preview
 ---
 
-This skill provides instructions for using the `android` CLI tool. The tool
-includes various commands for creating projects, running applications,
-interacting with devices, and managing the CLI environment.
+This skill provides instructions for using the `android` CLI tool. The tool includes various commands for creating projects, running applications, interacting with devices, and managing the CLI environment.
 
 ## Installation
 
-If the android tool is not in the path, install it. To install run the following
-command:
+If the android tool is not in the path, install it. To install run the following command:
 
 - Linux x86-64: curl -fsSL https://dl.google.com/android/cli/latest/linux_x86_64/install.sh \| bash
 - Linux ARM64: curl -fsSL https://dl.google.com/android/cli/latest/linux_arm64/install.sh \| bash
@@ -42,11 +39,9 @@ command:
 
 ## SDK management
 
-To manage the installation of Android SDKs and tools, use the `sdk` command.
-For example:
+To manage the installation of Android SDKs and tools, use the `sdk` command. For example:
 
-- `android sdk install <package>[@<version>]...`: Install specific packages. Multiple packages can be specified, separated by spaces. `<version>` defaults to latest. For example: `android sdk install platforms/android-30@2
-  platforms/android-34`
+- `android sdk install <package>[@<version>]...`: Install specific packages. Multiple packages can be specified, separated by spaces. `<version>` defaults to latest. For example: `android sdk install platforms/android-30@2 platforms/android-34`
 - `android sdk update [<pkg-name>]`: Update a specific package or all packages to the latest version.
 - `android sdk remove <pkg-name>`: Remove a package from the local SDK.
 - `android sdk list --all`: List installed and available SDK packages.
@@ -59,11 +54,7 @@ For example: `android create empty-activity --name="My App" --output=./my-app`
 
 ## Interacting with Android devices
 
-Use the `android layout` command to inspect the UI layout of an Android
-application in JSON format. Use the `android screen` command to visually inspect
-the UI and obtain bounding coordinates for visual regions.
-`android layout` dumps the UI as JSON. `android screen capture -o <file path>` saves a PNG.
-Both auto-select the device when only one is connected; with more than one, pass `--device=<serial>` (use `adb devices` to list serials).
+Use the `android layout` command to inspect the UI layout of an Android application in JSON format. Use the `android screen` command to visually inspect the UI and obtain bounding coordinates for visual regions. `android layout` dumps the UI as JSON. `android screen capture -o <file path>` saves a PNG. Both auto-select the device when only one is connected; with more than one, pass `--device=<serial>` (use `adb devices` to list serials).
 
 ### UI Dump
 
@@ -84,8 +75,7 @@ Use `layout` as a primary means of examining an Android app.
 
 By default, `layout` only returns elements that have content or are interactive:
 - elements with non-empty `text` or `content-desc` properties
-- elements with non-empty `interactions` or `state`
-To return all elements, use the `--full` flag
+- elements with non-empty `interactions` or `state` To return all elements, use the `--full` flag
 
 If `layout` continues to fail, use `android screen capture --annotate` to inspect the app.
 
@@ -93,8 +83,7 @@ If `layout` continues to fail, use `android screen capture --annotate` to inspec
 
 `android screen capture -o <file path>` (or `--output=<file path>`) saves a PNG of the current device screen to `<file path>`.
 
-Use `screen capture` as a secondary means of examining an Android app
-Examples:
+Use `screen capture` as a secondary means of examining an Android app Examples:
 - Understanding the content of an on-screen image
 - Looking at a `WebView` (web content does not always appear in the ui dump)
 - Trying to find a UI element by its visual appearance
@@ -103,11 +92,9 @@ Examples:
 
 #### Annotated Screenshot
 
-`android screen capture --annotate -o <file path>` (or `-a -o <file path>`)
-`android screen resolve --screenshot <path> --string <string>`
+`android screen capture --annotate -o <file path>` (or `-a -o <file path>`) `android screen resolve --screenshot <path> --string <string>`
 
-The `--annotate` command adds numerical labels and bounding boxes around UI elements. Use this command to locate UI elements that cannot
-be located in the `layout` output.
+The `--annotate` command adds numerical labels and bounding boxes around UI elements. Use this command to locate UI elements that cannot be located in the `layout` output.
 
 To refer to these labels in input commands, use `screen resolve` to convert labels into coordinates:
 
@@ -121,18 +108,9 @@ This command taps on region #34 from `screen.png`
 
 ### Input
 
-Use `adb shell input` for interacting with Android devices.
-Refer to the `"interactions"` property of an element for what interactions can be performed on a particular element.
+Use `adb shell input` for interacting with Android devices. Refer to the `"interactions"` property of an element for what interactions can be performed on a particular element.
 
-Interact with UI elements with their `center` coordinate or their `bounds` coordinates:
-`json
-{
-"key": -248568265,
-"class": "android.widget.Button",
-"bounds": "[138,9][167,38]",
-"center": "[152,23]"
-}`
-To tap on this button, you would execute `adb shell input tap 152 23`. This taps the center.
+Interact with UI elements with their `center` coordinate or their `bounds` coordinates: `json { "key": -248568265, "class": "android.widget.Button", "bounds": "[138,9][167,38]", "center": "[152,23]" }` To tap on this button, you would execute `adb shell input tap 152 23`. This taps the center.
 
 ```json
 {
@@ -162,70 +140,33 @@ To enter text, ensure the field is focused and execute `adb shell input text "<t
 
 ## Running journey tests
 
-Journey tests involve device interaction; use the `android layout` and `android
-screen` commands to evaluate Journeys. The instructions for device interaction
-apply here as well.
+Journey tests involve device interaction; use the `android layout` and `android screen` commands to evaluate Journeys. The instructions for device interaction apply here as well.
 
-A journey is an XML-specified test of an Android app's behavior. It consists of a list of `<action>` elements. For example:
-`xml
-<journey name="My Journey">
-<description>
-A sample journey to illustrate the format
-</description>
-<actions>
-<action>
-Tap the "Home" icon
-</action>
-<action>
-Verify that the app is on its Home screen
-</action>
-</actions>
-</journey>`
+A journey is an XML-specified test of an Android app's behavior. It consists of a list of `<action>` elements. For example: `xml <journey name="My Journey"> <description> A sample journey to illustrate the format </description> <actions> <action> Tap the "Home" icon </action> <action> Verify that the app is on its Home screen </action> </actions> </journey>`
 
-Evaluate a journey by proceeding through the `<actions>` list in sequential order. Evaluate each `<action>` block individually.
-A journey succeeds if all elements in the `<actions>` list succeed.
+Evaluate a journey by proceeding through the `<actions>` list in sequential order. Evaluate each `<action>` block individually. A journey succeeds if all elements in the `<actions>` list succeed.
 
-A journey is a test case for an app. The journey XML is the source of truth; if the app disagrees with the journey, the app has failed.
-Additionally, if the app exits, crashes, or freezes, journey evaluation stops and the journey fails.
+A journey is a test case for an app. The journey XML is the source of truth; if the app disagrees with the journey, the app has failed. Additionally, if the app exits, crashes, or freezes, journey evaluation stops and the journey fails.
 
-**IMPORTANT** - Execute each step EXACTLY as written, and independently of other steps! If an action says to `"tap the first search result"`,
-you MUST find the search results and tap the first one. Do this even if you believe you know the intent behind the action.
+**IMPORTANT** - Execute each step EXACTLY as written, and independently of other steps! If an action says to `"tap the first search result"`, you MUST find the search results and tap the first one. Do this even if you believe you know the intent behind the action.
 
 ### Taking Actions
 
-Some `<action>` elements specify UI interactions to perform on the running Android app. Perform the interaction and verify that the app does
-not crash or behave in an unexpected manner. This is the *only* verification you should perform for an `<action>`.
+Some `<action>` elements specify UI interactions to perform on the running Android app. Perform the interaction and verify that the app does not crash or behave in an unexpected manner. This is the *only* verification you should perform for an `<action>`.
 
-If the interaction cannot be performed as specified, the journey fails.
-Example:
-`<action>Click the red button</action>`
-If you determine a red button is not present in the UI, the journey fails.
+If the interaction cannot be performed as specified, the journey fails. Example: `<action>Click the red button</action>` If you determine a red button is not present in the UI, the journey fails.
 
-If the text of an `<action>` specifies a list of actions, break it into sub-actions and evaluate them individually:
-Example:
-`<action>Search for soda and add the first result to the cart</action>`
-This should be evaluated as:
-`<action>Search for soda</action>
-<action>Add the first result to the cart</action>`
+If the text of an `<action>` specifies a list of actions, break it into sub-actions and evaluate them individually: Example: `<action>Search for soda and add the first result to the cart</action>` This should be evaluated as: `<action>Search for soda</action> <action>Add the first result to the cart</action>`
 
-If an `<action>` contains something that is not a specification for a UI interaction, alert the user that the journey is malformed and exit
-early, specifying the error in question.
+If an `<action>` contains something that is not a specification for a UI interaction, alert the user that the journey is malformed and exit early, specifying the error in question.
 
 ### Verifying Expectations
 
-`<action>` elements that begin with "check" or "verify" specify expectations for the current state of the Android app. Determine the current
-state of the app and check if the expectations are met.
+`<action>` elements that begin with "check" or "verify" specify expectations for the current state of the Android app. Determine the current state of the app and check if the expectations are met.
 
-Determine the current state of the app by inspecting the current screen of the device without interacting with it.
-Example:
-`<action>Check if "Switch 2" is visible on the screen</action>`
-This requires only inspecting the current screen, not scrolling or interacting. If "Switch 2" is not currently visible, the action fails.
+Determine the current state of the app by inspecting the current screen of the device without interacting with it. Example: `<action>Check if "Switch 2" is visible on the screen</action>` This requires only inspecting the current screen, not scrolling or interacting. If "Switch 2" is not currently visible, the action fails.
 
-If the expectations are not met, mark the `<action>` as a failure and the journey evaluation ends. A single `<action>` may contain
-multiple expectations.
-Example:
-`<action>Verify that the app is on the Home screen, the Home icon is blue, and the temperature is displayed</action>`
-This `<action>` fails if ANY of the following are false:
+If the expectations are not met, mark the `<action>` as a failure and the journey evaluation ends. A single `<action>` may contain multiple expectations. Example: `<action>Verify that the app is on the Home screen, the Home icon is blue, and the temperature is displayed</action>` This `<action>` fails if ANY of the following are false:
 - The app is on the Home screen
 - There is a Home icon, and it is blue
 - A temperature is displayed
@@ -234,9 +175,7 @@ This `<action>` fails if ANY of the following are false:
 
 When running a journey, evaluate it as a test. Failure is acceptable, and often expected. Proper reporting of failures is the priority.
 
-Keep debugging and troubleshooting to a minimum; assume that tools are showing you the correct output every time. The goal is to determine
-if the *current* Android app can correctly handle the *current* steps outlined in the journey. Suggestions for bug fixes, clarification, or
-other improvements should be kept to journey evaluation summary at the end.
+Keep debugging and troubleshooting to a minimum; assume that tools are showing you the correct output every time. The goal is to determine if the *current* Android app can correctly handle the *current* steps outlined in the journey. Suggestions for bug fixes, clarification, or other improvements should be kept to journey evaluation summary at the end.
 
 ### Summarizing
 
@@ -272,15 +211,9 @@ The file should have the following format:
 
 ## Doc searching
 
-The `docs` command searches authoritative, high-quality Android developer
-documentation in the Android Knowledge Base. By providing a few keywords, this
-tool will return high quality articles that contain examples or guidance on how
-to use Android APIs or libraries. Use this tool to obtain additional information
-on how to achieve Android-specific tasks or to know more about Android APIs,
-surfaces, libraries, or devices.
+The `docs` command searches authoritative, high-quality Android developer documentation in the Android Knowledge Base. By providing a few keywords, this tool will return high quality articles that contain examples or guidance on how to use Android APIs or libraries. Use this tool to obtain additional information on how to achieve Android-specific tasks or to know more about Android APIs, surfaces, libraries, or devices.
 
-Always use this tool to get the most up-to-date information about Android
-concepts. Typical good use cases are:
+Always use this tool to get the most up-to-date information about Android concepts. Typical good use cases are:
 - Finding migration guides for APIs.
 - Finding examples for APIs.
 - Finding up-to-date information about Android APIs.

@@ -27,18 +27,18 @@ Two elements: **1. Container, 2. Icon**.
 - **Icon** — clear and understandable. Use a **filled** icon instead of an outlined icon. On web, hovering over a FAB should display a **tooltip with an accompanying icon text label**. A FAB shouldn't contain notifications or actions found elsewhere on a screen.
 
 ### 3. Sizes / variants / configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| FAB | Available | Available |
-| Medium FAB | -- | Available |
-| Large FAB | Available | Available |
-| Small FAB | Available | Not recommended. Use a larger size. |
+| Variant    | M3        | M3 Expressive                       |
+|------------|-----------|-------------------------------------|
+| FAB        | Available | Available                           |
+| Medium FAB | --        | Available                           |
+| Large FAB  | Available | Available                           |
+| Small FAB  | Available | Not recommended. Use a larger size. |
 
 Color configurations:
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Color | Primary container, secondary container, tertiary container | Available as primary, secondary, tertiary | Available |
-| Color | Primary, secondary, tertiary | -- | Available |
+| Category | Configuration                                              | M3                                        | M3 Expressive |
+|----------|------------------------------------------------------------|-------------------------------------------|---------------|
+| Color    | Primary container, secondary container, tertiary container | Available as primary, secondary, tertiary | Available     |
+| Color    | Primary, secondary, tertiary                               | --                                        | Available     |
 
 - FAB tokens are organized **by size and color**.
 - Baseline token set covers only **small and surface FABs** (both no longer recommended); it excludes other colors and large/regular FABs, "since those are still currently used."
@@ -65,14 +65,14 @@ Color configurations:
 
 ### 6. Color role mapping
 Container + icon use a **color / on-color** pair. All six mappings give the same legibility and functionality — choice depends on style alone.
-| Style | Container | Icon |
-|---|---|---|
-| Primary container **(default)** | primary container | on primary container |
-| Secondary container | secondary container | on secondary container |
-| Tertiary container | tertiary container | on tertiary container |
-| Primary | primary | on primary |
-| Secondary | secondary | on secondary |
-| Tertiary | tertiary | on tertiary |
+| Style                           | Container           | Icon                   |
+|---------------------------------|---------------------|------------------------|
+| Primary container **(default)** | primary container   | on primary container   |
+| Secondary container             | secondary container | on secondary container |
+| Tertiary container              | tertiary container  | on tertiary container  |
+| Primary                         | primary             | on primary             |
+| Secondary                       | secondary           | on secondary           |
+| Tertiary                        | tertiary            | on tertiary            |
 
 - **Surface** FAB color styles are still available but **no longer recommended**.
 - **State layer color must match the icon color** for non-default mappings — e.g. the state layer for the **primary** style is `md.sys.color.primary`.
@@ -137,21 +137,21 @@ Three elements: **Container, Label text, Icon (optional)**.
 - **Label text** — should clearly describe the action. Use **1–2 words at most**; localization may increase character count and width. Avoid wrapping or truncating text.
 
 ### 3. Sizes / variants / configurations
-| Variant | M3 | M3 Expressive | Size |
-|---|---|---|---|
-| Small extended FAB | -- | Available | 56dp |
-| Medium extended FAB | -- | Available | 80dp |
-| Large extended FAB | -- | Available | 96dp |
+| Variant                 | M3        | M3 Expressive                                    | Size |
+|-------------------------|-----------|--------------------------------------------------|------|
+| Small extended FAB      | --        | Available                                        | 56dp |
+| Medium extended FAB     | --        | Available                                        | 80dp |
+| Large extended FAB      | --        | Available                                        | 96dp |
 | Extended FAB (baseline) | Available | **Not recommended.** Use **small extended FAB**. | 56dp |
 
 Baseline extended FAB specs (the only measurement table in the source):
-| Attribute | Value |
-|---|---|
-| Container height | 56dp |
-| Container width | Dynamic, **80dp min** |
-| Container shape | **16dp corner radius** |
-| Icon size | 24dp |
-| Padding | 16dp |
+| Attribute        | Value                  |
+|------------------|------------------------|
+| Container height | 56dp                   |
+| Container width  | Dynamic, **80dp min**  |
+| Container shape  | **16dp corner radius** |
+| Icon size        | 24dp                   |
+| Padding          | 16dp                   |
 
 - Baseline configurations: **with icon** / **without icon**.
 - Moving baseline → small extended FAB: type style updated from **label large** to **title medium**, and **inner padding was reduced**.
@@ -180,14 +180,14 @@ Baseline extended FAB specs (the only measurement table in the source):
 
 ### 6. Color role mapping
 Container + label/icon use a **color / on color** pair. All mappings provide the same level of contrast and functionality — choose based on visual preference.
-| Style | Container | Icon / label |
-|---|---|---|
-| Primary container **(default)** | primary container | on primary container |
-| Secondary container | secondary container | on secondary container |
-| Tertiary container | tertiary container | on tertiary container |
-| Primary | primary | on primary |
-| Secondary | secondary | on secondary |
-| Tertiary | tertiary | on tertiary |
+| Style                           | Container           | Icon / label           |
+|---------------------------------|---------------------|------------------------|
+| Primary container **(default)** | primary container   | on primary container   |
+| Secondary container             | secondary container | on secondary container |
+| Tertiary container              | tertiary container  | on tertiary container  |
+| Primary                         | primary             | on primary             |
+| Secondary                       | secondary           | on secondary           |
+| Tertiary                        | tertiary            | on tertiary            |
 
 - Baseline extended FAB roles: **primary container + shadow** (container), **on primary container** (icon), **on primary container** (label text). Baseline additional mappings exist for other container/icon combinations with equal legibility and functionality.
 - **Surface / surface container** color styles are still available but **no longer recommended**.
@@ -254,13 +254,13 @@ Two elements: **Close button** and **Menu item** (also called list item).
 - **Menu item** — must always have **label text**; icons shouldn't be removed since they make each item easy to identify (remove the icon only if necessary). The list item should always **hug its contents** and look consistent; avoid truncating text or setting fixed widths. **All FAB menu elements should be rounded.** Keep padding consistent between container↔icon, icon↔text, and text↔container.
 
 ### 3. Sizes / variants / configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| FAB menu | -- | Available |
+| Variant  | M3 | M3 Expressive |
+|----------|----|---------------|
+| FAB menu | -- | Available     |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Color | Primary set, secondary set, tertiary set | -- | Available |
+| Category | Configuration                            | M3 | M3 Expressive |
+|----------|------------------------------------------|----|---------------|
+| Color    | Primary set, secondary set, tertiary set | -- | Available     |
 
 - **FAB menu items share the same measurements as the medium button specs.**
 - **The close button should always be 56dp.**
@@ -273,10 +273,10 @@ Two elements: **Close button** and **Menu item** (also called list item).
 - Margins: **the FAB should always have 16dp margins**; a FAB menu opened from a FAB has matching **16dp** margins.
 - **Larger FABs place the FAB menu slightly higher, with larger margins underneath**, so the close button aligns to the top of the FAB:
   | Opened from | FAB margins | Close-button margin from bottom of screen |
-  |---|---|---|
-  | FAB | 16dp | 16dp |
-  | Medium FAB | 16dp | 40dp |
-  | Large FAB | 16dp | 56dp |
+  |-------------|-------------|-------------------------------------------|
+  | FAB         | 16dp        | 16dp                                      |
+  | Medium FAB  | 16dp        | 40dp                                      |
+  | Large FAB   | 16dp        | 56dp                                      |
 - **Large and extra large windows**: FAB and FAB menu margins increase from **16dp to 24dp**.
 - Remain anchored to the same corner or edge regardless of window size.
 - Pair with a FAB size suitable for the window size class — larger FABs are recommended for larger windows.
@@ -293,11 +293,11 @@ Two elements: **Close button** and **Menu item** (also called list item).
 
 ### 6. Color role mapping
 Twelve colors across the two elements, in three sets:
-| Set | Roles listed |
-|---|---|
-| Primary | on primary container, primary container, on primary, primary |
+| Set       | Roles listed                                                         |
+|-----------|----------------------------------------------------------------------|
+| Primary   | on primary container, primary container, on primary, primary         |
 | Secondary | on secondary container, secondary container, on secondary, secondary |
-| Tertiary | on tertiary container, tertiary container, on tertiary, tertiary |
+| Tertiary  | on tertiary container, tertiary container, on tertiary, tertiary     |
 
 - **Contrasting close button and item colors**; supports dynamic color; compatible with any FAB color style.
 - Pairing rule — use the color set that best matches the FAB color style:
@@ -350,11 +350,7 @@ Differences from M2: M2 — the speed dial used small round FABs. M3 — the FAB
 
 ## Gaps (specs referenced in these pages but with no value in the text)
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 - FAB / medium FAB / large FAB **size and padding measurements** — each is only an image ("FAB size measurements", "FAB padding measurements", and the same pair for medium and large). No dp heights, widths, icon sizes, or padding values in text.
 - **Corner radius / shape tokens** for FAB, medium FAB, large FAB, and for small/medium/large extended FABs — only the baseline extended FAB's 16dp corner radius is stated.

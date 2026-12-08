@@ -1,5 +1,4 @@
-Expert hints for battery drain, power rails, network traffic, and wake locks.
-keywords:
+Expert hints for battery drain, power rails, network traffic, and wake locks. keywords:
 - power
 - battery
 - wakelock

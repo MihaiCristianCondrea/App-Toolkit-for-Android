@@ -280,8 +280,7 @@ Choose the behavior that best suits the product and user needs. For example, an 
 
 Re-selecting the currently active destination should reset the scroll position to the top of the page.
 
-**Don't swipe between destinations**
-Swiping across the screen does not navigate between destinations, and is not supported by the navigation bar. Swipe behavior should be reserved for related items, such as cards in a carousel, or actions such as archiving a list item.
+**Don't swipe between destinations** Swiping across the screen does not navigate between destinations, and is not supported by the navigation bar. Swipe behavior should be reserved for related items, such as cards in a carousel, or actions such as archiving a list item.
 
 <video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmalod84x-GM3_Expressive_Nav-Bar_Guidelines_Behavior_Scrolling_32_IA_V04.mp4?alt=media&amp;token=146d9009-6749-4879-a3a9-b29b6d86ca98" title="Selecting the currently active nav item scrolls the page content back to the top."></video>
 

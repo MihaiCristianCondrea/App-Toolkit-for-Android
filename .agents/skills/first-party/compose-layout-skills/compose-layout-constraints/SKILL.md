@@ -1,6 +1,18 @@
 ---
 name: compose-layout-constraints
 description: Reason about Compose measurement policies, parent constraints, Row/Column/Box arrangement and alignment, weights, sizing, modifier order and adaptive layout. Load when children are misaligned, unexpectedly stretched, clipped, too tall or incorrectly sized.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-25'
+  keywords:
+  - jetpack compose
+  - constraints
+  - measurement
+  - alignment
+  - arrangement
+  - weights
+  - sizing
+  - modifier order
 ---
 
 # Compose layout constraints

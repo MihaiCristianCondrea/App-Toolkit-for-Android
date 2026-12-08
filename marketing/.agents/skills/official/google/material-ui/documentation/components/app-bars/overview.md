@@ -35,21 +35,20 @@ _Search app bar; Small; Medium flexible; Large flexible_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#AppBarRow(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1) |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/app-bars?hl=en |
-| LIT_IMPLEMENTATION | Web: Expressive | UNAVAILABLE |  |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/AppBar-class.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                                | Status      | URL                                                                                                                                                                 |
+|------------------------|-----------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md                                                         |
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android)             | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/TopAppBar.md                                                         |
+| LIT_IMPLEMENTATION     | Web                                     | UNAVAILABLE |                                                                                                                                                                     |
+| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive             | AVAILABLE   | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#AppBarRow(kotlin.Function1,androidx.compose.ui.Modifier,kotlin.Function1) |
+| JETPACK_IMPLEMENTATION | Jetpack Compose                         | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/app-bars?hl=en                                                                                          |
+| LIT_IMPLEMENTATION     | Web: Expressive                         | UNAVAILABLE |                                                                                                                                                                     |
+| FLUTTER_IMPLEMENTATION | Flutter                                 | AVAILABLE   | https://api.flutter.dev/flutter/material/AppBar-class.html                                                                                                          |
+| FIGMA                  | Design Kit (Figma)                      | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                                                                            |
 
 ## M3 Expressive update
 
-**May 2025**
-The new **search app bar** supports icons inside and outside the search bar, and centered text. It opens the [search view](../search/overview.md) component when selected.
+**May 2025** The new **search app bar** supports icons inside and outside the search bar, and centered text. It opens the [search view](../search/overview.md) component when selected.
 
 The new **medium flexible** and **large flexible** app bars come with significant improvements, and should replace **medium** and **large** app bars, which are no longer recommended. The **small** app bar is updated with the same flexible improvements. 
 

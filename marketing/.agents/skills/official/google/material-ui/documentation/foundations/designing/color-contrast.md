@@ -35,10 +35,10 @@ Contrast ratios represent how different one color is from another color, commonl
 
 **The W3C recommends the following contrasts for body text and image text**
 
-| Text type | Color contrast ratio |
-| --- | --- |
-| Large text (at 14 pt bold/18 pt regular and up) and graphics | At least 3:1 against the background |
-| Small text | At least 4.5:1 against the background |
+| Text type                                                    | Color contrast ratio                  |
+|--------------------------------------------------------------|---------------------------------------|
+| Large text (at 14 pt bold/18 pt regular and up) and graphics | At least 3:1 against the background   |
+| Small text                                                   | At least 4.5:1 against the background |
 
 Disabled states do not need to meet contrast requirements.
 

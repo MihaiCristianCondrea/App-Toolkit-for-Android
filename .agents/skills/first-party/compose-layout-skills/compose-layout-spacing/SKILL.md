@@ -1,6 +1,16 @@
 ---
 name: compose-layout-spacing
 description: Author and review Jetpack Compose padding, spacing, gutters, sibling arrangements, and reusable content padding. Load for Row, Column, Box, list item, card, form, section, and screen spacing changes, including spacing-related interaction regressions.
+metadata:
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-30'
+  keywords:
+  - jetpack compose
+  - padding
+  - spacing
+  - gutters
+  - arrangement
+  - content padding
 ---
 
 # Compose layout spacing

@@ -1,12 +1,8 @@
 ## 1. Host-evaluated local state (`rememberMutableRemoteInt` and `valueChange`)
 
-A Wear OS widget renders inside the system host process. Standard Jetpack
-Compose in-memory state (`mutableStateOf`, `mutableIntStateOf`) can't recompose
-when tapped on the watch surface.
+A Wear OS widget renders inside the system host process. Standard Jetpack Compose in-memory state (`mutableStateOf`, `mutableIntStateOf`) can't recompose when tapped on the watch surface.
 
-Allocate a remote state register with `rememberMutableRemoteInt(initialValue)`.
-Mutate it directly inside the host player using
-`valueChange(remoteInt, remoteInt + delta)` without an IPC round-trip:
+Allocate a remote state register with `rememberMutableRemoteInt(initialValue)`. Mutate it directly inside the host player using `valueChange(remoteInt, remoteInt + delta)` without an IPC round-trip:
 
 - Call `remoteInt.toRemoteString` as a **member function** on `RemoteInt` (for example, `"Label: ".rs + remoteInt.toRemoteString`). **NEVER** import `toRemoteString` as a top-level extension.
 
@@ -52,8 +48,7 @@ fun StatefulAdjusterSection() {
 
 ## 2. Activity launches and background refresh callbacks (`pendingIntentAction`)
 
-Use `pendingIntentAction` to launch an `Activity` (such as `MainActivity`) or
-dispatch a background `BroadcastReceiver` refresh when tapped:
+Use `pendingIntentAction` to launch an `Activity` (such as `MainActivity`) or dispatch a background `BroadcastReceiver` refresh when tapped:
 
 - Always pass a `(Context) -> PendingIntent` lambda: `pendingIntentAction { ctx -> PendingIntent.getActivity(...) }` or `pendingIntentAction { ctx -> PendingIntent.getBroadcast(...) }`.
 - Attach the returned `Action` either to `RemoteButton(onClick = action)` or to any container using `RemoteModifier.clickable(action)`.

@@ -1,20 +1,14 @@
 ## Description
 
-Use this document when adding or modifying pointer cursor behavior in a Jetpack
-Compose application targeting Android large screens and desktop environments.
+Use this document when adding or modifying pointer cursor behavior in a Jetpack Compose application targeting Android large screens and desktop environments.
 
 ## Workflow
 
-For each following step, search the whole codebase for the listed APIs, write
-down every match, and only then implement with
-`Modifier.pointerHoverIcon(icon)` on the element itself. Pick the cursor type
-from these steps yourself. Before finishing, re-run the searches:
-every match is either handled or skipped for a stated reason.
+For each following step, search the whole codebase for the listed APIs, write down every match, and only then implement with `Modifier.pointerHoverIcon(icon)` on the element itself. Pick the cursor type from these steps yourself. Before finishing, re-run the searches: every match is either handled or skipped for a stated reason.
 
 ### Step 1: Find and process draggable elements (Grab / Grabbing)
 
-Go through the app, find all the draggable elements that would benefit from
-adding a `TYPE_GRAB` / `TYPE_GRABBING` cursor.
+Go through the app, find all the draggable elements that would benefit from adding a `TYPE_GRAB` / `TYPE_GRABBING` cursor.
 
 - **Search for:** `dragAndDropSource`, `detectDragGesturesAfterLongPress`, reorderable list items, `draggable(` on movable content.
 - **Examples:** Reorderable list items, movable floating windows, map surfaces, draggable sliders, and custom drag-and-drop targets.

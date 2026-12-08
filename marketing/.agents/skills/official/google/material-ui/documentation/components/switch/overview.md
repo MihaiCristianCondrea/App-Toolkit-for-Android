@@ -30,13 +30,13 @@ _Switches can be toggled on and off_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
+| Type                   | Resource                    | Status    | URL                                                                                                      |
+|------------------------|-----------------------------|-----------|----------------------------------------------------------------------------------------------------------|
 | ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Switch.md |
-| LIT_IMPLEMENTATION | Web | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/switch.md |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/switch |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| LIT_IMPLEMENTATION     | Web                         | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/switch.md                  |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE | https://developer.android.com/develop/ui/compose/components/switch                                       |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html                                     |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE | https://www.figma.com/community/file/1035203688168086460                                                 |
 
 ## Differences from M2
 

@@ -47,7 +47,7 @@ If you are using images in your Carousel with a custom image matrix or other com
 In the images below, at the start of the carousel, we can see two large items, a medium item and a small item. At the end of the carousel, the arrangement shifts to become one small item, followed by a medium item, and finally two large items.
 
 | ![screenshot of carousel in catalog app with scroll position at 0](<https://lh3.googleusercontent.com/Q5PAFl0kJtvPGHel0TWAXN21Ym5Bal6SlaAkk33imuaKmDaQarDmkn6EgtPE31w0mMYFouo7R92edY5Iae_W81NHqWyv0rXF3mqFuNHVMrzICiLVTQk>) | ![screenshot of carousel in catalog app with scroll position at 100](<https://lh3.googleusercontent.com/6vKpHerJbKyf8Xm_3u8Kzkg_LpA-AEjxDuzzkK5hhfqbIkqA_oqJlAZ5E1p14Sus8Y7mRRhb4f1MVM7GzlGj4VtV18PeSRd4bcSSWNL1frlFC1jGSfM>) |
-| --- | --- |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 For more information on integrating the new Carousel component into your app, check out the full [developer documentation](https://github.com/material-components/material-components-android/blob/master/docs/components/Carousel.md).
 

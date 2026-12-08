@@ -55,8 +55,7 @@ Then sign in:
 codex mcp login creator-mcp
 ```
 
-**Cursor:**
-Add to `~/.cursor/mcp.json`:
+**Cursor:** Add to `~/.cursor/mcp.json`:
 ```json
 {"mcpServers":{"creator-mcp":{"url":"https://creator.mcp.lottiefiles.com/mcp"}}}
 ```

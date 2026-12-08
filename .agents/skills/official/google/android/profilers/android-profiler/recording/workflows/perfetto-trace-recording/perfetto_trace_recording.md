@@ -1,6 +1,4 @@
-Records Java/native heap dumps, system traces, or custom configs via
-Perfetto helper scripts on Android.
-keywords:
+Records Java/native heap dumps, system traces, or custom configs via Perfetto helper scripts on Android. keywords:
 - perfetto
 - record
 - system trace
@@ -9,16 +7,11 @@ keywords:
 
 ## - custom config
 
-> \[!IMPORTANT\] **Scope:** This guide is **strictly for recording traces on
-> Android devices** . For other platforms (Linux, macOS, or Chrome), refer to the
-> platform documentation on [perfetto.dev/docs](https://perfetto.dev/docs/).
+> \[!IMPORTANT\] **Scope:** This guide is **strictly for recording traces on Android devices** . For other platforms (Linux, macOS, or Chrome), refer to the platform documentation on [perfetto.dev/docs](https://perfetto.dev/docs/).
 
-Rather than running raw `adb` commands, use the official Perfetto helper
-scripts. They automatically handle pushing configurations, starting tracing
-daemons, pulling the trace file, and optionally opening it in the browser.
+Rather than running raw `adb` commands, use the official Perfetto helper scripts. They automatically handle pushing configurations, starting tracing daemons, pulling the trace file, and optionally opening it in the browser.
 
-Ensure **Developer options** and **USB debugging** are enabled, and your device
-is connected via USB before starting.
+Ensure **Developer options** and **USB debugging** are enabled, and your device is connected via USB before starting.
 
 *** ** * ** ***
 
@@ -46,13 +39,11 @@ curl -O "$TOOLS_URL/record_android_trace" && chmod +x record_android_trace
 
 ## 1. Memory Tracing
 
-Use these tools to analyze memory leaks, object retention, C/C++ allocations, or
-system-wide memory counters.
+Use these tools to analyze memory leaks, object retention, C/C++ allocations, or system-wide memory counters.
 
 ### A. Java Heap Dump (ART)
 
-Capture a snapshot of all Java objects in a process to investigate memory leaks.
-Reference docs: <https://perfetto.dev/docs/data-sources/java-heap-profiler>.
+Capture a snapshot of all Java objects in a process to investigate memory leaks. Reference docs: <https://perfetto.dev/docs/data-sources/java-heap-profiler>.
 
 ```bash
 # Trigger a Java heap dump for a specific app
@@ -61,8 +52,7 @@ Reference docs: <https://perfetto.dev/docs/data-sources/java-heap-profiler>.
 
 ### B. Native C/C++ Heap Profiling (heapprofd)
 
-Track C/C++ memory allocations (malloc/free) to find native leaks. Reference
-docs: <https://perfetto.dev/docs/data-sources/native-heap-profiler>.
+Track C/C++ memory allocations (malloc/free) to find native leaks. Reference docs: <https://perfetto.dev/docs/data-sources/native-heap-profiler>.
 
 ```bash
 # Profile native allocations for a specific app
@@ -74,18 +64,15 @@ docs: <https://perfetto.dev/docs/data-sources/native-heap-profiler>.
 
 ### C. System-wide Memory Counters
 
-Track RSS, Swap, and process stats over time. Reference docs:
-<https://perfetto.dev/docs/data-sources/memory-counters-sys-stats>.
+Track RSS, Swap, and process stats over time. Reference docs: <https://perfetto.dev/docs/data-sources/memory-counters-sys-stats>.
 
-**Note:** To record memory counters, you must use a custom config via
-`record_android_trace` (see Section 4).
+**Note:** To record memory counters, you must use a custom config via `record_android_trace` (see Section 4).
 
 *** ** * ** ***
 
 ## 2. Stack Sampling / Callstack Profiling (traced_perf)
 
-Identify CPU hotspots in C/C++ or Rust code by periodically sampling callstacks.
-Reference docs: <https://perfetto.dev/docs/data-sources/cpu-profiler>.
+Identify CPU hotspots in C/C++ or Rust code by periodically sampling callstacks. Reference docs: <https://perfetto.dev/docs/data-sources/cpu-profiler>.
 
 ```bash
 # Profile CPU usage by sampling callstacks at 100Hz (default) for 10 seconds
@@ -99,28 +86,22 @@ Reference docs: <https://perfetto.dev/docs/data-sources/cpu-profiler>.
 
 ## 3. System Tracing (CPU, Scheduling, \& ATrace)
 
-Investigate jank, slow transitions, CPU scheduling, and system calls. Reference
-docs: <https://perfetto.dev/docs/data-sources/ftrace>.
+Investigate jank, slow transitions, CPU scheduling, and system calls. Reference docs: <https://perfetto.dev/docs/data-sources/ftrace>.
 
-You can specify duration, buffer size, and categories directly on the command
-line:
+You can specify duration, buffer size, and categories directly on the command line:
 
 ```bash
 # Record scheduling, frequency, and window manager events for 5 seconds
 ./record_android_trace -t 5s -b 32mb sched gfx wm -a YOUR_APP_PACKAGE_NAME
 ```
 
-Common categories: `sched` (CPU scheduling), `freq` (CPU frequency), `gfx`
-(Graphics), `am` (Activity Manager), `wm` (Window Manager), `view` (View
-System).
+Common categories: `sched` (CPU scheduling), `freq` (CPU frequency), `gfx` (Graphics), `am` (Activity Manager), `wm` (Window Manager), `view` (View System).
 
 *** ** * ** ***
 
 ## 4. Custom Configs (Mix \& Match Data Sources)
 
-If you need a custom mixture of data sources (e.g., combining Java heap dumps
-with ftrace), or control that command-line flags do not offer (ring buffers,
-long traces, per-counter polling), synthesize a config:
+If you need a custom mixture of data sources (e.g., combining Java heap dumps with ftrace), or control that command-line flags do not offer (ring buffers, long traces, per-counter polling), synthesize a config:
 
 1. **Read the config reference:** `$SKILL_ROOT/recording/workflows/perfetto-trace-recording/references/trace_config_reference.md` explains config structure and data sources, pointing to exemplar configs in `$SKILL_ROOT/recording/workflows/perfetto-trace-recording/references/example-configs/` that you can start from and merge. For other sources, consult the official guide at <https://perfetto.dev/docs/data-sources/>.
 2. **Save the Config:** Write the synthesized text configuration to a local file (e.g., `config.pftxt`).
@@ -130,5 +111,4 @@ long traces, per-counter polling), synthesize a config:
 ./record_android_trace -c config.pftxt -o ./my_trace.perfetto-trace
 ```
 
-If the config has a typo, this fails fast with a parse error naming the bad
-field - fix the config and retry.
+If the config has a typo, this fails fast with a parse error naming the bad field - fix the config and retry.

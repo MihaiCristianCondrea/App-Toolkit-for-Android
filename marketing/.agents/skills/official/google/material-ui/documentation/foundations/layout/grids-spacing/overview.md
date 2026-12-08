@@ -27,11 +27,11 @@ _Layouts in Material are based on a grid that adapts across all screen sizes_
 
 ## Availability & resources
 
-| Type | Resource | Status |
-| --- | --- | --- |
-| Design | [M3 Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
-| [Spacing system & tokens](../../../styles/spacing/overview.md) | Available |  |
-| Implementation | [Jetpack Compose: Rulers](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/Ruler) | Available |
+| Type                                                           | Resource                                                                                                   | Status    |
+|----------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|-----------|
+| Design                                                         | [M3 Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460)                          | Available |
+| [Spacing system & tokens](../../../styles/spacing/overview.md) | Available                                                                                                  |           |
+| Implementation                                                 | [Jetpack Compose: Rulers](https://developer.android.com/reference/kotlin/androidx/compose/ui/layout/Ruler) | Available |
 
 ## What’s new
 

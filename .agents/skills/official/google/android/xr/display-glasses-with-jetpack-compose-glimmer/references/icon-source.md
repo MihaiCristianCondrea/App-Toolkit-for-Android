@@ -1,5 +1,4 @@
-When creating a Glimmer Icon component, refer to the following source code in
-`Icon.kt`:
+When creating a Glimmer Icon component, refer to the following source code in `Icon.kt`:
 
 
 ```kotlin

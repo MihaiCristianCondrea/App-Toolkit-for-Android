@@ -33,12 +33,12 @@ Loading indicators show the progress for a short wait time
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/LoadingIndicator.md |
-| LIT_IMPLEMENTATION | Web: Expressive | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#LoadingIndicator(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,kotlin.collections.List) |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                                | Status      | URL                                                                                                                                                                                                 |
+|------------------------|-----------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/LoadingIndicator.md                                                                                  |
+| LIT_IMPLEMENTATION     | Web: Expressive                         | UNAVAILABLE |                                                                                                                                                                                                     |
+| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive             | AVAILABLE   | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#LoadingIndicator(androidx.compose.ui.Modifier,androidx.compose.ui.graphics.Color,kotlin.collections.List) |
+| FIGMA                  | Design Kit (Figma)                      | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                                                                                                            |
 
 ## M3 Expressive update
 

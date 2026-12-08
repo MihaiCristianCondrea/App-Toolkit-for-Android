@@ -1,12 +1,6 @@
 # Scrub Rules: spoken-script de-AI catalog by tier (V3, 2026-09)
 
-Tiered rules for stripping AI tells from a TikTok spoken script and caption. The
-key difference from text-platform humanizing: the output is **spoken out loud**,
-so the bar is "would a person say this to a camera", not "is this grammatical".
-V3: vocabulary is scored by **density per script beat** (or caption
-paragraph), not deleted per word. Em dashes are **capped** in the caption and
-on cards, and are only breath marks in the spoken script. Forced rhythm is a
-tell, not a fix. See SKILL.md "What changed in V3" for the evidence.
+Tiered rules for stripping AI tells from a TikTok spoken script and caption. The key difference from text-platform humanizing: the output is **spoken out loud**, so the bar is "would a person say this to a camera", not "is this grammatical". V3: vocabulary is scored by **density per script beat** (or caption paragraph), not deleted per word. Em dashes are **capped** in the caption and on cards, and are only breath marks in the spoken script. Forced rhythm is a tell, not a fix. See SKILL.md "What changed in V3" for the evidence.
 
 ## Contents
 
@@ -22,9 +16,7 @@ tell, not a fix. See SKILL.md "What changed in V3" for the evidence.
 
 ## Density scoring (how every vocabulary rule is applied)
 
-The cluster principle: viewers hear AI from clusters of markers, not from any
-single word. One "notably" in a beat is a slip. "Notably", "comprehensive" and
-"leveraging" in the same 15 seconds is a script.
+The cluster principle: viewers hear AI from clusters of markers, not from any single word. One "notably" in a beat is a slip. "Notably", "comprehensive" and "leveraging" in the same 15 seconds is a script.
 
 ```python
 def score_beat(beat: str, markers: dict) -> dict:
@@ -50,14 +42,9 @@ def score_beat(beat: str, markers: dict) -> dict:
 
 Rules of application:
 - Score forensic markers separately: one hit = delete, no density threshold.
-- Script-level counts also matter for triads: a stacked, parallel or hollow
-  one is scrubbed on sight; of the natural ones only the first stays, the
-  second and any later one in the same script is rewritten (`triad_action()`).
-- Never replace a word with a synonym from the same list. "Leverage" to
-  "harness" is not a fix.
-- When you rewrite a beat, rewrite it in the speaker's register (their slang,
-  their pacing), not in "plain" register. Plainness at uniform temperature is
-  itself a fingerprint, and it sounds like one.
+- Script-level counts also matter for triads: a stacked, parallel or hollow one is scrubbed on sight; of the natural ones only the first stays, the second and any later one in the same script is rewritten (`triad_action()`).
+- Never replace a word with a synonym from the same list. "Leverage" to "harness" is not a fix.
+- When you rewrite a beat, rewrite it in the speaker's register (their slang, their pacing), not in "plain" register. Plainness at uniform temperature is itself a fingerprint, and it sounds like one.
 
 ---
 
@@ -65,19 +52,17 @@ Rules of application:
 
 Real model leakage. No human ever says or types these.
 
-| Pattern | Action |
-|---|---|
-| AI tool markers: `oaicite`, `contentReference`, `turn0search0`, `:contentReference[...]` | delete |
-| Knowledge-cutoff disclaimers: "As of my last update", "I cannot browse" | delete |
-| Template blanks: `[Your Name]`, `[insert hook]`, `[brand]` | flag, ask the user to fill |
-| Em dashes above the cap in the caption or on an on-screen card (see below) | replace the excess with a comma, colon, or a line break; never a period, never `..` (that is a teleprompter mark, script only) |
-| "Certainly!", "Sure, here is", "I hope this helps" wrappers | delete |
+| Pattern                                                                                  | Action                                                                                                                         |
+|------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| AI tool markers: `oaicite`, `contentReference`, `turn0search0`, `:contentReference[...]` | delete                                                                                                                         |
+| Knowledge-cutoff disclaimers: "As of my last update", "I cannot browse"                  | delete                                                                                                                         |
+| Template blanks: `[Your Name]`, `[insert hook]`, `[brand]`                               | flag, ask the user to fill                                                                                                     |
+| Em dashes above the cap in the caption or on an on-screen card (see below)               | replace the excess with a comma, colon, or a line break; never a period, never `..` (that is a teleprompter mark, script only) |
+| "Certainly!", "Sure, here is", "I hope this helps" wrappers                              | delete                                                                                                                         |
 
 ### Em dash cap (caption: about 1 per 100 words; card: at most 1; script: a breath mark)
 
-The character is not a tell: GPT-5.4 emits 1.43 em dashes per 1,000 words,
-below the human 3.23, and 29% of human captions on sibling platforms use one.
-Three surfaces, three rules:
+The character is not a tell: GPT-5.4 emits 1.43 em dashes per 1,000 words, below the human 3.23, and 29% of human captions on sibling platforms use one. Three surfaces, three rules:
 
 ```python
 def em_dash_excess(text: str, surface: str) -> int:
@@ -102,35 +87,34 @@ def em_dash_excess(text: str, surface: str) -> int:
 
 ## Tier 2 - Strict (default on): vocabulary markers (density-scored)
 
-Words no one says on camera. One in a beat is a slip; three is a script.
-Swap for the spoken equivalent when the beat is over threshold.
+Words no one says on camera. One in a beat is a slip; three is a script. Swap for the spoken equivalent when the beat is over threshold.
 
-| AI word | Say instead |
-|---|---|
-| significant | the number ("31 minutes", not "significant time") |
-| crucial | cut, or "the" |
-| notably / particularly | cut |
-| comprehensive / holistic | full / whole |
-| insight(s) | say the thing you learned |
-| leverage / utilize / harness | use |
-| facilitate | help / run |
-| streamline | speed up / simplify |
-| robust | solid |
-| seamless | smooth |
-| landscape | space / scene |
-| nuanced | specific |
-| multifaceted | cut |
-| elevate | lift / level up (only if the speaker says that) |
-| empower | let |
-| delve into | look at / get into |
-| navigate | handle / deal with |
-| unlock | get / open up |
-| foster | build |
-| cultivate | grow |
-| fundamentally / essentially / ultimately | (cut entirely) |
-| myriad | lots of / tons of |
-| in order to | to |
-| moreover / furthermore | (cut, start a new sentence) |
+| AI word                                  | Say instead                                       |
+|------------------------------------------|---------------------------------------------------|
+| significant                              | the number ("31 minutes", not "significant time") |
+| crucial                                  | cut, or "the"                                     |
+| notably / particularly                   | cut                                               |
+| comprehensive / holistic                 | full / whole                                      |
+| insight(s)                               | say the thing you learned                         |
+| leverage / utilize / harness             | use                                               |
+| facilitate                               | help / run                                        |
+| streamline                               | speed up / simplify                               |
+| robust                                   | solid                                             |
+| seamless                                 | smooth                                            |
+| landscape                                | space / scene                                     |
+| nuanced                                  | specific                                          |
+| multifaceted                             | cut                                               |
+| elevate                                  | lift / level up (only if the speaker says that)   |
+| empower                                  | let                                               |
+| delve into                               | look at / get into                                |
+| navigate                                 | handle / deal with                                |
+| unlock                                   | get / open up                                     |
+| foster                                   | build                                             |
+| cultivate                                | grow                                              |
+| fundamentally / essentially / ultimately | (cut entirely)                                    |
+| myriad                                   | lots of / tons of                                 |
+| in order to                              | to                                                |
+| moreover / furthermore                   | (cut, start a new sentence)                       |
 
 ### Grammar markers (density-scored; the 2026 structural signature)
 
@@ -179,16 +163,11 @@ REVEAL_BRIDGES = [
 
 ### Negative parallelism (single hit = rewrite)
 
-Strip the "not X, but Y" / "it isn't about X, it's about Y" constructions and
-every sibling form. Rewrite as a flat claim in the speaker's voice.
+Strip the "not X, but Y" / "it isn't about X, it's about Y" constructions and every sibling form. Rewrite as a flat claim in the speaker's voice.
 
 ### Rule of three (strict at density; one natural triad is allowed)
 
-Tricolon runs at 2x the expert-human rate across 2026 models, and read aloud
-a perfect one ("learn, grow, succeed") is the most audible tell there is. The
-tell is the stacked, perfectly parallel or hollow triad and the repeat, not
-the form: one natural triple with concrete items ("the tripod, the ring light,
-the $12 clamp") is how people talk.
+Tricolon runs at 2x the expert-human rate across 2026 models, and read aloud a perfect one ("learn, grow, succeed") is the most audible tell there is. The tell is the stacked, perfectly parallel or hollow triad and the repeat, not the form: one natural triple with concrete items ("the tripod, the ring light, the $12 clamp") is how people talk.
 
 ```python
 def detect_triads(text: str) -> list:
@@ -239,53 +218,47 @@ def triad_action(triads: list) -> list:
 
 ### Dead filler (spoken-word specific; single hit = cut)
 
-| Phrase | Action |
-|---|---|
-| "Hey guys" / "what's up everyone" | cut; open on the payoff |
-| "In this video, I will.." / "today I want to talk about" | cut; state the promise |
-| "without further ado" | cut |
-| "don't forget to like and subscribe" | cut; one clear ask if any |
-| "thanks for watching" | cut; end on the loop-close line |
-| "at the end of the day" | cut |
-| "game-changer" / "deep dive" / "dive in" | name the actual thing |
-| "in today's fast-paced world" / "in the age of AI" | cut |
+| Phrase                                                   | Action                          |
+|----------------------------------------------------------|---------------------------------|
+| "Hey guys" / "what's up everyone"                        | cut; open on the payoff         |
+| "In this video, I will.." / "today I want to talk about" | cut; state the promise          |
+| "without further ado"                                    | cut                             |
+| "don't forget to like and subscribe"                     | cut; one clear ask if any       |
+| "thanks for watching"                                    | cut; end on the loop-close line |
+| "at the end of the day"                                  | cut                             |
+| "game-changer" / "deep dive" / "dive in"                 | name the actual thing           |
+| "in today's fast-paced world" / "in the age of AI"       | cut                             |
 
 ### Dead closers (caption and script; single hit = rewrite)
 
-Generic engagement-bait closers read as AI on TikTok the same as everywhere.
-Rewrite to one specific ask tied to this video's content, or end on the
-loop-close line with no ask at all.
+Generic engagement-bait closers read as AI on TikTok the same as everywhere. Rewrite to one specific ask tied to this video's content, or end on the loop-close line with no ask at all.
 
-| Closer | Action |
-|---|---|
-| "What do you think?" | rewrite to a specific ask, or cut |
-| "Drop your thoughts below" / "drop them below" | rewrite to a specific ask |
-| "Let me know in the comments" (bare, no subject) | rewrite: name what to comment |
-| "Comment below!" | rewrite to a specific ask |
-| "Tag someone who needs this" | cut |
-| "Let that sink in." | cut |
+| Closer                                           | Action                            |
+|--------------------------------------------------|-----------------------------------|
+| "What do you think?"                             | rewrite to a specific ask, or cut |
+| "Drop your thoughts below" / "drop them below"   | rewrite to a specific ask         |
+| "Let me know in the comments" (bare, no subject) | rewrite: name what to comment     |
+| "Comment below!"                                 | rewrite to a specific ask         |
+| "Tag someone who needs this"                     | cut                               |
+| "Let that sink in."                              | cut                               |
 
-A specific ask names the thing: "what would you cut first?", "team 5am or team
-midnight?", "what's your onboarding horror story?". If no specific ask fits,
-end the caption on the claim.
+A specific ask names the thing: "what would you cut first?", "team 5am or team midnight?", "what's your onboarding horror story?". If no specific ask fits, end the caption on the claim.
 
 ## Tier 3 - Spoken-word fixes (Pass 2, the part text humanizers miss)
 
-Register first, rhythm never manufactured. Spoken lines are naturally short,
-so there is nothing to "vary"; the jobs are sayability, removing staged drama,
-and un-flattening only a teleprompter-flat run.
+Register first, rhythm never manufactured. Spoken lines are naturally short, so there is nothing to "vary"; the jobs are sayability, removing staged drama, and un-flattening only a teleprompter-flat run.
 
-| Tell | Fix |
-|---|---|
-| Full grammatical sentence | contraction + natural fragment: "It is important to note that" -> "and here is the thing" |
-| Perfect tricolon ("faster, cheaper, easier") | keep two, make one specific |
-| A line that needs two breaths | split it at the natural breath, never at a dramatic pause |
-| Passive voice ("mistakes were made") | active: "i messed up the first take" |
-| Hedges stacked ("I think maybe it could possibly") | one confident claim (and never add a hedge back) |
-| The hook and the on-screen text identical | rewrite one to a different angle |
-| Teleprompter-flat run: 4+ consecutive lines the same length, none carrying a real clause | let the ONE line carrying the most content take a clause (because / when / after). Once. Never insert a short punch line between long ones; the inserted punch is the humanizer fingerprint |
-| Staged drama: "No X. No Y. Just Z.", "The result?", "Simple. Effective. Easy.", one-word lines for effect, "Why? Because.." | merge into one spoken sentence |
-| Long/short/long/short seesaw across the script | fold the second short line back in; the seesaw sounds like a humanizer |
+| Tell                                                                                                                        | Fix                                                                                                                                                                                         |
+|-----------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Full grammatical sentence                                                                                                   | contraction + natural fragment: "It is important to note that" -> "and here is the thing"                                                                                                   |
+| Perfect tricolon ("faster, cheaper, easier")                                                                                | keep two, make one specific                                                                                                                                                                 |
+| A line that needs two breaths                                                                                               | split it at the natural breath, never at a dramatic pause                                                                                                                                   |
+| Passive voice ("mistakes were made")                                                                                        | active: "i messed up the first take"                                                                                                                                                        |
+| Hedges stacked ("I think maybe it could possibly")                                                                          | one confident claim (and never add a hedge back)                                                                                                                                            |
+| The hook and the on-screen text identical                                                                                   | rewrite one to a different angle                                                                                                                                                            |
+| Teleprompter-flat run: 4+ consecutive lines the same length, none carrying a real clause                                    | let the ONE line carrying the most content take a clause (because / when / after). Once. Never insert a short punch line between long ones; the inserted punch is the humanizer fingerprint |
+| Staged drama: "No X. No Y. Just Z.", "The result?", "Simple. Effective. Easy.", one-word lines for effect, "Why? Because.." | merge into one spoken sentence                                                                                                                                                              |
+| Long/short/long/short seesaw across the script                                                                              | fold the second short line back in; the seesaw sounds like a humanizer                                                                                                                      |
 
 ```python
 STACCATO_TELLS = [
@@ -305,20 +278,13 @@ STACCATO_TELLS = [
 
 Require at least the first two where the content allows:
 
-- **1 odd-precision number WITH a referent** in the hook ("47 minutes on the
-  third take", "3 takes", "$12 at the hardware store"). A bare "47" is not a
-  fingerprint; the referent is.
+- **1 odd-precision number WITH a referent** in the hook ("47 minutes on the third take", "3 takes", "$12 at the hardware store"). A bare "47" is not a fingerprint; the referent is.
 - **1 named entity** (a real tool, app, person, place).
-- **1 first-person concrete detail** ("the third take", "my 2am edit", "the
-  comment that started this").
-- **1 flat, dated, uncomfortable fact** with no framing sentence around it
-  ("the client fired us 9 hours before the demo"). Not "not gonna lie, this
-  one hurt: ...". The fact carries the vulnerability; the frame is the tell.
-- **the speaker's real register** (their slang, their pacing). Match voice
-  samples if provided.
+- **1 first-person concrete detail** ("the third take", "my 2am edit", "the comment that started this").
+- **1 flat, dated, uncomfortable fact** with no framing sentence around it ("the client fired us 9 hours before the demo"). Not "not gonna lie, this one hurt: ...". The fact carries the vulnerability; the frame is the tell.
+- **the speaker's real register** (their slang, their pacing). Match voice samples if provided.
 
-Never fabricate a number or a detail. If the script needs one and the user did
-not give it, ask.
+Never fabricate a number or a detail. If the script needs one and the user did not give it, ask.
 
 ```python
 SINCERITY_MARKERS = [
@@ -333,16 +299,13 @@ SINCERITY_MARKERS = [
 
 ## The read-aloud test (run last)
 
-Read the final script out loud at TikTok pace (faster than you think). Flag any
-line where you:
+Read the final script out loud at TikTok pace (faster than you think). Flag any line where you:
 - run out of breath before the end,
 - stumble on a clause,
 - hear a word you would never say to a friend,
-- hear a rhythm you would never use (a staged punch line, a "No X. No Y."
-  beat, a one-word line for effect).
+- hear a rhythm you would never use (a staged punch line, a "No X. No Y." beat, a one-word line for effect).
 
-If a line fails the read-aloud test, it fails, no matter how clean it looks on the
-page.
+If a line fails the read-aloud test, it fails, no matter how clean it looks on the page.
 
 ## Preserve these (speaker voice, do not scrub)
 
@@ -354,8 +317,6 @@ page.
 - "POV:" when the video is a POV
 - Contractions everywhere
 - Specific numbers with referents and named entities (add MORE, never remove)
-- The speaker's reactions and opinions, including a blunt one. Flat tone
-  across a whole script is a humanizer fingerprint, and it sounds like one
-- A single common-word marker in a beat ("robust" for a tripod). One is a slip,
-  not a script
+- The speaker's reactions and opinions, including a blunt one. Flat tone across a whole script is a humanizer fingerprint, and it sounds like one
+- A single common-word marker in a beat ("robust" for a tripod). One is a slip, not a script
 - Their actual story. Never invent a detail to make a hook land

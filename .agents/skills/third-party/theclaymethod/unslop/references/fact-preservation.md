@@ -118,14 +118,14 @@ After transformation:
 - No fact inversions or significant alterations
 
 ### Fail Examples
-| Original | Output | Problem |
-|----------|--------|---------|
-| "$47.3M revenue" | "$47M revenue" | Precision lost |
-| "23% increase" | "significant increase" | Number removed |
-| "John Smith, CEO" | "the CEO" | Name removed |
-| "https://example.com" | "[link]" | URL removed |
-| "Q3 2024" | "recently" | Date removed |
-| "does not support" | "partially supports" | Meaning inverted |
+| Original              | Output                 | Problem          |
+|-----------------------|------------------------|------------------|
+| "$47.3M revenue"      | "$47M revenue"         | Precision lost   |
+| "23% increase"        | "significant increase" | Number removed   |
+| "John Smith, CEO"     | "the CEO"              | Name removed     |
+| "https://example.com" | "[link]"               | URL removed      |
+| "Q3 2024"             | "recently"             | Date removed     |
+| "does not support"    | "partially supports"   | Meaning inverted |
 
 ---
 
@@ -155,15 +155,15 @@ Quote text and attribution both required:
 
 ## Quick Reference
 
-| Type | Example | Modifiable? |
-|------|---------|-------------|
-| Currency | $47.3M | NO - exact |
-| Percentage | 23% | NO - exact |
-| Date | Q3 2024 | NO - exact |
-| Person | John Smith | NO - exact |
-| Company | Acme Corp | NO - exact |
-| URL | https://... | NO - exact |
-| Code | `function()` | NO - exact |
-| Quote | "..." | NO - exact |
-| Causal | A caused B | YES - preserve meaning |
-| Comparison | 3x faster | YES - preserve numbers |
+| Type       | Example      | Modifiable?            |
+|------------|--------------|------------------------|
+| Currency   | $47.3M       | NO - exact             |
+| Percentage | 23%          | NO - exact             |
+| Date       | Q3 2024      | NO - exact             |
+| Person     | John Smith   | NO - exact             |
+| Company    | Acme Corp    | NO - exact             |
+| URL        | https://...  | NO - exact             |
+| Code       | `function()` | NO - exact             |
+| Quote      | "..."        | NO - exact             |
+| Causal     | A caused B   | YES - preserve meaning |
+| Comparison | 3x faster    | YES - preserve numbers |

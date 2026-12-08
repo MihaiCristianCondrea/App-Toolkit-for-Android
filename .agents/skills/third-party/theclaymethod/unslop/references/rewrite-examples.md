@@ -1,8 +1,6 @@
 # Rewrite examples
 
-These compact examples are executable documentation. They illustrate removal
-of stock framing and inflated abstraction; they do not override the core
-contract.
+These compact examples are executable documentation. They illustrate removal of stock framing and inflated abstraction; they do not override the core contract.
 
 **Input:**
 > Here's the thing: building products is hard. Not because the technology is complex. Because people are complex. Let that sink in.

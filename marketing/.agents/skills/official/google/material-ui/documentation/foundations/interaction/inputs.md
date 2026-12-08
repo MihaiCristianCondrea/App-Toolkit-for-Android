@@ -80,16 +80,16 @@ People can use external inputs like a mouse, keyboard, or stylus with their phon
 
 Depending on the input device, designers and developers can implement behaviors that meet standard conventions and user expectations.
 
-| Input device action | Anticipated behavior |
-| --- | --- |
-| Mouse and trackpad movement | Show a mouse cursor on the screen |
-| Primary click | Treat mouse clicks differently than touch events |
-| Secondary click | Activate context menus |
-| Hover | Change component states |
-| Highlight | Allow text to be selected by the mouse cursor |
-| Mouse wheel and trackpad two finger drag | Scroll list vertically and horizontally |
-| Trackpad pinch | Zoom an element or page |
-| Physical keyboard | Hide and show on screen keyboard |
+| Input device action                      | Anticipated behavior                             |
+|------------------------------------------|--------------------------------------------------|
+| Mouse and trackpad movement              | Show a mouse cursor on the screen                |
+| Primary click                            | Treat mouse clicks differently than touch events |
+| Secondary click                          | Activate context menus                           |
+| Hover                                    | Change component states                          |
+| Highlight                                | Allow text to be selected by the mouse cursor    |
+| Mouse wheel and trackpad two finger drag | Scroll list vertically and horizontally          |
+| Trackpad pinch                           | Zoom an element or page                          |
+| Physical keyboard                        | Hide and show on screen keyboard                 |
 
 ## Mouse and cursor interactions
 

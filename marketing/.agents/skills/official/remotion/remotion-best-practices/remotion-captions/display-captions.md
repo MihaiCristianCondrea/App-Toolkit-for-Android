@@ -13,8 +13,7 @@ This guide explains how to display captions in Remotion, assuming you already ha
 
 Read [Transcribing audio](transcribe-captions.md) for how to generate captions.
 
-First, the [`@remotion/captions`](https://www.remotion.dev/docs/captions.md) package needs to be installed.
-If it is not installed, use the following command:
+First, the [`@remotion/captions`](https://www.remotion.dev/docs/captions.md) package needs to be installed. If it is not installed, use the following command:
 
 ```bash
 npx remotion add @remotion/captions # If project uses npm
@@ -33,8 +32,7 @@ Fetch its source code from https://www.remotion.dev/elements/captions/basic-capt
 
 ## Displaying captions alongside video content
 
-Keep each clip's video and captions inside the same `<Sequence>` or `<TransitionSeries.Sequence>`.
-Put the clip's `trimBefore`, `durationInFrames`, and `playbackRate` on that shared parent so trimming or changing the speed affects both.  
+Keep each clip's video and captions inside the same `<Sequence>` or `<TransitionSeries.Sequence>`. Put the clip's `trimBefore`, `durationInFrames`, and `playbackRate` on that shared parent so trimming or changing the speed affects both.  
 For independently positioned clips, put `from` on the shared `<Sequence>` too.
 
 Give every captioned clip its own group and inline caption array; do not combine captions from multiple clips into one overlay outside the scene timeline.  
@@ -46,9 +44,7 @@ The Caption editor writes back to the array literal on the selected `<BasicCapti
 Passing a variable or component prop such as `captions={captions}` leaves no source array for the editor to update.  
 If the captions were transcribed to a JSON file, copy its contents into the prop.
 
-Give the caption area a width and position it over the video. In this
-1920px-wide composition, the 900px caption area is centered by translating it
-`(1920 - 900) / 2 = 510` pixels from the left:
+Give the caption area a width and position it over the video. In this 1920px-wide composition, the 900px caption area is centered by translating it `(1920 - 900) / 2 = 510` pixels from the left:
 
 ```tsx title="src/MyComposition.tsx"
 import { Video } from "@remotion/media";
@@ -158,9 +154,7 @@ export const RemotionRoot = () => {
 };
 ```
 
-To change a captioned clip's speed, set `playbackRate` on its shared sequence.
-`durationInFrames` selects a range of source frames; the group occupies `durationInFrames / playbackRate` frames in its parent timeline.
-Update the composition duration when changing the total timeline length.
+To change a captioned clip's speed, set `playbackRate` on its shared sequence. `durationInFrames` selects a range of source frames; the group occupies `durationInFrames / playbackRate` frames in its parent timeline. Update the composition duration when changing the total timeline length.
 
 If a caption has `pageBreakAfter: true`, the current page ends after that caption and the next caption starts a new page.
 

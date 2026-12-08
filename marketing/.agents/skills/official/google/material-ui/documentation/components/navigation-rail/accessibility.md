@@ -118,10 +118,10 @@ _Avoid using the same unfilled icon style for both selected and unselected items
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab / Arrows | Navigate between interactive elements |
-| Space / Enter | Selects an interactive element |
+| Keys          | Actions                               |
+|---------------|---------------------------------------|
+| Tab / Arrows  | Navigate between interactive elements |
+| Space / Enter | Selects an interactive element        |
 
 ## Labeling elements
 

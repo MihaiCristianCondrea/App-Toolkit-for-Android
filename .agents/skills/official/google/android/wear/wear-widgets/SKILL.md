@@ -21,9 +21,7 @@ metadata:
   - TileService
 ---
 
-Wear OS widgets use `androidx.glance.wear` (`GlanceWearWidget` and
-`GlanceWearWidgetService`) with `androidx.compose.remote` (Remote Compose).
-They serialize declarative UI and state documents to the watch host process.
+Wear OS widgets use `androidx.glance.wear` (`GlanceWearWidget` and `GlanceWearWidgetService`) with `androidx.compose.remote` (Remote Compose). They serialize declarative UI and state documents to the watch host process.
 
 ## Prerequisites and setup
 
@@ -54,12 +52,7 @@ dependencies {
 
 ### Step 1: Configure AndroidManifest.xml and provider XML
 
-Register the `GlanceWearWidgetService` subclass in
-`app/src/main/AndroidManifest.xml` with the `BIND_TILE_PROVIDER` permission and
-`BIND_WIDGET_PROVIDER` intent action. Attach `<meta-data>` pointing to an
-`@xml/` `<wearwidget-provider>` resource with `SMALL` and `LARGE` `<container>`
-entries. When configuring the service, provider XML, or legacy `TileService`
-migration, you MUST follow [Widget service and manifest reference](references/widget-service-and-manifest.md).
+Register the `GlanceWearWidgetService` subclass in `app/src/main/AndroidManifest.xml` with the `BIND_TILE_PROVIDER` permission and `BIND_WIDGET_PROVIDER` intent action. Attach `<meta-data>` pointing to an `@xml/` `<wearwidget-provider>` resource with `SMALL` and `LARGE` `<container>` entries. When configuring the service, provider XML, or legacy `TileService` migration, you MUST follow [Widget service and manifest reference](references/widget-service-and-manifest.md).
 
 ```xml
 <service
@@ -77,9 +70,7 @@ migration, you MUST follow [Widget service and manifest reference](references/wi
 
 ### Step 2: Implement GlanceWearWidget and GlanceWearWidgetService
 
-Extend `GlanceWearWidget` and override `provideWidgetData` returning
-`WearWidgetDocument`. Annotate the `GlanceWearWidgetService` subclass with
-`@AssociateWithGlanceWearWidget` for static provider resolution:
+Extend `GlanceWearWidget` and override `provideWidgetData` returning `WearWidgetDocument`. Annotate the `GlanceWearWidgetService` subclass with `@AssociateWithGlanceWearWidget` for static provider resolution:
 
 ```kotlin
 // WRONG: Mobile GlanceAppWidget API (don't use on Wear OS)
@@ -108,10 +99,7 @@ class MyWidget : GlanceWearWidget() {
 
 ### Step 3: Build Remote Compose layouts, state, and actions
 
-Remote Compose evaluates UI and state inside the Wear OS host process rather
-than the app process. When building adaptive layouts or full-bleed backgrounds,
-you MUST follow [Remote Compose layouts reference](references/remote-compose-layouts.md). When implementing state
-or click actions, you MUST follow [State and actions reference](references/state-and-actions.md).
+Remote Compose evaluates UI and state inside the Wear OS host process rather than the app process. When building adaptive layouts or full-bleed backgrounds, you MUST follow [Remote Compose layouts reference](references/remote-compose-layouts.md). When implementing state or click actions, you MUST follow [State and actions reference](references/state-and-actions.md).
 
 - **Remote value wrappers** : Convert primitives using `.rs` (`RemoteString`), `.rc` (`RemoteColor`), `.rdp` (`RemoteDp`), and `.ri` (`RemoteInt`). Format integers with the `RemoteInt.toRemoteString` member method.
 - **Adaptive container sizing** : Branch layout density, typography, and item counts on `params.containerType` (`ContainerInfo.CONTAINER_TYPE_SMALL` versus `ContainerInfo.CONTAINER_TYPE_LARGE`).
@@ -130,31 +118,31 @@ or click actions, you MUST follow [State and actions reference](references/state
 
 Use this sample table to load complete implementation patterns and imports:
 
-| Capability or API surface | Reference guide |
-|---|---|
-| `GlanceWearWidget`, `GlanceWearWidgetService`, `AndroidManifest.xml`, `<wearwidget-provider>`, legacy `TileService` migration | [Widget service and manifest reference](references/widget-service-and-manifest.md) |
-| `RemoteBox`, `RemoteColumn`, `RemoteRow`, `RemoteText`, `RemoteImage`, `ContainerInfo` (`SMALL` and `LARGE` adaptive layouts) | [Remote Compose layouts reference](references/remote-compose-layouts.md) |
-| `RemoteButton`, `rememberMutableRemoteInt`, `valueChange`, `pendingIntentAction`, `BroadcastReceiver`, `triggerUpdateAll` | [State and actions reference](references/state-and-actions.md) |
-| `WearWidgetPreview`, `SquircleAllWidgetPreviewParams`, `RoundAllWidgetPreviewParams`, `RectangularAllWidgetPreviewParams`, picker PNGs, `captureRawContent` tests | [Previews and testing reference](references/previews-and-testing.md) |
+| Capability or API surface                                                                                                                                         | Reference guide                                                                    |
+|-------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------|
+| `GlanceWearWidget`, `GlanceWearWidgetService`, `AndroidManifest.xml`, `<wearwidget-provider>`, legacy `TileService` migration                                     | [Widget service and manifest reference](references/widget-service-and-manifest.md) |
+| `RemoteBox`, `RemoteColumn`, `RemoteRow`, `RemoteText`, `RemoteImage`, `ContainerInfo` (`SMALL` and `LARGE` adaptive layouts)                                     | [Remote Compose layouts reference](references/remote-compose-layouts.md)           |
+| `RemoteButton`, `rememberMutableRemoteInt`, `valueChange`, `pendingIntentAction`, `BroadcastReceiver`, `triggerUpdateAll`                                         | [State and actions reference](references/state-and-actions.md)                     |
+| `WearWidgetPreview`, `SquircleAllWidgetPreviewParams`, `RoundAllWidgetPreviewParams`, `RectangularAllWidgetPreviewParams`, picker PNGs, `captureRawContent` tests | [Previews and testing reference](references/previews-and-testing.md)               |
 
 ### Legacy ProtoLayout and mobile Glance equivalents
 
-| Legacy or mobile API | Wear OS widget API | Action to take |
-|---|---|---|
-| `androidx.wear.tiles.TileService` | `GlanceWearWidgetService` + `GlanceWearWidget` | Replace service and annotate with `@AssociateWithGlanceWearWidget`. |
-| `GlanceAppWidget` / `provideGlance` | `GlanceWearWidget` / `provideWidgetData` | Return `WearWidgetDocument` from `provideWidgetData`. |
-| `LayoutElementBuilders` / `primaryLayout` | `RemoteColumn`, `RemoteRow`, `RemoteBox` | Build layouts with `@RemoteComposable` functions. |
-| `mutableStateOf` / `mutableIntStateOf` | `rememberMutableRemoteInt` + `valueChange` | Mutate remote state declaratively using `valueChange`. |
-| `ModifiersBuilders.Clickable` | `RemoteModifier.clickable(pendingIntentAction { ... })` | Pass a `(Context) -> PendingIntent` lambda to `pendingIntentAction`. |
+| Legacy or mobile API                      | Wear OS widget API                                      | Action to take                                                       |
+|-------------------------------------------|---------------------------------------------------------|----------------------------------------------------------------------|
+| `androidx.wear.tiles.TileService`         | `GlanceWearWidgetService` + `GlanceWearWidget`          | Replace service and annotate with `@AssociateWithGlanceWearWidget`.  |
+| `GlanceAppWidget` / `provideGlance`       | `GlanceWearWidget` / `provideWidgetData`                | Return `WearWidgetDocument` from `provideWidgetData`.                |
+| `LayoutElementBuilders` / `primaryLayout` | `RemoteColumn`, `RemoteRow`, `RemoteBox`                | Build layouts with `@RemoteComposable` functions.                    |
+| `mutableStateOf` / `mutableIntStateOf`    | `rememberMutableRemoteInt` + `valueChange`              | Mutate remote state declaratively using `valueChange`.               |
+| `ModifiersBuilders.Clickable`             | `RemoteModifier.clickable(pendingIntentAction { ... })` | Pass a `(Context) -> PendingIntent` lambda to `pendingIntentAction`. |
 
 ## Troubleshooting
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| Unresolved reference `GlanceWearWidget` | Missing `androidx.glance.wear:wear:{GLANCE_WEAR_VERSION}` or low `compileSdk` | Set `compileSdk = 37` and add `androidx.glance.wear:wear:{GLANCE_WEAR_VERSION}`. |
-| Unresolved reference `toRemoteString` | Imported `toRemoteString` as top-level extension | Remove the import; call `remoteInt.toRemoteString` as a member method. |
-| Type mismatch on `pendingIntentAction` | Passed bare `PendingIntent` instead of lambda | Wrap in a lambda: `pendingIntentAction { ctx -> pendingIntent }`. |
-| Unresolved `wear.tiles` or `protolayout` references after migration | Other classes or source sets in the module still use legacy tile APIs | Migrate or update the remaining references before removing legacy `wear.tiles` and `protolayout` dependencies from `build.gradle.kts`. |
+| Symptom                                                             | Cause                                                                         | Fix                                                                                                                                    |
+|---------------------------------------------------------------------|-------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------|
+| Unresolved reference `GlanceWearWidget`                             | Missing `androidx.glance.wear:wear:{GLANCE_WEAR_VERSION}` or low `compileSdk` | Set `compileSdk = 37` and add `androidx.glance.wear:wear:{GLANCE_WEAR_VERSION}`.                                                       |
+| Unresolved reference `toRemoteString`                               | Imported `toRemoteString` as top-level extension                              | Remove the import; call `remoteInt.toRemoteString` as a member method.                                                                 |
+| Type mismatch on `pendingIntentAction`                              | Passed bare `PendingIntent` instead of lambda                                 | Wrap in a lambda: `pendingIntentAction { ctx -> pendingIntent }`.                                                                      |
+| Unresolved `wear.tiles` or `protolayout` references after migration | Other classes or source sets in the module still use legacy tile APIs         | Migrate or update the remaining references before removing legacy `wear.tiles` and `protolayout` dependencies from `build.gradle.kts`. |
 
 ## Verification
 

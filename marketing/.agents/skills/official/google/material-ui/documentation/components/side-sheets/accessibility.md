@@ -43,10 +43,10 @@ _Visible focus shown on the available actions within a side sheet: Headline; Clo
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Focus lands on (non-disabled) icon button |
-| **Space** or **Enter** | Activates the (non-disabled) icon button |
+| Keys                   | Actions                                   |
+|------------------------|-------------------------------------------|
+| **Tab**                | Focus lands on (non-disabled) icon button |
+| **Space** or **Enter** | Activates the (non-disabled) icon button  |
 
 ## Labeling
 

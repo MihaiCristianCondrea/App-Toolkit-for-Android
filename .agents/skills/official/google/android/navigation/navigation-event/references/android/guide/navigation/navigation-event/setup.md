@@ -1,14 +1,10 @@
-To set up your development environment for `NavigationEvent`, follow these
-steps.
+To set up your development environment for `NavigationEvent`, follow these steps.
 
 ## Declare dependencies
 
-1. Add the `navigationevent` artifact to your project. This is the core library
-   containing the shared `NavigationEventDispatcher` and `NavigationEventHandler`
-   classes.
+1. Add the `navigationevent` artifact to your project. This is the core library containing the shared `NavigationEventDispatcher` and `NavigationEventHandler` classes.
 
-   For Jetpack Compose integration, you also need to add the corresponding
-   Compose artifact:
+   For Jetpack Compose integration, you also need to add the corresponding Compose artifact:
 
    ```toml
    [versions]

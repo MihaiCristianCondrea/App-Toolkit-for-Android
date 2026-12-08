@@ -5,20 +5,20 @@ description: >
    documentation, social captions, and commit messages. Bans em dashes, en dashes,
    emojis, and generic AI copywriting cliches. Defines Kotlin API documentation and module README standards.
 metadata:
-   author: Mihai-Cristian Condrea
-   last-updated: '2026-11-22'
-   keywords:
-      - writing-style
-      - punctuation
-      - tone-of-voice
-      - no-em-dashes
-      - no-emojis
-      - human-copy
-      - documentation
-      - kdoc
-      - dokka
-      - mermaid
-      - code comments
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-12-08'
+  keywords:
+  - writing-style
+  - punctuation
+  - tone-of-voice
+  - no-em-dashes
+  - no-emojis
+  - human-copy
+  - documentation
+  - kdoc
+  - dokka
+  - mermaid
+  - code comments
 ---
 
 # Writing style
@@ -58,6 +58,7 @@ Use these rules for project text, including code comments, Markdown, campaign an
    - Keep bullet points concise.
    - Use code blocks for commands, paths, APIs or examples when that makes them easier to read.
    - Use backticks for code symbols, module names, file names, Gradle tasks, resource names and paths.
+   - Write each Markdown paragraph and list item on one line; never wrap prose to a column width. [`markdown-formatting`](../code-style/markdown-formatting/SKILL.md) owns line layout and table alignment, and [`markdown-validation`](../code-style/markdown-validation/SKILL.md) checks it.
 
 ## Technical documentation ownership
 
@@ -87,7 +88,7 @@ Inspect the module's current README and nearby modules first. Preserve the estab
 
 Treat Mermaid as part of the technical documentation. Review the diagram whenever ownership, dependencies, class names, navigation keys or operation flows change. Use the actual entry points, screens, state and event owners, repositories, sources, use cases and integrations that participate. Show the relationships that explain the flow and verify identifiers against the implementation.
 
-Check Markdown links, paths and KDoc references in the affected module. Run the project's Dokka generation and warning checks when available. Review coverage directly when undocumented declarations are excluded from warnings.
+Check Markdown links and anchors with [`markdown-validation`](../code-style/markdown-validation/SKILL.md), and paths and KDoc references in the affected module. Run the project's Dokka generation and warning checks when available. Review coverage directly when undocumented declarations are excluded from warnings.
 
 ## Checking a file
 

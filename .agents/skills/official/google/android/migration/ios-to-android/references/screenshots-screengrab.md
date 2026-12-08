@@ -1,9 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill provides instructions and patterns for migrating automated screenshot
-functionality built with Fastlane Snapshot on iOS to the Android platform (e.g.,
-using Fastlane Screengrab or native Android testing tools).
+This skill provides instructions and patterns for migrating automated screenshot functionality built with Fastlane Snapshot on iOS to the Android platform (e.g., using Fastlane Screengrab or native Android testing tools).
 
 ## Inputs and Outputs
 
@@ -12,8 +10,7 @@ using Fastlane Screengrab or native Android testing tools).
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS Fastlane configuration is **Mandatory**.
 - **Android Environment:** The Android SDK command-line tools (`adb`, build-tools) **Must** be installed and accessible via PATH.
@@ -28,20 +25,18 @@ This skill has the following limitations:
 
 ## Glossary
 
-| Term | Definition |
-|---|---|
-| `Snapshot` | Fastlane tool for automated iOS screenshots. |
-| `Screengrab` | Fastlane tool for automated Android screenshots. |
-| `Snapfile` | Configuration file for iOS Snapshot. |
-| `Screengrabfile` | Configuration file for Android Screengrab. |
-| `FLAG_SECURE` | Android window flag used to prevent screenshots and screen recordings. |
+| Term                   | Definition                                                                        |
+|------------------------|-----------------------------------------------------------------------------------|
+| `Snapshot`             | Fastlane tool for automated iOS screenshots.                                      |
+| `Screengrab`           | Fastlane tool for automated Android screenshots.                                  |
+| `Snapfile`             | Configuration file for iOS Snapshot.                                              |
+| `Screengrabfile`       | Configuration file for Android Screengrab.                                        |
+| `FLAG_SECURE`          | Android window flag used to prevent screenshots and screen recordings.            |
 | `HIDE_OVERLAY_WINDOWS` | Android permission to prevent application overlays from being drawn over the app. |
 
 ## Setup \& Dependencies
 
-When migrating, you **Must** establish the Android environment equivalent to the
-iOS Ruby gem isolation. You **Must** add the necessary UI testing dependencies
-to your app's `build.gradle` (or `build.gradle.kts`) file.
+When migrating, you **Must** establish the Android environment equivalent to the iOS Ruby gem isolation. You **Must** add the necessary UI testing dependencies to your app's `build.gradle` (or `build.gradle.kts`) file.
 
 ### Example `build.gradle` Dependencies
 
@@ -69,41 +64,37 @@ dependencies {
 }
 ```
 
-To initialize Fastlane Screengrab, you **Must** run `fastlane screengrab init`
-in the Android project directory to generate the initial `Screengrabfile`.
+To initialize Fastlane Screengrab, you **Must** run `fastlane screengrab init` in the Android project directory to generate the initial `Screengrabfile`.
 
 ## Instructions: Mapping Concepts
 
 ### 1. Automated Target Configuration
 
-Map the iOS build settings to Android equivalents in `build.gradle` and manifest
-files.
+Map the iOS build settings to Android equivalents in `build.gradle` and manifest files.
 
-| iOS Concept | iOS Setting | Android Equivalent | Migration Action |
-|---|---|---|---|
-| Target Name | `PRODUCT_NAME` | `applicationId` / `testApplicationId` | Ensure unique test application ID in `build.gradle`. |
-| Identifier | `PRODUCT_BUNDLE_IDENTIFIER` | Package Name | Align package names according to project conventions. |
-| Host App | `TEST_TARGET_NAME` | `targetSdkVersion` / Instrumentation | Configure the test instrumentation runner correctly. |
-| Build Number | `CURRENT_PROJECT_VERSION` | `versionCode` | Map iOS build number to Android version code in `build.gradle`. |
-| App Version | `MARKETING_VERSION` | `versionName` | Map iOS marketing version to Android version name. |
+| iOS Concept  | iOS Setting                 | Android Equivalent                    | Migration Action                                                |
+|--------------|-----------------------------|---------------------------------------|-----------------------------------------------------------------|
+| Target Name  | `PRODUCT_NAME`              | `applicationId` / `testApplicationId` | Ensure unique test application ID in `build.gradle`.            |
+| Identifier   | `PRODUCT_BUNDLE_IDENTIFIER` | Package Name                          | Align package names according to project conventions.           |
+| Host App     | `TEST_TARGET_NAME`          | `targetSdkVersion` / Instrumentation  | Configure the test instrumentation runner correctly.            |
+| Build Number | `CURRENT_PROJECT_VERSION`   | `versionCode`                         | Map iOS build number to Android version code in `build.gradle`. |
+| App Version  | `MARKETING_VERSION`         | `versionName`                         | Map iOS marketing version to Android version name.              |
 
 ### 2. Configuration File Mapping: Snapfile to Screengrabfile
 
-Explicitly map common iOS Snapfile parameters to their Android Screengrabfile
-equivalents.
+Explicitly map common iOS Snapfile parameters to their Android Screengrabfile equivalents.
 
-| iOS Snapfile Parameter | Android Screengrabfile Parameter | Migration Action |
-|---|---|---|
-| `devices([ ... ])` | `device_type("phone")` | Map device classes to a specific `device_type` from the exhaustive list: "phone", "seven_inch_tablet", "ten_inch_tablet", "tv", or "wear". |
-| `languages([ ... ])` | `locales([ ... ])` | Copy the array of locale strings directly. |
-| `scheme("Staging")` | (Not applicable) | Must be handled via Gradle tasks (e.g., `connectedStagingAndroidTest`), not in the `Screengrabfile`. |
-| `output_directory("./screenshots")` | `output_directory("./fastlane/screenshots")` | Ensure the path is updated to reflect the Android project's directory structure. |
-| `clear_previous_screenshots(true)` | `clear_previous_screenshots(true)` | Parameter name and function are identical. |
+| iOS Snapfile Parameter              | Android Screengrabfile Parameter             | Migration Action                                                                                                                           |
+|-------------------------------------|----------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `devices([ ... ])`                  | `device_type("phone")`                       | Map device classes to a specific `device_type` from the exhaustive list: "phone", "seven_inch_tablet", "ten_inch_tablet", "tv", or "wear". |
+| `languages([ ... ])`                | `locales([ ... ])`                           | Copy the array of locale strings directly.                                                                                                 |
+| `scheme("Staging")`                 | (Not applicable)                             | Must be handled via Gradle tasks (e.g., `connectedStagingAndroidTest`), not in the `Screengrabfile`.                                       |
+| `output_directory("./screenshots")` | `output_directory("./fastlane/screenshots")` | Ensure the path is updated to reflect the Android project's directory structure.                                                           |
+| `clear_previous_screenshots(true)`  | `clear_previous_screenshots(true)`           | Parameter name and function are identical.                                                                                                 |
 
 ### 3. Scheme Architecture to Build Variants
 
-iOS uses shared schemes for testing. Android uses Build Variants (combinations
-of build types and product flavors).
+iOS uses shared schemes for testing. Android uses Build Variants (combinations of build types and product flavors).
 
 - **Branching Logic:**
 - **IF** the source iOS project uses multiple schemes for different environments (e.g., Staging, Production), **THEN** you **Must** define corresponding `productFlavors` in your `build.gradle` file.
@@ -164,30 +155,9 @@ object EspressoIdlingResource {
 }
 ```
 
-To ensure the IdlingResource is registered before each test and unregistered
-after, you Must use a custom JUnit TestRule:
-\`\`\`kotlin
-import androidx.test.espresso.IdlingRegistry
-import androidx.test.espresso.IdlingResource
-import org.junit.rules.TestRule
-import org.junit.runner.Description
-import org.junit.runners.model.Statement
+To ensure the IdlingResource is registered before each test and unregistered after, you Must use a custom JUnit TestRule: \`\`\`kotlin import androidx.test.espresso.IdlingRegistry import androidx.test.espresso.IdlingResource import org.junit.rules.TestRule import org.junit.runner.Description import org.junit.runners.model.Statement
 
-class IdlingResourceRule(private val idlingResource: IdlingResource) : TestRule {
-override fun apply(base: Statement, description: Description): Statement {
-return object : Statement() {
-override fun evaluate() {
-IdlingRegistry.getInstance().register(idlingResource)
-try {
-base.evaluate()
-} finally {
-IdlingRegistry.getInstance().unregister(idlingResource)
-}
-}
-}
-}
-}
-\`\`\`
+class IdlingResourceRule(private val idlingResource: IdlingResource) : TestRule { override fun apply(base: Statement, description: Description): Statement { return object : Statement() { override fun evaluate() { IdlingRegistry.getInstance().register(idlingResource) try { base.evaluate() } finally { IdlingRegistry.getInstance().unregister(idlingResource) } } } } } \`\`\`
 
 Then, apply the rule in your test class:
 
@@ -218,9 +188,7 @@ class MyScreenshotTest {
 
 #### Code Example for Jetpack Compose
 
-When testing Jetpack Compose interfaces, you **Must** use
-`createAndroidComposeRule` to ensure proper synchronization with the Compose
-runtime.
+When testing Jetpack Compose interfaces, you **Must** use `createAndroidComposeRule` to ensure proper synchronization with the Compose runtime.
 
 ```kotlin
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -255,15 +223,13 @@ class ComposeScreenshotTest {
 
 ### 5. Security \& Fraud Prevention (Overlay \& Screenshot Protection)
 
-When handling sensitive views (e.g., login, payments), both platforms offer
-mechanisms to prevent data leakage, but they differ in approach.
+When handling sensitive views (e.g., login, payments), both platforms offer mechanisms to prevent data leakage, but they differ in approach.
 
 #### Android (Target)
 
 - **Screenshot Prevention:** You **Must** use `WindowManager.LayoutParams.FLAG_SECURE` in your Activity to prevent screenshots and screen recordings. This also prevents content from appearing in background screenshots and non-secure displays (e.g., casting).
 - **Overlay Protection (Android 12+):** **IF** your app is vulnerable to overlay attacks (e.g., handles financial transactions or sensitive user input), **THEN** you **Must** add the `<uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />` permission to your `AndroidManifest.xml`.
-- **Reference:** Follow the official Android guidelines: [Secure in-app
-  communication](https://developer.android.com/security/fraud-prevention/activities).
+- **Reference:** Follow the official Android guidelines: [Secure in-app communication](https://developer.android.com/security/fraud-prevention/activities).
 
 #### Code Example for `FLAG_SECURE`
 
@@ -300,9 +266,7 @@ class SecureActivity : AppCompatActivity() {
 
 ### 7. Advanced Android Testing Requirements
 
-While Fastlane Screengrab provides a direct migration path, you **Must**
-implement the following Android-native best practices for a robust testing
-strategy.
+While Fastlane Screengrab provides a direct migration path, you **Must** implement the following Android-native best practices for a robust testing strategy.
 
 #### Native Screenshot Alternatives
 

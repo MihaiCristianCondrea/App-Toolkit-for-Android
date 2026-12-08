@@ -1,15 +1,8 @@
-Reference for adding `BrushPaint.TilingTexture` and `BrushPaint.StampingTexture`
-layers with `TextureBitmapStore`, and encoding or decoding custom `BrushFamily`
-definitions (`androidx.ink` `1.1.0-alpha03` and higher).
+Reference for adding `BrushPaint.TilingTexture` and `BrushPaint.StampingTexture` layers with `TextureBitmapStore`, and encoding or decoding custom `BrushFamily` definitions (`androidx.ink` `1.1.0-alpha03` and higher).
 
 ## `TextureBitmapStore` and texture assets
 
-`androidx.ink` doesn't bundle texture image assets. When generating a textured
-brush, inform the user to add the referenced PNG or WebP texture file to their
-project (such as `app/src/main/res/drawable-nodpi/pencil_grain.png` to prevent
-density scaling) and return its `Bitmap` from `TextureBitmapStore`. If
-`TextureBitmapStore[clientTextureId]` returns `null`, the stroke silently
-renders as a flat, untextured fill.
+`androidx.ink` doesn't bundle texture image assets. When generating a textured brush, inform the user to add the referenced PNG or WebP texture file to their project (such as `app/src/main/res/drawable-nodpi/pencil_grain.png` to prevent density scaling) and return its `Bitmap` from `TextureBitmapStore`. If `TextureBitmapStore[clientTextureId]` returns `null`, the stroke silently renders as a flat, untextured fill.
 
 
 ```kotlin
@@ -41,29 +34,18 @@ class CustomBrushTextureStore(context: Context) : TextureBitmapStore {
 
 <br />
 
-When `generation` increments after loading a texture dynamically (such as from a
-decoded `.brush` stream), recreate `CanvasStrokeRenderer` with
-`remember(textureStore, generation)` and re-key `InProgressStrokes` with
-`key(generation)` so cached `BitmapShader` instances refresh.
+When `generation` increments after loading a texture dynamically (such as from a decoded `.brush` stream), recreate `CanvasStrokeRenderer` with `remember(textureStore, generation)` and re-key `InProgressStrokes` with `key(generation)` so cached `BitmapShader` instances refresh.
 
 ## `TextureLayer` subclasses (`TilingTexture` and `StampingTexture`)
 
-In `1.1.0-alpha03` and higher, `BrushPaint.TextureLayer` is an abstract class
-with two concrete subclasses:
+In `1.1.0-alpha03` and higher, `BrushPaint.TextureLayer` is an abstract class with two concrete subclasses:
 
 - **`BrushPaint.TilingTexture`** : Repeats a seamless texture across stroke geometry (ideal for pencil grain, paper texture, or watercolor wash). Set `sizeUnit = BrushPaint.TextureLayer.SizeUnit.BRUSH_SIZE` so tile dimensions scale with `Brush.size`.
 - **`BrushPaint.StampingTexture`** : Stamps a texture onto each discrete particle along a stroke (`BrushTip.particleGapDistanceScale > 0f` or `particleGapDurationMillis > 0L`). Requires `CanvasMeshRenderer` on Android 14 (API level 34) and higher hardware `Canvas`; supply a second path-compatible fallback `BrushPaint` in `BrushCoat.paintPreferences` if the stroke must also render on Android 13 (API level 33) and lower or software `Canvas(bitmap)`.
 
 ### Choose `BlendMode` for texture layers
 
-The **final (or only) `TextureLayer`** blends the texture (`src`) against the
-brush color (`dst`, which carries edge anti-aliasing and per-vertex
-`OPACITY_MULTIPLIER`). Use a blend mode whose output alpha is proportional to
-`Alpha_dst`---such as **`BlendMode.MODULATE`** (default), **`BlendMode.DST_IN`** ,
-**`BlendMode.DST_OUT`** , **`BlendMode.SRC_ATOP`** , or **`BlendMode.SRC_IN`** .
-Never use `BlendMode.SRC_OVER` on the final `TextureLayer` because it overrides
-edge anti-aliasing and ignores `OPACITY_MULTIPLIER` wherever the texture is
-opaque:
+The **final (or only) `TextureLayer`** blends the texture (`src`) against the brush color (`dst`, which carries edge anti-aliasing and per-vertex `OPACITY_MULTIPLIER`). Use a blend mode whose output alpha is proportional to `Alpha_dst`---such as **`BlendMode.MODULATE`** (default), **`BlendMode.DST_IN`** , **`BlendMode.DST_OUT`** , **`BlendMode.SRC_ATOP`** , or **`BlendMode.SRC_IN`** . Never use `BlendMode.SRC_OVER` on the final `TextureLayer` because it overrides edge anti-aliasing and ignores `OPACITY_MULTIPLIER` wherever the texture is opaque:
 
 
 ```kotlin
@@ -93,20 +75,14 @@ fun createTexturedBrushFamily(): BrushFamily {
 
 ## Serialize and deserialize custom `BrushFamily` definitions
 
-`androidx.ink.storage` provides two equivalent gzipped-protobuf serialization
-APIs (unannotated in `1.1.0-alpha02` and higher; requires
-`@OptIn(ExperimentalInkCustomBrushApi::class)` only on `1.0.0` stable):
+`androidx.ink.storage` provides two equivalent gzipped-protobuf serialization APIs (unannotated in `1.1.0-alpha02` and higher; requires `@OptIn(ExperimentalInkCustomBrushApi::class)` only on `1.0.0` stable):
 
 1. **Kotlin extensions** : `brushFamily.encode(outputStream, textureBitmapStore)` and `BrushFamily.decode(inputStream, maxVersion, getClientTextureId)`.
 2. **Java-friendly `@JvmStatic` methods** : `AndroidBrushFamilySerialization.encode` and `AndroidBrushFamilySerialization.decode`.
 
 ### Save and load a `BrushFamily` with embedded textures
 
-When decoding with a texture callback in `1.1.0-alpha`, always wrap the lambda
-in **`BrushFamilyDecodeCallback { textureId, bitmap -> ... }`** to disambiguate
-from the multiplatform `OnDecodeTexturePngBytes` overload. Pass
-`maxVersion = Version.MAX_SUPPORTED` for production brushes or
-`Version.DEVELOPMENT` when testing experimental brush features:
+When decoding with a texture callback in `1.1.0-alpha`, always wrap the lambda in **`BrushFamilyDecodeCallback { textureId, bitmap -> ... }`** to disambiguate from the multiplatform `OnDecodeTexturePngBytes` overload. Pass `maxVersion = Version.MAX_SUPPORTED` for production brushes or `Version.DEVELOPMENT` when testing experimental brush features:
 
 
 ```kotlin

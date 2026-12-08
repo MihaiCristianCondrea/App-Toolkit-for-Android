@@ -68,22 +68,22 @@ To ensure that this density setting can be easily reverted when it's active, kee
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Moves focus to enabled chip or chip group |
-| **Space** or **Enter** | Activates, selects, or deselects the focused chip |
-| **Backspace** or **Delete** | Removes currently focused input chip |
-| **Arrows** | Moves focus between chips |
+| Keys                        | Actions                                           |
+|-----------------------------|---------------------------------------------------|
+| **Tab**                     | Moves focus to enabled chip or chip group         |
+| **Space** or **Enter**      | Activates, selects, or deselects the focused chip |
+| **Backspace** or **Delete** | Removes currently focused input chip              |
+| **Arrows**                  | Moves focus between chips                         |
 
 ## Labeling elements
 
-| Element | A11y label | Role (Web) | Role (Android Views (MDC-Android)) | Role (Jetpack Compose) |
-| --- | --- | --- | --- | --- |
-| Image / Icon within chip | Hide image | \- | \- | \- |
-| Basic chip (one action) | “{chip content}” | gridcell | button | button |
-| Selectable chip | “{chip content}” | gridcell | radio button | checkbox |
-| Remove icon (no other action) | “Remove {chip content}” | \- | \- | \- |
-| Two actions (e.g., select + remove) | “{chip content}.” Then “Remove {chip content}”. | button or checkbox | button or checkbox | button or checkbox |
+| Element                             | A11y label                                      | Role (Web)         | Role (Android Views (MDC-Android)) | Role (Jetpack Compose) |
+|-------------------------------------|-------------------------------------------------|--------------------|------------------------------------|------------------------|
+| Image / Icon within chip            | Hide image                                      | \-                 | \-                                 | \-                     |
+| Basic chip (one action)             | “{chip content}”                                | gridcell           | button                             | button                 |
+| Selectable chip                     | “{chip content}”                                | gridcell           | radio button                       | checkbox               |
+| Remove icon (no other action)       | “Remove {chip content}”                         | \-                 | \-                                 | \-                     |
+| Two actions (e.g., select + remove) | “{chip content}.” Then “Remove {chip content}”. | button or checkbox | button or checkbox                 | button or checkbox     |
 
 The accessibility label for a chip is the chip's label text. Additional actions, like remove, are labeled separately.
 

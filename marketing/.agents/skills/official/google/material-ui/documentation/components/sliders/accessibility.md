@@ -69,12 +69,12 @@ _Icons make it easier to identify the ends of the slider on a low-contrast backg
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Moves focus to the slider handle |
-| Arrows | Increase and decrease the value by one value or one stop indicator |
+| Keys           | Actions                                                               |
+|----------------|-----------------------------------------------------------------------|
+| Tab            | Moves focus to the slider handle                                      |
+| Arrows         | Increase and decrease the value by one value or one stop indicator    |
 | Space & Arrows | Increase and decrease the value by one interval or one stop indicator |
-| Home or End | Set the slider to the first and last values on the slider |
+| Home or End    | Set the slider to the first and last values on the slider             |
 
 ## Labeling elements
 

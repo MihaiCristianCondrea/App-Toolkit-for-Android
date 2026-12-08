@@ -6,18 +6,11 @@ Display Glasses [](https://developer.android.com/develop/xr/devices#audio-displa
 
 <br />
 
-Just like on a phone, accessing sensitive hardware like the camera on audio
-glasses and display glasses requires explicit user consent. These are considered
-**glasses-specific permissions**, and your app must request them at runtime,
-even if it already has the corresponding permissions on the phone.
+Just like on a phone, accessing sensitive hardware like the camera on audio glasses and display glasses requires explicit user consent. These are considered **glasses-specific permissions**, and your app must request them at runtime, even if it already has the corresponding permissions on the phone.
 
 ## Declare the permissions in your app's manifest
 
-Before requesting permissions, you must [declare them in your app's manifest](https://developer.android.com/training/permissions/declaring)
-file using the [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element) element. This declaration remains the
-same whether the permission is for a phone or a glasses-specific feature, but
-you must still explicitly request it for glasses-specific hardware or
-functionality.
+Before requesting permissions, you must [declare them in your app's manifest](https://developer.android.com/training/permissions/declaring) file using the [`<uses-permission>`](https://developer.android.com/guide/topics/manifest/uses-permission-element) element. This declaration remains the same whether the permission is for a phone or a glasses-specific feature, but you must still explicitly request it for glasses-specific hardware or functionality.
 
 ```xml
 <manifest ...>
@@ -32,16 +25,11 @@ functionality.
 
 ## Before requesting glasses permissions
 
-Review the [permission principles and workflows](https://developer.android.com/training/permissions/requesting#principles) to make sure you provide the
-best experience for your users, like [checking whether the user has already
-granted the runtime permissions](https://developer.android.com/training/permissions/requesting#already-granted) your app requires and [whether your app
-should show a rationale](https://developer.android.com/training/permissions/requesting#explain) to the user before requesting glasses-specific
-permissions.
+Review the [permission principles and workflows](https://developer.android.com/training/permissions/requesting#principles) to make sure you provide the best experience for your users, like [checking whether the user has already granted the runtime permissions](https://developer.android.com/training/permissions/requesting#already-granted) your app requires and [whether your app should show a rationale](https://developer.android.com/training/permissions/requesting#explain) to the user before requesting glasses-specific permissions.
 
 ## Permission scenarios
 
-There are different scenarios you might encounter when requesting [dangerous
-runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime) on audio and display glasses:
+There are different scenarios you might encounter when requesting [dangerous runtime permissions](https://developer.android.com/guide/topics/permissions/overview#runtime) on audio and display glasses:
 
 - Request runtime permissions from a projected activity
 - Request runtime permissions from a phone activity
@@ -50,17 +38,14 @@ See the following sections in this guide for details about each scenario.
 
 ### Request runtime permissions from a projected activity
 
-To request runtime permissions for audio or display glasses from a projected
-activity, use the [`ProjectedActivityCompat.requestPermissions`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedActivityCompat#requestPermissions(android.app.Activity,kotlin.Array,kotlin.Int)) method.
+To request runtime permissions for audio or display glasses from a projected activity, use the [`ProjectedActivityCompat.requestPermissions`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedActivityCompat#requestPermissions(android.app.Activity,kotlin.Array,kotlin.Int)) method.
 
-Calling this method triggers a coordinated user flow across both the glasses and
-the host phone.
+Calling this method triggers a coordinated user flow across both the glasses and the host phone.
 
 1. **On the glasses**: The system opens a projected companion activity on the glasses, instructing the user to check their phone to respond to the permission request.
 2. **On the phone**: An Android system permission dialog appears on the phone screen. The dialog explicitly indicates that the user is granting the permission for the glasses rather than the phone itself. The user can then grant or deny the request.
 
-The following example shows how to request glasses permissions from a projected
-activity:
+The following example shows how to request glasses permissions from a projected activity:
 
 
 ```kotlin
@@ -90,19 +75,13 @@ private fun requestCameraPermission() {
 
 #### Handle the permission results
 
-Once the user responds to the permission dialog on the phone, their decision is
-delivered to your app by invoking the [`onRequestPermissionsResult`](https://developer.android.com/reference/kotlin/androidx/core/app/ActivityCompat.OnRequestPermissionsResultCallback#onRequestPermissionsResult(int,java.lang.String%5B%5D,int%5B%5D))
-callback.
+Once the user responds to the permission dialog on the phone, their decision is delivered to your app by invoking the [`onRequestPermissionsResult`](https://developer.android.com/reference/kotlin/androidx/core/app/ActivityCompat.OnRequestPermissionsResultCallback#onRequestPermissionsResult(int,java.lang.String%5B%5D,int%5B%5D)) callback.
 
-The system closes the projected companion activity automatically. On audio
-glasses, this occurs after the audio alert finishes playing. On display glasses,
-it happens after the user responds to all the permission dialogs.
+The system closes the projected companion activity automatically. On audio glasses, this occurs after the audio alert finishes playing. On display glasses, it happens after the user responds to all the permission dialogs.
 
-To handle the response, override `onRequestPermissionsResult()` within the
-`Activity` instance that initiated the permission request.
+To handle the response, override `onRequestPermissionsResult()` within the `Activity` instance that initiated the permission request.
 
-The following code snippet shows how to handle the callback and verify whether
-the user granted the requested permissions:
+The following code snippet shows how to handle the callback and verify whether the user granted the requested permissions:
 
 
 ```kotlin
@@ -137,11 +116,7 @@ override fun onRequestPermissionsResult(
 
 ### Request runtime permissions in a phone activity
 
-If your app is running in a phone activity but requires permissions for audio or
-display glasses---for example, to let a user switch a video stream to the glasses'
-camera for a first-person point of view---request the permissions using the
-device-specific [`Activity#requestPermissions(permissions, requestCode,
-deviceId)`](https://developer.android.com/reference/kotlin/android/app/Activity#requestpermissions_1) method:
+If your app is running in a phone activity but requires permissions for audio or display glasses---for example, to let a user switch a video stream to the glasses' camera for a first-person point of view---request the permissions using the device-specific [`Activity#requestPermissions(permissions, requestCode, deviceId)`](https://developer.android.com/reference/kotlin/android/app/Activity#requestpermissions_1) method:
 
 
 ```kotlin
@@ -162,15 +137,11 @@ requestPermissions(
 
 #### Handle the permission results
 
-Once the user responds to the permission dialog on the phone, their decision is
-delivered to your app by invoking the [`onRequestPermissionsResult`](https://developer.android.com/reference/kotlin/androidx/core/app/ActivityCompat.OnRequestPermissionsResultCallback#onRequestPermissionsResult(int,java.lang.String%5B%5D,int%5B%5D))
-callback.
+Once the user responds to the permission dialog on the phone, their decision is delivered to your app by invoking the [`onRequestPermissionsResult`](https://developer.android.com/reference/kotlin/androidx/core/app/ActivityCompat.OnRequestPermissionsResultCallback#onRequestPermissionsResult(int,java.lang.String%5B%5D,int%5B%5D)) callback.
 
-To handle the response, override `onRequestPermissionsResult` within the
-`Activity` instance that initiated the permission request.
+To handle the response, override `onRequestPermissionsResult` within the `Activity` instance that initiated the permission request.
 
-The following code snippet shows how to handle the callback and verify whether
-the user granted the requested permissions:
+The following code snippet shows how to handle the callback and verify whether the user granted the requested permissions:
 
 
 ```kotlin

@@ -1,20 +1,18 @@
-This guide covers implementing low-light features using **Night mode
-extensions** and **Low Light Boost (LLB)**.
+This guide covers implementing low-light features using **Night mode extensions** and **Low Light Boost (LLB)**.
 
 ## Choosing the right tool
 
-| Feature | Used for | Implementation | UX impact |
-|---|---|---|---|
-| **Night mode** | High-quality stills | `ExtensionsManager` | Possibly requires user to hold still for several seconds. |
-| **LLB, AE mode** | Real-time preview or video | `Camera2Interop`, CameraX utility | Hardware drops the frame rate to increase brightness. |
-| **LLB, Play services** | Real-time preview and video | `SurfaceProcessor` | Software-based brightening; maintains a higher frame rate. |
+| Feature                | Used for                    | Implementation                    | UX impact                                                  |
+|------------------------|-----------------------------|-----------------------------------|------------------------------------------------------------|
+| **Night mode**         | High-quality stills         | `ExtensionsManager`               | Possibly requires user to hold still for several seconds.  |
+| **LLB, AE mode**       | Real-time preview or video  | `Camera2Interop`, CameraX utility | Hardware drops the frame rate to increase brightness.      |
+| **LLB, Play services** | Real-time preview and video | `SurfaceProcessor`                | Software-based brightening; maintains a higher frame rate. |
 
 *** ** * ** ***
 
 ## Night mode extension
 
-CameraX Extensions provide access to the device's built-in computational
-photography pipeline.
+CameraX Extensions provide access to the device's built-in computational photography pipeline.
 
 ### Basic setup
 
@@ -110,8 +108,7 @@ LLB is designed for preview and video streams where you prefer high frame rates.
 
 ### AE mode
 
-The built-in CameraX way to prioritize brightness. It modifies the hardware's
-auto-exposure algorithm.
+The built-in CameraX way to prioritize brightness. It modifies the hardware's auto-exposure algorithm.
 
 - **Activation** : Use `CameraControl.enableLowLightBoostAsync`.
 - **Implementation** :

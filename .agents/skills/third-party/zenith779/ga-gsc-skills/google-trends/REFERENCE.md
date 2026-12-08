@@ -11,12 +11,12 @@ Use it when you need to remember:
 
 ## Quick Map
 
-| Need | Entry Point | Notes |
-|------|-------------|-------|
-| Trending list collection | `collect_list(...)` in `scripts/trends_us_list.py` | Primary workflow |
-| Keyword detail collection | `collect_keyword_detail(...)` in `scripts/trends_keyword_detail.py` | Primary workflow |
-| Advanced scoring workflow | `python scripts/trends.py scan` | Secondary workflow with heuristics |
-| Summary of latest radar run | `python scripts/trends.py summary` | Reads saved state |
+| Need                        | Entry Point                                                         | Notes                              |
+|-----------------------------|---------------------------------------------------------------------|------------------------------------|
+| Trending list collection    | `collect_list(...)` in `scripts/trends_us_list.py`                  | Primary workflow                   |
+| Keyword detail collection   | `collect_keyword_detail(...)` in `scripts/trends_keyword_detail.py` | Primary workflow                   |
+| Advanced scoring workflow   | `python scripts/trends.py scan`                                     | Secondary workflow with heuristics |
+| Summary of latest radar run | `python scripts/trends.py summary`                                  | Reads saved state                  |
 
 ## Implemented Entry Points
 

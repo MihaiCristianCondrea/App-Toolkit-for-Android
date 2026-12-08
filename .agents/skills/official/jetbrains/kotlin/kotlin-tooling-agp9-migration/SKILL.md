@@ -15,20 +15,14 @@ metadata:
 
 # KMP AGP 9.0 Migration
 
-Android Gradle Plugin 9.0 makes the Android application and library plugins incompatible
-with the Kotlin Multiplatform plugin in the same module. This skill guides you through the
-migration.
+Android Gradle Plugin 9.0 makes the Android application and library plugins incompatible with the Kotlin Multiplatform plugin in the same module. This skill guides you through the migration.
 
 ## Step 0: Analyze the Project
 
 Before making any changes, understand the project structure:
 1. Read `settings.gradle.kts` (or `.gradle`) to find all modules
 2. For each module, read its `build.gradle.kts` to identify which plugins are applied
-3. Check if the project uses a Gradle version catalog (`gradle/libs.versions.toml`). If it exists,
-   read it for current AGP/Gradle/Kotlin versions. If not, find versions directly in `build.gradle.kts`
-   files (typically in the root `buildscript {}` or `plugins {}` block). **Adapt all examples in this
-   guide accordingly** — version catalog examples use `alias(libs.plugins.xxx)` while direct usage
-   uses `id("plugin.id") version "x.y.z"`
+3. Check if the project uses a Gradle version catalog (`gradle/libs.versions.toml`). If it exists, read it for current AGP/Gradle/Kotlin versions. If not, find versions directly in `build.gradle.kts` files (typically in the root `buildscript {}` or `plugins {}` block). **Adapt all examples in this guide accordingly** — version catalog examples use `alias(libs.plugins.xxx)` while direct usage uses `id("plugin.id") version "x.y.z"`
 4. Read `gradle/wrapper/gradle-wrapper.properties` for the Gradle version
 5. Check `gradle.properties` for any existing workarounds (`android.enableLegacyVariantApi`)
 6. Check for `org.jetbrains.kotlin.android` plugin usage — AGP 9.0 has built-in Kotlin and this plugin must be removed
@@ -51,9 +45,7 @@ For each module, determine its type:
 ### Determine Scope
 
 - **Path B is mandatory** for any module combining KMP + Android application plugin
-- **Path C is recommended** when the project has a monolithic `composeApp` (or similar) module
-  containing entry points for multiple platforms (Android, Desktop, Web). This aligns with the
-  new JetBrains default project structure where each platform gets its own app module.
+- **Path C is recommended** when the project has a monolithic `composeApp` (or similar) module containing entry points for multiple platforms (Android, Desktop, Web). This aligns with the new JetBrains default project structure where each platform gets its own app module.
 - **Ask the user** whether they want Path B only (minimum required) or Path C (recommended full restructure)
 
 ## Path A: Library Module Migration
@@ -133,8 +125,7 @@ Summary:
         }
     }
     ```
-11. **Resolve Sub-dependency Variants (Product Flavors / Build Types)**:
-    Because the new KMP Android library plugin enforces a single-variant architecture, it does not natively understand how to resolve dependencies that publish multiple variants (like `debug`/`release` build types, or product flavors like `free`/`paid`). Configure fallback behaviors using `localDependencySelection`:
+11. **Resolve Sub-dependency Variants (Product Flavors / Build Types)**: Because the new KMP Android library plugin enforces a single-variant architecture, it does not natively understand how to resolve dependencies that publish multiple variants (like `debug`/`release` build types, or product flavors like `free`/`paid`). Configure fallback behaviors using `localDependencySelection`:
     ```kotlin
     kotlin {
         android {
@@ -200,8 +191,7 @@ Summary:
 
 ## Path C: Full Restructure (Recommended)
 
-Use this when the project has a monolithic module (typically `composeApp`) containing entry
-points for multiple platforms. This is optional but aligns with the new JetBrains default.
+Use this when the project has a monolithic module (typically `composeApp`) containing entry points for multiple platforms. This is optional but aligns with the new JetBrains default.
 
 See [references/MIGRATION-FULL-RESTRUCTURE.md](references/MIGRATION-FULL-RESTRUCTURE.md) for full guide.
 
@@ -237,8 +227,7 @@ project/
    - Rename directory
    - Update `settings.gradle.kts` include
    - Update all dependency references across modules
-6. **Clean up shared module**: remove all platform entry point code and app-specific config
-   that was moved to the platform app modules
+6. **Clean up shared module**: remove all platform entry point code and app-specific config that was moved to the platform app modules
 
 ### Variant: Native UI
 
@@ -289,11 +278,9 @@ These are required regardless of migration path:
 
 ## Built-in Kotlin Migration
 
-AGP 9.0 enables built-in Kotlin support by default for all `com.android.application` and `com.android.library`
-modules. The `org.jetbrains.kotlin.android` plugin is no longer needed and will conflict if applied.
+AGP 9.0 enables built-in Kotlin support by default for all `com.android.application` and `com.android.library` modules. The `org.jetbrains.kotlin.android` plugin is no longer needed and will conflict if applied.
 
-**Important:** Built-in Kotlin does NOT replace KMP support. KMP library modules still need
-`org.jetbrains.kotlin.multiplatform` + `com.android.kotlin.multiplatform.library`.
+**Important:** Built-in Kotlin does NOT replace KMP support. KMP library modules still need `org.jetbrains.kotlin.multiplatform` + `com.android.kotlin.multiplatform.library`.
 
 ### Step 1: Remove kotlin-android Plugin
 
@@ -340,8 +327,7 @@ plugins {
 
 ### Step 3: Migrate kotlinOptions to compilerOptions
 
-For pure Android modules (non-KMP), migrate `android.kotlinOptions {}` to the top-level
-`kotlin.compilerOptions {}`:
+For pure Android modules (non-KMP), migrate `android.kotlinOptions {}` to the top-level `kotlin.compilerOptions {}`:
 ```kotlin
 // Old
 android {
@@ -428,8 +414,7 @@ See [references/PLUGIN-COMPATIBILITY.md](references/PLUGIN-COMPATIBILITY.md) for
 
 ## Gradle Properties Default Changes
 
-AGP 9.0 changes the defaults for many Gradle properties. Check `gradle.properties` for any explicitly set values that may now conflict. 
-Key changes:
+AGP 9.0 changes the defaults for many Gradle properties. Check `gradle.properties` for any explicitly set values that may now conflict. Key changes:
 
 | Property                                             | Old Default | New Default | Action                                            |
 |------------------------------------------------------|-------------|-------------|---------------------------------------------------|
@@ -452,8 +437,7 @@ Check for and remove properties that now cause errors:
 
 ## Pure Android Tips
 
-For non-KMP Android modules upgrading to AGP 9.0, follow the "Built-in Kotlin Migration" steps above,
-then review the "Gradle Properties Default Changes" table. Additional changes:
+For non-KMP Android modules upgrading to AGP 9.0, follow the "Built-in Kotlin Migration" steps above, then review the "Gradle Properties Default Changes" table. Additional changes:
 
 - **Review new DSL interfaces** — `BaseExtension` is removed; use `CommonExtension` or specific extension types
 - **Java default changed** from Java 8 to Java 11 — ensure `compileOptions` reflects this

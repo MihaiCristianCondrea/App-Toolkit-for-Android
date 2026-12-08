@@ -67,10 +67,10 @@ _Use Space or Enter to activate actions_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab or Arrows | Navigate between interactive elements |
-| Space or Enter | Activate the focused element |
+| Keys           | Actions                               |
+|----------------|---------------------------------------|
+| Tab or Arrows  | Navigate between interactive elements |
+| Space or Enter | Activate the focused element          |
 
 ### Labeling elements
 

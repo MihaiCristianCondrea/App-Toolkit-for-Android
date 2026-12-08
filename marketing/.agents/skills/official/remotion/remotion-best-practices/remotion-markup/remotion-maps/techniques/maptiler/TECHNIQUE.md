@@ -10,15 +10,13 @@ Draw the basemap plus MapTiler Planet vector layers and custom GeoJSON into a We
 
 Imperatively update `setData`/`setPaintProperty`.
 
-Use `jumpTo` only for a static shot, or a fixed map plate for any pan/zoom.
-Gate with [`delayRender`](https://www.remotion.dev/docs/delay-render.md) until `map.once('idle')`.
+Use `jumpTo` only for a static shot, or a fixed map plate for any pan/zoom. Gate with [`delayRender`](https://www.remotion.dev/docs/delay-render.md) until `map.once('idle')`.
 
 Use `preserveDrawingBuffer:true`.
 
 Render labels as positioned [`<Interactive.Div>`](https://www.remotion.dev/docs/interactive.md) elements.
 
-Replace `YOUR_API_KEY` in `assets/MapTilerVectorElement.ts` with a MapTiler key.
-Initialize the map once using a ref guard and update it imperatively per frame.
+Replace `YOUR_API_KEY` in `assets/MapTilerVectorElement.ts` with a MapTiler key. Initialize the map once using a ref guard and update it imperatively per frame.
 
 When constructing MapLibre/MapTiler layer objects, omit optional properties that are absent.  
 In particular, use `...(layer.filter ? {filter: layer.filter} : {})`; do not pass `filter: undefined`. An undefined filter can suppress the layer while separately created halo or border layers continue rendering, producing missing country fills and dark marker halos with no coloured cores.
@@ -35,8 +33,7 @@ Use it when the feature exists in a provider `source-layer`, its attributes supp
 
 ### Hybrid
 
-Use it when ordinary geographic context can come from MapTiler while the claim depends on custom
-evidence.
+Use it when ordinary geographic context can come from MapTiler while the claim depends on custom evidence.
 
 Animate each layer according to its source and meaning.
 

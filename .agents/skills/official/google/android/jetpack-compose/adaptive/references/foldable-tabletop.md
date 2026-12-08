@@ -11,24 +11,15 @@ Examine the target composable (for example, a media player or camera preview):
 
 Check whether the composables are identical across configurations:
 
-- **Do not use `Grid` --- use conditional layout branching (Option A)** when the
-  controls or content differ between layouts, requiring two different
-  composables anyway (for example, a flat layout with simple overlay buttons
-  versus a tabletop layout with an expanded control panel or different
-  parameter controls).
+- **Do not use `Grid` --- use conditional layout branching (Option A)** when the controls or content differ between layouts, requiring two different composables anyway (for example, a flat layout with simple overlay buttons versus a tabletop layout with an expanded control panel or different parameter controls).
 
-- **Use `Grid` (Option B)** when the composables (viewing content and
-  controls) are identical in both configurations and only their positions
-  change. For example, a media player with unchanged player and controller
-  composables. The composables overlay in flat posture and split into two rows
-  in tabletop posture.
+- **Use `Grid` (Option B)** when the composables (viewing content and controls) are identical in both configurations and only their positions change. For example, a media player with unchanged player and controller composables. The composables overlay in flat posture and split into two rows in tabletop posture.
 
 ### Step 3. Implement the layout
 
 #### Option A: Using conditional layout branching (non-Grid)
 
-Use this approach when the controls or content differ between postures,
-requiring different composables for each configuration.
+Use this approach when the controls or content differ between postures, requiring different composables for each configuration.
 
 1. Use `mediaQuery` from `androidx.compose.ui` to observe `windowPosture` (`import androidx.compose.ui.mediaQuery` and `import androidx.compose.ui.UiMediaScope`). Check for tabletop posture using `mediaQuery { windowPosture == UiMediaScope.Posture.Tabletop }` (or `Posture.Tabletop`). Do not use `windowPosture.isTabletop` directly. (Note: If not already enabled, set `ComposeUiFlags.isMediaQueryIntegrationEnabled = true` in the `Application` class).
 2. Retrieve the physical horizontal hinge bounds from the window posture using `currentWindowAdaptiveInfoV2().windowPosture` (or `currentWindowAdaptiveInfo().windowPosture` if using an older library version).
@@ -47,5 +38,4 @@ requiring different composables for each configuration.
 5. Pass the config to `Grid` and bind content using `Modifier.gridItem(areaId)`.
 6. Declare the viewing composable before the control composable in the `Grid` body. This verifies that controls render over the viewing content in flat posture.
 
-For a reference implementation of Option B, see the
-[Tabletop posture recipe](https://developer.android.com/develop/adaptive-apps/cookbook/tabletop-posture-media-query-grid).
+For a reference implementation of Option B, see the [Tabletop posture recipe](https://developer.android.com/develop/adaptive-apps/cookbook/tabletop-posture-media-query-grid).

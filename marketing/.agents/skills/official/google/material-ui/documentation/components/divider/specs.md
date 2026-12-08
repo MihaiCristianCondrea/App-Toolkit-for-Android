@@ -32,18 +32,18 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Divider | md.comp.divider | COMPONENT | 2 | For dividers. |
+| Token set | Name            | Type      | Tokens | Description   |
+|-----------|-----------------|-----------|--------|---------------|
+| Divider   | md.comp.divider | COMPONENT | 2      | For dividers. |
 
 #### Divider (md.comp.divider)
 
 For dividers.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.divider.thickness | LENGTH | Enabled / Container | 1dp |  |  |
-| md.comp.divider.color | COLOR | Enabled / Container | `md.sys.color.outline-variant` |  |  |
+| Token                     | Type   | Group               | Value                          | Context values | Description |
+|---------------------------|--------|---------------------|--------------------------------|----------------|-------------|
+| md.comp.divider.thickness | LENGTH | Enabled / Container | 1dp                            |                |             |
+| md.comp.divider.color     | COLOR  | Enabled / Container | `md.sys.color.outline-variant` |                |             |
 
 ## Color
 
@@ -59,13 +59,13 @@ _Divider color roles used for light and dark schemes: Outline variant_
 
 _Measurements_
 
-| Attribute | Value |
-| --- | --- |
-| Divider full-width | 100% |
-| Divider inset left margin | 16dp |
-| Divider inset right margin | 0dp |
-| Divider middle-inset left margin | 16dp |
-| Divider middle-inset right margin | 16dp |
-| Space between divider & supporting-text | 4dp |
-| Divider right margin | 8dp |
-| Divider bottom margin | 8dp |
+| Attribute                               | Value |
+|-----------------------------------------|-------|
+| Divider full-width                      | 100%  |
+| Divider inset left margin               | 16dp  |
+| Divider inset right margin              | 0dp   |
+| Divider middle-inset left margin        | 16dp  |
+| Divider middle-inset right margin       | 16dp  |
+| Space between divider & supporting-text | 4dp   |
+| Divider right margin                    | 8dp   |
+| Divider bottom margin                   | 8dp   |

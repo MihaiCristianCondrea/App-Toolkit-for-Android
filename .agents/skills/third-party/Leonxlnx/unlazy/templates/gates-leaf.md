@@ -4,19 +4,11 @@ OWNS: <repository-relative globs this leaf may write, for example src/api/**, te
 
 Scope: <one sentence describing the complete deliverable>
 
-- [ ] G1: <observable outcome measured directly from the artifact>
-  CHECK: node scripts/verify-outcome.mjs
-  EXPECT: outcome verification passed
-  EVIDENCE: pending
+- [ ] G1: <observable outcome measured directly from the artifact> CHECK: node scripts/verify-outcome.mjs EXPECT: outcome verification passed EVIDENCE: pending
 
-- [ ] G2: <integration outcome in a subproject>
-  CHECK: node scripts/verify-integration.mjs
-  EXPECT: integration verification passed
-  CWD: packages/example
-  EVIDENCE: pending
+- [ ] G2: <integration outcome in a subproject> CHECK: node scripts/verify-integration.mjs EXPECT: integration verification passed CWD: packages/example EVIDENCE: pending
 
-- [ ] G3: <manual outcome that no command can decide>
-  EVIDENCE: pending
+- [ ] G3: <manual outcome that no command can decide> EVIDENCE: pending
 
 <!--
 Replace every placeholder before running the checker.

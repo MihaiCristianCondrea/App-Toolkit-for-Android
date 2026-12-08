@@ -14,9 +14,7 @@ Prioritize layouts that meet the following criteria:
 
 ### 3. Risk assessment
 
-Evaluate the migration risk based on:
-\* **Reusability:** Find layouts with **minimum reuse** across the project to limit regression impact.
-\* **Accessibility:** Ensure the layout has an **easily accessible entry point** (e.g., used in a simple Activity, Fragment, or as a standalone include).
+Evaluate the migration risk based on: \* **Reusability:** Find layouts with **minimum reuse** across the project to limit regression impact. \* **Accessibility:** Ensure the layout has an **easily accessible entry point** (e.g., used in a simple Activity, Fragment, or as a standalone include).
 
 *** ** * ** ***
 

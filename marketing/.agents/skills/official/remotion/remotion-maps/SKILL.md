@@ -6,8 +6,7 @@ version: 4.0.545
 
 # Remotion Maps
 
-Choose exactly one technique from the intended shot, then load only that technique's `TECHNIQUE.md`.
-Every technique directory is self-contained and may be removed without breaking the others.
+Choose exactly one technique from the intended shot, then load only that technique's `TECHNIQUE.md`. Every technique directory is self-contained and may be removed without breaking the others.
 
 ## [Static map](techniques/static-map/TECHNIQUE.md)
 

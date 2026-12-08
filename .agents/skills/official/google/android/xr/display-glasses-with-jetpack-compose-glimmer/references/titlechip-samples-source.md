@@ -1,5 +1,4 @@
-When creating a Glimmer Title Chip component, refer to the following
-implementation samples in `TitleChipSamples.kt`:
+When creating a Glimmer Title Chip component, refer to the following implementation samples in `TitleChipSamples.kt`:
 
 
 ```kotlin

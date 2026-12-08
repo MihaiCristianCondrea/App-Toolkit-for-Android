@@ -11,20 +11,20 @@ All elements enter from same direction or shared origin. Mixed directions = chao
 
 ### 3. Counter-Motion
 
-| Hero Motion | Counter-Motion | Speed Ratio |
-|-------------|---------------|-------------|
-| Enters left | Background shifts right | 20-30% |
-| Scales up | Shadow scales down | 10-20% |
-| Rotates CW | Ambient drifts CCW | 15-25% |
-| Lifts (Y up) | Shadow spreads + softens | 20-30% |
+| Hero Motion  | Counter-Motion           | Speed Ratio |
+|--------------|--------------------------|-------------|
+| Enters left  | Background shifts right  | 20-30%      |
+| Scales up    | Shadow scales down       | 10-20%      |
+| Rotates CW   | Ambient drifts CCW       | 15-25%      |
+| Lifts (Y up) | Shadow spreads + softens | 20-30%      |
 
 ## Sequence Structure
 
-| Phase | Duration Share | What Happens |
-|-------|--------------|-------------|
-| Setup | 20-30% | Elements enter, scene establishes |
-| Action | 30-40% | Primary motion, hero moment |
-| Resolution | 30-40% | Settle, secondary reactions, breathing |
+| Phase      | Duration Share | What Happens                           |
+|------------|----------------|----------------------------------------|
+| Setup      | 20-30%         | Elements enter, scene establishes      |
+| Action     | 30-40%         | Primary motion, hero moment            |
+| Resolution | 30-40%         | Settle, secondary reactions, breathing |
 
 Leave 100-200ms stillness after resolution before new motion.
 
@@ -36,13 +36,13 @@ Leave 100-200ms stillness after resolution before new motion.
 
 ## Stagger Patterns
 
-| Pattern | Description | Best For |
-|---------|------------|----------|
-| Sequential | Reading order | Lists, grids |
-| Center-out | Radiating from center | Hero content, ripples |
-| Random | Varied timing | Organic, particle-like |
-| Wave | Sine-based | Data bars, continuous |
-| Reverse | Bottom-to-top | Exits, backward nav |
+| Pattern    | Description           | Best For               |
+|------------|-----------------------|------------------------|
+| Sequential | Reading order         | Lists, grids           |
+| Center-out | Radiating from center | Hero content, ripples  |
+| Random     | Varied timing         | Organic, particle-like |
+| Wave       | Sine-based            | Data bars, continuous  |
+| Reverse    | Bottom-to-top         | Exits, backward nav    |
 
 - All staggered elements use same easing family
 - Vary only start time, not curve
@@ -57,20 +57,20 @@ When multiple elements react to one trigger:
 
 ## Attention Direction
 
-| Technique | Implementation |
-|-----------|---------------|
-| Leading motion | Animate target before context |
-| Following motion | Settle on focal point |
-| Ambient motion | Subtle continuous in periphery |
-| Pointing motion | Directional toward CTA |
+| Technique        | Implementation                 |
+|------------------|--------------------------------|
+| Leading motion   | Animate target before context  |
+| Following motion | Settle on focal point          |
+| Ambient motion   | Subtle continuous in periphery |
+| Pointing motion  | Directional toward CTA         |
 
 ### Depth Through Speed
 
-| Layer | Displacement | Speed |
-|-------|-------------|-------|
-| Foreground | 1.0x | Fastest |
-| Midground | 0.5x | Medium |
-| Background | 0.2x | Slowest |
+| Layer      | Displacement | Speed   |
+|------------|--------------|---------|
+| Foreground | 1.0x         | Fastest |
+| Midground  | 0.5x         | Medium  |
+| Background | 0.2x         | Slowest |
 
 ## Common Recipes
 

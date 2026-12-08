@@ -10,13 +10,13 @@ Part of [`social-captions`](../SKILL.md), shared with [`files-metadata`](../../f
 
 ## Build the list
 
-| Layer | Example (storage cleaner) | Example (developer learning app) |
-| --- | --- | --- |
-| Product | `#SmartCleaner` | `#AndroidInsider` |
-| Platform | `#Android` `#AndroidApp` | `#Android` |
-| Category | `#StorageCleaner` `#Productivity` | `#AndroidDev` `#DeveloperTools` |
-| Audience problem | `#FreeUpSpace` `#PhoneTips` | `#JetpackCompose` `#Kotlin` |
-| Format | `#AppTrailer` | `#AppTrailer` |
+| Layer            | Example (storage cleaner)         | Example (developer learning app) |
+|------------------|-----------------------------------|----------------------------------|
+| Product          | `#SmartCleaner`                   | `#AndroidInsider`                |
+| Platform         | `#Android` `#AndroidApp`          | `#Android`                       |
+| Category         | `#StorageCleaner` `#Productivity` | `#AndroidDev` `#DeveloperTools`  |
+| Audience problem | `#FreeUpSpace` `#PhoneTips`       | `#JetpackCompose` `#Kotlin`      |
+| Format           | `#AppTrailer`                     | `#AppTrailer`                    |
 
 - Technology tags (the framework, the language, the design system) only when the audience is developers or designers. Users don't search for how an app was built.
 - Specific beats broad: `#FreeUpSpace` reaches people with the problem; `#App` reaches nobody in particular.

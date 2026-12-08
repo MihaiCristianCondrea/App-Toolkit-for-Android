@@ -3,26 +3,17 @@ Display Glasses [](https://developer.android.com/develop/xr/devices#audio-displa
 
 <br />
 
-After you've [requested and been granted the necessary permissions](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions), your app
-can access the hardware on the audio glasses or display glasses. The key to
-accessing the glasses' hardware (instead of the phone's hardware), is to use a
-[projected context](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#projected-context).
+After you've [requested and been granted the necessary permissions](https://developer.android.com/develop/xr/jetpack-xr-sdk/request-hardware-permissions), your app can access the hardware on the audio glasses or display glasses. The key to accessing the glasses' hardware (instead of the phone's hardware), is to use a [projected context](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#projected-context).
 
-There are two primary ways to get a projected context, depending on where your
-code is executing:
+There are two primary ways to get a projected context, depending on where your code is executing:
 
 ## Get a projected context if your code is running in an projected activity
 
-If your app's code is running from within your [projected activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#activity-lifecycle), its own
-activity context is already a [projected context](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#projected-context). In this scenario, calls
-made within that activity can already access the glasses' hardware.
+If your app's code is running from within your [projected activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#activity-lifecycle), its own activity context is already a [projected context](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#projected-context). In this scenario, calls made within that activity can already access the glasses' hardware.
 
 ## Get a projected context for code running in a phone app component
 
-If a part of your app outside of your projected activity (such as a phone
-activity or a service) needs to access the glasses' hardware, it must explicitly
-obtain a projected context. To do this, use the
-[`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)) method:
+If a part of your app outside of your projected activity (such as a phone activity or a service) needs to access the glasses' hardware, it must explicitly obtain a projected context. To do this, use the [`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)) method:
 
 
 ```kotlin
@@ -60,47 +51,27 @@ private fun monitorProjectedConnectivity(activity: ComponentActivity) {
 
 ### Check for validity
 
-Wrap the [`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)) call within the
-[`ProjectedContext.isProjectedDeviceConnected`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#isProjectedDeviceConnected(android.content.Context,kotlin.coroutines.CoroutineContext)). While this method returns
-`true`, the projected context remains valid to the connected device, and your
-phone app activity or service (such as a `CameraManager`) can access the glasses
-hardware.
+Wrap the [`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)) call within the [`ProjectedContext.isProjectedDeviceConnected`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#isProjectedDeviceConnected(android.content.Context,kotlin.coroutines.CoroutineContext)). While this method returns `true`, the projected context remains valid to the connected device, and your phone app activity or service (such as a `CameraManager`) can access the glasses hardware.
 
 ### Clean up on disconnect
 
-The projected context is tied to the lifecycle of the connected device, so it is
-destroyed when the device disconnects. When the device disconnects,
-[`ProjectedContext.isProjectedDeviceConnected`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#isProjectedDeviceConnected(android.content.Context,kotlin.coroutines.CoroutineContext)) returns `false`. Your app
-should listen for this change and clean up any system services (such as a
-`CameraManager`) or resources that your app created using that projected
-context.
+The projected context is tied to the lifecycle of the connected device, so it is destroyed when the device disconnects. When the device disconnects, [`ProjectedContext.isProjectedDeviceConnected`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#isProjectedDeviceConnected(android.content.Context,kotlin.coroutines.CoroutineContext)) returns `false`. Your app should listen for this change and clean up any system services (such as a `CameraManager`) or resources that your app created using that projected context.
 
 ### Re-initialize on reconnect
 
-When the glasses reconnect, your app can obtain another projected context
-instance using [`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)), and then re-initialize any
-system services or resources using the new projected context.
+When the glasses reconnect, your app can obtain another projected context instance using [`createProjectedDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createProjectedDeviceContext(android.content.Context)), and then re-initialize any system services or resources using the new projected context.
 
 ## Record audio with the glasses' microphone
 
-You can record audio from the glasses using Bluetooth Hands-Free Profile (HFP).
-In this mode, the glasses connect to the phone using standard Headset and
-Advanced Audio Distribution Profile (A2DP) profiles, functioning like a typical
-Bluetooth peripheral. If your app is already designed for standard Bluetooth
-recording, you can use this method to record audio from the glasses without any
-additional development.
+You can record audio from the glasses using Bluetooth Hands-Free Profile (HFP). In this mode, the glasses connect to the phone using standard Headset and Advanced Audio Distribution Profile (A2DP) profiles, functioning like a typical Bluetooth peripheral. If your app is already designed for standard Bluetooth recording, you can use this method to record audio from the glasses without any additional development.
 
 ### Record audio using Bluetooth HFP
 
-To record audio using Bluetooth HFP, first request the required runtime
-permissions, and then record the audio using the [`AudioManager`](https://developer.android.com/reference/kotlin/android/media/AudioManager) API, as
-described in the following sections.
+To record audio using Bluetooth HFP, first request the required runtime permissions, and then record the audio using the [`AudioManager`](https://developer.android.com/reference/kotlin/android/media/AudioManager) API, as described in the following sections.
 
 #### Request permissions
 
-As with any standard Bluetooth audio device, the [`RECORD_AUDIO`](https://developer.android.com/reference/kotlin/android/Manifest.permission#record_audio),
-[`BLUETOOTH_CONNECT`](https://developer.android.com/reference/kotlin/android/Manifest.permission#bluetooth_connect), and other related permissions are controlled by the
-phone and not the connected device (such as audio glasses or display glasses).
+As with any standard Bluetooth audio device, the [`RECORD_AUDIO`](https://developer.android.com/reference/kotlin/android/Manifest.permission#record_audio), [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/kotlin/android/Manifest.permission#bluetooth_connect), and other related permissions are controlled by the phone and not the connected device (such as audio glasses or display glasses).
 
 Follow these steps to request the permissions:
 
@@ -109,15 +80,11 @@ Follow these steps to request the permissions:
    - [`RECORD_AUDIO`](https://developer.android.com/reference/kotlin/android/Manifest.permission#record_audio)
    - [`BLUETOOTH_CONNECT`](https://developer.android.com/reference/kotlin/android/Manifest.permission#bluetooth_connect)
    - [`MODIFY_AUDIO_SETTINGS`](https://developer.android.com/reference/kotlin/android/Manifest.permission#modify_audio_settings)
-2. Request both the `RECORD_AUDIO` and `BLUETOOTH_CONNECT` permissions at
-   runtime using the [standard Android permission flow](https://developer.android.com/training/permissions/requesting).
+2. Request both the `RECORD_AUDIO` and `BLUETOOTH_CONNECT` permissions at runtime using the [standard Android permission flow](https://developer.android.com/training/permissions/requesting).
 
 #### Use AudioManager to route audio
 
-After the user has granted your app the necessary runtime permissions, use the
-[`AudioManager`](https://developer.android.com/reference/kotlin/android/media/AudioManager) API to set the communication device to
-[`TYPE_BLUETOOTH_SCO`](https://developer.android.com/reference/kotlin/android/media/AudioDeviceInfo#type_bluetooth_sco) to route the audio through Bluetooth HFP. This
-directs the system to retrieve audio from the Bluetooth peripheral.
+After the user has granted your app the necessary runtime permissions, use the [`AudioManager`](https://developer.android.com/reference/kotlin/android/media/AudioManager) API to set the communication device to [`TYPE_BLUETOOTH_SCO`](https://developer.android.com/reference/kotlin/android/media/AudioDeviceInfo#type_bluetooth_sco) to route the audio through Bluetooth HFP. This directs the system to retrieve audio from the Bluetooth peripheral.
 
 
 ```kotlin
@@ -166,9 +133,7 @@ try {
 
 ## Capture an image with the glasses' camera
 
-To capture an image with the glasses' camera, set up and bind the CameraX's
-[`ImageCapture`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageCapture) [use case](https://developer.android.com/media/camera/camerax#ease-of-use) to the glasses' camera using the correct
-context for your app:
+To capture an image with the glasses' camera, set up and bind the CameraX's [`ImageCapture`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageCapture) [use case](https://developer.android.com/media/camera/camerax#ease-of-use) to the glasses' camera using the correct context for your app:
 
 
 ```kotlin
@@ -274,44 +239,31 @@ private fun setUpGlassesCamera(activity: ComponentActivity) {
 - Binds the `ImageCapture` use case to the activity's lifecycle. This automatically manages the opening and closing of the camera based on the activity's state (for example, stopping the camera when the activity is paused).
 - **Configuring for single-stream hardware:** The glasses camera pipeline is constrained to a single active stream at a time. When `ImageCapture` is bound alone, CameraX attaches an internal repeating stream (`MeteringRepeating`) for focus and metering by default, which causes the single-stream pipeline to stall. To bind `ImageCapture` by itself without a preview stream, disable the forced repeating stream by setting [`setRepeatingStreamForced(false)`](https://developer.android.com/reference/kotlin/androidx/camera/core/CameraXConfig.Builder#setRepeatingStreamForced(kotlin.Boolean)) on [`CameraXConfig.Builder`](https://developer.android.com/reference/kotlin/androidx/camera/core/CameraXConfig.Builder) (for example, by implementing [`CameraXConfig.Provider`](https://developer.android.com/reference/kotlin/androidx/camera/core/CameraXConfig.Provider) in your `Application` class or configuring `ProcessCameraProvider` before initialization).
 
-After the glasses' camera is set up, you can capture an image with the CameraX's
-`ImageCapture` class. Refer to the CameraX's documentation to learn about using
-[`takePicture`](https://developer.android.com/media/camera/camerax/take-photo#take_a_picture) to [capture an image](https://developer.android.com/media/camera/camerax/take-photo#take_a_picture).
+After the glasses' camera is set up, you can capture an image with the CameraX's `ImageCapture` class. Refer to the CameraX's documentation to learn about using [`takePicture`](https://developer.android.com/media/camera/camerax/take-photo#take_a_picture) to [capture an image](https://developer.android.com/media/camera/camerax/take-photo#take_a_picture).
 
 ## Capture a stream with the glasses' camera
 
-To capture streams instead of an image, replace the `ImageCapture` component
-from the [capture image example](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context#capture-image) with [`VideoCapture`](https://developer.android.com/reference/kotlin/androidx/camera/video/VideoCapture) or
-[`ImageAnalysis`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis) components and change the capture logic.
+To capture streams instead of an image, replace the `ImageCapture` component from the [capture image example](https://developer.android.com/develop/xr/jetpack-xr-sdk/access-hardware-projected-context#capture-image) with [`VideoCapture`](https://developer.android.com/reference/kotlin/androidx/camera/video/VideoCapture) or [`ImageAnalysis`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis) components and change the capture logic.
 
-For more information about these APIs how to use them, see the [CameraX video
-capture](https://developer.android.com/media/camera/camerax/video-capture#using-videocapture-api) and [CameraX image analysis](https://developer.android.com/media/camera/camerax/analyze) documentation.
+For more information about these APIs how to use them, see the [CameraX video capture](https://developer.android.com/media/camera/camerax/video-capture#using-videocapture-api) and [CameraX image analysis](https://developer.android.com/media/camera/camerax/analyze) documentation.
 
 ### Choose a resolution and frame rate
 
-You should query the device to find its supported resolutions and their
-corresponding maximum frame rates. The following table lists examples of values
-you might see, depending on your app's use case. To conserve battery power and
-reduce heat on the glasses, choose the lowest resolution and frame rate that
-work for your use case.
+You should query the device to find its supported resolutions and their corresponding maximum frame rates. The following table lists examples of values you might see, depending on your app's use case. To conserve battery power and reduce heat on the glasses, choose the lowest resolution and frame rate that work for your use case.
 
-| Use case | Resolution | Frame rate |
-|---|---|---|
-| Text recognition (OCR) or world sensing | 1920 x 1080 | 1 FPS |
-| AI video streaming (multimodal assistants) | 1024 x 768 | 1 FPS |
-| Localization and visual positioning (VPS) | 640 x 360 or 640 x 480 | 10 FPS |
-| Video calling | 640 x 360 or 640 x 480 | 24 FPS |
+| Use case                                   | Resolution             | Frame rate |
+|--------------------------------------------|------------------------|------------|
+| Text recognition (OCR) or world sensing    | 1920 x 1080            | 1 FPS      |
+| AI video streaming (multimodal assistants) | 1024 x 768             | 1 FPS      |
+| Localization and visual positioning (VPS)  | 640 x 360 or 640 x 480 | 10 FPS     |
+| Video calling                              | 640 x 360 or 640 x 480 | 24 FPS     |
 
 > [!IMPORTANT]
 > **Important:** Supported resolutions and their maximum frame rates vary by device and can change. You should query them at runtime instead of hardcoding them.
 
 ### Query the maximum frame rate for each resolution
 
-[`CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES`](https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics#CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES) reports the device's overall
-frame rate bounds, which can be higher than the streaming rate that a given
-resolution supports. To get the actual maximum for each resolution on audio and
-display glasses, read its minimum frame duration and convert it to FPS with
-[`StreamConfigurationMap.getOutputMinFrameDuration(format, size)`](https://developer.android.com/reference/kotlin/android/hardware/camera2/params/StreamConfigurationMap#getOutputMinFrameDuration(int,%20android.util.Size)):
+[`CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES`](https://developer.android.com/reference/kotlin/android/hardware/camera2/CameraCharacteristics#CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES) reports the device's overall frame rate bounds, which can be higher than the streaming rate that a given resolution supports. To get the actual maximum for each resolution on audio and display glasses, read its minimum frame duration and convert it to FPS with [`StreamConfigurationMap.getOutputMinFrameDuration(format, size)`](https://developer.android.com/reference/kotlin/android/hardware/camera2/params/StreamConfigurationMap#getOutputMinFrameDuration(int,%20android.util.Size)):
 
 
 ```kotlin
@@ -330,10 +282,7 @@ fun getMaxFpsBySize(cameraInfo: CameraInfo, format: Int): Map<Size, Int> {
 
 <br />
 
-Next, use that value to calculate the `minFps` and `maxFps` bounds for your
-target frame rate range. Cap the lower bound (`minFps`) at the resolution's
-maximum streaming frame rate calculated from `getOutputMinFrameDuration`, and
-set a higher upper bound (`maxFps`) as a catch-up window:
+Next, use that value to calculate the `minFps` and `maxFps` bounds for your target frame rate range. Cap the lower bound (`minFps`) at the resolution's maximum streaming frame rate calculated from `getOutputMinFrameDuration`, and set a higher upper bound (`maxFps`) as a catch-up window:
 
 
 ```kotlin
@@ -352,8 +301,7 @@ val maxFps = minFps * 2
 
 - Use the format that matches your use case. For [`ImageAnalysis`](https://developer.android.com/reference/kotlin/androidx/camera/core/ImageAnalysis), that's [`YUV_420_888`](https://developer.android.com/reference/kotlin/android/graphics/ImageFormat#YUV_420_888).
 - For [`VideoCapture`](https://developer.android.com/reference/kotlin/androidx/camera/video/VideoCapture), use the `Class` overloads instead: [`getOutputSizes(MediaRecorder::class.java)`](https://developer.android.com/reference/kotlin/android/hardware/camera2/params/StreamConfigurationMap#getOutputSizes(java.lang.Class%3CT%3E)) and [`getOutputMinFrameDuration(MediaRecorder::class.java, size)`](https://developer.android.com/reference/kotlin/android/hardware/camera2/params/StreamConfigurationMap#getOutputMinFrameDuration(java.lang.Class%3CT%3E,%20android.util.Size)).
-- Specify a range where `maxFps` is greater than `minFps` (such as `minFps*2`) rather than setting both bounds to the same value like `Range(minFps,
-  minFps)`. The lower bound (`minFps`) sets the target streaming frame rate and should be at most the value calculated from `getOutputMinFrameDuration`, while the upper bound (`maxFps`) acts as a catch-up window for delayed frames to prevent persistent latency. For example, \[1,2\] or \[1,3\] for a 1 FPS stream, and \[24,30\] or \[24,48\] for a 24 FPS stream.
+- Specify a range where `maxFps` is greater than `minFps` (such as `minFps*2`) rather than setting both bounds to the same value like `Range(minFps, minFps)`. The lower bound (`minFps`) sets the target streaming frame rate and should be at most the value calculated from `getOutputMinFrameDuration`, while the upper bound (`maxFps`) acts as a catch-up window for delayed frames to prevent persistent latency. For example, \[1,2\] or \[1,3\] for a 1 FPS stream, and \[24,30\] or \[24,48\] for a 24 FPS stream.
 
 > [!NOTE]
 > **Note:** Using the lower bound as the streaming frame rate reflects current device behavior and might change on future devices.
@@ -388,8 +336,7 @@ return analysisBuilder.build()
 
 <br />
 
-This example shows configuration for both `VideoCapture` and `ImageAnalysis`,
-but you can implement whichever use cases your app supports.
+This example shows configuration for both `VideoCapture` and `ImageAnalysis`, but you can implement whichever use cases your app supports.
 
 ### Understand how the stream behaves
 
@@ -404,9 +351,7 @@ Keep the following system behaviors in mind while working with capture streams:
 
 ## Access a phone's hardware from a projected activity
 
-A [projected activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#activity-lifecycle) can also access the phone's hardware (such as the
-camera or microphone) by using [`createHostDeviceContext(context)`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createHostDeviceContext(android.content.Context)) to get
-the host device's (phone) context:
+A [projected activity](https://developer.android.com/develop/xr/jetpack-xr-sdk/glasses/support-different-types#activity-lifecycle) can also access the phone's hardware (such as the camera or microphone) by using [`createHostDeviceContext(context)`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createHostDeviceContext(android.content.Context)) to get the host device's (phone) context:
 
 
 ```kotlin
@@ -424,10 +369,7 @@ private fun getPhoneContext(activity: ComponentActivity): Context? {
 
 <br />
 
-When accessing hardware or resources that are specific to the host device
-(phone) in a hybrid app (an app containing both mobile and glasses experiences),
-you must explicitly select the correct context to make sure your app can access
-the correct hardware:
+When accessing hardware or resources that are specific to the host device (phone) in a hybrid app (an app containing both mobile and glasses experiences), you must explicitly select the correct context to make sure your app can access the correct hardware:
 
 - Use the [`Activity`](https://developer.android.com/reference/kotlin/android/app/Activity) context from the phone `Activity` or the [`ProjectedContext.createHostDeviceContext`](https://developer.android.com/reference/kotlin/androidx/xr/projected/ProjectedContext#createHostDeviceContext(android.content.Context)) to get the phone's context.
 - Don't use [`getApplicationContext`](https://developer.android.com/reference/kotlin/android/content/Context#getapplicationcontext) because the application context can incorrectly return the glasses' context if a projected activity was the most-recently-launched component.

@@ -1,5 +1,4 @@
-This reference details conversation lifecycle management and memory hygiene with
-the **ML Kit GenAI Agent API**.
+This reference details conversation lifecycle management and memory hygiene with the **ML Kit GenAI Agent API**.
 
 *** ** * ** ***
 
@@ -42,9 +41,7 @@ class ChatViewModel(
 
 ## 2. Ephemeral single-turn execution
 
-For tasks where conversation history isn't needed (for example, photo editing
-macros, one-off text summaries), invoke `runner.runSingleTurnAsync(content)`
-directly:
+For tasks where conversation history isn't needed (for example, photo editing macros, one-off text summaries), invoke `runner.runSingleTurnAsync(content)` directly:
 
 ```kotlin
 val content = Content.builder().text("Summarize this document: ...").build()
@@ -55,9 +52,7 @@ runner.runSingleTurnAsync(content)
     }
 ```
 
-When executing in single-turn mode using `runner.runSingleTurnAsync(content)`,
-`AgentRunner` allocates an ephemeral session ID internally and evicts it from
-memory automatically upon Flow completion.
+When executing in single-turn mode using `runner.runSingleTurnAsync(content)`, `AgentRunner` allocates an ephemeral session ID internally and evicts it from memory automatically upon Flow completion.
 
 *** ** * ** ***
 

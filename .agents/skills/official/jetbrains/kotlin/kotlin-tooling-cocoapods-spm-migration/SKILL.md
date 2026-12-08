@@ -21,16 +21,16 @@ Migrate Kotlin Multiplatform projects from `kotlin("native.cocoapods")` to `swif
 
 **IMPORTANT**: Keep the `cocoapods {}` block and plugin active until Phase 6. The migration adds `swiftPMDependencies {}` alongside the existing CocoaPods setup first, reconfigures Xcode, and only then removes CocoaPods.
 
-| Phase | Action |
-|-------|--------|
-| 1 | Analyze existing CocoaPods configuration |
-| 2 | Update Gradle configuration (repos, Kotlin version) |
-| 3 | Add `swiftPMDependencies {}` alongside existing `cocoapods {}` |
-| 4 | Transform Kotlin imports |
-| 5 | Reconfigure iOS project and deintegrate CocoaPods |
-| 6 | Remove CocoaPods plugin from Gradle |
-| 7 | Verify Gradle build and Xcode project build |
-| 8 | Write MIGRATION_REPORT.md |
+| Phase | Action                                                         |
+|-------|----------------------------------------------------------------|
+| 1     | Analyze existing CocoaPods configuration                       |
+| 2     | Update Gradle configuration (repos, Kotlin version)            |
+| 3     | Add `swiftPMDependencies {}` alongside existing `cocoapods {}` |
+| 4     | Transform Kotlin imports                                       |
+| 5     | Reconfigure iOS project and deintegrate CocoaPods              |
+| 6     | Remove CocoaPods plugin from Gradle                            |
+| 7     | Verify Gradle build and Xcode project build                    |
+| 8     | Write MIGRATION_REPORT.md                                      |
 
 ---
 
@@ -96,8 +96,8 @@ Some KMP libraries ship pre-built cinterop klibs with `cocoapods.*` package name
 
 **Known libraries with bundled `cocoapods.*` klibs:**
 
-| Library | Maven artifact | Bundled klib namespace | Classes provided |
-|---------|---------------|----------------------|-----------------|
+| Library                                                  | Maven artifact                     | Bundled klib namespace        | Classes provided                                  |
+|----------------------------------------------------------|------------------------------------|-------------------------------|---------------------------------------------------|
 | [KMPNotifier](https://github.com/mirzemehdi/KMPNotifier) | `io.github.mirzemehdi:kmpnotifier` | `cocoapods.FirebaseMessaging` | `FIRMessaging`, `FIRMessagingAPNSTokenType`, etc. |
 
 **How to detect:** Search Gradle dependency declarations for known libraries, then cross-reference their bundled namespaces against the `import cocoapods.*` statements found in step 4. Mark any matches — these imports will NOT be transformed in Phase 4.
@@ -166,11 +166,11 @@ For each pod dependency, add the equivalent SwiftPM package declaration. Use [co
 
 **Version preservation:** Do NOT bump dependency versions during migration. Use the exact same version that was specified in the `cocoapods {}` block. Changing versions can resolve to different library builds that break cinterop APIs (removed symbols, changed signatures) and introduce issues unrelated to the migration itself.
 
-| CocoaPods version spec | SPM equivalent | Example |
-|------------------------|---------------|---------|
-| `version = "1.2.3"` (exact) | `version = "1.2.3"` (simple) or `exact("1.2.3")` (typed) | `pod("GoogleMaps") { version = "10.3.0" }` → `version = "10.3.0"` |
-| `version = "~> 1.2"` (optimistic) | `version = "1.2.0"` (simple) or `from("1.2.0")` (typed) | `pod("FirebaseAuth") { version = "~> 12.5" }` → `version = "12.5.0"` |
-| No version specified | Ask user which version to pin | Ask the user which version to use |
+| CocoaPods version spec            | SPM equivalent                                           | Example                                                              |
+|-----------------------------------|----------------------------------------------------------|----------------------------------------------------------------------|
+| `version = "1.2.3"` (exact)       | `version = "1.2.3"` (simple) or `exact("1.2.3")` (typed) | `pod("GoogleMaps") { version = "10.3.0" }` → `version = "10.3.0"`    |
+| `version = "~> 1.2"` (optimistic) | `version = "1.2.0"` (simple) or `from("1.2.0")` (typed)  | `pod("FirebaseAuth") { version = "~> 12.5" }` → `version = "12.5.0"` |
+| No version specified              | Ask user which version to pin                            | Ask the user which version to use                                    |
 
 **Two API forms:** The DSL has a simple string API and a typed API. **Use the simple string API** for most packages:
 ```kotlin

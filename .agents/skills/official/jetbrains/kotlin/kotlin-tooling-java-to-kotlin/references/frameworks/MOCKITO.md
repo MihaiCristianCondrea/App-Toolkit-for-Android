@@ -4,32 +4,29 @@
 
 Detected when imports match `org.mockito.*`.
 
-While Mockito works in Kotlin, MockK is the idiomatic Kotlin mocking library. Convert
-to MockK when the project already uses MockK or is doing a full Kotlin migration. If
-the project wants to keep Mockito, convert only the Java syntax to Kotlin syntax using
-the `mockito-kotlin` helper library.
+While Mockito works in Kotlin, MockK is the idiomatic Kotlin mocking library. Convert to MockK when the project already uses MockK or is doing a full Kotlin migration. If the project wants to keep Mockito, convert only the Java syntax to Kotlin syntax using the `mockito-kotlin` helper library.
 
 ## Key Rules
 
 ### 1. MockK conversion table
 
-| Mockito | MockK |
-|---|---|
-| `Mockito.mock(Foo.class)` | `mockk<Foo>()` |
-| `@Mock Foo foo` | `@MockK lateinit var foo: Foo` (with `@ExtendWith(MockKExtension::class)`) |
-| `when(foo.bar()).thenReturn(x)` | `every { foo.bar() } returns x` |
-| `when(foo.bar()).thenThrow(e)` | `every { foo.bar() } throws e` |
-| `when(foo.bar()).thenAnswer { }` | `every { foo.bar() } answers { }` |
-| `doNothing().when(foo).bar()` | `justRun { foo.bar() }` |
-| `verify(foo).bar()` | `verify { foo.bar() }` |
-| `verify(foo, times(2)).bar()` | `verify(exactly = 2) { foo.bar() }` |
-| `verify(foo, never()).bar()` | `verify(exactly = 0) { foo.bar() }` |
-| `ArgumentCaptor<T>` | `slot<T>()` and `capture(slot)` |
-| `any()` | `any()` |
-| `eq(x)` | `eq(x)` (often not needed — MockK matches exact values by default) |
-| `Mockito.spy(obj)` | `spyk(obj)` |
-| `@InjectMocks` | No direct equivalent — use constructor injection |
-| `verifyNoMoreInteractions(foo)` | `confirmVerified(foo)` |
+| Mockito                          | MockK                                                                      |
+|----------------------------------|----------------------------------------------------------------------------|
+| `Mockito.mock(Foo.class)`        | `mockk<Foo>()`                                                             |
+| `@Mock Foo foo`                  | `@MockK lateinit var foo: Foo` (with `@ExtendWith(MockKExtension::class)`) |
+| `when(foo.bar()).thenReturn(x)`  | `every { foo.bar() } returns x`                                            |
+| `when(foo.bar()).thenThrow(e)`   | `every { foo.bar() } throws e`                                             |
+| `when(foo.bar()).thenAnswer { }` | `every { foo.bar() } answers { }`                                          |
+| `doNothing().when(foo).bar()`    | `justRun { foo.bar() }`                                                    |
+| `verify(foo).bar()`              | `verify { foo.bar() }`                                                     |
+| `verify(foo, times(2)).bar()`    | `verify(exactly = 2) { foo.bar() }`                                        |
+| `verify(foo, never()).bar()`     | `verify(exactly = 0) { foo.bar() }`                                        |
+| `ArgumentCaptor<T>`              | `slot<T>()` and `capture(slot)`                                            |
+| `any()`                          | `any()`                                                                    |
+| `eq(x)`                          | `eq(x)` (often not needed — MockK matches exact values by default)         |
+| `Mockito.spy(obj)`               | `spyk(obj)`                                                                |
+| `@InjectMocks`                   | No direct equivalent — use constructor injection                           |
+| `verifyNoMoreInteractions(foo)`  | `confirmVerified(foo)`                                                     |
 
 ### 2. Coroutine support in MockK
 
@@ -41,19 +38,15 @@ coVerify { foo.suspendBar() }
 
 ### 3. Keeping Mockito (syntax-only conversion)
 
-If keeping Mockito, use the `mockito-kotlin` library (`org.mockito.kotlin`) for
-Kotlin-friendly wrappers:
+If keeping Mockito, use the `mockito-kotlin` library (`org.mockito.kotlin`) for Kotlin-friendly wrappers:
 - `mock<Foo>()` instead of `Mockito.mock(Foo::class.java)` — uses reified generics.
-- `whenever(foo.bar())` instead of `` Mockito.`when`(foo.bar()) `` — avoids backtick-
-  escaping `when` (it is a Kotlin keyword).
+- `whenever(foo.bar())` instead of `` Mockito.`when`(foo.bar()) `` — avoids backtick- escaping `when` (it is a Kotlin keyword).
 - `argumentCaptor<T>()` — type-safe captor via reified generics.
 - `any()` — properly handles Kotlin's non-null types.
 
 ### 4. Relaxed mocks
 
-MockK supports relaxed mocks that return default values without explicit stubbing:
-`mockk<Foo>(relaxed = true)`. This has no direct Mockito equivalent (Mockito's
-`RETURNS_DEFAULTS` is the closest).
+MockK supports relaxed mocks that return default values without explicit stubbing: `mockk<Foo>(relaxed = true)`. This has no direct Mockito equivalent (Mockito's `RETURNS_DEFAULTS` is the closest).
 
 ---
 
@@ -165,8 +158,7 @@ class OrderServiceTest {
 
 **Key points:**
 - `mock(Foo.class)` → `mockk<Foo>()` using reified generics.
-- `@Before` setUp is eliminated — mocks are initialized inline with property
-  declarations. This works because MockK mocks do not require a runner.
+- `@Before` setUp is eliminated — mocks are initialized inline with property declarations. This works because MockK mocks do not require a runner.
 - `when(...).thenReturn(...)` → `every { ... } returns ...`.
 - `ArgumentCaptor` → `slot<T>()` with `capture(slot)`, accessed via `slot.captured`.
 - `anyLong()` → `any()` (MockK's `any()` handles all types).

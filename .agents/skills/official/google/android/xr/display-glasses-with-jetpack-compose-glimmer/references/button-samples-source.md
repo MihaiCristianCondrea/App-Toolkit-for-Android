@@ -1,5 +1,4 @@
-When creating a Glimmer Button component, refer to the following implementation
-samples in `ButtonSamples.kt`:
+When creating a Glimmer Button component, refer to the following implementation samples in `ButtonSamples.kt`:
 
 
 ```kotlin

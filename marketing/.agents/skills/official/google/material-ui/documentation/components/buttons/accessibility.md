@@ -56,10 +56,10 @@ On the web, you can use a modified motion curve to avoid resonant effects from o
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Navigate to a button |
-| Space or Enter | Activate a button |
+| Keys           | Actions              |
+|----------------|----------------------|
+| Tab            | Navigate to a button |
+| Space or Enter | Activate a button    |
 
 ## Labeling elements
 

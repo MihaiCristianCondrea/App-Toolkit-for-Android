@@ -83,10 +83,10 @@ Choose the right component based on the importance of the message. This componen
 
 _Snackbars can disappear automatically_
 
-| **Component** | **Importance** | **Action needed** |
-| --- | --- | --- |
-| Snackbar | Low importance | Optional: Snackbars may not have a button, and can disappear automatically |
-| Dialog | High importance | Required: Dialogs block the main content until an action is confirmed |
+| **Component** | **Importance**  | **Action needed**                                                          |
+|---------------|-----------------|----------------------------------------------------------------------------|
+| Snackbar      | Low importance  | Optional: Snackbars may not have a button, and can disappear automatically |
+| Dialog        | High importance | Required: Dialogs block the main content until an action is confirmed      |
 
 ## Anatomy
 

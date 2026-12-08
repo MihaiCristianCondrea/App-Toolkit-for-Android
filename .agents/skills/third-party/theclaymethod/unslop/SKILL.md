@@ -11,23 +11,22 @@ metadata:
 
 # Unslop
 
-Open the matching command before acting. Input can be pasted text, a file, or stdin.
-For audits and rewrites, [the core contract](references/core-contract.md) governs what to edit and preserve.
+Open the matching command before acting. Input can be pasted text, a file, or stdin. For audits and rewrites, [the core contract](references/core-contract.md) governs what to edit and preserve.
 
 ## Routing by phrase
 
-| Request | Command |
-|---------|---------|
-| `rewrite`, humanize a draft, or bare `/unslop <text>` | [references/commands/rewrite.md](references/commands/rewrite.md) |
-| `cleanup`, propose edits I can accept or reject | [references/commands/cleanup.md](references/commands/cleanup.md) |
-| audit, review before publication, flag only, or `--report` | [references/commands/cleanup.md](references/commands/cleanup.md#report-only) |
-| `teach`, build a voice profile | [references/commands/teach.md](references/commands/teach.md) |
+| Request                                                    | Command                                                                               |
+|------------------------------------------------------------|---------------------------------------------------------------------------------------|
+| `rewrite`, humanize a draft, or bare `/unslop <text>`      | [references/commands/rewrite.md](references/commands/rewrite.md)                      |
+| `cleanup`, propose edits I can accept or reject            | [references/commands/cleanup.md](references/commands/cleanup.md)                      |
+| audit, review before publication, flag only, or `--report` | [references/commands/cleanup.md](references/commands/cleanup.md#report-only)          |
+| `teach`, build a voice profile                             | [references/commands/teach.md](references/commands/teach.md)                          |
 | harvest writing samples, what writing of mine do you have? | [references/commands/teach.md](references/commands/teach.md#1-gather-samples-harvest) |
-| calibrate my voice profile, quiz me on paired samples | [references/commands/teach.md](references/commands/teach.md#calibrate) |
-| `mimic` or draft in my voice | [references/commands/mimic.md](references/commands/mimic.md) |
-| refine until it sounds like me | [references/commands/mimic.md](references/commands/mimic.md#refine) |
-| voice check, does this sound like me? | [references/commands/mimic.md](references/commands/mimic.md#voice-check) |
-| add a newly observed AI tell to the library | [references/commands/contribute.md](references/commands/contribute.md) |
+| calibrate my voice profile, quiz me on paired samples      | [references/commands/teach.md](references/commands/teach.md#calibrate)                |
+| `mimic` or draft in my voice                               | [references/commands/mimic.md](references/commands/mimic.md)                          |
+| refine until it sounds like me                             | [references/commands/mimic.md](references/commands/mimic.md#refine)                   |
+| voice check, does this sound like me?                      | [references/commands/mimic.md](references/commands/mimic.md#voice-check)              |
+| add a newly observed AI tell to the library                | [references/commands/contribute.md](references/commands/contribute.md)                |
 
 ## Output Format
 

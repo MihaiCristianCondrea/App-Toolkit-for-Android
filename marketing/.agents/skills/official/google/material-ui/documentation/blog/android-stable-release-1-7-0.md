@@ -51,14 +51,14 @@ Material 3 components have been updated to apply one of the seven styles ranging
 You are able to set the shape family and value individually and arbitrarily on each edge but there are set intervals and baseline values.
 
 | Shape Style | Value |
-| --- | --- |
-| None | 0dp |
-| Extra Small | 4dp |
-| Small | 8dp |
-| Medium | 12dp |
-| Large | 16dp |
-| Extra Large | 28dp |
-| Full | N/A |
+|-------------|-------|
+| None        | 0dp   |
+| Extra Small | 4dp   |
+| Small       | 8dp   |
+| Medium      | 12dp  |
+| Large       | 16dp  |
+| Extra Large | 28dp  |
+| Full        | N/A   |
 
 Default theming will apply the same shape family and value on all four edges. You can apply shape family and shape style (or alternatively a custom value) independently on each corner.
 

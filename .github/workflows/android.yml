@@ -56,6 +56,30 @@ jobs:
             **/build/test-results/
             **/build/reports/lint-results*
           if-no-files-found: ignore
+  markdown:
+    # Every Markdown file in the repository, skills included, is unwrapped and valid. Read-only.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      FORMATTING: .agents/skills/first-party/code-style/markdown-formatting/scripts
+      VALIDATION: .agents/skills/first-party/code-style/markdown-validation/scripts
+
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: Install the formatter and validator requirements
+        run: python -m pip install -r "$VALIDATION/requirements.txt"
+
+      - name: Check that every Markdown file is formatted
+        run: python "$FORMATTING/format_markdown.py" --check --quiet .
+
+      - name: Validate Markdown structure, links and skill metadata
+        run: python "$VALIDATION/validate_markdown.py" --quiet .
+
   # Public documentation follows released code: pushes to master generate and publish it. A manual
   # run generates the reference on any branch, as a downloadable preview, but publishes only from
   # master.

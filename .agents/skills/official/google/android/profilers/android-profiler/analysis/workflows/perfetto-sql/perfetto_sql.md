@@ -1,8 +1,4 @@
-Translates natural language data intents into syntactically valid PerfettoSQL
-queries and/or executes them against a trace file, if provided. Use this
-workflow to draft, debug, or execute queries extracting slice, thread, or
-memory data from Android Perfetto traces using trace_processor.
-keywords:
+Translates natural language data intents into syntactically valid PerfettoSQL queries and/or executes them against a trace file, if provided. Use this workflow to draft, debug, or execute queries extracting slice, thread, or memory data from Android Perfetto traces using trace_processor. keywords:
 - Perfetto SQL
 - SQL Guidelines
 - SQL Best Practices

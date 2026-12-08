@@ -142,8 +142,7 @@ Containers improve the discoverability of text fields by creating contrast betwe
 **Fill and stroke**
 A text field container has a fill and a stroke either around the entire container, or just the bottom edge. The color and thickness of a stroke can change to indicate when the text field is active. 
 
-**Rounded corners**
-The container of an outlined text field has rounded corners, while the container of a filled text field has rounded top corners and square bottom corners.
+**Rounded corners** The container of an outlined text field has rounded corners, while the container of a filled text field has rounded top corners and square bottom corners.
 
 ![Side by side view of the containers of a filled and outlined text field.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx31y44j-11.png?alt=media&token=7d4b4480-90b1-4bd6-b9db-a25f193c515a>)
 
@@ -297,14 +296,11 @@ Images that are 24dp in height can be placed inside of text fields. This image h
 1.  **Icon signifier** Icon signifiers can describe the type of input a text field requires, and be touch targets for nested components. For example, a calendar icon may be tapped to reveal a date picker.
 2.  **Valid or error icon
     **Iconography can indicate both valid and invalid inputs, making error states clear for colorblind users. 
-3.  **Clear icon
-    **Clear icons let a person clear an entire input field. They appear only when input text is present.
+3.  **Clear icon **Clear icons let a person clear an entire input field. They appear only when input text is present.
 4.  **Voice input icon
     **A microphone icon signifies that people can input characters using voice. 
-5.  **Dropdown icon
-    **A dropdown arrow indicates that a text field has a nested selection component.
-6.  **Image
-    **An image can help contextualize the required input text such as a credit card number.
+5.  **Dropdown icon **A dropdown arrow indicates that a text field has a nested selection component.
+6.  **Image **An image can help contextualize the required input text such as a credit card number.
 
 ![Side by side view of text fields with different icons and images as trailing elements within the container. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flx3270td-28.png?alt=media&token=10a8c64f-9569-41f4-b334-66537b8c7930>)
 

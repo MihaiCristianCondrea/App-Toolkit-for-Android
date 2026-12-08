@@ -1,10 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill guides the migration of local key-value storage from iOS
-(`UserDefaults` and `@AppStorage`) to Android (`Preferences DataStore` and
-`SharedPreferences`). You **Must** use this skill when porting apps that rely on
-persistent user settings, flags, or small amounts of data storage.
+This skill guides the migration of local key-value storage from iOS (`UserDefaults` and `@AppStorage`) to Android (`Preferences DataStore` and `SharedPreferences`). You **Must** use this skill when porting apps that rely on persistent user settings, flags, or small amounts of data storage.
 
 **Official Reference Links:**
 
@@ -14,8 +11,7 @@ persistent user settings, flags, or small amounts of data storage.
 
 ## Prerequisites
 
-Before initiating the preferences migration, you **Must** ensure the following
-prerequisites are met:
+Before initiating the preferences migration, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the iOS codebase using `UserDefaults` or `@AppStorage` is **Mandatory**.
 - **Software Requirements:** Android Gradle Plugin (AGP) 8.0+, Kotlin 1.8+, Kotlin Coroutines (`kotlinx-coroutines-android:1.7+`), and Jetpack DataStore (`androidx.datastore:datastore-preferences:1.1+`) are **Mandatory**.
@@ -30,59 +26,43 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Concept | Android Equivalent | Definition |
-|---|---|---|
-| **UserDefaults** | **Preferences DataStore / SharedPreferences** | The standard interface for storing small key-value pairs persistently. |
-| **@AppStorage** | **DataStore Flow + collectAsState** | SwiftUI property wrapper that reflects `UserDefaults` values and invalidates view. |
-| **Codable (to UserDefaults)** | **Proto DataStore / Room** | Mechanism for serializing objects for storage. |
-| **Keychain** | **DataStore + Tink (Android Keystore-backed key)** | Secure storage for sensitive data. |
+| iOS Concept                   | Android Equivalent                                 | Definition                                                                         |
+|-------------------------------|----------------------------------------------------|------------------------------------------------------------------------------------|
+| **UserDefaults**              | **Preferences DataStore / SharedPreferences**      | The standard interface for storing small key-value pairs persistently.             |
+| **@AppStorage**               | **DataStore Flow + collectAsState**                | SwiftUI property wrapper that reflects `UserDefaults` values and invalidates view. |
+| **Codable (to UserDefaults)** | **Proto DataStore / Room**                         | Mechanism for serializing objects for storage.                                     |
+| **Keychain**                  | **DataStore + Tink (Android Keystore-backed key)** | Secure storage for sensitive data.                                                 |
 
 ## Data Types Mapping
 
-You **Must** map iOS data types to the correct Android DataStore preference
-keys.
+You **Must** map iOS data types to the correct Android DataStore preference keys.
 
-| iOS Type | Android DataStore Key Type | Example |
-|---|---|---|
-| `Bool` | `booleanPreferencesKey` | `booleanPreferencesKey("is_logged_in")` |
-| `String` | `stringPreferencesKey` | `stringPreferencesKey("username")` |
-| `Int` | `intPreferencesKey` | `intPreferencesKey("visit_count")` |
-| `Float` | `floatPreferencesKey` | `floatPreferencesKey("score")` |
-| `Double` | `doublePreferencesKey` | `doublePreferencesKey("latitude")` |
-| `Array<String>` | `stringSetPreferencesKey` | `stringSetPreferencesKey("tags")` |
+| iOS Type        | Android DataStore Key Type | Example                                 |
+|-----------------|----------------------------|-----------------------------------------|
+| `Bool`          | `booleanPreferencesKey`    | `booleanPreferencesKey("is_logged_in")` |
+| `String`        | `stringPreferencesKey`     | `stringPreferencesKey("username")`      |
+| `Int`           | `intPreferencesKey`        | `intPreferencesKey("visit_count")`      |
+| `Float`         | `floatPreferencesKey`      | `floatPreferencesKey("score")`          |
+| `Double`        | `doublePreferencesKey`     | `doublePreferencesKey("latitude")`      |
+| `Array<String>` | `stringSetPreferencesKey`  | `stringSetPreferencesKey("tags")`       |
 
 ## Setup \& Dependencies
 
-You **Must** add the DataStore dependency (and Tink, if the app stores secrets)
-to your `app/build.gradle.kts` file using Version Catalogs.
+You **Must** add the DataStore dependency (and Tink, if the app stores secrets) to your `app/build.gradle.kts` file using Version Catalogs.
 
-**Example: libs.versions.toml**
-\`\`\`toml
-\[versions\]
-datastore = "1.0.0"
-tink = "1.24.0"
+**Example: libs.versions.toml** \`\`\`toml \[versions\] datastore = "1.0.0" tink = "1.24.0"
 
-\[libraries\]
-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
-tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" }
-\`\`\`
+\[libraries\] datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" } tink-android = { group = "com.google.crypto.tink", name = "tink-android", version.ref = "tink" } \`\`\`
 
-**Example: app/build.gradle.kts**
-`kotlin
-dependencies {
-implementation(libs.datastore.preferences)
-implementation(libs.tink.android)
-}`
+**Example: app/build.gradle.kts** `kotlin dependencies { implementation(libs.datastore.preferences) implementation(libs.tink.android) }`
 
 ## Instructions: UserDefaults to DataStore
 
-DataStore is the modern, recommended replacement for SharedPreferences. It
-handles data updates transactionally and exposes data as a `Flow`.
+DataStore is the modern, recommended replacement for SharedPreferences. It handles data updates transactionally and exposes data as a `Flow`.
 
 ### Step 1: Creating the DataStore Instance
 
-You **Must** create the DataStore instance at the top level of your file or use
-dependency injection.
+You **Must** create the DataStore instance at the top level of your file or use dependency injection.
 
 - **iOS:** `UserDefaults.standard`
 - **Android:** `val Context.dataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")`
@@ -168,9 +148,7 @@ suspend fun setLoggedIn(context: Context, loggedIn: Boolean) {
 
 ## Instructions: SwiftUI @AppStorage Mapping
 
-SwiftUI's `@AppStorage` automatically updates the view when the underlying
-`UserDefaults` value changes. In Android Compose, you **Must** collect the
-DataStore `Flow` as state.
+SwiftUI's `@AppStorage` automatically updates the view when the underlying `UserDefaults` value changes. In Android Compose, you **Must** collect the DataStore `Flow` as state.
 
 - **iOS:** `@AppStorage("username") var username = "Guest"`
 - **Android:** `val username by dataStore.data.map { it[USERNAME] ?: "Guest" }.collectAsState(initial = "Guest")`
@@ -193,10 +171,7 @@ fun UserProfileScreen(viewModel: UserViewModel = viewModel()) {
 
 ## Instructions: Complex Objects (Proto DataStore)
 
-If the iOS app stores complex objects in `UserDefaults` (e.g., via `Codable`),
-you **Must** use **Proto DataStore** or **Room** on Android. Proto DataStore
-allows you to store instances of a custom data type with a schema defined using
-Protocol Buffers.
+If the iOS app stores complex objects in `UserDefaults` (e.g., via `Codable`), you **Must** use **Proto DataStore** or **Room** on Android. Proto DataStore allows you to store instances of a custom data type with a schema defined using Protocol Buffers.
 
 **Example: Proto DataStore Implementation**
 
@@ -204,46 +179,27 @@ Protocol Buffers.
 2. **Input:** Proto schema definition.
 3. **Output:** Generated Java/Kotlin classes. \`\`\`proto syntax = "proto3";
 
-option java_package = "com.example.application";
-option java_multiple_files = true;
+option java_package = "com.example.application"; option java_multiple_files = true;
 
-message UserPreferences {
-string username = 1;
-bool is_logged_in = 2;
-}
-\`\`\`
+message UserPreferences { string username = 1; bool is_logged_in = 2; } \`\`\`
 
 1. **Create the Serializer**:
 2. **Input:** `InputStream`.
 3. **Output:** `UserPreferences` object. \`\`\`kotlin object UserPreferencesSerializer : Serializer { override val defaultValue: UserPreferences = UserPreferences.getDefaultInstance()
 
-override suspend fun readFrom(input: InputStream): UserPreferences {
-try {
-return UserPreferences.parseFrom(input)
-} catch (exception: InvalidProtocolBufferException) {
-throw CorruptionException("Cannot read proto.", exception)
-}
-}
+override suspend fun readFrom(input: InputStream): UserPreferences { try { return UserPreferences.parseFrom(input) } catch (exception: InvalidProtocolBufferException) { throw CorruptionException("Cannot read proto.", exception) } }
 
-override suspend fun writeTo(t: UserPreferences, output: OutputStream) = t.writeTo(output)
-}
-\`\`\`
+override suspend fun writeTo(t: UserPreferences, output: OutputStream) = t.writeTo(output) } \`\`\`
 
 1. **Create DataStore Instance**:
 2. **Input:** File name and serializer.
-3. **Output:** `DataStore<UserPreferences>` instance. `kotlin
-   val Context.userPreferencesStore: DataStore<UserPreferences> by dataStore(
-   fileName = "user_prefs.pb",
-   serializer = UserPreferencesSerializer
-   )`
+3. **Output:** `DataStore<UserPreferences>` instance. `kotlin val Context.userPreferencesStore: DataStore<UserPreferences> by dataStore( fileName = "user_prefs.pb", serializer = UserPreferencesSerializer )`
 
 - **When to use:** When you have non-trivial data structures that don't require a full relational database like Room.
 
 ## Instructions: Migrating SharedPreferences to DataStore
 
-If you are migrating a legacy Android app that was previously ported from iOS
-using `SharedPreferences`, you **Must** use `SharedPreferencesMigration` to move
-data to DataStore without data loss.
+If you are migrating a legacy Android app that was previously ported from iOS using `SharedPreferences`, you **Must** use `SharedPreferencesMigration` to move data to DataStore without data loss.
 
 **Example: SharedPreferences Migration**
 
@@ -262,8 +218,7 @@ val Context.dataStore: DataStore<Preferences> by preferencesDataStore(
 
 ## Production Insight: DataStore vs SharedPreferences
 
-While DataStore is the modern recommendation, many legacy production
-applications actively being developed still heavily rely on `SharedPreferences`.
+While DataStore is the modern recommendation, many legacy production applications actively being developed still heavily rely on `SharedPreferences`.
 
 - **iOS Real-World Implementation:** Often uses extended native wrappers over `UserDefaults` configured via a centralized `Settings.swift`.
 - **Android Real-World Equivalent:** The exact same centralized configuration is observed via an interface `Settings.kt` backed by a `SettingsImpl` class injecting `SharedPreferences`.
@@ -275,9 +230,7 @@ applications actively being developed still heavily rely on `SharedPreferences`.
 
 ## Instructions: Secure Storage (Keychain to encrypted DataStore)
 
-For sensitive data like tokens, iOS uses Keychain. On Android, you **Must**
-encrypt the value with [Tink](https://developers.google.com/tink) using a key protected by the Android Keystore,
-and store the ciphertext in DataStore.
+For sensitive data like tokens, iOS uses Keychain. On Android, you **Must** encrypt the value with [Tink](https://developers.google.com/tink) using a key protected by the Android Keystore, and store the ciphertext in DataStore.
 
 > [!NOTE]
 > **Note:** Don't use `EncryptedSharedPreferences` or `MasterKey` from `androidx.security:security-crypto`. That library is deprecated.
@@ -324,20 +277,14 @@ val token: Flow<String?> = context.dataStore.data.map { prefs ->
 
 ## Tooling Integration: Standard Actions
 
-To enable automated assessment and migration tracking, this skill defines the
-following standard actions. Any automation tool built on this skill **Must**
-implement these actions with the specified parameters to ensure benchmark
-compliance.
+To enable automated assessment and migration tracking, this skill defines the following standard actions. Any automation tool built on this skill **Must** implement these actions with the specified parameters to ensure benchmark compliance.
 
 ### Verification Commands \& Agnostic Agent Instructions
 
 To audit iOS preferences and verify DataStore migration:
 
-1. **UserDefaults Scanner (CLI):** `bash
-   grep -rnE "UserDefaults\.standard|@AppStorage" .`
-2. **DataStore Migration Verification:** *Generate a Markdown verification checklist mapping each discovered iOS
-   `UserDefaults` key to its Kotlin `DataStore<Preferences>` / `PreferencesKey`
-   counterpart.*
+1. **UserDefaults Scanner (CLI):** `bash grep -rnE "UserDefaults\.standard|@AppStorage" .`
+2. **DataStore Migration Verification:** *Generate a Markdown verification checklist mapping each discovered iOS `UserDefaults` key to its Kotlin `DataStore<Preferences>` / `PreferencesKey` counterpart.*
 
 ## Antipatterns
 

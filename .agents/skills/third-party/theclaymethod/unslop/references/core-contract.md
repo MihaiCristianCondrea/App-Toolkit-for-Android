@@ -29,12 +29,6 @@ python3 scripts/readability_metrics.py <<< "$OUTPUT"
 python3 scripts/diff_check.py original.txt transformed.txt
 ```
 
-Block preservation loss, introduced hard or `anti_slop_register` hits,
-unjustified structural damage, corroborated or hard silhouette damage, staccato,
-and strict-mode scores below 32/40. Use preservation `--strict` for legal,
-medical, security, or scientific text. Preexisting soft cadence and
-uncorroborated soft silhouette warnings are advisory.
+Block preservation loss, introduced hard or `anti_slop_register` hits, unjustified structural damage, corroborated or hard silhouette damage, staccato, and strict-mode scores below 32/40. Use preservation `--strict` for legal, medical, security, or scientific text. Preexisting soft cadence and uncorroborated soft silhouette warnings are advisory.
 
-For remaining structure damage, pass exact findings to
-`evals/run_structure_climb.py`. Re-read negations, conditions, scope, certainty,
-and party relationships.
+For remaining structure damage, pass exact findings to `evals/run_structure_climb.py`. Re-read negations, conditions, scope, certainty, and party relationships.

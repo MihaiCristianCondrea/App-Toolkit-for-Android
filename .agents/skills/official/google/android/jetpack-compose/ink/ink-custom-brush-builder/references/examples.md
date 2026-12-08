@@ -1,11 +1,8 @@
-Reference providing copy-ready custom `BrushFamily` and `Brush` implementations
-built with the Kotlin constructor API (`androidx.ink` `1.1.0-alpha03` and
-higher).
+Reference providing copy-ready custom `BrushFamily` and `Brush` implementations built with the Kotlin constructor API (`androidx.ink` `1.1.0-alpha03` and higher).
 
 ## Shared behavior helpers
 
-All following recipes use these `smoothedBehavior` and `jitterBehavior`
-helpers:
+All following recipes use these `smoothedBehavior` and `jitterBehavior` helpers:
 
 
 ```kotlin
@@ -60,9 +57,7 @@ fun jitterBehavior(
 
 ## Recipe 1: Pressure-responsive pen
 
-Maps stylus pressure (`NORMALIZED_PRESSURE`) to both stroke size (`50%` to
-`150%`) and per-vertex opacity (`30%` to `100%`). Uses `SelfOverlap.ANY` so the
-mesh renderer applies per-vertex `OPACITY_MULTIPLIER`:
+Maps stylus pressure (`NORMALIZED_PRESSURE`) to both stroke size (`50%` to `150%`) and per-vertex opacity (`30%` to `100%`). Uses `SelfOverlap.ANY` so the mesh renderer applies per-vertex `OPACITY_MULTIPLIER`:
 
 
 ```kotlin
@@ -113,10 +108,7 @@ fun createPressureResponsiveBrush(): Brush {
 
 ## Recipe 2: Tilt-responsive calligraphy nib
 
-Combines an asymmetric, 45-degree-angled narrow `BrushTip` (`scaleX = 0.3f`,
-`scaleY = 1.0f`, `rotationDegrees = 45f`) with stylus tilt (`TILT_IN_RADIANS` to
-`WIDTH_MULTIPLIER`) and travel direction (`DIRECTION_IN_RADIANS` with
-`OutOfRange.REPEAT` to `ROTATION_OFFSET_IN_RADIANS`):
+Combines an asymmetric, 45-degree-angled narrow `BrushTip` (`scaleX = 0.3f`, `scaleY = 1.0f`, `rotationDegrees = 45f`) with stylus tilt (`TILT_IN_RADIANS` to `WIDTH_MULTIPLIER`) and travel direction (`DIRECTION_IN_RADIANS` with `OutOfRange.REPEAT` to `ROTATION_OFFSET_IN_RADIANS`):
 
 
 ```kotlin
@@ -162,9 +154,7 @@ fun createCalligraphyBrush(): BrushFamily {
 
 ## Recipe 3: Textured shading pencil with noise wobble
 
-Combines tilt-based width, pressure-based opacity, procedural slant wobble
-(`NoiseNode` to `SLANT_OFFSET_IN_RADIANS`), and a `BrushPaint.TilingTexture`
-grain layer (`"pencil-grain"` registered in `TextureBitmapStore`):
+Combines tilt-based width, pressure-based opacity, procedural slant wobble (`NoiseNode` to `SLANT_OFFSET_IN_RADIANS`), and a `BrushPaint.TilingTexture` grain layer (`"pencil-grain"` registered in `TextureBitmapStore`):
 
 
 ```kotlin
@@ -226,9 +216,7 @@ fun createShadingPencilBrush(): BrushFamily {
 
 ## Recipe 4: Speed-sensitive watercolor wash
 
-Fades stroke opacity (`OPACITY_MULTIPLIER`) as stylus speed
-(`SPEED_IN_MULTIPLES_OF_BRUSH_SIZE_PER_SECOND`) increases, with a repeating
-watercolor wash `TilingTexture`:
+Fades stroke opacity (`OPACITY_MULTIPLIER`) as stylus speed (`SPEED_IN_MULTIPLES_OF_BRUSH_SIZE_PER_SECOND`) increases, with a repeating watercolor wash `TilingTexture`:
 
 
 ```kotlin
@@ -275,9 +263,7 @@ fun createWatercolorBrush(): BrushFamily {
 
 ## Recipe 5: Multi-coat layered shadow brush
 
-Uses two `BrushCoat` layers in `BrushFamily.coats`: a wider (`1.3f`),
-low-opacity (`0.15f`) bottom coat (`coats[0]`) rendered underneath a
-pressure-responsive opaque top coat (`coats[1]`):
+Uses two `BrushCoat` layers in `BrushFamily.coats`: a wider (`1.3f`), low-opacity (`0.15f`) bottom coat (`coats[0]`) rendered underneath a pressure-responsive opaque top coat (`coats[1]`):
 
 
 ```kotlin

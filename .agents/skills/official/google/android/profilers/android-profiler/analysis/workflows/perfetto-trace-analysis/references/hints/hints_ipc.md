@@ -1,5 +1,4 @@
-Expert hints for IPC, binder transactions, and cross-process dependencies.
-keywords:
+Expert hints for IPC, binder transactions, and cross-process dependencies. keywords:
 - ipc
 - binder
 - transaction

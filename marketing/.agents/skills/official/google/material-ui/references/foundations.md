@@ -18,11 +18,11 @@ Source: m3.material.io pages `elevation`, `spacing`, `icons`, `design-tokens`, `
 - Worked measurement example: one surface at **1dp** and another at **8dp** — the difference in elevation between the two surfaces is **7dp** when viewed from the side.
 
 **Differences from M2**
-| Aspect | M2 | M3 |
-|---|---|---|
+| Aspect  | M2                               | M3                                                                                                  |
+|---------|----------------------------------|-----------------------------------------------------------------------------------------------------|
 | Shadows | Applied by default to all levels | Use shadows only when required — extra protection against a background, or to encourage interaction |
-| Color | — | New color mappings; compatibility with dynamic color |
-| Levels | — | Elevation is **now** described in terms of **levels** |
+| Color   | —                                | New color mappings; compatibility with dynamic color                                                |
+| Levels  | —                                | Elevation is **now** described in terms of **levels**                                               |
 
 ### 2. Anatomy: what depicts elevation
 To successfully depict elevation, a surface must show:
@@ -40,14 +40,14 @@ Material uses **six** levels of elevation, named for relative distance above the
 - Levels **+4 and +5 are reserved for user-interacted states** such as hover and dragged.
 
 **Component elevation (resting level → dp height → components)**
-| Resting level | DP height | Components |
-|---|---|---|
-| 5 | 12dp | (not assigned as resting level) |
-| 4 | 8dp | (not assigned as resting level) |
-| 3 | 6dp | Date pickers; Dialogs (modal); Extended FAB; FAB; FAB menu (close button); Search; Time pickers |
-| 2 | 3dp | App bar (scrolled); Menu; Navigation bar; Rich tooltip; Toolbar |
-| 1 | 1dp | Banner; Bottom sheet (modal); Button (elevated); Card (elevated); Chips (elevated); Navigation drawer (modal); Side sheet (modal) |
-| 0 | 0dp | App bar (not scrolled); Buttons (filled, tonal, outlined); Button groups; Cards (filled, outlined); Carousel; Chips; Dialog (full-screen); Extended FAB (in navigation rail); FAB (in navigation rail); FAB menu (list items); Icon buttons; List; Navigation rail; Segmented button; Side sheet (docked); Slider; Split button; Tabs |
+| Resting level | DP height | Components                                                                                                                                                                                                                                                                                                                            |
+|---------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5             | 12dp      | (not assigned as resting level)                                                                                                                                                                                                                                                                                                       |
+| 4             | 8dp       | (not assigned as resting level)                                                                                                                                                                                                                                                                                                       |
+| 3             | 6dp       | Date pickers; Dialogs (modal); Extended FAB; FAB; FAB menu (close button); Search; Time pickers                                                                                                                                                                                                                                       |
+| 2             | 3dp       | App bar (scrolled); Menu; Navigation bar; Rich tooltip; Toolbar                                                                                                                                                                                                                                                                       |
+| 1             | 1dp       | Banner; Bottom sheet (modal); Button (elevated); Card (elevated); Chips (elevated); Navigation drawer (modal); Side sheet (modal)                                                                                                                                                                                                     |
+| 0             | 0dp       | App bar (not scrolled); Buttons (filled, tonal, outlined); Button groups; Cards (filled, outlined); Carousel; Chips; Dialog (full-screen); Extended FAB (in navigation rail); FAB (in navigation rail); FAB menu (list items); Icon buttons; List; Navigation rail; Segmented button; Side sheet (docked); Slider; Split button; Tabs |
 
 Component elevation is used **only** to determine where the component sits in relation to other components, including when hovered or focused.
 
@@ -78,13 +78,13 @@ Component elevation is used **only** to determine where the component sits in re
 - For **interactive components**, edges must create sufficient contrast between surfaces — meeting or exceeding accessible contrast ratios — so surfaces read as separate from one another.
 
 ### Availability
-| Resource | Status |
-|---|---|
-| Design Kit (Figma) | Available |
+| Resource                     | Status    |
+|------------------------------|-----------|
+| Design Kit (Figma)           | Available |
 | Flutter (`ElevationOverlay`) | Available |
-| Jetpack Compose | Available |
+| Jetpack Compose              | Available |
 | MDC-Android (surface colors) | Available |
-| MWC-Web (elevation) | Available |
+| MWC-Web (elevation)          | Available |
 
 ---
 
@@ -97,11 +97,11 @@ Component elevation is used **only** to determine where the component sits in re
 - Material's spacing system is intentionally a **simple linear scale**. Unlike the color system (which adjusts light/dark logic across all components at once), **tailored spacing logic is built within each component**.
 
 **Three categories — discriminating rule**
-| Category | Definition | When |
-|---|---|---|
-| **Padding** | Space **inside** an element; buffer from container edge to content (text, icons) | Default choice |
-| **Gap** | Space **between** elements in a grid or container | Between side-by-side (horizontal gap) or stacked (vertical gap) elements |
-| **Margin** | Space **outside** an element; buffer between element and parent container or screen edge | Only to apply further spacing **beyond** the parent container's padding, or in layouts |
+| Category    | Definition                                                                               | When                                                                                   |
+|-------------|------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
+| **Padding** | Space **inside** an element; buffer from container edge to content (text, icons)         | Default choice                                                                         |
+| **Gap**     | Space **between** elements in a grid or container                                        | Between side-by-side (horizontal gap) or stacked (vertical gap) elements               |
+| **Margin**  | Space **outside** an element; buffer between element and parent container or screen edge | Only to apply further spacing **beyond** the parent container's padding, or in layouts |
 
 **Use padding & gaps before using margins.** Material rarely uses margins in components; padding and gaps apply spacing in a more uniform way.
 
@@ -142,11 +142,11 @@ Position of the spacing can be: **vertical, top, bottom, horizontal, leading, tr
 ### Customizing the system: three approaches
 The spacing system captures Material's **design intent**, but **customization is expected and often necessary**; which approach you take depends on your needs.
 
-| Approach | Use when | Example |
-|---|---|---|
-| Customize Material's existing component spacing | You want to change how the base component appears across the entire product | Change "button top padding" mapping from **space125** to **space200** for a taller default button |
-| Add custom system spacing & patterns | You need spacing units beyond what Material provides, or you have common adaptive spacing patterns | New token **space225 = 18dp**; a **surface content horizontal padding** token (`surface-content.padding.horizontal`) for a pattern shared by outlined cards and bottom sheets |
-| Add adaptive layout & density | Same core component must appear differently per screen size or density setting | Map spacing to different system tokens per device type; adapt vertical padding per density setting |
+| Approach                                        | Use when                                                                                           | Example                                                                                                                                                                       |
+|-------------------------------------------------|----------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Customize Material's existing component spacing | You want to change how the base component appears across the entire product                        | Change "button top padding" mapping from **space125** to **space200** for a taller default button                                                                             |
+| Add custom system spacing & patterns            | You need spacing units beyond what Material provides, or you have common adaptive spacing patterns | New token **space225 = 18dp**; a **surface content horizontal padding** token (`surface-content.padding.horizontal`) for a pattern shared by outlined cards and bottom sheets |
+| Add adaptive layout & density                   | Same core component must appear differently per screen size or density setting                     | Map spacing to different system tokens per device type; adapt vertical padding per density setting                                                                            |
 
 ### Component token naming
 - **Most** Material component spacing attributes map to system spacing tokens. **Spacing logic — adaptive design or density — should be applied to the component attribute**, not to the system token.
@@ -162,11 +162,11 @@ The spacing system captures Material's **design intent**, but **customization is
 - Do follow the 8dp multiplier pattern when adding new space tokens.
 
 ### Availability
-| Implementation | Status |
-|---|---|
+| Implementation              | Status      |
+|-----------------------------|-------------|
 | Android Views (MDC-Android) | Unavailable |
-| Jetpack Compose | Available |
-| Web | Unavailable |
+| Jetpack Compose             | Available   |
+| Web                         | Unavailable |
 
 Note: **the spacing system tokens are only used on Jetpack Compose.**
 
@@ -182,11 +182,11 @@ Note: **the spacing system tokens are only used on Jetpack Compose.**
 - **Design principles:** icons pack an informative punch into a small form factor and are designed to be **simple, modern, friendly, and sometimes quirky**. Because their size is limited, each icon **must strictly adhere to the guidance** while still expressing its essential characteristics.
 
 **Three styles — discriminating rule**
-| Style | Character | Choose when |
-|---|---|---|
-| **Outlined** | Uses stroke and fill attributes for a light, clean style; stroke weight can be adjusted to complement or contrast typography weight | Dense UIs |
-| **Rounded** | Uses a corner radius | Brands using heavier typography, curved logos, or circular elements |
-| **Sharp** | Corners with straight edges (0dp radius), crisp, legible even at smaller scales | Brand styles not well-reflected by rounded shapes; rectangular design details |
+| Style        | Character                                                                                                                           | Choose when                                                                   |
+|--------------|-------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| **Outlined** | Uses stroke and fill attributes for a light, clean style; stroke weight can be adjusted to complement or contrast typography weight | Dense UIs                                                                     |
+| **Rounded**  | Uses a corner radius                                                                                                                | Brands using heavier typography, curved logos, or circular elements           |
+| **Sharp**    | Corners with straight edges (0dp radius), crisp, legible even at smaller scales                                                     | Brand styles not well-reflected by rounded shapes; rectangular design details |
 
 Even in outlined sets, **some symbols should remain filled** for optimal legibility and recognition — e.g. full-body human icons or proprietary icons.
 
@@ -203,32 +203,32 @@ Grid and layout parts:
 - **Trim area** — the complete size of a graphic. If additional visual weight is needed, content may extend into the padding between the live area and the trim area. **No parts of the icon should extend outside of the trim area.**
 
 **Keyline shapes** (foundations of the 24dp grid; use as guidelines to maintain consistent visual proportions):
-| Keyline | Dimensions | Example icon |
-|---|---|---|
-| Square | height and width **18dp** | Add chart |
-| Circle | diameter **20dp** | Globe |
-| Vertical rectangle | height **20dp**, width **16dp** | Document |
-| Horizontal rectangle | height **16dp**, width **20dp** | Envelope |
+| Keyline              | Dimensions                      | Example icon |
+|----------------------|---------------------------------|--------------|
+| Square               | height and width **18dp**       | Add chart    |
+| Circle               | diameter **20dp**               | Globe        |
+| Vertical rectangle   | height **20dp**, width **16dp** | Document     |
+| Horizontal rectangle | height **16dp**, width **20dp** | Envelope     |
 
 ### 3. Sizes / variants / configurations
 **Sizes**
-| Size | Use |
-|---|---|
-| **20dp** | Primarily desktop, dense layouts, small-scale visuals |
-| **24dp** | Standard (baseline) icon size — displayed as 24dp × 24dp |
+| Size     | Use                                                                                                               |
+|----------|-------------------------------------------------------------------------------------------------------------------|
+| **20dp** | Primarily desktop, dense layouts, small-scale visuals                                                             |
+| **24dp** | Standard (baseline) icon size — displayed as 24dp × 24dp                                                          |
 | **40dp** | Optimized for display or headline type, plus larger screen sizes; use when primary actions need to be highlighted |
-| **48dp** | Same as 40dp |
+| **48dp** | Same as 40dp                                                                                                      |
 
 For pixel-perfect accuracy, create icons for viewing at **100% scale**.
 
 **Four adjustable axes** (each style symbol contains all four): **weight, fill, grade, optical size**. An axis is a typographic attribute of a symbol that can be altered to create visual variations.
 
-| Axis | Range / values | Notes |
-|---|---|---|
-| **Weight** | thin **100** → bold **700**; regular = **400** | Defines stroke weight; can also affect the overall size of the symbol. Recommended stroke weight is **2dp / regular (400)**, which includes curves, angles, and both interior and exterior strokes. **Minimum weight for standard 24dp icons is 200.** |
-| **Fill** | **0 to 1**, 1 = completely filled | Transitions from more outlined to a reversed/more filled style. Can convey a state of transition, such as unfilled and filled states. Along with weight, fill is a primary attribute impacting a symbol's overall look. |
-| **Grade** | e.g. **0**, negative (**-25**), positive | Affects thickness; adjustments are **more granular than weight** and have a **smaller impact on the symbol's size**. At grade 0 thickness does not change; at negative grade the symbol appears lighter. Grade is also available in some text fonts and levels can be matched — a -25 grade text font pairs with -25 grade symbols. |
-| **Optical size** | **20dp to 48dp** (20, 24, 40, 48) | Stroke weight changes as icon size scales so the image looks the same at different sizes. Automatically adjusts stroke weight when you increase or decrease symbol size — traditional resizing from a 24dp source vector produces a large icon that's too heavy compared with the original. |
+| Axis             | Range / values                                 | Notes                                                                                                                                                                                                                                                                                                                               |
+|------------------|------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Weight**       | thin **100** → bold **700**; regular = **400** | Defines stroke weight; can also affect the overall size of the symbol. Recommended stroke weight is **2dp / regular (400)**, which includes curves, angles, and both interior and exterior strokes. **Minimum weight for standard 24dp icons is 200.**                                                                              |
+| **Fill**         | **0 to 1**, 1 = completely filled              | Transitions from more outlined to a reversed/more filled style. Can convey a state of transition, such as unfilled and filled states. Along with weight, fill is a primary attribute impacting a symbol's overall look.                                                                                                             |
+| **Grade**        | e.g. **0**, negative (**-25**), positive       | Affects thickness; adjustments are **more granular than weight** and have a **smaller impact on the symbol's size**. At grade 0 thickness does not change; at negative grade the symbol appears lighter. Grade is also available in some text fonts and levels can be matched — a -25 grade text font pairs with -25 grade symbols. |
+| **Optical size** | **20dp to 48dp** (20, 24, 40, 48)              | Stroke weight changes as icon size scales so the image looks the same at different sizes. Automatically adjusts stroke weight when you increase or decrease symbol size — traditional resizing from a 24dp source vector produces a large icon that's too heavy compared with the original.                                         |
 
 **Corner radii**
 - Corner radii are **2dp by default**.
@@ -282,10 +282,10 @@ Material Symbols are designed with similar considerations to typefaces and often
 - **Cultural interpretation:** color carries cultural significance — white is associated with purity in western cultures but symbolizes mourning in some eastern cultures. Some locales use red as a warning color, others green. Owls represent wisdom in many western cultures but a negative omen in some eastern cultures.
 
 ### Resources / What's new
-| Resource | Status |
-|---|---|
-| Icons catalog (fonts.google.com/icons) | Available |
-| Material Symbols Figma plugin | Available |
+| Resource                                                         | Status    |
+|------------------------------------------------------------------|-----------|
+| Icons catalog (fonts.google.com/icons)                           | Available |
+| Material Symbols Figma plugin                                    | Available |
 | Icon keyline template (ZIP, 24dp, Adobe Illustrator, Apache 2.0) | Available |
 
 - **Copy & paste customized Material Symbols:** search and select an icon on Google Fonts, then use the right-hand panel to resize, recolor, and copy the customized icon to clipboard in a single click.
@@ -315,16 +315,15 @@ A token's value can be a color, typeface, measurement, **or another token**.
 3. **Role description** — descriptive words communicating the token's role
 
 ### 3. Classes of tokens (three)
-| Class | Prefix | What it holds | Rule |
-|---|---|---|---|
-| **Reference tokens** | `ref` | All available style options with associated values | Usually point to a static value (hex code, font size) but can point to other reference tokens. **Do not change based on context.** Provide the team a starting point of approved colors, typography, measurements. |
-| **System tokens** | `sys` | Decisions and roles that give the design system its character — color, typography, elevation, shape. Define the purpose a reference token serves in the UI | **This is where theming occurs.** A system token can point to different reference tokens depending on the context (light or dark theme). **Whenever possible, system tokens should point to reference tokens rather than static values.** |
+| Class                                 | Prefix | What it holds                                                                                                                                                                                                                                  | Rule                                                                                                                                                                                                                                                                           |
+|---------------------------------------|--------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Reference tokens**                  | `ref`  | All available style options with associated values                                                                                                                                                                                             | Usually point to a static value (hex code, font size) but can point to other reference tokens. **Do not change based on context.** Provide the team a starting point of approved colors, typography, measurements.                                                             |
+| **System tokens**                     | `sys`  | Decisions and roles that give the design system its character — color, typography, elevation, shape. Define the purpose a reference token serves in the UI                                                                                     | **This is where theming occurs.** A system token can point to different reference tokens depending on the context (light or dark theme). **Whenever possible, system tokens should point to reference tokens rather than static values.**                                      |
 | **Component tokens** (in development) | `comp` | The **design properties assigned to elements in a component** (e.g. the color of a button icon) — elements required to compose a component — containers, label text, icons, states — and their values such as size, shape, color, or elevation | **Whenever possible, component tokens should point to a system or reference token, not hardcoded values such as hex codes.** Not every stylistic choice can be a token, but whenever a design choice applies to multiple components of similar intent, a token should be used. |
 
 With three classes, teams can update design decisions **globally** or apply a change to a **single component**.
 
-**Resolution chain example:** `#E8DEF8` ← `md.ref.palette.secondary90` ← `md.sys.color.secondary-container` ← component token → FAB container color.
-**Typography chain example:** `Roboto Medium` ← `md.ref.typeface.plain-medium` ← `md.sys.typescale.label-medium.font`.
+**Resolution chain example:** `#E8DEF8` ← `md.ref.palette.secondary90` ← `md.sys.color.secondary-container` ← component token → FAB container color. **Typography chain example:** `Roboto Medium` ← `md.ref.typeface.plain-medium` ← `md.sys.typescale.label-medium.font`.
 
 ### 6. Color role mapping example
 A FAB's container and icon receive the **secondary** (surface/container color) and **on secondary** (icon color) system color roles respectively.
@@ -341,8 +340,7 @@ A FAB's container and icon receive the **secondary** (surface/container color) a
 - Tokens allow decisions to be documented in a **platform-agnostic and shareable format**.
 
 ### Deciding if tokens are right for you
-**Most helpful if:** you plan to update your product's design or are building from scratch; your design system is applied across a suite of products or platforms; you want easy future maintenance/updates; you want the most out of Material Design, including dynamic color.
-**Less helpful if:** you have an existing app using hard-coded values unlikely to change in the next year or two; your product does not have a design system.
+**Most helpful if:** you plan to update your product's design or are building from scratch; your design system is applied across a suite of products or platforms; you want easy future maintenance/updates; you want the most out of Material Design, including dynamic color. **Less helpful if:** you have an existing app using hard-coded values unlikely to change in the next year or two; your product does not have a design system.
 
 ### Reading token modules on the M3 site
 - Tokens in component **Specs** tabs are grouped first by **state** (enabled, disabled, hover, etc.), then by **element** — the part of the component a token applies to, such as the container or label text.
@@ -360,10 +358,10 @@ A FAB's container and icon receive the **secondary** (surface/container color) a
 - **Export tokens:** Plugins > Material Theme Builder > Open Plugin → **Export tab** → select the format (**Android, Jetpack Compose**) → name the .zip and select **Save**.
 
 ### Resources
-| Type | Resource | Status |
-|---|---|---|
-| Design | Design Kit (Figma) | Available |
-| Design | Material Theme Builder Figma plugin | Available |
+| Type           | Resource                                 | Status    |
+|----------------|------------------------------------------|-----------|
+| Design         | Design Kit (Figma)                       | Available |
+| Design         | Material Theme Builder Figma plugin      | Available |
 | Implementation | Material baseline theme and tokens (DSP) | Available |
 
 ---
@@ -427,10 +425,10 @@ An input color generates a **tonal palette** used to fill the range of color rol
 - Contrast ratios represent how different one color is from another, commonly written 1:1 or 21:1. The greater the difference between the two numbers, the greater the difference in relative luminance. The contrast ratio between a color and its background ranges from **1–21** based on luminance, according to the W3C.
 
 **W3C recommended contrasts for body text and image text**
-| Text type | Color contrast ratio |
-|---|---|
-| Large text (at **14 pt bold** / **18 pt regular** and up) and graphics | At least **3:1** against the background |
-| Small text | At least **4.5:1** against the background |
+| Text type                                                              | Color contrast ratio                      |
+|------------------------------------------------------------------------|-------------------------------------------|
+| Large text (at **14 pt bold** / **18 pt regular** and up) and graphics | At least **3:1** against the background   |
+| Small text                                                             | At least **4.5:1** against the background |
 
 - **Disabled states do not need to meet contrast requirements.**
 
@@ -452,16 +450,16 @@ An input color generates a **tonal palette** used to fill the range of color rol
 Assistive technologies rely on clear, delineated structures and navigate primarily through **headings and landmarks**. Many AT translate a design into a linear experience, so users interact with content in a hierarchical, predetermined order — plan structural decisions in advance. Classifying and labeling sections of a page represents in code the structural information conveyed visually through layout.
 
 **1. Define landmarks.** Landmarks are large blocks of content establishing the high-level structure of your layout — a set of **ARIA** roles. There are **eight** landmark roles:
-| Role | Definition |
-|---|---|
-| **Navigation** | Contains lists of navigation links (there can be multiple — differentiate in the label) |
-| **Search** | A search field |
-| **Main** | The main content area as defined by UX. **There should be only one.** |
-| **Banner** | Typically the header; content repeated page to page, often contains navigation and toolbars. **There should be only one.** |
-| **Complementary** | A sidebar or aside to main content that can stand alone without the main content |
-| **Contentinfo** | Typically the footer; contains information describing the site and its content (e.g. copyright). **There should be only one.** |
-| **Region** | Important content blocks; can be nested inside the "main" landmark. **Regions should be labeled with names that make the purpose of that region clear.** |
-| **Form** | Takes and stores user info |
+| Role              | Definition                                                                                                                                               |
+|-------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Navigation**    | Contains lists of navigation links (there can be multiple — differentiate in the label)                                                                  |
+| **Search**        | A search field                                                                                                                                           |
+| **Main**          | The main content area as defined by UX. **There should be only one.**                                                                                    |
+| **Banner**        | Typically the header; content repeated page to page, often contains navigation and toolbars. **There should be only one.**                               |
+| **Complementary** | A sidebar or aside to main content that can stand alone without the main content                                                                         |
+| **Contentinfo**   | Typically the footer; contains information describing the site and its content (e.g. copyright). **There should be only one.**                           |
+| **Region**        | Important content blocks; can be nested inside the "main" landmark. **Regions should be labeled with names that make the purpose of that region clear.** |
+| **Form**          | Takes and stores user info                                                                                                                               |
 
 **Add accessibility labels:** add clear and specific labels to any landmark role appearing multiple times (typically regions or navigation) to help users differentiate information. Labels should be added to **all regions**, plus any landmark where a label enhances meaning (e.g. explaining a sidebar's contents or purpose). **Don't repeat the landmark role within a label.** Example: a layout with two navigation-role areas labeled "primary" and "pagination".
 
@@ -494,12 +492,12 @@ People should be able to navigate and interact with your app without a tradition
 3. **Define any atypical key traversal** through the page and components; users should complete primary and secondary journeys using Tab, arrow keys, and other keyboard shortcuts.
 
 **Key semantics**
-| Key | Behavior |
-|---|---|
-| **Tab** | Typically moves focus between interactive elements; often used as primary navigation |
-| **Tab + Shift** | Reverses direction |
-| **Arrow keys** | Typically navigate **within** components (moving between cells in a form, traversing items in a menu) |
-| **Enter** | Activates a link or button, or sends a form when a form item has focus |
+| Key             | Behavior                                                                                              |
+|-----------------|-------------------------------------------------------------------------------------------------------|
+| **Tab**         | Typically moves focus between interactive elements; often used as primary navigation                  |
+| **Tab + Shift** | Reverses direction                                                                                    |
+| **Arrow keys**  | Typically navigate **within** components (moving between cells in a form, traversing items in a menu) |
+| **Enter**       | Activates a link or button, or sends a form when a form item has focus                                |
 
 For unique layouts and use cases, **group a collection of interactive elements as one tab stop** and use arrow keys to traverse sub-elements.
 

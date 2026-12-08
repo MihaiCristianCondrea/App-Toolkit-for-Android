@@ -7,6 +7,8 @@
         "first-party/android-localization",
         "first-party/app-changelog",
         "first-party/app-toolkit",
+        "first-party/code-style/markdown-formatting",
+        "first-party/code-style/markdown-validation",
         "first-party/code-style/traceable-code",
         "first-party/compose-layout-skills/compose-connected-layouts",
         "first-party/compose-layout-skills/compose-interactive-surfaces",

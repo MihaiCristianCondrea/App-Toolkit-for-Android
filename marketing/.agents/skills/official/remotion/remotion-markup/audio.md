@@ -7,16 +7,13 @@ metadata:
 
 # Using audio in Remotion
 
-Use audio supplied by the user or generated with their chosen tools.
-Save local audio files in `public/` and reference them with `staticFile()`, or pass a remote URL to `<Audio>`.
+Use audio supplied by the user or generated with their chosen tools. Save local audio files in `public/` and reference them with `staticFile()`, or pass a remote URL to `<Audio>`.
 
-When scene timing follows the audio, measure each file with getAudioDuration (`get-audio-duration.md` in the `remotion-multimedia` skill) and use [calculateMetadata](calculate-metadata.md) to set the composition duration.
-Account for [transition overlaps](transitions.md#calculating-total-composition-duration) when calculating the total duration.
+When scene timing follows the audio, measure each file with getAudioDuration (`get-audio-duration.md` in the `remotion-multimedia` skill) and use [calculateMetadata](calculate-metadata.md) to set the composition duration. Account for [transition overlaps](transitions.md#calculating-total-composition-duration) when calculating the total duration.
 
 ## Prerequisites
 
-First, the @remotion/media package needs to be installed.
-If it is not installed, use the following command:
+First, the @remotion/media package needs to be installed. If it is not installed, use the following command:
 
 ```bash
 npx remotion add @remotion/media
@@ -43,8 +40,7 @@ import { Audio } from "@remotion/media";
 <Audio src="https://remotion.media/audio.mp3" />
 ```
 
-By default, audio plays from the start, at full volume and full length.
-Multiple audio tracks can be layered by adding multiple `<Audio>` components.
+By default, audio plays from the start, at full volume and full length. Multiple audio tracks can be layered by adding multiple `<Audio>` components.
 
 ## Trimming
 

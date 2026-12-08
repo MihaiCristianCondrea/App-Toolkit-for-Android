@@ -1,6 +1,4 @@
-Reference for persisting Ink strokes to a Room database using `ink-storage`,
-exporting drawings to an offscreen `Bitmap` or PNG file, and sharing pointer
-input with sibling gesture handlers.
+Reference for persisting Ink strokes to a Room database using `ink-storage`, exporting drawings to an offscreen `Bitmap` or PNG file, and sharing pointer input with sibling gesture handlers.
 
 ## Stroke serialization and Room persistence
 
@@ -101,10 +99,7 @@ fun deserializeStroke(
 
 ### Room database entity, converter, and repository
 
-When using Room in Kotlin, always apply the `com.google.devtools.ksp` plugin and
-use `ksp(libs.androidx.room.compiler)`---never `annotationProcessor`. Run stroke
-encoding and decoding on `Dispatchers.IO` so large drawings don't block the UI
-thread:
+When using Room in Kotlin, always apply the `com.google.devtools.ksp` plugin and use `ksp(libs.androidx.room.compiler)`---never `annotationProcessor`. Run stroke encoding and decoding on `Dispatchers.IO` so large drawings don't block the UI thread:
 
 
 ```kotlin
@@ -170,18 +165,8 @@ class StrokeRepositoryImpl(
 
 ## Bitmap and PNG export
 
-Render finished strokes onto an offscreen `Bitmap` using `Canvas(bitmap)` and
-`CanvasStrokeRenderer.create(textureStore)`. Compress the `Bitmap` with
-`Bitmap.CompressFormat.PNG`. In version `1.0.0` and higher,
-`CanvasStrokeRenderer.create(textureStore)` automatically falls back to path
-rendering (`CanvasPathRenderer`) when drawing onto a software `Canvas(bitmap)`.
-> **Path rendering caveat on software `Canvas(bitmap)`** : Mesh-only features
-> (`SelfOverlap.ACCUMULATE`, `BrushPaint.StampingTexture` such as
-> `StockBrushes.emojiHighlighter`'s mini-emoji trail, and per-vertex opacity or
-> color `BrushBehavior` instances) can't be drawn by `CanvasPathRenderer` and
-> are skipped unless a path-compatible fallback `BrushPaint` is supplied.
-> Standard `StockBrushes` (`pressurePen`, `marker`, `highlighter`, `dashedLine`)
-> export to software `Canvas(bitmap)` without issue.
+Render finished strokes onto an offscreen `Bitmap` using `Canvas(bitmap)` and `CanvasStrokeRenderer.create(textureStore)`. Compress the `Bitmap` with `Bitmap.CompressFormat.PNG`. In version `1.0.0` and higher, `CanvasStrokeRenderer.create(textureStore)` automatically falls back to path rendering (`CanvasPathRenderer`) when drawing onto a software `Canvas(bitmap)`.
+> **Path rendering caveat on software `Canvas(bitmap)`** : Mesh-only features (`SelfOverlap.ACCUMULATE`, `BrushPaint.StampingTexture` such as `StockBrushes.emojiHighlighter`'s mini-emoji trail, and per-vertex opacity or color `BrushBehavior` instances) can't be drawn by `CanvasPathRenderer` and are skipped unless a path-compatible fallback `BrushPaint` is supplied. Standard `StockBrushes` (`pressurePen`, `marker`, `highlighter`, `dashedLine`) export to software `Canvas(bitmap)` without issue.
 
 
 ```kotlin
@@ -221,19 +206,11 @@ suspend fun exportDrawingToPng(
 
 ### Low-latency motion prediction
 
-Adding `implementation("androidx.input:input-motionprediction:<version>")` to
-`app/build.gradle.kts` enables `InProgressStrokes` to predict future stylus and
-touch points automatically on the classpath---reducing perceived stylus latency
-from 20 to 50 ms to near zero with no extra Kotlin code required.
+Adding `implementation("androidx.input:input-motionprediction:<version>")` to `app/build.gradle.kts` enables `InProgressStrokes` to predict future stylus and touch points automatically on the classpath---reducing perceived stylus latency from 20 to 50 ms to near zero with no extra Kotlin code required.
 
 ### Drag coexistence (`pointerInputWithSiblingFallthrough`)
 
-Standard Compose `pointerInput` modifiers don't share pointer events with
-sibling composables. To let a long-press drag handler coexist with
-`InProgressStrokes`, define a `PointerInputModifierNode` that returns
-`sharePointerInputWithSiblings() = true` and place its `Box` *after*
-`InProgressStrokes` inside the parent `Box` (Compose hit-tests `Box` children in
-reverse declaration order, from last child to first):
+Standard Compose `pointerInput` modifiers don't share pointer events with sibling composables. To let a long-press drag handler coexist with `InProgressStrokes`, define a `PointerInputModifierNode` that returns `sharePointerInputWithSiblings() = true` and place its `Box` *after* `InProgressStrokes` inside the parent `Box` (Compose hit-tests `Box` children in reverse declaration order, from last child to first):
 
 
 ```kotlin

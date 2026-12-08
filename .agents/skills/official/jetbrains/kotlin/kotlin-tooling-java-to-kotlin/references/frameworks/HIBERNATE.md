@@ -9,24 +9,17 @@ Detected when imports match any of:
 
 ## Critical Rules
 
-1. **Do NOT use data classes for JPA entities.** Data classes generate `equals`/`hashCode`
-   based on all properties, which breaks Hibernate's identity semantics and proxy creation.
+1. **Do NOT use data classes for JPA entities.** Data classes generate `equals`/`hashCode` based on all properties, which breaks Hibernate's identity semantics and proxy creation.
 
-2. **Keep entity classes `open`.** Hibernate creates proxies via subclassing. Kotlin classes
-   are `final` by default, so you must use `open` explicitly (or use the `allopen` compiler
-   plugin with JPA annotation support).
+2. **Keep entity classes `open`.** Hibernate creates proxies via subclassing. Kotlin classes are `final` by default, so you must use `open` explicitly (or use the `allopen` compiler plugin with JPA annotation support).
 
-3. **Provide a no-argument constructor** if Hibernate requires one for proxy creation. Use a
-   secondary constructor or default values for all primary constructor parameters.
+3. **Provide a no-argument constructor** if Hibernate requires one for proxy creation. Use a secondary constructor or default values for all primary constructor parameters.
 
 4. **Annotation site targets matter:**
-   - `@Id`, `@Column`, `@GeneratedValue` on fields → use `@field:Id`, `@field:Column`, etc.
-     in Kotlin, OR place annotations on constructor parameters with `@field:` site target.
+   - `@Id`, `@Column`, `@GeneratedValue` on fields → use `@field:Id`, `@field:Column`, etc. in Kotlin, OR place annotations on constructor parameters with `@field:` site target.
    - `@ManyToOne`, `@OneToMany`, `@JoinColumn` → same `@field:` targeting.
 
-5. **Lazy loading considerations:** `@ManyToOne(fetch = FetchType.LAZY)` requires the entity
-   class to be open for proxy creation. `@OneToMany` with lazy collections work with Kotlin's
-   `MutableList`.
+5. **Lazy loading considerations:** `@ManyToOne(fetch = FetchType.LAZY)` requires the entity class to be open for proxy creation. `@OneToMany` with lazy collections work with Kotlin's `MutableList`.
 
 6. **`@Embeddable` classes**: Can be data classes (they don't need proxies).
 
@@ -145,8 +138,7 @@ data class Address(
 )
 ```
 
-`@Embeddable` classes can safely be data classes because Hibernate does not proxy them.
-Default values satisfy the no-arg constructor requirement.
+`@Embeddable` classes can safely be data classes because Hibernate does not proxy them. Default values satisfy the no-arg constructor requirement.
 
 ### Example 3: Entity with @ManyToOne and @OneToMany
 

@@ -1,7 +1,6 @@
 ## Effects should be inline too
 
-The effects array should not be computed.
-The same rules for setting keyframes as `interpolate()` apply too here: All values should also be hardcoded: Input range, output range, easing, extrapolation, `output` property.
+The effects array should not be computed. The same rules for setting keyframes as `interpolate()` apply too here: All values should also be hardcoded: Input range, output range, easing, extrapolation, `output` property.
 
 ```tsx title="Effects"
 // 👍 Parameters are inline and the array shape is stable

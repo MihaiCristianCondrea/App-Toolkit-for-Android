@@ -5,17 +5,18 @@ description: >
   locales. Use for strings.xml, plurals.xml, errors.xml, and other localized
   resource files.
 metadata:
-  last-updated: '2026-08-13'
+  author: Mihai-Cristian Condrea
+  last-updated: '2026-11-20'
   keywords:
-    - android
-    - localization
-    - translation
-    - strings.xml
-    - plurals.xml
-    - errors.xml
-    - resources
-    - i18n
-    - l10n
+  - android
+  - localization
+  - translation
+  - strings.xml
+  - plurals.xml
+  - errors.xml
+  - resources
+  - i18n
+  - l10n
 ---
 
 # Android Localization

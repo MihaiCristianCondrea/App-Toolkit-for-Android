@@ -45,43 +45,43 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Carousel item | md.comp.carousel-item | COMPONENT | 27 | For carousel items. |
+| Token set     | Name                  | Type      | Tokens | Description         |
+|---------------|-----------------------|-----------|--------|---------------------|
+| Carousel item | md.comp.carousel-item | COMPONENT | 27     | For carousel items. |
 
 #### Carousel item (md.comp.carousel-item)
 
 For carousel items.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.carousel-item.with-outline.outline.color | COLOR | Enabled / Outline | `md.sys.color.outline` |  |  |
-| md.comp.carousel-item.with-outline.outline.width | ELEVATION | Enabled / Outline | 1dp |  |  |
-| md.comp.carousel-item.container.color | COLOR | Enabled / Container | `md.sys.color.surface` |  |  |
-| md.comp.carousel-item.container.elevation | ELEVATION | Enabled / Container | `md.sys.elevation.level0` |  |  |
-| md.comp.carousel-item.container.shadow-color | COLOR | Enabled / Container | `md.sys.color.shadow` |  |  |
-| md.comp.carousel-item.container.surface-tint-layer.color | COLOR | Enabled / Container | `md.sys.color.surface-tint` |  | Deprecated as part of the update from opacity based surfaces to tonal surfaces. Surfaces no longer use surface-tint layers for tinting, please use the desired surface role directly as the container color. |
-| md.comp.carousel-item.container.shape | SHAPE | Enabled / Container | `md.sys.shape.corner.extra-large` |  |  |
-| md.comp.carousel-item.hover.container.elevation | ELEVATION | Hover / Container | `md.sys.elevation.level1` |  |  |
-| md.comp.carousel-item.hover.state-layer.color | COLOR | Hover / State layer | `md.sys.color.on-surface` |  |  |
-| md.comp.carousel-item.hover.state-layer.opacity | OPACITY | Hover / State layer | `md.sys.state.hover.state-layer-opacity` |  |  |
-| md.comp.carousel-item.with-outline.hover.outline.color | COLOR | Hover / Outline | `md.sys.color.outline` |  |  |
-| md.comp.carousel-item.with-outline.focus.outline.color | COLOR | Focus / Outline | `md.sys.color.on-surface` |  |  |
-| md.comp.carousel-item.focus.indicator.color | COLOR | Focus / Focus indicator | `md.sys.color.secondary` |  |  |
-| md.comp.carousel-item.focus.indicator.thickness | LENGTH | Focus / Focus indicator | `md.sys.state.focus-indicator.thickness` |  |  |
-| md.comp.carousel-item.focus.indicator.outline.offset | LENGTH | Focus / Focus indicator | `md.sys.state.focus-indicator.outer-offset` |  |  |
-| md.comp.carousel-item.focus.container.elevation | ELEVATION | Focus / Container | `md.sys.elevation.level0` |  |  |
-| md.comp.carousel-item.focus.state-layer.color | COLOR | Focus / State layer | `md.sys.color.on-surface` |  |  |
-| md.comp.carousel-item.focus.state-layer.opacity | OPACITY | Focus / State layer | `md.sys.state.focus.state-layer-opacity` |  |  |
-| md.comp.carousel-item.with-outline.pressed.outline.color | COLOR | Pressed (ripple) / Outline | `md.sys.color.outline` |  |  |
-| md.comp.carousel-item.pressed.container.elevation | ELEVATION | Pressed (ripple) / Container | `md.sys.elevation.level0` |  |  |
-| md.comp.carousel-item.pressed.state-layer.color | COLOR | Pressed (ripple) / State layer | `md.sys.color.on-surface` |  |  |
-| md.comp.carousel-item.pressed.state-layer.opacity | OPACITY | Pressed (ripple) / State layer | `md.sys.state.pressed.state-layer-opacity` |  |  |
-| md.comp.carousel-item.disabled.container.elevation | ELEVATION | Disabled / Container | `md.sys.elevation.level0` |  |  |
-| md.comp.carousel-item.disabled.container.opacity | OPACITY | Disabled / Container | 0.38 |  |  |
-| md.comp.carousel-item.disabled.container.color | COLOR | Disabled / Container | `md.sys.color.surface` |  |  |
-| md.comp.carousel-item.with-outline.disabled.outline.color | COLOR | Disabled / Outline | `md.sys.color.outline` |  |  |
-| md.comp.carousel-item.with-outline.disabled.outline.opacity | OPACITY | Disabled / Outline | 0.12 |  |  |
+| Token                                                       | Type      | Group                          | Value                                       | Context values | Description                                                                                                                                                                                                  |
+|-------------------------------------------------------------|-----------|--------------------------------|---------------------------------------------|----------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| md.comp.carousel-item.with-outline.outline.color            | COLOR     | Enabled / Outline              | `md.sys.color.outline`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.outline.width            | ELEVATION | Enabled / Outline              | 1dp                                         |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.container.color                       | COLOR     | Enabled / Container            | `md.sys.color.surface`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.container.elevation                   | ELEVATION | Enabled / Container            | `md.sys.elevation.level0`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.container.shadow-color                | COLOR     | Enabled / Container            | `md.sys.color.shadow`                       |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.container.surface-tint-layer.color    | COLOR     | Enabled / Container            | `md.sys.color.surface-tint`                 |                | Deprecated as part of the update from opacity based surfaces to tonal surfaces. Surfaces no longer use surface-tint layers for tinting, please use the desired surface role directly as the container color. |
+| md.comp.carousel-item.container.shape                       | SHAPE     | Enabled / Container            | `md.sys.shape.corner.extra-large`           |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.hover.container.elevation             | ELEVATION | Hover / Container              | `md.sys.elevation.level1`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.hover.state-layer.color               | COLOR     | Hover / State layer            | `md.sys.color.on-surface`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.hover.state-layer.opacity             | OPACITY   | Hover / State layer            | `md.sys.state.hover.state-layer-opacity`    |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.hover.outline.color      | COLOR     | Hover / Outline                | `md.sys.color.outline`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.focus.outline.color      | COLOR     | Focus / Outline                | `md.sys.color.on-surface`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.indicator.color                 | COLOR     | Focus / Focus indicator        | `md.sys.color.secondary`                    |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.indicator.thickness             | LENGTH    | Focus / Focus indicator        | `md.sys.state.focus-indicator.thickness`    |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.indicator.outline.offset        | LENGTH    | Focus / Focus indicator        | `md.sys.state.focus-indicator.outer-offset` |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.container.elevation             | ELEVATION | Focus / Container              | `md.sys.elevation.level0`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.state-layer.color               | COLOR     | Focus / State layer            | `md.sys.color.on-surface`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.focus.state-layer.opacity             | OPACITY   | Focus / State layer            | `md.sys.state.focus.state-layer-opacity`    |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.pressed.outline.color    | COLOR     | Pressed (ripple) / Outline     | `md.sys.color.outline`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.pressed.container.elevation           | ELEVATION | Pressed (ripple) / Container   | `md.sys.elevation.level0`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.pressed.state-layer.color             | COLOR     | Pressed (ripple) / State layer | `md.sys.color.on-surface`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.pressed.state-layer.opacity           | OPACITY   | Pressed (ripple) / State layer | `md.sys.state.pressed.state-layer-opacity`  |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.disabled.container.elevation          | ELEVATION | Disabled / Container           | `md.sys.elevation.level0`                   |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.disabled.container.opacity            | OPACITY   | Disabled / Container           | 0.38                                        |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.disabled.container.color              | COLOR     | Disabled / Container           | `md.sys.color.surface`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.disabled.outline.color   | COLOR     | Disabled / Outline             | `md.sys.color.outline`                      |                |                                                                                                                                                                                                              |
+| md.comp.carousel-item.with-outline.disabled.outline.opacity | OPACITY   | Disabled / Outline             | 0.12                                        |                |                                                                                                                                                                                                              |
 
 ## Color
 
@@ -127,16 +127,16 @@ _Container; Large carousel item; Medium carousel item; Small carousel item_
 
 _Multi-browse carousels have padding on both sides of the container_
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Vertically centered |
-| Leading/trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic, or user-set |
-| Medium item width | Dynamic |
-| Small item width | 40–56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value                |
+|--------------------------|----------------------|
+| Alignment                | Vertically centered  |
+| Leading/trailing padding | 16dp                 |
+| Top/bottom padding       | 8dp                  |
+| Padding between elements | 8dp                  |
+| Large item width         | Dynamic, or user-set |
+| Medium item width        | Dynamic              |
+| Small item width         | 40–56dp, dynamic     |
+| Item corner radius       | 28dp                 |
 
 ## Uncontained
 
@@ -152,13 +152,13 @@ _Container; Large carousel item_
 
 _Uncontained carousel items bleed over the padding on each side when scrolling_
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Vertically centered |
-| Leading padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading padding          | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Item corner radius       | 28dp                |
 
 ## Uncontained mutli-aspect ratio
 
@@ -174,13 +174,13 @@ _Container; Carousel item (16:9); Carousel item (9:16); Carousel item (1:1); Car
 
 _Uncontained multi-aspect ratio carousels only have leading padding, with 8dp of padding between items._
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Vertically centered |
-| Leading padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading padding          | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Item corner radius       | 28dp                |
 
 ## Hero
 
@@ -196,15 +196,15 @@ _Container; Large carousel item; Small carousel item_
 
 _Hero carousels have padding on both sides of the container_
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Vertically centered |
-| Leading/Trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic |
-| Small item width | 40-56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading/Trailing padding | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Large item width         | Dynamic             |
+| Small item width         | 40-56dp, dynamic    |
+| Item corner radius       | 28dp                |
 
 ## Center-aligned hero
 
@@ -220,15 +220,15 @@ _Container; Large carousel item; Small carousel item_
 
 _Center-aligned hero carousels have padding on both sides of the container_
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Vertically centered |
-| Leading/Trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic |
-| Small item width | 40-56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading/Trailing padding | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Large item width         | Dynamic             |
+| Small item width         | 40-56dp, dynamic    |
+| Item corner radius       | 28dp                |
 
 ## Full-screen
 
@@ -244,9 +244,9 @@ _Container; Large carousel item_
 
 _Full-screen carousels fill the window edge-to-edge_
 
-| Attribute | Value |
-| --- | --- |
-| Alignment | Centered |
-| Leading/Trailing padding | 0dp |
-| Top/bottom padding | 0dp |
-| Padding between elements | 16dp |
+| Attribute                | Value    |
+|--------------------------|----------|
+| Alignment                | Centered |
+| Leading/Trailing padding | 0dp      |
+| Top/bottom padding       | 0dp      |
+| Padding between elements | 16dp     |
