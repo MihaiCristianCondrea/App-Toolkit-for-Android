@@ -106,6 +106,9 @@
   DebugView are unaffected. `FirebaseTelemetryRepository` takes an optional `TestLabLocalDataSource`.
 - `FakeTelemetryRepository.userProperties`, `startedOperations()` and `failedOperations()`, which
   read a `LoggedScreenViewModel`'s operation breadcrumbs.
+- `BuildInfo.grantsUnsetConsent` in `integration.consent.data.extensions`: whether a consent choice
+  the person has not made counts as granted (release builds) or refused (debug builds). The consent
+  repository and the diagnostics settings both read it, instead of each repeating the rule.
 
 ### Changed
 
@@ -431,6 +434,14 @@
   demand before a purchase, for example after the startup connection failed, and a client that
   reconnected on its own after a disconnect now report `Connected`, so a purchase completed while
   billing was disconnected is consumed or acknowledged instead of waiting for the next launch.
+- A consent request no longer waits forever for UMP. Updating the consent information and loading
+  the form, which nobody interacts with, fail after 30 seconds without an answer; a shown form still
+  waits for the person, and ends with `HOST_UNAVAILABLE` when its activity is destroyed, so the
+  recreated activity can ask again. A timeout never grants consent.
+- A UMP answer that arrives after a consent request timed out or was cancelled has no effect: it no
+  longer goes on to load and show a form for an obsolete request.
+- A consent request no longer starts UMP while an earlier UMP operation has not answered, which a
+  timeout or cancellation could otherwise allow. It waits up to five seconds for it, then fails.
 
 ### Removed
 

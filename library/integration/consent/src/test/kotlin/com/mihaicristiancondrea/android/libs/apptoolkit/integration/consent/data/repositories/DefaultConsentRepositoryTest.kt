@@ -222,6 +222,65 @@ class DefaultConsentRepositoryTest {
             first.await()
         }
 
+    /**
+     * The remote data source ends a round trip whose form went with its destroyed activity, so the
+     * recreated activity's request, waiting meanwhile, starts its own instead of failing.
+     */
+    @Test
+    fun `a round trip ended by activity recreation lets the recreated activity start afresh`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val oldActivity = FakeConsentHost()
+            val first = requestAsync(repository, host = oldActivity)
+            runCurrent()
+
+            oldActivity.destroyed = true
+            val recreated = requestAsync(repository)
+            runCurrent()
+            remote.fail(ConsentException(ConsentException.Reason.HOST_UNAVAILABLE, "destroyed"))
+            runCurrent()
+
+            val failure = assertIs<ConsentException>(first.await().exceptionOrNull())
+            assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
+            assertEquals(2, remote.requestCount)
+            remote.complete()
+            assertTrue(recreated.await().isSuccess)
+        }
+
+    @Test
+    fun `a caller that stops waiting does not cancel the round trip for the others`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val host = FakeConsentHost()
+            val impatient = requestAsync(repository, host = host)
+            val patient = requestAsync(repository, host = host)
+            runCurrent()
+
+            impatient.cancel()
+            runCurrent()
+            remote.complete()
+
+            assertTrue(patient.await().isSuccess)
+            assertEquals(1, remote.requestCount)
+        }
+
+    @Test
+    fun `a failed or timed out round trip changes no consent`() = runTest(dispatcherExtension.testDispatcher) {
+        val remote = CountingConsentRemoteDataSource()
+        val telemetry: TelemetryRepository = mockk(relaxed = true)
+        val repository = createRepository(remote = remote, telemetryRepository = telemetry, requestScope = backgroundScope)
+
+        val request = requestAsync(repository)
+        runCurrent()
+        remote.fail(ConsentException(ConsentException.Reason.REQUEST_FAILED, "UMP did not answer"))
+
+        assertIs<ConsentException>(request.await().exceptionOrNull())
+        verify(exactly = 0) { telemetry.updateConsent(any(), any(), any(), any()) }
+        verify(exactly = 0) { telemetry.setAnalyticsEnabled(any()) }
+    }
+
     @Test
     fun `requests from a finishing host never reach UMP`() = runTest(dispatcherExtension.testDispatcher) {
         val remote = CountingConsentRemoteDataSource()

@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.grantsUnsetConsent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
@@ -87,6 +88,12 @@ class DefaultConsentRepository(
      * still alive. Incompatible requests wait for the active SDK operation before starting.
      * A stale host is waited for at most [ConsentTimeoutConstants.STALE_REQUEST_WAIT_MS]; a timeout fails the new caller
      * and leaves the active operation tracked, so it cannot overlap another SDK request.
+     *
+     * Recovery: the remote data source bounds the steps nobody interacts with and ends a shown form
+     * whose activity is destroyed, so a round trip stuck on a gone host ends on its own and a later
+     * request, from the recreated activity for instance, starts afresh. The remote data source also
+     * refuses to start UMP while an earlier UMP operation has not answered, since cancelling a
+     * coroutine does not cancel UMP. No failure or timeout changes the stored or applied consent.
      */
     override suspend fun requestConsent(
         host: ConsentHost,
@@ -258,6 +265,6 @@ class DefaultConsentRepository(
 
     /** Reads every choice from one Preferences emission. Unset choices are granted in release only. */
     private suspend fun readPersistedSettings(): ConsentSettings = storageCall {
-        local.settings(default = !buildInfo.isDebugBuild).first()
+        local.settings(default = buildInfo.grantsUnsetConsent).first()
     }
 }

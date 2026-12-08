@@ -25,4 +25,20 @@ internal object ConsentTimeoutConstants {
      * when it never answers.
      */
     const val STALE_REQUEST_WAIT_MS: Long = 5_000L
+
+    /**
+     * How long UMP may take to update the consent information. Nobody interacts with the app
+     * during this step, so an answer that has not come by then is treated as never coming.
+     */
+    const val INFO_UPDATE_TIMEOUT_MS: Long = 30_000L
+
+    /** How long UMP may take to load a consent form. As for the update, nobody interacts with it yet. */
+    const val FORM_LOAD_TIMEOUT_MS: Long = 30_000L
+
+    /**
+     * How long a new request waits for UMP to answer a call an earlier request stopped waiting for.
+     * UMP cannot be cancelled, and overlapping its operations crashes the SDK, so a new call starts
+     * only once the earlier one has answered.
+     */
+    const val PREVIOUS_CALL_WAIT_MS: Long = 5_000L
 }

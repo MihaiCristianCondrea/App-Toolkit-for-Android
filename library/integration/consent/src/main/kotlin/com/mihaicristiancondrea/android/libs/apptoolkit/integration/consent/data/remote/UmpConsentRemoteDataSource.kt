@@ -14,12 +14,14 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.remote
 
 import android.util.Log
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.LifecycleOwner
 import com.google.android.ump.ConsentForm
+import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
@@ -29,20 +31,40 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentTimeoutConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
+import java.util.concurrent.atomic.AtomicReference
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
+import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * UMP-backed implementation of [ConsentRemoteDataSource].
  *
- * Every UMP callback ends the round trip once: with success, or with a [ConsentException] whose
- * reason says which step failed. A form dismissed with a [FormError] is a failure, not a success.
+ * A round trip runs UMP's steps one at a time: update the consent information, then, when a form is
+ * due, load it and show it. Each step ends once: with UMP's answer, or with a [ConsentException]
+ * whose reason says which step failed. A form dismissed with a [FormError] is a failure, not a
+ * success.
+ *
+ * Waiting is bounded where nobody interacts with the app: the update and the form load end with a
+ * failure after [ConsentTimeoutConstants.INFO_UPDATE_TIMEOUT_MS] and
+ * [ConsentTimeoutConstants.FORM_LOAD_TIMEOUT_MS]. A shown form waits as long as the person needs,
+ * and ends if its activity is destroyed, since the form goes with it.
+ *
+ * UMP cannot be cancelled. A step the caller stopped waiting for, through a timeout or
+ * cancellation, keeps running inside UMP: its late answer is ignored and has no effect, so it never
+ * shows an obsolete form or completes a newer request. Overlapping UMP operations crash the SDK, so
+ * a new round trip starts only once UMP has answered the earlier step, waiting at most
+ * [ConsentTimeoutConstants.PREVIOUS_CALL_WAIT_MS]. A failure or a timeout never grants consent.
  *
  * @param adMobAppIdDataSource resolves the *host* app's AdMob application id. Passing a foreign id to
  * UMP produces consent requests against a publisher account that does not own the running app,
@@ -54,141 +76,214 @@ class UmpConsentRemoteDataSource(
     private val dispatchers: DispatcherProvider = StandardDispatchers(),
 ) : ConsentRemoteDataSource {
 
+    /** Completes when UMP answers the step in progress; null once it has. */
+    private val outstandingCall = AtomicReference<CompletableDeferred<Unit>?>(null)
+
     override suspend fun requestConsent(
         host: ConsentHost,
         showIfRequired: Boolean,
     ) {
         val parameters = buildRequestParameters()
         withContext(dispatchers.main) {
+            awaitPreviousCall()
             if (!host.activity.isAvailable) {
                 throw consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
                 )
             }
-            suspendCancellableCoroutine { continuation ->
-                val completed = AtomicBoolean(false)
-                val finish: (ConsentException?) -> Unit = { failure ->
-                    if (completed.compareAndSet(false, true) && continuation.isActive) {
-                        if (failure == null) {
-                            continuation.resume(Unit)
-                        } else {
-                            continuation.resumeWithException(failure)
-                        }
-                    }
-                }
 
-                try {
-                    val consentInfo = UserMessagingPlatform.getConsentInformation(host.activity)
-                    consentInfo.requestConsentInfoUpdate(
-                        host.activity,
-                        parameters,
-                        { showForm(host = host, showIfRequired = showIfRequired, finish = finish) },
-                    ) { requestError: FormError ->
-                        finish(
-                            consentFailure(
-                                reason = ConsentException.Reason.REQUEST_FAILED,
-                                message = "Failed to request consent info: ${requestError.message}",
-                            ),
-                        )
-                    }
-                } catch (exception: Exception) {
-                    finish(
-                        consentFailure(
-                            reason = ConsentException.Reason.REQUEST_FAILED,
-                            message = "Failed to request consent info.",
-                            cause = exception,
-                        ),
-                    )
-                }
+            val consentInfo: ConsentInformation = updateConsentInformation(host = host, parameters = parameters)
+            // What loadAndShowConsentFormIfRequired does in one call, in steps, so that loading the
+            // form is bounded and only the shown form waits for the person.
+            if (showIfRequired && consentInfo.consentStatus != ConsentInformation.ConsentStatus.REQUIRED) {
+                return@withContext
             }
+
+            requireShowable(host = host, message = "Consent host is no longer able to show a form.")
+            val consentForm: ConsentForm = loadConsentForm(host = host)
+            requireShowable(host = host, message = "Consent form loaded after the host stopped; not showing.")
+            showConsentForm(host = host, consentForm = consentForm)
+        }
+    }
+
+    /** Waits for UMP to answer a step an earlier round trip stopped waiting for. */
+    private suspend fun awaitPreviousCall() {
+        val previous: CompletableDeferred<Unit> = outstandingCall.get() ?: return
+        val answered: Boolean = withTimeoutOrNull(ConsentTimeoutConstants.PREVIOUS_CALL_WAIT_MS.milliseconds) {
+            previous.await()
+            true
+        } ?: false
+        if (!answered) {
+            throw consentFailure(
+                reason = ConsentException.Reason.REQUEST_FAILED,
+                message = "UMP has not answered an earlier consent request; not starting another.",
+            )
+        }
+    }
+
+    private suspend fun updateConsentInformation(
+        host: ConsentHost,
+        parameters: ConsentRequestParameters,
+    ): ConsentInformation {
+        val consentInfo: ConsentInformation = try {
+            UserMessagingPlatform.getConsentInformation(host.activity)
+        } catch (exception: Exception) {
+            throw consentFailure(
+                reason = ConsentException.Reason.REQUEST_FAILED,
+                message = "Failed to request consent info.",
+                cause = exception,
+            )
+        }
+        val requestError: FormError? = awaitUmp(
+            step = "update the consent information",
+            reason = ConsentException.Reason.REQUEST_FAILED,
+            timeoutMillis = ConsentTimeoutConstants.INFO_UPDATE_TIMEOUT_MS,
+        ) { answer ->
+            consentInfo.requestConsentInfoUpdate(
+                host.activity,
+                parameters,
+                { answer(null) },
+            ) { error: FormError -> answer(error) }
+        }
+        if (requestError != null) {
+            throw consentFailure(
+                reason = ConsentException.Reason.REQUEST_FAILED,
+                message = "Failed to request consent info: ${requestError.message}",
+            )
+        }
+        return consentInfo
+    }
+
+    private suspend fun loadConsentForm(host: ConsentHost): ConsentForm {
+        var loadError: FormError? = null
+        val consentForm: ConsentForm? = awaitUmp(
+            step = "load the consent form",
+            reason = ConsentException.Reason.FORM_FAILED,
+            timeoutMillis = ConsentTimeoutConstants.FORM_LOAD_TIMEOUT_MS,
+        ) { answer ->
+            UserMessagingPlatform.loadConsentForm(
+                host.activity,
+                { form: ConsentForm -> answer(form) },
+            ) { error: FormError ->
+                loadError = error
+                answer(null)
+            }
+        }
+        return consentForm ?: throw consentFailure(
+            reason = ConsentException.Reason.FORM_FAILED,
+            message = "Failed to load consent form: ${loadError?.message}",
+        )
+    }
+
+    /** Shows [consentForm] and waits, unbounded, for the person to dismiss it. */
+    private suspend fun showConsentForm(host: ConsentHost, consentForm: ConsentForm) {
+        val dismissError: FormError? = awaitUmp(
+            step = "show the consent form",
+            reason = ConsentException.Reason.FORM_FAILED,
+            timeoutMillis = null,
+            endsWithHost = host,
+        ) { answer ->
+            consentForm.show(host.activity) { error: FormError? -> answer(error) }
+        }
+        if (dismissError != null) {
+            throw consentFailure(
+                reason = ConsentException.Reason.FORM_FAILED,
+                message = "Consent form error: ${dismissError.message}",
+            )
         }
     }
 
     /**
-     * Shows the form once the consent information is up to date. The host is checked again first,
-     * because it can go away while the update is in flight, and showing a form on a finishing
-     * activity throws from the window manager.
+     * Runs one UMP [call] and returns the first answer it passes to `answer`; later answers are
+     * ignored. A call that throws fails with [reason]. With [timeoutMillis], a call that has not
+     * answered by then fails with [reason]. With [endsWithHost], the call fails with
+     * [ConsentException.Reason.HOST_UNAVAILABLE] when that host's activity is destroyed.
+     *
+     * Until UMP answers, the call is [outstandingCall], whether or not anyone still waits for it.
      */
-    private fun showForm(
-        host: ConsentHost,
-        showIfRequired: Boolean,
-        finish: (ConsentException?) -> Unit,
-    ) {
-        if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.HOST_UNAVAILABLE,
-                    message = "Consent host is no longer able to show a form.",
-                ),
-            )
-            return
+    private suspend fun <T> awaitUmp(
+        step: String,
+        reason: ConsentException.Reason,
+        timeoutMillis: Long?,
+        endsWithHost: ConsentHost? = null,
+        call: (answer: (T) -> Unit) -> Unit,
+    ): T {
+        if (timeoutMillis == null) {
+            return awaitUmpAnswer(step = step, reason = reason, endsWithHost = endsWithHost, call = call)
         }
+        return try {
+            withTimeout(timeoutMillis.milliseconds) {
+                awaitUmpAnswer(step = step, reason = reason, endsWithHost = endsWithHost, call = call)
+            }
+        } catch (timeout: TimeoutCancellationException) {
+            throw consentFailure(
+                reason = reason,
+                message = "UMP did not answer within $timeoutMillis ms when asked to $step.",
+                cause = timeout,
+            )
+        }
+    }
+
+    private suspend fun <T> awaitUmpAnswer(
+        step: String,
+        reason: ConsentException.Reason,
+        endsWithHost: ConsentHost?,
+        call: (answer: (T) -> Unit) -> Unit,
+    ): T {
+        val outstanding = CompletableDeferred<Unit>()
+        outstandingCall.set(outstanding)
+        val settled = AtomicBoolean(false)
+        fun settle(): Boolean {
+            if (!settled.compareAndSet(false, true)) return false
+            outstanding.complete(Unit)
+            outstandingCall.compareAndSet(outstanding, null)
+            return true
+        }
+
+        var hostDestroyed: (() -> Unit)? = null
+        val lifecycle: Lifecycle? = (endsWithHost?.activity as? LifecycleOwner)?.lifecycle
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_DESTROY) hostDestroyed?.invoke()
+        }
+        lifecycle?.addObserver(observer)
         try {
-            if (showIfRequired) {
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(host.activity) { formError: FormError? ->
-                    finish(formError?.toFormFailure())
-                }
-            } else {
-                UserMessagingPlatform.loadConsentForm(
-                    host.activity,
-                    { consentForm: ConsentForm ->
-                        showLoadedForm(host = host, consentForm = consentForm, finish = finish)
-                    },
-                    { formError: FormError ->
-                        finish(
+            return suspendCancellableCoroutine { continuation ->
+                hostDestroyed = {
+                    // The form goes with its activity, so this step is over for UMP too.
+                    if (settle()) {
+                        continuation.resumeWithException(
                             consentFailure(
-                                reason = ConsentException.Reason.FORM_FAILED,
-                                message = "Failed to load consent form: ${formError.message}",
+                                reason = ConsentException.Reason.HOST_UNAVAILABLE,
+                                message = "Consent host was destroyed while the form was showing.",
                             ),
                         )
-                    },
-                )
+                    }
+                }
+                try {
+                    call { value ->
+                        if (settle() && continuation.isActive) continuation.resume(value)
+                    }
+                } catch (exception: Exception) {
+                    if (settle()) {
+                        continuation.resumeWithException(
+                            consentFailure(reason = reason, message = "Failed to $step.", cause = exception),
+                        )
+                    }
+                }
             }
-        } catch (exception: Exception) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.FORM_FAILED,
-                    message = "Failed to launch consent form.",
-                    cause = exception,
-                ),
-            )
+        } finally {
+            hostDestroyed = null
+            lifecycle?.removeObserver(observer)
         }
     }
 
-    /** Shows a form loaded on request, unless the host stopped while it was loading. */
-    private fun showLoadedForm(
-        host: ConsentHost,
-        consentForm: ConsentForm,
-        finish: (ConsentException?) -> Unit,
-    ) {
+    /** Throws [ConsentException.Reason.HOST_UNAVAILABLE] unless [host] can show a form now. */
+    private fun requireShowable(host: ConsentHost, message: String) {
         if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.HOST_UNAVAILABLE,
-                    message = "Consent form loaded after the host stopped; not showing.",
-                ),
-            )
-            return
-        }
-        try {
-            consentForm.show(host.activity) { formError: FormError? -> finish(formError?.toFormFailure()) }
-        } catch (exception: Exception) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.FORM_FAILED,
-                    message = "Failed to show consent form.",
-                    cause = exception,
-                ),
-            )
+            throw consentFailure(reason = ConsentException.Reason.HOST_UNAVAILABLE, message = message)
         }
     }
-
-    private fun FormError.toFormFailure(): ConsentException =
-        consentFailure(
-            reason = ConsentException.Reason.FORM_FAILED,
-            message = "Consent form error: $message",
-        )
 
     /** Logs [message] and returns it as a [ConsentException]. */
     private fun consentFailure(

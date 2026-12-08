@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.grantsUnsetConsent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
@@ -47,7 +48,7 @@ class DefaultUsageAndDiagnosticsRepository(
 ) : UsageAndDiagnosticsRepository {
 
     override fun observeSettings(): Flow<UsageAndDiagnosticsSettings> =
-        dataSource.settings(default = !buildInfo.isDebugBuild)
+        dataSource.settings(default = buildInfo.grantsUnsetConsent)
             .asStorageFlow()
             .map { settings ->
                 UsageAndDiagnosticsSettings(
@@ -61,7 +62,7 @@ class DefaultUsageAndDiagnosticsRepository(
             .onStart {
                 diagnostics.logBreadcrumb(
                     message = "Usage diagnostics observe",
-                    attributes = mapOf("defaultEnabled" to (!buildInfo.isDebugBuild).toString()),
+                    attributes = mapOf("defaultEnabled" to buildInfo.grantsUnsetConsent.toString()),
                 )
             }
 
@@ -121,7 +122,7 @@ class DefaultUsageAndDiagnosticsRepository(
         diagnostics.logBreadcrumb(message = message, attributes = attributes)
         storageCall { write() }
         val stored: ConsentSettings = storageCall {
-            dataSource.settings(default = !buildInfo.isDebugBuild).first()
+            dataSource.settings(default = buildInfo.grantsUnsetConsent).first()
         }
         consentRepository.applyConsentSettings(settings = stored)
     }

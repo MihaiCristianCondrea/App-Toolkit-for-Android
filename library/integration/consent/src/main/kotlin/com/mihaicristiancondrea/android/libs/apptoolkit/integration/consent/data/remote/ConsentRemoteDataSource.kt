@@ -30,6 +30,11 @@ interface ConsentRemoteDataSource {
      * [showIfRequired] is true, always otherwise. Returns once the round trip has ended. UMP needs
      * its entry points called on the main thread.
      *
+     * Steps nobody interacts with (the update and the form load) are bounded and fail when UMP does
+     * not answer; a shown form waits for the person. Cancelling the caller does not cancel UMP: an
+     * implementation must keep a late answer from having any effect, and must not start UMP again
+     * while an earlier operation has not answered.
+     *
      * @param host The UI host needed by the UMP SDK.
      * @throws ConsentException when UMP fails or [host] can no longer show a form.
      */

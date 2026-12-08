@@ -56,10 +56,13 @@ flowchart TD
     Repo --> Flight
     Flight -->|yes| Join[Await the shared round trip]
     Flight -->|no| UMP[UmpConsentRemoteDataSource]
-    UMP --> Refresh[UMP consent-info refresh]
+    UMP --> Previous{Earlier UMP call answered?}
+    Previous -->|not within 5 s| Result[Request completes or throws]
+    Previous -->|yes| Refresh[UMP consent-info refresh, at most 30 s]
     Refresh --> Callback{Form required or explicitly requested?}
-    Callback -->|yes and host can show form| Form[Show consent form]
-    Callback -->|no| Result[Request completes or throws]
+    Callback -->|yes and host can show form| Load[Load form, at most 30 s]
+    Load -->|host can still show form| Form[Show form until dismissed or host destroyed]
+    Callback -->|no| Result
     Form --> Result
 ```
 
@@ -67,6 +70,10 @@ flowchart TD
 
 - `ConsentPreferencesDataSource.settings(default)` reads every choice from one Preferences
   emission. Diagnostics uses the same snapshot contract, and bulk writes must be atomic.
+- `BuildInfo.grantsUnsetConsent` (`data/extensions`) is the one place the default is decided: a
+  choice the person has not made counts as granted in release builds and refused in debug builds.
+  The repository applies it at startup and the diagnostics settings show and save it, so the two
+  cannot disagree.
 - Matching callers await the same consent round trip. `requestConsent()` completes after the
   request succeeds or throws its failure, without emitting loading or result states.
 - `showIfRequired` is part of the in-flight key because an explicit privacy-form request cannot be
@@ -74,8 +81,8 @@ flowchart TD
 - Host validity (`host.activity.isAvailable`, checking finishing, destroyed, and configuration
   changes) is verified before SDK work and after reading the AdMob app id;
   `host.activity.isAvailableAt(Lifecycle.State.STARTED)` is checked again after async UMP responses
-  and immediately before form display. Asynchronous callbacks complete at most once via an atomic
-  guard and must not retain permission to use a destroyed activity.
+  and immediately before form display. Each UMP step takes its first answer only, and a late answer
+  has no effect, so it never displays a form on an obsolete or destroyed activity.
 - `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule`
   registers `onClose` so Koin teardown cancels the repository's owned round-trip scope.
 - `HOST_UNAVAILABLE` leaves consent unresolved. Automatic activity-resume callers should keep a
@@ -85,6 +92,30 @@ flowchart TD
   Explicit privacy-form actions retain their own user-visible error handling.
 - Persistence records the resolved choice, while UMP remains the authority for whether a form is
   currently available or required.
+
+### Timeouts, cancellation and recovery
+
+`UmpConsentRemoteDataSource` runs UMP's steps one at a time instead of through
+`loadAndShowConsentFormIfRequired`, which loads and shows in one call and so cannot tell a form that
+never loads from a person still reading it. It updates the consent information, then, when the
+status is `REQUIRED` (or the form was asked for explicitly), loads the form and shows it.
+
+- **Bounded steps.** Nobody interacts with the app during the update and the form load, so each
+  fails after 30 seconds without an answer (`INFO_UPDATE_TIMEOUT_MS`, `FORM_LOAD_TIMEOUT_MS`):
+  `REQUEST_FAILED` for the update, `FORM_FAILED` for the load.
+- **Unbounded form.** A shown form waits as long as the person needs. It ends when the person
+  dismisses it, or with `HOST_UNAVAILABLE` when its activity is destroyed, rotation included,
+  since the form goes with the activity.
+- **Late and duplicate answers.** Each step takes UMP's first answer only. An answer that arrives
+  after a timeout or cancellation is ignored: it shows no form and completes no request.
+- **No overlapping UMP work.** Cancelling a coroutine does not cancel UMP. Until UMP answers a step
+  a round trip stopped waiting for, a new round trip waits for it for at most five seconds
+  (`PREVIOUS_CALL_WAIT_MS`) and otherwise fails with `REQUEST_FAILED` without calling UMP.
+- **Recovery.** A round trip ends on its own once its bounded steps time out or its form's activity
+  is destroyed, so the recreated activity or a later resume can ask again. The repository keeps
+  its single-flight and stale-host rules on top of this.
+- **Never a grant.** A failure, a timeout or a cancellation leaves the stored and applied consent as
+  it was.
 
 ## Public contracts
 
@@ -104,6 +135,11 @@ changes require coordinated validation across those boundaries.
 Requests with different `showIfRequired` values wait for the current round trip before starting
 another. A stale-host wait is limited to five seconds; a timeout fails the waiting caller without
 starting overlapping SDK work. The active operation stays tracked until it answers.
+
+If UMP never answers a step at all, consent requests fail fast with `REQUEST_FAILED` until it
+does or the process restarts, rather than risk overlapping UMP work. The consent already stored
+stays applied. On an activity that is not a `LifecycleOwner`, the destruction of a shown form's
+activity cannot be observed, so that form is waited for until UMP dismisses it.
 
 ## Migration notes
 
@@ -126,7 +162,7 @@ coordination:
   request that only shows a form when required.
 - A host that is finishing, destroyed, or changing configurations is rejected before UMP is called.
 - `UmpConsentRemoteDataSource` checks `host.activity.isAvailableAt(Lifecycle.State.STARTED)`
-  again in the asynchronous callback before displaying a form.
+  again before loading a form and again before displaying it.
 - Every starter or joining caller awaits completion or receives an exception. Cancelling one
   caller's wait does not cancel the shared round trip for other callers.
 - UMP receives an AdMob application ID only when the host-manifest provider resolves a valid value;

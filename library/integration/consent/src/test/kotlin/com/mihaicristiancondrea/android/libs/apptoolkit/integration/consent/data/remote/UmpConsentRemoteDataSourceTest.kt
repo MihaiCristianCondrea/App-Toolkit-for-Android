@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 import android.app.Activity
 import android.util.Log
 import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.ump.ConsentForm
 import com.google.android.ump.ConsentInformation
@@ -28,6 +29,7 @@ import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentTimeoutConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import io.mockk.every
@@ -39,6 +41,12 @@ import io.mockk.unmockkAll
 import io.mockk.verify
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
+import kotlinx.coroutines.async
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -120,11 +128,7 @@ class UmpConsentRemoteDataSourceTest {
             val success = thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>()
             success.onConsentInfoUpdateSuccess()
         }
-        every {
-            UserMessagingPlatform.loadAndShowConsentFormIfRequired(any(), any())
-        } answers {
-            secondArg<ConsentForm.OnConsentFormDismissedListener>().onConsentFormDismissed(null)
-        }
+        every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.NOT_REQUIRED
 
         val withId = UmpConsentRemoteDataSource(
             adMobAppIdDataSource = AdMobAppIdDataSource { "ca-app-pub-3940256099942544~3347511713" },
@@ -147,17 +151,20 @@ class UmpConsentRemoteDataSourceTest {
     }
 
     @Test
-    fun `requestConsent catches synchronous exceptions from loadAndShowConsentFormIfRequired`() = runTest {
+    fun `requestConsent catches synchronous exceptions from showing a required form`() = runTest {
         val consentInfo = mockk<ConsentInformation>()
+        val consentForm = mockk<ConsentForm>()
         every { UserMessagingPlatform.getConsentInformation(any()) } returns consentInfo
         every {
             consentInfo.requestConsentInfoUpdate(any(), any(), any(), any())
         } answers {
             thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>().onConsentInfoUpdateSuccess()
         }
-        every {
-            UserMessagingPlatform.loadAndShowConsentFormIfRequired(any(), any())
-        } throws IllegalStateException("window token invalid")
+        every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.REQUIRED
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } throws IllegalStateException("window token invalid")
 
         val dataSource = UmpConsentRemoteDataSource(
             adMobAppIdDataSource = AdMobAppIdDataSource { null },
@@ -242,6 +249,7 @@ class UmpConsentRemoteDataSourceTest {
                 currentState = Lifecycle.State.CREATED
                 thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>().onConsentInfoUpdateSuccess()
             }
+            every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.REQUIRED
 
             val dataSource = UmpConsentRemoteDataSource(
                 adMobAppIdDataSource = AdMobAppIdDataSource { null },
@@ -253,7 +261,7 @@ class UmpConsentRemoteDataSourceTest {
             }
 
             assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
-            verify(exactly = 0) { UserMessagingPlatform.loadAndShowConsentFormIfRequired(any(), any()) }
+            verify(exactly = 0) { UserMessagingPlatform.loadConsentForm(any(), any(), any()) }
         }
 
     @Test
@@ -297,4 +305,218 @@ class UmpConsentRemoteDataSourceTest {
             assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
             verify(exactly = 0) { consentForm.show(any(), any()) }
         }
+
+    private fun dataSource(scheduler: kotlinx.coroutines.test.TestCoroutineScheduler) = UmpConsentRemoteDataSource(
+        adMobAppIdDataSource = AdMobAppIdDataSource { null },
+        dispatchers = TestDispatchers(UnconfinedTestDispatcher(scheduler)),
+    )
+
+    /** An activity with a lifecycle whose observers the test can drive. */
+    private class LifecycleHost {
+        val observers = mutableListOf<LifecycleEventObserver>()
+        val lifecycle = mockk<Lifecycle> {
+            every { currentState } returns Lifecycle.State.RESUMED
+            every { addObserver(any()) } answers { observers += firstArg<LifecycleEventObserver>() }
+            every { removeObserver(any()) } answers { observers -= firstArg<LifecycleEventObserver>() }
+        }
+        val activity = mockk<Activity>(moreInterfaces = arrayOf(LifecycleOwner::class), relaxed = true) {
+            every { isFinishing } returns false
+            every { isDestroyed } returns false
+            every { isChangingConfigurations } returns false
+            every { (this@mockk as LifecycleOwner).lifecycle } returns lifecycle
+        }
+        val host = ConsentHost(activity = activity)
+
+        fun destroy() {
+            observers.toList().forEach { it.onStateChanged(activity as LifecycleOwner, Lifecycle.Event.ON_DESTROY) }
+        }
+    }
+
+    /** UMP's consent information, answering each update with the next of [answers]. */
+    private fun consentInfo(
+        status: Int = ConsentInformation.ConsentStatus.NOT_REQUIRED,
+        answers: MutableList<(ConsentInformation.OnConsentInfoUpdateSuccessListener) -> Unit> = mutableListOf(),
+    ): ConsentInformation {
+        val consentInfo = mockk<ConsentInformation>()
+        every { UserMessagingPlatform.getConsentInformation(any()) } returns consentInfo
+        every { consentInfo.consentStatus } returns status
+        every { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) } answers {
+            val success = thirdArg<ConsentInformation.OnConsentInfoUpdateSuccessListener>()
+            if (answers.isEmpty()) success.onConsentInfoUpdateSuccess() else answers.removeAt(0)(success)
+        }
+        return consentInfo
+    }
+
+    @Test
+    fun `an update UMP never answers fails after its timeout and grants nothing`() = runTest {
+        val consentInfo = consentInfo(answers = mutableListOf({ _ -> }))
+
+        val failure = assertFailsWith<ConsentException> {
+            dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true)
+        }
+
+        assertEquals(ConsentException.Reason.REQUEST_FAILED, failure.reason)
+        assertEquals(ConsentTimeoutConstants.INFO_UPDATE_TIMEOUT_MS, testScheduler.currentTime)
+        verify(exactly = 0) { UserMessagingPlatform.loadConsentForm(any(), any(), any()) }
+        verify(exactly = 1) { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `a late answer after a timeout shows no form and the next request starts at once`() = runTest {
+        var late: ConsentInformation.OnConsentInfoUpdateSuccessListener? = null
+        val consentInfo = consentInfo(
+            status = ConsentInformation.ConsentStatus.REQUIRED,
+            answers = mutableListOf({ success -> late = success }),
+        )
+        val dataSource = dataSource(testScheduler)
+        assertFailsWith<ConsentException> { dataSource.requestConsent(host = host(), showIfRequired = true) }
+
+        late!!.onConsentInfoUpdateSuccess()
+        verify(exactly = 0) { UserMessagingPlatform.loadConsentForm(any(), any(), any()) }
+
+        every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.NOT_REQUIRED
+        val startedAt = testScheduler.currentTime
+        dataSource.requestConsent(host = host(), showIfRequired = true)
+        assertEquals(startedAt, testScheduler.currentTime)
+        verify(exactly = 2) { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `a new request never overlaps a UMP call that has not answered`() = runTest {
+        var late: ConsentInformation.OnConsentInfoUpdateSuccessListener? = null
+        val consentInfo = consentInfo(answers = mutableListOf({ success -> late = success }))
+        val dataSource = dataSource(testScheduler)
+        assertFailsWith<ConsentException> { dataSource.requestConsent(host = host(), showIfRequired = true) }
+
+        val blocked = assertFailsWith<ConsentException> {
+            dataSource.requestConsent(host = host(), showIfRequired = true)
+        }
+        assertEquals(ConsentException.Reason.REQUEST_FAILED, blocked.reason)
+        verify(exactly = 1) { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) }
+
+        // Once UMP answers the obsolete call, consent can be requested again.
+        late!!.onConsentInfoUpdateSuccess()
+        dataSource.requestConsent(host = host(), showIfRequired = true)
+        verify(exactly = 2) { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) }
+    }
+
+    @Test
+    fun `a cancelled request shows no form when UMP answers afterwards`() = runTest {
+        var late: ConsentInformation.OnConsentInfoUpdateSuccessListener? = null
+        consentInfo(
+            status = ConsentInformation.ConsentStatus.REQUIRED,
+            answers = mutableListOf({ success -> late = success }),
+        )
+        val request = launch { dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true) }
+        runCurrent()
+
+        request.cancel()
+        runCurrent()
+        late!!.onConsentInfoUpdateSuccess()
+
+        verify(exactly = 0) { UserMessagingPlatform.loadConsentForm(any(), any(), any()) }
+    }
+
+    @Test
+    fun `a form load UMP never answers fails after its timeout`() = runTest {
+        consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers { }
+
+        val failure = assertFailsWith<ConsentException> {
+            dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true)
+        }
+
+        assertEquals(ConsentException.Reason.FORM_FAILED, failure.reason)
+        assertEquals(ConsentTimeoutConstants.FORM_LOAD_TIMEOUT_MS, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `a form the person keeps open is waited for, however long it takes`() = runTest {
+        consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        val consentForm = mockk<ConsentForm>()
+        var dismiss: ConsentForm.OnConsentFormDismissedListener? = null
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers { dismiss = secondArg() }
+
+        val request = async { runCatching { dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true) } }
+        advanceTimeBy(10 * 60_000L)
+        assertEquals(false, request.isCompleted)
+
+        dismiss!!.onConsentFormDismissed(null)
+        dismiss!!.onConsentFormDismissed(null)
+        assertEquals(true, request.await().isSuccess)
+    }
+
+    @Test
+    fun `a shown form ends when its activity is destroyed, and consent can be requested again`() = runTest {
+        val consentInfo = consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        val consentForm = mockk<ConsentForm>()
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers { }
+        val recreated = LifecycleHost()
+        val dataSource = dataSource(testScheduler)
+
+        val request = async { runCatching { dataSource.requestConsent(host = recreated.host, showIfRequired = true) } }
+        runCurrent()
+        assertEquals(1, recreated.observers.size)
+        recreated.destroy()
+
+        val failure = assertIs<ConsentException>(request.await().exceptionOrNull())
+        assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
+        assertTrue(recreated.observers.isEmpty())
+
+        every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.NOT_REQUIRED
+        val startedAt = testScheduler.currentTime
+        dataSource.requestConsent(host = host(), showIfRequired = true)
+        assertEquals(startedAt, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `a form that is not required is neither loaded nor shown`() = runTest {
+        consentInfo(status = ConsentInformation.ConsentStatus.OBTAINED)
+
+        dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true)
+
+        verify(exactly = 0) { UserMessagingPlatform.loadConsentForm(any(), any(), any()) }
+    }
+
+    @Test
+    fun `the privacy options form shows even when consent was already obtained`() = runTest {
+        consentInfo(status = ConsentInformation.ConsentStatus.OBTAINED)
+        val consentForm = mockk<ConsentForm>()
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers {
+            secondArg<ConsentForm.OnConsentFormDismissedListener>().onConsentFormDismissed(null)
+        }
+
+        dataSource(testScheduler).requestConsent(host = host(), showIfRequired = false)
+
+        verify(exactly = 1) { consentForm.show(any(), any()) }
+    }
+
+    @Test
+    fun `a form dismissed with an error fails the request`() = runTest {
+        consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        val consentForm = mockk<ConsentForm>()
+        val formError = mockk<FormError> { every { message } returns "internal error" }
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers {
+            secondArg<ConsentForm.OnConsentFormDismissedListener>().onConsentFormDismissed(formError)
+            secondArg<ConsentForm.OnConsentFormDismissedListener>().onConsentFormDismissed(null)
+        }
+
+        val failure = assertFailsWith<ConsentException> {
+            dataSource(testScheduler).requestConsent(host = host(), showIfRequired = true)
+        }
+
+        assertEquals(ConsentException.Reason.FORM_FAILED, failure.reason)
+    }
 }
