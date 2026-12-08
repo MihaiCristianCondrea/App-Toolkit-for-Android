@@ -145,6 +145,44 @@ callers on the same activity would keep waiting for it, and a new activity would
 `REQUEST_FAILED` after its five-second wait, without starting overlapping UMP work. Device testing
 should confirm UMP answers after a rotation during a shown form.
 
+### Open policy risk: unset Firebase consent choices
+
+**Status:** Open; deferred during the 3.0.0-rc2 consent and ads refactor (2026-12-08).
+This is a privacy and consent-policy review item, not a crash report or a confirmed policy violation.
+
+`BuildInfo.grantsUnsetConsent` treats missing preferences as granted in release builds and
+denied in debug builds. `DefaultUsageAndDiagnosticsPreferencesDataSource.settings(default)`
+uses that default for analytics storage, ad storage, ad user data, ad personalization, and
+usage and diagnostics. `DefaultConsentRepository.applyInitialConsent()` reads that snapshot
+and forwards the four consent flags through `TelemetryCollection.updateConsent()`, as well
+as applying the separate collection switches.
+
+On a clean release installation, the local preferences can therefore produce granted Firebase
+consent signals without a recorded user choice. Where affirmative consent is required, this
+may misrepresent the user's decision. The UMP ads eligibility gate introduced in
+[`cddac3321`](https://github.com/MihaiCristianCondrea/App-Toolkit-for-Android/commit/cddac3321)
+does not by itself resolve this: permission to request ads is not permission for all Firebase
+consent purposes. UMP can also interpret consent choices for Firebase consent mode, so the
+ordering and interaction with the toolkit's explicit updates need verification.
+
+Follow-up review:
+
+- Establish the intended consent defaults and policy requirements for applicable regions and
+  distinguish unset, explicitly denied, and explicitly granted choices.
+- Verify Firebase manifest defaults, startup ordering, UMP consent-mode integration, and whether
+  toolkit updates can overwrite consent signals derived from UMP.
+- Preserve explicit stored choices and verify withdrawal and subsequent launches; avoid silently
+  treating missing consent as an affirmative choice where consent is required.
+- Test clean release installs, existing users, denial, grant, withdrawal, and UMP failure, including
+  real-device Firebase consent logs. Keep ad eligibility separate from personalization and
+  analytics consent, with consent coordination owned by the library.
+
+References: [Google consent mode for Android apps](https://developers.google.com/tag-platform/security/guides/app-consent?platform=android),
+[UMP consent mode integration](https://developers.google.com/admob/android/privacy/consent-mode),
+and [Firebase Analytics collection controls](https://firebase.google.com/docs/analytics/android/configure-data-collection).
+
+No runtime behavior is changed by this note. Review this separately from SDK crash prevention.
+
 ## Migration notes
 
 ### Fixed: UMP 4.0.0 empty-error-body process crash
