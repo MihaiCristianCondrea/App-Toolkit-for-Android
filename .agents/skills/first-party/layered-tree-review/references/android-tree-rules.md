@@ -27,6 +27,30 @@ A shared analytics module holds only the vocabulary several features use: common
 
 Create a responsibility's package as soon as it has a real file, even if the implementation is small. Do not create empty folders or placeholder code. Resource-only modules need no placeholder Kotlin file.
 
+### Modules with several independent surfaces
+
+A module that holds several independent surfaces of the same kind, such as home screen widgets, groups code by surface first and by layer inside each surface. Infrastructure that every surface relies on goes in `shared/`:
+
+```text
+widget/
+├── <widget-name>/
+│   ├── data/       # optional
+│   ├── domain/     # optional: only when it holds a use case
+│   ├── di/         # optional
+│   ├── receivers/  # optional: the surface's Android entry points
+│   └── ui/
+└── shared/
+    ├── data/       # optional
+    ├── domain/     # optional
+    └── ui/
+```
+
+The layers are permitted, not required: add one when a file has that responsibility, and leave the rest out. A surface owns what only it uses, its data sources, repositories, rendering, state, actions, constants and bindings, even when another surface has a file of the same kind. `shared/` holds only what applies across surfaces or to the whole app, such as a guard around a framework component every surface goes through. Surfaces may depend on `shared/`; `shared/` never depends on a surface, and surfaces never depend on each other. App Toolkit's `:sample:widget` follows this with `appicons/`, `paintchips/` and `shared/`.
+
+### Shipped component names
+
+An Android component's fully qualified class name is part of what a released app has installed, so a package move must not change it. Android binds placed widgets to their provider's component name, launcher shortcuts and other apps' intents to activity names, and Glance stores an action callback's class name in the `PendingIntent`s it has already rendered. Before moving or renaming a receiver, service, activity, provider or persisted callback, check whether a release shipped it. If one did, leave the class at its released name, outside the target package if need be, or keep a minimal entry point at that name that delegates to the moved class, and document why it stays. An activity can keep its name through an `activity-alias`; a receiver, service or callback cannot. A component that has not been released can move freely.
+
 ## Package vocabulary
 
 Package names are lowercase plurals from this list. **Checked** for the singular forms and the banned names below.
@@ -343,5 +367,6 @@ List all top-level declarations in every reviewed file, including private declar
 7. Extensions, log tags or shared constants outside their owning responsibility.
 8. Implementation types that leak across modules or nested features that warrant their own module.
 9. Folders with no real responsibility.
+10. A moved or renamed Android component, or persisted callback class, whose released name is no longer registered.
 
 Prefer moving or renaming over rewriting behavior. Do not exempt a misplaced responsibility because it is small, private, or currently has one caller. A move of a published package is a breaking change: record it in the project's migration notes.

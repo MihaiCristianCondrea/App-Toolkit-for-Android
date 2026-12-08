@@ -24,7 +24,7 @@ import android.os.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalContext
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.receivers.PaintChipsWidgetReceiver
 
 /**
  * Whether this device can show the Paint Chips widget and its launcher can add one at the app's
@@ -43,7 +43,7 @@ fun canRequestPaintChipsWidget(context: Context): Boolean =
 fun requestPaintChipsWidget(context: Context): Boolean =
     canRequestPaintChipsWidget(context = context) &&
         AppWidgetManager.getInstance(context).requestPinAppWidget(
-            ComponentName(context, PaintChipsWidget::class.java),
+            ComponentName(context, PaintChipsWidgetReceiver::class.java),
             null,
             null,
         )

@@ -21,14 +21,16 @@ import android.content.Context
 import androidx.glance.GlanceId
 import androidx.glance.action.ActionParameters
 import androidx.glance.appwidget.action.ActionCallback
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.actions.RefreshAppIconsWidgetAction
 
-/** Re-runs composition for the widget instance after an explicit retry. */
+/**
+ * Compatibility entry point, kept at the class name release 26.11.04 shipped. Glance stores an
+ * action's class name in the widget's rendered `PendingIntent`, so a retry button drawn by that
+ * release names this class until the widget is drawn again. It runs [RefreshAppIconsWidgetAction],
+ * which the widget uses from this release on. Not used by new code.
+ */
 class RefreshWidgetAction : ActionCallback {
-    override suspend fun onAction(
-        context: Context,
-        glanceId: GlanceId,
-        parameters: ActionParameters,
-    ) {
-        AppIconsWidget().update(context, glanceId)
+    override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
+        RefreshAppIconsWidgetAction().onAction(context = context, glanceId = glanceId, parameters = parameters)
     }
 }

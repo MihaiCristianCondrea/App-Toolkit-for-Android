@@ -19,12 +19,15 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.receivers
 
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.AppIconsWidget
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.AppIconsWidget
 
 /**
- * Broadcast receiver entry point for the Glance app icons grid widget.
+ * The App Icons widget's broadcast receiver.
+ *
+ * It keeps the class name release 26.11.04 shipped, outside `appicons/`, because Android binds every
+ * placed widget to its provider's component name: a new name would leave existing App Icons widgets
+ * on home screens without a provider.
  */
 class AppIconsWidgetReceiver : GlanceAppWidgetReceiver() {
     override val glanceAppWidget: GlanceAppWidget = AppIconsWidget()
-
 }

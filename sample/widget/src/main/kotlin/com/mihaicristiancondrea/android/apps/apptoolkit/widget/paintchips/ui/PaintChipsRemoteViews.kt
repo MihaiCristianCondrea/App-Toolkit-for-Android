@@ -27,7 +27,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.constants.PaintChipsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.constants.PaintChipsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.models.PaintChipsGrid
 
 /**

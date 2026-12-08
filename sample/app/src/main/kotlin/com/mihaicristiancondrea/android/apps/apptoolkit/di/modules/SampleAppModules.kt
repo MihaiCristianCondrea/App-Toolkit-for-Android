@@ -23,7 +23,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.di.on
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.di.settingsModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.di.tilesModule
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.di.adsIntegrationModule
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.di.widgetModule
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.di.appIconsWidgetModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.di.appToolkitModules
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReporterConfig
@@ -36,7 +36,7 @@ fun sampleAppModules(hostBuildConfig: AppToolkitHostBuildConfig): List<Module> =
     add(tilesModule)
     add(catalogModule)
     add(appsModule)
-    add(widgetModule)
+    add(appIconsWidgetModule)
     add(adsIntegrationModule)
 }
 

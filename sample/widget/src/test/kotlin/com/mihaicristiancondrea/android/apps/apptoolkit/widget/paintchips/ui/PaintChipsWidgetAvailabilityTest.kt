@@ -23,7 +23,7 @@ import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.receivers.PaintChipsWidgetReceiver
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -58,7 +58,7 @@ class PaintChipsWidgetAvailabilityTest {
     @Test
     fun `the receiver takes its enabled state from that resource and carries the provider info`() {
         val manifest = File("src/main/AndroidManifest.xml").readText()
-        val receiver = Regex("""<receiver\b[^>]*\.paintchips\.PaintChipsWidget".*?</receiver>""", RegexOption.DOT_MATCHES_ALL)
+        val receiver = Regex("""<receiver\b[^>]*\.paintchips\.receivers\.PaintChipsWidgetReceiver".*?</receiver>""", RegexOption.DOT_MATCHES_ALL)
             .find(manifest)?.value.orEmpty()
 
         assertTrue(receiver, "android:enabled=\"@bool/paint_chips_widget_enabled\"" in receiver)
@@ -74,8 +74,8 @@ class PaintChipsWidgetAvailabilityTest {
         assertTrue(canRequestPaintChipsWidget(context = context))
         assertTrue(requestPaintChipsWidget(context = context))
         assertEquals(
-            ComponentName(context, PaintChipsWidget::class.java).className,
-            "com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget",
+            ComponentName(context, PaintChipsWidgetReceiver::class.java).className,
+            "com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.receivers.PaintChipsWidgetReceiver",
         )
     }
 

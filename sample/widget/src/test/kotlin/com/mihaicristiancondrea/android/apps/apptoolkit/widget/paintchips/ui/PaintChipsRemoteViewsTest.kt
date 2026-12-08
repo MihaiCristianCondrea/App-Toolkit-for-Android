@@ -30,8 +30,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.constants.PaintChipsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.receivers.PaintChipsWidgetReceiver
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.constants.PaintChipsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.models.PaintChipsGrid
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
@@ -103,9 +103,9 @@ class PaintChipsRemoteViewsTest {
     @Test
     fun `every instance the launcher asks for is updated`() {
         val manager = AppWidgetManager.getInstance(context)
-        val ids: IntArray = shadowOf(manager).createWidgets(PaintChipsWidget::class.java, R.layout.paint_chips_grid, 3)
+        val ids: IntArray = shadowOf(manager).createWidgets(PaintChipsWidgetReceiver::class.java, R.layout.paint_chips_grid, 3)
 
-        PaintChipsWidget().onUpdate(context, manager, ids)
+        PaintChipsWidgetReceiver().onUpdate(context, manager, ids)
 
         ids.forEach { id -> assertNotNull(shadowOf(manager).getViewFor(id)) }
     }
