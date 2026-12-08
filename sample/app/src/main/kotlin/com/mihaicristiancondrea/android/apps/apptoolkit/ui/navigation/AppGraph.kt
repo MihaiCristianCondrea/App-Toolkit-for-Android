@@ -112,7 +112,7 @@ fun appGraph(
         icon = IconSource.Vector(Icons.Outlined.Straighten),
         selectedIcon = IconSource.Vector(Icons.Filled.Straighten),
     ) {
-        MeasureScreen()
+        MeasureScreen(onAddPaintChipsWidget = rememberPaintChipsWidgetRequest())
     }
     tab(
         key = PlayScreen,
@@ -121,7 +121,7 @@ fun appGraph(
         selectedIcon = IconSource.Vector(Icons.Filled.Casino),
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
     ) {
-        PlayScreen()
+        PlayScreen(onAddPaintChipsWidget = rememberPaintChipsWidgetRequest())
     }
     if (showDebugPages) {
         page<ComponentsScreen>(title = { stringResource(ComponentsR.string.components_title) }) {

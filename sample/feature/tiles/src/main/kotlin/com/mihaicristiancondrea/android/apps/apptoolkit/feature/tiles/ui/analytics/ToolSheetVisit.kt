@@ -20,12 +20,16 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
+
+/** Workspace that opened the current tool from a universal search result. */
+internal val LocalToolSearchWorkspace = compositionLocalOf<String?> { null }
 
 /**
  * The analytics of one tool sheet's visit: reports `tool_opened` once when the sheet opens, with
@@ -43,14 +47,21 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 @Composable
 internal fun ToolSheetVisit(toolId: String, source: String? = null) {
     val telemetry = LocalTelemetry.current
-    val searching: Boolean = !LocalShellSearch.current?.query.isNullOrBlank()
+    val searchWorkspace = LocalToolSearchWorkspace.current
+    val searching = searchWorkspace != null || !LocalShellSearch.current?.query.isNullOrBlank()
     var reported: Boolean by rememberSaveable(toolId) { mutableStateOf(value = false) }
     LaunchedEffect(toolId) {
         if (!reported) {
             reported = true
             val openedFrom: String = source
                 ?: if (searching) ToolGa4Contract.ToolOpenSource.SEARCH else ToolGa4Contract.ToolOpenSource.CARD
-            telemetry.logEvent(toolOpenedEvent(toolId = toolId, source = openedFrom))
+            telemetry.logEvent(
+                toolOpenedEvent(
+                    toolId = toolId,
+                    source = openedFrom,
+                    workspace = searchWorkspace ?: toolWorkspace(toolId = toolId),
+                ),
+            )
         }
     }
     DisposableEffect(toolId) {

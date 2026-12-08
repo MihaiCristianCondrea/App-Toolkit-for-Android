@@ -159,8 +159,7 @@ fun QuickToolsScreen(
  * @param state Shared catalogue state from [ToolkitTilesViewModel].
  * @param contentPadding Shell inset padding reserved inside the scrolling workspace.
  * @param onEvent Dispatches retry, add-tile, and tile setup events.
- * @param searchQuery Active tab search query; non-blank values filter sections and hide ads and
- * [footer].
+ * @param searchQuery Active tab search query. Non-blank values show results from all workspaces.
  * @param live Supplies live compass, level, and flashlight readings.
  * @param onFlashLevel Dispatches torch brightness changes from the Flashlight overview card.
  * @param footer Host content drawn after the last section while [searchQuery] is blank.

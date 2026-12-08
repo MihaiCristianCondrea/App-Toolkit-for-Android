@@ -19,18 +19,14 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.constants.QuickToolsCatalogConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.search
 
 /**
  * Selects the categories owned by Quick Tools by excluding categories assigned to other
- * workspaces, then narrows the remaining sections with [query].
+ * workspaces.
  */
-internal fun List<ToolkitTileCategory>.quickToolsCategories(
-    query: String,
-    text: (Int) -> String,
-): List<ToolkitTileCategory> = filter { category ->
+internal fun List<ToolkitTileCategory>.quickToolsCategories(): List<ToolkitTileCategory> = filter { category ->
     category.id !in QuickToolsCatalogConstants.EXCLUDED_CATEGORY_IDS
-}.search(query = query, text = text)
+}
 
 /**
  * Resolves the category identifier after which the Quick Tools native ad slot renders.

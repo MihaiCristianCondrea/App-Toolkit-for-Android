@@ -33,7 +33,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -56,19 +55,22 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.search
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.workspaceTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.rememberOverviewNativeAd
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.search.ToolWorkspaceSearch
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellSearch
+import kotlinx.collections.immutable.ImmutableList
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
@@ -77,7 +79,7 @@ import org.koin.compose.viewmodel.koinViewModel
  * and reports screen tracking under [MEASURE_SCREEN].
  */
 @Composable
-fun MeasureScreen() {
+fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
     val catalogViewModel: ToolkitTilesViewModel = koinViewModel()
     val catalogState by catalogViewModel.state.collectAsStateWithLifecycle()
     val catalogMessages by catalogViewModel.messages.collectAsStateWithLifecycle()
@@ -132,9 +134,9 @@ fun MeasureScreen() {
             onCounter = counter::onEvent,
             protractorAngle = angle.angle,
             catalogTools = catalogTools,
-            onAddTile = { requestKey ->
-                catalogViewModel.onEvent(ToolkitTilesEvent.AddTileClicked(requestKey = requestKey))
-            },
+            searchCatalogue = catalogState.categories,
+            onCatalogueEvent = catalogViewModel::onEvent,
+            onAddPaintChipsWidget = onAddPaintChipsWidget,
             overviewAd = overviewAd,
         )
     }
@@ -157,60 +159,67 @@ internal fun MeasureScreenContent(
     catalogTools: List<ToolkitTile> = remember {
         MeasureWorkspaceConstants.TOOL_IDS.toWorkspaceToolkitTiles()
     },
-    onAddTile: (String?) -> Unit = {},
+    searchCatalogue: Loadable<ImmutableList<ToolkitTileCategory>> = Loadable.Loading,
+    onCatalogueEvent: (ToolkitTilesEvent) -> Unit = {},
+    onAddPaintChipsWidget: (() -> Boolean)? = null,
     overviewAd: (@Composable () -> Unit)? = null,
 ) {
     ToolDesignTheme {
         var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
         var startReaction by rememberSaveable { mutableStateOf(false) }
-        val resources = LocalResources.current
         val locale = LocalConfiguration.current.locales[0]
-        val query = searchQuery.trim()
-        val tools = remember(catalogTools, query, resources) {
-            catalogTools.search(query = query, text = resources::getString)
-        }
+        val tools = catalogTools
 
         val exposure: ToolExposure = rememberToolExposure(
             workspace = MEASURE_WORKSPACE,
             toolOrder = MeasureWorkspaceConstants.TOOL_IDS,
         )
-        CompositionLocalProvider(LocalToolExposure provides exposure) {
-        ToolWorkspace(padding = contentPadding) {
-            if (tools.isEmpty()) Text(text = stringResource(id = R.string.tiles_filter_empty))
-            MeasureWorkspaceConstants.SECTIONS.forEach { section ->
-                val visible = tools.filter { it.id in section.toolIds }
-                if (visible.isNotEmpty()) {
-                    ToolSection(
-                        title = stringResource(id = section.titleResId),
-                        icon = section.icon,
-                        modifier = Modifier,
-                    ) {
-                        MeasureSectionWidgets(
-                            section = section,
-                            visibleTools = visible,
-                            counterState = counterState,
-                            bill = bill,
-                            converter = converter,
-                            reaction = reaction,
-                            protractorAngle = protractorAngle,
-                            locale = locale,
-                            onCounter = onCounter,
-                            onOpenTool = { tileId ->
-                                selectedId = tileId
-                                startReaction = false
-                            },
-                            onStartReaction = { tileId ->
-                                startReaction = true
-                                selectedId = tileId
-                            },
-                        )
-                    }
-                    if (query.isBlank() && section.showsOverviewAdAfter) {
-                        overviewAd?.invoke()
+        ToolWorkspaceSearch(
+            query = searchQuery,
+            catalogue = searchCatalogue,
+            workspace = MEASURE_WORKSPACE,
+            padding = contentPadding,
+            onEvent = onCatalogueEvent,
+            onAddPaintChipsWidget = onAddPaintChipsWidget,
+        ) {
+            CompositionLocalProvider(LocalToolExposure provides exposure) {
+                ToolWorkspace(padding = contentPadding) {
+                    if (tools.isEmpty()) Text(text = stringResource(id = R.string.tiles_filter_empty))
+                    MeasureWorkspaceConstants.SECTIONS.forEach { section ->
+                        val visible = tools.filter { it.id in section.toolIds }
+                        if (visible.isNotEmpty()) {
+                            ToolSection(
+                                title = stringResource(id = section.titleResId),
+                                icon = section.icon,
+                                modifier = Modifier,
+                            ) {
+                                MeasureSectionWidgets(
+                                    section = section,
+                                    visibleTools = visible,
+                                    counterState = counterState,
+                                    bill = bill,
+                                    converter = converter,
+                                    reaction = reaction,
+                                    protractorAngle = protractorAngle,
+                                    locale = locale,
+                                    onCounter = onCounter,
+                                    onOpenTool = { tileId ->
+                                        selectedId = tileId
+                                        startReaction = false
+                                    },
+                                    onStartReaction = { tileId ->
+                                        startReaction = true
+                                        selectedId = tileId
+                                    },
+                                )
+                            }
+                            if (section.showsOverviewAdAfter) {
+                                overviewAd?.invoke()
+                            }
+                        }
                     }
                 }
             }
-        }
         }
 
         catalogTools.firstOrNull { it.id == selectedId }?.let { tile ->
@@ -221,8 +230,8 @@ internal fun MeasureScreenContent(
                     startReaction = false
                 },
                 startReaction = startReaction,
-                onAddTile = { onAddTile(tile.requestKey) },
-                onSetupTile = {},
+                onAddTile = { onCatalogueEvent(ToolkitTilesEvent.AddTileClicked(requestKey = tile.requestKey)) },
+                onSetupTile = { onCatalogueEvent(ToolkitTilesEvent.TileSetupClicked(tileId = tile.id)) },
             )
         }
     }

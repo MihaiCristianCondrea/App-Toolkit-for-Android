@@ -35,12 +35,20 @@ internal fun toolWorkspace(toolId: String): String = when (toolId) {
     else -> error("Unknown catalogue tool")
 }
 
-/** The `tool_opened` event for [toolId]'s sheet, opened from [source], one of [ToolGa4Contract.ToolOpenSource]. */
-internal fun toolOpenedEvent(toolId: String, source: String): AnalyticsEvent {
+/** Records [toolId] opening from [source] in the workspace where the user tapped. */
+internal fun toolOpenedEvent(
+    toolId: String,
+    source: String,
+    workspace: String = toolWorkspace(toolId = toolId),
+): AnalyticsEvent {
     require(source in ToolGa4Contract.ToolOpenSource.all)
+    require(workspace == "quick_tools" || workspace == "measure" || workspace == "play")
     return AnalyticsEvent(
         name = ToolGa4Contract.EventName.TOOL_OPENED,
-        params = toolJourneyParams(toolId) + (ToolGa4Contract.Param.SOURCE to AnalyticsValue.Str(source)),
+        params = toolJourneyParams(toolId) + mapOf(
+            ToolGa4Contract.Param.SOURCE to AnalyticsValue.Str(source),
+            ToolGa4Contract.Param.WORKSPACE to AnalyticsValue.Str(workspace),
+        ),
     )
 }
 

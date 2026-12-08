@@ -55,7 +55,7 @@ Tool headings and individual overview cards join the shared screen entrance casc
 
 `QuickToolsScreen(footer = ...)` takes a host slot drawn after the Quick Tools sections and hidden while searching. The app passes the apps feature's "More apps" carousel there, since sibling features may not depend on each other.
 
-All three primary tabs read their localized search query from `LocalShellSearch`. Empty sections disappear when searching. Quick Tools no longer shows category chips or collapse controls; the old expansion preference is retained for compatibility and is not applied to the new overview.
+All three workspaces read the localized query from `LocalShellSearch`. A non-blank query shows shared results from the available catalogue. Search matches localized tool names, summaries and section names. Morse matches the combined Morse & SOS tool when the device has a torch. Results open the existing tool sheet or dialog in the current workspace and dismiss the keyboard. Material Colors offers the same widget action from every workspace. Clearing search restores the overview's scroll position, interactive tool state, ads and footer. Quick Tools retains its original sections and its old expansion preference for compatibility.
 
 The overview and sheet use the same entry-owned tool ViewModels. Currency, tip selection, converter values, counter updates and chance results therefore stay in sync. Dice and coin visuals are directly interactive; the surrounding card opens their sheet. Reaction Test Start both opens the sheet and starts a round.
 

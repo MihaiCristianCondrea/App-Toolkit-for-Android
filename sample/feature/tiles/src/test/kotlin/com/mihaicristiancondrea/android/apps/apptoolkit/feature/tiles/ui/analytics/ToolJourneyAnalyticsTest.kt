@@ -70,6 +70,18 @@ class ToolJourneyAnalyticsTest {
     }
 
     @Test
+    fun searchOpeningRecordsTheOriginWorkspaceAndActualTool() {
+        val event = toolOpenedEvent(
+            toolId = ToolkitTileIds.COMPASS,
+            source = ToolGa4Contract.ToolOpenSource.SEARCH,
+            workspace = "measure",
+        )
+        assertEquals(AnalyticsValue.Str(ToolkitTileIds.COMPASS), event.params[ToolGa4Contract.Param.TOOL_ID])
+        assertEquals(AnalyticsValue.Str("measure"), event.params[ToolGa4Contract.Param.WORKSPACE])
+        assertEquals(AnalyticsValue.Str("search"), event.params[ToolGa4Contract.Param.SOURCE])
+    }
+
+    @Test
     fun aToolCardIsAnItemOfItsWorkspaceWithItsCatalogueSection() {
         val item = toolItem(toolId = ToolkitTileIds.COMPASS, sectionId = "sensors", index = 0)
 

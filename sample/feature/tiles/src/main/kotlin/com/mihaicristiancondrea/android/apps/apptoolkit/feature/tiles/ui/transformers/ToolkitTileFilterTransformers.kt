@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesFilter
@@ -65,6 +67,25 @@ internal fun List<ToolkitTile>.search(
     if (needle.isEmpty()) return this
     return filter { tile ->
         text(tile.titleResId).contains(needle, ignoreCase = true) ||
-            text(tile.summaryResId).contains(needle, ignoreCase = true)
+            text(tile.summaryResId).contains(needle, ignoreCase = true) ||
+            (tile.id == ToolkitTileIds.SOS && (
+                text(R.string.tile_morse_title).contains(needle, ignoreCase = true) ||
+                    text(R.string.tile_morse_summary).contains(needle, ignoreCase = true)
+                ))
     }
+}
+
+/**
+ * Finds distinct tools in the available [ToolkitTileCategory] entries using localized [text].
+ * A Morse alias resolves to the shared SOS tool when that entry is available.
+ */
+internal fun List<ToolkitTileCategory>.searchTools(
+    query: String,
+    text: (Int) -> String,
+): List<ToolkitTile> {
+    val hasSharedSignalTool = any { category -> category.tiles.any { it.id == ToolkitTileIds.SOS } }
+    return search(query = query, text = text)
+        .flatMap { category -> category.tiles }
+        .filterNot { tile -> hasSharedSignalTool && tile.id == ToolkitTileIds.MORSE }
+        .distinctBy { tile -> tile.id }
 }

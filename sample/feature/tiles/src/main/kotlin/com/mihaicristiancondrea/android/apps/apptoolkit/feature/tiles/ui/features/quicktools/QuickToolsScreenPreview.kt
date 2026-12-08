@@ -22,6 +22,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
@@ -81,5 +83,22 @@ private fun QuickToolsScreenContentLoadingPreview() {
             contentPadding = PaddingValues(),
             onEvent = {},
         )
+    }
+}
+
+/** Shows a tool result from another workspace. */
+@Preview(showBackground = true)
+@Composable
+private fun PreviewUniversalSearchInQuickTools() {
+    val catalogue = Loadable.Ready(value = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories())
+    MaterialTheme {
+        Surface {
+            QuickToolsScreenContent(
+                state = ToolkitTilesUiState(categories = catalogue),
+                contentPadding = PaddingValues(),
+                onEvent = {},
+                searchQuery = "dice",
+            )
+        }
     }
 }

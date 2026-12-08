@@ -12,6 +12,10 @@
   in Material Colors, where you can copy it.
 - Material Colors can add the Paint Chips widget to your home screen, on launchers that allow it.
 
+### Improved
+
+- Find and open any available tool by searching from Quick Tools, Measure or Play & Decide.
+
 ---
 
 # November 25, 2026

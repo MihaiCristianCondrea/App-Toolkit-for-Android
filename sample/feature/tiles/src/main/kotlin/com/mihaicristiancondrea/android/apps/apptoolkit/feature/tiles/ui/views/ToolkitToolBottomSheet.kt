@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitQuickTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Arrangement
@@ -57,10 +58,11 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
- * Animated bottom sheet host for previewing every Quick Tools catalog entry.
+ * Opens [tile] in its existing tool sheet or dedicated dialog.
  *
- * Tile-ready entries mirror their Quick Settings behavior in-app, while unavailable or setup-only
- * entries explain why the catalog item is not interactive yet.
+ * [onClose] returns to the workspace or search results. [onAddTile] and [onSetupTile] handle
+ * Quick Settings actions. [startReaction] starts a round when opening Reaction Test.
+ * [onAddPaintChipsWidget] offers widget pinning from Material Colors when available.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -70,7 +72,12 @@ fun ToolkitToolBottomSheet(
     onAddTile: () -> Unit,
     onSetupTile: () -> Unit,
     startReaction: Boolean = false,
+    onAddPaintChipsWidget: (() -> Boolean)? = null,
 ) {
+    if (tile.quickTool == ToolkitQuickTool.MaterialColors) {
+        MaterialColorsToolDialog(onClose = onClose, onAddWidget = onAddPaintChipsWidget)
+        return
+    }
     ToolSheetVisit(toolId = tile.id)
     when (tile.id) {
         ToolkitTileIds.PROTRACTOR -> {

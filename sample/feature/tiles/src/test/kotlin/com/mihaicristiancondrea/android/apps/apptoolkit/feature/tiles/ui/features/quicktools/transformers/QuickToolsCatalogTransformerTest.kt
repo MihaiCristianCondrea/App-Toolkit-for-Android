@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.searchTools
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlinx.collections.immutable.persistentListOf
@@ -77,25 +78,31 @@ class QuickToolsCatalogTransformerTest {
 
     @Test
     fun `quickToolsCategories excludes measure, chance and toys workspaces`() {
-        val visible = allCategories.quickToolsCategories(query = "", text = strings::getValue)
+        val visible = allCategories.quickToolsCategories()
 
         assertEquals(listOf("sensors", "system"), visible.map { it.id })
     }
 
     @Test
-    fun `quickToolsCategories applies search only within Quick Tools categories`() {
-        val visible = allCategories.quickToolsCategories(query = "north", text = strings::getValue)
+    fun `search finds localized titles and descriptions across workspace categories`() {
+        val localized = strings + (2 to "Brújula")
+        assertEquals(listOf("compass"), allCategories.searchTools(query = " BRÚJULA ", text = localized::getValue).map { it.id })
+        assertEquals(listOf("compass"), allCategories.searchTools(query = "NORTH", text = strings::getValue).map { it.id })
+        assertEquals(listOf("ruler"), allCategories.searchTools(query = "lengths", text = strings::getValue).map { it.id })
+        assertEquals(listOf("bell"), allCategories.searchTools(query = "bell", text = strings::getValue).map { it.id })
+        assertEquals(emptyList(), allCategories.searchTools(query = "xyz", text = strings::getValue))
+    }
 
-        assertEquals(listOf("sensors"), visible.map { it.id })
-        assertEquals(
-            emptyList(),
-            allCategories.quickToolsCategories(query = "bell", text = strings::getValue),
-        )
+    @Test
+    fun `search deduplicates results and only searches the available catalogue`() {
+        val supplied = allCategories.filterNot { it.id == "system" } + allCategories.first()
+        assertEquals(listOf("compass"), supplied.searchTools(query = "compass", text = strings::getValue).map { it.id })
+        assertEquals(emptyList(), supplied.searchTools(query = "torch", text = strings::getValue))
     }
 
     @Test
     fun `quickToolsAdAfterCategoryId prefers system and falls back to sensors on torchless devices`() {
-        val withSystem = allCategories.quickToolsCategories(query = "", text = strings::getValue)
+        val withSystem = allCategories.quickToolsCategories()
         val withoutSystem = withSystem.filterNot { it.id == "system" }
 
         assertEquals("system", withSystem.quickToolsAdAfterCategoryId())

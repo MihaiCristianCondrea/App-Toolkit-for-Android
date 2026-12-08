@@ -22,6 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 
 @Preview(showBackground = true)
@@ -32,6 +35,23 @@ private fun MeasureScreenPreview() {
             MeasureScreenContent(
                 counterState = CounterToolUiState(count = 42),
                 contentPadding = PaddingValues(),
+            )
+        }
+    }
+}
+
+/** Shows a tool result from another workspace. */
+@Preview(showBackground = true)
+@Composable
+private fun PreviewUniversalSearchInMeasure() {
+    val catalogue = Loadable.Ready(value = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories())
+    MaterialTheme {
+        Surface {
+            MeasureScreenContent(
+                counterState = CounterToolUiState(count = 42),
+                contentPadding = PaddingValues(),
+                searchQuery = "compass",
+                searchCatalogue = catalogue,
             )
         }
     }

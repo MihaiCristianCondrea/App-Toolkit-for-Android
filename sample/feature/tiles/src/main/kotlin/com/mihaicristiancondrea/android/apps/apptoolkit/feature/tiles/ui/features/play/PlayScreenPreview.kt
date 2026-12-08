@@ -22,6 +22,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
@@ -38,6 +41,26 @@ private fun PlayScreenPreview() {
                 random = RandomNumberToolUiState(),
                 wheel = WheelToolUiState(),
                 padding = PaddingValues(),
+            )
+        }
+    }
+}
+
+/** Shows a tool result from another workspace. */
+@Preview(showBackground = true)
+@Composable
+private fun PreviewUniversalSearchInPlay() {
+    val catalogue = Loadable.Ready(value = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories())
+    MaterialTheme {
+        Surface {
+            PlayScreenContent(
+                coin = CoinFlipToolUiState(),
+                dice = DiceRollToolUiState(),
+                random = RandomNumberToolUiState(),
+                wheel = WheelToolUiState(),
+                padding = PaddingValues(),
+                searchQuery = "ruler",
+                searchCatalogue = catalogue,
             )
         }
     }

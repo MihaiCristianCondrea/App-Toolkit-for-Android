@@ -73,8 +73,10 @@ the sheet and opening it again is a new one.
 | Parameter | Value |
 |---|---|
 | `tool_id` | the tool |
-| `workspace` | its workspace |
+| `workspace` | the workspace where the user opened the tool. A widget launch uses the tool's workspace. |
 | `source` | `search` when the tab's search was showing results, `widget` when a Paint Chips chip opened the Material Colors page, otherwise `card` |
+
+Search results do not contribute to `view_item_list`. SOS and Morse usage still reports the tool ID for the message sent.
 
 ### `tool_used`
 

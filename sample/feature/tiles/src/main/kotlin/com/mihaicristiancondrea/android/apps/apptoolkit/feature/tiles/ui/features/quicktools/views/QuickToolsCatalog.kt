@@ -32,9 +32,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitQuickTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.constants.QuickToolsCatalogConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.mappers.quickToolsSectionIcon
@@ -43,13 +41,14 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.transformers.quickToolsCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ads.ToolNativeAdCard
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.search.ToolWorkspaceSearch
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
 import kotlinx.collections.immutable.ImmutableList
@@ -62,12 +61,11 @@ import kotlinx.collections.immutable.ImmutableList
  * workspaces are excluded before rendering.
  * @param contentPadding Padding supplied by the surrounding app shell.
  * @param onEvent Dispatches tile add and setup actions back to `ToolkitTilesViewModel`.
- * @param searchQuery Active tab search text; non-blank queries filter sections and hide ads and
- * [footer].
+ * @param searchQuery Active tab search text. A non-blank query shows shared search results.
  * @param live Supplies current live sensor and flashlight readings for overview cards.
  * @param onFlashLevel Applies flashlight dimming gestures from the Flashlight overview card.
  * @param footer Host content placed after the final section while [searchQuery] is blank.
- * @param onAddPaintChipsWidget Offered by the Material Colors sheet when not null.
+ * @param onAddPaintChipsWidget Offered by the Material Colors dialog when available.
  */
 @Composable
 internal fun QuickToolsCatalog(
@@ -82,13 +80,7 @@ internal fun QuickToolsCatalog(
 ) {
     val showAds = rememberAdsEnabled()
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
-    val resources = LocalResources.current
-    val filtered = remember(categories, searchQuery, resources) {
-        categories.quickToolsCategories(
-            query = searchQuery,
-            text = resources::getString,
-        )
-    }
+    val filtered = remember(categories) { categories.quickToolsCategories() }
     val adAfterCategoryId = remember(filtered) {
         filtered.quickToolsAdAfterCategoryId()
     }
@@ -102,36 +94,45 @@ internal fun QuickToolsCatalog(
 
     val toolOrder: List<String> = remember(categories) { categories.flatMap { category -> category.tiles.map { it.id } } }
     val exposure: ToolExposure = rememberToolExposure(workspace = QUICK_TOOLS_WORKSPACE, toolOrder = toolOrder)
-    Box(modifier = Modifier.fillMaxSize()) {
-        CompositionLocalProvider(LocalToolExposure provides exposure) {
-        ToolWorkspace(
-            padding = contentPadding,
-            footer = { if (searchQuery.isBlank()) footer() },
-        ) {
-            if (filtered.isEmpty()) EmptyFilterCard()
-            filtered.forEach { category ->
-                Box {
-                    ToolSection(
-                        title = stringResource(id = category.titleResId),
-                        icon = category.quickToolsSectionIcon(),
-                    ) {
-                        QuickToolsWidgets(
-                            tools = category.tiles,
-                            live = live,
-                            onOpen = ::open,
-                            onLevel = onFlashLevel,
-                        )
+    ToolWorkspaceSearch(
+        query = searchQuery,
+        catalogue = Loadable.Ready(value = categories),
+        workspace = QUICK_TOOLS_WORKSPACE,
+        padding = contentPadding,
+        onEvent = onEvent,
+        onAddPaintChipsWidget = onAddPaintChipsWidget,
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            CompositionLocalProvider(LocalToolExposure provides exposure) {
+                ToolWorkspace(
+                    padding = contentPadding,
+                    footer = footer,
+                ) {
+                    if (filtered.isEmpty()) EmptyFilterCard()
+                    filtered.forEach { category ->
+                        Box {
+                            ToolSection(
+                                title = stringResource(id = category.titleResId),
+                                icon = category.quickToolsSectionIcon(),
+                            ) {
+                                QuickToolsWidgets(
+                                    tools = category.tiles,
+                                    live = live,
+                                    onOpen = ::open,
+                                    onLevel = onFlashLevel,
+                                )
+                            }
+                        }
+                        if (category.id == adAfterCategoryId && showAds) {
+                            ToolNativeAdCard(
+                                adUnitId = adUnitId,
+                                cache = adCache,
+                                cacheKey = QuickToolsCatalogConstants.NATIVE_AD_CACHE_KEY,
+                            )
+                        }
                     }
                 }
-                if (category.id == adAfterCategoryId && showAds && searchQuery.isBlank()) {
-                    ToolNativeAdCard(
-                        adUnitId = adUnitId,
-                        cache = adCache,
-                        cacheKey = QuickToolsCatalogConstants.NATIVE_AD_CACHE_KEY,
-                    )
-                }
             }
-        }
         }
     }
 
@@ -142,12 +143,11 @@ internal fun QuickToolsCatalog(
             categories.flatMap { it.tiles }.firstOrNull { it.id == selectedId }
         }
     }
-    if (tile?.quickTool == ToolkitQuickTool.MaterialColors) {
-        MaterialColorsToolDialog(onClose = { selectedId = null }, onAddWidget = onAddPaintChipsWidget)
-    } else if (tile != null) {
+    if (tile != null) {
         ToolkitToolBottomSheet(
             tile = tile,
             onClose = { selectedId = null },
+            onAddPaintChipsWidget = onAddPaintChipsWidget,
             onAddTile = { onEvent(ToolkitTilesEvent.AddTileClicked(requestKey = tile.requestKey)) },
             onSetupTile = { onEvent(ToolkitTilesEvent.TileSetupClicked(tileId = tile.id)) },
         )

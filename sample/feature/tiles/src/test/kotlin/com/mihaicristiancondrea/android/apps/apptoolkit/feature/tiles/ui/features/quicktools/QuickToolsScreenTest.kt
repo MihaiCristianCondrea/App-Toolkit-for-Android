@@ -20,6 +20,9 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.mutableStateOf
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.layout.LookaheadScope
 import androidx.compose.ui.test.assertCountEquals
@@ -29,16 +32,12 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
-import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -51,23 +50,9 @@ class QuickToolsScreenTest {
     val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test
-    fun searchShowsMatchingWidgetsWithoutOldFilters() {
-        val categories = listOf(
-            ToolkitTileCategoryData(
-                id = "sensors",
-                tiles = persistentListOf(
-                    ToolkitTileData(id = "compass", status = ToolkitTileStatus.Available),
-                    ToolkitTileData(id = "bubble_level", status = ToolkitTileStatus.Available),
-                ),
-            ),
-            ToolkitTileCategoryData(
-                id = "system",
-                tiles = persistentListOf(
-                    ToolkitTileData(id = "flash_dimmer", status = ToolkitTileStatus.Available),
-                    ToolkitTileData(id = "sos", status = ToolkitTileStatus.Available),
-                ),
-            ),
-        ).toToolkitTileCategories()
+    fun universalSearchHidesAndRestoresTheFooter() {
+        val categories = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories()
+        val query = mutableStateOf("dice")
 
         compose.setContent {
             MaterialTheme {
@@ -80,15 +65,22 @@ class QuickToolsScreenTest {
                             state = ToolkitTilesUiState(categories = Loadable.Ready(value = categories)),
                             contentPadding = PaddingValues(all = 0.dp),
                             onEvent = {},
-                            searchQuery = "compass",
+                            searchQuery = query.value,
+                            footer = { Text(text = "Host footer") },
                         )
                     }
                 }
             }
         }
 
-        compose.onNodeWithText(text = "Compass", ignoreCase = true).assertIsDisplayed()
-        compose.onAllNodesWithText(text = "Flashlight", ignoreCase = true).assertCountEquals(expectedSize = 0)
+        compose.onNodeWithText(text = "Dice Roll", ignoreCase = true).assertIsDisplayed()
+        compose.onNodeWithText(text = "Host footer").assertDoesNotExist()
+        compose.runOnIdle { query.value = "ruler" }
+        compose.onNodeWithText(text = "Ruler").assertIsDisplayed()
+        compose.runOnIdle { query.value = "morse" }
+        compose.onAllNodesWithText(text = "Morse & SOS").assertCountEquals(expectedSize = 1)
+        compose.runOnIdle { query.value = "" }
+        compose.onNodeWithText(text = "Host footer").assertExists()
         compose.onAllNodesWithText(text = "All tools").assertCountEquals(expectedSize = 0)
     }
 }
