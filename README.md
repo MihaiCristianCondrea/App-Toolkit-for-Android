@@ -63,15 +63,15 @@ App Toolkit uses a modular, layered architecture designed for scalability and ma
 
 The sample follows one dependency direction: `:sample:app` composes independent feature, core, integration, and widget modules. Reusable modules never depend back on the app.
 
-| Module type | Path                    | Responsibility                                                                                        |
-|-------------|-------------------------|-------------------------------------------------------------------------------------------------------|
-| App         | `:sample:app`           | Android packaging, startup, the complete DI graph and Toolkit module order, navigation aggregation, and cross-feature bridges. |
-| Core        | `:sample:core:*`        | Neutral contracts and capabilities reused by multiple features.                                       |
-| Core        | `:sample:core:catalog`  | The developer-app catalogue that the apps feature and the widget both read.                           |
-| Core        | `:sample:core:navigation` | The sample's route keys and their persisted identities, read by the app's graph.                  |
-| Feature     | `:sample:feature:*`     | A user-facing vertical slice, including its routes, state, data ownership, and DI bindings.           |
-| Integration | `:sample:integration:*` | Host configuration for an external or reusable SDK boundary.                                          |
-| Widget      | `:sample:widget`        | Home-screen widget UI, receiver, and widget-specific data access. It reads the catalogue from core.   |
+| Module type | Path                      | Responsibility                                                                                                                 |
+|-------------|---------------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| App         | `:sample:app`             | Android packaging, startup, the complete DI graph and Toolkit module order, navigation aggregation, and cross-feature bridges. |
+| Core        | `:sample:core:*`          | Neutral contracts and capabilities reused by multiple features.                                                                |
+| Core        | `:sample:core:catalog`    | The developer-app catalogue that the apps feature and the widget both read.                                                    |
+| Core        | `:sample:core:navigation` | The sample's route keys and their persisted identities, read by the app's graph.                                               |
+| Feature     | `:sample:feature:*`       | A user-facing vertical slice, including its routes, state, data ownership, and DI bindings.                                    |
+| Integration | `:sample:integration:*`   | Host configuration for an external or reusable SDK boundary.                                                                   |
+| Widget      | `:sample:widget`          | Home-screen widget UI, receiver, and widget-specific data access. It reads the catalogue from core.                            |
 
 Each module has a local `README.md` that documents its ownership, dependencies, public contracts, important flows, and current risks. Package trees start at the module namespace. Feature modules organize implementation directly into the layers they actually use:
 

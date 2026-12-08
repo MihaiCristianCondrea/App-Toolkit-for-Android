@@ -2,67 +2,35 @@
 
 ## Purpose
 
-The installable App Toolkit for Android application: the composition root that assembles the toolkit
-libraries with the host's own feature modules.
+The installable App Toolkit for Android application: the composition root that assembles the toolkit libraries with the host's own feature modules.
 
 ## Owns
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
-- `MainViewModel`, which applies the stored consent at startup and runs the in-app review and in-app
-  update requests `MainActivity`
-  sends from `onResume`, reporting `in_app_review` and `in_app_update` through the Toolkit's helpers,
-  and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under. `MainActivity` sets the
-  `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
-- `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI
-  graph tests. `initializeKoin` stays in `di`.
-- `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds
-  the sample's settings and onboarding extensions.
-- App-only bridges that intentionally connect otherwise independent features, such as the apps
-  feature's "More apps" carousel placed in the Quick Tools footer.
-- `appGraph`, the one declaration that names every host feature: the Quick Tools, Measure and Play & Decide tabs, the
-  app-only tools pages, the components page, the drawer, the overflow menu and the settings shortcut's deep link, on top of
-  the Toolkit's pages from `toolkitGraph { }`. It lives in `ui/navigation` alongside `AppDefaults`
-  (shell and navigation defaults) and `ui/navigation/constants/AppNavigationConstants.kt`
-  (`LEGACY_APPS_ROUTE_ID`). It registers the route keys of
-  [`:sample:core:navigation`](../core/navigation/README.md), and `startKeyFor` maps the stored
-  start page to its tab.
+- `MainViewModel`, which applies the stored consent at startup and runs the in-app review and in-app update requests `MainActivity` sends from `onResume`, reporting `in_app_review` and `in_app_update` through the Toolkit's helpers, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under. `MainActivity` sets the `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
+- `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI graph tests. `initializeKoin` stays in `di`.
+- `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds the sample's settings and onboarding extensions.
+- App-only bridges that intentionally connect otherwise independent features, such as the apps feature's "More apps" carousel placed in the Quick Tools footer.
+- `appGraph`, the one declaration that names every host feature: the Quick Tools, Measure and Play & Decide tabs, the app-only tools pages, the components page, the drawer, the overflow menu and the settings shortcut's deep link, on top of the Toolkit's pages from `toolkitGraph { }`. It lives in `ui/navigation` alongside `AppDefaults` (shell and navigation defaults) and `ui/navigation/constants/AppNavigationConstants.kt` (`LEGACY_APPS_ROUTE_ID`). It registers the route keys of [`:sample:core:navigation`](../core/navigation/README.md), and `startKeyFor` maps the stored start page to its tab.
 - The drawer header's `app_logo`.
-- The sample onboarding pages and their renderers, owned by
-  [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in
-  [`:sample:feature:settings`](../feature/settings/README.md). `appModule` binds the
-  `StartupDestinations` the display settings offer: the three tabs with their labels. About uses
-  the Toolkit's default device report and legal links. `appModule` also opts in to requesting
-  `POST_NOTIFICATIONS` at startup through `StartupPermissions`.
-- Application identity resources: launcher mipmaps and host-specific `xml/` configuration
-  (shortcuts and widget provider info), including the shortcut target package generated from the
-  released application ID.
+- The sample onboarding pages and their renderers, owned by [`:sample:feature:onboarding`](../feature/onboarding/README.md). Settings content lives in [`:sample:feature:settings`](../feature/settings/README.md). `appModule` binds the `StartupDestinations` the display settings offer: the three tabs with their labels. About uses the Toolkit's default device report and legal links. `appModule` also opts in to requesting `POST_NOTIFICATIONS` at startup through `StartupPermissions`.
+- Application identity resources: launcher mipmaps and host-specific `xml/` configuration (shortcuts and widget provider info), including the shortcut target package generated from the released application ID.
 - The `app_name` and `app_full_name` overrides that replace AppToolkit's `App Name` placeholders.
-- The final-manifest link to AppToolkit's `config_locales.xml`; Android does not merge this
-  application attribute from a library manifest.
-- Signing, ProGuard, locale filters, Play/Firebase configuration, and the app-wide `BuildConfig`
-  fields.
-- Release baseline and startup profiles, generated by
-  [`:sample:baselineprofile`](../baselineprofile/README.md) from startup and catalog scrolling.
+- The final-manifest link to AppToolkit's `config_locales.xml`; Android does not merge this application attribute from a library manifest.
+- Signing, ProGuard, locale filters, Play/Firebase configuration, and the app-wide `BuildConfig` fields.
+- Release baseline and startup profiles, generated by [`:sample:baselineprofile`](../baselineprofile/README.md) from startup and catalog scrolling.
 
 ## Does not own
 
-- Any feature. Screens, repositories and ViewModels live in `:sample:feature:*` and
-  `:sample:widget`.
-- Feature strings and layouts, owned by their respective `:sample:feature:*`, core, or widget
-  module. Default themes, colors and backup policies come from
-  [`:library:apptoolkit`](../../library/apptoolkit/README.md). Artwork lives with the module
-  that draws it; this module keeps only its own: the launcher foreground and the TV banner.
-- Advertising configuration, including the sample's AdMob application ID and merged-manifest
-  declaration, owned by [`:sample:integration:ads`](../integration/ads/README.md).
-- The chrome and navigation, owned by [`:library:shell`](../../library/shell/README.md) and
-  [`:library:navigation`](../../library/navigation/README.md).
+- Any feature. Screens, repositories and ViewModels live in `:sample:feature:*` and `:sample:widget`.
+- Feature strings and layouts, owned by their respective `:sample:feature:*`, core, or widget module. Default themes, colors and backup policies come from [`:library:apptoolkit`](../../library/apptoolkit/README.md). Artwork lives with the module that draws it; this module keeps only its own: the launcher foreground and the TV banner.
+- Advertising configuration, including the sample's AdMob application ID and merged-manifest declaration, owned by [`:sample:integration:ads`](../integration/ads/README.md).
+- The chrome and navigation, owned by [`:library:shell`](../../library/shell/README.md) and [`:library:navigation`](../../library/navigation/README.md).
 
 ## Depends on
 
 - Every `:sample:core:*`, `:sample:integration:*`, `:sample:feature:*` and `:sample:widget` module.
-- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `toolkitGraph { }` and
-  `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not
-  declare them one by one.
+- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `toolkitGraph { }` and `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not declare them one by one.
 
 ## Used by
 
@@ -96,75 +64,30 @@ flowchart TD
 
 ## Architectural decisions
 
-The sample compiles against Android SDK 37.2, selected by `COMPILE_SDK=37` and
-`COMPILE_SDK_MINOR=1` in `release.properties`. Consumer apps following this build setup must pass
-both values to AGP (`compileSdk` and `compileSdkMinor`) and install `platforms/android-37.2`.
-The target SDK remains 37 and the minimum SDK remains 26.
+The sample compiles against Android SDK 37.2, selected by `COMPILE_SDK=37` and `COMPILE_SDK_MINOR=1` in `release.properties`. Consumer apps following this build setup must pass both values to AGP (`compileSdk` and `compileSdkMinor`) and install `platforms/android-37.2`. The target SDK remains 37 and the minimum SDK remains 26.
 
-- Host apps should use the Toolkit's shared ads preference rather than seeding a local enabled
-  value. It starts disabled until persisted storage answers and retries transient read failures.
-- The Permissions page reads the host's installed manifest. Keep `permissionsScreen()` and
-  `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`.
-  The standard `appToolkitModules` graph installs it.
+- Host apps should use the Toolkit's shared ads preference rather than seeding a local enabled value. It starts disabled until persisted storage answers and retries transient read failures.
+- The Permissions page reads the host's installed manifest. Keep `permissionsScreen()` and `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`. The standard `appToolkitModules` graph installs it.
 - Shell defaults use `BackEdgeStyle.System`. Explicit developer choices remain in effect until reset.
-- The app requests no consent itself. App Toolkit's `ConsentSessionStartup` asks UMP for the
-  session's consent update from the first resumed activity, and the Mobile Ads SDK starts once UMP
-  allows ad requests. An unavailable host is retried on the next resume.
-- Automatic in-app update checks in `MainViewModel` keep the session unsettled on
-  `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume
-  can check again after a configuration change or resume an interrupted immediate update.
-  `InAppUpdateResult.Failed`, `InAppUpdateResult.NotAvailable`, and `InAppUpdateResult.NotAllowed`
-  settle the update check for the session.
-- The application module is the only place that knows the complete runtime graph, final manifest,
-  and destination set; feature modules remain unaware of their siblings.
-- `sampleToolkitModules` loads the Toolkit defaults before the feature modules.
-  `sampleAppModules` adds the app's settings, startup permissions, and ads overrides afterward.
-- `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch
-  start screens while onboarding is not done, the stored start page after. The splash screen stays
-  up until `onReady`, so a default tab never flashes before the chosen one, and first launch no
-  longer leaves for a second activity.
-- Android's permission manager and privacy dashboard open the permissions page through
-  `PermissionsActivity` from `:library:feature:permissions`, so this manifest declares nothing for
-  them.
-- The graph keeps the bottom-bar native ad and its configuration, with `enabled = false` to avoid
-  a persistent ad beside navigation. Ads within feature content and the default empty/error screens
-  remain available.
-- Messages shown through `MainViewModel` go to the snackbar host handed to
-  `ShellHost(snackbarHostState)`: the tabs' scaffold shows them above the bottom chrome, and the
-  shell at the bottom of the window while a start screen or a page covers the tabs.
-- The launcher shortcut's `OPEN_SETTINGS` action is a deep link in `appGraph`, so the shell opens
-  the settings page for it at launch and while running, with no activity of its own.
-- A Paint Chips widget chip opens `MainActivity` with the `OPEN_SYSTEM_COLOR` action and
-  `apptoolkit://system-color/...` data. `PaintChipsMaterialColorsSheet` parses the intent with
-  `MaterialColorsLink.colorOf`, reports `app_entry` with `entry_point` = `paint_chips_widget`,
-  and opens `MaterialColorsToolDialog` expanded over the active workspace once startup and
-  onboarding are finished. New chip taps while the app is running update the selected colour in
-  place instead of pushing a navigation route or stacking a second sheet, and the active
-  selection survives configuration changes and process death. Workspaces and the widget-opened
-  sheet pass `rememberPaintChipsWidgetRequest()` to the tool's "Add Paint Chips widget" action.
-- Each tab declares a `TabSearch`, so the app bar holds a search field that filters that tab's
-  tools. Quick Tools ends with the apps feature's "More apps" carousel, passed as
-  `QuickToolsScreen(footer = { MoreAppsSection() })` and hidden while a search is active.
-- The drawer's Components entry is offered in debug builds only. The
-  drawer ends with `toolkitFooter`, so Settings, Help, Updates and Share stay last; the developer
-  options are reached from Advanced settings, not the drawer.
-- Process-lifetime Mobile Ads SDK initialization, billing recovery, and installing the seasonal
-  overlay stay in the application class because their lifetime exceeds any screen ViewModel.
+- The app requests no consent itself. App Toolkit's `ConsentSessionStartup` asks UMP for the session's consent update from the first resumed activity, and the Mobile Ads SDK starts once UMP allows ad requests. An unavailable host is retried on the next resume.
+- Automatic in-app update checks in `MainViewModel` keep the session unsettled on `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume can check again after a configuration change or resume an interrupted immediate update. `InAppUpdateResult.Failed`, `InAppUpdateResult.NotAvailable`, and `InAppUpdateResult.NotAllowed` settle the update check for the session.
+- The application module is the only place that knows the complete runtime graph, final manifest, and destination set; feature modules remain unaware of their siblings.
+- `sampleToolkitModules` loads the Toolkit defaults before the feature modules. `sampleAppModules` adds the app's settings, startup permissions, and ads overrides afterward.
+- `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch start screens while onboarding is not done, the stored start page after. The splash screen stays up until `onReady`, so a default tab never flashes before the chosen one, and first launch no longer leaves for a second activity.
+- Android's permission manager and privacy dashboard open the permissions page through `PermissionsActivity` from `:library:feature:permissions`, so this manifest declares nothing for them.
+- The graph keeps the bottom-bar native ad and its configuration, with `enabled = false` to avoid a persistent ad beside navigation. Ads within feature content and the default empty/error screens remain available.
+- Messages shown through `MainViewModel` go to the snackbar host handed to `ShellHost(snackbarHostState)`: the tabs' scaffold shows them above the bottom chrome, and the shell at the bottom of the window while a start screen or a page covers the tabs.
+- The launcher shortcut's `OPEN_SETTINGS` action is a deep link in `appGraph`, so the shell opens the settings page for it at launch and while running, with no activity of its own.
+- A Paint Chips widget chip opens `MainActivity` with the `OPEN_SYSTEM_COLOR` action and `apptoolkit://system-color/...` data. `PaintChipsMaterialColorsSheet` parses the intent with `MaterialColorsLink.colorOf`, reports `app_entry` with `entry_point` = `paint_chips_widget`, and opens `MaterialColorsToolDialog` expanded over the active workspace once startup and onboarding are finished. New chip taps while the app is running update the selected colour in place instead of pushing a navigation route or stacking a second sheet, and the active selection survives configuration changes and process death. Workspaces and the widget-opened sheet pass `rememberPaintChipsWidgetRequest()` to the tool's "Add Paint Chips widget" action.
+- Each tab declares a `TabSearch`, so the app bar holds a search field that filters that tab's tools. Quick Tools ends with the apps feature's "More apps" carousel, passed as `QuickToolsScreen(footer = { MoreAppsSection() })` and hidden while a search is active.
+- The drawer's Components entry is offered in debug builds only. The drawer ends with `toolkitFooter`, so Settings, Help, Updates and Share stay last; the developer options are reached from Advanced settings, not the drawer.
+- Process-lifetime Mobile Ads SDK initialization, billing recovery, and installing the seasonal overlay stay in the application class because their lifetime exceeds any screen ViewModel.
 
 ## Public contracts
 
-Not a library. Its integration surface is the host configuration and app-specific modules passed
-through `sampleToolkitModules`, plus the final manifest/resource overrides.
+Not a library. Its integration surface is the host configuration and app-specific modules passed through `sampleToolkitModules`, plus the final manifest/resource overrides.
 
-The host inherits common application attributes, backup/data-extraction rules, colors and themes
-from `:library:apptoolkit`. Android's manifest and resource merger gives this application higher
-priority, so it can replace any inherited default without copying the toolkit files pre-emptively.
-Host-specific identity remains here, including the application class, icons and label. The sample
-provides its actual `app_name` and `app_full_name`, while accepting AppToolkit's copyright and
-locale
-defaults. The sample-specific ads integration contributes its AdMob application ID to the final
-manifest. Another host can replace the app's same-named resources or locale config while retaining
-the application-level locale link.
+The host inherits common application attributes, backup/data-extraction rules, colors and themes from `:library:apptoolkit`. Android's manifest and resource merger gives this application higher priority, so it can replace any inherited default without copying the toolkit files pre-emptively. Host-specific identity remains here, including the application class, icons and label. The sample provides its actual `app_name` and `app_full_name`, while accepting AppToolkit's copyright and locale defaults. The sample-specific ads integration contributes its AdMob application ID to the final manifest. Another host can replace the app's same-named resources or locale config while retaining the application-level locale link.
 
 ## Internal implementations
 
@@ -172,52 +95,27 @@ the application-level locale link.
 
 ## Current risks
 
-`appGraph` is the single place that knows the full feature set, so every new destination touches
-this module. That is deliberate, it is what keeps the feature modules from depending on each other,
-but it does make this file a merge point.
+`appGraph` is the single place that knows the full feature set, so every new destination touches this module. That is deliberate, it is what keeps the feature modules from depending on each other, but it does make this file a merge point.
 
-Reversing the order in `sampleAppModules` can replace host choices with Toolkit defaults.
-`HostKoinGraphTest` verifies constructor dependencies, and `AppToolkitSettingsModuleTest` resolves
-the settings provider bindings that composables request directly.
+Reversing the order in `sampleAppModules` can replace host choices with Toolkit defaults. `HostKoinGraphTest` verifies constructor dependencies, and `AppToolkitSettingsModuleTest` resolves the settings provider bindings that composables request directly.
 
 ## Architecture guards
 
-`HostKoinGraphTest` verifies the dependency graph `initializeKoin` assembles, because a Koin
-definition that cannot be created surfaces as a fatal `Unable to start activity` at
-`MainActivity.onCreate` rather than at startup. The reflection limits and host provider boundary are
-documented in [`:library:apptoolkit`](../../library/apptoolkit/README.md).
+`HostKoinGraphTest` verifies the dependency graph `initializeKoin` assembles, because a Koin definition that cannot be created surfaces as a fatal `Unable to start activity` at `MainActivity.onCreate` rather than at startup. The reflection limits and host provider boundary are documented in [`:library:apptoolkit`](../../library/apptoolkit/README.md).
 
-The test and `initializeKoin` both consume `sampleAppModules`, so a module cannot be added to
-runtime
-startup without also becoming part of graph verification.
+The test and `initializeKoin` both consume `sampleAppModules`, so a module cannot be added to runtime startup without also becoming part of graph verification.
 
 ## Migration notes
 
-The host was a single `:sample` module until the split. Three couplings had to be broken to make the
-feature modules leaves rather than a chain:
+The host was a single `:sample` module until the split. Three couplings had to be broken to make the feature modules leaves rather than a chain:
 
-- The old `MainScreen` imported the app's entry builders, which would have made the shell depend on
-  every feature it renders. In 3.0.0 the shell became `:library:shell` and the graph moved here as
-  `appGraph`; `:sample:core:shell` and the first `:sample:core:navigation` were removed. In
-  3.0.0-rc2 the route keys moved to a new `:sample:core:navigation` that holds keys only, matching
-  `:library:navigation`; the graph stays here. The keys keep their explicit `@SerialName`s, so
-  saved back stacks restore.
-- `APPS_LIST_AD_FREQUENCY` was a `buildConfigField` here, which no library module can read. It
-  became `AdsConstants.APPS_LIST_AD_FREQUENCY`, and was removed with the Apps page's grid ads when
-  that page became "More apps" at the end of Quick Tools.
+- The old `MainScreen` imported the app's entry builders, which would have made the shell depend on every feature it renders. In 3.0.0 the shell became `:library:shell` and the graph moved here as `appGraph`; `:sample:core:shell` and the first `:sample:core:navigation` were removed. In 3.0.0-rc2 the route keys moved to a new `:sample:core:navigation` that holds keys only, matching `:library:navigation`; the graph stays here. The keys keep their explicit `@SerialName`s, so saved back stacks restore.
+- `APPS_LIST_AD_FREQUENCY` was a `buildConfigField` here, which no library module can read. It became `AdsConstants.APPS_LIST_AD_FREQUENCY`, and was removed with the Apps page's grid ads when that page became "More apps" at the end of Quick Tools.
 
-Quick-tool repositories in `:sample:feature:tiles` intentionally stay concrete classes: each wraps
-one
-Android platform source, has no alternate implementation, and does not cross a module boundary.
+Quick-tool repositories in `:sample:feature:tiles` intentionally stay concrete classes: each wraps one Android platform source, has no alternate implementation, and does not cross a module boundary.
 
-Pass-through use cases were removed throughout. Where one wrapped a data source rather than a
-repository, a repository was introduced instead of deleting it outright, so no ViewModel ends up
-holding `AppPreferencesDataSource` directly.
+Pass-through use cases were removed throughout. Where one wrapped a data source rather than a repository, a repository was introduced instead of deleting it outright, so no ViewModel ends up holding `AppPreferencesDataSource` directly.
 
-Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete
-graph, defaults and navigation constants live in `:sample:app` under `ui/navigation`. Features
-expose callbacks rather than importing route keys.
+Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete graph, defaults and navigation constants live in `:sample:app` under `ui/navigation`. Features expose callbacks rather than importing route keys.
 
-`MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component
-`.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an
-`<activity-alias>`.
+`MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component `.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an `<activity-alias>`.

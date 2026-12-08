@@ -7,10 +7,7 @@ App Toolkit for Android
 
 **Compass, level, ruler, unit converter, bill splitter and a decision wheel.**
 
-App Toolkit puts the small tools you reach for every day in one app: a compass and a bubble level, a ruler and a
-protractor on the screen, a unit converter, a tip and bill splitter, a counter, a flashlight you can dim, Morse and
-SOS signals, a decision wheel, coins and dice. Each tool opens in a sheet, and the ones Android supports can sit in
-your Quick Settings as tiles.
+App Toolkit puts the small tools you reach for every day in one app: a compass and a bubble level, a ruler and a protractor on the screen, a unit converter, a tip and bill splitter, a counter, a flashlight you can dim, Morse and SOS signals, a decision wheel, coins and dice. Each tool opens in a sheet, and the ones Android supports can sit in your Quick Settings as tiles.
 
 # Features
 
@@ -22,8 +19,7 @@ Live previews you can read at a glance, grouped by what they do.
 - **Bubble Level**: roll and pitch from the gravity sensor.
 - **Flash Dimmer**: turn the flashlight on and set its brightness, on phones whose torch can dim.
 - **Morse & SOS**: flash the SOS pattern, or send a typed message in Morse code with the torch.
-- **Water Eject**: a short low tone through the speaker after it gets wet. It can help shake droplets out; it does
-  not repair water damage.
+- **Water Eject**: a short low tone through the speaker after it gets wet. It can help shake droplets out; it does not repair water damage.
 - **Breathe**: a short guided breathing pause.
 - **Material Colors**: your app palette and the Material You tones, each colour with its hex code to copy.
 
@@ -46,8 +42,7 @@ Count, measure, convert and split, with each tool's latest result on the overvie
 
 ## Made for every screen
 
-App Toolkit follows Material 3 Expressive: it takes your wallpaper's colours, works in light and dark themes, and
-lays itself out for phones, foldables, tablets and Chromebooks, with a navigation rail or drawer on wide screens.
+App Toolkit follows Material 3 Expressive: it takes your wallpaper's colours, works in light and dark themes, and lays itself out for phones, foldables, tablets and Chromebooks, with a navigation rail or drawer on wide screens.
 
 # Screenshots
 
@@ -63,19 +58,14 @@ lays itself out for phones, foldables, tablets and Chromebooks, with a navigatio
 
 # Feedback
 
-If something doesn't work as you expect, or you'd like a tool added, open an issue or write a review on Google Play
-with the details, or use Help & feedback in the app.
+If something doesn't work as you expect, or you'd like a tool added, open an issue or write a review on Google Play with the details, or use Help & feedback in the app.
 
 # Acknowledgements
 
-The Paint Chips widget restores the widget of the same name from Android 12's Easter egg, part of the
-Android Open Source Project and licensed under the Apache License 2.0. The sample's widget follows
-its design and was written for this project; see the
-[widget module's notes](widget/README.md#relationship-with-android-12s-paint-chips).
+The Paint Chips widget restores the widget of the same name from Android 12's Easter egg, part of the Android Open Source Project and licensed under the Apache License 2.0. The sample's widget follows its design and was written for this project; see the [widget module's notes](widget/README.md#relationship-with-android-12s-paint-chips).
 
 # License
 
-__Privacy Policy__ [here](https://mihaicristiancondrea.github.io/profile/#privacy-policy-end-user-software).
-__Terms of Service__ [here](https://mihaicristiancondrea.github.io/profile/#terms-of-service-end-user-software).
+__Privacy Policy__ [here](https://mihaicristiancondrea.github.io/profile/#privacy-policy-end-user-software). __Terms of Service__ [here](https://mihaicristiancondrea.github.io/profile/#terms-of-service-end-user-software).
 
 ![license](https://imgur.com/QQlcEVT.png)

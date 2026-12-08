@@ -14,8 +14,7 @@ This logs a non-fatal `Consent host is no longer able to show a form.` exception
 ## Failure Details
 
 * **Exception:** Non-fatal Exception (`Consent host is no longer able to show a form.`)
-* **Location:** Toolkit's `UmpConsentRemoteDataSource.showForm` lifecycle guard, reported by the
-  automatic `MainViewModel` request.
+* **Location:** Toolkit's `UmpConsentRemoteDataSource.showForm` lifecycle guard, reported by the automatic `MainViewModel` request.
 * **Stack Trace Summary:**
   ```text
   Non-fatal Exception: ob1: Consent host is no longer able to show a form.
@@ -30,26 +29,13 @@ This logs a non-fatal `Consent host is no longer able to show a form.` exception
 
 ## Fix and Verification: October 17, 2026
 
-The remote source already checks the host both before form presentation and after explicit form
-loading. The exact message is produced by that lifecycle guard, not an uncaught SDK crash. The
-session confirms that `MainViewModel.requestConsent` reported the guard's `HOST_UNAVAILABLE`
-exception through generic `launchReport` handling and permanently set its once-per-session flag.
+The remote source already checks the host both before form presentation and after explicit form loading. The exact message is produced by that lifecycle guard, not an uncaught SDK crash. The session confirms that `MainViewModel.requestConsent` reported the guard's `HOST_UNAVAILABLE` exception through generic `launchReport` handling and permanently set its once-per-session flag.
 
-The automatic request now catches only `ConsentException.Reason.HOST_UNAVAILABLE` inside
-`launchReport`, records a breadcrumb, clears the session guard and returns. A later resume retries
-with the current host. SDK request/form failures still use the existing error path. The source's
-lifecycle guards and repository contract remain intact; explicit privacy actions retain their
-own error handling.
+The automatic request now catches only `ConsentException.Reason.HOST_UNAVAILABLE` inside `launchReport`, records a breadcrumb, clears the session guard and returns. A later resume retries with the current host. SDK request/form failures still use the existing error path. The source's lifecycle guards and repository contract remain intact; explicit privacy actions retain their own error handling.
 
-All 26 `:sample:app:testDebugUnitTest` tests pass. The new regression simulates host loss, checks
-that no message or operation-error event appears, retries successfully, and checks that later
-resumes do not repeat a completed request. Consent repository tests (15), UI tests (69), and
-`checkModuleBoundaries` also pass. A real UMP callback arriving after host loss was not reproduced.
+All 26 `:sample:app:testDebugUnitTest` tests pass. The new regression simulates host loss, checks that no message or operation-error event appears, retries successfully, and checks that later resumes do not repeat a completed request. Consent repository tests (15), UI tests (69), and `checkModuleBoundaries` also pass. A real UMP callback arriving after host loss was not reproduced.
 
-**Update (3.0.0-rc2):** the automatic request moved into the library.
-`ConsentSessionStartup`, installed by `appToolkitModules`, applies the same policy: it records a
-breadcrumb for `HOST_UNAVAILABLE` and retries on the next resume. Hosts no longer need their own
-request or guard.
+**Update (3.0.0-rc2):** the automatic request moved into the library. `ConsentSessionStartup`, installed by `appToolkitModules`, applies the same policy: it records a breadcrumb for `HOST_UNAVAILABLE` and retries on the next resume. Hosts no longer need their own request or guard.
 
 ## References
 

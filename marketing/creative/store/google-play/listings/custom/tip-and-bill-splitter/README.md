@@ -10,11 +10,11 @@ The Android source offers 10%, 15% and 20% tips, plus a tip-off checkbox. It acc
 
 ## Listing text
 
-| File | Content | Characters |
-| --- | --- | --- |
-| title.txt | Tip Calculator: App Toolkit | 27 / 30 |
-| short-description.txt | Calculate a tip and split the bill equally with a clear per-person amount. | 74 / 80 |
-| full-description.txt | Tip controls, equal splitting, currencies, usage, rounding and related tools | 1,544 / 4,000 |
+| File                  | Content                                                                      | Characters    |
+|-----------------------|------------------------------------------------------------------------------|---------------|
+| title.txt             | Tip Calculator: App Toolkit                                                  | 27 / 30       |
+| short-description.txt | Calculate a tip and split the bill equally with a clear per-person amount.   | 74 / 80       |
+| full-description.txt  | Tip controls, equal splitting, currencies, usage, rounding and related tools | 1,544 / 4,000 |
 
 There are 189 candidate search terms. See [keyword-review.md](keyword-review.md) for priorities, exploratory terms and exclusions. There is no per-keyword search-volume evidence and no promise of ranking or placement.
 
@@ -22,11 +22,11 @@ There are 189 candidate search terms. See [keyword-review.md](keyword-review.md)
 
 Public Google Play descriptions were reviewed November 8, 2026:
 
-| Reference | Common expectations and broader features | Decision for App Toolkit |
-| --- | --- | --- |
-| [Tip Calculator, UKM APPS](https://play.google.com/store/apps/details?id=com.sanca.tip) | Bill, percentage and party size lead to tip, total and share. Also advertises more presets, rounding controls and tipping guidance. | Show the three core inputs and the result immediately; use only the supported presets. |
-| [Tip Calculator & Bill Splitter, MCMLV1](https://play.google.com/store/apps/details?id=org.mcmlv1.tipcalculator) | Equal split, separate tax, custom percentages, copy and round-up controls. | Keep the calculator's scope explicit; no tax, copy, custom-rate or manual rounding claims. |
-| [TipSplit](https://play.google.com/store/apps/details?id=za.co.protus.tipsplit) | Equal and proportional splits, named people, fixed tips and sharing. | Say equal shares and avoid implying itemized or shared calculations. |
+| Reference                                                                                                        | Common expectations and broader features                                                                                            | Decision for App Toolkit                                                                   |
+|------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| [Tip Calculator, UKM APPS](https://play.google.com/store/apps/details?id=com.sanca.tip)                          | Bill, percentage and party size lead to tip, total and share. Also advertises more presets, rounding controls and tipping guidance. | Show the three core inputs and the result immediately; use only the supported presets.     |
+| [Tip Calculator & Bill Splitter, MCMLV1](https://play.google.com/store/apps/details?id=org.mcmlv1.tipcalculator) | Equal split, separate tax, custom percentages, copy and round-up controls.                                                          | Keep the calculator's scope explicit; no tax, copy, custom-rate or manual rounding claims. |
+| [TipSplit](https://play.google.com/store/apps/details?id=za.co.protus.tipsplit)                                  | Equal and proportional splits, named people, fixed tips and sharing.                                                                | Say equal shares and avoid implying itemized or shared calculations.                       |
 
 Speed, accuracy, privacy and no-ad claims recur in this category. These are advertisers' claims, not verified comparisons. App Toolkit makes no superiority, no-tracking, no-ad or guaranteed-accuracy claim. The competitive angle is readable everyday calculation inside a broader toolkit. Screenshot URLs could not be retrieved reliably, so this research does not claim a visual competitor audit.
 

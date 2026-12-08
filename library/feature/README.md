@@ -2,47 +2,32 @@
 
 ## Purpose
 
-Acts as the implicit Gradle parent for user-facing AppToolkit feature modules. It is an
-organizational container, not a runtime artifact.
+Acts as the implicit Gradle parent for user-facing AppToolkit feature modules. It is an organizational container, not a runtime artifact.
 
 ## Owns
 
 Grouping for the 16 feature modules, each described in its own README:
 
-- [`about`](about/README.md): the About screen with host, App Toolkit and Google Play services
-  metadata, tap-to-copy and the version-tap easter egg.
-- [`advanced`](advanced/README.md): the advanced settings page with the bug report entry, app
-  storage settings and the unlocked developer options entry.
+- [`about`](about/README.md): the About screen with host, App Toolkit and Google Play services metadata, tap-to-copy and the version-tap easter egg.
+- [`advanced`](advanced/README.md): the advanced settings page with the bug report entry, app storage settings and the unlocked developer options entry.
 - [`changelog`](changelog/README.md): changelog retrieval and the sheet that renders it.
-- [`developer`](developer/README.md): the developer options page, the shell's runtime overrides
-  and state readout.
-- [`diagnostics`](diagnostics/README.md): the usage and diagnostics switch and the analytics and
-  advertising consents, on a settings page and an onboarding page.
-- [`display`](display/README.md): the display settings page with the person's own display
-  preferences.
-- [`faq`](faq/README.md): the host's FAQ with contact, feedback and review actions. It replaced
-  `help` in 3.0.0.
-- [`issuereporter`](issuereporter/README.md): device and report capture, submitted as a GitHub
-  issue.
+- [`developer`](developer/README.md): the developer options page, the shell's runtime overrides and state readout.
+- [`diagnostics`](diagnostics/README.md): the usage and diagnostics switch and the analytics and advertising consents, on a settings page and an onboarding page.
+- [`display`](display/README.md): the display settings page with the person's own display preferences.
+- [`faq`](faq/README.md): the host's FAQ with contact, feedback and review actions. It replaced `help` in 3.0.0.
+- [`issuereporter`](issuereporter/README.md): device and report capture, submitted as a GitHub issue.
 - [`licenses`](licenses/README.md): the open-source licenses page and its AboutLibraries metadata.
-- [`onboarding`](onboarding/README.md): the first-launch onboarding flow, with theme choice and
-  completion persistence.
+- [`onboarding`](onboarding/README.md): the first-launch onboarding flow, with theme choice and completion persistence.
 - [`permissions`](permissions/README.md): a localized explanation of the permissions a host uses.
-- [`privacy`](privacy/README.md): the privacy and legal page with policy links and the
-  destinations reached from it.
-- [`settings`](settings/README.md): the settings list and search, built from the host's
-  `SettingsLocalDataSource` and every page's `SettingsSearchDataSource`. The one shared feature
-  capability other features may depend on.
-- [`startup`](startup/README.md): the first start screen, asking for runtime permissions and the
-  consent form before onboarding.
-- [`support`](support/README.md): the donation page and its purchases through the billing
-  integration.
+- [`privacy`](privacy/README.md): the privacy and legal page with policy links and the destinations reached from it.
+- [`settings`](settings/README.md): the settings list and search, built from the host's `SettingsLocalDataSource` and every page's `SettingsSearchDataSource`. The one shared feature capability other features may depend on.
+- [`startup`](startup/README.md): the first start screen, asking for runtime permissions and the consent form before onboarding.
+- [`support`](support/README.md): the donation page and its purchases through the billing integration.
 - [`theme`](theme/README.md): the theme settings page and the seasonal themes.
 
 ## Does not own
 
-- Feature contracts or implementations; each child feature owns its complete current UI/domain/data
-  slice.
+- Feature contracts or implementations; each child feature owns its complete current UI/domain/data slice.
 - Cross-feature composition, owned by `:library:apptoolkit` and the host application.
 
 ## Depends on
@@ -51,14 +36,11 @@ No internal Gradle modules.
 
 ## Used by
 
-No internal module declares a dependency on `:library:feature`; consumers select child feature
-modules.
+No internal module declares a dependency on `:library:feature`; consumers select child feature modules.
 
 ## Flow chart
 
-No feature depends on another. A feature opens a sibling's page through a `:library:navigation`
-key, and shares data or behavior through a contract a core module owns. `:library:apptoolkit`
-registers every page and binds the Koin modules.
+No feature depends on another. A feature opens a sibling's page through a `:library:navigation` key, and shares data or behavior through a contract a core module owns. `:library:apptoolkit` registers every page and binds the Koin modules.
 
 ```mermaid
 flowchart TD
@@ -101,16 +83,9 @@ flowchart TD
 ## Architectural decisions
 
 - Each child owns its current UI/data/domain slice; the parent contributes no runtime code.
-- Features do not depend on each other: `ModuleBoundariesPlugin` rejects a `:library:feature:*`
-  dependency on a sibling. A feature reaches a sibling's page through a `:library:navigation` key
-  and shares behavior through a contract owned by a core module, so each feature builds and ships
-  on its own. New shared contracts should stay with their true owner.
-- The exception is a shared feature capability, listed in the plugin's
-  `SHARED_FEATURE_CAPABILITIES`: today only `:library:feature:settings`, whose data source contracts
-  the settings pages implement. A feature may depend on it explicitly. The capability depends on no
-  feature, so no cycle can form, and the plugin flags a dependency on it that no main source uses.
-- Destination aggregation remains in `:library:apptoolkit` so this parent never becomes a service
-  locator or umbrella dependency.
+- Features do not depend on each other: `ModuleBoundariesPlugin` rejects a `:library:feature:*` dependency on a sibling. A feature reaches a sibling's page through a `:library:navigation` key and shares behavior through a contract owned by a core module, so each feature builds and ships on its own. New shared contracts should stay with their true owner.
+- The exception is a shared feature capability, listed in the plugin's `SHARED_FEATURE_CAPABILITIES`: today only `:library:feature:settings`, whose data source contracts the settings pages implement. A feature may depend on it explicitly. The capability depends on no feature, so no cycle can form, and the plugin flags a dependency on it that no main source uses.
+- Destination aggregation remains in `:library:apptoolkit` so this parent never becomes a service locator or umbrella dependency.
 
 ## Public contracts
 
@@ -122,8 +97,4 @@ There is no implementation; this is an implicit Gradle hierarchy node.
 
 ## Current risks
 
-Features are coupled through shared navigation keys and core contracts instead of Gradle edges.
-Renaming or removing a key in `:library:navigation`, or changing a shared contract such as
-`IssueReporterSheet` or `SeasonalThemeRepository`, ripples into every feature that opens or
-implements it, and no feature build file shows that link. A change to `SettingsSearchDataSource`
-does show: each contributing feature declares its dependency on `:library:feature:settings`.
+Features are coupled through shared navigation keys and core contracts instead of Gradle edges. Renaming or removing a key in `:library:navigation`, or changing a shared contract such as `IssueReporterSheet` or `SeasonalThemeRepository`, ripples into every feature that opens or implements it, and no feature build file shows that link. A change to `SettingsSearchDataSource` does show: each contributing feature declares its dependency on `:library:feature:settings`.

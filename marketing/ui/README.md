@@ -2,64 +2,43 @@
 
 Interactive browser showcase for **App Toolkit for Android**, built with **Material Next**, **Vite**, **Lit**, and official **Material Web (`@material/web`)** components.
 
-Material Next owns the gallery, preview controls, screen cards, prototype inspector, comparison views,
-window rules, device frames and embed lifecycle. The gallery has no drawer or footer (`navigationMode:
-"none"`). Motion and Specifications remain standalone reference URLs.
+Material Next owns the gallery, preview controls, screen cards, prototype inspector, comparison views, window rules, device frames and embed lifecycle. The gallery has no drawer or footer (`navigationMode: "none"`). Motion and Specifications remain standalone reference URLs.
 
-Material Next also draws the app's shell: its Android preview (`definePreviewApp()`, `previewScreen()`,
-`<mnw-android-screen>`) renders the status bar, app bars and search, the navigation each window calls for
-(navigation bar and modal drawer, rail, expandable rail, permanent drawer), the system bars and insets, and the
-sheets, full-screen dialogs, drawers and overflow menu over the content. Each screen gives its tab, search,
-content, FAB and overlay, and nothing else. Which navigation buttons appear comes from Material Next's rules, never
-from a screen. App Toolkit keeps its screen content, tools, state controls, palettes, assets and product copy.
+Material Next also draws the app's shell: its Android preview (`definePreviewApp()`, `previewScreen()`, `<mnw-android-screen>`) renders the status bar, app bars and search, the navigation each window calls for (navigation bar and modal drawer, rail, expandable rail, permanent drawer), the system bars and insets, and the sheets, full-screen dialogs, drawers and overflow menu over the content. Each screen gives its tab, search, content, FAB and overlay, and nothing else. Which navigation buttons appear comes from Material Next's rules, never from a screen. App Toolkit keeps its screen content, tools, state controls, palettes, assets and product copy.
 
 ## Product identity
 
-`src/config/identity.js` is the one place App Toolkit names itself, as `AppGraph.kt` does with
-`toolkitGraph(appTitle, appIcon) { ... }`. Material Next's `defineProductIdentity()` takes:
+`src/config/identity.js` is the one place App Toolkit names itself, as `AppGraph.kt` does with `toolkitGraph(appTitle, appIcon) { ... }`. Material Next's `defineProductIdentity()` takes:
 
-| Field | App Toolkit | Read by |
-| --- | --- | --- |
-| `id`, `name` | `app-toolkit`, App Toolkit | App bars, expanded rail, drawer header, hub, saved preview settings |
-| `icons` | `app: /logos/icon.svg` (launcher), `logo: /logos/app_logo.svg` (`R.drawable.app_logo`) | Hub; drawer header |
-| `fonts` | Google Sans Flex from `fonts/GoogleSansFlex.ttf`; Material Symbols Outlined and Rounded | `--md-ref-typeface-brand` / `-plain`, `loadFonts()` |
-| `colors` | The `theme/palettes.css` palettes in picker order, starting at `captured` | Palette pickers, prototype and gallery defaults |
-| `destinations` | Quick Tools, Measure (`numbers`), Apps; `toolkitFooter()`; `overflow: [supportUs()]` | The Android preview |
-| `links` | Repository, privacy policy, code of conduct | Hub drawer |
+| Field          | App Toolkit                                                                             | Read by                                                             |
+|----------------|-----------------------------------------------------------------------------------------|---------------------------------------------------------------------|
+| `id`, `name`   | `app-toolkit`, App Toolkit                                                              | App bars, expanded rail, drawer header, hub, saved preview settings |
+| `icons`        | `app: /logos/icon.svg` (launcher), `logo: /logos/app_logo.svg` (`R.drawable.app_logo`)  | Hub; drawer header                                                  |
+| `fonts`        | Google Sans Flex from `fonts/GoogleSansFlex.ttf`; Material Symbols Outlined and Rounded | `--md-ref-typeface-brand` / `-plain`, `loadFonts()`                 |
+| `colors`       | The `theme/palettes.css` palettes in picker order, starting at `captured`               | Palette pickers, prototype and gallery defaults                     |
+| `destinations` | Quick Tools, Measure (`numbers`), Apps; `toolkitFooter()`; `overflow: [supportUs()]`    | The Android preview                                                 |
+| `links`        | Repository, privacy policy, code of conduct                                             | Hub drawer                                                          |
 
-Everything else derives from it: `APP` (the shell declaration screens pass to `previewScreen()`),
-`PRODUCT_CONFIG` (which adds only what the hub alone shows: motion stories, specs, the release), `PALETTES`,
-`loadFonts()`, and `asset()` / `setAssetBase()`, which move the identity's logo and fonts with every other asset.
-The assets themselves stay in `public/`.
+Everything else derives from it: `APP` (the shell declaration screens pass to `previewScreen()`), `PRODUCT_CONFIG` (which adds only what the hub alone shows: motion stories, specs, the release), `PALETTES`, `loadFonts()`, and `asset()` / `setAssetBase()`, which move the identity's logo and fonts with every other asset. The assets themselves stay in `public/`.
 
 ### Migration notes
 
 From `src/kit/app.js` and the old `PRODUCT_CONFIG` (before Material Next `0.0.9`):
 
 - `import {APP} from "../kit/app.js"` becomes `import {APP} from "../config/identity.js"`; `kit/app.js` is gone.
-- `PRODUCT_CONFIG` no longer carries `id`, `name`, `icon`, `logo`, `privacyUrl`, `codeOfConductUrl` or
-  `repositoryUrl` of its own: it spreads `IDENTITY.product`. The unused `badges`, `categories`, `tiers`,
-  `featuredScreenIds`, `buildNumber`, `headline` and `description` fields were removed, as were the theme defaults
-  nothing read (`defaultPalette` is `IDENTITY.defaultPalette`).
+- `PRODUCT_CONFIG` no longer carries `id`, `name`, `icon`, `logo`, `privacyUrl`, `codeOfConductUrl` or `repositoryUrl` of its own: it spreads `IDENTITY.product`. The unused `badges`, `categories`, `tiers`, `featuredScreenIds`, `buildNumber`, `headline` and `description` fields were removed, as were the theme defaults nothing read (`defaultPalette` is `IDENTITY.defaultPalette`).
 - `PALETTES` (`src/controls.js`) is `IDENTITY.palettes`; add a palette to the identity, next to its CSS.
-- `--md-ref-typeface-brand` and `--md-ref-typeface-plain` are no longer in `theme/base.css`: the identity sets them
-  when `theme/index.js` loads.
+- `--md-ref-typeface-brand` and `--md-ref-typeface-plain` are no longer in `theme/base.css`: the identity sets them when `theme/index.js` loads.
 - The drawer's mark resolves when the drawer draws, so `setAssetBase()` after import (Remotion) now moves it too.
 - The drawer footer and overflow are Material Next's `toolkitFooter()` and `supportUs()`, the library's own entries.
 
-Android Insider ports the same way: its identity declares its name, icons, fonts, palettes and tabs, and
-`drawer: {footer: toolkitFooter()}, overflow: [supportUs()]` as its `AppNavigationGraph.kt` does; the App Toolkit
-shell, rails, drawers and sheets come with Material Next.
+Android Insider ports the same way: its identity declares its name, icons, fonts, palettes and tabs, and `drawer: {footer: toolkitFooter()}, overflow: [supportUs()]` as its `AppNavigationGraph.kt` does; the App Toolkit shell, rails, drawers and sheets come with Material Next.
 
 ## Dependencies
 
-It uses Material Next `0.2.x` from npm and needs Node.js 24. The gallery opens
-each screen in the same page; `screen.html` remains for captures and direct links.
-Gallery cards start without device frames. Opening screen detail shows a frame automatically,
-while an explicit `frame=none` URL stays frameless.
+It uses Material Next `0.2.x` from npm and needs Node.js 24. The gallery opens each screen in the same page; `screen.html` remains for captures and direct links. Gallery cards start without device frames. Opening screen detail shows a frame automatically, while an explicit `frame=none` URL stays frameless.
 
-Shared frames and badges are copied from the installed package into ignored `public/material-next/`
-before development, builds and browser QA. Google Sans Flex is copied from the Android design system so the preview uses the same font file as the app. Logos, illustrations and shapes come from `marketing/assets/`.
+Shared frames and badges are copied from the installed package into ignored `public/material-next/` before development, builds and browser QA. Google Sans Flex is copied from the Android design system so the preview uses the same font file as the app. Logos, illustrations and shapes come from `marketing/assets/`.
 
 ## Entry Points
 
@@ -70,30 +49,17 @@ before development, builds and browser QA. Google Sans Flex is copied from the A
 
 ## Embedding and captures
 
-`src/embed.js` keeps `setup()`, `mount()`, `mountPart()`, `IDENTITY`, `SCREENS`, `byId`, `WINDOWS`,
-`shellLayout` and `PARTS` (`shapeBadge`, `toolMetaChips`, `toolOverlay`, `icon`) for motion consumers. Its
-lifecycle is supplied by `createMarketingEmbed()`. Pass state explicitly for deterministic renders: videos have no
-`set()`, so the shell renders static and nothing a screen draws may depend on it.
+`src/embed.js` keeps `setup()`, `mount()`, `mountPart()`, `IDENTITY`, `SCREENS`, `byId`, `WINDOWS`, `shellLayout` and `PARTS` (`shapeBadge`, `toolMetaChips`, `toolOverlay`, `icon`) for motion consumers. Its lifecycle is supplied by `createMarketingEmbed()`. Pass state explicitly for deterministic renders: videos have no `set()`, so the shell renders static and nothing a screen draws may depend on it.
 
-The drawer, rail and overflow menu are screen state like any other (`drawerOpen`, `railExpanded`, `railOpen`,
-`overflowOpen`), so `screen.html?id=quick-tools&state={"drawerOpen":true}` opens the drawer for a capture.
+The drawer, rail and overflow menu are screen state like any other (`drawerOpen`, `railExpanded`, `railOpen`, `overflowOpen`), so `screen.html?id=quick-tools&state={"drawerOpen":true}` opens the drawer for a capture.
 
-`screen.html?id=numbers&window=fold&theme=dark&frame=device&panel=none` renders only the screen
-and frame. `mode=compare&compare=theme|nav|palette|frame` opens a comparison. Palette and theme,
-window size, frame, system navigation and screen-specific controls are available in the inspector.
+`screen.html?id=numbers&window=fold&theme=dark&frame=device&panel=none` renders only the screen and frame. `mode=compare&compare=theme|nav|palette|frame` opens a comparison. Palette and theme, window size, frame, system navigation and screen-specific controls are available in the inspector.
 
-The browser check exercises all three screens in light and dark at phone, fold and desktop sizes,
-closed desktop navigation, interactive sheets, comparison and the public embed entry point, and mounts every
-screen, preset, sheet and navigation surface the way videos do (without `set()`) to catch anything that needs it. It
-checks the web migration; Android screenshot parity remains a separate campaign check.
+The browser check exercises all three screens in light and dark at phone, fold and desktop sizes, closed desktop navigation, interactive sheets, comparison and the public embed entry point, and mounts every screen, preset, sheet and navigation surface the way videos do (without `set()`) to catch anything that needs it. It checks the web migration; Android screenshot parity remains a separate campaign check.
 
 ## 3D device
 
-The phone is Material-Next's own Pixel 9 Pro XL, drawn in 3D by `<mnw-device-frame>` (Material-Next
-0.2.0 and later): every framed screen in the gallery, the prototype page, captures and the store
-listing uses it, with the live screen on its display. It needs no model file. For a phone that turns
-on scroll, set the frame's `yaw` and `pitch`; for a scene of your own, use `createPixelModel()` from
-`material-next-web-components/marketing/ui/pixel-model.js`. The `marketing-ui` skill covers both.
+The phone is Material-Next's own Pixel 9 Pro XL, drawn in 3D by `<mnw-device-frame>` (Material-Next 0.2.0 and later): every framed screen in the gallery, the prototype page, captures and the store listing uses it, with the live screen on its display. It needs no model file. For a phone that turns on scroll, set the frame's `yaw` and `pitch`; for a scene of your own, use `createPixelModel()` from `material-next-web-components/marketing/ui/pixel-model.js`. The `marketing-ui` skill covers both.
 
 ## Translated Screens (`src/screens/`)
 
@@ -103,10 +69,7 @@ on scroll, set the frame's `yaw` and `pitch`; for a scene of your own, use `crea
 
 ## Opening the hub
 
-On Windows, double-click `open-marketing-ui.cmd`. On macOS or Linux, run
-`sh open-marketing-ui.sh`. Both launchers work from any current directory, refresh dependencies
-on each launch (including after a pull), sync assets and open the gallery in the browser.
-Node.js and npm must be on PATH. The Windows window stays open on failure so the error remains visible.
+On Windows, double-click `open-marketing-ui.cmd`. On macOS or Linux, run `sh open-marketing-ui.sh`. Both launchers work from any current directory, refresh dependencies on each launch (including after a pull), sync assets and open the gallery in the browser. Node.js and npm must be on PATH. The Windows window stays open on failure so the error remains visible.
 
 ## Commands
 
@@ -121,18 +84,9 @@ npm run tool-cards # regenerate src/kit/tool-cards.css from ToolCardDefaults.kt
 
 ## Tool card colours
 
-Every Quick Tools, Measure and Play & Decide card is drawn in its tool's own tonal colours, as the app's
-`ToolCardDefaults.kt` draws them: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for
-Breathe, red for SOS, pink for Tip & Bill Splitter and gold for the rest. `src/kit/tool-cards.css` is
-generated from that Kotlin file, so the app and the kit share one palette. Edit the Kotlin, then run
-`npm run tool-cards`; `npm run dev` and `npm run build` regenerate it too, and `npm run qa` fails when the
-CSS and the Kotlin differ.
+Every Quick Tools, Measure and Play & Decide card is drawn in its tool's own tonal colours, as the app's `ToolCardDefaults.kt` draws them: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for Breathe, red for SOS, pink for Tip & Bill Splitter and gold for the rest. `src/kit/tool-cards.css` is generated from that Kotlin file, so the app and the kit share one palette. Edit the Kotlin, then run `npm run tool-cards`; `npm run dev` and `npm run build` regenerate it too, and `npm run qa` fails when the CSS and the Kotlin differ.
 
-A card reads its roles through `--tk-card-*`: `container`, `on-container`, `supporting`,
-`visual-container` (the inner shape: a live face, a badge, the counter), `accent` and `accent-container`.
-They resolve to gold, or to the accent a card or a parent names with `data-accent`. Hover and press lay the
-card's text colour over the card at 8% and 10%, and focus rings use the card's accent, so a card keeps its
-tone in every state. The tool sheet a card opens takes the same accent, Compass included.
+A card reads its roles through `--tk-card-*`: `container`, `on-container`, `supporting`, `visual-container` (the inner shape: a live face, a badge, the counter), `accent` and `accent-container`. They resolve to gold, or to the accent a card or a parent names with `data-accent`. Hover and press lay the card's text colour over the card at 8% and 10%, and focus rings use the card's accent, so a card keeps its tone in every state. The tool sheet a card opens takes the same accent, Compass included.
 
 Chance sheets preserve signed 64-bit ranges and presets from `RandomNumberTool.kt`, the six-sided die from `DiceRollTool.kt`, and the original coin vector paths from `CoinFlipTool.kt`. Random Number has an approved web redesign: a result-first tonal panel, experimental Material Web segmented presets and paired filled range fields. Browser motion approximates Compose animation; device screenshot parity has not been verified.
 

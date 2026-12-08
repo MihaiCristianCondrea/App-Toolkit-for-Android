@@ -22,11 +22,11 @@ Material Colors uses a connected bento palette: one large primary swatch followe
 
 The tone strips read their resources from `SystemPalette` in `:sample:core:navigation`, the list the Paint Chips widget draws too. `MaterialColorsToolDialog` renders `MaterialColorsToolContent` both when opened from a workspace and when a Paint Chips widget chip opens it with a `selected` `SystemColor`: in that case the sheet opens expanded, scrolls to the chip's palette and tone, outlines its swatch so its hex value can be read and copied as usual, and reports `tool_opened` with `workspace` = `quick_tools` and `source` = `widget`. Updating `selected` while the sheet is already open moves the highlight and scrolls in place without stacking a second sheet. Where the launcher can pin widgets on Android 12 and later, the tool offers "Add Paint Chips widget"; the app passes the request in, and a refused request shows a short message. Elsewhere the action is absent.
 
-| Destination | Sections and tools |
-| --- | --- |
-| Quick Tools | Sensors: Compass, Bubble Level. Light & signals: Flash Dimmer, combined Morse & SOS. Hardware & sound: Water Eject. Wellbeing: Breathe. Colors, last: Material Colors. |
-| Measure | Length & angle: Surface Ruler, Protractor. Convert & split: Unit Converter, Tip & Bill Splitter. Count & time: Counter, Reaction Test. |
-| Play & Decide | Chance: Decision Wheel, Random Number, Coin Flip, Dice Roll. Toys: Bell. |
+| Destination   | Sections and tools                                                                                                                                                     |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Quick Tools   | Sensors: Compass, Bubble Level. Light & signals: Flash Dimmer, combined Morse & SOS. Hardware & sound: Water Eject. Wellbeing: Breathe. Colors, last: Material Colors. |
+| Measure       | Length & angle: Surface Ruler, Protractor. Convert & split: Unit Converter, Tip & Bill Splitter. Count & time: Counter, Reaction Test.                                 |
+| Play & Decide | Chance: Decision Wheel, Random Number, Coin Flip, Dice Roll. Toys: Bell.                                                                                               |
 
 The widgets follow the marketing kit's (`marketing/ui`): `ui/features/quicktools/views/LiveWidget.kt` draws the Quick Tools live widget (a small uppercase label, the tool's face in its shape on the card's visual container, a bold value and a note).
 
@@ -42,11 +42,11 @@ Morse & SOS is one tool, `ui/features/morse/`, opened by the `sos` tile (and by 
 
 A tool's colour is separate from its icon. `toolAccentOf(toolId)` in `ui/mappers/ToolAccentMappers.kt` gives each tool a `ToolAccent`: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for Breathe, red for SOS and Morse, pink for Tip & Bill Splitter, and gold for the rest. `ToolCardDefaults.colors(accent)` in `ui/styles` turns an accent into `ToolCardColors`, light or dark as the host's surface is:
 
-| Role | Used for |
-| --- | --- |
-| `container`, `onContainer` | the card and its text |
-| `supporting` | labels and secondary lines on the card |
-| `visualContainer` | the inner shape: a live face, an icon badge, the counter |
+| Role                        | Used for                                                  |
+|-----------------------------|-----------------------------------------------------------|
+| `container`, `onContainer`  | the card and its text                                     |
+| `supporting`                | labels and secondary lines on the card                    |
+| `visualContainer`           | the inner shape: a live face, an icon badge, the counter  |
 | `accent`, `accentContainer` | readings, notes and glyphs; the tool sheet's accent roles |
 
 Every Quick Tools, Measure and Play card, the badges and the tool sheets read these roles, so one tool has one colour wherever it appears. The values are fixed, as the tool theme's accents are, and they match the marketing kit's `--tk-card-*` tokens; `npm run qa` in `marketing/ui` fails when the two differ. Feedback colours stay out of the palette: the reaction test's green signal and error-red false start are in `ui/features/reactiontest/styles`. `RedesignVisualTest` renders the three tabs, light and dark, to `build/outputs/redesign/` for side-by-side review with the kit.
@@ -91,52 +91,30 @@ Quick Settings service names, request keys and the released application ID remai
 
 ## Product analytics
 
-Tool event names, parameters, outcomes and required schemas live in `ui/analytics` beside their
-builders. Feature tests check the schemas using the shared validation rules. Every event, with its
-GA4 setup and BigQuery queries, is in [the sample's analytics reference](../../../docs/analytics/sample-analytics.md).
+Tool event names, parameters, outcomes and required schemas live in `ui/analytics` beside their builders. Feature tests check the schemas using the shared validation rules. Every event, with its GA4 setup and BigQuery queries, is in [the sample's analytics reference](../../../docs/analytics/sample-analytics.md).
 
-| Event | Parameters | Meaning |
-| --- | --- | --- |
-| `view_item_list` | `item_list_id` = workspace, `items[]` (tool, workspace, catalogue section, position) | Cards people actually saw: half on screen for a second, once per card per visit of the workspace. |
-| `tool_opened` | `tool_id`, `workspace`, `source` (`card`, `search`, `widget`) | A tool's sheet opened. |
-| `tool_used` | `tool_id`, `workspace`, `surface` (`card`, `sheet`) | First meaningful use within the tool's use-session. |
-| `tool_cycle_finished` | `tool_id`, `workspace`, `outcome` | Water Eject cycle completed, cancelled or failed. |
-| `post_score` | `score`, `character` = `reaction_test` | A Reaction Test round's time in milliseconds. |
-| `quick_settings_tile_request` | `tile_id`, `outcome` | How Android answered a request to add a tile. |
+| Event                         | Parameters                                                                           | Meaning                                                                                           |
+|-------------------------------|--------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| `view_item_list`              | `item_list_id` = workspace, `items[]` (tool, workspace, catalogue section, position) | Cards people actually saw: half on screen for a second, once per card per visit of the workspace. |
+| `tool_opened`                 | `tool_id`, `workspace`, `source` (`card`, `search`, `widget`)                        | A tool's sheet opened.                                                                            |
+| `tool_used`                   | `tool_id`, `workspace`, `surface` (`card`, `sheet`)                                  | First meaningful use within the tool's use-session.                                               |
+| `tool_cycle_finished`         | `tool_id`, `workspace`, `outcome`                                                    | Water Eject cycle completed, cancelled or failed.                                                 |
+| `post_score`                  | `score`, `character` = `reaction_test`                                               | A Reaction Test round's time in milliseconds.                                                     |
+| `quick_settings_tile_request` | `tile_id`, `outcome`                                                                 | How Android answered a request to add a tile.                                                     |
 
-It also sets the `qs_tiles_added` user property: how many of the app's tiles are in the Quick
-Settings panel, set again only when the number changes.
+It also sets the `qs_tiles_added` user property: how many of the app's tiles are in the Quick Settings panel, set again only when the number changes.
 
-- **Exposure** comes from the Toolkit's `rememberItemListExposure`. Each workspace provides
-  `rememberToolExposure(workspace, toolOrder)` through `LocalToolExposure`, and each card takes
-  `Modifier.trackToolExposure(LocalToolExposure.current, toolId)`. Recomposition, scrolling back,
-  rotation and the entrance animation never report a card again; coming back to the workspace does.
-- **Opening** is reported by `ToolSheetVisit`, which every tool sheet composes. It reports once per
-  opening: rotation and recreation keep the opening, closing and reopening is a new one. It also
-  registers the sheet in `OpenToolSheets` while it is shown.
-- **Use** is reported by `ToolUsageTracker`, once per use-session. Its `surface` is `sheet` when
-  `OpenToolSheets` has the tool's sheet open, otherwise `card`, as for Play's coin and dice or the
-  counter used on its card. A tool's ViewModel is shared by its card and its sheet, which is why the
-  sheet itself says where the use happened. SOS and Morse share one sheet.
-- Bell reports `tool_used` on its first successful strike per open session. Watched tools (the
-  compass, the bubble level) count once they have stayed open for `WATCHED_USE_DELAY_MS`.
-- Water Eject counts use only when playback publishes its first countdown. Stop, background or
-  dismissal resets its use-session. Each accepted playback job reports `tool_cycle_finished` with
-  `completed`, `cancelled` or `failed`, including failures before playback. Completion means the
-  audio cycle returned, not that water was removed.
+- **Exposure** comes from the Toolkit's `rememberItemListExposure`. Each workspace provides `rememberToolExposure(workspace, toolOrder)` through `LocalToolExposure`, and each card takes `Modifier.trackToolExposure(LocalToolExposure.current, toolId)`. Recomposition, scrolling back, rotation and the entrance animation never report a card again; coming back to the workspace does.
+- **Opening** is reported by `ToolSheetVisit`, which every tool sheet composes. It reports once per opening: rotation and recreation keep the opening, closing and reopening is a new one. It also registers the sheet in `OpenToolSheets` while it is shown.
+- **Use** is reported by `ToolUsageTracker`, once per use-session. Its `surface` is `sheet` when `OpenToolSheets` has the tool's sheet open, otherwise `card`, as for Play's coin and dice or the counter used on its card. A tool's ViewModel is shared by its card and its sheet, which is why the sheet itself says where the use happened. SOS and Morse share one sheet.
+- Bell reports `tool_used` on its first successful strike per open session. Watched tools (the compass, the bubble level) count once they have stayed open for `WATCHED_USE_DELAY_MS`.
+- Water Eject counts use only when playback publishes its first countdown. Stop, background or dismissal resets its use-session. Each accepted playback job reports `tool_cycle_finished` with `completed`, `cancelled` or `failed`, including failures before playback. Completion means the audio cycle returned, not that water was removed.
 
-No audio, inputs, readings, wheel labels, winners, bill amounts, Morse messages or search text
-are attached to these events. `vm_op_start` and `vm_op_error` are Crashlytics breadcrumbs, not
-GA4 events. Consent, transport, screen views and ad impressions remain library-owned.
+No audio, inputs, readings, wheel labels, winners, bill amounts, Morse messages or search text are attached to these events. `vm_op_start` and `vm_op_error` are Crashlytics breadcrumbs, not GA4 events. Consent, transport, screen views and ad impressions remain library-owned.
 
-Validate each workspace in Firebase DebugView on a development device: scroll (one
-`view_item_list` per card), rotate and scroll back (nothing new), open a tool from a card and from
-search, and use one on its card and one in its sheet. Enable with
-`adb shell setprop debug.firebase.analytics.app PACKAGE_NAME` using the installed variant's ID;
-disable with `adb shell setprop debug.firebase.analytics.app .none.`.
+Validate each workspace in Firebase DebugView on a development device: scroll (one `view_item_list` per card), rotate and scroll back (nothing new), open a tool from a card and from search, and use one on its card and one in its sheet. Enable with `adb shell setprop debug.firebase.analytics.app PACKAGE_NAME` using the installed variant's ID; disable with `adb shell setprop debug.firebase.analytics.app .none.`.
 
-References: [Firebase DebugView](https://firebase.google.com/docs/analytics/debugview) and
-[custom event parameters](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters).
+References: [Firebase DebugView](https://firebase.google.com/docs/analytics/debugview) and [custom event parameters](https://developers.google.com/analytics/devguides/collection/ga4/event-parameters).
 
 ## Validation
 
