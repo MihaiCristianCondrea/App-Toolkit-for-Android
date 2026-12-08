@@ -15,19 +15,22 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.widget.receivers
+package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.receivers
 
-import androidx.glance.appwidget.GlanceAppWidget
-import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.AppIconsWidget
+import org.junit.jupiter.api.Test
+import java.io.File
+import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
-/**
- * The App Icons widget's broadcast receiver.
- *
- * It keeps the class name release 26.11.04 shipped, outside `appicons/`, because Android binds every
- * placed widget to its provider's component name: a new name would leave existing App Icons widgets
- * on home screens without a provider.
- */
-class AppIconsWidgetReceiver : GlanceAppWidgetReceiver() {
-    override val glanceAppWidget: GlanceAppWidget = AppIconsWidget()
+class AppIconsWidgetReceiverTest {
+
+    @Test
+    fun `the App Icons receiver is declared in the manifest and provides AppIconsWidget`() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        val receiverName = AppIconsWidgetReceiver::class.java.name
+
+        assertTrue("android:name=\"$receiverName\"" in manifest)
+        assertIs<AppIconsWidget>(AppIconsWidgetReceiver().glanceAppWidget)
+    }
 }

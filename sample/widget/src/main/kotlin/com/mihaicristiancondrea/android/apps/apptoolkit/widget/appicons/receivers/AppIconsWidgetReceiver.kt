@@ -15,20 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui
+package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.receivers
 
-import androidx.glance.appwidget.action.ActionCallback
-import org.junit.jupiter.api.Test
-import kotlin.test.assertTrue
+import androidx.glance.appwidget.GlanceAppWidget
+import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.AppIconsWidget
 
-/** A retry button drawn by release 26.11.04 names this class; Glance loads it by that name. */
-class RefreshWidgetActionTest {
-
-    @Test
-    fun `the shipped retry action still loads by name as a Glance action`() {
-        val callback = Class.forName("com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.RefreshWidgetAction")
-
-        assertTrue(ActionCallback::class.java.isAssignableFrom(callback))
-        callback.getDeclaredConstructor().newInstance()
-    }
+/** The App Icons widget's broadcast receiver. */
+class AppIconsWidgetReceiver : GlanceAppWidgetReceiver() {
+    override val glanceAppWidget: GlanceAppWidget = AppIconsWidget()
 }

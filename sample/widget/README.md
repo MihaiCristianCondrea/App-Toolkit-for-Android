@@ -13,14 +13,13 @@ widget/
 ├── appicons/                 App Icons (Glance)
 │   ├── data/                 local, remote, models, repositories
 │   ├── di/                   appIconsWidgetModule
+│   ├── receivers/            AppIconsWidgetReceiver
 │   └── ui/                   AppIconsWidget, actions, extensions, formatters, mappers, models, states
 ├── paintchips/               Paint Chips (RemoteViews)
 │   ├── receivers/            PaintChipsWidgetReceiver
 │   └── ui/                   responsive RemoteViews, pin requests, constants, models
-├── shared/
-│   └── ui/                   Glance trampoline guard, its log tag and failure check
-├── receivers/                AppIconsWidgetReceiver (shipped name, see below)
-└── ui/                       RefreshWidgetAction (shipped name, see below)
+└── shared/
+    └── ui/                   Glance trampoline guard, its log tag and failure check
 ```
 
 A widget may use `data/`, `domain/`, `di/`, `receivers/` and `ui/`, and `shared/` may use `data/`, `domain/`, `di/` and `ui/`, but a layer exists only once something in it has that responsibility: Paint Chips has no data, DI or domain, and neither widget has a use case. Widgets may depend on `shared/`; `shared/` never depends on a widget, and widgets never depend on each other.
@@ -73,7 +72,6 @@ flowchart TD
     Remote -->|throws, nothing saved| Error[Error and retry content]
     Grid --> Launch[Glance activity / store action]
     Error --> Retry[RefreshAppIconsWidgetAction]
-    Legacy[RefreshWidgetAction, 26.11.04 buttons] --> Retry
     Retry --> Widget
     Glance[Glance trampoline alias] --> Guard[shared: SampleInvisibleActionTrampolineActivity]
 ```
@@ -120,16 +118,7 @@ flowchart TD
 - Paint Chips' initial layout is separate: `paint_chips_widget_initial` is a single A1-500 chip, Android 12's starting layout, so it fits any size, from one cell to a widget a launcher restores at full size after a restart.
 - Glance 1.2 can also generate previews from the widget's own composable, but only from Android 15, and only once the app has run and published them. The static previews work from installation on every version, so the module uses them alone.
 
-### Compatibility entry points
-
-Release 26.11.04 shipped two widget classes whose names running installations still use, so they stay at those names, outside the per-widget packages:
-
-- `widget/receivers/AppIconsWidgetReceiver`: Android binds each placed widget to its receiver's component name. A new name would leave every App Icons widget on a home screen without a provider.
-- `widget/ui/RefreshWidgetAction`: Glance stores an action callback's class name in the widget's rendered `PendingIntent`, so a retry button drawn by 26.11.04 names this class until the widget is drawn again. It runs `RefreshAppIconsWidgetAction`, which new renders use.
-
-`SampleInvisibleActionTrampolineActivity` moved to `shared/ui`: the `PendingIntent`s that reach it name Glance's `InvisibleActionTrampolineActivity` alias, which keeps its name and now targets the new class. Paint Chips was never released, so its receiver moved to `paintchips/receivers` and was renamed `PaintChipsWidgetReceiver`.
-
-#### Relationship with Android 12's Paint Chips
+### Relationship with Android 12's Paint Chips
 
 The widget restores the Paint Chips widget of Android 12's Easter egg (`android-12.0.0_r1`, `frameworks/base/packages/EasterEgg`, `com.android.egg.widget`), which is licensed under the Apache License 2.0. It follows that widget's design: transparent background, chips with 12 dp corners and 2 dp margins, centred single-line labels such as `A1-500`, the order and growth of palettes and tones, and the same sixteen size steps. The code here was written for this module rather than copied from AOSP, so it carries this project's licence header. The differences:
 
@@ -142,7 +131,7 @@ The widget restores the Paint Chips widget of Android 12's Easter egg (`android-
 
 ## Public contracts
 
-- `AppIconsWidget`, `AppIconsWidgetReceiver`, `RefreshAppIconsWidgetAction`, `appIconsWidgetModule`, and `RefreshWidgetAction` for 26.11.04's retry buttons.
+- `AppIconsWidget`, `AppIconsWidgetReceiver`, `RefreshAppIconsWidgetAction`, `appIconsWidgetModule`.
 - `PaintChipsWidgetReceiver`, `canRequestPaintChipsWidget`, `requestPaintChipsWidget`, `rememberPaintChipsWidgetRequest`.
 - `SampleInvisibleActionTrampolineActivity`.
 
@@ -155,7 +144,7 @@ The widget restores the Paint Chips widget of Android 12's Easter egg (`android-
 - `appicons/ui/extensions/GlanceModifierExtensions`: the icon's launch action.
 - `Context.appIconsWidgetStrings()` in `appicons/ui/formatters/`: the title and error text, resolved before Glance renders.
 - `shared/ui/extensions/GlanceTrampolineExtensions` and `shared/ui/constants/WidgetLogTags`: the trampoline guard's failure check and log tag.
-- Tests mirror the packages: Glance tests for state content and retry, Robolectric tests for Paint Chips' size steps, chips, `PendingIntent`s, instances, API 30 and 31 availability and pin requests, preview tests that inflate both widgets' previews and check their content and provider metadata, and tests that pin the shipped component names. The preview tests write their renders to `build/outputs/widget-previews/`.
+- Tests mirror the packages: Glance tests for state content and retry, receiver and manifest registration checks, trampoline guard and alias tests, Robolectric tests for Paint Chips' size steps, chips, `PendingIntent`s, instances, API 30 and 31 availability and pin requests, and preview tests that inflate both widgets' previews and check their content and provider metadata. The preview tests write their renders to `build/outputs/widget-previews/`.
 
 ## Current risks
 

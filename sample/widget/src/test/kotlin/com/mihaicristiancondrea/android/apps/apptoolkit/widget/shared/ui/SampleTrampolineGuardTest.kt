@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.shared.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.shared.ui.extensions.isMissingGlanceAction
 import org.junit.jupiter.api.Test
+import java.io.File
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -34,5 +35,16 @@ class SampleTrampolineGuardTest {
             assertFalse(failure.isMissingGlanceAction(missingEnvelope = false))
         }
         assertFalse(IllegalArgumentException("another error").isMissingGlanceAction(missingEnvelope = true))
+    }
+
+    @Test
+    fun `Glance's trampoline routes through the guarded activity alias`() {
+        val manifest = File("src/main/AndroidManifest.xml").readText()
+        val alias = Regex("""<activity-alias\b.*?/>""", RegexOption.DOT_MATCHES_ALL).find(manifest)?.value.orEmpty()
+        val trampoline = SampleInvisibleActionTrampolineActivity::class.java.name
+
+        assertTrue("android:name=\"androidx.glance.appwidget.action.InvisibleActionTrampolineActivity\"" in alias, alias)
+        assertTrue("android:targetActivity=\"$trampoline\"" in alias, alias)
+        assertTrue("android:name=\"$trampoline\"" in manifest)
     }
 }
