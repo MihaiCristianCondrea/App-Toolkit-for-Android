@@ -17,18 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.GithubConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -36,24 +24,39 @@ import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.PaintChipsMaterialColorsSheet
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.AppDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.appGraph
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.startKeyFor
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.rememberPaintChipsWidgetRequest
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.GithubConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogDialog
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogDialog
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
 import kotlinx.coroutines.flow.first
 import org.koin.android.ext.android.inject
@@ -61,8 +64,8 @@ import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * The sample's only activity: [ShellHost] with the graph from `appGraph`, which draws every tab,
- * page, bar and drawer, and the first-launch start screens. Consent, review and update run from
- * here, where the activity is.
+ * page, bar and drawer, and the first-launch start screens. Consent, review, update, the changelog
+ * dialog and Paint Chips widget sheet requests run from here, where the activity is.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -89,10 +92,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun setShellContent() {
         setContent {
-            // Around everything, not only ShellHost: the changelog dialog reports too.
+            // Around everything, not only ShellHost: dialogs hosted here report telemetry too.
             ProvideTelemetry {
                 AppTheme {
-                    var showChangelog by rememberSaveable { mutableStateOf(false) }
+                    var showChangelog by rememberSaveable { mutableStateOf(value = false) }
+                    var shellReady by remember { mutableStateOf(value = false) }
+                    var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
+                    var workspaceReady by rememberSaveable { mutableStateOf(value = false) }
                     val graph = remember {
                         appGraph(
                             showDebugPages = BuildConfig.DEBUG,
@@ -128,10 +134,27 @@ class MainActivity : AppCompatActivity() {
                                 }
                             },
                             defaults = AppDefaults.shell,
-                            onReady = { keepSplashVisible = false },
+                            onReady = {
+                                keepSplashVisible = false
+                                shellReady = true
+                                currentDestination?.let { destination ->
+                                    workspaceReady = destination !in START_SCREENS
+                                }
+                            },
+                            onDestinationChanged = { destination ->
+                                currentDestination = destination
+                                if (shellReady) {
+                                    workspaceReady = destination !in START_SCREENS
+                                }
+                            },
                             snackbarHostState = shellSnackbars,
                         )
                     }
+
+                    PaintChipsMaterialColorsSheet(
+                        workspaceReady = workspaceReady,
+                        onAddWidget = rememberPaintChipsWidgetRequest(),
+                    )
 
                     if (showChangelog) {
                         ChangelogDialog(
@@ -153,5 +176,9 @@ class MainActivity : AppCompatActivity() {
                 host = InAppUpdateHost(activity = this, updateResultLauncher = updateResultLauncher)
             )
         )
+    }
+
+    private companion object {
+        val START_SCREENS: Set<NavKey> = setOf(StartupScreen, OnboardingScreen)
     }
 }

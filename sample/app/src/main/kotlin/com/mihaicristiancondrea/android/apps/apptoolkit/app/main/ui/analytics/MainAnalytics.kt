@@ -21,7 +21,11 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.ShellAnalytics
 
 /** The main activity's screen, the one its ViewModel reports operations under. */
 val MAIN_SCREEN: TrackedScreen = TrackedScreen(name = "Main", className = "MainScreen")
@@ -40,3 +44,11 @@ fun startWorkspaceOf(key: NavKey): String? = when (key) {
     PlayScreen -> "play"
     else -> null
 }
+
+/** The `app_entry` event logged when a Paint Chips widget chip opens the Material Colors sheet. */
+fun paintChipsAppEntryEvent(): AnalyticsEvent = AnalyticsEvent(
+    name = ShellAnalytics.Events.APP_ENTRY,
+    params = mapOf(
+        ShellAnalytics.Params.ENTRY_POINT to AnalyticsValue.Str(value = AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT),
+    ),
+)

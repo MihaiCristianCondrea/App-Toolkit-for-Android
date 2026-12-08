@@ -25,7 +25,7 @@ import android.widget.RemoteViews
 import androidx.annotation.RequiresApi
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemColor
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.constants.PaintChipsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.models.PaintChipsGrid
@@ -92,6 +92,6 @@ internal fun paintChipPendingIntent(context: Context, color: SystemColor): Pendi
     PendingIntent.getActivity(
         context,
         0,
-        MaterialColorsScreen.intentFor(packageName = context.packageName, color = color),
+        MaterialColorsLink.intentFor(packageName = context.packageName, color = color),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
     )

@@ -99,4 +99,25 @@ class ToolSheetVisitTest {
         shown = false
         compose.waitForIdle()
     }
+
+    @Test
+    fun aWidgetSheetReportsWidgetSourceAndItsOwnWorkspaceEvenWhenSearchIsActive() {
+        compose.setContent {
+            CompositionLocalProvider(
+                LocalTelemetry provides telemetry,
+                LocalShellSearch provides ShellSearch(initialQuery = "colors"),
+                LocalToolSearchWorkspace provides "measure",
+            ) {
+                ToolSheetVisit(
+                    toolId = ToolkitTileIds.MATERIAL_COLORS,
+                    source = ToolGa4Contract.ToolOpenSource.WIDGET,
+                )
+            }
+        }
+        compose.waitForIdle()
+
+        val opened = telemetry.loggedEvents.single { it.name == ToolGa4Contract.EventName.TOOL_OPENED }
+        assertEquals(AnalyticsValue.Str(ToolGa4Contract.ToolOpenSource.WIDGET), opened.params[ToolGa4Contract.Param.SOURCE])
+        assertEquals(AnalyticsValue.Str("quick_tools"), opened.params[ToolGa4Contract.Param.WORKSPACE])
+    }
 }

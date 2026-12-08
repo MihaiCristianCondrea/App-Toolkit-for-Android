@@ -49,6 +49,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -68,6 +69,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemPalette
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolSheetVisit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.toHexString
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toAppColorTable
@@ -88,9 +90,16 @@ import java.util.Locale
 import org.koin.compose.koinInject
 
 /**
- * Full-height expanded tool that previews the current app and Android Material You palettes.
+ * Full-height expanded tool sheet that previews the current app and Android Material You palettes.
  *
- * @param onClose Called when the sheet is dismissed.
+ * When [selected] is given, as from a Paint Chips widget chip, the sheet scrolls to that system
+ * colour, outlines its swatch and reports the opening with `widget` as its analytics source. When
+ * [selected] is updated while the sheet is already open, the list scrolls to the new selection in
+ * place.
+ *
+ * @param onClose Called when the sheet is dismissed via the close button, scrim or system back.
+ * @param selected A system colour to scroll to and outline, or null when opened normally from
+ * Quick Tools or tool search.
  * @param onAddWidget Asks the launcher to add the Paint Chips widget and returns whether it
  * accepted; null hides the action, as on versions or launchers that cannot add it.
  */
@@ -98,9 +107,13 @@ import org.koin.compose.koinInject
 @Composable
 fun MaterialColorsToolDialog(
     onClose: () -> Unit,
+    selected: SystemColor? = null,
     onAddWidget: (() -> Boolean)? = null,
 ) {
-    ToolSheetVisit(toolId = ToolkitTileIds.MATERIAL_COLORS)
+    ToolSheetVisit(
+        toolId = ToolkitTileIds.MATERIAL_COLORS,
+        source = ToolGa4Contract.ToolOpenSource.WIDGET.takeIf { selected != null },
+    )
 
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -143,7 +156,7 @@ fun MaterialColorsToolDialog(
                 )
             }
             MaterialColorsToolContent(
-                selected = null,
+                selected = selected,
                 onAddWidget = onAddWidget,
                 modifier = Modifier.weight(1f),
                 contentPadding = WindowInsets.navigationBars.asPaddingValues(),
@@ -189,6 +202,11 @@ internal fun MaterialColorsToolContent(
     val listState = rememberLazyListState(
         initialFirstVisibleItemIndex = if (selectedIndex >= 0) firstPaletteIndex + selectedIndex else 0,
     )
+    LaunchedEffect(selected, firstPaletteIndex, selectedIndex) {
+        if (selected != null && selectedIndex >= 0) {
+            listState.scrollToItem(index = firstPaletteIndex + selectedIndex)
+        }
+    }
     val layoutDirection = LocalLayoutDirection.current
 
     LazyColumn(
@@ -307,6 +325,11 @@ private fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?) {
         val inner = MaterialTheme.shapes.small
         val selectedIndex = table.colors.indexOfFirst { color -> color.shade == selected }
         val rowState = rememberLazyListState(initialFirstVisibleItemIndex = (selectedIndex - 1).coerceAtLeast(0))
+        LaunchedEffect(selected, selectedIndex) {
+            if (selected != null && selectedIndex >= 0) {
+                rowState.scrollToItem(index = (selectedIndex - 1).coerceAtLeast(0))
+            }
+        }
         LazyRow(
             state = rowState,
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),

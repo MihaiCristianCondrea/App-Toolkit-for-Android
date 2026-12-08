@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
 import org.junit.jupiter.api.Test
 import java.io.File
 import kotlin.test.assertContains
@@ -100,7 +100,7 @@ class SampleManifestContractTest {
     }
 
     /**
-     * A Paint Chips widget chip sends `MaterialColorsScreen.intentFor`, an implicit intent for this
+     * A Paint Chips widget chip sends `MaterialColorsLink.intentFor`, an implicit intent for this
      * package, so the launcher activity must answer its action with the colour's data.
      */
     @Test
@@ -114,10 +114,10 @@ class SampleManifestContractTest {
         assertNotNull(activity)
         val chips = Regex("""<intent-filter\b[^>]*>.*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
             .findAll(activity).map { it.value }
-            .single { "${MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR}\"" in it }
+            .single { "${MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR}\"" in it }
         assertContains(chips, "android.intent.category.DEFAULT")
-        assertContains(chips, "android:scheme=\"${MaterialColorsScreen.SCHEME}\"")
-        assertContains(chips, "android:host=\"${MaterialColorsScreen.HOST}\"")
+        assertContains(chips, "android:scheme=\"${MaterialColorsLink.SCHEME}\"")
+        assertContains(chips, "android:host=\"${MaterialColorsLink.HOST}\"")
     }
 
     /** The toolkit declares the permission usage entry point; a second one here would give the system two. */

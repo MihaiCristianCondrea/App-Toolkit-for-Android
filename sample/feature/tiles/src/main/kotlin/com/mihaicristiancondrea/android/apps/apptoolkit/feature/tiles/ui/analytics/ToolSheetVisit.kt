@@ -55,11 +55,16 @@ internal fun ToolSheetVisit(toolId: String, source: String? = null) {
             reported = true
             val openedFrom: String = source
                 ?: if (searching) ToolGa4Contract.ToolOpenSource.SEARCH else ToolGa4Contract.ToolOpenSource.CARD
+            val workspace: String = if (openedFrom == ToolGa4Contract.ToolOpenSource.WIDGET) {
+                toolWorkspace(toolId = toolId)
+            } else {
+                searchWorkspace ?: toolWorkspace(toolId = toolId)
+            }
             telemetry.logEvent(
                 toolOpenedEvent(
                     toolId = toolId,
                     source = openedFrom,
-                    workspace = searchWorkspace ?: toolWorkspace(toolId = toolId),
+                    workspace = workspace,
                 ),
             )
         }

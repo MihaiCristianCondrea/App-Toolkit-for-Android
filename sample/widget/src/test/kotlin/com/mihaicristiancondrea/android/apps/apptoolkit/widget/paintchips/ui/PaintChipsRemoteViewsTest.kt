@@ -28,7 +28,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemColor
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemPalette
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.constants.PaintChipsConstants
@@ -75,11 +75,11 @@ class PaintChipsRemoteViewsTest {
     }
 
     @Test
-    fun `a chip opens its own colour in the Material Colors page`() {
+    fun `a chip opens its own colour in the Material Colors sheet`() {
         val color = SystemColor(palette = SystemPalette.ACCENT2, shade = SystemShade.S700)
         val intent = shadowOf(paintChipPendingIntent(context = context, color = color)).savedIntent
 
-        assertEquals(MaterialColorsScreen(color = color), MaterialColorsScreen.of(intent = intent))
+        assertEquals(color, MaterialColorsLink.colorOf(intent = intent))
         assertEquals(context.packageName, intent.`package`)
     }
 

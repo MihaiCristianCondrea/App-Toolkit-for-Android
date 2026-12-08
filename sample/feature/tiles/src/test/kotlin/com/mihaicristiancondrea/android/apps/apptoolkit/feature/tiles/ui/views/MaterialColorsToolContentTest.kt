@@ -21,6 +21,7 @@ import android.content.Context
 import androidx.activity.ComponentActivity
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -122,5 +123,30 @@ class MaterialColorsToolContentTest {
         show(selected = null, onAddWidget = null)
 
         compose.onNodeWithText(context.getString(R.string.tool_material_colors_add_widget)).assertDoesNotExist()
+    }
+
+    @Test
+    fun `changing the selected colour scrolls to the new palette and moves the mark`() {
+        val selected = mutableStateOf<SystemColor?>(
+            SystemColor(palette = SystemPalette.ACCENT1, shade = SystemShade.S200),
+        )
+        compose.setContent {
+            MaterialTheme {
+                CompositionLocalProvider(LocalTelemetry provides FakeTelemetryRepository()) {
+                    MaterialColorsToolContent(selected = selected.value, onAddWidget = null)
+                }
+            }
+        }
+        compose.waitForIdle()
+        assertEquals(1, compose.onAllNodes(isSelected() and hasText("200", substring = true, ignoreCase = true)).fetchSemanticsNodes().size)
+
+        compose.runOnIdle {
+            selected.value = SystemColor(palette = SystemPalette.NEUTRAL1, shade = SystemShade.S800)
+        }
+        compose.waitForIdle()
+
+        assertEquals(1, compose.onAllNodes(isSelected()).fetchSemanticsNodes().size)
+        assertEquals(1, compose.onAllNodes(isSelected() and hasText("800", substring = true, ignoreCase = true)).fetchSemanticsNodes().size)
+        compose.onNodeWithText(context.getString(R.string.tool_material_colors_android_neutral_1)).assertExists()
     }
 }

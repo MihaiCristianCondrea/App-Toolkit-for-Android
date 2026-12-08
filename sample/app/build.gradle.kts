@@ -202,6 +202,18 @@ android {
             excludes.add("META-INF/io.netty.versions.properties")
         }
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 // SampleManifestContractTest reads these files, so a change to them must rerun the test task.
@@ -226,6 +238,9 @@ dependencies {
     implementation(project(":library:core:system"))
     baselineProfile(project(":sample:baselineprofile"))
     testImplementation(project(":library:core:testing"))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
     implementation(project(":sample:core:analytics"))
     implementation(project(":sample:core:catalog"))
     implementation(project(":sample:core:navigation"))

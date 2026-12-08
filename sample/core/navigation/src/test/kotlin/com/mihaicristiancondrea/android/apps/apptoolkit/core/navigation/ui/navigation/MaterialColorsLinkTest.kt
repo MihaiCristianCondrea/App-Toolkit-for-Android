@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys
+package com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation
 
 import android.content.Intent
 import android.net.Uri
@@ -29,36 +29,39 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** The link a Paint Chips chip sends and the key the app turns it back into. */
+/** The link a Paint Chips chip sends and the colour the app reads back from it. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])
-class MaterialColorsScreenTest {
+class MaterialColorsLinkTest {
 
     private val colors: List<SystemColor> = SystemPalette.entries.flatMap { palette ->
         SystemShade.entries.map { shade -> SystemColor(palette = palette, shade = shade) }
     }
 
     @Test
-    fun `every chip's link opens the page on that chip's colour`() {
+    fun `every chip's link opens the sheet on that chip's colour`() {
         colors.forEach { color ->
-            val intent = MaterialColorsScreen.intentFor(packageName = PACKAGE, color = color)
+            val intent = MaterialColorsLink.intentFor(packageName = PACKAGE, color = color)
 
-            assertEquals(MaterialColorsScreen(color = color), MaterialColorsScreen.of(intent = intent))
+            assertEquals(color, MaterialColorsLink.colorOf(intent = intent))
         }
     }
 
     @Test
     fun `links stay inside the app and differ in their data, so no two chips share a PendingIntent`() {
-        val intents = colors.map { color -> MaterialColorsScreen.intentFor(packageName = PACKAGE, color = color) }
+        val intents = colors.map { color -> MaterialColorsLink.intentFor(packageName = PACKAGE, color = color) }
 
         intents.forEach { intent ->
             assertEquals(PACKAGE, intent.`package`)
-            assertEquals(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, intent.action)
+            assertEquals(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, intent.action)
         }
         assertEquals(65, intents.map(Intent::getData).toSet().size)
         assertEquals(
             Uri.parse("apptoolkit://system-color/A1/500"),
-            MaterialColorsScreen.intentFor(PACKAGE, SystemColor(SystemPalette.ACCENT1, SystemShade.S500)).data,
+            MaterialColorsLink.intentFor(
+                packageName = PACKAGE,
+                color = SystemColor(palette = SystemPalette.ACCENT1, shade = SystemShade.S500),
+            ).data,
         )
     }
 
@@ -66,14 +69,14 @@ class MaterialColorsScreenTest {
     fun `an intent that is not a well-formed colour link opens nothing`() {
         listOf(
             Intent(Intent.ACTION_VIEW, Uri.parse("apptoolkit://system-color/A1/500")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("https://system-color/A1/500")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://other/A1/500")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A4/500")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1/450")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1")),
-            Intent(MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1/500/x")),
-        ).forEach { intent -> assertNull(intent.toString(), MaterialColorsScreen.of(intent = intent)) }
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("https://system-color/A1/500")),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://other/A1/500")),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A4/500")),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1/450")),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1")),
+            Intent(MaterialColorsLink.ACTION_OPEN_SYSTEM_COLOR, Uri.parse("apptoolkit://system-color/A1/500/x")),
+        ).forEach { intent -> assertNull(intent.toString(), MaterialColorsLink.colorOf(intent = intent)) }
     }
 
     private companion object {

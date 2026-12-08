@@ -28,14 +28,12 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.materialcolors.MaterialColorsToolScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreen
@@ -135,9 +133,6 @@ fun appGraph(
             ArticleDemoScreenContent(branded = key.branded)
         }
     }
-    page<MaterialColorsScreen>(title = { stringResource(TilesR.string.tool_material_colors_title) }) { key ->
-        MaterialColorsToolScreen(selected = key.color, onAddWidget = rememberPaintChipsWidgetRequest())
-    }
     settingsScreen { AppSettingsScreen() }
     aboutScreen { AboutScreen() }
     banner {
@@ -162,10 +157,6 @@ fun appGraph(
     overflow { supportUs() }
     deepLinks {
         action(ACTION_OPEN_SETTINGS) { SettingsScreen }
-        action(
-            action = MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR,
-            entryPoint = AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT,
-        ) { intent -> MaterialColorsScreen.of(intent = intent) }
     }
 }
 

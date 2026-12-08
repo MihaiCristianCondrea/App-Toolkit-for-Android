@@ -134,12 +134,14 @@ The target SDK remains 37 and the minimum SDK remains 26.
   shell at the bottom of the window while a start screen or a page covers the tabs.
 - The launcher shortcut's `OPEN_SETTINGS` action is a deep link in `appGraph`, so the shell opens
   the settings page for it at launch and while running, with no activity of its own.
-- A Paint Chips widget chip is a deep link too. `MainActivity` answers its
-  `OPEN_SYSTEM_COLOR` action with `apptoolkit://system-color/...` data, and `appGraph` maps it with
-  `MaterialColorsScreen.of` to the Material Colors page on that colour, reported as the
-  `paint_chips_widget` entry point. The shell handles it at launch and while running, and the
-  key survives rotation and process death. Quick Tools and the page pass
-  `rememberPaintChipsWidgetRequest()` to the tool's "Add Paint Chips widget" action.
+- A Paint Chips widget chip opens `MainActivity` with the `OPEN_SYSTEM_COLOR` action and
+  `apptoolkit://system-color/...` data. `PaintChipsMaterialColorsSheet` parses the intent with
+  `MaterialColorsLink.colorOf`, reports `app_entry` with `entry_point` = `paint_chips_widget`,
+  and opens `MaterialColorsToolDialog` expanded over the active workspace once startup and
+  onboarding are finished. New chip taps while the app is running update the selected colour in
+  place instead of pushing a navigation route or stacking a second sheet, and the active
+  selection survives configuration changes and process death. Workspaces and the widget-opened
+  sheet pass `rememberPaintChipsWidgetRequest()` to the tool's "Add Paint Chips widget" action.
 - Each tab declares a `TabSearch`, so the app bar holds a search field that filters that tab's
   tools. Quick Tools ends with the apps feature's "More apps" carousel, passed as
   `QuickToolsScreen(footer = { MoreAppsSection() })` and hidden while a search is active.

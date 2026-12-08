@@ -20,7 +20,7 @@ The native Quick Tools, Measure and Play & Decide workspaces, their tool sheets,
 
 Material Colors uses a connected bento palette: one large primary swatch followed by the remaining scheme roles, with fewer columns on narrow screens and at larger font sizes. Each tile copies its ARGB value. Android 12+ system accent and neutral palettes remain real platform resources, arranged as horizontally scrollable tone strips. The header stays above the scrolling content, and the app's background and custom accent scheme are unchanged. The marketing sheet mirrors the app-role bento and copying; browser previews do not invent Android system palettes.
 
-The tone strips read their resources from `SystemPalette` in `:sample:core:navigation`, the list the Paint Chips widget draws too. `MaterialColorsToolContent` is the tool's body, shared by the Quick Tools sheet and `MaterialColorsToolScreen`, the page a Paint Chips chip opens: that page scrolls to the chip's palette and tone and outlines its swatch, whose hex value can then be read and copied as usual, and reports `tool_opened` with `source` = `widget` under the `MaterialColors` screen. Where the launcher can pin widgets on Android 12 and later, the tool offers "Add Paint Chips widget"; the app passes the request in, and a refused request shows a short message. Elsewhere the action is absent.
+The tone strips read their resources from `SystemPalette` in `:sample:core:navigation`, the list the Paint Chips widget draws too. `MaterialColorsToolDialog` renders `MaterialColorsToolContent` both when opened from a workspace and when a Paint Chips widget chip opens it with a `selected` `SystemColor`: in that case the sheet opens expanded, scrolls to the chip's palette and tone, outlines its swatch so its hex value can be read and copied as usual, and reports `tool_opened` with `workspace` = `quick_tools` and `source` = `widget`. Updating `selected` while the sheet is already open moves the highlight and scrolls in place without stacking a second sheet. Where the launcher can pin widgets on Android 12 and later, the tool offers "Add Paint Chips widget"; the app passes the request in, and a refused request shows a short message. Elsewhere the action is absent.
 
 | Destination | Sections and tools |
 | --- | --- |
@@ -98,7 +98,7 @@ GA4 setup and BigQuery queries, is in [the sample's analytics reference](../../.
 | Event | Parameters | Meaning |
 | --- | --- | --- |
 | `view_item_list` | `item_list_id` = workspace, `items[]` (tool, workspace, catalogue section, position) | Cards people actually saw: half on screen for a second, once per card per visit of the workspace. |
-| `tool_opened` | `tool_id`, `workspace`, `source` (`card`, `search`) | A tool's sheet or full-screen page opened. |
+| `tool_opened` | `tool_id`, `workspace`, `source` (`card`, `search`, `widget`) | A tool's sheet opened. |
 | `tool_used` | `tool_id`, `workspace`, `surface` (`card`, `sheet`) | First meaningful use within the tool's use-session. |
 | `tool_cycle_finished` | `tool_id`, `workspace`, `outcome` | Water Eject cycle completed, cancelled or failed. |
 | `post_score` | `score`, `character` = `reaction_test` | A Reaction Test round's time in milliseconds. |

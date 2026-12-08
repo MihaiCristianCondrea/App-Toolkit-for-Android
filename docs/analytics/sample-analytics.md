@@ -74,7 +74,7 @@ the sheet and opening it again is a new one.
 |---|---|
 | `tool_id` | the tool |
 | `workspace` | the workspace where the user opened the tool. A widget launch uses the tool's workspace. |
-| `source` | `search` when the tab's search was showing results, `widget` when a Paint Chips chip opened the Material Colors page, otherwise `card` |
+| `source` | `search` when the tab's search was showing results, `widget` when a Paint Chips chip opened the Material Colors sheet, otherwise `card` |
 
 Search results do not contribute to `view_item_list`. SOS and Morse usage still reports the tool ID for the message sent.
 
@@ -114,10 +114,11 @@ GA4's recommended event, sent when a Reaction Test round finishes.
 
 ## Paint Chips widget
 
-A chip of the Paint Chips home screen widget opens the Material Colors page on its colour. That
-reports `app_entry` with `entry_point` = `paint_chips_widget`, a `screen_view` of `MaterialColors`
-(`MaterialColorsToolScreen`), and `tool_opened` for `material_colors` with `source` = `widget`.
-The colour itself is not sent. Adding the widget from the tool sends nothing.
+A chip of the Paint Chips home screen widget opens the Material Colors sheet expanded over the
+active workspace, scrolled to that colour. That reports `app_entry` with `entry_point` =
+`paint_chips_widget` and `tool_opened` for `material_colors` with `workspace` = `quick_tools`
+and `source` = `widget`. No separate `screen_view` is sent for the sheet, and the colour itself
+is not sent. Adding the widget from the tool sends nothing.
 
 ## Quick Settings tiles
 

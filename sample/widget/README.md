@@ -24,10 +24,10 @@ palettes as a grid of labelled chips.
 ## Does not own
 
 - The app catalogue it renders, owned by [`:sample:core:catalog`](../core/catalog/README.md).
-- The system palettes and the Material Colors page a chip opens: `SystemPalette`, `SystemShade`,
-  `SystemColor` and `MaterialColorsScreen`, owned by
-  [`:sample:core:navigation`](../core/navigation/README.md). The page itself is the tiles
-  feature's.
+- The system palettes and link contract a chip uses: `SystemPalette`, `SystemShade`,
+  `SystemColor` and `MaterialColorsLink`, owned by
+  [`:sample:core:navigation`](../core/navigation/README.md). The Material Colors sheet itself is
+  owned by `:sample:feature:tiles` and presented by `:sample:app`.
 
 ## Depends on
 
@@ -77,8 +77,8 @@ flowchart TD
     Views -->|16 sizes| Grid[paintChipsGridRemoteViews]
     Grid --> Palettes[SystemPalette resources]
     Grid --> Chip[paint_chip, tinted with a resource]
-    Chip -->|MaterialColorsScreen.intentFor| Activity[MainActivity deep link]
-    Activity --> Page[MaterialColorsToolScreen, colour selected]
+    Chip -->|MaterialColorsLink.intentFor| Activity[MainActivity]
+    Activity --> Sheet[MaterialColorsToolDialog, expanded on colour]
     Colors[Material Colors tool] -->|rememberPaintChipsWidgetRequest| Pin[requestPinAppWidget]
 ```
 
@@ -115,7 +115,7 @@ flowchart TD
 - `android:enabled="@bool/paint_chips_widget_enabled"` is `false` by default and `true` in
   `values-v31`, so the component is enabled from installation on Android 12 and later, without the
   app having run, and the picker never lists it on Android 11 or earlier.
-- Each chip opens `MaterialColorsScreen.intentFor` its colour. The colour is the intent's data, so
+- Each chip opens `MaterialColorsLink.intentFor` its colour. The colour is the intent's data, so
   every chip has its own `PendingIntent` and instances share the ones for the same colour.
 
 #### Relationship with Android 12's Paint Chips
@@ -129,7 +129,7 @@ copied from AOSP, so it carries this project's licence header. The differences:
 
 - It is always available from the widget picker on Android 12 and later; Android's was disabled
   until the Easter egg was found.
-- A chip opens the Material Colors page on its colour instead of Android's full-screen chips
+- A chip opens the Material Colors sheet on its colour instead of Android's full-screen chips
   activity, which is not included.
 - Palettes and tones are immutable enums shared with the Material Colors tool, instead of mutable
   global arrays.

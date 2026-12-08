@@ -2,36 +2,24 @@
 
 ## At the start of every session
 
-Read [Humanizer](.agents/skills/third-party/blader/humanizer/SKILL.md) in full before handling the
-first task. Read it once per session, including for coding, read-only work, and short replies.
-Use it for replies and any prose you write or edit.
+Read [Humanizer](.agents/skills/third-party/blader/humanizer/SKILL.md) in full before handling the first task. Read it once per session, including for coding, read-only work, and short replies. Use it for replies and any prose you write or edit.
 
 Work with the existing project architecture and conventions.
 
-Inspect the affected modules, their documentation, the relevant skills, and the surrounding code
-before making changes. Prefer the smallest complete solution over broad refactors.
+Inspect the affected modules, their documentation, the relevant skills, and the surrounding code before making changes. Prefer the smallest complete solution over broad refactors.
 
-This file is shared across the App Toolkit project family. It is maintained in the
-`android-skills` repository and copied unchanged into each project, the same way as the skills, so
-every project reads the same rules. It is intentionally focused on rules that apply across those
-projects. Detailed Android guidance belongs in the skills, module-specific knowledge belongs in each
-module's `README.md`, and a project's own verification tasks live in its build configuration.
+This file is shared across the App Toolkit project family. It is maintained in the `android-skills` repository and copied unchanged into each project, the same way as the skills, so every project reads the same rules. It is intentionally focused on rules that apply across those projects. Detailed Android guidance belongs in the skills, module-specific knowledge belongs in each module's `README.md`, and a project's own verification tasks live in its build configuration.
 
 ## Project family
 
-These projects are built around App Toolkit for Android. The skills also serve Android projects
-without it: inspect the project's dependencies before assuming App Toolkit exists. When it is absent,
-follow the project's established patterns and the applicable Android skills; the App Toolkit rules
-in this file do not apply.
+These projects are built around App Toolkit for Android. The skills also serve Android projects without it: inspect the project's dependencies before assuming App Toolkit exists. When it is absent, follow the project's established patterns and the applicable Android skills; the App Toolkit rules in this file do not apply.
 
 App Toolkit itself has two main parts:
 
 * `:library:*` contains the reusable Android library.
-* `:sample:*` is the reference application showing how a real app integrates and extends the
-  library.
+* `:sample:*` is the reference application showing how a real app integrates and extends the library.
 
-A normal consumer application follows the same general architecture as `:sample:*`, but without the
-`:sample:` prefix.
+A normal consumer application follows the same general architecture as `:sample:*`, but without the `:sample:` prefix.
 
 Typical consumer modules include:
 
@@ -45,8 +33,7 @@ Typical consumer modules include:
 
 The exact modules depend on the application.
 
-Do not create modules simply to make a consumer app look identical to the App Toolkit sample. Follow
-the same ownership and dependency rules while keeping only the modules the product actually needs.
+Do not create modules simply to make a consumer app look identical to the App Toolkit sample. Follow the same ownership and dependency rules while keeping only the modules the product actually needs.
 
 ### App Toolkit as the reference
 
@@ -54,17 +41,13 @@ When working in a consumer application:
 
 * Use App Toolkit's published public API.
 * Use App Toolkit's sample application as the reference implementation for integration patterns.
-* Prefer Toolkit components, providers, themes, navigation contracts, and extension points over
-  local copies of the same functionality.
-* Do not copy Toolkit implementation code into the application when the Toolkit already exposes an
-  appropriate public API or host extension point.
-* Check which App Toolkit version the application actually depends on before using an API from the
-  App Toolkit repository.
+* Prefer Toolkit components, providers, themes, navigation contracts, and extension points over local copies of the same functionality.
+* Do not copy Toolkit implementation code into the application when the Toolkit already exposes an appropriate public API or host extension point.
+* Check which App Toolkit version the application actually depends on before using an API from the App Toolkit repository.
 
 The current App Toolkit `develop` branch may contain APIs that have not yet been published.
 
-The consumer application's declared dependency version is the compatibility target unless the task
-also upgrades App Toolkit.
+The consumer application's declared dependency version is the compatibility target unless the task also upgrades App Toolkit.
 
 ## Start every task with context
 
@@ -82,8 +65,7 @@ Do not design from assumptions when the repository can answer the question.
 
 Do not invent architecture that is not supported by the current project.
 
-When a task is sufficiently defined, execute it without unnecessary questions or additional
-architectural decisions.
+When a task is sufficiently defined, execute it without unnecessary questions or additional architectural decisions.
 
 ## Sources of project guidance
 
@@ -91,35 +73,27 @@ Different sources answer different questions.
 
 ### Module README.md
 
-Defines the owning module's purpose, responsibilities, dependencies, public contracts, important
-flows, architectural decisions, and known risks.
+Defines the owning module's purpose, responsibilities, dependencies, public contracts, important flows, architectural decisions, and known risks.
 
 Read the owning module README before changing its contracts.
 
 ### SKILL.md
 
-Provides focused technical guidance for Android APIs, architecture, Compose, testing, localization,
-performance, Play integration, and other specialized work.
+Provides focused technical guidance for Android APIs, architecture, Compose, testing, localization, performance, Play integration, and other specialized work.
 
-Skills explain how to solve a type of problem. They do not replace knowledge of the module being
-changed.
+Skills explain how to solve a type of problem. They do not replace knowledge of the module being changed.
 
 ### Existing code and build configuration
 
 The implementation and Gradle configuration show what the repository currently does.
 
-If documentation and implementation disagree, investigate the difference. Do not silently assume
-either one is correct.
+If documentation and implementation disagree, investigate the difference. Do not silently assume either one is correct.
 
-When a task intentionally changes the architecture or a contract, update the affected documentation
-with the code.
+When a task intentionally changes the architecture or a contract, update the affected documentation with the code.
 
 ## Skills
 
-Start with [`app-toolkit`](.agents/skills/first-party/app-toolkit/SKILL.md) when implementing, reviewing,
-or integrating App Toolkit features in the library, sample, or a consumer app. Use it to select
-only the references and specialist skills needed for the task. For standalone Android architecture
-and ViewModel work, use its portable guidance with the project's existing AndroidX stack.
+Start with [`app-toolkit`](.agents/skills/first-party/app-toolkit/SKILL.md) when implementing, reviewing, or integrating App Toolkit features in the library, sample, or a consumer app. Use it to select only the references and specialist skills needed for the task. For standalone Android architecture and ViewModel work, use its portable guidance with the project's existing AndroidX stack.
 
 Skills contain the detailed technical guidance that should not be duplicated in this file.
 
@@ -134,14 +108,9 @@ Prefer a skill set in this repository:
 └── third-party/       # externally maintained skills
 ```
 
-`.agents/skills/`, `marketing/.agents/skills/`, their `skills.json` manifests, and this `AGENTS.md`
-are copies of the `android-skills` repository, which is their source of truth. Change a shared skill
-or rule there first, then copy it into each repository that carries it, so the copies never drift.
-`skills.json` provides nested skill discovery for Antigravity; other agents may discover skills
-differently, and skills may be nested several directories deep.
+`.agents/skills/`, `marketing/.agents/skills/`, their `skills.json` manifests, and this `AGENTS.md` are copies of the `android-skills` repository, which is their source of truth. Change a shared skill or rule there first, then copy it into each repository that carries it, so the copies never drift. `skills.json` provides nested skill discovery for Antigravity; other agents may discover skills differently, and skills may be nested several directories deep.
 
-For a consumer application that does not contain its own skill set, App Toolkit may provide the
-shared skills from a sibling checkout:
+For a consumer application that does not contain its own skill set, App Toolkit may provide the shared skills from a sibling checkout:
 
 ```text
 ../App-Toolkit-for-Android/.agents/skills/
@@ -149,8 +118,7 @@ shared skills from a sibling checkout:
 
 Do not assume the sibling repository exists. Check first.
 
-If neither location is available, continue using the repository's own documentation and
-implementation. Do not claim that a skill was consulted when it was not accessible.
+If neither location is available, continue using the repository's own documentation and implementation. Do not claim that a skill was consulted when it was not accessible.
 
 ### Skill workflow
 
@@ -198,13 +166,11 @@ The following are common entry points. This list is not exhaustive.
 | Docs, KDoc, comments and commit messages                        | `.agents/skills/first-party/writing-style/SKILL.md`                         |
 | Changelog updates                                               | `.agents/skills/first-party/app-changelog/SKILL.md`                                |
 
-Additional specialized skills exist under `official/google/android/` (such as `build-system/`,
-`device-ai/`, `devtools/`, `play/`, `profilers/` and `wear/`) and under `official/jetbrains/kotlin/`.
+Additional specialized skills exist under `official/google/android/` (such as `build-system/`, `device-ai/`, `devtools/`, `play/`, `profilers/` and `wear/`) and under `official/jetbrains/kotlin/`.
 
 Discover the available `SKILL.md` files instead of assuming this table contains every skill.
 
-Use `layered-tree-review` when creating, moving, renaming, or reorganizing Kotlin files, packages, or
-modules, alongside the architecture skill that owns the behavior.
+Use `layered-tree-review` when creating, moving, renaming, or reorganizing Kotlin files, packages, or modules, alongside the architecture skill that owns the behavior.
 
 ### Google developer tools and Rust migrations
 
@@ -216,22 +182,15 @@ modules, alongside the architecture skill that owns the behavior.
 | Port a legacy codebase to safe Rust with baseline benchmarks, parity checks, and profile-guided optimization | [`migrate-to-rust`](.agents/skills/official/google/google-developers/migrate-to-rust/SKILL.md) |
 | Port a function, module, or app in stages using the Rust Anything CLI or MCP tools | [`rust-anything`](.agents/skills/third-party/erkamyaman/rust-anything/SKILL.md) |
 
-Choose the Rust workflow that fits the requested scope and tools. For routine Android work, use
-the project's configured stack and the relevant Android skills.
+Choose the Rust workflow that fits the requested scope and tools. For routine Android work, use the project's configured stack and the relevant Android skills.
 
 ### Compose layout work
 
-Use the [Compose layout skills](.agents/skills/first-party/compose-layout-skills/README.md) map for Compose layout implementation and review. Select by the issue:
-spacing and gutters, measurement and constraints, interaction and surface semantics, connected
-geometry, or scroll and inset ownership. Use `material-ui` for Material design specifications.
-Use [compose-material3-native-tokens](.agents/skills/first-party/compose-layout-skills/compose-material3-native-tokens/SKILL.md)
-when choosing Material 3 defaults or reviewing style overrides. Check the resolved Compose and
-Material versions before choosing implementation APIs.
+Use the [Compose layout skills](.agents/skills/first-party/compose-layout-skills/README.md) map for Compose layout implementation and review. Select by the issue: spacing and gutters, measurement and constraints, interaction and surface semantics, connected geometry, or scroll and inset ownership. Use `material-ui` for Material design specifications. Use [compose-material3-native-tokens](.agents/skills/first-party/compose-layout-skills/compose-material3-native-tokens/SKILL.md) when choosing Material 3 defaults or reviewing style overrides. Check the resolved Compose and Material versions before choosing implementation APIs.
 
 ### Task workflows
 
-Do not load the entire skill collection or large third-party suites (such as `remotion/`,
-`tiktok-skills/`, or `imagegen-skills/`) unless the task explicitly requires them.
+Do not load the entire skill collection or large third-party suites (such as `remotion/`, `tiktok-skills/`, or `imagegen-skills/`) unless the task explicitly requires them.
 
 | Task | Load `marketing/AGENTS.md`? | Select these skills | Exclude unless requested |
 | --- | --- | --- | --- |
@@ -246,126 +205,73 @@ Do not load the entire skill collection or large third-party suites (such as `re
 
 ### Writing and documentation
 
-Use `writing-style` whenever writing or editing Markdown documentation and README files, KDoc and
-code comments, user-facing strings and descriptions, changelogs and release notes, commit messages
-and other project text. The skill is the only place the writing rules are written; do not repeat them
-here or in project documentation.
+Use `writing-style` whenever writing or editing Markdown documentation and README files, KDoc and code comments, user-facing strings and descriptions, changelogs and release notes, commit messages and other project text. The skill is the only place the writing rules are written; do not repeat them here or in project documentation.
 
-Use Humanizer throughout the task. Add [Cursor Unslop](.agents/skills/official/cursor/cursor-unslop/SKILL.md)
-for another cleanup pass when useful. Use [Unslop](.agents/skills/third-party/theclaymethod/unslop/SKILL.md)
-for a structured prose audit or voice calibration.
+Use Humanizer throughout the task. Add [Cursor Unslop](.agents/skills/official/cursor/cursor-unslop/SKILL.md) for another cleanup pass when useful. Use [Unslop](.agents/skills/third-party/theclaymethod/unslop/SKILL.md) for a structured prose audit or voice calibration.
 
-Preserve technical meaning, resource placeholders, API names, and existing documentation contracts.
-Editorial cleanup must not change behavior or technical requirements.
+Preserve technical meaning, resource placeholders, API names, and existing documentation contracts. Editorial cleanup must not change behavior or technical requirements.
 
 ### Code implementation
 
-Use `ponytail` when writing, fixing, or refactoring code. Follow its smallest-complete-change
-approach while preserving the project's architecture, validation, security, and compatibility
-requirements. Do not use minimal code size as a reason to omit necessary functionality.
+Use `ponytail` when writing, fixing, or refactoring code. Follow its smallest-complete-change approach while preserving the project's architecture, validation, security, and compatibility requirements. Do not use minimal code size as a reason to omit necessary functionality.
 
-Use `traceable-code` during implementation and as a final code-style review. Before finishing a code
-change, verify that control flow is easy to follow, names communicate their purpose, no unnecessary
-abstractions or intermediate state were introduced, project conventions are respected, and the change
-has no unrelated edits.
+Use `traceable-code` during implementation and as a final code-style review. Before finishing a code change, verify that control flow is easy to follow, names communicate their purpose, no unnecessary abstractions or intermediate state were introduced, project conventions are respected, and the change has no unrelated edits.
 
-For substantial or risky changes, use `ponytail-review` to examine correctness, security, edge cases,
-tests, performance, and unnecessary complexity. Code-style review does not replace compilation or
-functional testing.
+For substantial or risky changes, use `ponytail-review` to examine correctness, security, edge cases, tests, performance, and unnecessary complexity. Code-style review does not replace compilation or functional testing.
 
 ### Substantial verification work
 
-Use [Unlazy](.agents/skills/third-party/Leonxlnx/unlazy/SKILL.md) when a task needs an explicit acceptance ledger, such as a multi-stage
-migration or an exhaustive audit. Keep the project's own test commands and approval boundaries.
-Read [Unlazy's security guidance](.agents/skills/third-party/Leonxlnx/unlazy/SECURITY.md) before
-using an inherited ledger. Hook installation and delegated execution require explicit authorization.
+Use [Unlazy](.agents/skills/third-party/Leonxlnx/unlazy/SKILL.md) when a task needs an explicit acceptance ledger, such as a multi-stage migration or an exhaustive audit. Keep the project's own test commands and approval boundaries. Read [Unlazy's security guidance](.agents/skills/third-party/Leonxlnx/unlazy/SECURITY.md) before using an inherited ledger. Hook installation and delegated execution require explicit authorization.
 
 ### Analytics
 
 Use `ga4-app-analytics` when implementing, reviewing, or changing analytics instrumentation.
 
-For meaningful changes to user-facing functionality, review whether the affected user journey should
-be measured. Check existing events and the project's telemetry architecture before proposing changes.
+For meaningful changes to user-facing functionality, review whether the affected user journey should be measured. Check existing events and the project's telemetry architecture before proposing changes.
 
-Do not add events merely because a screen, button, or feature exists, or for routine nonvisual fixes.
-Avoid duplicate events, unstable event names, sensitive data, and unnecessary parameters.
+Do not add events merely because a screen, button, or feature exists, or for routine nonvisual fixes. Avoid duplicate events, unstable event names, sensitive data, and unnecessary parameters.
 
-Follow the GA4 skill's approval gate before implementing proposed instrumentation unless the user
-already requested direct implementation. An analytics review does not automatically authorize new
-tracking.
+Follow the GA4 skill's approval gate before implementing proposed instrumentation unless the user already requested direct implementation. An analytics review does not automatically authorize new tracking.
 
 ### Analytics reporting and research
 
-For analysis of existing analytics data, use the applicable skill from
-`.agents/skills/third-party/zenith779/ga-gsc-skills/`:
+For analysis of existing analytics data, use the applicable skill from `.agents/skills/third-party/zenith779/ga-gsc-skills/`:
 
 - `google-analytics` for GA4 property reporting, traffic, engagement, and source or device comparisons.
 - `google-search-console` for website search performance, query and page CTR, and URL inspection.
 - `google-trends` for keyword interest and trending-topic research.
 
-These are reporting and research skills, not substitutes for Android instrumentation guidance. When a
-task spans measurement design and existing-data analysis, use both the reporting skill and
-`ga4-app-analytics`.
+These are reporting and research skills, not substitutes for Android instrumentation guidance. When a task spans measurement design and existing-data analysis, use both the reporting skill and `ga4-app-analytics`.
 
-Use only data sources the project is authorized to access. Keep service-account keys, tokens,
-credentials, and private exports out of the repository. Report missing access rather than inventing
-metrics. Analytics findings may inform marketing decisions, but do not authorize tracking changes or
-unrelated code changes.
+Use only data sources the project is authorized to access. Keep service-account keys, tokens, credentials, and private exports out of the repository. Report missing access rather than inventing metrics. Analytics findings may inform marketing decisions, but do not authorize tracking changes or unrelated code changes.
 
 ## Marketing and design workflow
 
 Marketing and application development are connected workflows with separate instruction files:
 
 - This file governs Android architecture, Compose implementation, code quality, and validation.
-- `marketing/AGENTS.md` governs design exploration, `marketing/ui`, motion and video, store assets,
-  and campaign production.
+- `marketing/AGENTS.md` governs design exploration, `marketing/ui`, motion and video, store assets, and campaign production.
 
-Load `marketing/AGENTS.md` when working on a new user-facing screen, a substantial UI/UX redesign,
-marketing UI parity, promotional assets, trailers, or store listings. Load each `AGENTS.md` file only
-once per session; never reload them recursively.
+Load `marketing/AGENTS.md` when working on a new user-facing screen, a substantial UI/UX redesign, marketing UI parity, promotional assets, trailers, or store listings. Load each `AGENTS.md` file only once per session; never reload them recursively.
 
-Skip `marketing/AGENTS.md` for repository and data-layer fixes, nonvisual refactors, ordinary bug
-fixes that keep the approved design intact, and standalone GA4 instrumentation tasks. Do not produce
-social captions, marketing campaigns, or Remotion setups for ordinary Android feature work.
+Skip `marketing/AGENTS.md` for repository and data-layer fixes, nonvisual refactors, ordinary bug fixes that keep the approved design intact, and standalone GA4 instrumentation tasks. Do not produce social captions, marketing campaigns, or Remotion setups for ordinary Android feature work.
 
 ### Design-first development
 
-For new user-facing screens or substantial UI/UX redesigns, follow this sequence, loading each skill
-when its phase starts:
+For new user-facing screens or substantial UI/UX redesigns, follow this sequence, loading each skill when its phase starts:
 
-1. **Inspect**: identify affected modules, local `README.md` files, dependencies (including whether
-   App Toolkit is used), navigation, the application theme, and reusable components.
-2. **Plan**: use `android-ui-layer` for Google's UI architecture, `app-toolkit` for Toolkit screen
-   contracts, `layered-tree-review` for module and package placement, and `android-data-layer` (plus
-   `android-domain-layer` only when justified) for data needs. Decide navigation, DI, permissions,
-   persistence, background work, and test requirements.
-3. **Material design**: use `material-ui` to choose components, tokens, typography, states, adaptive
-   behavior, and Expressive and motion treatment. Add `motion-design` only when the motion needs
-   choreography beyond Material's specs.
-4. **Interactive prototype**: load `marketing/AGENTS.md` once and build the screen in `marketing/ui`
-   with `marketing-ui` across realistic states (`loading`, `empty`, `populated`, `error`, selection)
-   and supported windows (`phone`, `fold`, `desktop`).
-5. **Approval**: present the design, key interactions, and handoff
-   (`marketing/.agents/skills/first-party/marketing/marketing-ui/references/design-handoff.md`).
-   **Do not modify Compose or Kotlin UI files until the design is approved**, unless the user
-   explicitly authorized proceeding without a separate approval checkpoint.
-6. **Compose implementation**: build the approved design using `app-toolkit` for Toolkit screen
-   wiring, `android-ui-layer` for UI architecture, `layered-tree-review`, `ponytail`,
-   `traceable-code`, `material-ui` for Material APIs, and existing components, without unapproved
-   visual changes.
-7. **Validation**: validate the build and tests with `android-build-validation`, and inspect the
-   rendered UI.
-8. **Parity**: compare the Compose UI against `marketing/ui` (states, interactions, accessibility,
-   adaptive layouts) and update the prototype and handoff where implementation constraints changed
-   the design.
+1. **Inspect**: identify affected modules, local `README.md` files, dependencies (including whether App Toolkit is used), navigation, the application theme, and reusable components.
+2. **Plan**: use `android-ui-layer` for Google's UI architecture, `app-toolkit` for Toolkit screen contracts, `layered-tree-review` for module and package placement, and `android-data-layer` (plus `android-domain-layer` only when justified) for data needs. Decide navigation, DI, permissions, persistence, background work, and test requirements.
+3. **Material design**: use `material-ui` to choose components, tokens, typography, states, adaptive behavior, and Expressive and motion treatment. Add `motion-design` only when the motion needs choreography beyond Material's specs.
+4. **Interactive prototype**: load `marketing/AGENTS.md` once and build the screen in `marketing/ui` with `marketing-ui` across realistic states (`loading`, `empty`, `populated`, `error`, selection) and supported windows (`phone`, `fold`, `desktop`).
+5. **Approval**: present the design, key interactions, and handoff (`marketing/.agents/skills/first-party/marketing/marketing-ui/references/design-handoff.md`). **Do not modify Compose or Kotlin UI files until the design is approved**, unless the user explicitly authorized proceeding without a separate approval checkpoint.
+6. **Compose implementation**: build the approved design using `app-toolkit` for Toolkit screen wiring, `android-ui-layer` for UI architecture, `layered-tree-review`, `ponytail`, `traceable-code`, `material-ui` for Material APIs, and existing components, without unapproved visual changes.
+7. **Validation**: validate the build and tests with `android-build-validation`, and inspect the rendered UI.
+8. **Parity**: compare the Compose UI against `marketing/ui` (states, interactions, accessibility, adaptive layouts) and update the prototype and handoff where implementation constraints changed the design.
 
-For an existing screen, `marketing-ui` also works in reverse: it translates the Compose source into
-`marketing/ui` for synchronization and marketing assets, with no approval step.
+For an existing screen, `marketing-ui` also works in reverse: it translates the Compose source into `marketing/ui` for synchronization and marketing assets, with no approval step.
 
-The marketing UI is the design exploration and approval environment. The Android implementation
-remains authoritative for runtime behavior, supported states, and technical contracts. Keep both
-synchronized without inventing app behavior in previews. Do not modify unrelated marketing resources
-during development tasks.
+The marketing UI is the design exploration and approval environment. The Android implementation remains authoritative for runtime behavior, supported states, and technical contracts. Keep both synchronized without inventing app behavior in previews. Do not modify unrelated marketing resources during development tasks.
 
 ## General engineering rules
 
@@ -409,8 +315,7 @@ Core modules must not depend on:
 :app
 ```
 
-Shared behavior needed by several features should normally move into an appropriate core module
-rather than creating feature-to-feature dependencies.
+Shared behavior needed by several features should normally move into an appropriate core module rather than creating feature-to-feature dependencies.
 
 ### Integration modules
 
@@ -423,8 +328,7 @@ Integration modules must not depend on:
 :app
 ```
 
-They may expose contracts or implementations consumed by the app, core, or features according to the
-existing architecture.
+They may expose contracts or implementations consumed by the app, core, or features according to the existing architecture.
 
 ### Feature modules
 
@@ -437,13 +341,11 @@ another sibling :feature:*
 :app
 ```
 
-When two features need the same capability, extract the shared contract or implementation into an
-appropriate common module instead of coupling the features.
+When two features need the same capability, extract the shared contract or implementation into an appropriate common module instead of coupling the features.
 
 ### App-owned composition
 
-Code whose purpose is to connect otherwise independent product modules belongs in the app
-composition layer.
+Code whose purpose is to connect otherwise independent product modules belongs in the app composition layer.
 
 Core and feature modules must not import app-owned composition code.
 
@@ -467,11 +369,9 @@ When moving files between modules, update their package so ownership remains cle
 
 `:library:*` is reusable code.
 
-Library modules must not depend on the sample application or on product-specific consumer
-application code.
+Library modules must not depend on the sample application or on product-specific consumer application code.
 
-`:library:apptoolkit` assembles and exposes the Toolkit's host-facing graph. It is not the default
-home for implementations that belong to a specific core, feature, navigation, or integration module.
+`:library:apptoolkit` assembles and exposes the Toolkit's host-facing graph. It is not the default home for implementations that belong to a specific core, feature, navigation, or integration module.
 
 ## Architecture and layers
 
@@ -519,8 +419,7 @@ Do not create a data-source abstraction merely to satisfy a pattern.
 
 Do not create a `domain/` package simply because a feature has data models.
 
-If a ViewModel or state holder reads a repository directly and there is no meaningful domain logic,
-that module does not need a domain layer.
+If a ViewModel or state holder reads a repository directly and there is no meaningful domain logic, that module does not need a domain layer.
 
 In that case, application models may live under the data layer, for example:
 
@@ -528,15 +427,13 @@ In that case, application models may live under the data layer, for example:
 data/models/
 ```
 
-Do not keep a `domain/` package that contains only models in order to make the tree look
-symmetrical.
+Do not keep a `domain/` package that contains only models in order to make the tree look symmetrical.
 
 ### Use cases
 
 Do not create a use case that only forwards a repository call.
 
-Do not create a use case solely to trim, sort, filter, de-duplicate, or map data coming from one
-repository when that work naturally belongs to the repository's data transformation.
+Do not create a use case solely to trim, sort, filter, de-duplicate, or map data coming from one repository when that work naturally belongs to the repository's data transformation.
 
 Introduce a use case when it provides meaningful value, such as:
 
@@ -556,8 +453,7 @@ Do not add `withContext(Dispatchers.IO)` mechanically.
 
 First determine whether the underlying API is already asynchronous or main-safe.
 
-Move genuinely blocking or CPU-heavy work to the appropriate dispatcher in the class that owns that
-work.
+Move genuinely blocking or CPU-heavy work to the appropriate dispatcher in the class that owns that work.
 
 Inject dispatchers when doing so improves testability or follows the existing project pattern.
 
@@ -566,8 +462,7 @@ Already main-safe, so never wrapped in `withContext` or `flowOn`:
 * DataStore reads, writes and flows
 * Room suspend and `Flow` APIs
 * Ktor and Retrofit suspend calls
-* Play Core, Play Billing, UMP and other callback or `Task` APIs, awaited with `await` or a
-  `suspendCancellableCoroutine`; their callbacks already arrive on the main thread
+* Play Core, Play Billing, UMP and other callback or `Task` APIs, awaited with `await` or a `suspendCancellableCoroutine`; their callbacks already arrive on the main thread
 
 Blocking or CPU-heavy, so switched in the class that does it:
 
@@ -577,14 +472,10 @@ Blocking or CPU-heavy, so switched in the class that does it:
 
 Rules that follow from this:
 
-* Take dispatchers from the injected `DispatcherProvider`; never hardcode `Dispatchers.IO`,
-  `Dispatchers.Default` or `Dispatchers.Main` in production code. A default value on a constructor
-  parameter that tests replace is acceptable.
+* Take dispatchers from the injected `DispatcherProvider`; never hardcode `Dispatchers.IO`, `Dispatchers.Default` or `Dispatchers.Main` in production code. A default value on a constructor parameter that tests replace is acceptable.
 * Switch around the blocking call only, not around a whole function that also calls main-safe APIs.
-* A ViewModel takes a `DispatcherProvider` only for CPU work it does itself, never to move
-  repository calls.
-* When a call blocks the main thread, a switch in its caller is never the fix; make the owning
-  repository or data source main-safe instead.
+* A ViewModel takes a `DispatcherProvider` only for CPU work it does itself, never to move repository calls.
+* When a call blocks the main thread, a switch in its caller is never the fix; make the owning repository or data source main-safe instead.
 
 ## App Toolkit usage
 
@@ -604,24 +495,19 @@ Prefer Toolkit-provided:
 
 Product-specific behavior remains in the consumer application.
 
-Do not move product policy into the Toolkit merely because several applications happen to use
-similar code. Promote code to the library only when it is genuinely reusable and has a clear
-host-facing contract.
+Do not move product policy into the Toolkit merely because several applications happen to use similar code. Promote code to the library only when it is genuinely reusable and has a clear host-facing contract.
 
-When Toolkit behavior is designed to be customized by a host provider, resource override, callback,
-or configuration object, use that extension point rather than forking the implementation.
+When Toolkit behavior is designed to be customized by a host provider, resource override, callback, or configuration object, use that extension point rather than forking the implementation.
 
 ## Technology choices
 
 Follow the technology already configured by the project and its version catalog.
 
-These projects generally use Kotlin and Jetpack Compose with App Toolkit's established Android
-stack.
+These projects generally use Kotlin and Jetpack Compose with App Toolkit's established Android stack.
 
 Do not hardcode dependency versions in this file.
 
-Do not replace an existing project choice with an alternative framework because another approach is
-possible.
+Do not replace an existing project choice with an alternative framework because another approach is possible.
 
 Examples include replacing:
 
@@ -635,8 +521,7 @@ existing Compose architecture with XML screens
 
 unless the task explicitly requires such a migration.
 
-When changing one of these areas, use the relevant skill and inspect the project's current
-dependencies first.
+When changing one of these areas, use the relevant skill and inspect the project's current dependencies first.
 
 ## Product identity and external contracts
 
@@ -655,16 +540,13 @@ new branding
 
 `namespace` and `applicationId` serve different purposes and do not need to match.
 
-Changing a released `applicationId` creates a different Android application from Google Play's point
-of view.
+Changing a released `applicationId` creates a different Android application from Google Play's point of view.
 
-If a task explicitly requires changing application identity, treat it as a migration and inspect
-every dependent service before making the change.
+If a task explicitly requires changing application identity, treat it as a migration and inspect every dependent service before making the change.
 
 ### Other stable identifiers
 
-Be careful when changing identifiers that may be persisted, referenced outside the module, or
-registered with Android or another service.
+Be careful when changing identifiers that may be persisted, referenced outside the module, or registered with Android or another service.
 
 Examples include:
 
@@ -697,8 +579,7 @@ Never commit:
 * machine-specific configuration
 * `local.properties`
 
-Treat `google-services.json` according to the repository's established policy. In this project
-family it is expected to remain local rather than becoming a source-controlled credential file.
+Treat `google-services.json` according to the repository's established policy. In this project family it is expected to remain local rather than becoming a source-controlled credential file.
 
 Do not add fake production credentials to make a build pass.
 
@@ -728,13 +609,11 @@ Strings belong to the module that owns the surface rendering them.
 
 A feature's product copy belongs in that feature module.
 
-Do not move feature strings into a shared resource module simply because that module already
-contains a `res/` directory.
+Do not move feature strings into a shared resource module simply because that module already contains a `res/` directory.
 
 ### Shared strings
 
-A string shared by unrelated features belongs in a shared module that those features already depend
-on when it is truly generic.
+A string shared by unrelated features belongs in a shared module that those features already depend on when it is truly generic.
 
 Examples include common button labels such as:
 
@@ -749,8 +628,7 @@ Do not make product-specific text globally shared only to avoid duplication.
 
 ### Host-supplied library strings
 
-A library surface whose text is intentionally provided by the host may declare resource placeholders
-and let the application provide the translated product copy.
+A library surface whose text is intentionally provided by the host may declare resource placeholders and let the application provide the translated product copy.
 
 Keep ownership clear and document the host contract in the owning library module.
 
@@ -758,8 +636,7 @@ Keep ownership clear and document the host contract in the owning library module
 
 Each active module may contain a local `README.md`.
 
-Treat it as the primary written source for that module's responsibilities and contracts.
-Use `writing-style` for the README and Mermaid diagram, and the `app-toolkit` starter for a new module.
+Treat it as the primary written source for that module's responsibilities and contracts. Use `writing-style` for the README and Mermaid diagram, and the `app-toolkit` starter for a new module.
 
 Before substantial changes:
 
@@ -791,24 +668,19 @@ Do not update module documentation for:
 
 Preserve the README structure already used by the repository.
 
-When creating documentation for a new module, use nearby module READMEs as the structural reference
-instead of inventing a new format.
+When creating documentation for a new module, use nearby module READMEs as the structural reference instead of inventing a new format.
 
-Do not enforce a fixed section count when the module needs additional sections such as migration
-notes, internal implementations, publishing information, architecture guards, or current risks.
+Do not enforce a fixed section count when the module needs additional sections such as migration notes, internal implementations, publishing information, architecture guards, or current risks.
 
 ## KDoc and comments
 
-Apply `writing-style` to public API KDoc, meaningful internal operations and inline comments.
-Include inherited documentation and the owning module's flow chart in review when the affected code
-changes. Use the configured Dokka checks for published modules.
+Apply `writing-style` to public API KDoc, meaningful internal operations and inline comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
 
 ## Repository-level docs
 
 Module technical documentation belongs with the module.
 
-Use a repository-level `docs/` directory only for documentation that genuinely applies beyond one
-module or for established special-purpose records such as crash investigations.
+Use a repository-level `docs/` directory only for documentation that genuinely applies beyond one module or for established special-purpose records such as crash investigations.
 
 Do not duplicate module README content into `docs/` or into this file.
 
@@ -843,8 +715,7 @@ Do not add changelog entries for ordinary:
 * documentation-only work
 * dependency bumps with no observable effect
 
-Describe the result, not the implementation history. For Play Store "What's new" release notes,
-use `play-store-changelog` instead.
+Describe the result, not the implementation history. For Play Store "What's new" release notes, use `play-store-changelog` instead.
 
 ## Validation
 
@@ -876,8 +747,7 @@ final review with traceable-code, and ponytail-review for substantial or risky c
 documentation, localization, analytics, and changelog requirements where relevant
 ```
 
-A successful build does not establish that animations, gestures, navigation, or visual behavior work
-correctly.
+A successful build does not establish that animations, gestures, navigation, or visual behavior work correctly.
 
 Examples of repository-specific checks may include:
 
@@ -893,8 +763,7 @@ These are examples. Run only tasks that actually exist in the current project.
 
 ### App Toolkit
 
-The App Toolkit repository contains a `checkModuleBoundaries` verification task for the sample
-application and the library.
+The App Toolkit repository contains a `checkModuleBoundaries` verification task for the sample application and the library.
 
 Its sample rules include:
 
@@ -909,29 +778,19 @@ Its sample rules include:
 
 Its library rules include:
 
-* `:library:core:*`, `:library:integration:*`, `:library:navigation` and `:library:shell` cannot depend on
-  `:library:feature:*` or `:library:apptoolkit`
+* `:library:core:*`, `:library:integration:*`, `:library:navigation` and `:library:shell` cannot depend on `:library:feature:*` or `:library:apptoolkit`
 * no library module can depend on a `:sample:*` module
-* sibling `:library:feature:*` modules cannot depend on each other. A feature opens another's page
-  by navigating to its key from `:library:navigation`, and shares a contract through
-  `:library:core:ui` and Koin (as `IssueReporterSheet` does); only `:library:apptoolkit` names every
-  feature
+* sibling `:library:feature:*` modules cannot depend on each other. A feature opens another's page by navigating to its key from `:library:navigation`, and shares a contract through `:library:core:ui` and Koin (as `IssueReporterSheet` does); only `:library:apptoolkit` names every feature
 * packages in the library must not be split across modules
 
 Its rules for both the sample and the library include:
 
-* the package vocabulary and file placement of the `layered-tree-review` skill: no `presentation`,
-  `datasource` or singular layer packages, DTOs, use cases, UI states, ViewModels and repositories
-  in their packages, no `domain` package without a use case, and no mapper named after a layer
-* no product analytics in `data` or `domain` code: those layers take `DiagnosticsReporter` for
-  breadcrumbs and failures, and `TelemetryCollection` where they apply consent, never
-  `TelemetryRepository`, `AnalyticsReporter`, analytics events or the analytics SDK.
-  `:library:integration:firebase`, the telemetry transport, is the one exception
+* the package vocabulary and file placement of the `layered-tree-review` skill: no `presentation`, `datasource` or singular layer packages, DTOs, use cases, UI states, ViewModels and repositories in their packages, no `domain` package without a use case, and no mapper named after a layer
+* no product analytics in `data` or `domain` code: those layers take `DiagnosticsReporter` for breadcrumbs and failures, and `TelemetryCollection` where they apply consent, never `TelemetryRepository`, `AnalyticsReporter`, analytics events or the analytics SDK. `:library:integration:firebase`, the telemetry transport, is the one exception
 
 These rules are build-enforced inside App Toolkit.
 
-Consumer applications should follow the equivalent architectural rules, but do not claim they are
-build-enforced unless that repository actually contains equivalent verification.
+Consumer applications should follow the equivalent architectural rules, but do not claim they are build-enforced unless that repository actually contains equivalent verification.
 
 ### Environment problems
 
@@ -953,8 +812,7 @@ Do not add an abstraction only because it makes mocking easier.
 
 Do not delete or weaken a test simply to make the suite green.
 
-If a failing test existed before the change, identify it as a pre-existing failure rather than
-silently ignoring it.
+If a failing test existed before the change, identify it as a pre-existing failure rather than silently ignoring it.
 
 ## Change discipline
 
@@ -975,13 +833,11 @@ Do not:
 
 A small correct patch is preferred to a large cleanup attached to the same task.
 
-If broader cleanup is genuinely required to make the requested change correct, keep it directly
-connected to the task and explain why.
+If broader cleanup is genuinely required to make the requested change correct, keep it directly connected to the task and explain why.
 
 ## Writing style
 
-Use `writing-style` for all project writing: documentation, README files, changelogs, release notes,
-KDoc, code comments, commit messages, and user-facing technical copy. The skill holds the rules.
+Use `writing-style` for all project writing: documentation, README files, changelogs, release notes, KDoc, code comments, commit messages, and user-facing technical copy. The skill holds the rules.
 
 ## Completion report
 

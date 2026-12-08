@@ -20,7 +20,10 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.ShellAnalytics
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -37,5 +40,20 @@ class MainAnalyticsTest {
     @Test
     fun `the start screens before onboarding are not a choice of workspace`() {
         assertNull(startWorkspaceOf(StartupScreen))
+    }
+
+    @Test
+    fun `paint chips app entry event reports the paint_chips_widget entry point`() {
+        val event = paintChipsAppEntryEvent()
+
+        assertEquals(ShellAnalytics.Events.APP_ENTRY, event.name)
+        assertEquals(
+            mapOf(
+                ShellAnalytics.Params.ENTRY_POINT to AnalyticsValue.Str(
+                    AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT,
+                ),
+            ),
+            event.params,
+        )
     }
 }

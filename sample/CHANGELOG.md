@@ -6,10 +6,7 @@
 
 ### Added
 
-- Paint Chips, the home screen widget from Android 12's Easter egg, is back on Android 12 and
-  later. It shows your dynamic system colours as a grid of labelled chips that adds palettes and
-  tones as you resize it, and follows wallpaper and theme changes. Tap a chip to open that colour
-  in Material Colors, where you can copy it.
+- Paint Chips, the home screen widget from Android 12's Easter egg, is back on Android 12 and later. It shows your dynamic system colours as a grid of labelled chips that adds palettes and tones as you resize it, and follows wallpaper and theme changes. Tap a chip to open that colour in the Material Colors sheet, where you can copy it.
 - Material Colors can add the Paint Chips widget to your home screen, on launchers that allow it.
 
 ### Improved
@@ -187,8 +184,7 @@
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -216,8 +212,7 @@
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -244,8 +239,7 @@
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -261,19 +255,16 @@
 
 **Version:** `26.08.9`
 
-Reliability-focused release with major improvements to startup, onboarding, Quick Tools, and the way
-App Toolkit communicates one-time UI actions.
+Reliability-focused release with major improvements to startup, onboarding, Quick Tools, and the way App Toolkit communicates one-time UI actions.
 
 ### Changed
 
-- Reworked Quick Tools architecture to more closely follow the project's current architecture
-  conventions.
+- Reworked Quick Tools architecture to more closely follow the project's current architecture conventions.
 - Quick Tools categories now remember whether they were expanded or collapsed.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -292,8 +283,7 @@ App Toolkit communicates one-time UI actions.
 
 **Version:** `26.08.8`
 
-Major structural update that separated reusable App Toolkit responsibilities from Sample
-App-specific features much more clearly.
+Major structural update that separated reusable App Toolkit responsibilities from Sample App-specific features much more clearly.
 
 ### Added
 
@@ -303,17 +293,14 @@ App-specific features much more clearly.
 
 ### Changed
 
-- Rebuilt the Sample App into dedicated app, core, feature, navigation, integration, and widget
-  modules.
+- Rebuilt the Sample App into dedicated app, core, feature, navigation, integration, and widget modules.
 - Reorganized Sample App packages around clearer feature ownership.
 - Updated the Sample App to demonstrate the new App Toolkit integration model.
-- Removed battery percentage, battery temperature, and battery Quick Settings tools after moving
-  that functionality out of the Sample App.
+- Removed battery percentage, battery temperature, and battery Quick Settings tools after moving that functionality out of the Sample App.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -338,8 +325,7 @@ App-specific features much more clearly.
 
 **Version:** `26.07.2`
 
-Feature-heavy Sample App release alongside continued refinement of App Toolkit's reusable navigation
-and UI foundations.
+Feature-heavy Sample App release alongside continued refinement of App Toolkit's reusable navigation and UI foundations.
 
 ### Added
 
@@ -348,24 +334,19 @@ and UI foundations.
 - Added distinctive visual backgrounds for Toolkit Tile icons.
 - Added the **Material Colors** Quick Tool.
 - Added a new landing screen with Quick Tools previews.
-- Added richer app-detail quick actions for notifications, permissions, storage, battery settings,
-  sharing, and system settings.
-- Added richer app information including installation state, version information, repository links,
-  and privacy policy information.
+- Added richer app-detail quick actions for notifications, permissions, storage, battery settings, sharing, and system settings.
+- Added richer app information including installation state, version information, repository links, and privacy policy information.
 
 ### Changed
 
-- Integrated Favorites into Apps & Tools instead of maintaining a separate top-level Favorites
-  destination.
-- Moved settings, Help, permissions, ads, licenses, and related toolkit screens into the main
-  application navigation hierarchy.
+- Integrated Favorites into Apps & Tools instead of maintaining a separate top-level Favorites destination.
+- Moved settings, Help, permissions, ads, licenses, and related toolkit screens into the main application navigation hierarchy.
 - Updated the Sample App to demonstrate the newer Navigation 3 architecture.
 - Added centralized Sample App version generation and release metadata.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -390,8 +371,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -409,8 +389,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -454,8 +433,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -480,8 +458,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -507,8 +484,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -527,8 +503,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -542,8 +517,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -557,8 +531,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -590,8 +563,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
@@ -626,8 +598,7 @@ and UI foundations.
 
 ### Changed
 
-- Existing Quick Settings tiles may need to be removed and added again after this update because
-  their service component names changed.
+- Existing Quick Settings tiles may need to be removed and added again after this update because their service component names changed.
 
 ### Improved
 
