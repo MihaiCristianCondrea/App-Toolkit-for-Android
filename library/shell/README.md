@@ -311,8 +311,8 @@ Koin with the theme and display repositories `AppTheme` reads, over `FakePrefere
   stacks already hold it. Work that needs the activity (a permission request, a consent form, a
   review or update flow, a purchase) is done from the page, through `LocalActivity.current`.
   The exception is a screen another app opens over itself, where back must return to that app:
-  that activity hosts its own `ShellHost` with a graph of pages only, as the Toolkit's
-  `PermissionUsageActivity` does for Android's permission manager.
+  that activity draws its one page without the shell, as `PermissionsActivity` in
+  `:library:feature:permissions` does for Android's permission manager.
 - **The start is decided before the first frame.** `resolveStart` may read stored state and is
   awaited with the settings; `onReady` then tells the activity it can drop its splash screen. The
   decision is saved, so a recreated activity draws at once instead of deciding again; its

@@ -14,8 +14,6 @@ through Gradle `api` dependencies.
   granular lists `appToolkitModules` composes.
 - `toolkitGraph { }` and `ShellGraphBuilder.toolkitScreens()`, which register the Toolkit's pages in
   an app's shell graph. See [Navigation](#navigation).
-- `PermissionUsageActivity` and `permissionUsageGraph()`: the screen Android opens from the
-  information icon beside the app. See [Permission usage](#permission-usage).
 - Host-to-library composition using `AppToolkitHostBuildConfig` and overridable host bindings
   (`LegalLinks`, `StartupPermissions`, `ApplicationStartup`, `StartupDestinations`,
   `SettingsLocalDataSource`, `SettingsSearchDataSource`, and `OnboardingPagesDataSource`).
@@ -208,37 +206,6 @@ and warm launches through the existing intent handling. No separate settings act
 permission is needed. The entry's availability and label depend on the Android Settings app.
 Back follows the host's navigation stack, including any page that was open before the intent.
 The action opens ordinary settings only; it is not proof that the caller is the system.
-
-## Permission usage
-
-Android's permission manager (from each permission's page) and its privacy dashboard show an
-information icon beside an app that declares an activity for `VIEW_PERMISSION_USAGE` and
-`VIEW_PERMISSION_USAGE_FOR_PERIOD`, protected by `START_VIEW_PERMISSION_USAGE`. This module's
-manifest declares `PermissionUsageActivity` for both, so every app built on the Toolkit gets the
-icon without declaring anything. Tapping it opens the privacy page.
-The activity declares its own AppCompat window theme so a host can use a different app theme.
-
-- **Only the system can open it.** `START_VIEW_PERMISSION_USAGE` is held by the permission
-  controller alone, which is why the activity may be exported.
-- **It opens over the system's settings.** It is a second activity on purpose: routing the intent
-  to the app's own activity would bring the app's task forward (for a `singleTask` activity, push
-  the page onto whatever the person had open) and back would stay in the app. Its empty
-  `taskAffinity` keeps it out of the app's task even when the caller starts a new one.
-- **It is a shell of its own.** It hosts `ShellHost` with `permissionUsageGraph()`, a graph of
-  pages only: the privacy page as its start, and the permissions, ads and diagnostics pages it
-  links to. Back from the privacy page, gesture or arrow, finishes it.
-- **It uses the Toolkit's pages.** It cannot see the app's graph, so a page the app registered for
-  one of these keys is not used here, though it uses the host's `LegalLinks` binding. An app that
-  wants its own screen removes this one and declares its own:
-
-```xml
-<activity
-    android:name="com.mihaicristiancondrea.android.libs.apptoolkit.app.privacy.ui.PermissionUsageActivity"
-    tools:node="remove" />
-```
-
-`PermissionUsageActivityTest` launches it under Robolectric with both actions, and
-`ManifestContractTest` checks its declaration.
 
 ## Architecture guards
 

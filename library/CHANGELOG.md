@@ -120,6 +120,10 @@
 
 ### Changed
 
+- Android's permission manager and privacy dashboard open `PermissionsActivity` from
+  `:library:feature:permissions`, which shows the permission catalogue under its own back arrow,
+  instead of the privacy page. Its intent actions, `START_VIEW_PERMISSION_USAGE` protection, empty
+  task affinity and back behaviour are unchanged. Its theme is `PermissionsActivityTheme`.
 - The Mobile Ads SDK starts only once UMP allows ad requests. `AppOpenAdController.initializeAds`
   waits for `ConsentRepository.canRequestAds` as well as the ads setting, and every ad surface waits
   for that one initialization, so no ad is requested before UMP permits it. Consent from an earlier
@@ -285,7 +289,6 @@
   keeps the existing values and keys.
 - Toolkit preference keys live in their owning modules' data layers. Use the owning repository
   or data source in place of `DataStoreNamesConstants`.
-- The permission usage activity theme is now `LibraryPermissionUsageTheme`.
 - Load `dataStoreModule`, `consentModule` and `updateModule` as properties in Koin setup.
 - The Permissions page lists the permissions in the host's installed manifest, including
   those merged from dependencies. Load `permissionsModule` from `feature.permissions.di` in
@@ -459,6 +462,8 @@
 
 ### Removed
 
+- `PermissionUsageActivity`, `permissionUsageGraph()` and `LibraryPermissionUsageTheme` from
+  `:library:apptoolkit`. `PermissionsActivity` replaces them.
 - The analytics constant objects that only named removed events: `AdvancedSettingsPreferenceKeys`,
   `DisplaySettingsActionNames`, `DisplaySettingsPreferenceKeys`, `FaqActionNames`,
   `IssueReporterActionNames`, `IssueReporterParams`, `OnboardingActionNames` and

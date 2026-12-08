@@ -17,8 +17,8 @@ privacy overrides, legal-link bindings, localized resources, or tests belong her
 - `PrivacyScreen`, `PrivacyViewModel`, `PrivacySettingsSearchDataSource`,
   `privacySettingsScreen()`, `privacyModule`, and the shared privacy strings, owned by
   [`:library:feature:privacy`](../../../library/feature/privacy/README.md).
-- `PermissionUsageActivity` and `permissionUsageGraph()`, owned by
-  [`:library:apptoolkit`](../../../library/apptoolkit/README.md).
+- `PermissionsActivity`, the page Android's permission manager opens, owned by
+  [`:library:feature:permissions`](../../../library/feature/permissions/README.md).
 - Consent collection and host consent requests, owned by `:library:integration:consent` and wired
   by `:sample:app`.
 - The root Settings row that opens `PrivacySettingsScreen`, owned by

@@ -89,7 +89,7 @@ tasks.withType<Test>().configureEach {
 dependencies {
     api(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
-    // `PermissionUsageActivityTest` launches the activity under Robolectric, which runs on JUnit 4.
+    // `HostSettingsSearchTest` composes under Robolectric, which runs on JUnit 4.
     testImplementation(dependencyNotation = libs.androidx.compose.ui.test.junit4)
     testImplementation(dependencyNotation = libs.androidx.test.ext.junit)
     testRuntimeOnly(dependencyNotation = libs.test.junit.vintage.engine)

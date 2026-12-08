@@ -38,6 +38,8 @@ android {
     }
 
     testOptions {
+        // `PermissionsActivityTest` resolves the activity from this module's manifest and theme.
+        unitTests.isIncludeAndroidResources = true
         unitTests.all { test ->
             test.jvmArgs(
                 "--add-opens=java.base/java.io=ALL-UNNAMED",
@@ -55,8 +57,12 @@ android {
 
 dependencies {
     implementation(project(":library:core:system"))
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core.ktx)
     testImplementation(project(":library:core:testing"))
+    testImplementation(project(":library:core:datastore"))
+    // `PermissionsActivityTest` launches the activity under Robolectric, which runs on JUnit 4.
+    testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.ext.junit)
     testRuntimeOnly(libs.test.junit.vintage.engine)
     api(project(":library:core:common"))

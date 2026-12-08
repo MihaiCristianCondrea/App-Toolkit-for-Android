@@ -123,8 +123,9 @@ The target SDK remains 37 and the minimum SDK remains 26.
   start screens while onboarding is not done, the stored start page after. The splash screen stays
   up until `onReady`, so a default tab never flashes before the chosen one, and first launch no
   longer leaves for a second activity.
-- Android's permission manager and privacy dashboard open the privacy page through the Toolkit's
-  built-in `PermissionUsageActivity`, so this manifest declares nothing for them.
+- Android's permission manager and privacy dashboard open the permissions page through
+  `PermissionsActivity` from `:library:feature:permissions`, so this manifest declares nothing for
+  them.
 - The graph keeps the bottom-bar native ad and its configuration, with `enabled = false` to avoid
   a persistent ad beside navigation. Ads within feature content and the default empty/error screens
   remain available.

@@ -19,9 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.app
 
 import org.junit.jupiter.api.Test
 import java.io.File
-import kotlin.test.assertContains
 import kotlin.test.assertEquals
-import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 
 /**
@@ -85,23 +83,6 @@ class ManifestContractTest {
             assertEquals(value, untranslatableStringValue(defaultResources, name))
             assertEquals(listOf(TOOLKIT_IDENTITY_RESOURCES), libraryResourceDefinitions(name))
         }
-    }
-
-    /** The entry point opens over the system's settings, never inside the app's own task. */
-    @Test
-    fun `the permission usage entry point is built in and only the system can open it`() {
-        val manifest = File(repositoryRoot, APPTOOLKIT_MANIFEST).readText().replace(XML_COMMENT, "")
-        val entry = Regex("""<activity\b[^>]*\.PermissionUsageActivity".*?</activity>""", RegexOption.DOT_MATCHES_ALL)
-            .find(manifest)?.value
-
-        assertNotNull(entry)
-        assertContains(entry, "android:exported=\"true\"")
-        assertContains(entry, "android:permission=\"android.permission.START_VIEW_PERMISSION_USAGE\"")
-        assertContains(entry, "android.intent.action.VIEW_PERMISSION_USAGE\"")
-        assertContains(entry, "android.intent.action.VIEW_PERMISSION_USAGE_FOR_PERIOD\"")
-        assertContains(entry, "android.intent.category.DEFAULT")
-        assertContains(entry, "android:taskAffinity=\"\"")
-        assertContains(entry, "android:theme=\"@style/LibraryPermissionUsageTheme\"")
     }
 
     @Test
