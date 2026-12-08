@@ -436,12 +436,22 @@
   billing was disconnected is consumed or acknowledged instead of waiting for the next launch.
 - A consent request no longer waits forever for UMP. Updating the consent information and loading
   the form, which nobody interacts with, fail after 30 seconds without an answer; a shown form still
-  waits for the person, and ends with `HOST_UNAVAILABLE` when its activity is destroyed, so the
-  recreated activity can ask again. A timeout never grants consent.
+  waits for the person, and the caller stops waiting with `HOST_UNAVAILABLE` when the form's
+  activity is destroyed. A timeout never grants consent.
 - A UMP answer that arrives after a consent request timed out or was cancelled has no effect: it no
   longer goes on to load and show a form for an obsolete request.
 - A consent request no longer starts UMP while an earlier UMP operation has not answered, which a
   timeout or cancellation could otherwise allow. It waits up to five seconds for it, then fails.
+- Ads settings' personalized ads row opens UMP's privacy options form
+  (`UserMessagingPlatform.showPrivacyOptionsForm`), the form Google documents for changing consent
+  choices later, instead of loading and re-showing the consent form. `requestConsent(showIfRequired
+  = false)` now means that form.
+- `UmpConsentRemoteDataSource` runs one round trip at a time even when called directly and
+  concurrently, so two callers can no longer interleave UMP steps.
+- A caller's own `withTimeout` or cancellation around a consent request reaches the caller as a
+  cancellation instead of being turned into a `ConsentException`.
+- Destroying a shown form's activity no longer counts as UMP having finished with the form, which
+  Google does not document: a new consent request waits for UMP's own answer before calling UMP.
 
 ### Removed
 

@@ -30,8 +30,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 interface ConsentRepository {
 
     /**
-     * Updates the consent information and shows the consent form: only when UMP requires it when
-     * [showIfRequired] is true, always otherwise. Returns once the round trip has ended. A caller
+     * Updates the consent information and shows the consent form when UMP requires it when
+     * [showIfRequired] is true, or UMP's privacy options form, where a person changes their choices
+     * later, when it is false. Returns once the round trip has ended. A caller
      * that asks while a matching round trip is running waits for that one instead of starting
      * another.
      *

@@ -56,14 +56,17 @@ flowchart TD
     Repo --> Flight
     Flight -->|yes| Join[Await the shared round trip]
     Flight -->|no| UMP[UmpConsentRemoteDataSource]
-    UMP --> Previous{Earlier UMP call answered?}
+    UMP --> Previous{No other round trip, earlier UMP call answered?}
     Previous -->|not within 5 s| Result[Request completes or throws]
     Previous -->|yes| Refresh[UMP consent-info refresh, at most 30 s]
-    Refresh --> Callback{Form required or explicitly requested?}
-    Callback -->|yes and host can show form| Load[Load form, at most 30 s]
-    Load -->|host can still show form| Form[Show form until dismissed or host destroyed]
+    Refresh --> Mode{showIfRequired?}
+    Mode -->|false| Privacy[showPrivacyOptionsForm until dismissed]
+    Mode -->|true| Callback{Consent status REQUIRED?}
+    Callback -->|yes and host can show form| Load[Load consent form, at most 30 s]
+    Load -->|host can still show form| Form[Show consent form until dismissed]
     Callback -->|no| Result
     Form --> Result
+    Privacy --> Result
 ```
 
 ## Architectural decisions
@@ -76,7 +79,7 @@ flowchart TD
   cannot disagree.
 - Matching callers await the same consent round trip. `requestConsent()` completes after the
   request succeeds or throws its failure, without emitting loading or result states.
-- `showIfRequired` is part of the in-flight key because an explicit privacy-form request cannot be
+- `showIfRequired` is part of the in-flight key because a privacy options form request cannot be
   satisfied by a weaker conditional request.
 - Host validity (`host.activity.isAvailable`, checking finishing, destroyed, and configuration
   changes) is verified before SDK work and after reading the AdMob app id;
@@ -97,23 +100,36 @@ flowchart TD
 
 `UmpConsentRemoteDataSource` runs UMP's steps one at a time instead of through
 `loadAndShowConsentFormIfRequired`, which loads and shows in one call and so cannot tell a form that
-never loads from a person still reading it. It updates the consent information, then, when the
-status is `REQUIRED` (or the form was asked for explicitly), loads the form and shows it.
+never loads from a person still reading it. It updates the consent information, then:
+
+- with `showIfRequired = true`, loads and shows the consent form when the status is `REQUIRED`,
+  which is what Google documents `loadAndShowConsentFormIfRequired` to do;
+- with `showIfRequired = false`, the privacy options entry (Ads settings' personalized ads row),
+  calls `UserMessagingPlatform.showPrivacyOptionsForm`, the form Google documents for a person
+  changing their choices later. UMP preloads or loads it itself, and answers with an error, shown
+  as `FORM_FAILED`, when no privacy options apply to this person.
 
 - **Bounded steps.** Nobody interacts with the app during the update and the form load, so each
   fails after 30 seconds without an answer (`INFO_UPDATE_TIMEOUT_MS`, `FORM_LOAD_TIMEOUT_MS`):
   `REQUEST_FAILED` for the update, `FORM_FAILED` for the load.
-- **Unbounded form.** A shown form waits as long as the person needs. It ends when the person
-  dismisses it, or with `HOST_UNAVAILABLE` when its activity is destroyed, rotation included,
-  since the form goes with the activity.
+- **Unbounded form.** A shown form waits as long as the person needs. When its activity is
+  destroyed, rotation included, the caller stops waiting with `HOST_UNAVAILABLE`. Google does not
+  document that this ends UMP's form operation, so it is not assumed: the call stays outstanding
+  until UMP's dismissed listener runs.
 - **Late and duplicate answers.** Each step takes UMP's first answer only. An answer that arrives
-  after a timeout or cancellation is ignored: it shows no form and completes no request.
-- **No overlapping UMP work.** Cancelling a coroutine does not cancel UMP. Until UMP answers a step
-  a round trip stopped waiting for, a new round trip waits for it for at most five seconds
-  (`PREVIOUS_CALL_WAIT_MS`) and otherwise fails with `REQUEST_FAILED` without calling UMP.
+  after a timeout, a cancellation or the activity's destruction is ignored: it shows no form and
+  completes no request.
+- **No overlapping UMP work.** One round trip runs at a time inside the data source, even when it is
+  called directly and concurrently rather than through the repository. Cancelling a coroutine does
+  not cancel UMP, so until UMP answers a step a round trip stopped waiting for, a new round trip
+  waits for it as well. Each wait lasts at most five seconds (`PREVIOUS_CALL_WAIT_MS`); then the
+  new round trip fails with `REQUEST_FAILED` without calling UMP.
+- **The caller's own timeout.** A caller that wraps the request in its own `withTimeout` or
+  cancels it gets a cancellation, as coroutines expect, never a `ConsentException`. Only the
+  data source's own step timeouts become `REQUEST_FAILED` or `FORM_FAILED`.
 - **Recovery.** A round trip ends on its own once its bounded steps time out or its form's activity
-  is destroyed, so the recreated activity or a later resume can ask again. The repository keeps
-  its single-flight and stale-host rules on top of this.
+  is destroyed, so the recreated activity or a later resume can ask again as soon as UMP has
+  answered. The repository keeps its single-flight and stale-host rules on top of this.
 - **Never a grant.** A failure, a timeout or a cancellation leaves the stored and applied consent as
   it was.
 
@@ -138,8 +154,11 @@ starting overlapping SDK work. The active operation stays tracked until it answe
 
 If UMP never answers a step at all, consent requests fail fast with `REQUEST_FAILED` until it
 does or the process restarts, rather than risk overlapping UMP work. The consent already stored
-stays applied. On an activity that is not a `LifecycleOwner`, the destruction of a shown form's
-activity cannot be observed, so that form is waited for until UMP dismisses it.
+stays applied. Whether UMP calls a form's dismissed listener when its activity is destroyed is not
+documented and needs checking on a device: if it does not, consent requests after a rotation
+during a shown form fail this way until the process restarts. On an activity that is not a
+`LifecycleOwner`, the destruction of a shown form's activity cannot be observed, so that form is
+waited for until UMP dismisses it.
 
 ## Migration notes
 

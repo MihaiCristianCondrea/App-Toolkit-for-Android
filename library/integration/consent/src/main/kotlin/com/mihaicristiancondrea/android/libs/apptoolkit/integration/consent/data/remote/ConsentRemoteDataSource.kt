@@ -26,8 +26,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 interface ConsentRemoteDataSource {
 
     /**
-     * Updates the consent information, then shows the form: only when UMP requires it when
-     * [showIfRequired] is true, always otherwise. Returns once the round trip has ended. UMP needs
+     * Updates the consent information, then shows the consent form when UMP requires it when
+     * [showIfRequired] is true, or UMP's privacy options form, for changing choices later, when
+     * it is false. Returns once the round trip has ended. UMP needs
      * its entry points called on the main thread.
      *
      * Steps nobody interacts with (the update and the form load) are bounded and fail when UMP does
