@@ -538,6 +538,60 @@ class UmpConsentRemoteDataSourceTest {
     }
 
     @Test
+    fun `a wait for the round trip that ends as the lock frees never leaves it locked`() = runTest {
+        val consentInfo = consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        val consentForm = mockk<ConsentForm>()
+        var dismiss: ConsentForm.OnConsentFormDismissedListener? = null
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers { dismiss = secondArg() }
+        val dataSource = dataSource(testScheduler)
+
+        val first = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
+        runCurrent()
+        val waiting = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
+        // The form is dismissed, freeing the lock, at the very moment the second caller's wait ends.
+        launch {
+            kotlinx.coroutines.delay(ConsentTimeoutConstants.PREVIOUS_CALL_WAIT_MS)
+            every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.NOT_REQUIRED
+            dismiss!!.onConsentFormDismissed(null)
+        }
+        assertTrue(first.await().isSuccess)
+        waiting.await()
+
+        // Whichever way that race went, the lock is free: a later request runs at once.
+        val startedAt = testScheduler.currentTime
+        dataSource.requestConsent(host = host(), showIfRequired = true)
+        assertEquals(startedAt, testScheduler.currentTime)
+    }
+
+    @Test
+    fun `a caller cancelled while waiting for the round trip leaves nothing locked`() = runTest {
+        val consentInfo = consentInfo(status = ConsentInformation.ConsentStatus.REQUIRED)
+        val consentForm = mockk<ConsentForm>()
+        var dismiss: ConsentForm.OnConsentFormDismissedListener? = null
+        every { UserMessagingPlatform.loadConsentForm(any(), any(), any()) } answers {
+            secondArg<UserMessagingPlatform.OnConsentFormLoadSuccessListener>().onConsentFormLoadSuccess(consentForm)
+        }
+        every { consentForm.show(any(), any()) } answers { dismiss = secondArg() }
+        val dataSource = dataSource(testScheduler)
+
+        val first = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
+        runCurrent()
+        val cancelled = launch { dataSource.requestConsent(host = host(), showIfRequired = true) }
+        runCurrent()
+        cancelled.cancel()
+        every { consentInfo.consentStatus } returns ConsentInformation.ConsentStatus.NOT_REQUIRED
+        dismiss!!.onConsentFormDismissed(null)
+        assertTrue(first.await().isSuccess)
+
+        val startedAt = testScheduler.currentTime
+        dataSource.requestConsent(host = host(), showIfRequired = true)
+        assertEquals(startedAt, testScheduler.currentTime)
+    }
+
+    @Test
     fun `a caller's own timeout reaches the caller as cancellation, not as a consent failure`() = runTest {
         consentInfo(answers = mutableListOf({ _ -> }))
 

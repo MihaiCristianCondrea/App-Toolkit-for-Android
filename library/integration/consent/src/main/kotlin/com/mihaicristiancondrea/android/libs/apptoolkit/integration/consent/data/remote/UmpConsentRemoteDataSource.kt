@@ -95,20 +95,24 @@ class UmpConsentRemoteDataSource(
     ) {
         val parameters = buildRequestParameters()
         withContext(dispatchers.main) {
-            val started: Boolean = withTimeoutOrNull(ConsentTimeoutConstants.PREVIOUS_CALL_WAIT_MS.milliseconds) {
-                roundTrip.lock()
-                true
-            } ?: false
-            if (!started) {
-                throw consentFailure(
-                    reason = ConsentException.Reason.REQUEST_FAILED,
-                    message = "Another consent request is still running; not starting another.",
-                )
-            }
+            // Set the moment the lock is held. A timeout can fire after lock() has returned but
+            // before the block does, making withTimeoutOrNull return null while the lock is held;
+            // the flag, not the block's result, decides whether to proceed and to unlock.
+            var locked = false
             try {
+                withTimeoutOrNull(ConsentTimeoutConstants.PREVIOUS_CALL_WAIT_MS.milliseconds) {
+                    roundTrip.lock()
+                    locked = true
+                }
+                if (!locked) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.REQUEST_FAILED,
+                        message = "Another consent request is still running; not starting another.",
+                    )
+                }
                 runRoundTrip(host = host, showIfRequired = showIfRequired, parameters = parameters)
             } finally {
-                roundTrip.unlock()
+                if (locked) roundTrip.unlock()
             }
         }
     }

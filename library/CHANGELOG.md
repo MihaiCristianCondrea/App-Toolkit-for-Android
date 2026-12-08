@@ -447,7 +447,8 @@
   choices later, instead of loading and re-showing the consent form. `requestConsent(showIfRequired
   = false)` now means that form.
 - `UmpConsentRemoteDataSource` runs one round trip at a time even when called directly and
-  concurrently, so two callers can no longer interleave UMP steps.
+  concurrently, so two callers can no longer interleave UMP steps. A wait for that round trip whose timeout fires just as the
+  lock is acquired no longer leaves it held, which would have failed every later consent request.
 - A caller's own `withTimeout` or cancellation around a consent request reaches the caller as a
   cancellation instead of being turned into a `ConsentException`.
 - Destroying a shown form's activity no longer counts as UMP having finished with the form, which

@@ -123,7 +123,9 @@ never loads from a person still reading it. It updates the consent information, 
   called directly and concurrently rather than through the repository. Cancelling a coroutine does
   not cancel UMP, so until UMP answers a step a round trip stopped waiting for, a new round trip
   waits for it as well. Each wait lasts at most five seconds (`PREVIOUS_CALL_WAIT_MS`); then the
-  new round trip fails with `REQUEST_FAILED` without calling UMP.
+  new round trip fails with `REQUEST_FAILED` without calling UMP. The round-trip lock is released by
+  whoever acquired it, even when the wait's timeout fires just as the lock is acquired, which
+  `withTimeoutOrNull` allows, so no timing can leave it held.
 - **The caller's own timeout.** A caller that wraps the request in its own `withTimeout` or
   cancels it gets a cancellation, as coroutines expect, never a `ConsentException`. Only the
   data source's own step timeouts become `REQUEST_FAILED` or `FORM_FAILED`.
