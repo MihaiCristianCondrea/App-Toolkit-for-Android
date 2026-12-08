@@ -223,8 +223,8 @@ class DefaultConsentRepositoryTest {
         }
 
     /**
-     * The remote data source ends a round trip whose form went with its destroyed activity, so the
-     * recreated activity's request, waiting meanwhile, starts its own instead of failing.
+     * The destroyed activity's round trip ends when UMP answers its form, here with an error; the
+     * recreated activity's request, waiting meanwhile, then starts its own instead of failing.
      */
     @Test
     fun `a round trip ended by activity recreation lets the recreated activity start afresh`() =
@@ -246,6 +246,31 @@ class DefaultConsentRepositoryTest {
             assertEquals(2, remote.requestCount)
             remote.complete()
             assertTrue(recreated.await().isSuccess)
+        }
+
+    /**
+     * Cancelling a coroutine does not cancel UMP. The round trip lives in the repository's scope,
+     * so it stays tracked after its only caller is cancelled, and the next request joins it instead
+     * of starting a second, overlapping UMP request.
+     */
+    @Test
+    fun `a cancelled caller leaves the round trip tracked, so the next request joins it`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val host = FakeConsentHost()
+
+            val cancelled = requestAsync(repository, host = host)
+            runCurrent()
+            cancelled.cancel()
+            runCurrent()
+            val next = requestAsync(repository, host = host)
+            runCurrent()
+
+            assertEquals(1, remote.requestCount)
+            remote.complete()
+            assertTrue(next.await().isSuccess)
+            assertEquals(1, remote.requestCount)
         }
 
     @Test

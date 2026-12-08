@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 
 /**
  * One UMP consent round trip.
@@ -28,13 +29,11 @@ interface ConsentRemoteDataSource {
     /**
      * Updates the consent information, then shows the consent form when UMP requires it when
      * [showIfRequired] is true, or UMP's privacy options form, for changing choices later, when
-     * it is false. Returns once the round trip has ended. UMP needs
-     * its entry points called on the main thread.
+     * it is false. Returns once the round trip has ended. UMP needs its entry points called on the
+     * main thread.
      *
-     * Steps nobody interacts with (the update and the form load) are bounded and fail when UMP does
-     * not answer; a shown form waits for the person. Cancelling the caller does not cancel UMP: an
-     * implementation must keep a late answer from having any effect, and must not start UMP again
-     * while an earlier operation has not answered.
+     * Cancelling the caller does not cancel UMP, so an implementation must keep a late answer from
+     * having any effect. Callers must not overlap round trips; [ConsentRepository] ensures it.
      *
      * @param host The UI host needed by the UMP SDK.
      * @throws ConsentException when UMP fails or [host] can no longer show a form.

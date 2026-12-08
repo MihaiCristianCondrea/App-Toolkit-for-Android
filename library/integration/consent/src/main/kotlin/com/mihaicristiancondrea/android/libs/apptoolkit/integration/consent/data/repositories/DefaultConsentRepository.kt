@@ -89,11 +89,10 @@ class DefaultConsentRepository(
      * A stale host is waited for at most [ConsentTimeoutConstants.STALE_REQUEST_WAIT_MS]; a timeout fails the new caller
      * and leaves the active operation tracked, so it cannot overlap another SDK request.
      *
-     * Recovery: the remote data source bounds the steps nobody interacts with and ends a shown form
-     * whose activity is destroyed, so a round trip stuck on a gone host ends on its own and a later
-     * request, from the recreated activity for instance, starts afresh. The remote data source also
-     * refuses to start UMP while an earlier UMP operation has not answered, since cancelling a
-     * coroutine does not cancel UMP. No failure or timeout changes the stored or applied consent.
+     * The round trip runs in [requestScope], not in the caller: a caller that is cancelled stops
+     * waiting, but the round trip, and UMP's operation within it, stay tracked until UMP answers, so
+     * a later request joins or waits for it rather than overlapping it. No failure changes the
+     * stored or applied consent.
      */
     override suspend fun requestConsent(
         host: ConsentHost,
