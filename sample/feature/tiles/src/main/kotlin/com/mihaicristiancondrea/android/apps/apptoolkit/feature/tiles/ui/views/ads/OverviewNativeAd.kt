@@ -25,7 +25,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effec
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
 
-/** Load once per screen and expose a slot only after an ad is ready, leaving no empty spacing. */
+/**
+ * Loads the screen's native ad and exposes a slot once it is ready. Hiding the slot through
+ * [enabled] keeps its cached ad so the overview can restore its full height in the same frame.
+ */
 @Composable
 internal fun rememberOverviewNativeAd(
     placementKey: String,
@@ -34,15 +37,17 @@ internal fun rememberOverviewNativeAd(
 ): (@Composable () -> Unit)? {
     val showAds = rememberAdsEnabled()
     val cache = rememberNativeAdCache()
+    if (!enabled && showAds) return null
+
     val state = rememberNativeAdState(
         adUnitId = adUnitId,
-        enabled = enabled && showAds,
+        enabled = showAds,
         slotName = placementKey,
         cache = cache,
         cacheKey = placementKey,
     )
     val factory = remember { ToolNativeAdViewFactory() }
-    if (!enabled || !showAds || state.ad == null) return null
+    if (!showAds || state.ad == null) return null
 
     val content: @Composable () -> Unit = {
         CompositionLocalProvider(LocalNativeAdViewFactory provides factory) {
