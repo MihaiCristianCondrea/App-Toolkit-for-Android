@@ -40,6 +40,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -72,6 +73,12 @@ class DefaultConsentRepository(
     private val ownsScope: Boolean = requestScope == null
     private val requestScope: CoroutineScope =
         requestScope ?: CoroutineScope(context = SupervisorJob() + dispatchers.main)
+
+    override val canRequestAds: StateFlow<Boolean>
+        get() = remote.canRequestAds
+
+    override val isPrivacyOptionsRequired: StateFlow<Boolean>
+        get() = remote.isPrivacyOptionsRequired
 
     private val requestMutex = Mutex()
     @Volatile

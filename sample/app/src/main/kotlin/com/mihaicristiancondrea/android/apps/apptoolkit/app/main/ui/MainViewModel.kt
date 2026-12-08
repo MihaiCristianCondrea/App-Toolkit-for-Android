@@ -26,13 +26,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.Ma
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
-import com.mihaicristiancondrea.android.apps.apptoolkit.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories.InAppUpdateRepository
@@ -41,11 +36,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.
 import kotlinx.coroutines.Job
 
 /**
- * Runs consent, review, and update requests raised on activity resume. Guards live in this
- * ViewModel so configuration changes do not repeat completed requests. Review and consent run
- * once per ViewModel session; consent with an unavailable host, an interrupted immediate update,
- * and an update request whose host became temporarily unavailable remain eligible for a later
- * resume. The repositories are main-safe, and the update flow talks to Play on the main thread.
+ * Applies the stored consent at startup and runs the review and update requests raised on activity
+ * resume. The session's UMP consent update is App Toolkit's own (`ConsentSessionStartup`). Guards
+ * live in this ViewModel so configuration changes do not repeat completed requests. Review runs
+ * once per ViewModel session; an interrupted immediate update and an update request whose host
+ * became temporarily unavailable remain eligible for a later resume. The repositories are main-safe, and the update flow talks to Play on the main thread.
  */
 class MainViewModel(
     private val consentRepository: ConsentRepository,
@@ -60,13 +55,10 @@ class MainViewModel(
 ) {
 
     private var initialConsentJob: Job? = null
-    private var consentJob: Job? = null
     private var reviewJob: Job? = null
     private var updateJob: Job? = null
 
     private var hasRequestedReview: Boolean = false
-
-    private var hasRequestedConsent: Boolean = false
 
     private var isUpdateSettledForSession: Boolean = false
 
@@ -77,7 +69,6 @@ class MainViewModel(
     override fun handleEvent(event: MainEvent) {
         when (event) {
             MainEvent.ApplyInitialConsent -> applyInitialConsent()
-            is MainEvent.RequestConsent -> requestConsent(host = event.host)
             is MainEvent.RequestReview -> requestReview(host = event.host)
             is MainEvent.RequestInAppUpdate -> requestInAppUpdate(host = event.host)
         }
@@ -95,61 +86,6 @@ class MainViewModel(
                 },
             ) {
                 consentRepository.applyInitialConsent()
-            }
-        }
-    }
-
-    /** Asks once per session, retrying on a later resume if the host became unavailable. */
-    private fun requestConsent(host: ConsentHost) {
-        if (hasRequestedConsent) {
-            breadcrumb(
-                message = "consent_request_skipped",
-                attributes = mapOf(
-                    ExtraKeys.HOST to host.activity::class.java.name,
-                    ExtraKeys.REASON to "already_requested_this_session",
-                ),
-            )
-            return
-        }
-        hasRequestedConsent = true
-
-        val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
-        consentJob = consentJob.restart {
-            launchReport(
-                action = MainOperationNames.REQUEST_CONSENT,
-                extra = hostAttributes,
-                onError = { error ->
-                    breadcrumb(
-                        message = "consent_request_state",
-                        attributes = hostAttributes + mapOf(
-                            ExtraKeys.STAGE to "error",
-                            ExtraKeys.ERROR to error::class.java.simpleName,
-                        ),
-                    )
-                    showMessage(error.toErrorMessage(fallback = UiText.StringResource(R.string.error_failed_to_load_consent_info)))
-                },
-            ) {
-                breadcrumb(
-                    message = "consent_request_state",
-                    attributes = hostAttributes + (ExtraKeys.STAGE to "loading"),
-                )
-                try {
-                    consentRepository.requestConsent(host = host)
-                } catch (error: ConsentException) {
-                    if (error.reason != ConsentException.Reason.HOST_UNAVAILABLE) {
-                        throw error
-                    }
-                    hasRequestedConsent = false
-                    breadcrumb(
-                        message = "consent_request_state",
-                        attributes = hostAttributes + (ExtraKeys.STAGE to "host_unavailable"),
-                    )
-                    return@launchReport
-                }
-                breadcrumb(
-                    message = "consent_request_state",
-                    attributes = hostAttributes + (ExtraKeys.STAGE to "success"),
-                )
             }
         }
     }
@@ -209,7 +145,6 @@ class MainViewModel(
     private object ExtraKeys {
         const val HOST: String = "host"
         const val OUTCOME: String = "outcome"
-        const val STAGE: String = "stage"
         const val ERROR: String = "error"
         const val REASON: String = "reason"
     }

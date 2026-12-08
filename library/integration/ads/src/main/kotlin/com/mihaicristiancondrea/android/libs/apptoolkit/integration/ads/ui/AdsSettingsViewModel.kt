@@ -38,7 +38,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 
 /**
- * Shows and stores the ad preferences, and opens the UMP privacy form. The switches follow the
+ * Shows and stores the ad preferences, and opens UMP's privacy options form, offered only while
+ * UMP requires it ([ConsentRepository.isPrivacyOptionsRequired]). The switches follow the
  * store, so a failed write leaves them where they were, shows an error message, and reports no
  * toggle event. A failed read replaces them with a retryable failure.
  */
@@ -62,6 +63,11 @@ class AdsSettingsViewModel(
 
     init {
         onEvent(event = AdsSettingsEvent.Load)
+        consentRepository.isPrivacyOptionsRequired.collectReport(
+            action = AdsSettingsOperationNames.OBSERVE_PRIVACY_OPTIONS,
+        ) { required ->
+            setState { copy(showPrivacyOptions = required) }
+        }
     }
 
     override fun handleEvent(event: AdsSettingsEvent) {

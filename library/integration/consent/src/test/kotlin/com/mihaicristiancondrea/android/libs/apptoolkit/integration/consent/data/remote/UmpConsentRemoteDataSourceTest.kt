@@ -357,4 +357,65 @@ class UmpConsentRemoteDataSourceTest {
         dismiss!!.onConsentFormDismissed(null)
         assertTrue(request.await().isSuccess)
     }
+
+    @Test
+    fun `ads are allowed right after the update is asked for when earlier consent holds`() = runTest {
+        var update: ConsentInformation.OnConsentInfoUpdateSuccessListener? = null
+        val consentInfo = consentInfo { success -> update = success }
+        every { consentInfo.canRequestAds() } returns true
+        every { consentInfo.privacyOptionsRequirementStatus } returns
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        consentForm()
+        val dataSource = dataSource(testScheduler)
+        assertEquals(false, dataSource.canRequestAds.value)
+
+        val request = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
+        runCurrent()
+
+        // UMP has not answered yet: its answer comes from the earlier session's consent.
+        assertEquals(true, dataSource.canRequestAds.value)
+        assertEquals(true, dataSource.isPrivacyOptionsRequired.value)
+        update!!.onConsentInfoUpdateSuccess()
+        assertTrue(request.await().isSuccess)
+    }
+
+    @Test
+    fun `a failed update keeps what UMP says from the earlier session`() = runTest {
+        val consentInfo = mockk<ConsentInformation>()
+        every { UserMessagingPlatform.getConsentInformation(any()) } returns consentInfo
+        every { consentInfo.requestConsentInfoUpdate(any(), any(), any(), any()) } answers {
+            val formError = mockk<FormError> { every { message } returns "offline" }
+            arg<ConsentInformation.OnConsentInfoUpdateFailureListener>(3).onConsentInfoUpdateFailure(formError)
+        }
+        every { consentInfo.canRequestAds() } returns true
+        every { consentInfo.privacyOptionsRequirementStatus } returns
+            ConsentInformation.PrivacyOptionsRequirementStatus.NOT_REQUIRED
+        val dataSource = dataSource(testScheduler)
+
+        assertFailsWith<ConsentException> { dataSource.requestConsent(host = host(), showIfRequired = true) }
+
+        assertEquals(true, dataSource.canRequestAds.value)
+        assertEquals(false, dataSource.isPrivacyOptionsRequired.value)
+    }
+
+    @Test
+    fun `ads are allowed once the person answers the consent form`() = runTest {
+        val consentInfo = consentInfo()
+        var answered = false
+        every { consentInfo.canRequestAds() } answers { answered }
+        every { consentInfo.privacyOptionsRequirementStatus } returns
+            ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        var dismiss: ConsentForm.OnConsentFormDismissedListener? = null
+        consentForm { listener -> dismiss = listener }
+        val dataSource = dataSource(testScheduler)
+
+        val request = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
+        runCurrent()
+        assertEquals(false, dataSource.canRequestAds.value)
+
+        answered = true
+        dismiss!!.onConsentFormDismissed(null)
+        assertTrue(request.await().isSuccess)
+        assertEquals(true, dataSource.canRequestAds.value)
+    }
 }

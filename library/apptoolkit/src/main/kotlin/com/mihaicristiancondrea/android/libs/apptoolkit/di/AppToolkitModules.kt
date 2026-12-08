@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di
 
 import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
@@ -26,8 +27,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.da
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.di.billingModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.startup.ConsentSdkCrashGuard
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.startup.ConsentSessionStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.di.firebaseModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.startup.FirebaseStartup
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.SupervisorJob
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
@@ -71,6 +75,13 @@ private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module 
                     }
                 }
                 FirebaseStartup.installAppCheck()
+                // After Firebase, as Google's consent mode integration requires: asks UMP for this
+                // session's consent update from the first resumed activity, which is what lets ads start.
+                ConsentSessionStartup(
+                    repository = scope.get(),
+                    diagnostics = scope.get(),
+                    scope = CoroutineScope(context = SupervisorJob() + scope.get<DispatcherProvider>().main),
+                ).install(application = application)
                 scope.get<AdsSettingsRepository>()
                 scope.get<BillingRepository>()
             }

@@ -79,8 +79,8 @@ fun AdsSettingsScreen() {
 }
 
 /**
- * The ads switch, the personalized ads row and the ads note for [state], or its loading or
- * failure state.
+ * The ads switch, the personalized ads row (while UMP requires privacy options) and the ads note
+ * for [state], or its loading or failure state.
  *
  * @param onEvent Receives the events [AdsSettingsViewModel] handles.
  * @param showDisplayAdsSwitch Shows the display ads switch instead of the reduce ads switch.
@@ -108,6 +108,7 @@ internal fun AdsSettingsScreenContent(
             preferences = preferences,
             onEvent = onEvent,
             showDisplayAdsSwitch = showDisplayAdsSwitch,
+            showPrivacyOptions = state.showPrivacyOptions,
             onOpenPrivacyForm = onOpenPrivacyForm,
             onLearnMore = onLearnMore,
             contentPadding = contentPadding,

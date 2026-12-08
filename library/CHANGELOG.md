@@ -109,9 +109,25 @@
 - `BuildInfo.grantsUnsetConsent` in `integration.consent.data.extensions`: whether a consent choice
   the person has not made counts as granted (release builds) or refused (debug builds). The consent
   repository and the diagnostics settings both read it, instead of each repeating the rule.
+- `ConsentRepository.canRequestAds` and `ConsentRepository.isPrivacyOptionsRequired` (and the same
+  on `ConsentRemoteDataSource`): UMP's `canRequestAds()` and privacy options requirement, read right
+  after each consent update is asked for and again when it and any form end. The defaults keep a
+  host's own implementation behaving as before.
+- `ConsentSessionStartup` in `integration.consent.startup`: asks UMP for the session's consent update
+  from the first resumed activity, as Google recommends on every launch, and retries on the next
+  resume when the activity could not show a form. `appToolkitModules` installs it after Firebase.
+- `AppOpenAdController` takes `canRequestAds`, which Koin binds to `ConsentRepository.canRequestAds`.
 
 ### Changed
 
+- The Mobile Ads SDK starts only once UMP allows ad requests. `AppOpenAdController.initializeAds`
+  waits for `ConsentRepository.canRequestAds` as well as the ads setting, and every ad surface waits
+  for that one initialization, so no ad is requested before UMP permits it. Consent from an earlier
+  session allows ads right after the session's consent update is asked for; personalization
+  consent is not required, since Google picks personalized or non-personalized ads.
+- App Toolkit asks UMP for each session's consent update itself. Hosts no longer request consent
+  on resume; a host request that remains joins the library's.
+- The ads settings' personalized ads row shows only when UMP requires privacy options.
 - `LoggedScreenViewModel` no longer sends `vm_op_start` and `vm_op_error` to GA4. They stay
   Crashlytics breadcrumbs, and a failure is still a non-fatal report. In production they were 38%
   of all events. Tests read them through `FakeTelemetryRepository.startedOperations()` and

@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
@@ -72,6 +73,7 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
             adsSdkInitializer = get(),
             adsSettingsRepository = get(),
             diagnostics = get(),
+            canRequestAds = get<ConsentRepository>().canRequestAds,
         )
     } onClose { controller -> controller?.close() }
 

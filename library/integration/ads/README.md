@@ -76,12 +76,13 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 flowchart TD
     Settings[AdsSettingsScreen] --> VM[AdsSettingsViewModel]
     VM --> Repo[AdsSettingsRepository]
-    VM -->|request privacy form| Consent[ConsentRepository]
+    VM -->|privacy options form, row shown only when UMP requires it| Consent[ConsentRepository]
     Repo -->|persist display and reduce settings| Store[AdsPreferencesDataSource]
     Store --> Manager[AppOpenAdController]
     Manifest[Host manifest AdMob application ID] --> Id[AdMobAppIdDataSource]
     Id --> Initializer[DefaultAdsSdkInitializer]
-    Manager -->|when ads enabled| Initializer
+    UMP[ConsentRepository.canRequestAds] --> Manager
+    Manager -->|when ads enabled and UMP allows| Initializer
     Initializer --> Gate{Valid ID?}
     Gate -->|no| Disabled[SDK remains not ready]
     Gate -->|yes, once per process| SDK[Google Mobile Ads]
@@ -106,6 +107,18 @@ flowchart TD
 - Display ads defaults to on and reduce ads to off. Hosts can pass `defaultAdsEnabled = false`
   through `adsIntegrationModule`, `appToolkitFoundationModules` or `appToolkitModules` for builds
   that should start without ads. Stored choices always win.
+- **No ad is requested before UMP allows it.** Google asks apps to check `canRequestAds()` before
+  requesting ads. `AppOpenAdController.initializeAds` initializes the Mobile Ads SDK only once ads
+  are enabled and `ConsentRepository.canRequestAds` is true, and every ad surface (banner, native,
+  App Open) waits for that initialization, so the one shared boundary gates them all. UMP answers
+  `canRequestAds()` right after the session's consent update is asked for, from consent obtained
+  in an earlier session, so returning users get ads almost at once; on a first launch where consent
+  is required, ads start once the person answers the form. `canRequestAds()` does not require
+  personalization consent: Google decides whether to serve personalized or non-personalized ads.
+  The library asks UMP for the update itself (`ConsentSessionStartup`), so hosts orchestrate
+  nothing. Once initialized, the SDK stays initialized for the process.
+- The personalized ads row opens UMP's privacy options form and shows only while
+  `ConsentRepository.isPrivacyOptionsRequired` is true, as Google asks.
 - `DefaultAdsSdkInitializer` (`data/remote`) owns Mobile Ads SDK startup, AdMob application ID
   validation, mutex-protected one-time execution on IO, and `AdsSdkState` readiness publication.
   `AppOpenAdController` (`ui/controllers`) delegates `initializeAds` and `ensureAdsSdkInitialized`

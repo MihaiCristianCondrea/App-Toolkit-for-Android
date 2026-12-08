@@ -51,7 +51,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogDialog
@@ -146,9 +145,6 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun handleGmsEvents() {
-        viewModel.onEvent(
-            event = MainEvent.RequestConsent(host = ConsentHost(activity = this))
-        )
         viewModel.onEvent(
             event = MainEvent.RequestReview(host = ReviewHost(activity = this))
         )

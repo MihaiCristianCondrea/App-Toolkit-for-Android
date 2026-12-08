@@ -8,7 +8,8 @@ libraries with the host's own feature modules.
 ## Owns
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
-- `MainViewModel`, which runs the consent, in-app review and in-app update requests `MainActivity`
+- `MainViewModel`, which applies the stored consent at startup and runs the in-app review and in-app
+  update requests `MainActivity`
   sends from `onResume`, reporting `in_app_review` and `in_app_update` through the Toolkit's helpers,
   and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under. `MainActivity` sets the
   `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
@@ -106,14 +107,9 @@ The target SDK remains 37 and the minimum SDK remains 26.
   `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`.
   The standard `appToolkitModules` graph installs it.
 - Shell defaults use `BackEdgeStyle.System`. Explicit developer choices remain in effect until reset.
-- Automatic consent requests run once per ViewModel session. If `requestConsent` throws
-  `ConsentException` with `Reason.HOST_UNAVAILABLE`, clear the session guard and record a breadcrumb
-  inside the `launchReport` block, then return without an error message or nonfatal report. The next
-  activity resume can retry with a live `ConsentHost`. Keep request and form failures on the normal
-  `launchReport` error path. Consumer apps that own their main ViewModel must adopt this handling;
-  upgrading the library alone does not change their session guards. See
-  [`MainViewModel`](src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/app/main/ui/MainViewModel.kt)
-  and its `an unavailable consent host is silent and a later resume retries` regression test.
+- The app requests no consent itself. App Toolkit's `ConsentSessionStartup` asks UMP for the
+  session's consent update from the first resumed activity, and the Mobile Ads SDK starts once UMP
+  allows ad requests. An unavailable host is retried on the next resume.
 - Automatic in-app update checks in `MainViewModel` keep the session unsettled on
   `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume
   can check again after a configuration change or resume an interrupted immediate update.
@@ -132,7 +128,7 @@ The target SDK remains 37 and the minimum SDK remains 26.
 - The graph keeps the bottom-bar native ad and its configuration, with `enabled = false` to avoid
   a persistent ad beside navigation. Ads within feature content and the default empty/error screens
   remain available.
-- `MainViewModel`'s messages (a consent form that fails to load) go to the snackbar host handed to
+- Messages shown through `MainViewModel` go to the snackbar host handed to
   `ShellHost(snackbarHostState)`: the tabs' scaffold shows them above the bottom chrome, and the
   shell at the bottom of the window while a start screen or a page covers the tabs.
 - The launcher shortcut's `OPEN_SETTINGS` action is a deep link in `appGraph`, so the shell opens

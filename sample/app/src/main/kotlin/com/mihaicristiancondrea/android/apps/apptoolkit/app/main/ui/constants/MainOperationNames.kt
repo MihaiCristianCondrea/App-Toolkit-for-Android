@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants
 /** Stable identifiers for Main operation reporting. */
 internal object MainOperationNames {
     const val APPLY_INITIAL_CONSENT: String = "applyInitialConsent"
-    const val REQUEST_CONSENT: String = "requestConsent"
     const val REQUEST_REVIEW: String = "requestReview"
     const val REQUEST_UPDATE: String = "requestInAppUpdate"
 }

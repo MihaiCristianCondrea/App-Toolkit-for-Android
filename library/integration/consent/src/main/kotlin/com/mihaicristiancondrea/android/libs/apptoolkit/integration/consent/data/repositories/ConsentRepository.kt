@@ -20,6 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * Requests consent through UMP and applies consent choices through
@@ -28,6 +30,22 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
  * the main thread.
  */
 interface ConsentRepository {
+
+    /**
+     * Whether UMP lets the app request ads, personalized or not: UMP's `canRequestAds()`, set from
+     * this session's consent update, which already reflects consent from an earlier session. The
+     * Mobile Ads SDK is initialized, and so ads requested, only once it is true. The default allows
+     * ads, so a host's own repository keeps its behaviour.
+     */
+    val canRequestAds: StateFlow<Boolean>
+        get() = MutableStateFlow(value = true)
+
+    /**
+     * Whether UMP requires the app to offer its privacy options form, so the ads settings show
+     * their privacy options row only then. The default shows it.
+     */
+    val isPrivacyOptionsRequired: StateFlow<Boolean>
+        get() = MutableStateFlow(value = true)
 
     /**
      * Updates the consent information and shows the consent form when UMP requires it when

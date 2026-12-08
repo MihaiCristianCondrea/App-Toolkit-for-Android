@@ -38,6 +38,10 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -54,15 +58,21 @@ private val APP_OPEN_AD_LIFETIME: Duration = 4.hours
  * Coordinates App Open ad loading, expiration, display, and lifecycle state on the injected main
  * dispatcher, delegating Mobile Ads SDK startup to [AdsSdkInitializer].
  *
- * It observes [AdsSettingsRepository.adsEnabled] so enabling ads after startup initializes the SDK
- * without a process restart, and checks both user preferences and host [Activity] availability
- * before showing an [AppOpenAd].
+ * It initializes the SDK only once ads are enabled ([AdsSettingsRepository.adsEnabled]) and UMP
+ * lets the app request ads ([canRequestAds]), and keeps observing both, so either becoming true
+ * later initializes the SDK without a process restart. Every ad surface waits for that
+ * initialization, so no ad is requested before UMP allows it. It checks both user preferences and
+ * host [Activity] availability before showing an [AppOpenAd].
+ *
+ * @param canRequestAds UMP's `canRequestAds()`, as `ConsentRepository.canRequestAds` publishes it:
+ * true once consent from this or an earlier session allows ads, personalized or not.
  */
 open class AppOpenAdController(
     private val dispatchers: DispatcherProvider,
     private val adsSdkInitializer: AdsSdkInitializer,
     private val adsSettingsRepository: AdsSettingsRepository,
     private val diagnostics: DiagnosticsReporter? = null,
+    private val canRequestAds: StateFlow<Boolean> = MutableStateFlow(value = true),
 ) {
     private var appOpenAdManager: AppOpenAdManager? = null
 
@@ -70,10 +80,11 @@ open class AppOpenAdController(
     private var adsPreferenceJob: Job? = null
 
     /**
-     * Initializes ads through [AdsSdkInitializer] and observes the shared
-     * [AdsSettingsRepository.adsEnabled], so enabling ads later can initialize the SDK without a
-     * process restart. Missing or invalid app IDs skip initialization; no fallback publisher ID
-     * is supplied. A blank [appOpenUnitId] still initializes the SDK for other ad surfaces without
+     * Initializes ads through [AdsSdkInitializer] once ads are enabled and UMP allows ad requests,
+     * and observes both, so either becoming true later initializes the SDK without a process
+     * restart. Until UMP allows it, which it does right after the session's consent update when
+     * consent from an earlier session still holds, nothing is initialized or requested. Missing or
+     * invalid app IDs skip initialization; no fallback publisher ID is supplied. A blank [appOpenUnitId] still initializes the SDK for other ad surfaces without
      * registering an App Open ad loader.
      *
      * Hosts must use this controller rather than initializing the Mobile Ads SDK separately. The
@@ -84,26 +95,27 @@ open class AppOpenAdController(
         appOpenUnitId: String,
         disableNativeValidator: Boolean = true,
     ) = withContext(context = dispatchers.main) {
-        val isAdsChecked: Boolean = adsSettingsRepository.adsEnabled.value
-        if (isAdsChecked) {
+        val canStart: Boolean = adsSettingsRepository.adsEnabled.value && canRequestAds.value
+        if (canStart) {
             startAds(
                 appOpenUnitId = appOpenUnitId,
                 disableNativeValidator = disableNativeValidator,
             )
         }
         observeAdsPreference(
-            initial = isAdsChecked,
+            initial = canStart,
             appOpenUnitId = appOpenUnitId,
             disableNativeValidator = disableNativeValidator,
         )
     }
 
     /**
-     * Keeps the SDK in step with the ads preference for the rest of the process's life.
+     * Keeps the SDK in step with the ads preference and UMP's permission for the rest of the
+     * process's life.
      *
-     * The preference is a `StateFlow`, so collecting it replays the [initial] value that
-     * [initializeAds] has already acted on. That replay is skipped; any later value, including one
-     * that changed between the read and the subscription, still starts ads.
+     * Both are `StateFlow`s, so collecting them replays the [initial] value that [initializeAds]
+     * has already acted on. That replay is skipped; any later value, including one that changed
+     * between the read and the subscription, still starts ads.
      */
     private fun observeAdsPreference(
         initial: Boolean,
@@ -112,14 +124,17 @@ open class AppOpenAdController(
     ) {
         if (adsPreferenceJob != null) return
         adsPreferenceJob = managerScope.launch {
-            adsSettingsRepository.adsEnabled.dropWhile { it == initial }.collect { isEnabled ->
-                if (isEnabled) {
-                    startAds(
-                        appOpenUnitId = appOpenUnitId,
-                        disableNativeValidator = disableNativeValidator,
-                    )
+            combine(adsSettingsRepository.adsEnabled, canRequestAds) { enabled, allowed -> enabled && allowed }
+                .distinctUntilChanged()
+                .dropWhile { it == initial }
+                .collect { canStart ->
+                    if (canStart) {
+                        startAds(
+                            appOpenUnitId = appOpenUnitId,
+                            disableNativeValidator = disableNativeValidator,
+                        )
+                    }
                 }
-            }
         }
     }
 

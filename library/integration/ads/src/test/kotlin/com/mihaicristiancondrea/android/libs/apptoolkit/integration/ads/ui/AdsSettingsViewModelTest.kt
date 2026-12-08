@@ -300,8 +300,22 @@ class AdsSettingsViewModelTest {
         }
     }
 
+    @Test
+    fun `the privacy options row shows only while UMP requires it`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val consentRepository = FakeConsentRepository()
+            val viewModel = createViewModel(FakeAdsSettingsRepository(), consentRepository)
+            dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(false, viewModel.state.value.showPrivacyOptions)
+
+            consentRepository.isPrivacyOptionsRequired.value = true
+            dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(true, viewModel.state.value.showPrivacyOptions)
+        }
+
     private class FakeConsentRepository(
         private val failure: Throwable? = null,
+        override val isPrivacyOptionsRequired: MutableStateFlow<Boolean> = MutableStateFlow(false),
     ) : ConsentRepository {
         val showIfRequiredCalls = mutableListOf<Boolean>()
 

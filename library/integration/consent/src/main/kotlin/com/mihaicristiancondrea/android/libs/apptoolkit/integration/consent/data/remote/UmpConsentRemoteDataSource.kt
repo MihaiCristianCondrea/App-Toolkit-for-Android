@@ -18,6 +18,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 
 import android.util.Log
 import androidx.lifecycle.Lifecycle
+import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
@@ -33,6 +34,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
@@ -50,6 +54,11 @@ import kotlinx.coroutines.withContext
  * step is time-limited; a caller that cannot wait sets its own timeout, and its cancellation
  * reaches it unchanged.
  *
+ * [canRequestAds] and [isPrivacyOptionsRequired] follow UMP, as Google recommends: read right after
+ * the update is asked for, when UMP already answers from consent obtained in an earlier session,
+ * and again once the update and the form have ended, failures included, since UMP then keeps that
+ * earlier consent. Both are false until this process asks UMP for an update.
+ *
  * Callers go through
  * [ConsentRepository][com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository],
  * which never runs two round trips at once: overlapping UMP requests lead to the SDK crash that
@@ -66,6 +75,12 @@ class UmpConsentRemoteDataSource(
     private val dispatchers: DispatcherProvider = StandardDispatchers(),
 ) : ConsentRemoteDataSource {
 
+    private val canRequestAdsState = MutableStateFlow(value = false)
+    override val canRequestAds: StateFlow<Boolean> = canRequestAdsState.asStateFlow()
+
+    private val privacyOptionsRequiredState = MutableStateFlow(value = false)
+    override val isPrivacyOptionsRequired: StateFlow<Boolean> = privacyOptionsRequiredState.asStateFlow()
+
     override suspend fun requestConsent(
         host: ConsentHost,
         showIfRequired: Boolean,
@@ -79,46 +94,72 @@ class UmpConsentRemoteDataSource(
                 )
             }
 
-            val updateError: FormError? = awaitUmp(
-                reason = ConsentException.Reason.REQUEST_FAILED,
-                step = "request consent info",
-            ) { answer ->
-                UserMessagingPlatform.getConsentInformation(host.activity).requestConsentInfoUpdate(
-                    host.activity,
-                    parameters,
-                    { answer(null) },
-                ) { error: FormError -> answer(error) }
-            }
-            if (updateError != null) {
+            val consentInfo: ConsentInformation = try {
+                UserMessagingPlatform.getConsentInformation(host.activity)
+            } catch (exception: Exception) {
                 throw consentFailure(
                     reason = ConsentException.Reason.REQUEST_FAILED,
-                    message = "Failed to request consent info: ${updateError.message}",
+                    message = "Failed to request consent info.",
+                    cause = exception,
                 )
             }
-
-            if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
-                throw consentFailure(
-                    reason = ConsentException.Reason.HOST_UNAVAILABLE,
-                    message = "Consent host is no longer able to show a form.",
-                )
-            }
-            val formError: FormError? = awaitUmp(
-                reason = ConsentException.Reason.FORM_FAILED,
-                step = "show the consent form",
-            ) { answer ->
-                if (showIfRequired) {
-                    UserMessagingPlatform.loadAndShowConsentFormIfRequired(host.activity) { error -> answer(error) }
-                } else {
-                    UserMessagingPlatform.showPrivacyOptionsForm(host.activity) { error -> answer(error) }
+            try {
+                val updateError: FormError? = awaitUmp(
+                    reason = ConsentException.Reason.REQUEST_FAILED,
+                    step = "request consent info",
+                ) { answer ->
+                    consentInfo.requestConsentInfoUpdate(
+                        host.activity,
+                        parameters,
+                        { answer(null) },
+                    ) { error: FormError -> answer(error) }
+                    publishConsentState(consentInfo = consentInfo)
                 }
-            }
-            if (formError != null) {
-                throw consentFailure(
+                if (updateError != null) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.REQUEST_FAILED,
+                        message = "Failed to request consent info: ${updateError.message}",
+                    )
+                }
+
+                if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.HOST_UNAVAILABLE,
+                        message = "Consent host is no longer able to show a form.",
+                    )
+                }
+                val formError: FormError? = awaitUmp(
                     reason = ConsentException.Reason.FORM_FAILED,
-                    message = "Consent form error: ${formError.message}",
-                )
+                    step = "show the consent form",
+                ) { answer ->
+                    if (showIfRequired) {
+                        UserMessagingPlatform.loadAndShowConsentFormIfRequired(host.activity) { error -> answer(error) }
+                    } else {
+                        UserMessagingPlatform.showPrivacyOptionsForm(host.activity) { error -> answer(error) }
+                    }
+                }
+                if (formError != null) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.FORM_FAILED,
+                        message = "Consent form error: ${formError.message}",
+                    )
+                }
+            } finally {
+                publishConsentState(consentInfo = consentInfo)
             }
         }
+    }
+
+    /**
+     * Publishes what UMP says now into [canRequestAds] and [isPrivacyOptionsRequired]. A value UMP
+     * cannot give keeps the last one, so reading never fails a round trip.
+     */
+    private fun publishConsentState(consentInfo: ConsentInformation) {
+        runCatching { consentInfo.canRequestAds() }.onSuccess { canRequestAdsState.value = it }
+        runCatching {
+            consentInfo.privacyOptionsRequirementStatus ==
+                ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        }.onSuccess { privacyOptionsRequiredState.value = it }
     }
 
     /**

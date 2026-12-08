@@ -46,9 +46,10 @@ that no message or operation-error event appears, retries successfully, and chec
 resumes do not repeat a completed request. Consent repository tests (15), UI tests (69), and
 `checkModuleBoundaries` also pass. A real UMP callback arriving after host loss was not reproduced.
 
-Consumer apps with their own main ViewModel must adopt the pattern in
-[`sample/app/README.md`](../../../../sample/app/README.md#architectural-decisions); a library upgrade
-alone cannot change their automatic-request guard.
+**Update (3.0.0-rc2):** the automatic request moved into the library.
+`ConsentSessionStartup`, installed by `appToolkitModules`, applies the same policy: it records a
+breadcrumb for `HOST_UNAVAILABLE` and retries on the next resume. Hosts no longer need their own
+request or guard.
 
 ## References
 

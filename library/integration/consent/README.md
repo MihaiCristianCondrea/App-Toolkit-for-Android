@@ -18,6 +18,13 @@ Platform (UMP).
 - Mapping host availability into consent behavior.
 - `startup.ConsentSdkCrashGuard`, which wraps the process exception handler to swallow the known
   UMP 4.0.0 empty-error-body metrics-ping crash and report it as a non-fatal.
+- `startup.ConsentSessionStartup`, which asks UMP for the session's consent update from the first
+  activity that resumes, as Google recommends on every launch. `appToolkitModules` installs it
+  after Firebase, so hosts no longer request consent themselves.
+- `ConsentRepository.canRequestAds` and `isPrivacyOptionsRequired`, UMP's `canRequestAds()` and
+  privacy options requirement, read right after the update is asked for (which reflects consent
+  from an earlier session) and again when the update and any form end. The ads integration
+  initializes the Mobile Ads SDK only once `canRequestAds` is true.
 
 ## Does not own
 
@@ -83,11 +90,10 @@ flowchart TD
   has no effect, so it never displays a form on an obsolete or destroyed activity.
 - `InFlightConsentRequest` tracks the active host through a `WeakReference`, and `consentModule`
   registers `onClose` so Koin teardown cancels the repository's owned round-trip scope.
-- `HOST_UNAVAILABLE` leaves consent unresolved. Automatic activity-resume callers should keep a
-  breadcrumb and allow a later resume to retry, rather than recording the lifecycle interruption
-  as a nonfatal or permanently marking the session complete. The sample's
-  [`MainViewModel`](../../../sample/app/README.md#architectural-decisions) demonstrates this policy.
-  Explicit privacy-form actions retain their own user-visible error handling.
+- `HOST_UNAVAILABLE` leaves consent unresolved. `ConsentSessionStartup` records a breadcrumb and
+  retries on the next activity resume, rather than reporting the lifecycle interruption as a
+  non-fatal; any other failure is not retried that session, and UMP keeps the earlier session's
+  consent. Explicit privacy-form actions retain their own user-visible error handling.
 - Persistence records the resolved choice, while UMP remains the authority for whether a form is
   currently available or required.
 

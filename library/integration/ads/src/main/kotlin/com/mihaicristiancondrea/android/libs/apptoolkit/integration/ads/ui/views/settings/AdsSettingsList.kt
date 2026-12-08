@@ -41,13 +41,15 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * The ads switch, the personalized ads row and the ads note, once the ad preferences have loaded.
- * Debug builds show the display ads switch, release builds the reduce ads switch.
+ * Debug builds show the display ads switch, release builds the reduce ads switch. The personalized
+ * ads row opens UMP's privacy options form, so it shows only when [showPrivacyOptions].
  */
 @Composable
 internal fun AdsSettingsList(
     preferences: AdsPreferences,
     onEvent: (AdsSettingsEvent) -> Unit,
     showDisplayAdsSwitch: Boolean,
+    showPrivacyOptions: Boolean,
     onOpenPrivacyForm: () -> Unit,
     onLearnMore: () -> Unit,
     contentPadding: PaddingValues,
@@ -80,14 +82,16 @@ internal fun AdsSettingsList(
             )
         }
 
-        animatedItem {
-            Box(modifier = Modifier.padding(horizontal = MaterialTheme.spacing.small)) {
-                PreferenceItem(
-                    title = stringResource(id = R.string.personalized_ads),
-                    enabled = preferences.adsEnabled,
-                    summary = stringResource(id = R.string.summary_ads_personalized_ads),
-                    onClick = onOpenPrivacyForm,
-                )
+        if (showPrivacyOptions) {
+            animatedItem {
+                Box(modifier = Modifier.padding(horizontal = MaterialTheme.spacing.small)) {
+                    PreferenceItem(
+                        title = stringResource(id = R.string.personalized_ads),
+                        enabled = preferences.adsEnabled,
+                        summary = stringResource(id = R.string.summary_ads_personalized_ads),
+                        onClick = onOpenPrivacyForm,
+                    )
+                }
             }
         }
 

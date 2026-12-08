@@ -25,8 +25,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
  * Everything the ads settings screen renders.
  *
  * @property preferences The stored ad preferences, followed while the screen is open.
+ * @property showPrivacyOptions Whether UMP requires the privacy options row, which opens its
+ * privacy options form. Hidden where no privacy options apply, as Google asks.
  */
 @Immutable
 data class AdsSettingsUiState(
     val preferences: Loadable<AdsPreferences> = Loadable.Loading,
+    val showPrivacyOptions: Boolean = false,
 )

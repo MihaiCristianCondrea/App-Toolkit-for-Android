@@ -307,6 +307,21 @@ class DefaultConsentRepositoryTest {
     }
 
     @Test
+    fun `whether ads may be requested and privacy options offered comes from UMP`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            assertEquals(false, repository.canRequestAds.value)
+            assertEquals(false, repository.isPrivacyOptionsRequired.value)
+
+            remote.canRequestAds.value = true
+            remote.isPrivacyOptionsRequired.value = true
+
+            assertEquals(true, repository.canRequestAds.value)
+            assertEquals(true, repository.isPrivacyOptionsRequired.value)
+        }
+
+    @Test
     fun `requests from a finishing host never reach UMP`() = runTest(dispatcherExtension.testDispatcher) {
         val remote = CountingConsentRemoteDataSource()
         val repository = createRepository(remote = remote, requestScope = backgroundScope)
@@ -569,6 +584,9 @@ class DefaultConsentRepositoryTest {
  */
 private class CountingConsentRemoteDataSource : ConsentRemoteDataSource {
     private val answers: MutableList<CompletableDeferred<Unit>> = mutableListOf()
+
+    override val canRequestAds = kotlinx.coroutines.flow.MutableStateFlow(false)
+    override val isPrivacyOptionsRequired = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     val requestCount: Int
         get() = answers.size

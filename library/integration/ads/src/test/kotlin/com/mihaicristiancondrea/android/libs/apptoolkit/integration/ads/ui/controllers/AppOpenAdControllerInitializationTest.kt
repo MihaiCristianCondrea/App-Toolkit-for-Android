@@ -112,6 +112,50 @@ class AppOpenAdControllerInitializationTest {
     }
 
     @Test
+    fun `the SDK waits for UMP to allow ad requests, then starts once`() = runTest {
+        val canRequestAds = MutableStateFlow(false)
+        val controller = controllerWith(dataStore = stubRepository(adsEnabled = true), canRequestAds = canRequestAds)
+
+        controller.initializeAds(appOpenUnitId = "unit")
+        assertEquals(0, initializer.calls)
+        assertEquals(false, initializer.isReady.value)
+
+        // The session's consent update found consent from an earlier session.
+        canRequestAds.value = true
+        assertEquals(1, initializer.calls)
+        assertTrue(initializer.isReady.value)
+    }
+
+    @Test
+    fun `UMP allowing ads starts nothing while ads are turned off`() = runTest {
+        val canRequestAds = MutableStateFlow(false)
+        val controller = controllerWith(dataStore = stubRepository(adsEnabled = false), canRequestAds = canRequestAds)
+
+        controller.initializeAds(appOpenUnitId = "unit")
+        canRequestAds.value = true
+
+        assertEquals(0, initializer.calls)
+    }
+
+    @Test
+    fun `ads turned on start only once UMP allows them`() = runTest {
+        val adsEnabled = MutableStateFlow(false)
+        val canRequestAds = MutableStateFlow(false)
+        val dataStore = mockk<AdsSettingsRepository> {
+            every { this@mockk.adsEnabled } returns adsEnabled
+            every { observeReduceAds() } returns flowOf(false)
+        }
+        val controller = controllerWith(dataStore = dataStore, canRequestAds = canRequestAds)
+
+        controller.initializeAds(appOpenUnitId = "unit")
+        adsEnabled.value = true
+        assertEquals(0, initializer.calls)
+
+        canRequestAds.value = true
+        assertEquals(1, initializer.calls)
+    }
+
+    @Test
     fun `enabling ads at runtime delegates SDK initialization`() = runTest {
         val adsEnabled = MutableStateFlow(false)
         val dataStore = mockk<AdsSettingsRepository> {
@@ -214,9 +258,11 @@ class AppOpenAdControllerInitializationTest {
     private fun controllerWith(
         dataStore: AdsSettingsRepository,
         adsSdkInitializer: AdsSdkInitializer = initializer,
+        canRequestAds: StateFlow<Boolean> = MutableStateFlow(value = true),
     ): AppOpenAdController = AppOpenAdController(
         dispatchers = TestDispatchers(UnconfinedTestDispatcher()),
         adsSdkInitializer = adsSdkInitializer,
         adsSettingsRepository = dataStore,
+        canRequestAds = canRequestAds,
     ).also(controllers::add)
 }
