@@ -15,6 +15,7 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">आपके वॉलपेपर के डायनैमिक रंग, लेबल वाले चिप्स के ग्रिड में।</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea के चुने हुए ऐप्स तुरंत खोलें।</string>
     <string name="widget_apps_error_message">अभी ऐप्स लोड नहीं हो सके।</string>
     <string name="widget_apps_error_retry">फिर से कोशिश करें</string>

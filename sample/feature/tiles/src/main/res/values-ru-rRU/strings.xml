@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Ролл</string>
     <string name="tool_generic_available_summary">Этот инструмент готов к расширенной реализации и теперь имеет предварительный просмотр материала, поэтому поведение можно проверить перед более глубокой интеграцией.</string>
     <string name="tool_generic_setup_summary">В этом предварительном просмотре документируется предполагаемое поведение, при этом работа недоступной платформы четко отделена от действий с живой плиткой.</string>
+    <string name="tool_material_colors_add_widget">Добавить виджет Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Не удалось добавить виджет на главный экран</string>
     <string name="tool_material_colors_android_accent_1">Андроид акцент 1</string>
     <string name="tool_material_colors_android_accent_2">Андроид акцент 2</string>
     <string name="tool_material_colors_android_accent_3">Андроид акцент 3</string>

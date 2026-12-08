@@ -18,8 +18,13 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation
 
 import android.content.Intent
+import android.net.Uri
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemColor
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemPalette
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
@@ -247,5 +252,39 @@ class AppGraphTest {
 
         assertEquals(SettingsScreen, graph().keyFor(shortcut))
         assertNull(graph().keyFor(launcher))
+    }
+
+    @Test
+    fun `a Paint Chips chip opens the Material Colors page on its colour, reported as the widget`() {
+        val uri = mockk<Uri> {
+            every { scheme } returns MaterialColorsScreen.SCHEME
+            every { host } returns MaterialColorsScreen.HOST
+            every { pathSegments } returns listOf("A2", "700")
+        }
+        val chip = mockk<Intent> {
+            every { action } returns MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR
+            every { data } returns uri
+        }
+
+        assertEquals(
+            MaterialColorsScreen(color = SystemColor(palette = SystemPalette.ACCENT2, shade = SystemShade.S700)),
+            graph().keyFor(chip),
+        )
+        assertEquals(AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT, graph().entryPointFor(chip))
+    }
+
+    @Test
+    fun `a malformed colour link opens nothing`() {
+        val uri = mockk<Uri> {
+            every { scheme } returns MaterialColorsScreen.SCHEME
+            every { host } returns MaterialColorsScreen.HOST
+            every { pathSegments } returns listOf("A9", "700")
+        }
+        val chip = mockk<Intent> {
+            every { action } returns MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR
+            every { data } returns uri
+        }
+
+        assertNull(graph().keyFor(chip))
     }
 }

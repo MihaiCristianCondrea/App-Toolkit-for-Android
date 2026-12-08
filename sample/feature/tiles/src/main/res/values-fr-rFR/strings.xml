@@ -90,6 +90,8 @@
     <string name="tool_reaction_rating_slow">Tranquille ☕</string>
     <string name="tool_generic_available_summary">Cet outil est prêt pour une implémentation étendue et dispose désormais d\'un aperçu Material afin que le comportement puisse être validé avant une intégration plus approfondie.</string>
     <string name="tool_generic_setup_summary">Cet aperçu documente le comportement prévu tout en gardant le travail de plate-forme indisponible clairement séparé des actions de vignettes dynamiques.</string>
+    <string name="tool_material_colors_add_widget">Ajouter le widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">L\'écran d\'accueil n\'a pas pu ajouter le widget</string>
     <string name="tool_material_colors_android_accent_1">Accent Android 1</string>
     <string name="tool_material_colors_android_accent_2">Accent Android 2</string>
     <string name="tool_material_colors_android_accent_3">Android accent 3</string>

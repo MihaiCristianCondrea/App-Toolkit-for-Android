@@ -90,6 +90,8 @@
     <string name="tool_reaction_rating_slow">Relaxat ☕</string>
     <string name="tool_generic_available_summary">Acest instrument este pregătit pentru o implementare extinsă și are acum o previzualizare Material, astfel încât comportamentul poate fi validat înainte de o integrare mai profundă.</string>
     <string name="tool_generic_setup_summary">Această previzualizare documentează comportamentul intenționat, menținând în același timp munca pe platformă indisponibilă separată clar de acțiunile din tigla live.</string>
+    <string name="tool_material_colors_add_widget">Adaugă widgetul Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Ecranul de pornire nu a putut adăuga widgetul</string>
     <string name="tool_material_colors_android_accent_1">Accent Android 1</string>
     <string name="tool_material_colors_android_accent_2">Accent Android 2</string>
     <string name="tool_material_colors_android_accent_3">Accent Android 3</string>

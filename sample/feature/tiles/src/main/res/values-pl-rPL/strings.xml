@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Rolka</string>
     <string name="tool_generic_available_summary">To narzędzie jest gotowe do rozszerzonej implementacji i ma teraz podgląd materiału, dzięki czemu można sprawdzić jego zachowanie przed głębszą integracją.</string>
     <string name="tool_generic_setup_summary">Ten podgląd dokumentuje zamierzone zachowanie, jednocześnie wyraźnie oddzielając pracę niedostępnej platformy od działań na kafelkach na żywo.</string>
+    <string name="tool_material_colors_add_widget">Dodaj widżet Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Ekran główny nie mógł dodać widżetu</string>
     <string name="tool_material_colors_android_accent_1">Akcent Androida 1</string>
     <string name="tool_material_colors_android_accent_2">Akcent Androida 2</string>
     <string name="tool_material_colors_android_accent_3">Akcent Androida 3</string>

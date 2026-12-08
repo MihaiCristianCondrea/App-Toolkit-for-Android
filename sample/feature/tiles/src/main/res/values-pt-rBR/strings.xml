@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Rolar</string>
     <string name="tool_generic_available_summary">Esta ferramenta está pronta para uma implementação expandida e agora possui uma visualização do Material para que o comportamento possa ser validado antes de uma integração mais profunda.</string>
     <string name="tool_generic_setup_summary">Esta visualização documenta o comportamento pretendido, mantendo o trabalho da plataforma indisponível claramente separado das ações dos blocos dinâmicos.</string>
+    <string name="tool_material_colors_add_widget">Adicionar widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">A tela inicial não conseguiu adicionar o widget</string>
     <string name="tool_material_colors_android_accent_1">Sotaque Android 1</string>
     <string name="tool_material_colors_android_accent_2">Sotaque Android 2</string>
     <string name="tool_material_colors_android_accent_3">Sotaque Android 3</string>

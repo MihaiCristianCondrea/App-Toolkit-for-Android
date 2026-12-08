@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">रोल</string>
     <string name="tool_generic_available_summary">यह उपकरण विस्तारित कार्यान्वयन के लिए तैयार है और अब इसमें एक सामग्री पूर्वावलोकन है ताकि गहन एकीकरण से पहले व्यवहार को मान्य किया जा सके।</string>
     <string name="tool_generic_setup_summary">यह पूर्वावलोकन अनुपलब्ध प्लेटफ़ॉर्म कार्य को लाइव टाइल क्रियाओं से स्पष्ट रूप से अलग रखते हुए इच्छित व्यवहार का दस्तावेजीकरण करता है।</string>
+    <string name="tool_material_colors_add_widget">Paint Chips विजेट जोड़ें</string>
+    <string name="tool_material_colors_add_widget_failed">होम स्क्रीन विजेट नहीं जोड़ सकी</string>
     <string name="tool_material_colors_android_accent_1">एंड्रॉइड एक्सेंट 1</string>
     <string name="tool_material_colors_android_accent_2">एंड्रॉइड एक्सेंट 2</string>
     <string name="tool_material_colors_android_accent_3">एंड्रॉइड एक्सेंट 3</string>

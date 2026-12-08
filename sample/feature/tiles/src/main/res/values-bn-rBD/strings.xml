@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">রোল</string>
     <string name="tool_generic_available_summary">এই টুলটি একটি প্রসারিত বাস্তবায়নের জন্য প্রস্তুত এবং এখন একটি উপাদানের পূর্বরূপ রয়েছে যাতে গভীর একীকরণের আগে আচরণটি যাচাই করা যায়।</string>
     <string name="tool_generic_setup_summary">অনুপলব্ধ প্ল্যাটফর্মের কাজকে লাইভ টাইল অ্যাকশন থেকে স্পষ্টভাবে আলাদা করে রাখার সময় এই প্রিভিউটি উদ্দেশ্যমূলক আচরণের নথিভুক্ত করে।</string>
+    <string name="tool_material_colors_add_widget">Paint Chips উইজেট যোগ করুন</string>
+    <string name="tool_material_colors_add_widget_failed">হোম স্ক্রিন উইজেটটি যোগ করতে পারেনি</string>
     <string name="tool_material_colors_android_accent_1">অ্যান্ড্রয়েড অ্যাকসেন্ট 1</string>
     <string name="tool_material_colors_android_accent_2">অ্যান্ড্রয়েড অ্যাকসেন্ট 2</string>
     <string name="tool_material_colors_android_accent_3">অ্যান্ড্রয়েড অ্যাকসেন্ট 3</string>

@@ -21,4 +21,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants
 internal object AppNavigationConstants {
     /** The startup-page value of the Apps page that "More apps" in Quick Tools replaced. */
     const val LEGACY_APPS_ROUTE_ID: String = "apps_list"
+
+    /** The `app_entry` entry point of a Paint Chips widget chip, which opens the Material Colors page. */
+    const val PAINT_CHIPS_ENTRY_POINT: String = "paint_chips_widget"
 }

@@ -61,9 +61,14 @@ import org.koin.compose.viewmodel.koinViewModel
  *
  * @param footer Optional host content rendered after the final section while no search query is
  * active.
+ * @param onAddPaintChipsWidget Asks the launcher to add the Paint Chips widget and returns whether
+ * it accepted; the Material Colors sheet offers it when not null.
  */
 @Composable
-fun QuickToolsScreen(footer: @Composable () -> Unit = {}) {
+fun QuickToolsScreen(
+    footer: @Composable () -> Unit = {},
+    onAddPaintChipsWidget: (() -> Boolean)? = null,
+) {
     val compass: CompassToolViewModel = koinViewModel(key = "overview-compass")
     val level: LevelToolViewModel = koinViewModel(key = "overview-level")
     val flash: FlashDimmerToolViewModel = koinViewModel()
@@ -141,6 +146,7 @@ fun QuickToolsScreen(footer: @Composable () -> Unit = {}) {
                     flash.onEvent(FlashDimmerToolEvent.LevelChanged(level = levelValue))
                 },
                 footer = footer,
+                onAddPaintChipsWidget = onAddPaintChipsWidget,
             )
         }
     }
@@ -158,6 +164,7 @@ fun QuickToolsScreen(footer: @Composable () -> Unit = {}) {
  * @param live Supplies live compass, level, and flashlight readings.
  * @param onFlashLevel Dispatches torch brightness changes from the Flashlight overview card.
  * @param footer Host content drawn after the last section while [searchQuery] is blank.
+ * @param onAddPaintChipsWidget Offered by the Material Colors sheet when not null.
  */
 @Composable
 internal fun QuickToolsScreenContent(
@@ -168,6 +175,7 @@ internal fun QuickToolsScreenContent(
     live: () -> LiveToolsUiState = { LiveToolsUiState() },
     onFlashLevel: (Int) -> Unit = {},
     footer: @Composable () -> Unit = {},
+    onAddPaintChipsWidget: (() -> Boolean)? = null,
 ) {
     ToolDesignTheme {
         ScreenStateHandler(
@@ -184,6 +192,7 @@ internal fun QuickToolsScreenContent(
                 live = live,
                 onFlashLevel = onFlashLevel,
                 footer = footer,
+                onAddPaintChipsWidget = onAddPaintChipsWidget,
             )
         }
     }

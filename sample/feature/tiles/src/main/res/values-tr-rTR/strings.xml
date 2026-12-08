@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Rulo</string>
     <string name="tool_generic_available_summary">Bu araç, genişletilmiş bir uygulamaya hazırdır ve artık daha derin entegrasyondan önce davranışın doğrulanabilmesi için bir Malzeme ön izlemesine sahiptir.</string>
     <string name="tool_generic_setup_summary">Bu önizleme, amaçlanan davranışı belgelerken, kullanılamayan platform çalışmasını canlı kutucuk eylemlerinden net bir şekilde ayrı tutar.</string>
+    <string name="tool_material_colors_add_widget">Paint Chips widget\'ı ekle</string>
+    <string name="tool_material_colors_add_widget_failed">Ana ekran widget\'ı ekleyemedi</string>
     <string name="tool_material_colors_android_accent_1">Android aksanı 1</string>
     <string name="tool_material_colors_android_accent_2">Android aksanı 2</string>
     <string name="tool_material_colors_android_accent_3">Android aksanı 3</string>

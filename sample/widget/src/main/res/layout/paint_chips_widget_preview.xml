@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~ Copyright (©) 2026 Mihai-Cristian Condrea
+  ~
+  ~ This program is free software: you can redistribute it and/or modify
+  ~ it under the terms of the GNU General Public License as published by
+  ~ the Free Software Foundation, either version 3 of the License, or
+  ~ (at your option) any later version.
+  ~
+  ~ This program is distributed in the hope that it will be useful,
+  ~ but WITHOUT ANY WARRANTY; without even the implied warranty of
+  ~ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+  ~ GNU General Public License for more details.
+  ~
+  ~ You should have received a copy of the GNU General Public License
+  ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
+  -->
+
+<!-- The widget picker's preview and the widget's first frame: the five palettes at tone 500. -->
+<GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:alignmentMode="alignBounds"
+    android:columnCount="5"
+    android:rowCount="1"
+    tools:targetApi="31">
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_rowWeight="1"
+        android:layout_columnWeight="1"
+        android:layout_gravity="fill"
+        android:layout_margin="2dp"
+        android:background="@drawable/paint_chip_background"
+        android:backgroundTint="@android:color/system_neutral1_500"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="N1-500"
+        android:textColor="@android:color/system_neutral1_1000"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_rowWeight="1"
+        android:layout_columnWeight="1"
+        android:layout_gravity="fill"
+        android:layout_margin="2dp"
+        android:background="@drawable/paint_chip_background"
+        android:backgroundTint="@android:color/system_neutral2_500"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="N2-500"
+        android:textColor="@android:color/system_neutral2_1000"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_rowWeight="1"
+        android:layout_columnWeight="1"
+        android:layout_gravity="fill"
+        android:layout_margin="2dp"
+        android:background="@drawable/paint_chip_background"
+        android:backgroundTint="@android:color/system_accent1_500"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="A1-500"
+        android:textColor="@android:color/system_accent1_1000"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_rowWeight="1"
+        android:layout_columnWeight="1"
+        android:layout_gravity="fill"
+        android:layout_margin="2dp"
+        android:background="@drawable/paint_chip_background"
+        android:backgroundTint="@android:color/system_accent2_500"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="A2-500"
+        android:textColor="@android:color/system_accent2_1000"
+        tools:ignore="HardcodedText" />
+
+    <TextView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_rowWeight="1"
+        android:layout_columnWeight="1"
+        android:layout_gravity="fill"
+        android:layout_margin="2dp"
+        android:background="@drawable/paint_chip_background"
+        android:backgroundTint="@android:color/system_accent3_500"
+        android:gravity="center"
+        android:maxLines="1"
+        android:text="A3-500"
+        android:textColor="@android:color/system_accent3_1000"
+        tools:ignore="HardcodedText" />
+
+</GridLayout>

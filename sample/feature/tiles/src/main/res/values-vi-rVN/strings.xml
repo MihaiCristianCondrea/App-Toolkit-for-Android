@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">cuộn</string>
     <string name="tool_generic_available_summary">Công cụ này đã sẵn sàng để triển khai mở rộng và hiện có bản xem trước Material để có thể xác thực hành vi trước khi tích hợp sâu hơn.</string>
     <string name="tool_generic_setup_summary">Bản xem trước này ghi lại hành vi dự kiến ​​trong khi vẫn giữ cho công việc trên nền tảng không khả dụng được tách biệt rõ ràng với các hành động xếp trực tiếp.</string>
+    <string name="tool_material_colors_add_widget">Thêm tiện ích Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Màn hình chính không thêm được tiện ích</string>
     <string name="tool_material_colors_android_accent_1">Giọng Android 1</string>
     <string name="tool_material_colors_android_accent_2">Giọng Android 2</string>
     <string name="tool_material_colors_android_accent_3">Giọng Android 3</string>

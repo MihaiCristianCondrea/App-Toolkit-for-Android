@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">롤</string>
     <string name="tool_generic_available_summary">이 도구는 확장된 구현이 가능하며 이제 머티리얼 미리보기가 있으므로 심층적인 통합 전에 동작을 검증할 수 있습니다.</string>
     <string name="tool_generic_setup_summary">이 미리보기는 사용할 수 없는 플랫폼 작업을 라이브 타일 작업과 명확하게 분리하면서 의도된 동작을 문서화합니다.</string>
+    <string name="tool_material_colors_add_widget">Paint Chips 위젯 추가</string>
+    <string name="tool_material_colors_add_widget_failed">홈 화면에 위젯을 추가할 수 없습니다</string>
     <string name="tool_material_colors_android_accent_1">안드로이드 액센트 1</string>
     <string name="tool_material_colors_android_accent_2">안드로이드 액센트 2</string>
     <string name="tool_material_colors_android_accent_3">안드로이드 액센트 3</string>

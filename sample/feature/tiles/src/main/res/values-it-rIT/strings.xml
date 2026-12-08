@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Rotolare</string>
     <string name="tool_generic_available_summary">Questo strumento è pronto per un\'implementazione estesa e ora dispone di un\'anteprima del materiale in modo che il comportamento possa essere convalidato prima di un\'integrazione più profonda.</string>
     <string name="tool_generic_setup_summary">Questa anteprima documenta il comportamento previsto mantenendo il lavoro della piattaforma non disponibile chiaramente separato dalle azioni dei riquadri attivi.</string>
+    <string name="tool_material_colors_add_widget">Aggiungi il widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">La schermata Home non è riuscita ad aggiungere il widget</string>
     <string name="tool_material_colors_android_accent_1">Accento Android 1</string>
     <string name="tool_material_colors_android_accent_2">Accento Android 2</string>
     <string name="tool_material_colors_android_accent_3">Accento Android 3</string>

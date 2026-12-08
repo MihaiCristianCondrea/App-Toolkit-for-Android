@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">لفافة</string>
     <string name="tool_generic_available_summary">هذه الأداة جاهزة للتنفيذ الموسع ولديها الآن معاينة للمواد حتى يمكن التحقق من صحة السلوك قبل التكامل الأعمق.</string>
     <string name="tool_generic_setup_summary">تقوم هذه المعاينة بتوثيق السلوك المقصود مع إبقاء عمل النظام الأساسي غير المتاح منفصلاً بشكل واضح عن إجراءات التجانب المباشر.</string>
+    <string name="tool_material_colors_add_widget">إضافة أداة Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">تعذّر على الشاشة الرئيسية إضافة الأداة</string>
     <string name="tool_material_colors_android_accent_1">لهجة الروبوت 1</string>
     <string name="tool_material_colors_android_accent_2">لهجة أندرويد 2</string>
     <string name="tool_material_colors_android_accent_3">لهجة أندرويد 3</string>

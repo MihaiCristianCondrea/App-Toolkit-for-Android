@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">ม้วน</string>
     <string name="tool_generic_available_summary">เครื่องมือนี้พร้อมสำหรับการใช้งานแบบขยายและตอนนี้มีการแสดงตัวอย่างวัสดุเพื่อให้สามารถตรวจสอบพฤติกรรมก่อนที่จะบูรณาการในเชิงลึกมากขึ้น</string>
     <string name="tool_generic_setup_summary">การแสดงตัวอย่างนี้จะบันทึกลักษณะการทำงานที่ต้องการในขณะเดียวกันก็ทำให้งานแพลตฟอร์มที่ไม่พร้อมใช้งานแยกออกจากการดำเนินการไทล์ที่ใช้งานอยู่อย่างชัดเจน</string>
+    <string name="tool_material_colors_add_widget">เพิ่มวิดเจ็ต Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">หน้าจอหลักเพิ่มวิดเจ็ตไม่ได้</string>
     <string name="tool_material_colors_android_accent_1">สำเนียง Android1</string>
     <string name="tool_material_colors_android_accent_2">สำเนียง Android2</string>
     <string name="tool_material_colors_android_accent_3">สำเนียง Android3</string>

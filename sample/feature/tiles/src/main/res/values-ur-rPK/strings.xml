@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">رول</string>
     <string name="tool_generic_available_summary">یہ ٹول توسیع شدہ نفاذ کے لیے تیار ہے اور اب اس میں میٹریل کا پیش نظارہ ہے تاکہ گہرے انضمام سے پہلے رویے کی توثیق کی جا سکے۔</string>
     <string name="tool_generic_setup_summary">یہ پیش نظارہ مطلوبہ طرز عمل کی دستاویز کرتا ہے جبکہ پلیٹ فارم کے غیر دستیاب کام کو براہ راست ٹائل کی کارروائیوں سے واضح طور پر الگ رکھتا ہے۔</string>
+    <string name="tool_material_colors_add_widget">Paint Chips ویجیٹ شامل کریں</string>
+    <string name="tool_material_colors_add_widget_failed">ہوم اسکرین ویجیٹ شامل نہیں کر سکی</string>
     <string name="tool_material_colors_android_accent_1">Android لہجہ 1</string>
     <string name="tool_material_colors_android_accent_2">Android لہجہ 2</string>
     <string name="tool_material_colors_android_accent_3">اینڈرائیڈ لہجہ 3</string>

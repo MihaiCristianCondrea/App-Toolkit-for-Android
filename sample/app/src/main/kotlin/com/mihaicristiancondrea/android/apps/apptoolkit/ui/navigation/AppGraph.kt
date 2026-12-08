@@ -28,16 +28,19 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppSettingsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.materialcolors.MaterialColorsToolScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.rememberPaintChipsWidgetRequest
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.AboutScreen
@@ -97,7 +100,10 @@ fun appGraph(
     ) {
         // "More apps" ends Quick Tools: the apps feature's carousel, placed by the app since the two
         // features may not depend on each other.
-        QuickToolsScreen(footer = { MoreAppsSection() })
+        QuickToolsScreen(
+            footer = { MoreAppsSection() },
+            onAddPaintChipsWidget = rememberPaintChipsWidgetRequest(),
+        )
     }
     tab(
         key = MeasureScreen,
@@ -129,6 +135,9 @@ fun appGraph(
             ArticleDemoScreenContent(branded = key.branded)
         }
     }
+    page<MaterialColorsScreen>(title = { stringResource(TilesR.string.tool_material_colors_title) }) { key ->
+        MaterialColorsToolScreen(selected = key.color, onAddWidget = rememberPaintChipsWidgetRequest())
+    }
     settingsScreen { AppSettingsScreen() }
     aboutScreen { AboutScreen() }
     banner {
@@ -151,7 +160,13 @@ fun appGraph(
         toolkitFooter(onShowUpdates = onShowChangelog)
     }
     overflow { supportUs() }
-    deepLinks { action(ACTION_OPEN_SETTINGS) { SettingsScreen } }
+    deepLinks {
+        action(ACTION_OPEN_SETTINGS) { SettingsScreen }
+        action(
+            action = MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR,
+            entryPoint = AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT,
+        ) { intent -> MaterialColorsScreen.of(intent = intent) }
+    }
 }
 
 /**

@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">卷</string>
     <string name="tool_generic_available_summary">該工具已準備好進行擴展實施，現在具有材質預覽，因此可以在更深入的整合之前驗證行為。</string>
     <string name="tool_generic_setup_summary">此預覽記錄了預期的行為，同時將不可用的平台工作與活動磁貼操作明確分開。</string>
+    <string name="tool_material_colors_add_widget">新增 Paint Chips 小工具</string>
+    <string name="tool_material_colors_add_widget_failed">主畫面無法新增小工具</string>
     <string name="tool_material_colors_android_accent_1">安卓口音1</string>
     <string name="tool_material_colors_android_accent_2">安卓口音2</string>
     <string name="tool_material_colors_android_accent_3">安卓口音3</string>

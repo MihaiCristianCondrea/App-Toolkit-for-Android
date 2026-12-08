@@ -44,6 +44,22 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/app_icons_widget_info" />
         </receiver>
+        <!-- Paint Chips, after Android 12's Easter egg widget. Enabled from Android 12 only, through a
+             version-qualified resource, so it is in the widget picker from installation there and
+             absent on older versions, which have no dynamic palettes. -->
+        <receiver
+            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.PaintChipsWidget"
+            android:enabled="@bool/paint_chips_widget_enabled"
+            android:exported="false"
+            android:label="@string/paint_chips_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/paint_chips_widget_info" />
+        </receiver>
     </application>
 
 </manifest>

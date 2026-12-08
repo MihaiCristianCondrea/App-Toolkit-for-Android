@@ -15,6 +15,7 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">Culorile dinamice ale imaginii de fundal, într-o grilă de mostre etichetate.</string>
     <string name="widget_apps_description">Deschide rapid aplicațiile recomandate de Mihai-Cristian Condrea.</string>
     <string name="widget_apps_error_message">Aplicațiile nu pot fi încărcate acum.</string>
     <string name="widget_apps_error_retry">Încearcă din nou</string>

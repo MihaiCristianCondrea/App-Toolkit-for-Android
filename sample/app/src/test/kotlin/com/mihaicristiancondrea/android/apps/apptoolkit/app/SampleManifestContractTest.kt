@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MaterialColorsScreen
 import org.junit.jupiter.api.Test
 import java.io.File
 import kotlin.test.assertContains
@@ -75,7 +76,7 @@ class SampleManifestContractTest {
         assertContains(buildScript, "resValue(\"string\", \"app_package_name\", releasedApplicationId)")
         assertContains(mainActivity, "ShellHost(")
         assertContains(appGraph, "\"$OPEN_SETTINGS_ACTION\"")
-        assertContains(appGraph, "deepLinks { action(ACTION_OPEN_SETTINGS) { SettingsScreen } }")
+        assertContains(appGraph, "action(ACTION_OPEN_SETTINGS) { SettingsScreen }")
     }
 
     @Test
@@ -96,6 +97,27 @@ class SampleManifestContractTest {
         assertContains(preferences, "android.intent.category.DEFAULT")
         assertFalse("android.intent.action.MAIN" in preferences)
         assertFalse("android.intent.category.LAUNCHER" in preferences)
+    }
+
+    /**
+     * A Paint Chips widget chip sends `MaterialColorsScreen.intentFor`, an implicit intent for this
+     * package, so the launcher activity must answer its action with the colour's data.
+     */
+    @Test
+    fun `Paint Chips chips enter through the sample launcher with the colour in the data`() {
+        val manifest = File(repositoryRoot, SAMPLE_MANIFEST).readText().replace(XML_COMMENT, "")
+        val activity = Regex(
+            """<activity\b[^>]*android:name="\.app\.main\.ui\.MainActivity"[^>]*>.*?</activity>""",
+            RegexOption.DOT_MATCHES_ALL,
+        ).find(manifest)?.value
+
+        assertNotNull(activity)
+        val chips = Regex("""<intent-filter\b[^>]*>.*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(activity).map { it.value }
+            .single { "${MaterialColorsScreen.ACTION_OPEN_SYSTEM_COLOR}\"" in it }
+        assertContains(chips, "android.intent.category.DEFAULT")
+        assertContains(chips, "android:scheme=\"${MaterialColorsScreen.SCHEME}\"")
+        assertContains(chips, "android:host=\"${MaterialColorsScreen.HOST}\"")
     }
 
     /** The toolkit declares the permission usage entry point; a second one here would give the system two. */

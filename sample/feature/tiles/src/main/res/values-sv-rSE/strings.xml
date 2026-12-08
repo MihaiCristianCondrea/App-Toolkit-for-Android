@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Rulla</string>
     <string name="tool_generic_available_summary">Det här verktyget är redo för en utökad implementering och har nu en materialförhandsgranskning så att beteendet kan valideras innan djupare integration.</string>
     <string name="tool_generic_setup_summary">Den här förhandsgranskningen dokumenterar det avsedda beteendet samtidigt som det otillgängliga plattformsarbetet hålls tydligt åtskilda från aktiva brickåtgärder.</string>
+    <string name="tool_material_colors_add_widget">Lägg till widgeten Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Startskärmen kunde inte lägga till widgeten</string>
     <string name="tool_material_colors_android_accent_1">Android accent 1</string>
     <string name="tool_material_colors_android_accent_2">Android accent 2</string>
     <string name="tool_material_colors_android_accent_3">Android accent 3</string>

@@ -20,6 +20,8 @@ The native Quick Tools, Measure and Play & Decide workspaces, their tool sheets,
 
 Material Colors uses a connected bento palette: one large primary swatch followed by the remaining scheme roles, with fewer columns on narrow screens and at larger font sizes. Each tile copies its ARGB value. Android 12+ system accent and neutral palettes remain real platform resources, arranged as horizontally scrollable tone strips. The header stays above the scrolling content, and the app's background and custom accent scheme are unchanged. The marketing sheet mirrors the app-role bento and copying; browser previews do not invent Android system palettes.
 
+The tone strips read their resources from `SystemPalette` in `:sample:core:navigation`, the list the Paint Chips widget draws too. `MaterialColorsToolContent` is the tool's body, shared by the Quick Tools sheet and `MaterialColorsToolScreen`, the page a Paint Chips chip opens: that page scrolls to the chip's palette and tone and outlines its swatch, whose hex value can then be read and copied as usual, and reports `tool_opened` with `source` = `widget` under the `MaterialColors` screen. Where the launcher can pin widgets on Android 12 and later, the tool offers "Add Paint Chips widget"; the app passes the request in, and a refused request shows a short message. Elsewhere the action is absent.
+
 | Destination | Sections and tools |
 | --- | --- |
 | Quick Tools | Sensors: Compass, Bubble Level. Light & signals: Flash Dimmer, combined Morse & SOS. Hardware & sound: Water Eject. Wellbeing: Breathe. Colors, last: Material Colors. |

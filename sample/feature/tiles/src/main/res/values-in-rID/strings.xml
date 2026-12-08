@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Gulung</string>
     <string name="tool_generic_available_summary">Alat ini siap untuk penerapan yang diperluas dan kini memiliki pratinjau Material sehingga perilaku dapat divalidasi sebelum integrasi lebih dalam.</string>
     <string name="tool_generic_setup_summary">Pratinjau ini mendokumentasikan perilaku yang diinginkan sekaligus menjaga agar pekerjaan platform yang tidak tersedia terpisah dengan jelas dari tindakan ubin langsung.</string>
+    <string name="tool_material_colors_add_widget">Tambahkan widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Layar utama tidak dapat menambahkan widget</string>
     <string name="tool_material_colors_android_accent_1">Aksen Android 1</string>
     <string name="tool_material_colors_android_accent_2">Aksen Android 2</string>
     <string name="tool_material_colors_android_accent_3">Aksen Android 3</string>

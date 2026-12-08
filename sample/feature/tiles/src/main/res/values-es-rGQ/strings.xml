@@ -90,6 +90,8 @@
     <string name="tool_reaction_rating_slow">Tranquilo ☕</string>
     <string name="tool_generic_available_summary">Esta herramienta está lista para una implementación ampliada y ahora tiene una vista previa del material para que se pueda validar el comportamiento antes de una integración más profunda.</string>
     <string name="tool_generic_setup_summary">Esta vista previa documenta el comportamiento previsto y al mismo tiempo mantiene el trabajo de plataforma no disponible claramente separado de las acciones de mosaicos activos.</string>
+    <string name="tool_material_colors_add_widget">Añadir widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">La pantalla de inicio no ha podido añadir el widget</string>
     <string name="tool_material_colors_android_accent_1">Acento de Android 1</string>
     <string name="tool_material_colors_android_accent_2">Acento de Android 2</string>
     <string name="tool_material_colors_android_accent_3">Acento de Android 3</string>

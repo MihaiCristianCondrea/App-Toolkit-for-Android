@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">ロール</string>
     <string name="tool_generic_available_summary">このツールは拡張実装の準備ができており、マテリアル プレビューが追加されたため、より深く統合する前に動作を検証できます。</string>
     <string name="tool_generic_setup_summary">このプレビューは、使用できないプラットフォームの作業をライブ タイルのアクションから明確に分離しながら、意図された動作を文書化します。</string>
+    <string name="tool_material_colors_add_widget">Paint Chips ウィジェットを追加</string>
+    <string name="tool_material_colors_add_widget_failed">ホーム画面にウィジェットを追加できませんでした</string>
     <string name="tool_material_colors_android_accent_1">アンドロイドアクセント1</string>
     <string name="tool_material_colors_android_accent_2">アンドロイドアクセント2</string>
     <string name="tool_material_colors_android_accent_3">アンドロイドアクセント3</string>
