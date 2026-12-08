@@ -195,7 +195,11 @@ export default {
         <span class="qt-colors__note">App palette and Material You tones</span>
       </div>`;
 
-    const title = (icon, text) => html`<h2 class="qt-section__title"><md-icon class="sc-rounded" aria-hidden="true">${icon}</md-icon>${text}</h2>`;
+    const sectionAccent = (toolIds) => {
+      const palettes = new Set(toolIds.map((id) => TOOLS[id]?.palette ?? "gold"));
+      return palettes.size === 1 ? [...palettes][0] : "gold";
+    };
+    const title = (icon, text, accent = "gold") => html`<h2 class="qt-section__title" data-accent=${accent}><md-icon class="sc-rounded" aria-hidden="true">${icon}</md-icon>${text}</h2>`;
 
     const sections = SECTIONS.map((sec) => {
       const ids = sec.tools.filter(matches);
@@ -203,7 +207,7 @@ export default {
       const body = sec.live
         ? html`<div class="qt-live-row qt-live-row--${sec.live}">${ids.map((id) => live[id]())}</div>`
         : sec.id === "colors" ? colors() : breathe();
-      return html`<section class="qt-section">${title(sec.icon, sec.title)}${body}</section>
+      return html`<section class="qt-section">${title(sec.icon, sec.title, sectionAccent(sec.tools))}${body}</section>
         ${sec.id === AD_AFTER && s.showAds && !query ? nativeAdPreview() : nothing}`;
     });
 

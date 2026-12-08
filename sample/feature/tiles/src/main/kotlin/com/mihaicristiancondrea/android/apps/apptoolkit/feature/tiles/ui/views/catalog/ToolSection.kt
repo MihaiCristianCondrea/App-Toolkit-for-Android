@@ -32,16 +32,42 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 @Composable
-internal fun ToolSection(title: String, icon: ImageVector, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
-        Row(Modifier.animateVisibility().padding(start = MaterialTheme.spacing.extraSmall), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small)) {
-            Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(size = MaterialTheme.size.small))
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+internal fun ToolSection(
+    title: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    accent: ToolAccent = ToolAccent.Gold,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val iconTint = ToolCardDefaults.colors(accent = accent).accent
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.medium),
+    ) {
+        Row(
+            modifier = Modifier
+                .animateVisibility()
+                .padding(start = MaterialTheme.spacing.extraSmall),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.small),
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = iconTint,
+                modifier = Modifier.size(size = MaterialTheme.size.small),
+            )
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+            )
         }
         content()
     }

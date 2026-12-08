@@ -6,7 +6,8 @@
 
 ### Changed
 
-- Tool cards take their tool's tonal colours, as the app's do: Compass and Bubble Level are teal, Water Eject blue, Breathe a warm brown, SOS red, Tip & Bill Splitter pink and every other card gold. Labels, faces, notes, hover, press and focus use the card's own `--tk-card-*` roles. `src/kit/tool-cards.css` is generated from the app's `ToolCardDefaults.kt` by `npm run tool-cards`, and `npm run qa` fails when the two differ.
+- Tool cards take their tool's tonal colours, as the app's do: Compass and Bubble Level are teal, Water Eject blue, Breathe a warm brown, SOS red, Unit Converter and Tip & Bill Splitter pink, and every other card gold. Labels, faces, notes, hover, press, focus and opened sheets use the card's own `--tk-card-*` roles. `src/kit/tool-cards.css` is generated from the app's `ToolCardDefaults.kt` by `npm run tool-cards`, and `npm run qa` fails when the two differ.
+- Section header icons in Quick Tools and Measure take the shared accent of their tools (`--tk-card-accent` via `data-accent`): teal for Sensors, blue for Hardware & sound, warm brown for Wellbeing, pink for Convert & split, muted rosewood for Sponsored content, and gold for the rest.
 - The sponsored-content preview uses its own muted rosewood palette and a filled Install button, apart from the tools and from error red.
 - Chance notes use the card's gold instead of the Compass teal, and the Compass sheet takes the teal of its card.
 - The Morse & SOS sheet drops its SOS / Morse message switch. One message field starts as SOS, can be cleared, and titles the signal card SOS for any spelling of it (`sos`, `S.O.S.`, `S O S`). The card's two segments sit 4px apart, the code reads `·` and `−` and wraps between characters, and the eye-safety note moved from under the button into the field's supporting line.

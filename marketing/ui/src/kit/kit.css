@@ -1499,7 +1499,7 @@ mnw-android-screen,
 .tk-level__cross { width: 100%; height: 100%; }
 .tk-level__cross line { stroke: var(--md-sys-color-on-primary-container); stroke-width: 1; opacity: .25; }
 .qt-section__title { display: flex; align-items: center; gap: 8px; }
-.qt-section__title md-icon { --md-icon-size: 20px; color: var(--md-sys-color-primary); }
+.qt-section__title md-icon { --md-icon-size: 20px; color: var(--tk-card-accent); }
 
 /* Native ad (between Sensors and Light & signals): the widgets' card, shape and type under a "Sponsored content"
    title, with one action, so it reads as part of the page but never as a tool. */

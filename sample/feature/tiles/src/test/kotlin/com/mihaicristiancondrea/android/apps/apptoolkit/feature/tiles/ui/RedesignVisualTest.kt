@@ -214,4 +214,36 @@ class RedesignVisualTest {
         compose.waitForIdle()
         capture(name)
     }
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun unitConverterLight() = unitConverter(name = "unit-converter", dark = false)
+    @Test
+    @Config(sdk = [36], qualifiers = "w411dp-h760dp")
+    fun unitConverterDark() = unitConverter(name = "unit-converter-dark", dark = true)
+    /** The Unit Converter sheet's body in the pink tool theme it opens in. */
+    private fun unitConverter(name: String, dark: Boolean) {
+        compose.setContent {
+            MaterialTheme(
+                colorScheme = if (dark) darkColorScheme() else androidx.compose.material3.lightColorScheme(),
+                typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography,
+            ) {
+                com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolDesignTheme {
+                    com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolAccentTheme(
+                        accent = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent.Magenta,
+                    ) {
+                        Surface(color = MaterialTheme.colorScheme.surfaceContainerLow) {
+                            androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.padding(16.dp)) {
+                                com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.views.UnitConverterTool(
+                                    state = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState(),
+                                    onEvent = {},
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        compose.waitForIdle()
+        capture(name)
+    }
 }

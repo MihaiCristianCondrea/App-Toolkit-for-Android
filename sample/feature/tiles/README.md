@@ -40,14 +40,14 @@ Morse & SOS is one tool, `ui/features/morse/`, opened by the `sos` tile (and by 
 
 ### Tool colours
 
-A tool's colour is separate from its icon. `toolAccentOf(toolId)` in `ui/mappers/ToolAccentMappers.kt` gives each tool a `ToolAccent`: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for Breathe, red for SOS and Morse, pink for Tip & Bill Splitter, and gold for the rest. `ToolCardDefaults.colors(accent)` in `ui/styles` turns an accent into `ToolCardColors`, light or dark as the host's surface is:
+A tool's colour is separate from its icon. `toolAccentOf(toolId)` in `ui/mappers/ToolAccentMappers.kt` gives each tool a `ToolAccent`: teal for Compass and Bubble Level, blue for Water Eject, a warm brown for Breathe, red for SOS and Morse, pink for Unit Converter and Tip & Bill Splitter, and gold for the rest. `sectionAccentOf(toolIds)` gives a section header icon that same accent whenever every tool in the section shares one palette, and gold otherwise. `ToolCardDefaults.colors(accent)` in `ui/styles` turns an accent into `ToolCardColors`, light or dark as the host's surface is:
 
-| Role                        | Used for                                                  |
-|-----------------------------|-----------------------------------------------------------|
-| `container`, `onContainer`  | the card and its text                                     |
-| `supporting`                | labels and secondary lines on the card                    |
-| `visualContainer`           | the inner shape: a live face, an icon badge, the counter  |
-| `accent`, `accentContainer` | readings, notes and glyphs; the tool sheet's accent roles |
+| Role                        | Used for                                                                 |
+|-----------------------------|--------------------------------------------------------------------------|
+| `container`, `onContainer`  | the card and its text                                                    |
+| `supporting`                | labels and secondary lines on the card                                   |
+| `visualContainer`           | the inner shape: a live face, an icon badge, the counter                 |
+| `accent`, `accentContainer` | readings, notes, section icons and glyphs; the tool sheet's accent roles |
 
 Every Quick Tools, Measure and Play card, the badges and the tool sheets read these roles, so one tool has one colour wherever it appears. The values are fixed, as the tool theme's accents are, and they match the marketing kit's `--tk-card-*` tokens; `npm run qa` in `marketing/ui` fails when the two differ. Feedback colours stay out of the palette: the reaction test's green signal and error-red false start are in `ui/features/reactiontest/styles`. `RedesignVisualTest` renders the three tabs, light and dark, to `build/outputs/redesign/` for side-by-side review with the kit.
 

@@ -53,6 +53,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.sectionAccentOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toWorkspaceToolkitTiles
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
@@ -192,6 +193,7 @@ internal fun MeasureScreenContent(
                                 title = stringResource(id = section.titleResId),
                                 icon = section.icon,
                                 modifier = Modifier,
+                                accent = sectionAccentOf(toolIds = section.toolIds),
                             ) {
                                 MeasureSectionWidgets(
                                     section = section,

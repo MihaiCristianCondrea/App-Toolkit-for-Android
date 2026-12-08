@@ -17,7 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.constants.MeasureWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
@@ -35,7 +37,7 @@ class ToolAccentMappersTest {
             ToolkitTileIds.MATERIAL_COLORS to ToolAccent.Gold,
             ToolkitTileIds.RULER to ToolAccent.Gold,
             ToolkitTileIds.PROTRACTOR to ToolAccent.Gold,
-            ToolkitTileIds.UNIT_CONVERTER to ToolAccent.Gold,
+            ToolkitTileIds.UNIT_CONVERTER to ToolAccent.Magenta,
             ToolkitTileIds.BILL_SPLITTER to ToolAccent.Magenta,
             ToolkitTileIds.COUNTER to ToolAccent.Gold,
             ToolkitTileIds.REACTION_TEST to ToolAccent.Gold,
@@ -52,5 +54,40 @@ class ToolAccentMappersTest {
 
     @Test fun fallsBackToGoldForAnUnknownTool() {
         assertEquals(ToolAccent.Gold, toolAccentOf(toolId = "not_a_tool"))
+    }
+
+    @Test fun mapsQuickToolsAndPlayCategoriesToTheirSectionAccents() {
+        val categories = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories()
+        val expectedByCategoryId = mapOf(
+            "sensors" to ToolAccent.Teal,
+            "system" to ToolAccent.Gold,
+            "sound" to ToolAccent.Blue,
+            "wellbeing" to ToolAccent.Orange,
+            "colors" to ToolAccent.Gold,
+            "chance" to ToolAccent.Gold,
+            "toys" to ToolAccent.Gold,
+        )
+        for ((categoryId, expectedAccent) in expectedByCategoryId) {
+            val category = categories.first { it.id == categoryId }
+            assertEquals(expectedAccent, category.accent, categoryId)
+        }
+    }
+
+    @Test fun mapsMeasureSectionsToTheirSharedAccents() {
+        val actual = MeasureWorkspaceConstants.SECTIONS.map { section ->
+            sectionAccentOf(toolIds = section.toolIds)
+        }
+        assertEquals(
+            listOf(ToolAccent.Gold, ToolAccent.Magenta, ToolAccent.Gold),
+            actual,
+        )
+    }
+
+    @Test fun fallsBackToGoldForMixedOrEmptySections() {
+        assertEquals(ToolAccent.Gold, sectionAccentOf(toolIds = emptyList()))
+        assertEquals(
+            ToolAccent.Gold,
+            sectionAccentOf(toolIds = listOf(ToolkitTileIds.COMPASS, ToolkitTileIds.WATER_EJECT)),
+        )
     }
 }

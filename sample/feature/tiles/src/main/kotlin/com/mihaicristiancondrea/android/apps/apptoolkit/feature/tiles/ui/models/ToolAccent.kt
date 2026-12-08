@@ -37,6 +37,6 @@ internal enum class ToolAccent {
     /** SOS and Morse: emergency signalling. */
     Red,
 
-    /** Tip & Bill Splitter, drawn as a pink card. */
+    /** Unit Converter and Tip & Bill Splitter, drawn as pink cards. */
     Magenta,
 }

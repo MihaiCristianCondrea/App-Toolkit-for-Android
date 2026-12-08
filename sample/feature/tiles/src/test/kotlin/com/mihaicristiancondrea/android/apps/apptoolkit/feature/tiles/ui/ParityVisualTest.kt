@@ -56,6 +56,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.views.RandomNumberTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.views.UnitConverterTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolAccentTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -118,7 +120,11 @@ class ParityVisualTest {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues())
     }
     @Test fun protractor() = render("protractor", dark = false, dialog = true) { ProtractorTool(ProtractorToolUiState(angle = 45f), {}, {}) }
-    @Test fun converter() = render("converter", dark = false) { Box(Modifier.padding(16.dp)) { UnitConverterTool(UnitConverterToolUiState(), {}) } }
+    @Test fun converter() = render("converter", dark = false) {
+        ToolAccentTheme(accent = ToolAccent.Magenta) {
+            Box(Modifier.padding(16.dp)) { UnitConverterTool(UnitConverterToolUiState(), {}) }
+        }
+    }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
     @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {

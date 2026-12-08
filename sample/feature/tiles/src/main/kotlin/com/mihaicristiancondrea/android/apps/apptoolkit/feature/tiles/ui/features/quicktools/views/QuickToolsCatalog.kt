@@ -39,6 +39,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.states.LiveToolsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.transformers.quickToolsAdAfterCategoryId
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.transformers.quickToolsCategories
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
@@ -114,6 +115,7 @@ internal fun QuickToolsCatalog(
                             ToolSection(
                                 title = stringResource(id = category.titleResId),
                                 icon = category.quickToolsSectionIcon(),
+                                accent = category.accent,
                             ) {
                                 QuickToolsWidgets(
                                     tools = category.tiles,

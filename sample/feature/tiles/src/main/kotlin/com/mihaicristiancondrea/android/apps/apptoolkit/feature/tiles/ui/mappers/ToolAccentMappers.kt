@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mapper
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 
 /**
  * The colour identity of the tool with this [ToolkitTileIds] id. The marketing kit gives each tool
@@ -30,10 +31,21 @@ internal fun toolAccentOf(toolId: String): ToolAccent = when (toolId) {
     ToolkitTileIds.WATER_EJECT -> ToolAccent.Blue
     ToolkitTileIds.BREATHING -> ToolAccent.Orange
     ToolkitTileIds.SOS, ToolkitTileIds.MORSE -> ToolAccent.Red
-    ToolkitTileIds.BILL_SPLITTER -> ToolAccent.Magenta
+    ToolkitTileIds.UNIT_CONVERTER, ToolkitTileIds.BILL_SPLITTER -> ToolAccent.Magenta
     else -> ToolAccent.Gold
 }
+
+/**
+ * The colour identity shared by a section's tools. A section takes that accent when every tool in
+ * [toolIds] uses the same palette, and falls back to [ToolAccent.Gold] for mixed or empty sections.
+ */
+internal fun sectionAccentOf(toolIds: Collection<String>): ToolAccent =
+    toolIds.map { toolId -> toolAccentOf(toolId = toolId) }.distinct().singleOrNull() ?: ToolAccent.Gold
 
 /** This tool's colour identity. */
 internal val ToolkitTile.accent: ToolAccent
     get() = toolAccentOf(toolId = id)
+
+/** This category's section header accent, derived from its tools. */
+internal val ToolkitTileCategory.accent: ToolAccent
+    get() = sectionAccentOf(toolIds = tiles.map { tile -> tile.id })

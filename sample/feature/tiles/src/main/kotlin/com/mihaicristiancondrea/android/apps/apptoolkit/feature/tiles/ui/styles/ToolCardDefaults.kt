@@ -33,9 +33,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
  * or 88, supporting text at 32 or 80, and the visual container a step further from the background
  * than the card, at 84 or 31. Breathe's card is a lower-chroma orange, a warm brown, so it does not
  * read as the red of SOS. Gold and magenta keep the tool theme's `secondaryContainer` and
- * `tertiaryContainer`, the colours the Chance, Unit Converter and Tip & Bill Splitter cards already
- * had. The accent and accent container are the kit's `--tk-<accent>-content` and
- * `--tk-<accent>-container`.
+ * `tertiaryContainer`, matching the Chance and Convert & split cards. The accent and accent
+ * container are the kit's `--tk-<accent>-content` and `--tk-<accent>-container`.
  *
  * Cards are fixed colours, like the tool theme's accents; only the host's background and neutral
  * surfaces follow the host palette.

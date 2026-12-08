@@ -11,6 +11,7 @@
 
 ### Improved
 
+- Section icons in Quick Tools and Measure now match the colours of the tools beneath them, and Unit Converter shares the pink palette with Tip & Bill Splitter.
 - Find and open any available tool by searching from Quick Tools, Measure or Play & Decide.
 - The widget picker shows the apps widget as it looks on your home screen: a grid of app icons in your wallpaper's colours.
 

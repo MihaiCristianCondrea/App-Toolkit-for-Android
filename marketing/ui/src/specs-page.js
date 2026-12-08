@@ -15,12 +15,12 @@ import { PRODUCT_CONFIG } from "./config/product.js";
 
 /** The tool card palettes in src/kit/tool-cards.css, with the tools that use each. */
 const TOOL_CARD_PALETTES = [
-  ["gold", "Gold", "Flash Dimmer, Measure, Play & Decide, Material Colors"],
+  ["gold", "Gold", "Flash Dimmer, Length & angle, Count & time, Play & Decide, Material Colors"],
   ["teal", "Teal", "Compass, Bubble Level"],
   ["blue", "Blue", "Water Eject"],
   ["orange", "Warm brown", "Breathe"],
   ["red", "Red", "SOS, Morse"],
-  ["magenta", "Pink", "Tip & Bill Splitter"],
+  ["magenta", "Pink", "Unit Converter, Tip & Bill Splitter"],
   ["sponsored", "Sponsored", "Native ads"],
 ];
 

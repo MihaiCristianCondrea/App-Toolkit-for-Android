@@ -819,7 +819,7 @@ try {
       numbers: [
         ['[data-tool="ruler"]', 'gold'],
         ['[data-tool="protractor"]', 'gold'],
-        ['[data-tool="unit_converter"]', 'gold'],
+        ['[data-tool="unit_converter"]', 'magenta'],
         ['[data-tool="bill_splitter"]', 'magenta'],
         ['[data-tool="counter"]', 'gold'],
         ['[data-tool="reaction_test"]', 'gold'],
@@ -830,6 +830,27 @@ try {
         ['.qt-chance[data-tool="coin_flip"]', 'gold'],
         ['.qt-chance[data-tool="dice_roll"]', 'gold'],
         ['.play-bell-card', 'gold'],
+      ],
+    };
+    const SECTION_ICONS = {
+      'quick-tools': [
+        ['Sensors', 'teal'],
+        ['Light & signals', 'gold'],
+        ['Sponsored content', 'sponsored'],
+        ['Hardware & sound', 'blue'],
+        ['Wellbeing', 'orange'],
+        ['Colors', 'gold'],
+      ],
+      numbers: [
+        ['Length & angle', 'gold'],
+        ['Convert & split', 'magenta'],
+        ['Sponsored content', 'sponsored'],
+        ['Count & time', 'gold'],
+      ],
+      play: [
+        ['Chance', 'gold'],
+        ['Sponsored content', 'sponsored'],
+        ['Toys', 'gold'],
       ],
     };
     for (const theme of ['light', 'dark']) {
@@ -883,6 +904,19 @@ try {
           return {background: getComputedStyle(el).backgroundColor, sponsored};
         });
         assert.equal(ad.background, ad.sponsored, `${id} ${theme} ad`);
+        for (const [heading, accent] of SECTION_ICONS[id]) {
+          const icon = cardPage.locator('.qt-section__title', {hasText: heading}).locator('md-icon').first();
+          await icon.waitFor();
+          const iconColours = await icon.evaluate((el, accent) => {
+            const probe = document.createElement('i');
+            el.parentElement.append(probe);
+            probe.style.color = `var(--tk-${accent}-content)`;
+            const expected = getComputedStyle(probe).color;
+            probe.remove();
+            return {actual: getComputedStyle(el).color, expected};
+          }, accent);
+          assert.equal(iconColours.actual, iconColours.expected, `${id} ${theme} section "${heading}" icon (${accent})`);
+        }
         checks++;
       }
       // Chance notes are the card's own accent, not the Compass teal.
@@ -900,6 +934,10 @@ try {
       await cardPage.goto(base + '/screen.html?' + new URLSearchParams({id: 'quick-tools', theme, window: 'phone', frame: 'none', panel: 'none'}));
       await cardPage.getByRole('button', {name: /^Compass,/}).click();
       assert.equal(await cardPage.locator('mnw-android-screen > [slot="overlay"] .tk-sheet-content').getAttribute('data-accent'), 'teal');
+      // The Unit Converter sheet takes the pink of the card that opened it.
+      await cardPage.goto(base + '/screen.html?' + new URLSearchParams({id: 'numbers', theme, window: 'phone', frame: 'none', panel: 'none'}));
+      await cardPage.getByRole('button', {name: 'Unit Converter'}).click();
+      assert.equal(await cardPage.locator('mnw-android-screen > [slot="overlay"] .tk-sheet-content').getAttribute('data-accent'), 'magenta');
       checks++;
     }
     assert.deepEqual(cardErrors, []);
