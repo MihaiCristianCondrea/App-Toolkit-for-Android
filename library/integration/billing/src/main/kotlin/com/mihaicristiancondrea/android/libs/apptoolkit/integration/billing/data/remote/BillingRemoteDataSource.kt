@@ -43,7 +43,11 @@ internal interface BillingRemoteDataSource {
 
     /** Connection lifecycle notifications produced during setup and service reconnection. */
     sealed interface ConnectionEvent {
-        /** The Play Billing service connected or reconnected successfully. */
+        /**
+         * The Play Billing service connected or reconnected successfully. Sent once per connection,
+         * whatever started it (startup, a reconnection after a disconnect, or [ensureConnected]),
+         * so the repository can recover purchases Play delivered while billing was disconnected.
+         */
         data object Connected : ConnectionEvent
 
         /** A reconnect attempt ended with a non-retryable [billingResult]. */

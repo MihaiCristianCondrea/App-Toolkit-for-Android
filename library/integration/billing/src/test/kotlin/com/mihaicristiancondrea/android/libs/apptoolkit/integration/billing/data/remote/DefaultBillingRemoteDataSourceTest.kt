@@ -328,6 +328,56 @@ class DefaultBillingRemoteDataSourceTest {
         }
 
     @Test
+    fun `every reconnection is reported once, whichever caller made it`() = runTest {
+        val harness = createHarness(isReady = false)
+        val stateListeners = mutableListOf<BillingClientStateListener>()
+        every { harness.client.startConnection(any()) } answers {
+            stateListeners += firstArg<BillingClientStateListener>()
+        }
+        val events = mutableListOf<BillingRemoteDataSource.ConnectionEvent>()
+        val collector = launch { harness.dataSource.connectionEvents.collect(events::add) }
+        advanceUntilIdle()
+        try {
+            // The first connection fails for good: nothing to report.
+            harness.dataSource.startConnection()
+            stateListeners[0].onBillingSetupFinished(
+                billingResult(code = BillingClient.BillingResponseCode.BILLING_UNAVAILABLE),
+            )
+            advanceUntilIdle()
+            assertEquals(emptyList<BillingRemoteDataSource.ConnectionEvent>(), events)
+
+            // A launch reconnects on demand: reported, so past purchases are recovered.
+            val onDemand = async { harness.dataSource.ensureConnected() }
+            advanceUntilIdle()
+            every { harness.client.isReady } returns true
+            stateListeners[1].onBillingSetupFinished(billingResult(code = BillingClient.BillingResponseCode.OK))
+            advanceUntilIdle()
+            assertEquals(BillingClient.BillingResponseCode.OK, onDemand.await().responseCode)
+            assertEquals(listOf<BillingRemoteDataSource.ConnectionEvent>(BillingRemoteDataSource.ConnectionEvent.Connected), events)
+
+            // Asking again while connected is not a new connection.
+            harness.dataSource.ensureConnected()
+            advanceUntilIdle()
+            assertEquals(1, events.size)
+
+            // After a disconnect the client reconnected on its own: still reported once.
+            stateListeners[1].onBillingServiceDisconnected()
+            advanceUntilIdle()
+            assertEquals(2, stateListeners.size)
+            assertEquals(
+                listOf<BillingRemoteDataSource.ConnectionEvent>(
+                    BillingRemoteDataSource.ConnectionEvent.Connected,
+                    BillingRemoteDataSource.ConnectionEvent.Connected,
+                ),
+                events,
+            )
+        } finally {
+            collector.cancel()
+            harness.dataSource.close()
+        }
+    }
+
+    @Test
     fun `queryProductDetails, consumePurchase, and acknowledgePurchase retry transient failures`() =
         runTest {
             val harness = createHarness()

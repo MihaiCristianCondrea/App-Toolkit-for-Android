@@ -59,6 +59,17 @@ import kotlin.time.Duration.Companion.milliseconds
  * Coordinates purchase launches, settlement decisions, purchase-token deduplication, and billing
  * event publication over [BillingRemoteDataSource].
  *
+ * Purchase attribution: Play's cancel and failure callbacks name no product, so they are reported
+ * for the launch in progress. A successful callback names its products, so it ends that launch
+ * only when one of its purchases is for the launched product; a purchase of another product, such
+ * as one completed on another device, is settled and reported on its own without ending it. Each
+ * launch is a separate attempt, so the late cleanup of one attempt never ends a newer attempt, even
+ * for the same product.
+ *
+ * Recovery: every (re)connection the remote data source reports as connected settles the purchases
+ * Play holds for the app, so a purchase completed while billing was disconnected is consumed or
+ * acknowledged once billing is back.
+ *
  * Koin shares one [BillingRemoteDataSource] and repository per graph through the
  * [BillingRepository] binding.
  */
@@ -86,13 +97,21 @@ class DefaultBillingRepository internal constructor(
     override val purchaseResult: Flow<PurchaseResult> = purchaseEvents.map { it.result }
 
     /**
-     * The product whose purchase launch is in flight or whose Play sheet is open.
+     * The purchase launch in flight or whose Play sheet is open.
      *
      * Play's failure and cancel callbacks carry no product identity, so they are attributed to
-     * this product. Concurrent launches are rejected rather than overwriting it, and the next
-     * callback or a failed launch clears it atomically.
+     * this launch's product and end it. A successful callback ends it only when its purchases
+     * include that product. A failed launch ends only its own attempt: attempts are compared by
+     * identity, so a delayed cleanup cannot end a newer attempt for the same product. Concurrent
+     * launches are rejected rather than overwriting it.
      */
-    private val activeLaunchProductId = AtomicReference<String?>(null)
+    private val activeLaunch = AtomicReference<LaunchAttempt?>(null)
+
+    /**
+     * One purchase launch for [productId]. A class, not a data class: two launches of the same
+     * product are different attempts, told apart by reference.
+     */
+    private class LaunchAttempt(val productId: String)
 
     /**
      * Purchase tokens whose consumption or acknowledgement is in flight or has succeeded.
@@ -138,17 +157,26 @@ class DefaultBillingRepository internal constructor(
         }
     }
 
+    /**
+     * Handles one `PurchasesUpdatedListener` callback. A successful one ends the active launch only
+     * when it carries a purchase of the launched product, and settles every purchase it carries.
+     * Any other one ends the active launch and is reported for its product.
+     */
     private fun handlePurchaseUpdate(
         billingResult: BillingResult,
         purchases: List<Purchase>?,
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
-            activeLaunchProductId.set(null)
+            activeLaunch.get()?.let { attempt ->
+                if (purchases.any { purchase -> attempt.productId in purchase.products }) {
+                    activeLaunch.compareAndSet(attempt, null)
+                }
+            }
             handlePurchases(purchases = purchases)
             return
         }
 
-        val productId: String? = activeLaunchProductId.getAndSet(null)
+        val productId: String? = activeLaunch.getAndSet(null)?.productId
         val productIds: List<String> = listOfNotNull(productId)
         scope.launch {
             when (billingResult.responseCode) {
@@ -431,8 +459,9 @@ class DefaultBillingRepository internal constructor(
             return
         }
 
-        if (!activeLaunchProductId.compareAndSet(null, details.productId)) {
-            val activeProductId: String = activeLaunchProductId.get().orEmpty()
+        val attempt = LaunchAttempt(productId = details.productId)
+        if (!activeLaunch.compareAndSet(null, attempt)) {
+            val activeProductId: String = activeLaunch.get()?.productId.orEmpty()
             diagnostics.logBreadcrumb(
                 message = "Billing flow skipped: launch already in progress",
                 attributes = mapOf(
@@ -553,7 +582,7 @@ class DefaultBillingRepository internal constructor(
                         else -> billingResult.toFailureResult()
                     }
                     if (billingResult.responseCode == BillingClient.BillingResponseCode.ITEM_ALREADY_OWNED) {
-                        activeLaunchProductId.compareAndSet(details.productId, null)
+                        activeLaunch.compareAndSet(attempt, null)
                         if (!processPastPurchasesAndReportHandled(expectedProductId = details.productId)) {
                             emitPurchaseResult(result = result, productIds = listOf(details.productId))
                         }
@@ -562,8 +591,10 @@ class DefaultBillingRepository internal constructor(
                     }
                 }
             } finally {
+                // Ends only this attempt: a callback may already have ended it and a newer launch,
+                // even of the same product, may have started since.
                 if (!handedOffToPlay) {
-                    activeLaunchProductId.compareAndSet(details.productId, null)
+                    activeLaunch.compareAndSet(attempt, null)
                 }
             }
         }
@@ -572,7 +603,7 @@ class DefaultBillingRepository internal constructor(
     /** Cancels in-flight work and closes the remote billing data source. Called by Koin on close. */
     internal fun close() {
         if (!closed.compareAndSet(false, true)) return
-        activeLaunchProductId.set(null)
+        activeLaunch.set(null)
         scope.cancel()
         remoteDataSource.close()
     }

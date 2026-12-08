@@ -80,6 +80,12 @@ flowchart TD
   before launching a purchase) share one `Mutex` and in-flight `Deferred<BillingResult>` inside
   `DefaultBillingRemoteDataSource`, preventing duplicate `BillingClient.startConnection` calls
   under concurrent requests.
+- Every successful connection is reported once as `ConnectionEvent.Connected`, whichever path made
+  it: the first connection, a reconnection after a disconnect, an on-demand `ensureConnected()`
+  (for example after the startup connection failed), or the client reconnecting on its own. A
+  disconnect makes the next connection reportable again. The repository answers each `Connected`
+  with past-purchase recovery, so a purchase completed while billing was disconnected is settled
+  once billing is back, and token deduplication keeps a repeated recovery from settling it twice.
 - `queryProductDetails(productIds)` normalizes non-blank distinct IDs, queries
   `BillingClient.ProductType.INAPP` first, and queries `BillingClient.ProductType.SUBS` only for
   IDs not returned by the one-time query. `FEATURE_NOT_SUPPORTED` from the subscription fallback is
@@ -95,8 +101,14 @@ flowchart TD
 - `PurchaseResult.Failed` carries a typed `reason` for the screen to choose localized text, and
   Play's `debugMessage` for diagnostics only; Google documents that message as not meant for users.
 - `purchaseEvents` carries the product IDs of each outcome. A failure or cancel from Play's
-  callback belongs to the product whose sheet is open. Concurrent purchase launches are rejected
-  while a launch is already active so a second request cannot overwrite active attribution. An
+  callback names no product, so it belongs to the launch in progress and ends it. A successful
+  callback names its products: it ends the launch only when one of its purchases is for the
+  launched product. Purchases of other products in it, such as one completed on another device or
+  a pending purchase that finished, are settled and reported under their own IDs while the launch
+  stays attributed. Each launch is its own attempt, compared by identity rather than product ID,
+  so the late cleanup of a launch that failed never ends a newer launch, even of the same product.
+  Concurrent purchase launches are rejected while a launch is already active so a second request
+  cannot overwrite active attribution. An
   empty list marks an outcome that belongs to no known product. A null list comes from the
   interface default, used by an implementation that does not identify products. `purchaseResult`
   exposes the same outcomes without product IDs.

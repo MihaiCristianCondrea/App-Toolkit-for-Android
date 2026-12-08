@@ -69,6 +69,11 @@ import kotlin.time.Duration.Companion.milliseconds
  * single synchronized in-flight connection attempt, guards every SDK callback against duplicate
  * resumes and cancellation, runs billing flow launches on [DispatcherProvider.main], and closes
  * the client at most once.
+ *
+ * Every connection is reported once as [BillingRemoteDataSource.ConnectionEvent.Connected],
+ * however it came about: the first connection, a reconnection after a disconnect, an on-demand
+ * [ensureConnected], or the client reconnecting on its own. A disconnect makes the next connection
+ * reportable again.
  */
 internal class DefaultBillingRemoteDataSource(
     context: Context,
@@ -86,6 +91,9 @@ internal class DefaultBillingRemoteDataSource(
     private val activeConnectionAttempt = AtomicReference<Deferred<BillingResult>?>(null)
     private val startupTriggered = AtomicBoolean(false)
     private val closed = AtomicBoolean(false)
+
+    /** Whether the current connection has been reported; a disconnect clears it. */
+    private val connectionReported = AtomicBoolean(false)
 
     private val _purchaseUpdates = MutableSharedFlow<BillingRemoteDataSource.PurchasesUpdate>(
         extraBufferCapacity = BillingRetryConstants.PURCHASE_RESULT_BUFFER_CAPACITY,
@@ -123,13 +131,10 @@ internal class DefaultBillingRemoteDataSource(
         if (closed.get()) return
         if (!startupTriggered.compareAndSet(false, true)) return
         scope.launch(start = CoroutineStart.UNDISPATCHED) {
-            val result: BillingResult = connect(
+            connect(
                 maxAttempts = BillingRetryConstants.DEFAULT_MAX_ATTEMPTS,
                 force = true,
             )
-            if (!closed.get() && (result.responseCode == BillingClient.BillingResponseCode.OK)) {
-                _connectionEvents.tryEmit(value = BillingRemoteDataSource.ConnectionEvent.Connected)
-            }
         }
     }
 
@@ -142,6 +147,7 @@ internal class DefaultBillingRemoteDataSource(
     ): BillingResult {
         if (closed.get()) return serviceDisconnectedResult()
         if (!force && billingClient.isReady && (activeConnectionAttempt.get()?.isActive != true)) {
+            reportConnected()
             return okResult()
         }
 
@@ -152,10 +158,13 @@ internal class DefaultBillingRemoteDataSource(
             if (existing != null && existing.isActive) {
                 existing
             } else if (!force && billingClient.isReady) {
+                reportConnected()
                 return okResult()
             } else {
                 scope.async(start = CoroutineStart.UNDISPATCHED) {
-                    runConnectionAttempts(maxAttempts = maxAttempts, forceInitial = force)
+                    runConnectionAttempts(maxAttempts = maxAttempts, forceInitial = force).also { result ->
+                        if (result.responseCode == BillingClient.BillingResponseCode.OK) reportConnected()
+                    }
                 }.also { created ->
                     activeConnectionAttempt.set(created)
                     created.invokeOnCompletion {
@@ -307,6 +316,7 @@ internal class DefaultBillingRemoteDataSource(
                             if (attemptSettled.compareAndSet(false, true)) {
                                 complete(null)
                             } else if (!closed.get()) {
+                                connectionReported.set(false)
                                 scheduleReconnect()
                             }
                         }
@@ -339,24 +349,31 @@ internal class DefaultBillingRemoteDataSource(
         return if (!closed.get() && billingClient.isReady) okResult() else lastResult
     }
 
+    /**
+     * Reports the current connection once, so the repository recovers purchases after every
+     * (re)connection and not twice for one.
+     */
+    private fun reportConnected() {
+        if (closed.get()) return
+        if (connectionReported.compareAndSet(false, true)) {
+            _connectionEvents.tryEmit(value = BillingRemoteDataSource.ConnectionEvent.Connected)
+        }
+    }
+
     private fun scheduleReconnect() {
         if (closed.get()) return
         scope.launch {
+            // A successful reconnection is reported by connect(), whichever caller made it.
             val result: BillingResult = ensureConnected()
             if (closed.get()) return@launch
-            when {
-                result.responseCode == BillingClient.BillingResponseCode.OK ->
-                    _connectionEvents.tryEmit(value = BillingRemoteDataSource.ConnectionEvent.Connected)
-
-                !result.isRetryable() -> {
-                    diagnostics.logBreadcrumb(
-                        message = "Billing connection failed without retry",
-                        attributes = mapOf("responseCode" to result.responseCode.toString()),
-                    )
-                    _connectionEvents.tryEmit(
-                        value = BillingRemoteDataSource.ConnectionEvent.Failed(billingResult = result),
-                    )
-                }
+            if ((result.responseCode != BillingClient.BillingResponseCode.OK) && !result.isRetryable()) {
+                diagnostics.logBreadcrumb(
+                    message = "Billing connection failed without retry",
+                    attributes = mapOf("responseCode" to result.responseCode.toString()),
+                )
+                _connectionEvents.tryEmit(
+                    value = BillingRemoteDataSource.ConnectionEvent.Failed(billingResult = result),
+                )
             }
         }
     }

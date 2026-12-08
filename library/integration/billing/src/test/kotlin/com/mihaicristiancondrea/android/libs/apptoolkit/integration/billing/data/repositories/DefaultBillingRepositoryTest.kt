@@ -695,6 +695,257 @@ class DefaultBillingRepositoryTest {
     }
 
     @Test
+    fun `a successful callback for another product is settled and keeps the launch attribution`() =
+        runTest {
+            val harness = createHarness(isReady = true)
+            val unrelated: Purchase = mockPurchase(token = "token-high", products = listOf("donation_high"))
+            // Bought elsewhere, so its type is unknown here and a typed query resolves it.
+            harness.remote.onQueryPurchases = { productType ->
+                okPurchases(if (productType == BillingClient.ProductType.INAPP) listOf(unrelated) else emptyList())
+            }
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
+                advanceUntilIdle()
+
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    purchases = listOf(unrelated),
+                )
+                advanceUntilIdle()
+                assertEquals(listOf("token-high"), harness.remote.consumedTokens)
+                assertEquals(listOf(PurchaseEvent(PurchaseResult.Success, listOf("donation_high"))), events)
+
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+                assertEquals(PurchaseEvent(PurchaseResult.UserCancelled, listOf("donation_low")), events.last())
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `a successful callback for the launched product settles it and ends the attribution`() =
+        runTest {
+            val harness = createHarness(isReady = true)
+            val purchase: Purchase = mockPurchase(token = "token-low", products = listOf("donation_low"))
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
+                advanceUntilIdle()
+
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    purchases = listOf(purchase),
+                )
+                // A stray cancel after the launch ended belongs to no product.
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+
+                assertEquals(listOf("token-low"), harness.remote.consumedTokens)
+                assertEquals(
+                    listOf(
+                        PurchaseEvent(PurchaseResult.Success, listOf("donation_low")),
+                        PurchaseEvent(PurchaseResult.UserCancelled, emptyList()),
+                    ),
+                    events,
+                )
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `a callback with several purchases settles each and ends the attribution through the launched one`() =
+        runTest {
+            val harness = createHarness(isReady = true)
+            val unrelated: Purchase = mockPurchase(token = "token-high", products = listOf("donation_high"))
+            val pending: Purchase = mockPurchase(
+                token = "token-mid",
+                products = listOf("donation_mid"),
+                state = Purchase.PurchaseState.PENDING,
+            )
+            val launched: Purchase = mockPurchase(token = "token-low", products = listOf("donation_low"))
+            harness.remote.onQueryPurchases = { productType ->
+                okPurchases(if (productType == BillingClient.ProductType.INAPP) listOf(unrelated) else emptyList())
+            }
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
+                advanceUntilIdle()
+
+                // Only purchases of other products: the launch stays attributed.
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    purchases = listOf(unrelated, pending),
+                )
+                advanceUntilIdle()
+                // The launch is still in progress, so launching it again is ignored.
+                harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
+                advanceUntilIdle()
+                assertEquals(1, harness.remote.launchedFlows.size)
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                    purchases = listOf(pending, launched),
+                )
+                advanceUntilIdle()
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+
+                assertEquals(setOf("token-high", "token-low"), harness.remote.consumedTokens.toSet())
+                assertEquals(2, harness.remote.consumedTokens.size)
+                assertEquals(
+                    setOf(
+                        PurchaseEvent(PurchaseResult.Success, listOf("donation_high")),
+                        PurchaseEvent(PurchaseResult.Pending, listOf("donation_mid")),
+                        PurchaseEvent(PurchaseResult.Success, listOf("donation_low")),
+                    ),
+                    events.dropLast(1).toSet(),
+                )
+                assertEquals(PurchaseEvent(PurchaseResult.UserCancelled, emptyList()), events.last())
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `a delayed cleanup of an earlier launch does not end a newer launch of the same product`() =
+        runTest {
+            val harness = createHarness(isReady = true)
+            val firstLaunch = CompletableDeferred<BillingResult>()
+            var launches = 0
+            harness.remote.onLaunchBillingFlow = { _, _, _ ->
+                launches++
+                if (launches == 1) firstLaunch.await() else billingResult(code = BillingClient.BillingResponseCode.OK)
+            }
+            val events = mutableListOf<PurchaseEvent>()
+            val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+            advanceUntilIdle()
+            try {
+                val product = mockInAppProduct("donation_low")
+                harness.repository.launchInAppDonationFlow(validActivity(), product)
+                advanceUntilIdle()
+
+                // Play's cancel ends the first attempt while its launch call has not returned yet.
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+                harness.repository.launchInAppDonationFlow(validActivity(), product)
+                advanceUntilIdle()
+                assertEquals(2, harness.remote.launchedFlows.size)
+
+                // The first attempt's launch now fails, and its cleanup runs late.
+                firstLaunch.complete(billingResult(code = BillingClient.BillingResponseCode.ERROR))
+                advanceUntilIdle()
+
+                harness.remote.emitPurchaseUpdate(
+                    billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                    purchases = null,
+                )
+                advanceUntilIdle()
+                assertEquals(PurchaseEvent(PurchaseResult.UserCancelled, listOf("donation_low")), events.last())
+            } finally {
+                collector.cancel()
+                harness.repository.close()
+            }
+        }
+
+    @Test
+    fun `consecutive launches of the same product are each attributed`() = runTest {
+        val harness = createHarness(isReady = true)
+        val events = mutableListOf<PurchaseEvent>()
+        val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+        advanceUntilIdle()
+        try {
+            val product = mockInAppProduct("donation_low")
+            harness.repository.launchInAppDonationFlow(validActivity(), product)
+            advanceUntilIdle()
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                purchases = listOf(mockPurchase(token = "token-1", products = listOf("donation_low"))),
+            )
+            advanceUntilIdle()
+
+            harness.repository.launchInAppDonationFlow(validActivity(), product)
+            advanceUntilIdle()
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
+                purchases = null,
+            )
+            advanceUntilIdle()
+
+            harness.repository.launchInAppDonationFlow(validActivity(), product)
+            advanceUntilIdle()
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                purchases = listOf(mockPurchase(token = "token-2", products = listOf("donation_low"))),
+            )
+            advanceUntilIdle()
+
+            assertEquals(3, harness.remote.launchedFlows.size)
+            assertEquals(listOf("token-1", "token-2"), harness.remote.consumedTokens)
+            assertEquals(
+                listOf(
+                    PurchaseEvent(PurchaseResult.Success, listOf("donation_low")),
+                    PurchaseEvent(PurchaseResult.UserCancelled, listOf("donation_low")),
+                    PurchaseEvent(PurchaseResult.Success, listOf("donation_low")),
+                ),
+                events,
+            )
+        } finally {
+            collector.cancel()
+            harness.repository.close()
+        }
+    }
+
+    @Test
+    fun `a reconnection recovers purchases completed while billing was disconnected`() = runTest {
+        val harness = createHarness(isReady = false)
+        val purchase: Purchase = mockPurchase(token = "token-recovered", products = listOf("donation_low"))
+        harness.remote.onQueryPurchases = { productType ->
+            okPurchases(if (productType == BillingClient.ProductType.INAPP) listOf(purchase) else emptyList())
+        }
+        val events = mutableListOf<PurchaseEvent>()
+        val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+        advanceUntilIdle()
+        try {
+            harness.remote.ready = true
+            harness.remote.emitConnectionEvent(BillingRemoteDataSource.ConnectionEvent.Connected)
+            advanceUntilIdle()
+            // A later reconnection finds the same purchase still listed and does not settle it twice.
+            harness.remote.emitConnectionEvent(BillingRemoteDataSource.ConnectionEvent.Connected)
+            advanceUntilIdle()
+
+            assertEquals(listOf("token-recovered"), harness.remote.consumedTokens)
+            assertTrue(harness.remote.acknowledgedTokens.isEmpty())
+            assertEquals(listOf(PurchaseEvent(PurchaseResult.Success, listOf("donation_low"))), events)
+        } finally {
+            collector.cancel()
+            harness.repository.close()
+        }
+    }
+
+    @Test
     fun `close is idempotent, closes remote data source once, and rejects subsequent launches`() =
         runTest {
             val harness = createHarness(isReady = true)
@@ -788,6 +1039,9 @@ class DefaultBillingRepositoryTest {
         every { purchaseState } returns state
         every { isAcknowledged } returns acknowledged
     }
+
+    private fun okPurchases(purchases: List<Purchase>): BillingCallResult<List<Purchase>> =
+        BillingCallResult(billingResult = billingResult(code = BillingClient.BillingResponseCode.OK), data = purchases)
 
     private fun billingResult(code: Int, debugMessage: String = ""): BillingResult =
         BillingResult.newBuilder()
@@ -927,6 +1181,10 @@ class DefaultBillingRepositoryTest {
         override fun close() {
             closeCount++
             ready = false
+        }
+
+        fun emitConnectionEvent(event: BillingRemoteDataSource.ConnectionEvent) {
+            _connectionEvents.tryEmit(value = event)
         }
 
         fun emitPurchaseUpdate(billingResult: BillingResult, purchases: List<Purchase>?) {
