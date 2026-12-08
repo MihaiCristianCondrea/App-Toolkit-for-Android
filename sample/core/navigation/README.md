@@ -12,6 +12,14 @@ the shell saves its back stacks under. It is the sample's counterpart of
   the startup-page setting stores.
 - `ComponentsScreen`, the debug components page, with its `ROUTE_ID`, and `ArticleDemoScreen`, the
   article app bar demo it opens.
+- `MaterialColorsScreen`, the Material Colors tool as a page opened on a `SystemColor`, and the
+  link a Paint Chips widget chip sends for it: `intentFor` builds the intent, whose data
+  (`apptoolkit://system-color/A1/500`) names the colour, and `of` reads it back for the app's deep
+  link.
+- `SystemPalette`, `SystemShade` and `SystemColor` in `ui/models`: Android 12's five dynamic
+  palettes with the public `android.R.color.system_*` resource of each of their 13 tones. They are
+  the key's argument, and the Paint Chips widget and the Material Colors tool both read the
+  resources from here, so the 65 resources are listed once.
 
 Each key is in its own file under `ui/navigation/keys` and keeps an explicit `@SerialName`. The
 names are the ones the keys had in `:sample:app`, so back stacks saved before the move restore.
@@ -20,6 +28,7 @@ names are the ones the keys had in `:sample:app`, so back stacks saved before th
 
 - The graph that registers the keys, the start-page mapping, `AppDefaults` and the settings
   shortcut's deep link, owned by [`:sample:app`](../../app/README.md).
+- The Paint Chips widget, owned by [`:sample:widget`](../../widget/README.md).
 - The screens the keys open, owned by [`:sample:feature:tiles`](../../feature/tiles/README.md) and
   [`:sample:feature:components`](../../feature/components/README.md).
 
@@ -31,12 +40,17 @@ names are the ones the keys had in `:sample:app`, so back stacks saved before th
 ## Used by
 
 - `:sample:app`, whose `appGraph`, `startKeyFor`, `appModule` and `MainActivity` name the keys.
+- `:sample:widget`, whose Paint Chips chips draw the palettes and send `MaterialColorsScreen` links.
+- `:sample:feature:tiles`, whose Material Colors tool draws the palettes and marks a `SystemColor`.
 
 ## Flow chart
 
 ```mermaid
 flowchart TD
     Keys[":sample:core:navigation keys"] --> Graph[":sample:app appGraph"]
+    Palettes["SystemPalette resources"] --> Widget[":sample:widget Paint Chips"]
+    Palettes --> Tiles[":sample:feature:tiles Material Colors"]
+    Widget -->|MaterialColorsScreen.intentFor| Graph
     Keys --> Start["startKeyFor and StartupDestinations"]
     Graph --> Screens[":sample:feature:* screens"]
 ```
@@ -47,12 +61,18 @@ flowchart TD
   them all; a core module that held it would depend on features.
 - Features take callbacks rather than keys. The components screen opens the article demo through
   `onOpenArticleDemo`, which the graph wires to `ArticleDemoScreen`.
+- The palettes are the payload of a key, so they live with it. The widget and the tiles feature
+  cannot depend on each other, and both need the same resources.
+- A chip's colour travels in the intent's data, not an extra, so each chip's `PendingIntent` is
+  distinct. `of` rejects any action, scheme, host, palette or tone it does not know.
 - The module applies the Kotlin serialization plugin. Without it the keys compile but have no
   generated serializer, and restoring a saved back stack fails at runtime.
 
 ## Public contracts
 
-- The five keys and their `ROUTE_ID` constants in `ui/navigation/keys`.
+- The six keys and their `ROUTE_ID` constants in `ui/navigation/keys`, and the
+  `MaterialColorsScreen` link (`ACTION_OPEN_SYSTEM_COLOR`, `SCHEME`, `HOST`, `intentFor`, `of`).
+- `SystemPalette`, `SystemShade` and `SystemColor`.
 
 ## Internal implementations
 

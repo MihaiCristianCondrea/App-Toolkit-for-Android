@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">ছুড়ুন</string>
     <string name="tool_generic_available_summary">পুরোপুরি যুক্ত করার আগে টুলটি কীভাবে কাজ করবে, তা Material প্রিভিউতে দেখে নিন।</string>
     <string name="tool_generic_setup_summary">প্রিভিউতে টুলটির সম্ভাব্য ব্যবহার দেখানো হয়েছে। দ্রুত সেটিংসের টাইলে যে কাজগুলো চালু আছে, সেগুলো সেখান থেকেই করা যাবে।</string>
+    <string name="tool_material_colors_add_widget">Paint Chips উইজেট যোগ করুন</string>
+    <string name="tool_material_colors_add_widget_failed">হোম স্ক্রিন উইজেটটি যোগ করতে পারেনি</string>
     <string name="tool_material_colors_android_accent_1">Android-এর অ্যাকসেন্ট রং ১</string>
     <string name="tool_material_colors_android_accent_2">Android-এর অ্যাকসেন্ট রং ২</string>
     <string name="tool_material_colors_android_accent_3">Android-এর অ্যাকসেন্ট রং ৩</string>

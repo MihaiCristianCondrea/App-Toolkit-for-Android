@@ -24,10 +24,27 @@ plugins {
 
 android {
     namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation"
+
+    testOptions {
+        // Robolectric resolves the system palette resources and the widget's layouts and manifest.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
     // The keys implement Navigation3's NavKey and are read by the app's graph, so the navigation
     // module, which carries Navigation3 and the serialization runtime, is exposed.
     api(project(":library:navigation"))
+    testImplementation(project(":library:core:testing"))
+    // The palette and link tests run under Robolectric, which runs on JUnit 4.
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
 }

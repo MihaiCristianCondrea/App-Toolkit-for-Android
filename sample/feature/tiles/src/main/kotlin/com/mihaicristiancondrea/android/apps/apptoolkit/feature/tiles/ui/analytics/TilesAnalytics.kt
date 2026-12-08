@@ -27,3 +27,9 @@ val MEASURE_SCREEN: TrackedScreen = TrackedScreen(name = "Numbers", className = 
 
 /** The Play tab and the tools it opens. */
 val PLAY_SCREEN: TrackedScreen = TrackedScreen(name = "Play", className = "PlayScreen")
+
+/**
+ * The Material Colors tool as a page of its own, as a Paint Chips widget chip opens it. Opened from
+ * its Quick Tools card it is a sheet of the Quick Tools tab and reports as that tab.
+ */
+val MATERIAL_COLORS_SCREEN: TrackedScreen = TrackedScreen(name = "MaterialColors", className = "MaterialColorsToolScreen")

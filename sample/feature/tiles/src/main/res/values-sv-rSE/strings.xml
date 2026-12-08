@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Slå</string>
     <string name="tool_generic_available_summary">Prova en förhandsvisning i Material-stil innan verktyget integreras helt.</string>
     <string name="tool_generic_setup_summary">Förhandsvisningen visar hur verktyget ska fungera. Funktioner som redan finns i snabbinställningarna kan användas där.</string>
+    <string name="tool_material_colors_add_widget">Lägg till widgeten Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Startskärmen kunde inte lägga till widgeten</string>
     <string name="tool_material_colors_android_accent_1">Androids accentfärg 1</string>
     <string name="tool_material_colors_android_accent_2">Androids accentfärg 2</string>
     <string name="tool_material_colors_android_accent_3">Androids accentfärg 3</string>

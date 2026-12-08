@@ -37,7 +37,7 @@ Each tool also belongs to a catalogue section, sent as `item_category2` when its
 ```text
 view_item_list   the card came on screen        item_list_id = workspace, items[].item_id = tool
       ↓
-tool_opened      its sheet was opened            source = card | search
+tool_opened      its sheet was opened            source = card | search | widget
       ↓
 tool_used        it was used                     surface = card | sheet
       ↓
@@ -74,7 +74,7 @@ the sheet and opening it again is a new one.
 |---|---|
 | `tool_id` | the tool |
 | `workspace` | its workspace |
-| `source` | `search` when the tab's search was showing results, otherwise `card` |
+| `source` | `search` when the tab's search was showing results, `widget` when a Paint Chips chip opened the Material Colors page, otherwise `card` |
 
 ### `tool_used`
 
@@ -109,6 +109,13 @@ GA4's recommended event, sent when a Reaction Test round finishes.
 |---|---|
 | `score` | the reaction time in milliseconds (lower is better) |
 | `character` | `reaction_test` |
+
+## Paint Chips widget
+
+A chip of the Paint Chips home screen widget opens the Material Colors page on its colour. That
+reports `app_entry` with `entry_point` = `paint_chips_widget`, a `screen_view` of `MaterialColors`
+(`MaterialColorsToolScreen`), and `tool_opened` for `material_colors` with `source` = `widget`.
+The colour itself is not sent. Adding the widget from the tool sends nothing.
 
 ## Quick Settings tiles
 

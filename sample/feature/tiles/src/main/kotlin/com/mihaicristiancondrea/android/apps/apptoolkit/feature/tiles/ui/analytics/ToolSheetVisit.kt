@@ -35,17 +35,22 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
  *
  * Rotating or the app being recreated keeps the opening, so neither reports it again; closing the
  * sheet and opening it again does.
+ *
+ * @param toolId The tool whose sheet is shown.
+ * @param source Where it was opened from, one of [ToolGa4Contract.ToolOpenSource]; null works it
+ * out from the tab search as above.
  */
 @Composable
-internal fun ToolSheetVisit(toolId: String) {
+internal fun ToolSheetVisit(toolId: String, source: String? = null) {
     val telemetry = LocalTelemetry.current
     val searching: Boolean = !LocalShellSearch.current?.query.isNullOrBlank()
     var reported: Boolean by rememberSaveable(toolId) { mutableStateOf(value = false) }
     LaunchedEffect(toolId) {
         if (!reported) {
             reported = true
-            val source: String = if (searching) ToolGa4Contract.ToolOpenSource.SEARCH else ToolGa4Contract.ToolOpenSource.CARD
-            telemetry.logEvent(toolOpenedEvent(toolId = toolId, source = source))
+            val openedFrom: String = source
+                ?: if (searching) ToolGa4Contract.ToolOpenSource.SEARCH else ToolGa4Contract.ToolOpenSource.CARD
+            telemetry.logEvent(toolOpenedEvent(toolId = toolId, source = openedFrom))
         }
     }
     DisposableEffect(toolId) {

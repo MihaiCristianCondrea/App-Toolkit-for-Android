@@ -48,7 +48,10 @@ internal object ToolGa4Contract {
 
         /** A card the tab search showed. */
         const val SEARCH = "search"
-        val all = setOf(CARD, SEARCH)
+
+        /** A chip of the Paint Chips home screen widget, which opens the Material Colors tool. */
+        const val WIDGET = "widget"
+        val all = setOf(CARD, SEARCH, WIDGET)
     }
 
     /** Where a tool was used: the `surface` of `tool_used`. */

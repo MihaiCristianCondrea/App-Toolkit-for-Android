@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Dobás</string>
     <string name="tool_generic_available_summary">Ez az eszköz készen áll a kiterjesztett megvalósításra, és most már rendelkezik egy anyag előnézetével, így a viselkedés ellenőrizhető a mélyebb integráció előtt.</string>
     <string name="tool_generic_setup_summary">Ez az előnézet dokumentálja a tervezett viselkedést, miközben egyértelműen elkülöníti a nem elérhető platformmunkát az élő csempeműveletektől.</string>
+    <string name="tool_material_colors_add_widget">Paint Chips modul hozzáadása</string>
+    <string name="tool_material_colors_add_widget_failed">A kezdőképernyő nem tudta hozzáadni a modult</string>
     <string name="tool_material_colors_android_accent_1">Android-kiemelőszín 1</string>
     <string name="tool_material_colors_android_accent_2">Android-kiemelőszín 2</string>
     <string name="tool_material_colors_android_accent_3">Android-kiemelőszín 3</string>

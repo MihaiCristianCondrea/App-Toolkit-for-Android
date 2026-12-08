@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">پھینکیں</string>
     <string name="tool_generic_available_summary">Material کے پیش منظر میں دیکھیں کہ یہ ٹول مکمل طور پر دستیاب ہونے پر کیسے کام کرے گا۔</string>
     <string name="tool_generic_setup_summary">پیش منظر میں ٹول کا متوقع طریقۂ کار دکھایا گیا ہے۔ فوری ترتیبات کی ٹائلوں میں دستیاب کام وہیں سے کیے جا سکتے ہیں۔</string>
+    <string name="tool_material_colors_add_widget">Paint Chips ویجیٹ شامل کریں</string>
+    <string name="tool_material_colors_add_widget_failed">ہوم اسکرین ویجیٹ شامل نہیں کر سکی</string>
     <string name="tool_material_colors_android_accent_1">Android کا نمایاں رنگ 1</string>
     <string name="tool_material_colors_android_accent_2">Android کا نمایاں رنگ 2</string>
     <string name="tool_material_colors_android_accent_3">Android کا نمایاں رنگ 3</string>

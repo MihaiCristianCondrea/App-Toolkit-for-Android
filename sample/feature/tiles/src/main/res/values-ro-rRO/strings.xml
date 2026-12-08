@@ -90,6 +90,8 @@
     <string name="tool_reaction_rating_slow">Relaxat ☕</string>
     <string name="tool_generic_available_summary">Poți încerca o previzualizare Material a instrumentului înainte de integrarea completă.</string>
     <string name="tool_generic_setup_summary">Previzualizarea arată cum va funcționa instrumentul. Acțiunile din Setări rapide sunt disponibile separat.</string>
+    <string name="tool_material_colors_add_widget">Adaugă widgetul Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Ecranul de pornire nu a putut adăuga widgetul</string>
     <string name="tool_material_colors_android_accent_1">Culoare de accent Android 1</string>
     <string name="tool_material_colors_android_accent_2">Culoare de accent Android 2</string>
     <string name="tool_material_colors_android_accent_3">Culoare de accent Android 3</string>

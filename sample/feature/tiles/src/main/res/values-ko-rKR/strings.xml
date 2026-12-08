@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">굴리기</string>
     <string name="tool_generic_available_summary">정식으로 통합되기 전에 Material 미리보기에서 도구의 작동 방식을 확인하세요.</string>
     <string name="tool_generic_setup_summary">미리보기에서 도구가 어떻게 작동할지 확인할 수 있어요. 이미 지원되는 기능은 빠른 설정 타일에서 사용할 수 있어요.</string>
+    <string name="tool_material_colors_add_widget">Paint Chips 위젯 추가</string>
+    <string name="tool_material_colors_add_widget_failed">홈 화면에 위젯을 추가할 수 없습니다</string>
     <string name="tool_material_colors_android_accent_1">Android 강조 색상 1</string>
     <string name="tool_material_colors_android_accent_2">Android 강조 색상 2</string>
     <string name="tool_material_colors_android_accent_3">Android 강조 색상 3</string>

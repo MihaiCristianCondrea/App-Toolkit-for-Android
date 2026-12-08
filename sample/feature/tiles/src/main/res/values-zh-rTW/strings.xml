@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">擲出</string>
     <string name="tool_generic_available_summary">可在完整整合前，先透過 Material 預覽查看工具的運作方式。</string>
     <string name="tool_generic_setup_summary">預覽會展示工具預計提供的操作，已支援的操作則可從快速設定圖塊使用。</string>
+    <string name="tool_material_colors_add_widget">新增 Paint Chips 小工具</string>
+    <string name="tool_material_colors_add_widget_failed">主畫面無法新增小工具</string>
     <string name="tool_material_colors_android_accent_1">Android 強調色 1</string>
     <string name="tool_material_colors_android_accent_2">Android 強調色 2</string>
     <string name="tool_material_colors_android_accent_3">Android 強調色 3</string>

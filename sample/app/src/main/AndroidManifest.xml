@@ -51,6 +51,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
 
+            <!-- A Paint Chips widget chip: opens the Material Colors page on the chip's colour. -->
+            <intent-filter>
+                <action android:name="com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_SYSTEM_COLOR" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="system-color"
+                    android:scheme="apptoolkit" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

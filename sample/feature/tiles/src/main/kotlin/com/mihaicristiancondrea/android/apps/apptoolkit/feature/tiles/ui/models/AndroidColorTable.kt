@@ -18,9 +18,18 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemPalette
 
+/**
+ * One Android system palette as the Material Colors tool shows it: a titled strip of its tones.
+ *
+ * @property palette The palette the strip shows.
+ * @property title Its localized name, such as "Android accent 1".
+ * @property colors Its tones, lightest first.
+ */
 @Immutable
 internal data class AndroidColorTable(
+    val palette: SystemPalette,
     val title: String,
     val colors: List<AndroidColorData>,
 )

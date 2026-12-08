@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">ارمِ</string>
     <string name="tool_generic_available_summary">تتيح لك معاينة Material تجربة الأداة قبل اكتمال دمجها.</string>
     <string name="tool_generic_setup_summary">توضح المعاينة طريقة عمل الأداة. ويمكن استخدام الإجراءات المتاحة بالفعل من مربعات الإعدادات السريعة.</string>
+    <string name="tool_material_colors_add_widget">إضافة أداة Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">تعذّر على الشاشة الرئيسية إضافة الأداة</string>
     <string name="tool_material_colors_android_accent_1">لون تمييز Android 1</string>
     <string name="tool_material_colors_android_accent_2">لون تمييز Android 2</string>
     <string name="tool_material_colors_android_accent_3">لون تمييز Android 3</string>

@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Lancia</string>
     <string name="tool_generic_available_summary">L\'anteprima Material mostra come funzionerà lo strumento prima dell\'integrazione completa.</string>
     <string name="tool_generic_setup_summary">L\'anteprima mostra il funzionamento previsto dello strumento. Le azioni già disponibili nei riquadri sono separate.</string>
+    <string name="tool_material_colors_add_widget">Aggiungi il widget Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">La schermata Home non è riuscita ad aggiungere il widget</string>
     <string name="tool_material_colors_android_accent_1">Accento Android 1</string>
     <string name="tool_material_colors_android_accent_2">Accento Android 2</string>
     <string name="tool_material_colors_android_accent_3">Accento Android 3</string>

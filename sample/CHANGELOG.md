@@ -2,6 +2,18 @@
 
 ---
 
+# Unreleased
+
+### Added
+
+- Paint Chips, the home screen widget from Android 12's Easter egg, is back on Android 12 and
+  later. It shows your dynamic system colours as a grid of labelled chips that adds palettes and
+  tones as you resize it, and follows wallpaper and theme changes. Tap a chip to open that colour
+  in Material Colors, where you can copy it.
+- Material Colors can add the Paint Chips widget to your home screen, on launchers that allow it.
+
+---
+
 # November 25, 2026
 
 **Version:** `26.11.04`

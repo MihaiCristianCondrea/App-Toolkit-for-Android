@@ -66,6 +66,13 @@ lays itself out for phones, foldables, tablets and Chromebooks, with a navigatio
 If something doesn't work as you expect, or you'd like a tool added, open an issue or write a review on Google Play
 with the details, or use Help & feedback in the app.
 
+# Acknowledgements
+
+The Paint Chips widget restores the widget of the same name from Android 12's Easter egg, part of the
+Android Open Source Project and licensed under the Apache License 2.0. The sample's widget follows
+its design and was written for this project; see the
+[widget module's notes](widget/README.md#relationship-with-android-12s-paint-chips).
+
 # License
 
 __Privacy Policy__ [here](https://mihaicristiancondrea.github.io/profile/#privacy-policy-end-user-software).

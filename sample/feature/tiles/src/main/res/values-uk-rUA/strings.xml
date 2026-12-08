@@ -90,6 +90,8 @@
     <string name="tool_dice_roll_waiting">Кинути</string>
     <string name="tool_generic_available_summary">Цей інструмент готовий для розширеного впровадження та тепер має попередній перегляд Material, щоб поведінку можна було перевірити перед глибшою інтеграцією.</string>
     <string name="tool_generic_setup_summary">Цей попередній перегляд документує заплановану поведінку, чітко відокремлюючи недоступну роботу платформи від дій живої плитки.</string>
+    <string name="tool_material_colors_add_widget">Додати віджет Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Не вдалося додати віджет на головний екран</string>
     <string name="tool_material_colors_android_accent_1">Акцентний колір Android 1</string>
     <string name="tool_material_colors_android_accent_2">Акцентний колір Android 2</string>
     <string name="tool_material_colors_android_accent_3">Акцентний колір Android 3</string>

@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">ทอย</string>
     <string name="tool_generic_available_summary">ดูตัวอย่างแบบ Material เพื่อทดลองใช้เครื่องมือก่อนเปิดใช้เต็มรูปแบบ</string>
     <string name="tool_generic_setup_summary">ตัวอย่างนี้แสดงวิธีทำงานของเครื่องมือ ส่วนคำสั่งในไทล์ที่เปิดใช้แล้วเข้าถึงได้จากการตั้งค่าด่วน</string>
+    <string name="tool_material_colors_add_widget">เพิ่มวิดเจ็ต Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">หน้าจอหลักเพิ่มวิดเจ็ตไม่ได้</string>
     <string name="tool_material_colors_android_accent_1">สีเน้น Android 1</string>
     <string name="tool_material_colors_android_accent_2">สีเน้น Android 2</string>
     <string name="tool_material_colors_android_accent_3">สีเน้น Android 3</string>

@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">फेंकें</string>
     <string name="tool_generic_available_summary">Material प्रीव्यू में देखें कि यह टूल पूरी तरह उपलब्ध होने पर कैसे काम करेगा।</string>
     <string name="tool_generic_setup_summary">प्रीव्यू में टूल के काम करने का तरीका दिखाया गया है। क्विक सेटिंग की टाइलों पर उपलब्ध कार्रवाइयाँ वहीं से इस्तेमाल की जा सकती हैं।</string>
+    <string name="tool_material_colors_add_widget">Paint Chips विजेट जोड़ें</string>
+    <string name="tool_material_colors_add_widget_failed">होम स्क्रीन विजेट नहीं जोड़ सकी</string>
     <string name="tool_material_colors_android_accent_1">Android का ऐक्सेंट रंग 1</string>
     <string name="tool_material_colors_android_accent_2">Android का ऐक्सेंट रंग 2</string>
     <string name="tool_material_colors_android_accent_3">Android का ऐक्सेंट रंग 3</string>

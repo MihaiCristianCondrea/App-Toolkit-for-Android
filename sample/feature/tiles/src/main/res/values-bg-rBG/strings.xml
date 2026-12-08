@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Хвърляне</string>
     <string name="tool_generic_available_summary">Този инструмент е готов за разширено внедряване и вече има предварителен преглед на материала, така че поведението може да бъде валидирано преди по-дълбока интеграция.</string>
     <string name="tool_generic_setup_summary">Този предварителен преглед документира предвиденото поведение, като същевременно поддържа недостъпната работа на платформата ясно отделена от действията с живи плочки.</string>
+    <string name="tool_material_colors_add_widget">Добавяне на приспособлението Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Началният екран не можа да добави приспособлението</string>
     <string name="tool_material_colors_android_accent_1">Акцентен цвят на Android 1</string>
     <string name="tool_material_colors_android_accent_2">Акцентен цвят на Android 2</string>
     <string name="tool_material_colors_android_accent_3">Акцентен цвят на Android 3</string>

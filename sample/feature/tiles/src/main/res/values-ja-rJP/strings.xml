@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">振る</string>
     <string name="tool_generic_available_summary">実装が完了する前に、Materialのプレビューでツールの動作を確認できます。</string>
     <string name="tool_generic_setup_summary">このプレビューではツールの予定している動作を確認できます。すでに使える操作はクイック設定のタイルから利用できます。</string>
+    <string name="tool_material_colors_add_widget">Paint Chips ウィジェットを追加</string>
+    <string name="tool_material_colors_add_widget_failed">ホーム画面にウィジェットを追加できませんでした</string>
     <string name="tool_material_colors_android_accent_1">Androidのアクセントカラー 1</string>
     <string name="tool_material_colors_android_accent_2">Androidのアクセントカラー 2</string>
     <string name="tool_material_colors_android_accent_3">Androidのアクセントカラー 3</string>

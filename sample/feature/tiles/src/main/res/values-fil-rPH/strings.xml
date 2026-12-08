@@ -76,6 +76,8 @@
     <string name="tool_dice_roll_waiting">Ihagis</string>
     <string name="tool_generic_available_summary">Handa na ang tool na ito para sa pinalawak na pagpapatupad at mayroon na ngayong Material preview para ma-validate ang gawi bago ang mas malalim na pagsasama.</string>
     <string name="tool_generic_setup_summary">Ang preview na ito ay nagdodokumento ng nilalayong gawi habang pinananatiling malinaw na nakahiwalay ang hindi available na platform work mula sa mga live na pagkilos ng tile.</string>
+    <string name="tool_material_colors_add_widget">Idagdag ang widget na Paint Chips</string>
+    <string name="tool_material_colors_add_widget_failed">Hindi naidagdag ng home screen ang widget</string>
     <string name="tool_material_colors_android_accent_1">Accent na kulay ng Android 1</string>
     <string name="tool_material_colors_android_accent_2">Accent na kulay ng Android 2</string>
     <string name="tool_material_colors_android_accent_3">Accent na kulay ng Android 3</string>
