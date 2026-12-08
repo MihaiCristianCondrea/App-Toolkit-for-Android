@@ -827,6 +827,34 @@ class DefaultBillingRepositoryTest {
         }
 
     @Test
+    fun `an empty successful callback ends the launch instead of leaving it in progress`() = runTest {
+        val harness = createHarness(isReady = true)
+        val events = mutableListOf<PurchaseEvent>()
+        val collector = launch { harness.repository.purchaseEvents.collect(events::add) }
+        advanceUntilIdle()
+        try {
+            val product = mockInAppProduct("donation_low")
+            harness.repository.launchInAppDonationFlow(validActivity(), product)
+            advanceUntilIdle()
+
+            harness.remote.emitPurchaseUpdate(
+                billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
+                purchases = emptyList(),
+            )
+            advanceUntilIdle()
+            assertTrue(events.isEmpty())
+
+            // The launch ended, so launching again is not refused as already in progress.
+            harness.repository.launchInAppDonationFlow(validActivity(), product)
+            advanceUntilIdle()
+            assertEquals(2, harness.remote.launchedFlows.size)
+        } finally {
+            collector.cancel()
+            harness.repository.close()
+        }
+    }
+
+    @Test
     fun `a delayed cleanup of an earlier launch does not end a newer launch of the same product`() =
         runTest {
             val harness = createHarness(isReady = true)

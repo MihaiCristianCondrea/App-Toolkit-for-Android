@@ -102,8 +102,8 @@ flowchart TD
   Play's `debugMessage` for diagnostics only; Google documents that message as not meant for users.
 - `purchaseEvents` carries the product IDs of each outcome. A failure or cancel from Play's
   callback names no product, so it belongs to the launch in progress and ends it. A successful
-  callback names its products: it ends the launch only when one of its purchases is for the
-  launched product. Purchases of other products in it, such as one completed on another device or
+  callback names its products: it ends the launch when one of its purchases is for the launched
+  product, or when it carries no purchase at all, so the launch cannot stay in progress for good. Purchases of other products in it, such as one completed on another device or
   a pending purchase that finished, are settled and reported under their own IDs while the launch
   stays attributed. Each launch is its own attempt, compared by identity rather than product ID,
   so the late cleanup of a launch that failed never ends a newer launch, even of the same product.

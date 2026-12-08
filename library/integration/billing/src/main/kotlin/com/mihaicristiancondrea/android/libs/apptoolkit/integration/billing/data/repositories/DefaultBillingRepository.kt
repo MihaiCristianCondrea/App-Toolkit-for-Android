@@ -61,8 +61,9 @@ import kotlin.time.Duration.Companion.milliseconds
  *
  * Purchase attribution: Play's cancel and failure callbacks name no product, so they are reported
  * for the launch in progress. A successful callback names its products, so it ends that launch
- * only when one of its purchases is for the launched product; a purchase of another product, such
- * as one completed on another device, is settled and reported on its own without ending it. Each
+ * when one of its purchases is for the launched product, or when it carries no purchase at all; a
+ * purchase of another product, such as one completed on another device, is settled and reported
+ * on its own without ending it. Each
  * launch is a separate attempt, so the late cleanup of one attempt never ends a newer attempt, even
  * for the same product.
  *
@@ -100,8 +101,8 @@ class DefaultBillingRepository internal constructor(
      * The purchase launch in flight or whose Play sheet is open.
      *
      * Play's failure and cancel callbacks carry no product identity, so they are attributed to
-     * this launch's product and end it. A successful callback ends it only when its purchases
-     * include that product. A failed launch ends only its own attempt: attempts are compared by
+     * this launch's product and end it. A successful callback ends it when its purchases include
+     * that product or when it carries none. A failed launch ends only its own attempt: attempts are compared by
      * identity, so a delayed cleanup cannot end a newer attempt for the same product. Concurrent
      * launches are rejected rather than overwriting it.
      */
@@ -158,8 +159,9 @@ class DefaultBillingRepository internal constructor(
     }
 
     /**
-     * Handles one `PurchasesUpdatedListener` callback. A successful one ends the active launch only
-     * when it carries a purchase of the launched product, and settles every purchase it carries.
+     * Handles one `PurchasesUpdatedListener` callback. A successful one ends the active launch when
+     * it carries a purchase of the launched product or no purchase at all, and settles every
+     * purchase it carries.
      * Any other one ends the active launch and is reported for its product.
      */
     private fun handlePurchaseUpdate(
@@ -168,7 +170,9 @@ class DefaultBillingRepository internal constructor(
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
             activeLaunch.get()?.let { attempt ->
-                if (purchases.any { purchase -> attempt.productId in purchase.products }) {
+                // An empty successful callback names no purchase at all, so it can only answer the
+                // open sheet: it ends the launch rather than leaving it in progress for good.
+                if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.products }) {
                     activeLaunch.compareAndSet(attempt, null)
                 }
             }

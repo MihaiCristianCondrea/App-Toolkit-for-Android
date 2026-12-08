@@ -421,8 +421,8 @@
   `DEVELOPER_TRIGGERED_UPDATE_IN_PROGRESS`), emitting `InAppUpdateResult.HostUnavailable` instead
   of launching Play UI against an unavailable activity while preserving `InAppUpdateResult.Failed`
   for Play Core and launch failures.
-- `DefaultBillingRepository` ends a purchase launch's attribution only when a successful callback
-  carries a purchase of the launched product. Purchases of other products in the callback are
+- `DefaultBillingRepository` ends a purchase launch's attribution when a successful callback
+  carries a purchase of the launched product, or no purchase at all. Purchases of other products in the callback are
   settled and reported under their own IDs, and a later cancel or failure is still reported for
   the launched product instead of for no product.
 - A purchase launch that failed late no longer clears the attribution of a newer launch, including
