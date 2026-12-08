@@ -5,8 +5,7 @@ description: Author, migrate and review Material 3 Expressive connected componen
 
 # Compose connected layouts
 
-Use a compatible native component for standard connected layouts. Keep project-specific design,
-domain content, and custom geometry that the available components cannot express.
+Use a compatible native component for standard connected layouts. Keep project-specific design, domain content, and custom geometry that the available components cannot express.
 
 For related layout concerns, see the [Compose layout map](../README.md).
 

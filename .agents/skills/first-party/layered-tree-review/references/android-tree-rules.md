@@ -1,12 +1,8 @@
 # Android Project Tree Rules
 
-File, package, module placement and naming only. Behavior belongs to `android-data-layer`,
-`android-domain-layer` and `android-ui-layer`; do not restate their rules here.
+File, package, module placement and naming only. Behavior belongs to `android-data-layer`, `android-domain-layer` and `android-ui-layer`; do not restate their rules here.
 
-Rules marked **checked** are objective and enforced by App Toolkit's `checkModuleBoundaries`.
-New responsibility categories below are required by this skill's placement convention, but are
-not yet enforced automatically by App Toolkit's `checkModuleBoundaries`. Inspect the project's
-actual architecture and existing contracts before moving files.
+Rules marked **checked** are objective and enforced by App Toolkit's `checkModuleBoundaries`. New responsibility categories below are required by this skill's placement convention, but are not yet enforced automatically by App Toolkit's `checkModuleBoundaries`. Inspect the project's actual architecture and existing contracts before moving files.
 
 ## Module structure
 
@@ -23,44 +19,20 @@ feature-name/
 └── ui/
 ```
 
-`workers/`, `services/` and `receivers/` hold Android component entry points: classes the system
-creates and calls, the way it opens a screen. An entry point receives the callback and delegates.
-It asks the data and domain layers for the work through injected repositories or use cases,
-publishes the result through its component's own API (a tile's state, a notification, a widget
-update, a `Result`), and may report what came of it, product analytics included. It holds no
-business logic, storage, network or database access of its own, and builds no repository or
-client. Callback plumbing shared by entry points of one kind, such as a base tile service, stays
-beside them. A class that only wraps a platform API for a repository, such as a WorkManager
-scheduler or a cleanup engine, is a data source and stays in `data/`. The same rules hold for a
-Quick Settings tile, a messaging service such as `FirebaseMessagingService`, a WorkManager worker
-and a broadcast receiver.
+`workers/`, `services/` and `receivers/` hold Android component entry points: classes the system creates and calls, the way it opens a screen. An entry point receives the callback and delegates. It asks the data and domain layers for the work through injected repositories or use cases, publishes the result through its component's own API (a tile's state, a notification, a widget update, a `Result`), and may report what came of it, product analytics included. It holds no business logic, storage, network or database access of its own, and builds no repository or client. Callback plumbing shared by entry points of one kind, such as a base tile service, stays beside them. A class that only wraps a platform API for a repository, such as a WorkManager scheduler or a cleanup engine, is a data source and stays in `data/`. The same rules hold for a Quick Settings tile, a messaging service such as `FirebaseMessagingService`, a WorkManager worker and a broadcast receiver.
 
-A core or integration module uses the same layer packages when it has layers. In App Toolkit,
-`:library:core:system` holds shared Android system service sources in `data/local/` and their
-repository contracts and implementations in `data/repositories/`. Keep device models free of
-host build data and map system data into a presentation value before it enters a state class or
-composable. A module that only
-holds a shared vocabulary, such as analytics event names, may keep flat `models/` and `contracts/`
-packages without a layer above them.
+A core or integration module uses the same layer packages when it has layers. In App Toolkit, `:library:core:system` holds shared Android system service sources in `data/local/` and their repository contracts and implementations in `data/repositories/`. Keep device models free of host build data and map system data into a presentation value before it enters a state class or composable. A module that only holds a shared vocabulary, such as analytics event names, may keep flat `models/` and `contracts/` packages without a layer above them.
 
-A shared analytics module holds only the vocabulary several features use: common parameter names,
-the app-wide action event, transport-agnostic helpers. A feature's own events, parameters, builders
-and GA4 contracts live in that feature's `ui/analytics/`, so the shared module does not grow with
-every feature. A name in the shared module that only one feature uses moves to that feature. The app's screen
-identifiers (`TrackedScreen`s) may stay together in one registry there, with a test that keeps their names unique:
-GA4 screen names share one namespace across the app.
+A shared analytics module holds only the vocabulary several features use: common parameter names, the app-wide action event, transport-agnostic helpers. A feature's own events, parameters, builders and GA4 contracts live in that feature's `ui/analytics/`, so the shared module does not grow with every feature. A name in the shared module that only one feature uses moves to that feature. The app's screen identifiers (`TrackedScreen`s) may stay together in one registry there, with a test that keeps their names unique: GA4 screen names share one namespace across the app.
 
-Create a responsibility's package as soon as it has a real file, even if the implementation is
-small. Do not create empty folders or placeholder code. Resource-only modules need no placeholder
-Kotlin file.
+Create a responsibility's package as soon as it has a real file, even if the implementation is small. Do not create empty folders or placeholder code. Resource-only modules need no placeholder Kotlin file.
 
 ## Package vocabulary
 
-Package names are lowercase plurals from this list. **Checked** for the singular forms and the
-banned names below.
+Package names are lowercase plurals from this list. **Checked** for the singular forms and the banned names below.
 
 | Package                   | Holds                                                                    |
-| ------------------------- | ------------------------------------------------------------------------ |
+|---------------------------|--------------------------------------------------------------------------|
 | `data/repositories/`      | repository interfaces and their implementations, side by side            |
 | `data/contracts/`         | data-layer contracts shared by independent data responsibilities         |
 | `data/models/`            | application models the repositories return                               |
@@ -121,76 +93,60 @@ banned names below.
 
 Never use, **checked**:
 
-| Name                                                                    | Use instead                                               |
-| ----------------------------------------------------------------------- | --------------------------------------------------------- |
-| `presentation`                                                          | `ui`                                                      |
-| `datasource`, `datasources`                                             | the data source directly in `data/local` or `data/remote` |
+| Name                                                                    | Use instead                                                                                                |
+|-------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------|
+| `presentation`                                                          | `ui`                                                                                                       |
+| `datasource`, `datasources`                                             | the data source directly in `data/local` or `data/remote`                                                  |
 | `ui/search`                                                             | a `data/local/` settings search data source; the search UI is the settings feature's `ui/features/search/` |
-| `base`                                                                  | the shared screen parts of the UI layer                   |
-| `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility |
-| `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                |
+| `base`                                                                  | the shared screen parts of the UI layer                                                                    |
+| `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility                                                     |
+| `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                                                                 |
 
-Typed configuration a host supplies or overrides is a model: an immutable value bound once (in
-App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour and no
-state. Place it in the `models` package of the layer that reads it, not in a `config` package:
+Typed configuration a host supplies or overrides is a model: an immutable value bound once (in App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour and no state. Place it in the `models` package of the layer that reads it, not in a `config` package:
 
-- `data/models/`: values the data layer reads, or several layers read, such as App Toolkit's
-  `core.common.data.models.BuildInfo` (version and debug flag) or
-  `feature.startup.data.models.StartupPermissions`.
+- `data/models/`: values the data layer reads, or several layers read, such as App Toolkit's `core.common.data.models.BuildInfo` (version and debug flag) or `feature.startup.data.models.StartupPermissions`.
 - `ui/models/`: values only the UI reads, such as App Toolkit's `core.ui.models.LegalLinks`.
 
-Fixed endpoints, timeouts and cache lifetimes the module owns are constants in `data/constants/`.
-A function, a mapper or a value the app loads or changes at runtime belongs in its own
-responsibility's package; data that a source loads stays behind a data source and repository. When
-a host should replace where values come from, rather than the values, use a data source instead of
-a bound value.
+Fixed endpoints, timeouts and cache lifetimes the module owns are constants in `data/constants/`. A function, a mapper or a value the app loads or changes at runtime belongs in its own responsibility's package; data that a source loads stays behind a data source and repository. When a host should replace where values come from, rather than the values, use a data source instead of a bound value.
 
-A data source sits directly in `data/local/` or `data/remote/`. Several data sources for distinct
-platform sources may each get a subfolder named after the source, such as `data/local/torch/` and
-`data/local/sensors/`.
+A data source sits directly in `data/local/` or `data/remote/`. Several data sources for distinct platform sources may each get a subfolder named after the source, such as `data/local/torch/` and `data/local/sensors/`.
 
 ## Placement table
 
 Classify by responsibility first and Kotlin syntax second.
 
-| Kind                | Lives in                                                         | Rule                                                                                                                                                                                       |
-| ------------------- | ---------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| DTO                 | `data/remote/models/`                                            | **checked** (`*Dto.kt`)                                                                                                                                                                    |
-| Entity              | `data/local/models/`                                             |                                                                                                                                                                                            |
-| Application model   | `data/models/`                                                   | never `domain/models/` without a use case                                                                                                                                                  |
+| Kind                | Lives in                                                         | Rule                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+|---------------------|------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| DTO                 | `data/remote/models/`                                            | **checked** (`*Dto.kt`)                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Entity              | `data/local/models/`                                             |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| Application model   | `data/models/`                                                   | never `domain/models/` without a use case                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Repository          | `data/repositories/`                                             | **checked** (`*Repository.kt`), interface and implementation. The checker recognizes direct supertype names ending in `Repository`. It cannot verify that the supertype is an interface. App Toolkit's `TelemetryRepository` is in `core.telemetry.data.repositories` of `:library:core:telemetry`, and its narrow contracts (`AnalyticsReporter`, `DiagnosticsReporter`, `TelemetryCollection`) in `core.telemetry.contracts`: a cross-cutting contract the UI reports through |
-| Data source         | `data/local/` or `data/remote/`                                  | no `datasource` package, **checked**; a declaration named `*DataSource` outside them is **checked**. Root settings and settings search rows are local data sources                          |
-| Use case            | `domain/usecases/`                                               | **checked** (`*UseCase.kt`)                                                                                                                                                                |
-| Domain package      | `domain/`                                                        | exists only with a use case, **checked**                                                                                                                                                   |
-| Mapper              | `mappers/` next to the boundary                                  | see the mapper table                                                                                                                                                                       |
-| Reducer             | `ui/reducers/`, `data/reducers/`, or existing `domain/reducers/` | independently defined pure state transition                                                                                                                                                |
-| Transformer         | owning layer's `transformers/`                                   | separate any transformation responsibility; size is irrelevant                                                                                                                             |
-| Validator           | owning layer's `validators/`                                     | distinguish UI input checks from business and storage rules                                                                                                                                |
-| Formatter           | `ui/formatters/` for display text                                | data/domain only when the text is their own contract                                                                                                                                       |
-| Converter           | `data/local/converters/` or `data/remote/converters/`            | persistence/API encoding, not DTO-to-model mapping                                                                                                                                         |
-| Adapter             | owning layer's `adapters/`                                       | bridges genuinely incompatible APIs or contracts                                                                                                                                           |
-| Layer extension     | owning layer's `extensions/`                                     | separate every extension that owns this responsibility                                                                                                                                     |
-| Layer constant      | owning layer's `constants/`                                      | shared layer-owned constants by concern                                                                                                                                                    |
-| UI model            | `ui/models/`                                                     |                                                                                                                                                                                            |
-| UI state            | `ui/states/`                                                     | **checked** (`*UiState.kt`)                                                                                                                                                                |
-| Event               | `ui/contracts/`                                                  |                                                                                                                                                                                            |
-| ViewModel           | `ui/`, or `ui/features/<name>/`                                  | **checked** (`*ViewModel.kt` directly in `ui` or in `ui/features/<name>`; never a `viewmodels` package)                                                                                     |
-| Screen              | `ui/`, with its content in one file                              | see `app-toolkit` for Toolkit screen contracts                                                                                                                                             |
-| Child rendering      | `ui/views/`                                                     | named list, section, card, row, control or other child composable |
-| Style or effect      | `ui/styles/` or `ui/effects/`                                   | dedicated file named after the style or effect |
-| Preview              | sibling `XPreview.kt`                                           | name the file after the destination or view that owns the preview |
-| DI bindings         | `di/`                                                            | a `val xModule: Module`. The checker flags non-deprecated functions in `di` that lack a receiver or parameters and explicitly spell the return type `Module`.                                                                                                                |
-| Worker              | `workers/`                                                       | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                            |
-| Service or receiver | `services/` or `receivers/`                                      | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                            |
-| Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                              |
+| Data source         | `data/local/` or `data/remote/`                                  | no `datasource` package, **checked**; a declaration named `*DataSource` outside them is **checked**. Root settings and settings search rows are local data sources                                                                                                                                                                                                                                                                                                              |
+| Use case            | `domain/usecases/`                                               | **checked** (`*UseCase.kt`)                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Domain package      | `domain/`                                                        | exists only with a use case, **checked**                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| Mapper              | `mappers/` next to the boundary                                  | see the mapper table                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Reducer             | `ui/reducers/`, `data/reducers/`, or existing `domain/reducers/` | independently defined pure state transition                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Transformer         | owning layer's `transformers/`                                   | separate any transformation responsibility; size is irrelevant                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Validator           | owning layer's `validators/`                                     | distinguish UI input checks from business and storage rules                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Formatter           | `ui/formatters/` for display text                                | data/domain only when the text is their own contract                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Converter           | `data/local/converters/` or `data/remote/converters/`            | persistence/API encoding, not DTO-to-model mapping                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Adapter             | owning layer's `adapters/`                                       | bridges genuinely incompatible APIs or contracts                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Layer extension     | owning layer's `extensions/`                                     | separate every extension that owns this responsibility                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Layer constant      | owning layer's `constants/`                                      | shared layer-owned constants by concern                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| UI model            | `ui/models/`                                                     |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| UI state            | `ui/states/`                                                     | **checked** (`*UiState.kt`)                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Event               | `ui/contracts/`                                                  |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ViewModel           | `ui/`, or `ui/features/<name>/`                                  | **checked** (`*ViewModel.kt` directly in `ui` or in `ui/features/<name>`; never a `viewmodels` package)                                                                                                                                                                                                                                                                                                                                                                         |
+| Screen              | `ui/`, with its content in one file                              | see `app-toolkit` for Toolkit screen contracts                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Child rendering     | `ui/views/`                                                      | named list, section, card, row, control or other child composable                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Style or effect     | `ui/styles/` or `ui/effects/`                                    | dedicated file named after the style or effect                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| Preview             | sibling `XPreview.kt`                                            | name the file after the destination or view that owns the preview                                                                                                                                                                                                                                                                                                                                                                                                               |
+| DI bindings         | `di/`                                                            | a `val xModule: Module`. The checker flags non-deprecated functions in `di` that lack a receiver or parameters and explicitly spell the return type `Module`.                                                                                                                                                                                                                                                                                                                   |
+| Worker              | `workers/`                                                       | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                                                                                                                                                                                                                                                                                                                 |
+| Service or receiver | `services/` or `receivers/`                                      | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                                                                                                                                                                                                                                                                                                                 |
+| Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
-A destination file named `XScreen.kt` contains the entry point and its `XScreenContent`.
-Use the same pairing for dialog and sheet entry points and their content. Move named child
-rendering composables into `ui/views/` even when they are private, short or called once.
-A private implementation helper can stay with its component when it only serves that component
-and owns no independent responsibility. Keep one-off effects such as a `LaunchedEffect` at their
-use site. Give independent effects their own files in `ui/effects/`. Subfolders of `ui/views/`,
-such as `dialogs/` or `lists/`, group child renderers by kind and do not hold effects.
+A destination file named `XScreen.kt` contains the entry point and its `XScreenContent`. Use the same pairing for dialog and sheet entry points and their content. Move named child rendering composables into `ui/views/` even when they are private, short or called once. A private implementation helper can stay with its component when it only serves that component and owns no independent responsibility. Keep one-off effects such as a `LaunchedEffect` at their use site. Give independent effects their own files in `ui/effects/`. Subfolders of `ui/views/`, such as `dialogs/` or `lists/`, group child renderers by kind and do not hold effects.
 
 ## Mappers
 
@@ -204,8 +160,7 @@ domain/mappers/        domain to domain
 ui/mappers/            application or domain model to UI model, failures to UI text
 ```
 
-Name a mapper after the type it returns, never after a layer. **Checked**: `toDomain()`,
-`toModel()`, `toData()`, `toUi()`, `toEntity()` and `toDto()` are rejected.
+Name a mapper after the type it returns, never after a layer. **Checked**: `toDomain()`, `toModel()`, `toData()`, `toUi()`, `toEntity()` and `toDto()` are rejected.
 
 ```kotlin
 internal fun ArticleDto.toArticle(): Article
@@ -214,16 +169,14 @@ internal fun Article.toArticleUiModel(): ArticleUiModel
 internal fun Article.toArticleEntity(): ArticleEntity
 ```
 
-A mapper is deterministic. It does not perform I/O, read preferences, or silently drop a field the
-destination requires. Keep mappers `internal` unless another module needs them.
+A mapper is deterministic. It does not perform I/O, read preferences, or silently drop a field the destination requires. Keep mappers `internal` unless another module needs them.
 
 ## Reducers, transformations, validators and related responsibilities
 
-The category describes the **operation's contract**, not whether it is a Kotlin extension,
-function, class, or Flow operator. Use only the category that clarifies actual ownership.
+The category describes the **operation's contract**, not whether it is a Kotlin extension, function, class, or Flow operator. Use only the category that clarifies actual ownership.
 
 | Kind                  | Responsibility                                                               | Example                                          | Preferred package                                                                                                       |
-| --------------------- | ---------------------------------------------------------------------------- | ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+|-----------------------|------------------------------------------------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
 | Reducer               | Calculates next state from current state and an action, without side effects | `reduce(state, action)`                          | `ui/reducers/` for UI state; data/domain equivalent only if it owns the state                                           |
 | Mapper                | Maps one model across a representation boundary                              | `ArticleDto.toArticle()`                         | the boundary's `mappers/` (see above)                                                                                   |
 | Extension             | Adds useful operations to a type; placement follows the operation's meaning  | `Context.isDarkMode()`                           | `ui/extensions/` if UI-only, otherwise owning layer's `extensions/`                                                     |
@@ -235,105 +188,44 @@ function, class, or Flow operator. Use only the category that clarifies actual o
 | Adapter               | Bridges incompatible APIs or interfaces                                      | `LegacyApiAdapter`                               | `data/adapters/` for data integrations; another layer only if it owns the bridge                                        |
 | Use case / interactor | Encapsulates a meaningful, reusable business operation                       | `GetArticlesUseCase`                             | `domain/usecases/` only when the optional domain layer is warranted                                                     |
 
-- **Reducers:** a UI reducer computes the next `UiState` from state and action without
-  performing repository calls, navigation, GA4 logging, or persistence. The ViewModel or
-  appropriate effect owner handles side effects. Always place a reducer in its own
-  `reducers/` file, including a short reducer with a distinct contract. A local `setState { copy(...) }` or
-  `MutableStateFlow.update { it.copy(...) }` does not require a reducer.
-- **Transformers:** classify the operation by responsibility, not syntax. Place a named transformation with its own contract in `transformers/`. Keep a local Flow
-  composition with its caller when it only assembles that operation's inputs. A DTO-to-model mapping inside a Flow still belongs
-  to `mappers/`. Do not mix transformation and reduction responsibilities in one file.
-  Normalizing or decoding a value for the layer's own use, such as localized number input before
-  `toBigDecimalOrNull()` or a Base64 host token, is a transformation in that layer's
-  `transformers/`. It is not a reason for a new `parsers/` or `converters/` package: `ui/parsers/`
-  reads encoded presentation content into structures, and converters stay storage or wire
-  encodings under `data/local/converters/` or `data/remote/converters/`. Do not add a package
-  whenever a declaration could technically fit a new category; extend the established one.
-- **Validators:** input formatting and presentation checks live in UI. Shared business invariants
-  must not depend on UI; if they justify a use case, its domain rules can live in that domain
-  layer. Data format, schema and persistence checks belong in data.
-- **Formatters vs converters:** user-facing dates/sizes are UI formatters. `@TypeConverter` and
-  wire encoding belong in data. Do not label unit-conversion business logic a Room converter.
-- **Adapters:** bridge an actual API mismatch, not a routine model transformation. Do not wrap
-  an existing compatible interface without a reason.
+- **Reducers:** a UI reducer computes the next `UiState` from state and action without performing repository calls, navigation, GA4 logging, or persistence. The ViewModel or appropriate effect owner handles side effects. Always place a reducer in its own `reducers/` file, including a short reducer with a distinct contract. A local `setState { copy(...) }` or `MutableStateFlow.update { it.copy(...) }` does not require a reducer.
+- **Transformers:** classify the operation by responsibility, not syntax. Place a named transformation with its own contract in `transformers/`. Keep a local Flow composition with its caller when it only assembles that operation's inputs. A DTO-to-model mapping inside a Flow still belongs to `mappers/`. Do not mix transformation and reduction responsibilities in one file. Normalizing or decoding a value for the layer's own use, such as localized number input before `toBigDecimalOrNull()` or a Base64 host token, is a transformation in that layer's `transformers/`. It is not a reason for a new `parsers/` or `converters/` package: `ui/parsers/` reads encoded presentation content into structures, and converters stay storage or wire encodings under `data/local/converters/` or `data/remote/converters/`. Do not add a package whenever a declaration could technically fit a new category; extend the established one.
+- **Validators:** input formatting and presentation checks live in UI. Shared business invariants must not depend on UI; if they justify a use case, its domain rules can live in that domain layer. Data format, schema and persistence checks belong in data.
+- **Formatters vs converters:** user-facing dates/sizes are UI formatters. `@TypeConverter` and wire encoding belong in data. Do not label unit-conversion business logic a Room converter.
+- **Adapters:** bridge an actual API mismatch, not a routine model transformation. Do not wrap an existing compatible interface without a reason.
 
-**Mandatory placement:** a distinct responsibility belongs in a descriptively named file in its
-owning package. Size and reuse are not exemptions from placement. Use a separate operation when
-there is an independent responsibility to name. A file may contain private implementation
-details of its own responsibility, but cannot also own a distinct reducer, mapper, validator,
-formatter, converter, transformer, adapter, or extension responsibility. Do not create catch-all
-`Utils.kt`, `Extensions.kt`, or `Reducers.kt` files. Do not create artificial operations merely
-to populate these folders.
+**Mandatory placement:** a distinct responsibility belongs in a descriptively named file in its owning package. Size and reuse are not exemptions from placement. Use a separate operation when there is an independent responsibility to name. A file may contain private implementation details of its own responsibility, but cannot also own a distinct reducer, mapper, validator, formatter, converter, transformer, adapter, or extension responsibility. Do not create catch-all `Utils.kt`, `Extensions.kt`, or `Reducers.kt` files. Do not create artificial operations merely to populate these folders.
 
-For example, `CatalogItemDto.toCatalogItem()` crosses the wire-to-application boundary
-and belongs in `data/remote/mappers/` even if the body is short. A local query update in
-`setState { copy(...) }` stays in the ViewModel. A named operation that derives matching rows
-is a transformer if it has an independent contract. Checking whether a query is valid is
-validation, formatting a result label is formatting, and extension syntax changes none of
-those responsibilities.
+For example, `CatalogItemDto.toCatalogItem()` crosses the wire-to-application boundary and belongs in `data/remote/mappers/` even if the body is short. A local query update in `setState { copy(...) }` stays in the ViewModel. A named operation that derives matching rows is a transformer if it has an independent contract. Checking whether a query is valid is validation, formatting a result label is formatting, and extension syntax changes none of those responsibilities.
 
 ## Extensions and constants
 
-- Classify an extension by what it does, not its `Receiver.method()` syntax. An extension that
-  converts representations is a mapper; one that produces display text is a formatter; one
-  that performs a state transition is a reducer. Use those packages instead of `extensions/`.
-- Every extension whose responsibility is not already classified as a mapper, formatter, reducer,
-  validator, or other category gets its own descriptive file in `data/extensions/`,
-  `domain/extensions/` (when domain exists), or `ui/extensions/`. This applies even if it has
-  one caller. More specialized source ownership can justify a narrower package.
-- When an operation crosses layers, first identify its owner. Platform queries and source
-  transformations belong to data. Display formatting and effects belong to UI. Navigation,
-  telemetry, startup, and dispatcher contracts belong to their existing responsibility packages.
-  Put a genuinely shared operation in a core module only when independent modules need it.
+- Classify an extension by what it does, not its `Receiver.method()` syntax. An extension that converts representations is a mapper; one that produces display text is a formatter; one that performs a state transition is a reducer. Use those packages instead of `extensions/`.
+- Every extension whose responsibility is not already classified as a mapper, formatter, reducer, validator, or other category gets its own descriptive file in `data/extensions/`, `domain/extensions/` (when domain exists), or `ui/extensions/`. This applies even if it has one caller. More specialized source ownership can justify a narrower package.
+- When an operation crosses layers, first identify its owner. Platform queries and source transformations belong to data. Display formatting and effects belong to UI. Navigation, telemetry, startup, and dispatcher contracts belong to their existing responsibility packages. Put a genuinely shared operation in a core module only when independent modules need it.
 ### Single-use values
 
-Write straightforward single-use dimensions and configuration at the call site. For example,
-use `Modifier.widthIn(max = 640.dp)` directly. Add a short comment there when the value needs
-context. A private alias, constants object or constants file adds a lookup without adding a contract.
-The rule covers declarations made for one use. It does not replace an existing theme token, such
-as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse those where their
-role fits.
+Write straightforward single-use dimensions and configuration at the call site. For example, use `Modifier.widthIn(max = 640.dp)` directly. Add a short comment there when the value needs context. A private alias, constants object or constants file adds a lookup without adding a contract. The rule covers declarations made for one use. It does not replace an existing theme token, such as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse those where their role fits.
 
-Keep named values for shared contracts, stable identifiers, public configuration, algorithms,
-gestures, physics and simulations. Tuning values of one algorithm, gesture, physics model or
-simulation stay with the implementation that owns them. Group genuinely shared layer constants by
-concern in the owning layer's `constants/` package. When multiple layers use the same value, keep
-it with its owning contract or operation and preserve the dependency direction.
+Keep named values for shared contracts, stable identifiers, public configuration, algorithms, gestures, physics and simulations. Tuning values of one algorithm, gesture, physics model or simulation stay with the implementation that owns them. Group genuinely shared layer constants by concern in the owning layer's `constants/` package. When multiple layers use the same value, keep it with its owning contract or operation and preserve the dependency direction.
 
-Values that describe an SDK, the platform or another integration go in the owning layer's
-`constants/` package, in an `internal object` in an `XConstants.kt` file named for the
-responsibility, such as `AdLoadErrorConstants` or `TestLabConstants`. This applies even when one
-class reads the value. It covers:
+Values that describe an SDK, the platform or another integration go in the owning layer's `constants/` package, in an `internal object` in an `XConstants.kt` file named for the responsibility, such as `AdLoadErrorConstants` or `TestLabConstants`. This applies even when one class reads the value. It covers:
 
-- named SDK and platform identifiers: error code names, intent extras, system setting names,
-  package and class names;
+- named SDK and platform identifiers: error code names, intent extras, system setting names, package and class names;
 - lifecycle durations: ad lifetimes, expiry windows, timeouts, cache lifetimes;
 - integration configuration: SDK collection limits and eligibility thresholds.
 
-Do not leave them in a companion object, a private top-level value or the implementation class.
-The value belongs to the external system, not to the class that reads it, and reviewers look for
-it in `constants/`. The single-use rule above covers presentation values such as dimensions; it
-never makes one of these a call-site literal. Keep each constant `internal` unless a host needs it,
-and avoid catch-all files such as `Constants.kt` or `AdsConstants.kt` that mix responsibilities.
+Do not leave them in a companion object, a private top-level value or the implementation class. The value belongs to the external system, not to the class that reads it, and reviewers look for it in `constants/`. The single-use rule above covers presentation values such as dimensions; it never makes one of these a call-site literal. Keep each constant `internal` unless a host needs it, and avoid catch-all files such as `Constants.kt` or `AdsConstants.kt` that mix responsibilities.
 
-Keep each DataStore filename and typed preference key in its owning module's data layer,
-in `data/constants/` or beside its source. Share a definition when a source
-and its migration use the same key. UI and domain code use semantic values and repository
-contracts. App Toolkit checks imports of storage keys and values in UI and domain packages.
+Keep each DataStore filename and typed preference key in its owning module's data layer, in `data/constants/` or beside its source. Share a definition when a source and its migration use the same key. UI and domain code use semantic values and repository contracts. App Toolkit checks imports of storage keys and values in UI and domain packages.
 
-Shared blend fractions or other algorithm inputs belong in their owning layer's constants.
-A color-to-color transformation, such as darkening a color, belongs in a transformer
-(`ui/transformers/`); a mapper converts one type to another, such as a palette id to its palette. A reducer takes previous state and an
-action and returns new state.
+Shared blend fractions or other algorithm inputs belong in their owning layer's constants. A color-to-color transformation, such as darkening a color, belongs in a transformer (`ui/transformers/`); a mapper converts one type to another, such as a palette id to its palette. A reducer takes previous state and an action and returns new state.
 
-Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/`
-or their shared contract, navigation keys in navigation, and public product IDs in their owning
-module. Do not move a stable identifier only to centralize it.
+Keep ViewModel operation names in `ui/constants/`, GA4 names and builders in `ui/analytics/` or their shared contract, navigation keys in navigation, and public product IDs in their owning module. Do not move a stable identifier only to centralize it.
 
 ## Canonical feature structure
 
-This tree shows available responsibilities. Use the placement table for specialized packages such
-as `data/remote/models/` and `data/remote/mappers/`. Add a package when its first file needs it.
+This tree shows available responsibilities. Use the placement table for specialized packages such as `data/remote/models/` and `data/remote/mappers/`. Add a package when its first file needs it.
 
 ```text
 feature/
@@ -378,64 +270,46 @@ feature/
 
 ## Kotlin declaration defaults
 
-| Responsibility               | Filename                                 | Declaration                                            |
-| ---------------------------- | ---------------------------------------- | ------------------------------------------------------ |
-| Screen and stateless content | `XScreen.kt`                             | Composable functions                                   |
-| Preview                      | `XScreenPreview.kt` or `XViewPreview.kt` | Private composable functions                           |
-| ViewModel                    | `XViewModel.kt`                          | Class                                                  |
-| UI state                     | `XUiState.kt`                            | Immutable data class                                   |
-| Events                       | `XEvent.kt`                              | Sealed interface                                       |
-| Shared constants             | `XConstants.kt`                          | Related values with shared ownership                   |
-| Operation names              | `XOperationNames.kt`                     | Object with stable operation identifiers               |
-| Log tags                     | `XLogTags.kt`                            | Object with named log tag constants                    |
-| Preference analytics keys    | `XPreferenceKeys.kt`                     | Object in `ui/analytics/`                              |
-| Repository                   | `XRepository.kt`                         | Interface                                              |
-| Repository implementation    | `DefaultXRepository.kt`                  | Class                                                  |
-| Mapper                       | `XMappers.kt`                            | Functions                                              |
-| Reducer                      | `XReducer.kt`                            | Pure functions                                         |
-| Transformer                  | `XTransformer.kt`                        | Functions                                              |
-| Formatter                    | `XFormatter.kt`                          | Functions                                              |
-| Parser                       | `XParser.kt`                             | Functions or a stateful class when parsing needs state |
-| Validator                    | `XValidator.kt`                          | Functions returning a validation result                |
-| Settings search rows         | `data/local/XSettingsSearchDataSource.kt` | Class implementing `SettingsSearchDataSource`         |
-| Navigation registration      | `XNavigation.kt`                         | Graph builder extension functions                      |
-| DI                           | `XModule.kt`                             | Typed module property                                  |
-| Use case                     | `XUseCase.kt`                            | Class                                                  |
+| Responsibility               | Filename                                  | Declaration                                            |
+|------------------------------|-------------------------------------------|--------------------------------------------------------|
+| Screen and stateless content | `XScreen.kt`                              | Composable functions                                   |
+| Preview                      | `XScreenPreview.kt` or `XViewPreview.kt`  | Private composable functions                           |
+| ViewModel                    | `XViewModel.kt`                           | Class                                                  |
+| UI state                     | `XUiState.kt`                             | Immutable data class                                   |
+| Events                       | `XEvent.kt`                               | Sealed interface                                       |
+| Shared constants             | `XConstants.kt`                           | Related values with shared ownership                   |
+| Operation names              | `XOperationNames.kt`                      | Object with stable operation identifiers               |
+| Log tags                     | `XLogTags.kt`                             | Object with named log tag constants                    |
+| Preference analytics keys    | `XPreferenceKeys.kt`                      | Object in `ui/analytics/`                              |
+| Repository                   | `XRepository.kt`                          | Interface                                              |
+| Repository implementation    | `DefaultXRepository.kt`                   | Class                                                  |
+| Mapper                       | `XMappers.kt`                             | Functions                                              |
+| Reducer                      | `XReducer.kt`                             | Pure functions                                         |
+| Transformer                  | `XTransformer.kt`                         | Functions                                              |
+| Formatter                    | `XFormatter.kt`                           | Functions                                              |
+| Parser                       | `XParser.kt`                              | Functions or a stateful class when parsing needs state |
+| Validator                    | `XValidator.kt`                           | Functions returning a validation result                |
+| Settings search rows         | `data/local/XSettingsSearchDataSource.kt` | Class implementing `SettingsSearchDataSource`          |
+| Navigation registration      | `XNavigation.kt`                          | Graph builder extension functions                      |
+| DI                           | `XModule.kt`                              | Typed module property                                  |
+| Use case                     | `XUseCase.kt`                             | Class                                                  |
 
-These defaults apply unless the responsibility requires a different declaration. Group related
-constants in a named object. Keep independent mappers, formatters and extensions as functions.
+These defaults apply unless the responsibility requires a different declaration. Group related constants in a named object. Keep independent mappers, formatters and extensions as functions.
 
 ## Naming
 
-- For Compose previews, place the preview in a sibling file named after the composable followed
-  by `Preview.kt`. For example, `ui/CatalogScreenPreview.kt` sits beside `ui/CatalogScreen.kt`,
-  and `ui/views/CatalogRowPreview.kt` sits beside `ui/views/CatalogRow.kt`. The preview normally
-  renders the stateless content.
-- Keep a feature's endpoint configuration in its owning data package, and feature-specific
-  extensions in the layer that uses them. Put shared declarations with the contract or operation
-that owns them. Use names that identify what the values or functions do.
+- For Compose previews, place the preview in a sibling file named after the composable followed by `Preview.kt`. For example, `ui/CatalogScreenPreview.kt` sits beside `ui/CatalogScreen.kt`, and `ui/views/CatalogRowPreview.kt` sits beside `ui/views/CatalogRow.kt`. The preview normally renders the stateless content.
+- Keep a feature's endpoint configuration in its owning data package, and feature-specific extensions in the layer that uses them. Put shared declarations with the contract or operation that owns them. Use names that identify what the values or functions do.
 
-- Give each independent class, interface, object, property, function or composable a file named
-  after it or the responsibility it owns. Keep overloads and closely related declarations that
-  implement one contract together. Give defaults their own file when other components consume
-  them independently. Apply the placement table to private declarations as well.
-- An interface and its implementation are two files side by side. Name the implementation after
-  how it differs, such as `OfflineFirstNewsRepository` or `AndroidTorchDataSource`, or `Default`
-  when nothing differs.
+- Give each independent class, interface, object, property, function or composable a file named after it or the responsibility it owns. Keep overloads and closely related declarations that implement one contract together. Give defaults their own file when other components consume them independently. Apply the placement table to private declarations as well.
+- An interface and its implementation are two files side by side. Name the implementation after how it differs, such as `OfflineFirstNewsRepository` or `AndroidTorchDataSource`, or `Default` when nothing differs.
 - Data sources are named `<Thing><Local|Remote>DataSource`, or after the platform source they wrap.
-- Screens, ViewModels, states and events follow `android-ui-layer`: `XScreen`, `XViewModel`,
-  `XUiState`, `XEvent`.
-- Use descriptive responsibility names for each file from the start, such as
-  `ArticleUiReducer.kt`, `DateDisplayFormatter.kt`, `EmailValidator.kt`, or
-  `RoomConverters.kt`. Do not combine unrelated responsibilities in a generic
-  `Extensions.kt` file. These file-placement conventions are not yet automatically enforced
-  by `checkModuleBoundaries`.
+- Screens, ViewModels, states and events follow `android-ui-layer`: `XScreen`, `XViewModel`, `XUiState`, `XEvent`.
+- Use descriptive responsibility names for each file from the start, such as `ArticleUiReducer.kt`, `DateDisplayFormatter.kt`, `EmailValidator.kt`, or `RoomConverters.kt`. Do not combine unrelated responsibilities in a generic `Extensions.kt` file. These file-placement conventions are not yet automatically enforced by `checkModuleBoundaries`.
 
 ## Nested UI features
 
-Prefer a standalone feature module when the functionality is reusable, is a distinct product
-capability, has or could have its own navigation destination, owns data or integrations beyond its
-parent, or would remain meaningful without the parent screen.
+Prefer a standalone feature module when the functionality is reusable, is a distinct product capability, has or could have its own navigation destination, owns data or integrations beyond its parent, or would remain meaningful without the parent screen.
 
 Use `ui/features/<name>/` only when all of these are true:
 
@@ -444,45 +318,30 @@ Use `ui/features/<name>/` only when all of these are true:
 3. It is not useful enough to justify a standalone module.
 4. A separate module would add dependency or module overhead for nothing.
 
-App Toolkit's settings search is one such subfeature: `ui/features/search/` in
-`:library:feature:settings` holds the search index, its mappers, models and text transformer. The
-index is its own state holder, built on the first search and rebuilt when the locale changes,
-although `SettingsViewModel` drives it. The rows it searches come from data sources, not from the
-search UI.
+App Toolkit's settings search is one such subfeature: `ui/features/search/` in `:library:feature:settings` holds the search index, its mappers, models and text transformer. The index is its own state holder, built on the first search and rebuilt when the locale changes, although `SettingsViewModel` drives it. The rows it searches come from data sources, not from the search UI.
 
-Keep a nested destination's entry point and screen content in the same file. Put its destination-only
-analytics in its own `analytics/` package and its child composables in `views/`. Stateful UI
-driven by the main screen's ViewModel stays in the main
-`ui/` structure. Size or visual complexity alone never justifies `ui/features/`.
+Keep a nested destination's entry point and screen content in the same file. Put its destination-only analytics in its own `analytics/` package and its child composables in `views/`. Stateful UI driven by the main screen's ViewModel stays in the main `ui/` structure. Size or visual complexity alone never justifies `ui/features/`.
 
 ## Placement decision
 
 1. Is it reusable or independently meaningful? Prefer a dedicated feature or core module.
 2. Which layer owns its responsibility? Use the placement table.
-3. Is it a mapper, reducer, transformer, validator, formatter, converter, adapter, extension,
-   or layer-owned constant with independent ownership? Apply its package and file rule. Keep
-   local implementation details with their owner.
+3. Is it a mapper, reducer, transformer, validator, formatter, converter, adapter, extension, or layer-owned constant with independent ownership? Apply its package and file rule. Keep local implementation details with their owner.
 4. Is it a parent-owned destination or independently stateful surface? `ui/features/<name>/` may fit.
 5. Is ownership still unclear? Leave it in place and defer to the relevant architecture skill.
 
 ## Review
 
-List all top-level declarations in every reviewed file, including private declarations. Check the
-placement and ownership of each one. Report the file, declaration, rule and smallest fix.
+List all top-level declarations in every reviewed file, including private declarations. Check the placement and ownership of each one. Report the file, declaration, rule and smallest fix.
 
 1. Multiple independent responsibilities in one file, or a declaration in the wrong package or module.
 2. Screen children in the entry-point file or outside `ui/views/`.
 3. Preview declarations outside their dedicated `*Preview.kt` files.
-4. Private aliases, constants objects or files holding straightforward single-use values, or the
-   reverse: SDK identifiers, lifecycle durations or integration configuration in an
-   implementation class, its companion object or a private top-level value.
+4. Private aliases, constants objects or files holding straightforward single-use values, or the reverse: SDK identifiers, lifecycle durations or integration configuration in an implementation class, its companion object or a private top-level value.
 5. A `domain/` package without a use case or packages outside the vocabulary.
-6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced
-   transformers, validators, formatters or converters.
+6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced transformers, validators, formatters or converters.
 7. Extensions, log tags or shared constants outside their owning responsibility.
 8. Implementation types that leak across modules or nested features that warrant their own module.
 9. Folders with no real responsibility.
 
-Prefer moving or renaming over rewriting behavior. Do not exempt a misplaced responsibility
-because it is small, private, or currently has one caller. A move of a published package is a
-breaking change: record it in the project's migration notes.
+Prefer moving or renaming over rewriting behavior. Do not exempt a misplaced responsibility because it is small, private, or currently has one caller. A move of a published package is a breaking change: record it in the project's migration notes.

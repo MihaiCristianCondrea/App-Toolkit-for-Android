@@ -7,15 +7,15 @@ description: >
 metadata:
   last-updated: '2026-08-13'
   keywords:
-  - android
-  - localization
-  - translation
-  - strings.xml
-  - plurals.xml
-  - errors.xml
-  - resources
-  - i18n
-  - l10n
+    - android
+    - localization
+    - translation
+    - strings.xml
+    - plurals.xml
+    - errors.xml
+    - resources
+    - i18n
+    - l10n
 ---
 
 # Android Localization
@@ -26,8 +26,7 @@ Translate Android XML resources while preserving the existing resource structure
 
 Inspect the target module first:
 
-- Determine supported locales from the existing `res/values-*` directories and Gradle/resource
-  configuration.
+- Determine supported locales from the existing `res/values-*` directories and Gradle/resource configuration.
 - Do not invent locales or create new locale directories unless explicitly requested.
 - Check which resource file owns each entry.
 
@@ -76,9 +75,7 @@ Translations must be natural and context-aware, not literal.
 
 Use appropriate UX tone for the target language.
 
-Every supported locale needs every translatable string: lint's `MissingTranslation` check is an
-error, so a skipped locale fails the build. When a string's meaning is uncertain, ask before
-translating it rather than leaving the locale out.
+Every supported locale needs every translatable string: lint's `MissingTranslation` check is an error, so a skipped locale fails the build. When a string's meaning is uncertain, ask before translating it rather than leaving the locale out.
 
 ## Existing translations
 
@@ -96,8 +93,7 @@ Preserve every existing `<item quantity="...">`.
 
 Translate only the text and keep placeholders intact.
 
-Do not assume plural categories are identical between languages. Follow the structure already
-required by the target locale/project.
+Do not assume plural categories are identical between languages. Follow the structure already required by the target locale/project.
 
 ## Output
 
@@ -109,5 +105,4 @@ values-<locale>/plurals.xml
 values-<locale>/errors.xml
 ```
 
-Do not add explanations, signatures, metadata comments, or placeholder translations unless
-explicitly requested.
+Do not add explanations, signatures, metadata comments, or placeholder translations unless explicitly requested.

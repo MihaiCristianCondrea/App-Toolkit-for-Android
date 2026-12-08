@@ -234,14 +234,14 @@ If the trailing action opens a different destination or performs a distinct oper
 
 ## Validation matrix
 
-| Scenario | Expected result |
-|---|---|
-| Tap near a full-width row edge inside content padding | Row action fires once; indication includes the padding. |
-| Press inside shaped card | Indication follows shape; external gutter remains outside indication. |
-| Tap between sufficiently sized, separated cards | No card action, unless design intentionally defines a larger touch area. |
-| Large text | Text wraps without truncating essential content; row can grow. |
-| RTL | Logical start/end and directional icons follow layout direction. |
-| Disabled | No action; appropriate disabled visual and semantics. |
-| Focus/keyboard/hover where supported | Appropriate interaction and visual state retained. |
+| Scenario                                              | Expected result                                                          |
+|-------------------------------------------------------|--------------------------------------------------------------------------|
+| Tap near a full-width row edge inside content padding | Row action fires once; indication includes the padding.                  |
+| Press inside shaped card                              | Indication follows shape; external gutter remains outside indication.    |
+| Tap between sufficiently sized, separated cards       | No card action, unless design intentionally defines a larger touch area. |
+| Large text                                            | Text wraps without truncating essential content; row can grow.           |
+| RTL                                                   | Logical start/end and directional icons follow layout direction.         |
+| Disabled                                              | No action; appropriate disabled visual and semantics.                    |
+| Focus/keyboard/hover where supported                  | Appropriate interaction and visual state retained.                       |
 
 Use coordinate-based touch tests when validating edge taps, not only `performClick()` on semantics. Inspect pressed screenshots or a device recording for ripple shape and bounds. Do not claim visual parity from compilation alone.
