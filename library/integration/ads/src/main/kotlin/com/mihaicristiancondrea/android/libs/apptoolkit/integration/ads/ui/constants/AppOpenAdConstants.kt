@@ -15,15 +15,16 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants
 
-import android.app.Application
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 
-/** Synchronous integration startup, called on the main thread before the host's asynchronous setup. */
-fun interface ApplicationStartup {
-    /** Initializes the selected integrations in their required order. Failures propagate to the host. */
-    fun initialize(application: Application)
-
-    /** Releases integrations initialized for a process that Android explicitly terminates. */
-    fun onTerminate() {}
+/** Lifecycle bounds for app open ads. */
+internal object AppOpenAdConstants {
+    /**
+     * How long a loaded app open ad stays valid. Google expires them four hours after loading, so an
+     * older one is discarded and loaded again rather than shown.
+     */
+    val APP_OPEN_AD_LIFETIME: Duration = 4.hours
 }

@@ -125,7 +125,8 @@ flowchart TD
   to `AdsSdkInitializer` while keeping App Open ad loading, expiration, display, and lifecycle
   state on the injected main dispatcher. The graph closes the controller to stop preference
   observation and discard callbacks.
-- App-open ad expiration is measured monotonically over four hours with `TimeSource.Monotonic`.
+- App-open ad expiration is measured monotonically with `TimeSource.Monotonic` against
+  `AppOpenAdConstants.APP_OPEN_AD_LIFETIME` (four hours) in `ui/constants`.
   `AppOpenAdController` validates `Activity.isAvailableAt(Lifecycle.State.RESUMED)` before starting
   display and again after suspending preference reads, prevents concurrent display requests, and
   invokes `OnShowAdCompleteListener` once across dismissed, failed, skipped, concurrent, and
@@ -510,7 +511,9 @@ failure through `AdLoadReporter`, in `ui/analytics`, so they can be told apart:
 - **A non-fatal** is recorded only for failures a developer can act on. No fill is expected on small
   apps and on devices Google has no inventory for, so it is logged but never reported. Two markers
   exist: `AdSlotLoadException` for an SDK error other than no fill, and
-  `AdSlotNotRequestedException` for a request that was never made.
+  `AdSlotNotRequestedException` for a request that was never made. Network errors are breadcrumbs
+  only, like no fill. Both are recognised by the error code names in
+  `ui/constants/AdLoadErrorConstants`.
 
 `rememberNativeAdState` is the variant that returns the reason as well as the ad, for a caller that
 wants to say something about an empty slot. `rememberNativeAd` returns just the ad and is what most

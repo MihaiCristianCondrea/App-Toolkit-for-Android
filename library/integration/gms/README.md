@@ -6,7 +6,8 @@ Exposes installed Google Play services metadata through a main-safe repository.
 
 ## Owns
 
-- `GooglePlayServicesRepository` and `DefaultGooglePlayServicesRepository`.
+- `GooglePlayServicesRepository` and `DefaultGooglePlayServicesRepository`, which reads the package
+  named in `data/constants/GooglePlayServicesConstants`.
 - `googlePlayServicesModule`, which binds one repository using the host context and
   `DispatcherProvider`.
 - The package lookup for `com.google.android.gms`, including version-name and version-code fallback.

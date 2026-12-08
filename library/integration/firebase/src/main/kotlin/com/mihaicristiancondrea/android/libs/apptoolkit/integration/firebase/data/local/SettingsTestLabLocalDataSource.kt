@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.da
 
 import android.content.Context
 import android.provider.Settings
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.constants.TestLabConstants
 
 /**
  * Reads the `firebase.test.lab` system setting, which Firebase Test Lab sets to `"true"` on its
@@ -27,11 +28,7 @@ import android.provider.Settings
  */
 class SettingsTestLabLocalDataSource(private val context: Context) : TestLabLocalDataSource {
     override val isTestLabDevice: Boolean by lazy {
-        runCatching { Settings.System.getString(context.contentResolver, TEST_LAB_SETTING) }
+        runCatching { Settings.System.getString(context.contentResolver, TestLabConstants.TEST_LAB_SETTING) }
             .getOrNull() == "true"
-    }
-
-    private companion object {
-        const val TEST_LAB_SETTING: String = "firebase.test.lab"
     }
 }

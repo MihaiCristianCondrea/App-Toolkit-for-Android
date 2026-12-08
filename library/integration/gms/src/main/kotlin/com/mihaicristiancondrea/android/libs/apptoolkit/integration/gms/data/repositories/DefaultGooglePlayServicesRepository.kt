@@ -22,6 +22,7 @@ import android.content.pm.PackageManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.mappers.toAppVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.constants.GooglePlayServicesConstants
 import kotlinx.coroutines.withContext
 
 /**
@@ -38,14 +39,10 @@ class DefaultGooglePlayServicesRepository(
 
     override suspend fun getVersion(): String? = withContext(dispatchers.io) {
         val metadata = try {
-            packageManager.getPackageInfoCompat(PACKAGE_NAME).toAppVersionMetadata()
+            packageManager.getPackageInfoCompat(GooglePlayServicesConstants.PACKAGE_NAME).toAppVersionMetadata()
         } catch (_: PackageManager.NameNotFoundException) {
             return@withContext null
         }
         metadata.versionName?.takeIf(String::isNotBlank) ?: metadata.versionCode.toString()
-    }
-
-    private companion object {
-        const val PACKAGE_NAME = "com.google.android.gms"
     }
 }

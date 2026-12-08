@@ -124,6 +124,15 @@
   `:library:feature:permissions`, which shows the permission catalogue under its own back arrow,
   instead of the privacy page. Its intent actions, `START_VIEW_PERMISSION_USAGE` protection, empty
   task affinity and back behaviour are unchanged. Its theme is `PermissionsActivityTheme`.
+- `ApplicationStartup` moved from `core.common.startup` to `core.common.contracts`. Its contract and
+  the Toolkit's startup sequence are unchanged; update the import.
+- Integration constants moved out of the classes that read them into their modules' `constants`
+  packages, with unchanged values: ad load error codes (`AdLoadErrorConstants`) and the app open
+  ad lifetime (`AppOpenAdConstants`) in ads, the Test Lab setting (`TestLabConstants`) and
+  Google Analytics limits (`AnalyticsLimitConstants`) in Firebase, the crash guard's SDK frames
+  (`ConsentSdkConstants`) in consent, the Play services package name in GMS, the review session
+  threshold in review, and the notification extra (`AppEntryConstants`) in the shell. All are
+  internal.
 - The Mobile Ads SDK starts only once UMP allows ad requests. `AppOpenAdController.initializeAds`
   waits for `ConsentRepository.canRequestAds` as well as the ads setting, and every ad surface waits
   for that one initialization, so no ad is requested before UMP permits it. Consent from an earlier
@@ -318,7 +327,8 @@
 - `LegalLinks` and `StartupPermissions` replace `PrivacySettingsProvider` and `StartupProvider`.
   Load host configuration after the Toolkit bindings to override their defaults.
 - Firebase and App Check initialization moved to the Firebase integration. The Toolkit starts
-  integrations through `ApplicationStartup`, which hosts can replace in Koin.
+  integrations through `ApplicationStartup` in `core.common.contracts`, which hosts can replace in
+  Koin.
 - The default theme and palette picker share the host's optional `ColorPalette` binding.
 - Single-feature code left the core modules: `ColorScheme.applyDynamicVariant` is in
   `core.designsystem.ui.transformers`, `Color.darken` in `core.ui.transformers`, `decodeBase64Token`

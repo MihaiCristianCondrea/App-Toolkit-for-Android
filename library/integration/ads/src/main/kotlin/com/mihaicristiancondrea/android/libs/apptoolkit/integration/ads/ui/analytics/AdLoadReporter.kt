@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.anal
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdLoadErrorConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotLoadException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotNotRequestedException
@@ -59,8 +60,8 @@ class AdLoadReporter(
         errorCode: String,
         errorMessage: String,
     ) {
-        val isNoFill = errorCode.contains(other = NO_FILL_CODE, ignoreCase = true)
-        val isNetworkError = errorCode.contains(other = NETWORK_ERROR_CODE, ignoreCase = true)
+        val isNoFill = errorCode.contains(other = AdLoadErrorConstants.NO_FILL_CODE, ignoreCase = true)
+        val isNetworkError = errorCode.contains(other = AdLoadErrorConstants.NETWORK_ERROR_CODE, ignoreCase = true)
         Log.w(
             AdsUiLogTags.AD_SLOT,
             "Ad slot '$slotName' got no ad for unit '$adUnitId'. code=$errorCode ($errorMessage)",
@@ -113,16 +114,4 @@ class AdLoadReporter(
 
     /** True when an empty slot should explain itself on screen. Debug builds only. */
     val showsDebugPlaceholder: Boolean get() = buildInfo.isDebugBuild
-
-    private companion object {
-
-        /**
-         * The `LoadAdError.ErrorCode` name that means no ad was available.
-         *
-         * Matched by name rather than by enum constant so the toolkit does not break when the SDK
-         * adds or renames codes, and matched loosely because the value arrives already stringified.
-         */
-        const val NO_FILL_CODE: String = "NO_FILL"
-        const val NETWORK_ERROR_CODE: String = "NETWORK_ERROR"
-    }
 }

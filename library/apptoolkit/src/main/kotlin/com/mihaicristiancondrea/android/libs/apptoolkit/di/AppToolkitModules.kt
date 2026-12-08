@@ -21,7 +21,7 @@ import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.contracts.ApplicationStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReporterConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
@@ -63,6 +63,11 @@ fun appToolkitModules(
     )
 }
 
+/**
+ * Binds the Toolkit's [ApplicationStartup]: Firebase, the consent crash guard (unless
+ * [installConsentCrashGuard] is false), App Check, the session's consent update, then the ads
+ * preference and Billing, in that order. A host binding of its own, loaded later, replaces it.
+ */
 private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module = module {
     single<ApplicationStartup> {
         val scope = this

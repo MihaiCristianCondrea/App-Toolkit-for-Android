@@ -23,6 +23,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.AppEntryConstants
 
 /**
  * What the shell reports for every app: how the app was opened (`app_entry`) and the appearance the
@@ -30,6 +31,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
  * not explain is not reported, rather than guessed.
  */
 object ShellAnalytics {
+    /** The GA4 event names the shell logs. */
     object Events {
         /**
          * The app was opened by an intent whose origin is certain. Recents and returning from the
@@ -38,11 +40,13 @@ object ShellAnalytics {
         const val APP_ENTRY: String = "app_entry"
     }
 
+    /** The parameters of [Events.APP_ENTRY]. */
     object Params {
         /** One of [EntryPoints], or the `entryPoint` the app gave its own deep link. */
         const val ENTRY_POINT: String = "entry_point"
     }
 
+    /** The values of [Params.ENTRY_POINT] the shell knows by itself. */
     object EntryPoints {
         /** The launcher icon. */
         const val LAUNCHER: String = "launcher"
@@ -88,7 +92,7 @@ object ShellAnalytics {
  * deep link by the graph's own map, and the launcher by its action and category.
  */
 internal fun appEntryPoint(intent: Intent, graph: ShellGraph): String? = when {
-    intent.hasExtra(FCM_MESSAGE_ID_EXTRA) -> ShellAnalytics.EntryPoints.NOTIFICATION
+    intent.hasExtra(AppEntryConstants.FCM_MESSAGE_ID_EXTRA) -> ShellAnalytics.EntryPoints.NOTIFICATION
     else -> graph.entryPointFor(intent)
         ?: ShellAnalytics.EntryPoints.LAUNCHER.takeIf {
             intent.action == Intent.ACTION_MAIN && intent.hasCategory(Intent.CATEGORY_LAUNCHER)
@@ -119,6 +123,3 @@ internal fun appearanceUserProperties(
             if (dynamic) SettingsAnalytics.dynamicPaletteValue(variant = theme.dynamicPaletteVariant) else theme.staticPaletteId,
     )
 }
-
-/** The extra Firebase Cloud Messaging adds to the intent a notification tap opens the app with. */
-private const val FCM_MESSAGE_ID_EXTRA: String = "google.message_id"

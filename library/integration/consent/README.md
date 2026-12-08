@@ -17,7 +17,8 @@ Platform (UMP).
   the keys in `data/constants/ConsentPreferenceKeys`.
 - Mapping host availability into consent behavior.
 - `startup.ConsentSdkCrashGuard`, which wraps the process exception handler to swallow the known
-  UMP 4.0.0 empty-error-body metrics-ping crash and report it as a non-fatal.
+  UMP 4.0.0 empty-error-body metrics-ping crash and report it as a non-fatal. It recognises the
+  crash by the stack frames named in `data/constants/ConsentSdkConstants`.
 - `startup.ConsentSessionStartup`, which asks UMP for the session's consent update from the first
   activity that resumes, as Google recommends on every launch. `appToolkitModules` installs it
   after Firebase, so hosts no longer request consent themselves.

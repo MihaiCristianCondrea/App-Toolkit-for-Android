@@ -10,9 +10,11 @@ service wiring.
 - `data.repositories.FirebaseTelemetryRepository` for analytics events (with their `items` array),
   breadcrumbs, and crash reporting, with internal consent-status mapping in `data.mappers`.
 - `data.local.SettingsTestLabLocalDataSource`, which recognises Firebase Test Lab and Play
-  pre-launch devices by the `firebase.test.lab` system setting. On those devices Analytics
-  collection stays off and no event, screen view or user property is sent; Crashlytics,
-  Performance and DebugView are unaffected.
+  pre-launch devices by the `firebase.test.lab` system setting (`data/constants/TestLabConstants`).
+  On those devices Analytics collection stays off and no event, screen view or user property is
+  sent; Crashlytics, Performance and DebugView are unaffected.
+- `data/constants/AnalyticsLimitConstants`, Google Analytics' name rules and collection limits,
+  which `FirebaseTelemetryRepository` applies before logging.
 - `firebaseModule` Koin bindings. Its `TelemetryRepository` is `FirebaseTelemetryRepository` inside an
   `ObservedTelemetryRepository`, so every event also reaches the app's bound `AnalyticsObserver`s.
 - `startup.FirebaseStartup` initializes Firebase, turns Analytics collection off on Test Lab, and

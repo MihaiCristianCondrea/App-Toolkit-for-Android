@@ -31,6 +31,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AppOpenAdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.OnShowAdCompleteListener
 import kotlinx.coroutines.CancellationException
@@ -46,13 +47,8 @@ import kotlinx.coroutines.flow.dropWhile
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.hours
 import kotlin.time.TimeMark
 import kotlin.time.TimeSource
-
-/** How long an app open ad stays valid after loading; Google expires them after four hours. */
-private val APP_OPEN_AD_LIFETIME: Duration = 4.hours
 
 /**
  * Coordinates App Open ad loading, expiration, display, and lifecycle state on the injected main
@@ -242,9 +238,9 @@ open class AppOpenAdController(
             }
         }
 
-        /** Whether the loaded ad is younger than [APP_OPEN_AD_LIFETIME], after which it expires. */
+        /** Whether the loaded ad is younger than [AppOpenAdConstants.APP_OPEN_AD_LIFETIME], after which it expires. */
         private fun wasLoadTimeLessThanNHoursAgo(): Boolean =
-            loadMark?.let { mark -> mark.elapsedNow() < APP_OPEN_AD_LIFETIME } == true
+            loadMark?.let { mark -> mark.elapsedNow() < AppOpenAdConstants.APP_OPEN_AD_LIFETIME } == true
 
         private fun isAdAvailable(): Boolean = (appOpenAd != null) && wasLoadTimeLessThanNHoursAgo()
 

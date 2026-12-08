@@ -22,7 +22,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.multidex.MultiDexApplication
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.contracts.ApplicationStartup
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -44,6 +44,12 @@ import org.koin.android.ext.android.getKoin
 open class AppToolkitApplication : MultiDexApplication() {
 
     private val applicationStartup: ApplicationStartup? by lazy { getKoin().getOrNull() }
+
+    /**
+     * The dispatchers asynchronous initialization runs on: the graph's [DispatcherProvider], or
+     * [StandardDispatchers] when the graph binds none. Subclasses override it to run that work
+     * elsewhere, as tests do.
+     */
     protected open val dispatchers: DispatcherProvider
         get() = getKoin().getOrNull<DispatcherProvider>() ?: StandardDispatchers()
 

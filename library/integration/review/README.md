@@ -14,7 +14,8 @@ Encapsulates Google Play in-app review eligibility, prompting, and persisted req
 - Coordination of persisted preferences, serialized automatic/forced requests, and remote review
   calls in `ReviewRepository` and `DefaultReviewRepository` (`data/repositories`).
 - Normal and forced in-app review use cases (`RequestInAppReviewUseCase`,
-  `ForceInAppReviewUseCase`) and domain models (`ReviewHost`, `ReviewOutcome`).
+  `ForceInAppReviewUseCase`) and domain models (`ReviewHost`, `ReviewOutcome`). The normal prompt
+  waits for `ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW` sessions (`domain/constants`).
 - The `in_app_review` analytics vocabulary in `ui/analytics` (`InAppReviewAnalytics`,
   `inAppReviewEvent`, `logInAppReview`): which trigger asked and how Play answered. An automatic
   request that was not eligible is not reported.

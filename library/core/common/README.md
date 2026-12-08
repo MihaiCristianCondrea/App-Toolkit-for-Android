@@ -30,7 +30,9 @@ Android platform services shared across the toolkit.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one
   module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review
   each own theirs.
-- `ApplicationStartup`, the synchronous integration startup contract called by `AppToolkitApplication`.
+- `ApplicationStartup` in `contracts`, the synchronous integration startup contract that
+  `AppToolkitApplication` calls. `FirebaseStartup` and `ConsentSessionStartup` stay in their
+  integration modules; `:library:apptoolkit` binds the sequence that calls them.
 - The `App Name` placeholders for `app_name` and `app_full_name`, plus the default copyright
   resource used by toolkit UI. A host replaces the name resources with its application identity.
 

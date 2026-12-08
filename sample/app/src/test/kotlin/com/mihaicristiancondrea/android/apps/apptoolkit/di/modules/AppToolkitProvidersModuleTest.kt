@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 
 import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.startup.ApplicationStartup
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.contracts.ApplicationStartup
 import org.junit.jupiter.api.Test
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module

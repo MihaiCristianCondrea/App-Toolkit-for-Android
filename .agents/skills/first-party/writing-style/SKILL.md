@@ -93,6 +93,16 @@ Review inherited KDoc and comments in changed code. Remove stray inline commenta
 Preserve explanations of exceptional constraints. Use KDoc for declaration contracts and the
 module README for architectural rationale. Add a local comment only where the constraint needs it.
 
+An explanation of how a declaration behaves belongs in that declaration's KDoc, even when it
+explains one argument inside its initializer. For example, a comment on `initialValue = false` that
+says when a configured default applies moves into the property's KDoc. State lifecycle,
+concurrency, storage and initialization guarantees there: when collection starts and stops, which
+thread or dispatcher runs it, what the value is before the first read and after a failure, and
+what runs once per process. Keep an inline comment only for a statement-level constraint, such as
+why two calls must run in a given order or why a workaround exists. Refer to declarations in scope
+with resolvable links (`[adsEnabled]`, `[AppOpenAdConstants.APP_OPEN_AD_LIFETIME]`) rather than
+backticks, so Dokka checks them.
+
 ### Module README
 
 Inspect the module's current README and nearby modules first. Preserve the established logic-graph

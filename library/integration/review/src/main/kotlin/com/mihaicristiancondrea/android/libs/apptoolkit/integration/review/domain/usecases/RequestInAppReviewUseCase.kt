@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.doma
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.DefaultReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.constants.ReviewEligibilityConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
 import kotlinx.coroutines.flow.first
@@ -50,7 +51,7 @@ class RequestInAppReviewUseCase(
         val runRequest: suspend () -> ReviewOutcome = {
             val sessionCount = reviewRepository.sessionCount().first()
             val hasPromptedBefore = reviewRepository.hasPromptedReview().first()
-            val eligible = (sessionCount >= MIN_SESSIONS_FOR_REVIEW) && !hasPromptedBefore
+            val eligible = (sessionCount >= ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW) && !hasPromptedBefore
 
             val outcome = when {
                 !eligible -> ReviewOutcome.NotEligible
@@ -75,9 +76,5 @@ class RequestInAppReviewUseCase(
         } else {
             runRequest()
         }
-    }
-
-    private companion object {
-        const val MIN_SESSIONS_FOR_REVIEW: Int = 3
     }
 }

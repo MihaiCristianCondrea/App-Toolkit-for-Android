@@ -16,8 +16,9 @@ drawer and transition the graph describes. It is the chrome around the navigatio
 - Reporting the destination on top (`onDestinationChanged`).
 - The analytics every app gets, in `ui/analytics` (`ShellAnalytics`): `app_entry` with the
   `entry_point` of each intent whose origin is certain (launcher, notification, a deep link's own
-  entry point), and the appearance user properties (`theme_mode`, `dynamic_color`, `amoled_mode`,
-  `palette`, `app_language`), set again whenever they change. A drawer entry's `analyticsEvent` is
+  entry point; a notification by the extra in `ui/constants/AppEntryConstants`), and the
+  appearance user properties (`theme_mode`, `dynamic_color`, `amoled_mode`, `palette`,
+  `app_language`), set again whenever they change. A drawer entry's `analyticsEvent` is
   sent when it is tapped. See [the analytics reference](../../docs/analytics/app-toolkit-analytics.md).
 - The snackbars: the tabs' scaffold draws them above the bottom bar, the banner, the player and the
   floating action buttons, and gives the tab screens `rememberScaffoldSnackbars()`. The host is

@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.sta
 import android.os.Looper
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentSdkConstants
 
 /**
  * Keeps a known crash inside the User Messaging Platform SDK from killing the host process.
@@ -61,9 +62,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data
  * `user-messaging-platform` release fixes the read, verified by decompiling, not by release notes.
  */
 object ConsentSdkCrashGuard {
-
-    private const val SCANNER_CLASS_NAME: String = "java.util.Scanner"
-    private const val CONSENT_SDK_PACKAGE: String = "com.google.android.gms.internal.consent_sdk"
 
     @Volatile
     private var installed: Boolean = false
@@ -120,9 +118,9 @@ object ConsentSdkCrashGuard {
         if (isMainThread(thread = thread)) return false
 
         val frames: Array<StackTraceElement> = throwable.stackTrace
-        val hasScannerFrame: Boolean = frames.any { it.className == SCANNER_CLASS_NAME }
+        val hasScannerFrame: Boolean = frames.any { it.className == ConsentSdkConstants.SCANNER_CLASS_NAME }
         val hasConsentSdkFrame: Boolean = frames.any {
-            it.className.startsWith(CONSENT_SDK_PACKAGE)
+            it.className.startsWith(ConsentSdkConstants.CONSENT_SDK_PACKAGE)
         }
         return hasScannerFrame && hasConsentSdkFrame
     }

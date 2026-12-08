@@ -56,7 +56,10 @@ This skill owns module, package, and file placement. Use the sibling skills for 
 2. Place independent declarations by responsibility. Keep implementation helpers with their
    owner and apply the reference's [single-use value rule](references/android-tree-rules.md#single-use-values).
 3. Keep each responsibility in the owning module and layer. Use the package and file naming rules;
-   keep layer-specific constants and extensions in their layer's packages.
+   keep layer-specific constants and extensions in their layer's packages. SDK and platform
+   identifiers, lifecycle durations and integration configuration always go in the owning layer's
+   `constants/` package, even with one caller (see the reference's
+   [single-use value rule](references/android-tree-rules.md#single-use-values)).
 4. Create packages when their first real file is needed. Do not create empty directories, an
    unnecessary use case or domain layer, or an adapter with no actual interface to bridge.
 5. During reviews, inventory every top-level declaration in each file, including private ones.

@@ -295,10 +295,26 @@ as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse th
 role fits.
 
 Keep named values for shared contracts, stable identifiers, public configuration, algorithms,
-gestures, physics and simulations. Place names with the owning contract or implementation. Group
-genuinely shared layer constants by concern in the owning layer's `constants/` package. When
-multiple layers use the same value, keep it with its owning contract or operation and preserve
-the dependency direction.
+gestures, physics and simulations. Tuning values of one algorithm, gesture, physics model or
+simulation stay with the implementation that owns them. Group genuinely shared layer constants by
+concern in the owning layer's `constants/` package. When multiple layers use the same value, keep
+it with its owning contract or operation and preserve the dependency direction.
+
+Values that describe an SDK, the platform or another integration go in the owning layer's
+`constants/` package, in an `internal object` in an `XConstants.kt` file named for the
+responsibility, such as `AdLoadErrorConstants` or `TestLabConstants`. This applies even when one
+class reads the value. It covers:
+
+- named SDK and platform identifiers: error code names, intent extras, system setting names,
+  package and class names;
+- lifecycle durations: ad lifetimes, expiry windows, timeouts, cache lifetimes;
+- integration configuration: SDK collection limits and eligibility thresholds.
+
+Do not leave them in a companion object, a private top-level value or the implementation class.
+The value belongs to the external system, not to the class that reads it, and reviewers look for
+it in `constants/`. The single-use rule above covers presentation values such as dimensions; it
+never makes one of these a call-site literal. Keep each constant `internal` unless a host needs it,
+and avoid catch-all files such as `Constants.kt` or `AdsConstants.kt` that mix responsibilities.
 
 Keep each DataStore filename and typed preference key in its owning module's data layer,
 in `data/constants/` or beside its source. Share a definition when a source
@@ -457,7 +473,9 @@ placement and ownership of each one. Report the file, declaration, rule and smal
 1. Multiple independent responsibilities in one file, or a declaration in the wrong package or module.
 2. Screen children in the entry-point file or outside `ui/views/`.
 3. Preview declarations outside their dedicated `*Preview.kt` files.
-4. Private aliases, constants objects or files holding straightforward single-use values.
+4. Private aliases, constants objects or files holding straightforward single-use values, or the
+   reverse: SDK identifiers, lifecycle durations or integration configuration in an
+   implementation class, its companion object or a private top-level value.
 5. A `domain/` package without a use case or packages outside the vocabulary.
 6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced
    transformers, validators, formatters or converters.
