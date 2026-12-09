@@ -30,7 +30,7 @@ TEMPLATE_NAMES = re.compile(r"(^|/)\.env\.(example|sample|template)$")
 
 # Real key shapes, with enough trailing entropy to exclude the placeholders that
 # appear all over the docs (`sk_your_api_key`, `apify_api_xxx`).
-SECRET_PATTERNS = [
+CREDENTIAL_DETECTION_RULES = [
     ("Publora API key", re.compile(r"\bsk_[a-z0-9]{6,}[._][A-Za-z0-9]{32,}")),
     ("Apify token", re.compile(r"\bapify_api_[A-Za-z0-9]{30,}")),
     ("Pixfaro token", re.compile(r"\bpf_live_[A-Za-z0-9]{24,}")),
@@ -91,7 +91,7 @@ def main() -> int:
             text = path.read_text(encoding="utf-8")
         except (UnicodeDecodeError, OSError):
             continue
-        for label, pattern in SECRET_PATTERNS:
+        for label, pattern in CREDENTIAL_DETECTION_RULES:
             match = pattern.search(text)
             if match:
                 line = text[:match.start()].count("\n") + 1
