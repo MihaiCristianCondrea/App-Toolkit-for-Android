@@ -22,6 +22,7 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.ItemListExposure
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.rememberItemListExposure
@@ -65,6 +66,8 @@ internal fun rememberToolExposure(workspace: String, toolOrder: List<String>): T
     return remember(exposure, toolOrder) { ToolExposure(exposure = exposure, toolOrder = toolOrder) }
 }
 
-/** Counts this card as [toolId]'s card of [exposure]'s workspace while it is on screen; nothing without one. */
-internal fun Modifier.trackToolExposure(exposure: ToolExposure?, toolId: String): Modifier =
-    if (exposure == null) this else trackExposure(exposure = exposure.exposure, item = exposure.itemOf(toolId))
+/** Counts this card as [toolId]'s card of [exposure]'s workspace while it is on screen and attaches its semantic tag. */
+internal fun Modifier.trackToolExposure(exposure: ToolExposure?, toolId: String): Modifier {
+    val tagged = testTag("tool_card_$toolId")
+    return if (exposure == null) tagged else tagged.trackExposure(exposure = exposure.exposure, item = exposure.itemOf(toolId))
+}

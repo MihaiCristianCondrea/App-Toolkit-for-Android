@@ -26,6 +26,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -47,6 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
@@ -92,6 +94,9 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                 SearchEditor(state = state) {
                     BasicTextField(
                         state = state.textFieldState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("shell_search_field"),
                         lineLimits = TextFieldLineLimits.SingleLine,
                         textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
                         cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
@@ -108,7 +113,10 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                 enter = fadeIn() + scaleIn(),
                 exit = fadeOut() + scaleOut(),
             ) {
-                IconButton(onClick = { state.query = "" }) {
+                IconButton(
+                    onClick = { state.query = "" },
+                    modifier = Modifier.testTag("shell_search_clear"),
+                ) {
                     Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
                 }
             }

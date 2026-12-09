@@ -37,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
@@ -49,6 +50,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Me
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 
 /**
  * The contents of the modal drawer ([showTabs] false: the navigation bar already has the tabs)
@@ -100,12 +102,19 @@ internal fun ColumnScope.ShellDrawerContent(
 @Composable
 private fun DrawerEntryRow(entry: DrawerEntry, callbacks: NavigationCallbacks, selected: Boolean) {
     val (label, icon) = entry.labelAndIcon() ?: return
+    val rowModifier = if (entry.opens(SettingsScreen)) {
+        Modifier.testTag("shell_drawer_settings")
+    } else {
+        Modifier
+    }
     DrawerRow(
         label = label,
         icon = icon,
         selected = selected,
         badge = entry.currentBadge(),
-        onClick = { callbacks.onEntryClick(entry) })
+        onClick = { callbacks.onEntryClick(entry) },
+        modifier = rowModifier,
+    )
 }
 
 /** One drawer row, as the Toolkit's drawers draw it: animated icon, click sound, press bounce. */
@@ -117,6 +126,7 @@ private fun DrawerRow(
     selectedIcon: IconSource = icon,
     selected: Boolean = false,
     badge: String? = null,
+    modifier: Modifier = Modifier,
 ) {
     val feedback = rememberNavigationFeedback(haptic = false)
     var clicks by remember(label) { mutableIntStateOf(0) }
@@ -139,7 +149,7 @@ private fun DrawerRow(
             )
         },
         badge = badge?.let { text -> { TabBadge(text) } },
-        modifier = Modifier
+        modifier = modifier
             .padding(NavigationDrawerItemDefaults.ItemPadding)
             .bounceClick(),
     )

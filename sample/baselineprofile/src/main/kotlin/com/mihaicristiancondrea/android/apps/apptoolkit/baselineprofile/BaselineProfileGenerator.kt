@@ -28,35 +28,59 @@ class BaselineProfileGenerator {
     @get:Rule
     val rule = BaselineProfileRule()
 
+    /**
+     * Startup-critical journey only: cold launch to the first rendered Quick Tools workspace.
+     * Kept as the sole `includeInStartupProfile = true` collector so DEX layout optimization stays
+     * focused on classes required before the first meaningful frame.
+     */
     @Test
-    fun startup() = rule.collect(TARGET_PACKAGE, includeInStartupProfile = true) {
+    fun startup() = rule.collect(
+        packageName = TARGET_PACKAGE,
+        maxIterations = 10,
+        stableIterations = 3,
+        includeInStartupProfile = true,
+    ) {
         pressHome()
         startActivityAndWait()
         awaitCatalog()
     }
 
+    /**
+     * Post-startup workspace navigation, catalog scrolling, representative tool sheets, and
+     * universal tool search across Quick Tools, Measure, and Play & Decide.
+     */
     @Test
-    fun catalogScroll() = rule.collect(TARGET_PACKAGE) {
+    fun workspaceAndSearchJourneys() = rule.collect(
+        packageName = TARGET_PACKAGE,
+        maxIterations = 6,
+        stableIterations = 2,
+    ) {
         startActivityAndWait()
         awaitCatalog()
         scrollCatalog()
+        openTab(tabIndex = TAB_MEASURE, workspaceTag = WORKSPACE_MEASURE)
+        scrollWorkspace(workspaceTag = WORKSPACE_MEASURE, flings = 2)
+        openAndCloseTool(workspaceTag = WORKSPACE_MEASURE, toolId = TOOL_UNIT_CONVERTER)
+        openTab(tabIndex = TAB_PLAY, workspaceTag = WORKSPACE_PLAY)
+        scrollWorkspace(workspaceTag = WORKSPACE_PLAY, flings = 2)
+        openAndCloseTool(workspaceTag = WORKSPACE_PLAY, toolId = TOOL_DECISION_WHEEL)
+        openAndCloseTool(workspaceTag = WORKSPACE_PLAY, toolId = TOOL_BELL)
+        openTab(tabIndex = TAB_QUICK_TOOLS, workspaceTag = WORKSPACE_QUICK_TOOLS)
+        searchAndOpenTool(query = "unit", expectedToolId = TOOL_UNIT_CONVERTER)
     }
 
+    /**
+     * Widget-to-app sheet entry paths (Material Colors from Paint Chips and More Apps from App
+     * Icons) followed by navigation drawer traversal into Settings and Display.
+     */
     @Test
-    fun tabsAndToolSheets() = rule.collect(TARGET_PACKAGE) {
-        startActivityAndWait()
-        awaitCatalog()
-        openTab(label = "Measure")
-        openAndCloseTool(title = "Unit converter")
-        openTab(label = "Play & Decide")
-        openAndCloseTool(title = "Decision Wheel")
-        openAndCloseTool(title = "Bell")
-    }
-
-    @Test
-    fun settings() = rule.collect(TARGET_PACKAGE) {
-        startActivityAndWait()
-        awaitCatalog()
+    fun sheetsAndSettingsJourneys() = rule.collect(
+        packageName = TARGET_PACKAGE,
+        maxIterations = 6,
+        stableIterations = 2,
+    ) {
+        openAndScrollMaterialColorsSheet()
+        openAndCloseMoreAppsSheet()
         openSettingsAndDisplay()
     }
 }

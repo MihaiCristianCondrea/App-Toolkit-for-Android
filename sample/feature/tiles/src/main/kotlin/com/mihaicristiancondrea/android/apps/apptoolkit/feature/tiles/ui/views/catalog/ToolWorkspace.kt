@@ -44,11 +44,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 @Composable
 internal fun ToolWorkspace(
     padding: PaddingValues,
+    modifier: Modifier = Modifier,
     footer: @Composable () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(padding)

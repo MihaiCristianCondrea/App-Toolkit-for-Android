@@ -69,6 +69,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -228,10 +229,12 @@ internal fun ShellBody(
                         // switching between them crossfades in place without shifting the title.
                         val navigationStyle = if (isChild) GeneralButtonStyle.Tonal else GeneralButtonStyle.Text
                         AnimatedIconButtonDirection(
-                            modifier = Modifier.padding(
-                                start = MaterialTheme.spacing.small,
-                                end = MaterialTheme.spacing.extraSmall,
-                            ),
+                            modifier = Modifier
+                                .padding(
+                                    start = MaterialTheme.spacing.small,
+                                    end = MaterialTheme.spacing.extraSmall,
+                                )
+                                .testTag(if (isChild) "shell_nav_back" else "shell_nav_menu"),
                             visible = isChild || showMenuButton,
                             icon = IconSource.Vector(if (isChild) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                             contentDescription = stringResource(

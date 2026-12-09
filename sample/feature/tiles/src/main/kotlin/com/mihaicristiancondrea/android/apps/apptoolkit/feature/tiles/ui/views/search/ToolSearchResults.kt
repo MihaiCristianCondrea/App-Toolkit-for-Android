@@ -38,6 +38,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolSearchWorkspace
@@ -90,7 +91,10 @@ internal fun ToolWorkspaceSearch(
         val keyboard = LocalSoftwareKeyboardController.current
         var openedId by rememberSaveable { mutableStateOf<String?>(null) }
 
-        ToolWorkspace(padding = padding) {
+        ToolWorkspace(
+            padding = padding,
+            modifier = Modifier.testTag("workspace_search_results"),
+        ) {
             if (results.isEmpty()) {
                 Text(text = stringResource(id = R.string.tiles_filter_empty))
             } else {
@@ -103,7 +107,9 @@ internal fun ToolWorkspaceSearch(
                                 openedId = tile.id
                             },
                             shapes = PreferenceItemDefaults.segmentedShapes(index = index, count = results.size),
-                            modifier = Modifier.fillMaxWidth(),
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .testTag("search_result_${tile.id}"),
                             leadingContent = { TileIconBadge(icon = tile.icon, accent = tile.accent) },
                             supportingContent = { Text(text = stringResource(id = tile.summaryResId)) },
                             content = { Text(text = stringResource(id = tile.titleResId)) },

@@ -36,6 +36,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
@@ -84,7 +85,9 @@ fun SettingsList(
     }
     LazyColumn(
         contentPadding = paddingValues,
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier
+            .fillMaxSize()
+            .testTag("settings_list"),
         verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap),
     ) {
         if (onQueryChange != null) {
@@ -153,10 +156,14 @@ fun SettingsList(
                             outerShape = MaterialTheme.shapes.extraLarge,
                         ),
                         onClick = { onSelection(preference) },
-                        modifier = Modifier.padding(
-                            horizontal = MaterialTheme.spacing.large,
-                            vertical = if (category.preferences.size == 1) MaterialTheme.spacing.extraTiny else MaterialTheme.spacing.none,
-                        ),
+                        modifier = Modifier
+                            .padding(
+                                horizontal = MaterialTheme.spacing.large,
+                                vertical = if (category.preferences.size == 1) MaterialTheme.spacing.extraTiny else MaterialTheme.spacing.none,
+                            )
+                            .then(
+                                preference.key?.let { key -> Modifier.testTag("settings_item_$key") } ?: Modifier,
+                            ),
                     )
                 }
             }

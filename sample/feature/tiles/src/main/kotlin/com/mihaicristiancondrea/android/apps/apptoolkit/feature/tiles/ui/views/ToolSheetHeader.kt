@@ -28,6 +28,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
@@ -67,6 +68,7 @@ internal fun ToolSheetHeader(
             onClick = onClose,
             icon = IconSource.Vector(ToolSymbols.Close),
             contentDescription = stringResource(id = R.string.tool_dialog_close_content_description),
+            modifier = Modifier.testTag("tool_sheet_close"),
         )
     }
 }

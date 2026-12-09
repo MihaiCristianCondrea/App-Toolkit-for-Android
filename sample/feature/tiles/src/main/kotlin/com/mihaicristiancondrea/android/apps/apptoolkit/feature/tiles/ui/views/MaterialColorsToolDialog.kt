@@ -60,8 +60,10 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -121,7 +123,9 @@ fun MaterialColorsToolDialog(
     )
 
     ModalBottomSheet(
-        modifier = Modifier.fillMaxHeight(),
+        modifier = Modifier
+            .fillMaxHeight()
+            .semantics { testTagsAsResourceId = true },
         sheetState = sheetState,
         onDismissRequest = onClose,
         dragHandle = null,
@@ -129,6 +133,7 @@ fun MaterialColorsToolDialog(
         Column(
             modifier = Modifier
                 .fillMaxHeight()
+                .testTag("material_colors_sheet")
                 .padding(horizontal = MaterialTheme.spacing.large)
                 .padding(top = MaterialTheme.spacing.large),
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
@@ -153,6 +158,7 @@ fun MaterialColorsToolDialog(
                     onClick = onClose,
                     icon = IconSource.Vector(ToolSymbols.Close),
                     contentDescription = stringResource(id = R.string.tool_dialog_close_content_description),
+                    modifier = Modifier.testTag("tool_sheet_close"),
                 )
             }
             MaterialColorsToolContent(
@@ -211,7 +217,7 @@ internal fun MaterialColorsToolContent(
 
     LazyColumn(
         state = listState,
-        modifier = modifier,
+        modifier = modifier.testTag("material_colors_list"),
         contentPadding = PaddingValues(
             start = contentPadding.calculateStartPadding(layoutDirection),
             top = contentPadding.calculateTopPadding(),

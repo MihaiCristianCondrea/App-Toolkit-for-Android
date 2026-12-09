@@ -32,10 +32,25 @@ class ScrollingBenchmarks {
     val rule = MacrobenchmarkRule()
 
     @Test
-    fun catalog() = rule.measureRepeated(
+    fun catalogWithoutProfile() = catalog(CompilationMode.None())
+
+    @Test
+    fun catalogWithProfile() = catalog(
+        CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
+    )
+
+    @Test
+    fun navigationAndSheetsWithoutProfile() = navigationAndSheets(CompilationMode.None())
+
+    @Test
+    fun navigationAndSheetsWithProfile() = navigationAndSheets(
+        CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
+    )
+
+    private fun catalog(compilation: CompilationMode) = rule.measureRepeated(
         packageName = TARGET_PACKAGE,
         metrics = listOf(FrameTimingMetric()),
-        compilationMode = CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
+        compilationMode = compilation,
         iterations = 5,
         setupBlock = {
             startActivityAndWait()
@@ -43,5 +58,21 @@ class ScrollingBenchmarks {
         },
     ) {
         scrollCatalog()
+    }
+
+    private fun navigationAndSheets(compilation: CompilationMode) = rule.measureRepeated(
+        packageName = TARGET_PACKAGE,
+        metrics = listOf(FrameTimingMetric()),
+        compilationMode = compilation,
+        iterations = 5,
+        setupBlock = {
+            startActivityAndWait()
+            awaitCatalog()
+        },
+    ) {
+        openTab(tabIndex = TAB_MEASURE, workspaceTag = WORKSPACE_MEASURE)
+        scrollWorkspace(workspaceTag = WORKSPACE_MEASURE, flings = 2)
+        openAndCloseTool(workspaceTag = WORKSPACE_MEASURE, toolId = TOOL_UNIT_CONVERTER)
+        openTab(tabIndex = TAB_QUICK_TOOLS, workspaceTag = WORKSPACE_QUICK_TOOLS)
     }
 }

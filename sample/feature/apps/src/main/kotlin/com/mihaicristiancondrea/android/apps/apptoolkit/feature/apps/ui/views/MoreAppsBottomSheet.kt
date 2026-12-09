@@ -27,6 +27,9 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.MoreAppsSection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
@@ -46,7 +49,7 @@ fun MoreAppsBottomSheet(
     )
 
     ModalBottomSheet(
-        modifier = modifier,
+        modifier = modifier.semantics { testTagsAsResourceId = true },
         sheetState = sheetState,
         onDismissRequest = onDismissRequest,
     ) {
@@ -54,6 +57,7 @@ fun MoreAppsBottomSheet(
             hideWhenUnavailable = false,
             modifier = Modifier
                 .fillMaxWidth()
+                .testTag("more_apps_sheet")
                 .navigationBarsPadding()
                 .padding(bottom = MaterialTheme.spacing.large),
         )

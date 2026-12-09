@@ -35,6 +35,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyti
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.BellToolSheet
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.breathing.BreathingToolSheet
@@ -95,6 +98,7 @@ fun ToolkitToolBottomSheet(
     )
 
     ModalBottomSheet(
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         sheetState = sheetState,
         onDismissRequest = onClose,
         dragHandle = null,
@@ -103,6 +107,7 @@ fun ToolkitToolBottomSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .testTag("tool_sheet_${tile.id}")
                     .verticalScroll(rememberScrollState())
                     // The sheet reaches behind the system navigation; its last control stays above it.
                     .navigationBarsPadding()
