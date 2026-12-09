@@ -62,7 +62,14 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.fe
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as TilesR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 
-/** The launcher shortcut's action: it opens the settings page. */
+/**
+ * The launcher shortcut's action: it opens the settings page.
+ *
+ * Keep the intent attributes in `res/xml/shortcuts.xml` as literal strings. Static shortcut
+ * intents do not support string resource references: Android can register a resource ID as
+ * the target package instead of the application ID, causing the launcher to report that the
+ * app is not installed.
+ */
 const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.action.OPEN_SETTINGS"
 
 /**
