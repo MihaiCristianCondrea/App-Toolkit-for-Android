@@ -106,7 +106,7 @@ internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
 
 /**
  * Opens the tool card identified by [toolId] within [workspaceTag], scrolling down if off screen,
- * waits for its sheet to appear, and dismisses the sheet with Back.
+ * waits for its sheet to appear, and uses the sheet's close control.
  */
 internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: String) {
     val cardSelector = By.res("tool_card_$toolId")
@@ -122,7 +122,7 @@ internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: 
         "The $toolId sheet did not open."
     }
     device.waitForIdle()
-    device.pressBack()
+    checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
     check(device.wait(Until.gone(CloseSheet), UI_TIMEOUT_MS)) {
         "The $toolId sheet did not close."
     }
@@ -152,7 +152,7 @@ internal fun MacrobenchmarkScope.searchAndOpenTool(query: String, expectedToolId
         "Search result sheet for $expectedToolId did not open."
     }
     device.waitForIdle()
-    device.pressBack()
+    checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
     check(device.wait(Until.gone(CloseSheet), UI_TIMEOUT_MS)) {
         "Search result sheet for $expectedToolId did not close."
     }
@@ -184,7 +184,7 @@ internal fun MacrobenchmarkScope.openAndScrollMaterialColorsSheet() {
     paletteList.scroll(Direction.DOWN, 0.8f)
     paletteList.scroll(Direction.UP, 0.8f)
     device.waitForIdle()
-    device.pressBack()
+    checkNotNull(device.findObject(CloseSheet)) { "The Material Colors close control is missing." }.click()
     check(device.wait(Until.gone(By.res("material_colors_sheet")), UI_TIMEOUT_MS)) {
         "Material Colors sheet did not close."
     }
@@ -200,6 +200,9 @@ internal fun MacrobenchmarkScope.openMoreAppsFromWidgetLink() {
     startActivityAndWait(intent)
     check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), UI_TIMEOUT_MS)) {
         "Quick Tools did not open from the widget link."
+    }
+    check(device.wait(Until.hasObject(By.text("More apps")), UI_TIMEOUT_MS)) {
+        "The widget link did not scroll Quick Tools to More apps."
     }
     device.waitForIdle()
 }

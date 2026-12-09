@@ -20,6 +20,7 @@ import com.mihaicristiancondrea.android.apptoolkit.buildlogic.checkDokkaWarnings
 
 plugins {
     id("com.mihaicristiancondrea.android.apptoolkit.module-boundaries")
+    id("com.mihaicristiancondrea.android.apptoolkit.baseline-profiles")
     alias(notation = libs.plugins.android.application) apply false
     alias(notation = libs.plugins.android.library) apply false
     alias(libs.plugins.android.test) apply false

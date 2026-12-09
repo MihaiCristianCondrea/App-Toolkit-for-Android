@@ -191,3 +191,7 @@ The tests are JUnit 4, so this module adds the JUnit vintage engine beside JUnit
 - The inner display is inside a `Scaffold`, so anything that must handle back ahead of it has to use `ShellBackHandler`, not the activity's `BackHandler`.
 - A deep link is the app's own parsing of outside input: `keyFor` drops keys the graph does not register, but a matcher must still validate the ids it reads before building a key from them.
 - `resolveStart` runs before the first frame: it should read, not compute, or the splash screen stays up for as long as it takes.
+
+## Baseline Profiles
+
+The AAR ships a saved fallback profile for shell chrome and navigation. See the [generator runbook](../../sample/baselineprofile/README.md) for ownership checks and release verification.

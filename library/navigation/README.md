@@ -286,3 +286,7 @@ The per-tab stacks and the list-detail scene are adapted from [android/nav3-reci
 ## Current risks
 
 The back motion relies on `NavDisplay`'s `sceneState` overload and on navigation event's `DirectNavigationEventInput`, both public but young APIs. `ShellNavDisplay` wraps every scene in its own `Scene` class, so code that checks a scene's type sees the wrapper; read entries and metadata instead.
+
+## Baseline Profiles
+
+The AAR ships a saved fallback profile for navigation. See the [generator runbook](../../sample/baselineprofile/README.md) for ownership checks and release verification.

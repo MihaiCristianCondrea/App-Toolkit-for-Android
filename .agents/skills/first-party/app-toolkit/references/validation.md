@@ -7,3 +7,7 @@ For ViewModel changes, verify observable state and messages with the project's c
 For a public API change, compile a representative caller and run any compatibility checks that the repository provides. Report the exact checks that passed and any unresolved environment or runtime limitation.
 
 Skills explain why a responsibility exists. Templates show its Kotlin declaration and wiring. Use repository checks for objectively verifiable placement. Add Kotlin-aware checks for declaration shapes only when the project adopts them. A path check cannot establish coroutine cancellation, error recovery or the need for a use case. Verify those through tests and review.
+
+## Baseline Profiles
+
+Keep profile collection explicit and keep release builds device-free. When several Android libraries share one sample app, capture startup and representative interactions with one producer. Include only launch journeys in the Startup Profile. If package prefixes overlap, divide the captured Baseline Profile by the exact classes and methods in each module's compiled AAR before publishing. Retain the current profiles until replacements pass ownership and release artifact checks. Check the optimized APK and AAB for compiled profile metadata and size, then use a physical device for performance comparisons.

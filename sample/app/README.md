@@ -123,3 +123,7 @@ Pass-through use cases were removed throughout. Where one wrapped a data source 
 Navigation keys live in [`:sample:core:navigation`](../core/navigation/README.md); the complete graph, defaults and navigation constants live in `:sample:app` under `ui/navigation`. Features expose callbacks rather than importing route keys.
 
 `MainActivity` stays in `app.main.ui`: the manifest and the launcher shortcuts name the component `.app.main.ui.MainActivity`, and moving it would break pinned shortcuts without an `<activity-alias>`.
+
+## Baseline Profiles
+
+The release build uses the saved sample profiles and merges Baseline Profiles from dependency AARs. The [generator runbook](../baselineprofile/README.md) covers Windows collection, compiled ownership checks, and release artifact verification. Collection is an explicit task.

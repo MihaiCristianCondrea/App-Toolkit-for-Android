@@ -270,3 +270,7 @@ Ad rendering moved to [`:library:integration:ads`](../../integration/ads/README.
 ### Ad code moved to `:library:integration:ads`
 
 The ad views, models, exceptions and helpers left this module, and `NoDataScreen` shows its ad through `NoDataAdContent`. `GroupedGrid` lost its unused `adUnitId` parameter and its ad row. The ad surface safeguards are recorded in [`:library:integration:ads`](../../integration/ads/README.md#ad-surfaces-must-fail-closed-and-remain-host-styleable).
+
+## Baseline Profiles
+
+The AAR ships a saved fallback profile for the reusable screen contracts and shell components. See the [generator runbook](../../../sample/baselineprofile/README.md) for ownership checks and release verification.

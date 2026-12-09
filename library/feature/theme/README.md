@@ -95,3 +95,7 @@ What people see:
 ## Validation and risks
 
 `ThemeSettingsViewModelTest` covers the first load, waiting for the stored preferences, a failed read and its retry, each event, and failed writes. `SeasonalThemeOverlayViewModelTest` covers when snow or rain falls, the greeting flow, failed restores and answers, and that two activities never stack two greetings. Both use hand-written fakes of the two repositories. `HolidayGreetingDialogTest` runs under Robolectric: each answer, the heading and the decorative art, and screenshots of both seasons in light and dark mode, on compact, phone, landscape and tablet windows and with a large font. `./gradlew :library:feature:theme:recordRoborazziDebug` rewrites them in `src/test/screenshots`; `verifyRoborazziDebug` fails when the greeting no longer matches. Keep palette qualifiers, stored identifiers, and default selection compatible with host overrides and existing preferences.
+
+## Baseline Profiles
+
+The AAR ships a saved fallback profile for the seasonal overlay. See the [generator runbook](../../../sample/baselineprofile/README.md) for ownership checks and release verification.

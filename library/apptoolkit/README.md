@@ -186,3 +186,7 @@ The granular factories stay public for hosts that need to compose a partial grap
 ## Migration notes
 
 Bindings were moved out of the sample app so other hosts can integrate the toolkit using explicit host configuration and provider factories.
+
+## Baseline Profiles
+
+The sample's captured profile can cover this module's graph assembly and Koin bindings. Profile distribution uses the root AAR's own classes, even when other Toolkit modules share its package prefix. See the [generator runbook](../../sample/baselineprofile/README.md) for ownership checks and release verification.

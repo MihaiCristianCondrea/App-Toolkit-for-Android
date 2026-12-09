@@ -330,3 +330,7 @@ tab(
 ```
 
 Pass a distinct `selectedIcon` when the two states need different artwork. Drawer and overflow entries take one `IconSource`, which plays on each click. Moved resources must now be imported from `core.designsystem.R`, not `navigation.R`.
+
+## Baseline Profiles
+
+The AAR ships a saved fallback profile for theme setup, palette and shared UI code. See the [generator runbook](../../../sample/baselineprofile/README.md) for ownership checks and release verification.

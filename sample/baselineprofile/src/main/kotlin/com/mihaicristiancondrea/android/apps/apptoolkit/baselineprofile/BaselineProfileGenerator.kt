@@ -56,6 +56,7 @@ class BaselineProfileGenerator {
         maxIterations = 6,
         stableIterations = 2,
         outputFilePrefix = "workspaces",
+        includeInStartupProfile = false,
     ) {
         startActivityAndWait()
         awaitCatalog()
@@ -81,6 +82,7 @@ class BaselineProfileGenerator {
         maxIterations = 6,
         stableIterations = 2,
         outputFilePrefix = "sheets",
+        includeInStartupProfile = false,
     ) {
         openAndScrollMaterialColorsSheet()
         openMoreAppsFromWidgetLink()
