@@ -22,6 +22,10 @@ out/
 # Java/Kotlin class files
 *.class
 
+# Python bytecode caches, written when the skill scripts run
+__pycache__/
+*.pyc
+
 # Release artifacts (uncomment or adjust as needed)
 /sample/app/release/*
 release/
