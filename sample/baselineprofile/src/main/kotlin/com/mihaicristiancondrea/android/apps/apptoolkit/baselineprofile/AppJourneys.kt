@@ -64,14 +64,18 @@ internal fun MacrobenchmarkScope.awaitCatalog() {
     }
 }
 
+private fun MacrobenchmarkScope.findWorkspace(workspaceTag: String) =
+    checkNotNull(device.wait(Until.findObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
+        "Workspace $workspaceTag is not visible."
+    }.apply {
+        setGestureMargin(device.displayWidth / 5)
+    }
+
 /** Scrolls the scrollable workspace identified by [workspaceTag] down and back up. */
 internal fun MacrobenchmarkScope.scrollWorkspace(workspaceTag: String, flings: Int = 3) {
-    val list = checkNotNull(device.wait(Until.findObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
-        "Workspace $workspaceTag is not visible."
-    }
-    list.setGestureMargin(device.displayWidth / 5)
-    repeat(flings) { list.fling(Direction.DOWN) }
-    repeat(flings) { list.fling(Direction.UP) }
+    device.waitForIdle()
+    repeat(flings) { findWorkspace(workspaceTag).fling(Direction.DOWN) }
+    repeat(flings) { findWorkspace(workspaceTag).fling(Direction.UP) }
     device.waitForIdle()
 }
 
@@ -82,10 +86,18 @@ internal fun MacrobenchmarkScope.scrollCatalog() {
 
 /** Selects the navigation tab at [tabIndex] and waits for [workspaceTag] to appear. */
 internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
-    val tab = checkNotNull(device.wait(Until.findObject(By.res("shell_tab_$tabIndex")), UI_TIMEOUT_MS)) {
-        "No navigation tab at index $tabIndex."
+    val tabSelector = By.res("shell_tab_$tabIndex")
+    var tab = device.findObject(tabSelector)
+    if (tab == null || tab.visibleBounds.height() <= 0 || tab.visibleBounds.top >= device.displayHeight) {
+        // The bottom bar hides on downward scroll; an upward scroll reveals it.
+        device.findObject(By.scrollable(true))?.apply {
+            setGestureMargin(device.displayWidth / 5)
+            scroll(Direction.UP, 0.6f)
+        }
+        device.waitForIdle()
+        tab = device.wait(Until.findObject(tabSelector), UI_TIMEOUT_MS)
     }
-    tab.click()
+    checkNotNull(tab) { "No navigation tab at index $tabIndex." }.click()
     check(device.wait(Until.hasObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
         "Workspace $workspaceTag did not appear after selecting tab $tabIndex."
     }
@@ -97,15 +109,11 @@ internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
  * waits for its sheet to appear, and dismisses the sheet with Back.
  */
 internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: String) {
-    val list = checkNotNull(device.wait(Until.findObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
-        "Workspace $workspaceTag is not visible."
-    }
-    list.setGestureMargin(device.displayWidth / 5)
     val cardSelector = By.res("tool_card_$toolId")
     var card = device.findObject(cardSelector)
     var scrolls = 0
     while ((card == null) && (scrolls < MAX_SCROLLS)) {
-        list.scroll(Direction.DOWN, 0.8f)
+        findWorkspace(workspaceTag).scroll(Direction.DOWN, 0.8f)
         card = device.findObject(cardSelector)
         scrolls++
     }
@@ -131,7 +139,9 @@ internal fun MacrobenchmarkScope.searchAndOpenTool(query: String, expectedToolId
         "No top bar search field found."
     }
     searchField.click()
+    device.waitForIdle()
     searchField.text = query
+    device.waitForIdle()
     val result = checkNotNull(
         device.wait(Until.findObject(By.res("search_result_$expectedToolId")), UI_TIMEOUT_MS),
     ) {
@@ -196,13 +206,24 @@ internal fun MacrobenchmarkScope.openMoreAppsFromWidgetLink() {
 
 /** Opens Settings from the navigation drawer, then the Display page, and returns to Quick Tools. */
 internal fun MacrobenchmarkScope.openSettingsAndDisplay() {
-    val menu = checkNotNull(device.wait(Until.findObject(By.res("shell_nav_menu")), UI_TIMEOUT_MS)) {
-        "No navigation menu button."
+    val menuSelector = By.res("shell_nav_menu")
+    var menu = device.findObject(menuSelector)
+    if (menu == null || menu.visibleBounds.height() <= 0 || menu.visibleBounds.bottom <= 0) {
+        device.findObject(By.scrollable(true))?.apply {
+            setGestureMargin(device.displayWidth / 5)
+            scroll(Direction.UP, 0.6f)
+        }
+        device.waitForIdle()
+        menu = device.wait(Until.findObject(menuSelector), UI_TIMEOUT_MS)
     }
-    menu.click()
-    checkNotNull(device.wait(Until.findObject(By.res("shell_drawer_settings")), UI_TIMEOUT_MS)) {
+    checkNotNull(menu) { "No navigation menu button." }.click()
+    // Wait for the modal drawer slide animation to settle before reading entry bounds.
+    device.waitForIdle()
+    val settingsEntry = checkNotNull(device.wait(Until.findObject(By.res("shell_drawer_settings")), UI_TIMEOUT_MS)) {
         "The navigation drawer has no Settings entry."
-    }.click()
+    }
+    settingsEntry.click()
+    device.waitForIdle()
     check(device.wait(Until.hasObject(By.res("settings_list")), UI_TIMEOUT_MS)) {
         "Settings screen did not open."
     }

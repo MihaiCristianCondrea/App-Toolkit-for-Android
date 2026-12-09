@@ -38,6 +38,7 @@ class BaselineProfileGenerator {
         packageName = TARGET_PACKAGE,
         maxIterations = 10,
         stableIterations = 3,
+        outputFilePrefix = "startup",
         includeInStartupProfile = true,
     ) {
         pressHome()
@@ -54,6 +55,7 @@ class BaselineProfileGenerator {
         packageName = TARGET_PACKAGE,
         maxIterations = 6,
         stableIterations = 2,
+        outputFilePrefix = "workspaces",
     ) {
         startActivityAndWait()
         awaitCatalog()
@@ -78,6 +80,7 @@ class BaselineProfileGenerator {
         packageName = TARGET_PACKAGE,
         maxIterations = 6,
         stableIterations = 2,
+        outputFilePrefix = "sheets",
     ) {
         openAndScrollMaterialColorsSheet()
         openMoreAppsFromWidgetLink()
