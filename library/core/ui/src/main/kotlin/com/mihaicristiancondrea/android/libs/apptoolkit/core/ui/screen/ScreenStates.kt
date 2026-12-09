@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 import androidx.compose.animation.ContentTransform
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.LoadingScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.NoDataScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.LoadingScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.NoDataScreen
 
 /**
  * How an app draws loading, empty and failed content, and how one case replaces another. Every
