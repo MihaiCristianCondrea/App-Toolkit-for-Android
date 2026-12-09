@@ -24,7 +24,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
@@ -83,7 +85,23 @@ class ToolExposureTest {
     }
 
     @Test
-    fun withoutAWorkspaceACardTracksNothing() {
-        assertEquals(Modifier, Modifier.trackToolExposure(exposure = null, toolId = ToolkitTileIds.COMPASS))
+    fun withoutAWorkspaceACardKeepsItsTagButTracksNothing() {
+        compose.setContent {
+            CompositionLocalProvider(LocalTelemetry provides telemetry) {
+                ScreenHost(screen = TrackedScreen(name = "QuickTools")) {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .height(100.dp)
+                            .trackToolExposure(exposure = null, toolId = ToolkitTileIds.COMPASS),
+                    )
+                }
+            }
+        }
+        compose.onNodeWithTag("tool_card_compass").assertIsDisplayed()
+        compose.mainClock.advanceTimeBy(ItemListExposure.SETTLE_MILLIS + 100)
+        compose.waitForIdle()
+
+        assertEquals(0, telemetry.loggedEvents.count { it.name == "view_item_list" })
     }
 }
