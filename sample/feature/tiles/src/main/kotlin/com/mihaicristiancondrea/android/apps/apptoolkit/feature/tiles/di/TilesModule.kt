@@ -76,11 +76,11 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val tilesModule: Module = module {
-    single<ToolReviewReadiness> { ToolReviewReadiness }
+    single { ToolReviewReadiness() }
     single<BellAudioDataSource> { AndroidBellAudioDataSource(context = androidContext(), dispatchers = get()) }
     single<BellShakeDataSource> { AndroidBellShakeDataSource(context = androidContext(), dispatchers = get()) }
     single<BellRepository> { DefaultBellRepository(audio = get(), sensors = get()) }
-    viewModel { BellToolViewModel(repository = get(), telemetryRepository = get()) }
+    viewModel { BellToolViewModel(repository = get(), telemetryRepository = get(), reviewReadiness = get()) }
     single<WaterEjectRepository> { SpeakerWaterEjectRepository(context = androidContext(), dispatchers = get()) }
     viewModel {
         com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel(
@@ -130,13 +130,46 @@ val tilesModule: Module = module {
     }
     single { SplitBillUseCase() }
     factory { ControlTorchUseCase(torch = get(), morse = get()) }
-    viewModel { ProtractorToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { BillSplitterToolViewModel(splitBill = get(), telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { RandomNumberToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
+    viewModel {
+        ProtractorToolViewModel(
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        BillSplitterToolViewModel(
+            splitBill = get(),
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        RandomNumberToolViewModel(
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
     single { ConvertUnitUseCase() }
     single<RulerRepository> { DefaultRulerRepository(preferences = get()) }
-    viewModel { UnitConverterToolViewModel(convertUnit = get(), telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { RulerToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
+    viewModel {
+        UnitConverterToolViewModel(
+            convertUnit = get(),
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        RulerToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
     single<CounterRepository> { DefaultCounterRepository(preferencesDataSource = get(), dispatchers = get()) }
     viewModel {
         ToolkitTilesViewModel(
@@ -145,11 +178,41 @@ val tilesModule: Module = module {
             telemetryRepository = get(),
         )
     }
-    viewModel { CoinFlipToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { DiceRollToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
-    viewModel { CounterToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { CompassToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { LevelToolViewModel(repository = get(), telemetryRepository = get()) }
+    viewModel {
+        CoinFlipToolViewModel(
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        DiceRollToolViewModel(
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        CounterToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        CompassToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        LevelToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            reviewReadiness = get(),
+        )
+    }
     viewModel { BreathingToolViewModel(repository = get(), telemetryRepository = get(), reviewReadiness = get()) }
     viewModel {
         MorseToolViewModel(

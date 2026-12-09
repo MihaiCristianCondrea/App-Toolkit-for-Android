@@ -57,6 +57,7 @@ android {
 
 dependencies {
     implementation(project(":library:core:system"))
+    // Keeps InAppReviewEffect coordinated with InAppUpdateEffect across both Toolkit and standalone setups.
     implementation(project(":library:integration:update"))
     testImplementation(project(":library:core:testing"))
     testImplementation(libs.androidx.compose.ui.test.junit4)

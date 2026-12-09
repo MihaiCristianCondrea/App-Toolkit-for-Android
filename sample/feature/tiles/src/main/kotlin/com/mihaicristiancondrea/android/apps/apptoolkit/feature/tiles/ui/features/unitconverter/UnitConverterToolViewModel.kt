@@ -26,6 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyti
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.contracts.UnitConverterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
@@ -33,6 +34,7 @@ class UnitConverterToolViewModel(
     private val convertUnit: ConvertUnitUseCase,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<UnitConverterToolUiState, UnitConverterToolEvent>(
     initialState = UnitConverterToolUiState(
         category = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory.entries.firstOrNull { it.name == savedStateHandle.get<String>("category") } ?: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory.Length,
@@ -44,7 +46,11 @@ class UnitConverterToolViewModel(
     screenName = MEASURE_SCREEN.name,
     viewModelName = "UnitConverterToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.UNIT_CONVERTER)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.UNIT_CONVERTER,
+        reviewReadiness = reviewReadiness,
+    )
 
     init { recalculate(trackUse = false) }
 

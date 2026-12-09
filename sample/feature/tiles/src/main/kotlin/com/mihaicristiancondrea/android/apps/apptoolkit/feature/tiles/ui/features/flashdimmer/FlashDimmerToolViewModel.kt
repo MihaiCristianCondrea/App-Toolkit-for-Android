@@ -38,7 +38,7 @@ class FlashDimmerToolViewModel(
     private val torchRepository: TorchRepository,
     private val controlTorch: ControlTorchUseCase,
     telemetryRepository: TelemetryRepository,
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<FlashDimmerToolUiState, FlashDimmerToolEvent>(
     initialState = FlashDimmerToolUiState(torch = torchRepository.state.value),
     telemetryRepository = telemetryRepository,

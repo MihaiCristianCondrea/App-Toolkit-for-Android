@@ -24,19 +24,25 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyti
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.contracts.ProtractorToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
 class ProtractorToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<ProtractorToolUiState, ProtractorToolEvent>(
     initialState = ProtractorToolUiState(angle = savedStateHandle["angle"] ?: 45f),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ProtractorToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.PROTRACTOR)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.PROTRACTOR,
+        reviewReadiness = reviewReadiness,
+    )
 
     override fun handleEvent(event: ProtractorToolEvent) {
         when (event) {

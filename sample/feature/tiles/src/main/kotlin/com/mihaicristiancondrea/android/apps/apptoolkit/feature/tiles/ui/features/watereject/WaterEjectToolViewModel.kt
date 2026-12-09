@@ -35,7 +35,7 @@ import kotlinx.coroutines.Job
 class WaterEjectToolViewModel(
     private val repository: WaterEjectRepository,
     telemetryRepository: TelemetryRepository,
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<WaterEjectToolUiState, WaterEjectToolEvent>(
     initialState = WaterEjectToolUiState(),
     telemetryRepository = telemetryRepository,

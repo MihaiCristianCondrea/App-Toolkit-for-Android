@@ -24,6 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.contracts.BellToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.coroutines.Job
@@ -38,6 +39,7 @@ import kotlinx.coroutines.launch
 class BellToolViewModel(
     private val repository: BellRepository,
     telemetryRepository: TelemetryRepository,
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<BellToolUiState, BellToolEvent>(
     initialState = BellToolUiState(),
     telemetryRepository = telemetryRepository,
@@ -47,6 +49,7 @@ class BellToolViewModel(
     private val usage = ToolUsageTracker(
         telemetryRepository = telemetryRepository,
         toolId = ToolkitTileIds.BELL,
+        reviewReadiness = reviewReadiness,
     )
     private val strikes = MutableSharedFlow<Float>(extraBufferCapacity = 8)
     private var session: Job? = null

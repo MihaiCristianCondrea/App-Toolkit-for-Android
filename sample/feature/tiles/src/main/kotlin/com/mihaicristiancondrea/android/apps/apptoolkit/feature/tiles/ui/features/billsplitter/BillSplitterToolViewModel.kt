@@ -25,6 +25,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyti
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.states.BillSplitterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers.toToolLongOrNull
@@ -33,6 +34,7 @@ class BillSplitterToolViewModel(
     private val splitBill: SplitBillUseCase,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<BillSplitterToolUiState, BillSplitterToolEvent>(
     initialState = BillSplitterToolUiState(
         bill = savedStateHandle["bill"] ?: "", people = savedStateHandle["people"] ?: "1",
@@ -43,7 +45,11 @@ class BillSplitterToolViewModel(
     screenName = MEASURE_SCREEN.name,
     viewModelName = "BillSplitterToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.BILL_SPLITTER)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.BILL_SPLITTER,
+        reviewReadiness = reviewReadiness,
+    )
 
     init { recalculate(trackUse = false) }
 

@@ -29,8 +29,10 @@ import kotlinx.coroutines.flow.asStateFlow
  * no open tool sheet, and no ongoing tool operation (such as SOS, Morse, Water Eject, breathing,
  * active flashlight, spinning wheel, or a reaction round in progress).
  *
- * This signal is independent of Firebase, telemetry consent, and analytics delivery. Eligibility and
- * session throttling stay in `:library:integration:review`.
+ * Meaningful-usage state belongs to the current application session and is reset when `MainActivity`
+ * finishes outside configuration changes or starts a fresh session. This signal is independent of
+ * Firebase, telemetry consent, and analytics delivery; eligibility and session throttling stay in
+ * `:library:integration:review`.
  */
 open class ToolReviewReadiness {
 
@@ -83,7 +85,4 @@ open class ToolReviewReadiness {
     private fun updateReady() {
         _isReady.value = hasMeaningfulUse && !hasOpenSheets && activeOperations.isEmpty()
     }
-
-    /** The sample app's shared readiness state, read by `MainActivity` and updated by tool surfaces. */
-    companion object : ToolReviewReadiness()
 }

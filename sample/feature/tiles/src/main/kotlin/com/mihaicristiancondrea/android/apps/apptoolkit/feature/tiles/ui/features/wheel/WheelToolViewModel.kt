@@ -33,7 +33,7 @@ class WheelToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
     private val choose: (Int) -> Int = { Random.nextInt(it) },
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<WheelToolUiState, WheelToolEvent>(
     initialState = WheelToolUiState(),
     telemetryRepository = telemetryRepository,

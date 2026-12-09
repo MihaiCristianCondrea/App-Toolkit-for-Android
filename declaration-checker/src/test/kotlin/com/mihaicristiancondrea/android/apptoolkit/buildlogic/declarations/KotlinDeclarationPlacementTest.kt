@@ -243,6 +243,43 @@ class KotlinDeclarationPlacementTest {
         assertTrue(check(path, source.replace(".ui", ".data.repositories")).isEmpty())
     }
 
+    @Test
+    fun `ui compositions allows CompositionLocal declarations and rejects misplaced types`() {
+        val validRepositoryLocal = """
+            package toolkit.integration.update.ui.compositions
+            import androidx.compose.runtime.ProvidableCompositionLocal
+            import androidx.compose.runtime.staticCompositionLocalOf
+            val LocalInAppUpdateRepository: ProvidableCompositionLocal<Any?> =
+                staticCompositionLocalOf { null }
+        """.trimIndent()
+        val validReviewLocal = """
+            package toolkit.integration.review.ui.compositions
+            import androidx.compose.runtime.staticCompositionLocalOf
+            val LocalRequestInAppReview = staticCompositionLocalOf<Any?> { null }
+        """.trimIndent()
+        val misplacedRepository = """
+            package toolkit.integration.update.ui.compositions
+            interface BadRepository
+            class DefaultBadRepository : BadRepository
+        """.trimIndent()
+        val fakeLocalMissingProperty = """
+            package toolkit.integration.update.ui.compositions
+            class FakeViewModel
+        """.trimIndent()
+
+        assertTrue(check("integration/update/src/main/LocalInAppUpdateRepository.kt", validRepositoryLocal).isEmpty())
+        assertTrue(check("integration/review/src/main/LocalRequestInAppReview.kt", validReviewLocal).isEmpty())
+
+        val repoViolations = check("integration/update/src/main/LocalBadRepository.kt", misplacedRepository)
+        assertTrue(repoViolations.any { it.contains("move `BadRepository` out of ui.compositions") })
+        assertTrue(repoViolations.any { it.contains("move `DefaultBadRepository` out of ui.compositions") })
+        assertTrue(repoViolations.any { it.contains("declare `val LocalBadRepository`") })
+
+        val vmViolations = check("integration/update/src/main/LocalFakeViewModel.kt", fakeLocalMissingProperty)
+        assertTrue(vmViolations.any { it.contains("move `FakeViewModel` out of ui.compositions") })
+        assertTrue(vmViolations.any { it.contains("declare `val LocalFakeViewModel`") })
+    }
+
     private fun check(path: String, source: String): List<String> =
         KotlinDeclarationPlacement().use { it.violations(path, source) }
 }

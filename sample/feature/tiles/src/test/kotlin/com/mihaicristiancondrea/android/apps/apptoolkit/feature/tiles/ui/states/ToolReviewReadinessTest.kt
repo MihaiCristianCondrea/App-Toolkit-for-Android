@@ -233,4 +233,47 @@ class ToolReviewReadinessTest {
             advance()
             assertTrue(readiness.isReady.value)
         }
+
+    @Test
+    fun `isolated trackers and readiness instances do not leak state between tests`() {
+        val firstSession = ToolReviewReadiness()
+        val secondSession = ToolReviewReadiness()
+        val isolatedTracker = ToolUsageTracker(
+            telemetryRepository = NoOpTelemetryRepository,
+            toolId = ToolkitTileIds.COIN_FLIP,
+        )
+        val firstTracker = ToolUsageTracker(
+            telemetryRepository = NoOpTelemetryRepository,
+            toolId = ToolkitTileIds.COIN_FLIP,
+            reviewReadiness = firstSession,
+        )
+
+        isolatedTracker.markUsed()
+        assertFalse(firstSession.isReady.value)
+        assertFalse(secondSession.isReady.value)
+
+        firstTracker.markUsed()
+        assertTrue(firstSession.isReady.value)
+        assertFalse(secondSession.isReady.value)
+    }
+
+    @Test
+    fun `reset clears meaningful usage and requires fresh usage in a new session`() {
+        val readiness = ToolReviewReadiness()
+        val tracker = ToolUsageTracker(
+            telemetryRepository = NoOpTelemetryRepository,
+            toolId = ToolkitTileIds.DICE_ROLL,
+            reviewReadiness = readiness,
+        )
+
+        tracker.markUsed()
+        assertTrue(readiness.isReady.value)
+
+        readiness.reset()
+        assertFalse(readiness.isReady.value)
+
+        tracker.endSession()
+        tracker.markUsed()
+        assertTrue(readiness.isReady.value)
+    }
 }

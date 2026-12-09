@@ -43,7 +43,7 @@ class MorseToolViewModel(
     private val repository: MorseRepository,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
     initialState = repository.stateFor(
         input = savedStateHandle[INPUT_KEY] ?: MorseRepository.SOS_MESSAGE,

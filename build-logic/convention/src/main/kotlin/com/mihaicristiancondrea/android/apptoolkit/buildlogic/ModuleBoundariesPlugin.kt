@@ -256,12 +256,11 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             BANNED_FILE_SUFFIXES.firstOrNull { suffix -> file.name.endsWith(suffix) }?.let { suffix ->
                 violations += "$where is named `*$suffix`; name the file for the responsibility it owns"
             }
-            val isCompositionLocal = file.name.startsWith("Local") && packageName.endsWith(".ui.compositions")
-            if (!isCompositionLocal) {
-                FILE_PLACEMENT.forEach { (suffix, rule) ->
-                    if (file.name.endsWith(suffix) && !rule.allows(packageName)) {
-                        violations += "$where: ${rule.message}"
-                    }
+            FILE_PLACEMENT.forEach { (suffix, rule) ->
+                if (file.name.endsWith(suffix) && !rule.allows(packageName) &&
+                    !isCompositionLocalDeclaration(file = file, packageName = packageName, text = text)
+                ) {
+                    violations += "$where: ${rule.message}"
                 }
             }
             VAGUE_MAPPER_REGEX.find(text)?.let { match ->
@@ -367,6 +366,19 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         }
     }
 
+    private fun isCompositionLocalDeclaration(
+        file: File,
+        packageName: String,
+        text: String,
+    ): Boolean {
+        if (!packageName.endsWith(".ui.compositions") || !file.name.startsWith("Local")) return false
+        val propertyPattern = Regex(
+            "(?m)^(?:(?:public|internal|private)\\s+)?val\\s+${Regex.escape(file.nameWithoutExtension)}\\b[^=]*=\\s*" +
+                "(?:staticCompositionLocalOf|compositionLocalOf|compositionLocalWithComputedDefaultOf)\\b",
+        )
+        return propertyPattern.containsMatchIn(text) && !PLACED_TYPE_DECLARATION_REGEX.containsMatchIn(text)
+    }
+
     /** The Gradle path of the module under [root], `sample` or `library`, that owns [file]. */
     private fun modulePath(root: File, file: File): String {
         val segments = file.relativeTo(root).invariantSeparatorsPath.split('/')
@@ -450,6 +462,14 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 it.endsWith(".ui.launchers")
             },
             "Service.kt" to Placement("an Android service lives in `services`") { it.endsWith(".services") },
+        )
+
+        val PLACED_TYPE_SUFFIXES: String = FILE_PLACEMENT.keys.joinToString(separator = "|") { suffix ->
+            Regex.escape(suffix.removeSuffix(".kt"))
+        }
+        val PLACED_TYPE_DECLARATION_REGEX = Regex(
+            "(?m)^(?:(?:public|internal|private|sealed|abstract|open|data|value|enum|annotation)\\s+)*" +
+                "(?:class|interface|object)\\s+[A-Za-z0-9_]*(?:$PLACED_TYPE_SUFFIXES)\\b",
         )
 
         val VAGUE_MAPPER_REGEX = Regex("(?m)^\\s*(?:\\w+\\s+)*fun\\s+(?:<[^>]+>\\s*)?[\\w.<>?, ]+\\.(toDomain|toModel|toData|toUi|toEntity|toDto)\\(")

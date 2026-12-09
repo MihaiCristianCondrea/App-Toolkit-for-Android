@@ -39,7 +39,7 @@ class ToolUsageTracker(
     private val telemetryRepository: TelemetryRepository,
     private val toolId: String,
     private val openSheets: OpenToolSheets = OpenToolSheets,
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness? = null,
 ) {
     private var hasReportedUse: Boolean = false
 
@@ -47,7 +47,7 @@ class ToolUsageTracker(
     fun markUsed() {
         if (hasReportedUse) return
         hasReportedUse = true
-        reviewReadiness.recordMeaningfulUse()
+        reviewReadiness?.recordMeaningfulUse()
         telemetryRepository.logEvent(
             AnalyticsEvent(
                 name = ToolGa4Contract.EventName.TOOL_USED,

@@ -19,6 +19,9 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyt
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * The tools whose sheet is open, so `tool_used` can say whether a tool was used in its sheet or
@@ -29,6 +32,10 @@ open class OpenToolSheets(
     private val reviewReadiness: ToolReviewReadiness? = null,
 ) {
     private val open: MutableMap<String, Int> = mutableMapOf()
+    private val mutableHasOpenSheets: MutableStateFlow<Boolean> = MutableStateFlow(value = false)
+
+    /** Whether any tool sheet is currently open in the UI hierarchy. */
+    val hasOpenSheets: StateFlow<Boolean> = mutableHasOpenSheets.asStateFlow()
 
     /** Whether the sheet of [toolId] is open. */
     @Synchronized
@@ -38,7 +45,7 @@ open class OpenToolSheets(
     @Synchronized
     fun opened(toolId: String) {
         toolsOf(toolId).forEach { id -> open[id] = (open[id] ?: 0) + 1 }
-        reviewReadiness?.setHasOpenSheets(hasOpenSheets = open.isNotEmpty())
+        updateHasOpenSheets()
     }
 
     /** The sheet of [toolId] closed. */
@@ -48,7 +55,13 @@ open class OpenToolSheets(
             val count: Int = (open[id] ?: 0) - 1
             if (count > 0) open[id] = count else open.remove(id)
         }
-        reviewReadiness?.setHasOpenSheets(hasOpenSheets = open.isNotEmpty())
+        updateHasOpenSheets()
+    }
+
+    private fun updateHasOpenSheets() {
+        val anyOpen = open.isNotEmpty()
+        mutableHasOpenSheets.value = anyOpen
+        reviewReadiness?.setHasOpenSheets(hasOpenSheets = anyOpen)
     }
 
     private fun toolsOf(toolId: String): Set<String> = when (toolId) {
@@ -57,5 +70,5 @@ open class OpenToolSheets(
     }
 
     /** The app's one registry, shared by the sheets and every tool's usage tracker. */
-    companion object : OpenToolSheets(reviewReadiness = ToolReviewReadiness)
+    companion object : OpenToolSheets()
 }

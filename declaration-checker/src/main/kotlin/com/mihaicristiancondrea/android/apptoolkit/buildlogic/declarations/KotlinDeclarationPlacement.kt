@@ -29,12 +29,15 @@ import org.jetbrains.kotlin.config.CompilerConfiguration
 import org.jetbrains.kotlin.lexer.KtTokens
 import org.jetbrains.kotlin.psi.KtAnnotated
 import org.jetbrains.kotlin.psi.KtAnnotationEntry
+import org.jetbrains.kotlin.psi.KtCallExpression
 import org.jetbrains.kotlin.psi.KtClass
 import org.jetbrains.kotlin.psi.KtClassOrObject
 import org.jetbrains.kotlin.psi.KtFile
 import org.jetbrains.kotlin.psi.KtNamedDeclaration
 import org.jetbrains.kotlin.psi.KtNamedFunction
+import org.jetbrains.kotlin.psi.KtProperty
 import org.jetbrains.kotlin.psi.KtPsiFactory
+import org.jetbrains.kotlin.psi.KtQualifiedExpression
 import org.jetbrains.kotlin.psi.KtUserType
 
 /** Checks declaration shapes that Kotlin PSI can identify without resolving a module's classpath. */
@@ -131,6 +134,22 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             }
         }
 
+        if (packageSegments.takeLast(n = 2) == listOf("ui", "compositions")) {
+            for (declaration in topLevel) {
+                val symbol = declaration.name ?: continue
+                if (declaration is KtClassOrObject && PLACED_TYPE_SUFFIXES.any(symbol::endsWith)) {
+                    add(
+                        "$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` out of ui.compositions into its owning package",
+                    )
+                }
+            }
+            if (stem.startsWith("Local") && !declaresCompositionLocal(topLevel = topLevel, expectedName = stem)) {
+                add(
+                    "$relativePath:1 declare `val $stem` with `compositionLocalOf` or move $name out of ui.compositions",
+                )
+            }
+        }
+
         if (isEntryPoint) {
             for (declaration in topLevel) {
                 val symbol = declaration.name ?: continue
@@ -143,6 +162,20 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
                 }
             }
         }
+    }
+
+    private fun declaresCompositionLocal(
+        topLevel: List<KtNamedDeclaration>,
+        expectedName: String,
+    ): Boolean = topLevel.filterIsInstance<KtProperty>().any { property ->
+        if (property.isVar || property.name != expectedName) return@any false
+        val initializer = property.initializer
+        val call = when (initializer) {
+            is KtCallExpression -> initializer
+            is KtQualifiedExpression -> initializer.selectorExpression as? KtCallExpression
+            else -> null
+        } ?: return@any false
+        call.calleeExpression?.text in COMPOSITION_LOCAL_FACTORIES
     }
 
     private fun isDataSourcePackage(segments: List<String>): Boolean =
@@ -195,6 +228,14 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
         val PREFERENCE_STORAGE_NAMES = setOf("DataStoreNames", "ThemeModePreferenceValues")
         const val PREVIEW_PACKAGE = "androidx.compose.ui.tooling.preview"
         val ENTRY_POINT_SUFFIXES = listOf("Screen", "Dialog", "Sheet")
+        val PLACED_TYPE_SUFFIXES = listOf(
+            "Dto", "UseCase", "UiState", "ViewModel", "DataSource", "Repository", "Launcher", "Service",
+        )
+        val COMPOSITION_LOCAL_FACTORIES = setOf(
+            "compositionLocalOf",
+            "staticCompositionLocalOf",
+            "compositionLocalWithComputedDefaultOf",
+        )
         val PREVIEW_NAMES = setOf(
             "Preview", "PreviewLightDark", "PreviewScreenSizes", "PreviewFontScale", "PreviewDynamicColors",
         )

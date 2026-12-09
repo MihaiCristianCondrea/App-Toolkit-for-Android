@@ -26,6 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analyti
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.models.CoinSide
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlin.random.Random
@@ -34,13 +35,18 @@ import kotlin.random.Random
 class CoinFlipToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<CoinFlipToolUiState, CoinFlipToolEvent>(
     initialState = CoinFlipToolUiState(side = CoinSide.entries.firstOrNull { it.name == savedStateHandle.get<String>("side") } ?: CoinSide.Heads),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "CoinFlipToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.COIN_FLIP)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.COIN_FLIP,
+        reviewReadiness = reviewReadiness,
+    )
 
     override fun handleEvent(event: CoinFlipToolEvent) {
         when (event) {

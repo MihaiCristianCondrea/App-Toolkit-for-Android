@@ -48,7 +48,7 @@ class ReactionTestToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val timeProvider: () -> Long = SystemClock::elapsedRealtime,
     private val signalDelayMs: () -> Long = { Random.nextLong(from = 1_500L, until = 5_000L) },
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<ReactionTestToolUiState, ReactionTestToolEvent>(
     initialState = ReactionTestToolUiState(),
     telemetryRepository = telemetryRepository,

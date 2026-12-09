@@ -26,6 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
@@ -39,6 +40,7 @@ class RulerToolViewModel(
     private val repository: RulerRepository,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<RulerToolUiState, RulerToolEvent>(
     initialState = RulerToolUiState(
         scale = savedStateHandle[DRAFT_SCALE] ?: 1f,
@@ -50,7 +52,11 @@ class RulerToolViewModel(
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "RulerToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.RULER)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.RULER,
+        reviewReadiness = reviewReadiness,
+    )
 
     init {
         repository.scale.collectReport(action = RulerToolOperationNames.LOAD, onError = { setState { copy(saveFailed = true) } }) { scale ->

@@ -24,6 +24,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,7 +34,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
@@ -41,6 +45,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.st
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.MoreAppsLinkEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.PaintChipsMaterialColorsSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.OpenToolSheets
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.AppDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.appGraph
@@ -74,6 +79,7 @@ class MainActivity : AppCompatActivity() {
     private val onboardingRepository: OnboardingRepository by inject()
     private val displayPreferences: DisplayPreferencesRepository by inject()
     private val telemetry: TelemetryRepository by inject()
+    private val reviewReadiness: ToolReviewReadiness by inject()
     private val viewModel: MainViewModel by viewModel()
     private var keepSplashVisible: Boolean = true
 
@@ -91,13 +97,16 @@ class MainActivity : AppCompatActivity() {
             // telemetry, update and review bindings.
             ProvideAppToolkit {
                 AppTheme {
+                    rememberReviewReadinessSession(reviewReadiness = reviewReadiness)
                     var showChangelog by rememberSaveable { mutableStateOf(value = false) }
                     var shellReady by remember { mutableStateOf(value = false) }
                     var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
                     var workspaceReady by rememberSaveable { mutableStateOf(value = false) }
                     var revealMoreApps by rememberSaveable { mutableStateOf(value = false) }
-                    val toolsReadyForReview by ToolReviewReadiness.isReady.collectAsStateWithLifecycle()
-                    val reviewReady: Boolean = workspaceReady && !showChangelog && toolsReadyForReview
+                    val toolsReadyForReview by reviewReadiness.isReady.collectAsStateWithLifecycle()
+                    val hasOpenToolSheets by OpenToolSheets.hasOpenSheets.collectAsStateWithLifecycle()
+                    val reviewReady: Boolean =
+                        workspaceReady && !showChangelog && !hasOpenToolSheets && toolsReadyForReview
                     val graph = remember {
                         appGraph(
                             showDebugPages = BuildConfig.DEBUG,
@@ -179,5 +188,34 @@ class MainActivity : AppCompatActivity() {
 
     private companion object {
         val START_SCREENS: Set<NavKey> = setOf(StartupScreen, OnboardingScreen)
+    }
+}
+
+@Composable
+internal fun rememberReviewReadinessSession(reviewReadiness: ToolReviewReadiness) {
+    val owner = LocalViewModelStoreOwner.current ?: return
+    viewModel(
+        viewModelStoreOwner = owner,
+        key = ReviewReadinessSession.VIEW_MODEL_KEY,
+    ) {
+        ReviewReadinessSession(reviewReadiness = reviewReadiness)
+    }
+}
+
+private class ReviewReadinessSession(
+    private val reviewReadiness: ToolReviewReadiness,
+) : ViewModel() {
+    init {
+        reviewReadiness.reset()
+    }
+
+    override fun onCleared() {
+        reviewReadiness.reset()
+        super.onCleared()
+    }
+
+    companion object {
+        const val VIEW_MODEL_KEY: String =
+            "com.mihaicristiancondrea.android.apps.apptoolkit.ReviewReadinessSession"
     }
 }

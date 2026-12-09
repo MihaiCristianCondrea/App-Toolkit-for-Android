@@ -38,7 +38,7 @@ import kotlinx.coroutines.flow.onStart
 class BreathingToolViewModel(
     private val repository: BreathingRepository,
     telemetryRepository: TelemetryRepository,
-    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<BreathingToolUiState, BreathingToolEvent>(
     initialState = BreathingToolUiState(),
     telemetryRepository = telemetryRepository,
