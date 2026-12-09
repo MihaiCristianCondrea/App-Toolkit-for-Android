@@ -23,9 +23,11 @@
         android:shortcutId="openSettings"
         android:shortcutLongLabel="@string/long_settings_label"
         android:shortcutShortLabel="@string/settings">
+        <!-- Static shortcut intent attributes must use literal strings, not string resources.
+             Android can register the resource ID as the package, making the target unresolvable. -->
         <intent
             android:action="com.d4rk.android.apps.apptoolkit.action.OPEN_SETTINGS"
             android:targetClass="com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainActivity"
-            android:targetPackage="@string/app_package_name" />
+            android:targetPackage="com.d4rk.android.apps.apptoolkit" />
     </shortcut>
 </shortcuts>
