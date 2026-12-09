@@ -63,6 +63,7 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `data/mappers/`           | mappings shared by several data sources                                  |
 | `data/exceptions/`        | the module's own failures                                                |
 | `data/local/`             | local data sources: DataStore, Room, files, platform APIs, resources     |
+| `data/local/sensors/`     | local sensor access and the detection algorithms that read it            |
 | `data/local/models/`      | entities and stored representations                                      |
 | `data/local/mappers/`     | entity to application model                                              |
 | `data/remote/`            | remote data sources: Ktor, Retrofit, SDK clients                         |
@@ -100,19 +101,22 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `ui/transformers/`        | combined UI streams and derived presentation data                        |
 | `ui/validators/`          | input validation, presentation constraints and eligibility rules         |
 | `ui/formatters/`          | display-ready dates, sizes, labels, and other UI text                    |
-| `ui/adapters/`            | UI-specific API or component bridges                                     |
+| `ui/adapters/`            | genuine bridges between incompatible UI APIs or interfaces only          |
 | `ui/extensions/`          | UI-layer extensions that are not mappers, formatters, etc.               |
 | `ui/constants/`           | UI-only constants such as presentation thresholds                        |
 | `ui/analytics/`           | feature analytics identifiers and event builders                         |
 | `ui/parsers/`             | encoded presentation content to structured UI content                    |
 | `ui/navigation/`          | keys and page registration                                               |
-| `ui/providers/`           | host-supplied content contracts                                          |
+| `ui/launchers/`           | opening UI from outside an existing composition, **checked**             |
 | `ui/views/`               | child rendering composables                                              |
+| `ui/views/screens/`       | reusable screen implementations, such as loading and empty states        |
+| `ui/views/slots/`         | injectable or replaceable composable content contracts                   |
+| `ui/views/sheets/`        | bottom sheet components and their rendering contracts                    |
 | `ui/styles/`              | independent UI style and defaults declarations                           |
-| `ui/effects/`             | independent effects: content wrappers, overlays and composition effects  |
+| `ui/effects/`             | UI side effects and lifecycle operations, such as main-thread posting    |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
 | `workers/`                | WorkManager workers: entry points that delegate to data or domain        |
-| `services/`               | services, tiles, messaging and AppFunctions: delegating entry points     |
+| `services/`               | Android service components that delegate, **checked** (`*Service.kt`)    |
 | `receivers/`              | broadcast receivers: entry points that delegate to data or domain        |
 
 Never use, **checked**:
@@ -124,7 +128,19 @@ Never use, **checked**:
 | `ui/search`                                                             | a `data/local/` settings search data source; the search UI is the settings feature's `ui/features/search/` |
 | `base`                                                                  | the shared screen parts of the UI layer                                                                    |
 | `helper`, `helpers`, `util`, `utils`                                    | the package named for the declaration's responsibility                                                     |
+| `providers`                                                             | the package named for what it holds, such as `ui/views/slots/`; only an Android `ContentProvider` stays    |
 | `usecase`, `repository`, `mapper`, `model`, `state`, `view`, `contract` | the plural                                                                                                 |
+
+### Responsibility names
+
+Name packages and files for the responsibility they own. A generic word names a mechanism, so the reader still has to open the file to learn its job. File names follow the package rule: no `XUtils.kt`, `XUtil.kt`, `XHelper.kt` or `XHelpers.kt`, **checked**.
+
+- **`providers/`:** say what is provided. A composable a host or screen can replace is a slot in `ui/views/slots/`, a value a host supplies is a model, and data a host replaces is a data source.
+- **`adapters/`:** only a genuine bridge between incompatible APIs or interfaces, such as a callback SDK wrapped for a repository. Code that opens UI is a launcher in `ui/launchers/`, code that reads a sensor is a sensor source in `data/local/sensors/`, and code that posts work to the main thread is a UI effect in `ui/effects/`.
+- **`utils/`, `helpers/`:** never, for packages or files.
+- **Legitimate terms stay.** Framework terminology (`ContentProvider`, `TileService`, `AppWidgetProvider`), dependency injection and testing contracts such as App Toolkit's `DispatcherProvider`, and private implementation details inside a file keep their names. Do not rename a declaration only because its name contains one of these words when the word describes what it does.
+
+App Toolkit examples: `NoDataAdContent` in `core.ui.views.slots`, `NoDataScreen` and `LoadingScreen` in `core.ui.views.screens`, `IssueReporterSheet` in `core.ui.views.sheets`, `IssueReporterLauncher` in `feature.issuereporter.ui.launchers`, `ShakeDetector` in `feature.issuereporter.data.local.sensors`, and the native ad `mainThreadPoster` in `integration.ads.ui.effects`. The sample keeps its own `BellShakeDetector` beside the bell's sensor data source; two detectors with different gestures stay separate.
 
 Typed configuration a host supplies or overrides is a model: an immutable value bound once (in App Toolkit, a Koin binding loaded after the Toolkit modules), with no I/O, no behaviour and no state. Place it in the `models` package of the layer that reads it, not in a `config` package:
 
@@ -163,11 +179,16 @@ Classify by responsibility first and Kotlin syntax second.
 | ViewModel           | `ui/`, or `ui/features/<name>/`                                  | **checked** (`*ViewModel.kt` directly in `ui` or in `ui/features/<name>`; never a `viewmodels` package)                                                                                                                                                                                                                                                                                                                                                                         |
 | Screen              | `ui/`, with its content in one file                              | see `app-toolkit` for Toolkit screen contracts                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Child rendering     | `ui/views/`                                                      | named list, section, card, row, control or other child composable                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Reusable screen     | `ui/views/screens/`                                              | a screen implementation other screens draw, such as a loading or empty state                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Slot                | `ui/views/slots/`                                                | a replaceable or injected composable content contract                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Sheet               | `ui/views/sheets/`                                               | a bottom sheet component and its rendering contract                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Launcher            | `ui/launchers/`                                                  | **checked** (`*Launcher.kt`); opens UI from outside an existing composition                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Sensor source       | `data/local/sensors/`                                            | sensor registration and the detection algorithm that reads it                                                                                                                                                                                                                                                                                                                                                                                                                   |
 | Style or effect     | `ui/styles/` or `ui/effects/`                                    | dedicated file named after the style or effect                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 | Preview             | sibling `XPreview.kt`                                            | name the file after the destination or view that owns the preview                                                                                                                                                                                                                                                                                                                                                                                                               |
 | DI bindings         | `di/`                                                            | a `val xModule: Module`. The checker flags non-deprecated functions in `di` that lack a receiver or parameters and explicitly spell the return type `Module`.                                                                                                                                                                                                                                                                                                                   |
 | Worker              | `workers/`                                                       | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                                                                                                                                                                                                                                                                                                                 |
-| Service or receiver | `services/` or `receivers/`                                      | an entry point that delegates to repositories or use cases; may report analytics on its outcome                                                                                                                                                                                                                                                                                                                                                                                 |
+| Service or receiver | `services/` or `receivers/`                                      | an entry point that delegates to repositories or use cases; may report analytics on its outcome. **checked** (`*Service.kt` in `services/`)                                                                                                                                                                                                                                                                                                                                     |
 | Feature resources   | the feature's `src/main/res`                                     | shared modules only for genuinely shared text                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 
 A destination file named `XScreen.kt` contains the entry point and its `XScreenContent`. Use the same pairing for dialog and sheet entry points and their content. Move named child rendering composables into `ui/views/` even when they are private, short or called once. A private implementation helper can stay with its component when it only serves that component and owns no independent responsibility. Keep one-off effects such as a `LaunchedEffect` at their use site. Give independent effects their own files in `ui/effects/`. Subfolders of `ui/views/`, such as `dialogs/` or `lists/`, group child renderers by kind and do not hold effects.
@@ -216,7 +237,7 @@ The category describes the **operation's contract**, not whether it is a Kotlin 
 - **Transformers:** classify the operation by responsibility, not syntax. Place a named transformation with its own contract in `transformers/`. Keep a local Flow composition with its caller when it only assembles that operation's inputs. A DTO-to-model mapping inside a Flow still belongs to `mappers/`. Do not mix transformation and reduction responsibilities in one file. Normalizing or decoding a value for the layer's own use, such as localized number input before `toBigDecimalOrNull()` or a Base64 host token, is a transformation in that layer's `transformers/`. It is not a reason for a new `parsers/` or `converters/` package: `ui/parsers/` reads encoded presentation content into structures, and converters stay storage or wire encodings under `data/local/converters/` or `data/remote/converters/`. Do not add a package whenever a declaration could technically fit a new category; extend the established one.
 - **Validators:** see [Validators](#validators) below.
 - **Formatters vs converters:** user-facing dates/sizes are UI formatters. `@TypeConverter` and wire encoding belong in data. Do not label unit-conversion business logic a Room converter.
-- **Adapters:** bridge an actual API mismatch, not a routine model transformation. Do not wrap an existing compatible interface without a reason.
+- **Adapters:** bridge an actual API mismatch, not a routine model transformation. Do not wrap an existing compatible interface without a reason. See [Responsibility names](#responsibility-names) for what an adapter is not.
 
 **Mandatory placement:** a distinct responsibility belongs in a descriptively named file in its owning package. Size and reuse are not exemptions from placement. Use a separate operation when there is an independent responsibility to name. A file may contain private implementation details of its own responsibility, but cannot also own a distinct reducer, mapper, validator, formatter, converter, transformer, adapter, or extension responsibility. Do not create catch-all `Utils.kt`, `Extensions.kt`, or `Reducers.kt` files. Do not create artificial operations merely to populate these folders.
 
@@ -275,6 +296,7 @@ feature/
 │   ├── contracts/
 │   ├── exceptions/
 │   ├── local/
+│   │   └── sensors/
 │   ├── remote/
 │   ├── models/
 │   ├── mappers/
@@ -288,6 +310,7 @@ feature/
 │   └── validators/
 ├── di/
 │   └── XModule.kt
+├── services/
 └── ui/
     ├── XScreen.kt
     ├── XScreenPreview.kt
@@ -295,19 +318,23 @@ feature/
     ├── analytics/
     ├── constants/
     ├── contracts/
+    ├── effects/
     ├── extensions/
     ├── features/
     ├── formatters/
+    ├── launchers/
     ├── mappers/
     ├── models/
     ├── navigation/
     ├── parsers/
-    ├── providers/
     ├── reducers/
     ├── states/
     ├── transformers/
     ├── validators/
     └── views/
+        ├── screens/
+        ├── sheets/
+        └── slots/
 ```
 
 ## Kotlin declaration defaults
@@ -331,6 +358,9 @@ feature/
 | Formatter                    | `XFormatter.kt`                           | Functions                                              |
 | Parser                       | `XParser.kt`                              | Functions or a stateful class when parsing needs state |
 | Validator                    | `XValidator.kt`                           | Pure functions returning a validation outcome          |
+| Launcher                     | `XLauncher.kt`                            | Object or class that opens the UI from an `Activity`   |
+| Slot                         | `XContent.kt`                             | `fun interface` with one composable member             |
+| Sensor detector              | `XDetector.kt`                            | Class owning registration and the detection algorithm  |
 | Settings search rows         | `data/local/XSettingsSearchDataSource.kt` | Class implementing `SettingsSearchDataSource`          |
 | Navigation registration      | `XNavigation.kt`                          | Graph builder extension functions                      |
 | DI                           | `XModule.kt`                              | Typed module property                                  |
@@ -382,7 +412,7 @@ List all top-level declarations in every reviewed file, including private declar
 4. Private aliases, constants objects or files holding straightforward single-use values, or the reverse: SDK identifiers, lifecycle durations or integration configuration in an implementation class, its companion object or a private top-level value.
 5. A `domain/` package without a use case or packages outside the vocabulary.
 6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced transformers, validators, formatters or converters. A rule check in `extensions/`, a validator that updates state or performs I/O, or a `domain/` package that exists only to validate.
-7. Extensions, log tags or shared constants outside their owning responsibility.
+7. Extensions, log tags or shared constants outside their owning responsibility. A generic package or file name (`providers`, `utils`, `helpers`, `*Utils.kt`), or an `adapters/` package that holds launchers, sensor sources or effects.
 8. Implementation types that leak across modules or nested features that warrant their own module.
 9. Folders with no real responsibility.
 10. A moved or renamed Android component, or persisted callback class, whose released name is no longer registered.

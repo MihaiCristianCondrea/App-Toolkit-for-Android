@@ -61,7 +61,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Shared report sheet for Compose hosts and
- * [IssueReporterLauncher][com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.adapters.IssueReporterLauncher].
+ * [IssueReporterLauncher][com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.launchers.IssueReporterLauncher].
  * It opens fully expanded so the editor remains usable above the keyboard.
  *
  * Presence is registered for the composition lifetime to prevent duplicate sheets across entry

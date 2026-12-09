@@ -18,9 +18,11 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
@@ -33,16 +35,20 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.NoDataScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.slots.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
-import org.junit.After
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
+import org.koin.compose.KoinIsolatedContext
+import org.koin.core.KoinApplication
+import org.koin.core.qualifier.named
+import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import org.robolectric.annotation.Config
 
@@ -53,11 +59,6 @@ class NativeAdPlacementTest {
 
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
-
-    @After
-    fun tearDownKoin() {
-        stopKoin()
-    }
 
     @Test
     fun bottom_banner_requires_opt_in_without_resolving_ad_dependencies() {
@@ -99,17 +100,8 @@ class NativeAdPlacementTest {
 
     @Test
     fun the_empty_state_keeps_its_native_ad_enabled_by_default() {
-        startKoin {
-            modules(module {
-                single<NoDataAdContent> {
-                    NoDataAdContent { modifier ->
-                        NoDataNativeAdCard(modifier = modifier, adUnitId = "preview-unit-id")
-                    }
-                }
-            })
-        }
         compose.setContent {
-            MaterialTheme {
+            KoinIsolatedContext(context = noDataAdBinding()) {
                 CompositionLocalProvider(LocalInspectionMode provides true) {
                     NoDataScreen(message = "No content")
                 }
@@ -118,6 +110,54 @@ class NativeAdPlacementTest {
 
         compose.onNodeWithText(compose.activity.getString(R.string.sponsored_ad_label_plain))
             .assertIsDisplayed()
+    }
+
+    @Test
+    fun a_screen_s_own_ad_replaces_the_default_one_while_ads_are_enabled() {
+        compose.setContent {
+            KoinIsolatedContext(context = noDataAdBinding()) {
+                CompositionLocalProvider(LocalAdsEnabled provides true) {
+                    NoDataScreen(message = "No content", adContent = { Text(text = "House ad") })
+                }
+            }
+        }
+
+        compose.onNodeWithText("House ad").assertExists()
+        compose.onNodeWithText(compose.activity.getString(R.string.sponsored_ad_label_plain))
+            .assertDoesNotExist()
+    }
+
+    @Test
+    fun a_screen_s_own_ad_follows_the_ads_preference() {
+        compose.setContent {
+            KoinIsolatedContext(context = noDataAdBinding()) {
+                CompositionLocalProvider(LocalAdsEnabled provides false) {
+                    NoDataScreen(message = "No content", adContent = { Text(text = "House ad") })
+                }
+            }
+        }
+
+        compose.onNodeWithText("No content").assertIsDisplayed()
+        compose.onNodeWithText("House ad").assertDoesNotExist()
+    }
+
+    @Test
+    fun no_ad_shows_when_the_screen_turns_it_off() {
+        compose.setContent {
+            KoinIsolatedContext(context = noDataAdBinding()) {
+                CompositionLocalProvider(LocalInspectionMode provides true, LocalAdsEnabled provides true) {
+                    Column {
+                        NoDataScreen(message = "Default off", showAd = false)
+                        NoDataScreen(message = "Custom off", showAd = false, adContent = { Text(text = "House ad") })
+                    }
+                }
+            }
+        }
+
+        compose.onNodeWithText("Custom off").assertExists()
+        compose.onNodeWithText("House ad").assertDoesNotExist()
+        compose.onNodeWithText(compose.activity.getString(R.string.sponsored_ad_label_plain))
+            .assertDoesNotExist()
     }
 
     @Test
@@ -139,4 +179,22 @@ class NativeAdPlacementTest {
             assertEquals(expectedCardContentColor, surfaceContentColor)
         }
     }
+
+    /**
+     * Binds the no-data ad as `adsIntegrationModule` does, with its ad unit, in an application of
+     * its own: Compose keeps the first global Koin it resolves, so each test isolates its graph.
+     */
+    private fun noDataAdBinding(): KoinApplication =
+        koinApplication {
+            modules(
+                module {
+                    single(qualifier = named(name = AdsQualifiers.NO_DATA_NATIVE_AD)) {
+                        AdsConfig(bannerAdUnitId = "preview-unit-id")
+                    }
+                    single<NoDataAdContent> {
+                        NoDataAdContent { modifier, adContent -> NoDataAdSlot(modifier = modifier, adContent = adContent) }
+                    }
+                },
+            )
+        }
 }

@@ -41,7 +41,7 @@ When working in a consumer application:
 
 * Use App Toolkit's published public API.
 * Use App Toolkit's sample application as the reference implementation for integration patterns.
-* Prefer Toolkit components, providers, themes, navigation contracts, and extension points over local copies of the same functionality.
+* Prefer Toolkit components, slots, themes, navigation contracts, and extension points over local copies of the same functionality.
 * Do not copy Toolkit implementation code into the application when the Toolkit already exposes an appropriate public API or host extension point.
 * Check which App Toolkit version the application actually depends on before using an API from the App Toolkit repository.
 

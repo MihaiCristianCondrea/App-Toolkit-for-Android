@@ -39,13 +39,16 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.NoDataScreen
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.koin.compose.KoinIsolatedContext
+import org.koin.dsl.koinApplication
 import org.robolectric.annotation.Config
 
-/** Without an ad, none of these start Koin: the default state content needs it only for the ad. */
+/** Without an ad, these do not start Koin: the default state content needs it only for the ad. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])
 class ScreenStateHandlerTest {
@@ -114,6 +117,47 @@ class ScreenStateHandlerTest {
 
         state = Loadable.Ready("news")
         compose.onNodeWithText("Ready news").assertExists()
+    }
+
+    @Test
+    fun `a screen's own ad reaches the app's screen states with the slot`() {
+        var state: Loadable<String> by mutableStateOf(Loadable.Empty())
+        val states = ScreenStates(
+            empty = { slot, _ ->
+                Text("Empty, ad ${slot.showAd}")
+                slot.adContent?.invoke()
+            },
+            failed = { slot, _ ->
+                Text("Failed, ad ${slot.showAd}")
+                slot.adContent?.invoke()
+            },
+        )
+        compose.setContent {
+            CompositionLocalProvider(LocalScreenStates provides states) {
+                Column {
+                    ScreenStateHandler(state = state, adContent = { Text("House ad") }) {}
+                    ScreenStateHandler(state = Loadable.Empty(), showAd = false) {}
+                }
+            }
+        }
+        compose.onNodeWithText("Empty, ad true").assertExists()
+        compose.onNodeWithText("Empty, ad false").assertExists()
+        compose.onNodeWithText("House ad").assertExists()
+
+        state = Loadable.Failed(text("Offline"))
+        compose.onNodeWithText("Failed, ad true").assertExists()
+        compose.onNodeWithText("House ad").assertExists()
+    }
+
+    @Test
+    fun `without the ads integration no ad shows, not even a screen's own`() {
+        compose.setContent {
+            KoinIsolatedContext(context = koinApplication {}) {
+                NoDataScreen(message = "Nothing here", adContent = { Text("House ad") })
+            }
+        }
+        compose.onNodeWithText("Nothing here").assertExists()
+        compose.onNodeWithText("House ad").assertDoesNotExist()
     }
 
     @Test

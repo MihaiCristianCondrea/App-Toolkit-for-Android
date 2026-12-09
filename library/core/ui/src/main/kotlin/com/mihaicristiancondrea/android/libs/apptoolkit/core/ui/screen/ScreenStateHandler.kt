@@ -62,6 +62,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceS
  * @param icon The icon of the empty and failure content: any [IconSource], such as a drawable or
  * an animated icon. An overload takes an [ImageVector].
  * @param showAd Whether the empty and failure content show their ad.
+ * @param adContent The screen's own ad for the empty and failure content, in place of the default
+ * one and under the same rules. Null keeps the default ad.
  * @param onLoading Replaces the loading content for this section only, such as with a skeleton of
  * its layout.
  * @param onEmpty Replaces the empty content for this section only.
@@ -78,12 +80,13 @@ fun <T> ScreenStateHandler(
     retryWhenEmpty: Boolean = false,
     icon: IconSource = IconSource.Vector(Icons.Default.Info),
     showAd: Boolean = true,
-    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, icon, showAd) },
+    adContent: (@Composable () -> Unit)? = null,
+    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, icon, showAd, adContent) },
     onEmpty: @Composable (Loadable.Empty) -> Unit = { empty ->
-        DefaultEmpty(empty, contentPadding, icon, onRetry.takeIf { retryWhenEmpty }, showAd)
+        DefaultEmpty(empty, contentPadding, icon, onRetry.takeIf { retryWhenEmpty }, showAd, adContent)
     },
     onError: @Composable (Loadable.Failed) -> Unit = { failed ->
-        DefaultFailed(failed, contentPadding, icon, onRetry.takeIf { failed.retryable }, showAd)
+        DefaultFailed(failed, contentPadding, icon, onRetry.takeIf { failed.retryable }, showAd, adContent)
     },
     onSuccess: @Composable (Loadable.Ready<T>) -> Unit,
 ) {
@@ -107,12 +110,29 @@ fun <T> ScreenStateHandler(
     onRetry: (() -> Unit)? = null,
     retryWhenEmpty: Boolean = false,
     showAd: Boolean = true,
-    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, IconSource.Vector(icon), showAd) },
+    adContent: (@Composable () -> Unit)? = null,
+    onLoading: @Composable () -> Unit = {
+        DefaultLoading(contentPadding, IconSource.Vector(icon), showAd, adContent)
+    },
     onEmpty: @Composable (Loadable.Empty) -> Unit = { empty ->
-        DefaultEmpty(empty, contentPadding, IconSource.Vector(icon), onRetry.takeIf { retryWhenEmpty }, showAd)
+        DefaultEmpty(
+            empty,
+            contentPadding,
+            IconSource.Vector(icon),
+            onRetry.takeIf { retryWhenEmpty },
+            showAd,
+            adContent,
+        )
     },
     onError: @Composable (Loadable.Failed) -> Unit = { failed ->
-        DefaultFailed(failed, contentPadding, IconSource.Vector(icon), onRetry.takeIf { failed.retryable }, showAd)
+        DefaultFailed(
+            failed,
+            contentPadding,
+            IconSource.Vector(icon),
+            onRetry.takeIf { failed.retryable },
+            showAd,
+            adContent,
+        )
     },
     onSuccess: @Composable (Loadable.Ready<T>) -> Unit,
 ) {
@@ -154,8 +174,13 @@ private class LoadingShown {
 }
 
 @Composable
-private fun DefaultLoading(contentPadding: PaddingValues, icon: IconSource, showAd: Boolean) {
-    LocalScreenStates.current.loading(StateSlot(contentPadding, icon, onRetry = null, showAd))
+private fun DefaultLoading(
+    contentPadding: PaddingValues,
+    icon: IconSource,
+    showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
+) {
+    LocalScreenStates.current.loading(StateSlot(contentPadding, icon, onRetry = null, showAd, adContent))
 }
 
 @Composable
@@ -165,8 +190,9 @@ private fun DefaultEmpty(
     icon: IconSource,
     onRetry: (() -> Unit)?,
     showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
 ) {
-    LocalScreenStates.current.empty(StateSlot(contentPadding, icon, onRetry, showAd), empty)
+    LocalScreenStates.current.empty(StateSlot(contentPadding, icon, onRetry, showAd, adContent), empty)
 }
 
 @Composable
@@ -176,6 +202,7 @@ private fun DefaultFailed(
     icon: IconSource,
     onRetry: (() -> Unit)?,
     showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
 ) {
-    LocalScreenStates.current.failed(StateSlot(contentPadding, icon, onRetry, showAd), failed)
+    LocalScreenStates.current.failed(StateSlot(contentPadding, icon, onRetry, showAd, adContent), failed)
 }

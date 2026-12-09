@@ -8,6 +8,8 @@ In the Toolkit screen setup, `ScreenViewModel` owns observable state, typed even
 
 Give each independently loading section explicit status in the feature-owned state. In Toolkit screens use `Loadable` and `ScreenStateHandler` for loading, empty, failed and ready cases. Standalone screens can render those cases directly from their existing state and use Compose snackbar APIs for transient feedback. A failed first load belongs in the content area when there is no usable data. A failed mutation or a failed refresh with still usable content can use a snackbar. Map a content failure with `toFailed` and a failed action on usable content with `toErrorMessage`. Use localized feature text for a specific fallback. Reuse shared strings for actions such as Try again. Wire retry to the corresponding event.
 
+The empty and failure content shows the no-data ad through `NoDataAdContent`, the slot in `core.ui.views.slots` that `adsIntegrationModule` binds. `showAd = false` shows no ad, and `adContent` replaces the default ad for one screen through `ScreenStateHandler`, `StateSlot`, `ScreenStates` and `NoDataScreen`. The binding still decides whether any ad may show, so a screen's own ad follows the ads preference, and without the ads integration no ad shows at all. A host needs no setup for the default.
+
 Changelog shows initial loading, empty and retryable failure in the sheet. Theme waits for the stored selection before drawing the preference rows. Developer Options starts with the last known settings or host defaults and uses a snackbar action to retry a failed read. These are choices based on what each surface can still render.
 
 ## Example: add filtering to an existing screen

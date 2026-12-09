@@ -224,8 +224,9 @@ class ModuleBoundariesPlugin : Plugin<Project> {
 
     /**
      * The objective part of the `layered-tree-review` skill: package names, where the standard
-     * file kinds live, and mapper names. Judgement calls, such as whether a mapper or a use case
-     * is worth having, stay in the skill.
+     * file kinds live, generic file names, and mapper names. Judgement calls, such as whether a
+     * mapper or a use case is worth having, or whether an adapter bridges a real mismatch, stay in
+     * the skill.
      */
     private fun checkTreeConventions(
         root: File,
@@ -246,8 +247,14 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 violations += "$where is in a `ui.search` package; settings search is the settings feature's " +
                     "`ui.features.search` subfeature, and a page's searchable rows are a `data.local` data source"
             }
-            segments.firstOrNull { segment -> segment in BANNED_PACKAGE_SEGMENTS }?.let { segment ->
+            segments.firstOrNull { segment ->
+                segment in BANNED_PACKAGE_SEGMENTS &&
+                    !(segment == "providers" && CONTENT_PROVIDER_REGEX.containsMatchIn(text))
+            }?.let { segment ->
                 violations += "$where is in a `$segment` package; ${BANNED_PACKAGE_SEGMENTS.getValue(segment)}"
+            }
+            BANNED_FILE_SUFFIXES.firstOrNull { suffix -> file.name.endsWith(suffix) }?.let { suffix ->
+                violations += "$where is named `*$suffix`; name the file for the responsibility it owns"
             }
             FILE_PLACEMENT.forEach { (suffix, rule) ->
                 if (file.name.endsWith(suffix) && !rule.allows(packageName)) {
@@ -394,7 +401,15 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "helper" to "use the declaration's owning responsibility",
             "helpers" to "use the declaration's owning responsibility",
             "base" to "shared screen parts live in `core.ui.screen`",
+            "providers" to "name the package for what it holds, such as `views.slots` for replaceable " +
+                "composable content; only an Android `ContentProvider` lives in `providers`",
         )
+
+        /** An Android content provider, the one kind of class a `providers` package holds. */
+        val CONTENT_PROVIDER_REGEX = Regex(":\\s*ContentProvider\\(")
+
+        /** File names that say nothing about the responsibility inside. */
+        val BANNED_FILE_SUFFIXES = listOf("Utils.kt", "Util.kt", "Helpers.kt", "Helper.kt")
 
         val UI_SEARCH_PACKAGE_REGEX = Regex("\\.ui\\.search(\\.|$)")
         val PROJECT_DEPENDENCY_REGEX = Regex("project\\(\"(:[^\"]+)\"\\)")
@@ -428,6 +443,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             "Repository.kt" to Placement("a repository lives in `data.repositories`") {
                 it.endsWith(".data.repositories") || it.endsWith(".core.testing")
             },
+            "Launcher.kt" to Placement("a launcher, which opens UI from outside a composition, lives in `ui.launchers`") {
+                it.endsWith(".ui.launchers")
+            },
+            "Service.kt" to Placement("an Android service lives in `services`") { it.endsWith(".services") },
         )
 
         val VAGUE_MAPPER_REGEX = Regex("(?m)^\\s*(?:\\w+\\s+)*fun\\s+(?:<[^>]+>\\s*)?[\\w.<>?, ]+\\.(toDomain|toModel|toData|toUi|toEntity|toDto)\\(")

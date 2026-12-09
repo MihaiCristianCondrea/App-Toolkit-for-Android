@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.adapters
+package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.sensors
 
 import android.hardware.Sensor
 import android.hardware.SensorEvent

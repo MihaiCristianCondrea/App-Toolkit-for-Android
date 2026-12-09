@@ -6,7 +6,7 @@ description: >
   conventions in standalone Android projects using their existing AndroidX stack.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-12-07'
+  last-updated: '2026-12-09'
   keywords:
   - app toolkit
   - android architecture

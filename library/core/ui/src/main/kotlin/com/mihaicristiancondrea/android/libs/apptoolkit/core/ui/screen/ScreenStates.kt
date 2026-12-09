@@ -38,7 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.No
  * ```
  *
  * The defaults are the Toolkit's: [LoadingScreen], and [NoDataScreen] with the slot's icon, retry
- * and ad, cross-faded on the app's motion scheme.
+ * and ad, including the screen's own ad content, cross-faded on the app's motion scheme.
  *
  * @property transition How one case replaces another; null cross-fades on
  * `MaterialTheme.motionScheme`, so it follows the app's motion tempo.
@@ -54,6 +54,7 @@ class ScreenStates(
             onRetry = { slot.onRetry?.invoke() },
             showAd = slot.showAd,
             paddingValues = slot.contentPadding,
+            adContent = slot.adContent,
         )
     },
     val failed: @Composable (StateSlot, Loadable.Failed) -> Unit = { slot, failed ->
@@ -65,6 +66,7 @@ class ScreenStates(
             onRetry = { slot.onRetry?.invoke() },
             showAd = slot.showAd,
             paddingValues = slot.contentPadding,
+            adContent = slot.adContent,
         )
     },
     val transition: ContentTransform? = null,

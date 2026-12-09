@@ -15,21 +15,25 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.slots
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 /**
- * The ad that `NoDataScreen` shows in empty and error states, without `:library:core:ui`
- * depending on `:library:integration:ads`.
+ * The ad slot of `NoDataScreen` in empty and error states, without `:library:core:ui` depending on
+ * `:library:integration:ads`.
  *
  * `adsIntegrationModule` binds it in Koin. The screen resolves it with `getKoin().getOrNull()` and
  * shows no ad when nothing is bound, so an app that leaves the ads integration out still works.
+ * The binding owns whether an ad may show, so a screen's own ad goes through it too.
  */
 fun interface NoDataAdContent {
 
-    /** Draws the ad. It draws nothing while no ad is loaded. */
+    /**
+     * Draws the default ad, or [adContent] in its place when a screen supplies its own, as long as
+     * ads may show. It draws nothing while no ad is loaded or ads may not show.
+     */
     @Composable
-    fun Content(modifier: Modifier)
+    fun Content(modifier: Modifier, adContent: (@Composable () -> Unit)?)
 }

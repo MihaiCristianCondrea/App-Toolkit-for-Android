@@ -26,7 +26,7 @@ import org.koin.dsl.module
 import kotlin.test.assertSame
 
 /** Resolves the startup contract without initializing an Android SDK on the JVM. */
-class AppToolkitProvidersModuleTest {
+class ApplicationStartupBindingTest {
     @Test
     fun `a host can replace the default application startup`() {
         val config = AppToolkitHostBuildConfig(

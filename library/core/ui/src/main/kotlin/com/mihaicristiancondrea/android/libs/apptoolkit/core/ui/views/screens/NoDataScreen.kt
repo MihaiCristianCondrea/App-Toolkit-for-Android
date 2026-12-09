@@ -45,9 +45,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.slots.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import org.koin.compose.getKoin
 
@@ -64,7 +64,10 @@ import org.koin.compose.getKoin
  * or an animated icon. An overload takes an [ImageVector].
  * @param showRetry Whether to display the retry button.
  * @param onRetry Callback invoked when the retry button is pressed.
- * @param showAd Whether to display the bound [NoDataAdContent]. Without a binding no ad shows.
+ * @param showAd Whether to show an ad. The bound [NoDataAdContent] decides whether one may show;
+ * without a binding none does.
+ * @param adContent This screen's own ad, drawn by the bound [NoDataAdContent] in place of the
+ * default one and under the same rules. Null keeps the default ad.
  * @param isError Shows the indicator with error styling when true.
  * @param message The message as text, for one that is not a string resource, such as a
  * `Loadable.Failed` message. Shown instead of [textMessage] when given.
@@ -81,6 +84,7 @@ fun NoDataScreen(
     isError: Boolean = false,
     paddingValues: PaddingValues = PaddingValues(),
     message: String? = null,
+    adContent: (@Composable () -> Unit)? = null,
 ) {
     Column(
         modifier = Modifier
@@ -130,6 +134,7 @@ fun NoDataScreen(
             getKoin().getOrNull<NoDataAdContent>()?.Content(
                 modifier = Modifier
                     .padding(all = MaterialTheme.spacing.medium),
+                adContent = adContent,
             )
         }
 
@@ -149,6 +154,7 @@ fun NoDataScreen(
     isError: Boolean = false,
     paddingValues: PaddingValues = PaddingValues(),
     message: String? = null,
+    adContent: (@Composable () -> Unit)? = null,
 ) {
     NoDataScreen(
         text = text,
@@ -160,5 +166,6 @@ fun NoDataScreen(
         isError = isError,
         paddingValues = paddingValues,
         message = message,
+        adContent = adContent,
     )
 }

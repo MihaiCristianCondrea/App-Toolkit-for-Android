@@ -117,7 +117,7 @@ The cooldown and duplicate refusals are shown as a message because they belong t
 
 ## Public contracts
 
-The activity launcher and sensor listener live in `ui.adapters`. `ui.states` holds `IssueReporterPresence`. The app-scoped shake manager and the Compose suppression effect live in `ui.effects`.
+`IssueReporterLauncher`, which opens the sheet from outside a composition, lives in `ui.launchers`, and `ShakeDetector`, the accelerometer listener and its gesture algorithm, in `data.local.sensors`. `ui.states` holds `IssueReporterPresence`. The app-scoped shake manager and the Compose suppression effect live in `ui.effects`.
 
 - The `single<IssueReporterSheet>` binding in the module's Koin module. A feature that offers a bug report resolves it with `getOrNull()` and hides the entry when it is absent.
 - `IssueReporterBottomSheet(onDismissRequest)` is the entry point for a host inside a composition, and `IssueReporterLauncher.show(activity)` for one that is not.

@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
@@ -28,6 +29,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
  * @property icon The screen's icon for its empty and failure content.
  * @property onRetry Tries again, or null when trying again does not apply to this case.
  * @property showAd Whether the content may show its ad.
+ * @property adContent The screen's own ad, shown in place of the default one, or null for the
+ * default.
  */
 @Immutable
 data class StateSlot(
@@ -35,4 +38,5 @@ data class StateSlot(
     val icon: IconSource,
     val onRetry: (() -> Unit)?,
     val showAd: Boolean,
+    val adContent: (@Composable () -> Unit)? = null,
 )

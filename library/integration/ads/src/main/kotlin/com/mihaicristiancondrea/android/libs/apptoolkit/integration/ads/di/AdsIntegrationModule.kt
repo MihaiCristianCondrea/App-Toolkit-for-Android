@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.providers.NoDataAdContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.slots.NoDataAdContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.AdsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.local.DefaultAdsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.AdsSdkInitializer
@@ -32,8 +32,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSe
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NoDataNativeAdCard
-import org.koin.compose.koinInject
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NoDataAdSlot
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
@@ -87,14 +86,7 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
     single { AdLoadReporter(diagnostics = get(), buildInfo = get()) }
 
     single<NoDataAdContent> {
-        NoDataAdContent { modifier ->
-            NoDataNativeAdCard(
-                modifier = modifier,
-                adUnitId = koinInject<AdsConfig>(
-                    qualifier = named(name = AdsQualifiers.NO_DATA_NATIVE_AD),
-                ).bannerAdUnitId,
-            )
-        }
+        NoDataAdContent { modifier, adContent -> NoDataAdSlot(modifier = modifier, adContent = adContent) }
     }
 
     viewModel {
