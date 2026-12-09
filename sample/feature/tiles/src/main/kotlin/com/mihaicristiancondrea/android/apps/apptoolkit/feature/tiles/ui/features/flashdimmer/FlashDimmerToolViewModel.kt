@@ -26,6 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.contracts.FlashDimmerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.states.FlashDimmerToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
@@ -37,6 +38,7 @@ class FlashDimmerToolViewModel(
     private val torchRepository: TorchRepository,
     private val controlTorch: ControlTorchUseCase,
     telemetryRepository: TelemetryRepository,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
 ) : LoggedScreenViewModel<FlashDimmerToolUiState, FlashDimmerToolEvent>(
     initialState = FlashDimmerToolUiState(torch = torchRepository.state.value),
     telemetryRepository = telemetryRepository,
@@ -44,7 +46,11 @@ class FlashDimmerToolViewModel(
     viewModelName = "FlashDimmerToolViewModel",
 ) {
     private var controlJob: kotlinx.coroutines.Job? = null
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.FLASH_DIMMER)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.FLASH_DIMMER,
+        reviewReadiness = reviewReadiness,
+    )
 
     init {
         observeTorch()
@@ -60,6 +66,7 @@ class FlashDimmerToolViewModel(
 
     private fun observeTorch() {
         torchRepository.state.collectReport(action = FlashDimmerToolOperationNames.OBSERVE_TORCH) { torch ->
+            reviewReadiness.setOperationActive(toolId = ToolkitTileIds.FLASH_DIMMER, active = torch.isEnabled)
             setState { copy(torch = torch) }
         }
     }
@@ -85,8 +92,14 @@ class FlashDimmerToolViewModel(
     private fun dismiss() {
         controlJob?.cancel()
         usage.endSession()
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.FLASH_DIMMER, active = false)
         controlJob = launchReport(action = FlashDimmerToolOperationNames.TURN_OFF) {
             controlTorch.turnOff()
         }
+    }
+
+    override fun onCleared() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.FLASH_DIMMER, active = false)
+        super.onCleared()
     }
 }

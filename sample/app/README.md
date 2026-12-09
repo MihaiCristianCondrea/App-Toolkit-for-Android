@@ -7,7 +7,7 @@ The installable App Toolkit for Android application: the composition root that a
 ## Owns
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
-- `MainViewModel`, which applies the stored consent at startup and runs the in-app review and in-app update requests `MainActivity` sends from `onResume`, reporting `in_app_review` and `in_app_update` through the Toolkit's helpers, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen it reports under. `MainActivity` sets the `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
+- `MainViewModel`, which applies the stored consent at startup, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen `MainActivity` reports under. `MainActivity` wraps its root UI in `ProvideAppToolkit`, composes `InAppUpdateEffect()` and contextual `InAppReviewEffect(shouldRequest = reviewReady)` driven by `ToolReviewReadiness`, and sets the `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
 - `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI graph tests. `initializeKoin` stays in `di`.
 - `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds the sample's settings and onboarding extensions.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps feature's "More apps" carousel placed in the Quick Tools footer.
@@ -30,7 +30,7 @@ The installable App Toolkit for Android application: the composition root that a
 ## Depends on
 
 - Every `:sample:core:*`, `:sample:integration:*`, `:sample:feature:*` and `:sample:widget` module.
-- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `toolkitGraph { }` and `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not declare them one by one.
+- [`:library:apptoolkit`](../../library/apptoolkit/README.md) for shared DI, `ProvideAppToolkit`, `toolkitGraph { }` and `ShellHost`. It exports the Toolkit's core, feature and integration modules, so the app does not declare them one by one.
 
 ## Used by
 
@@ -48,7 +48,10 @@ flowchart TD
     App --> Lifecycle[Process/activity lifecycle]
     Lifecycle --> Ads[Ads SDK initialization]
     Lifecycle --> Billing[Past-purchase processing]
-    Launcher[MainActivity] --> Theme[AppTheme]
+    Launcher[MainActivity] --> Root[ProvideAppToolkit]
+    Root --> Theme[AppTheme]
+    Theme --> UpdateEffect[InAppUpdateEffect]
+    Theme --> ReviewEffect["InAppReviewEffect(shouldRequest = reviewReady)"]
     Theme --> Host[ShellHost]
     Launcher --> Graph[appGraph]
     Graph --> HostPages[":sample:feature:* tabs and pages"]
@@ -70,7 +73,7 @@ The sample compiles against Android SDK 37.2, selected by `COMPILE_SDK=37` and `
 - The Permissions page reads the host's installed manifest. Keep `permissionsScreen()` and `PermissionsScreen()`. Hosts assembling their own feature graph include `permissionsModule`. The standard `appToolkitModules` graph installs it.
 - Shell defaults use `BackEdgeStyle.System`. Explicit developer choices remain in effect until reset.
 - The app requests no consent itself. App Toolkit's `ConsentSessionStartup` asks UMP for the session's consent update from the first resumed activity, and the Mobile Ads SDK starts once UMP allows ad requests. An unavailable host is retried on the next resume.
-- Automatic in-app update checks in `MainViewModel` keep the session unsettled on `InAppUpdateResult.Started` and `InAppUpdateResult.HostUnavailable`, so a later activity resume can check again after a configuration change or resume an interrupted immediate update. `InAppUpdateResult.Failed`, `InAppUpdateResult.NotAvailable`, and `InAppUpdateResult.NotAllowed` settle the update check for the session.
+- Play in-app update and review orchestration lives in App Toolkit's `InAppUpdateEffect` and `InAppReviewEffect` at the `MainActivity` UI boundary under `ProvideAppToolkit`, so `MainViewModel` holds no `Activity` references, result launchers, or Play host objects. The sample controls only contextual review timing: `reviewReady` becomes true once the workspace is active, the changelog dialog is closed, and `ToolReviewReadiness` reports at least one meaningful tool interaction with no open tool sheet or active ongoing operation (SOS, Morse, Water Eject, Breathing, Flash Dimmer, Reaction Test, or Decision Wheel). Because the review effect only invokes `RequestInAppReviewUseCase` when `reviewReady` becomes true, the library counts meaningful-use sessions rather than ordinary app launches without changing its session threshold or persisted history.
 - The application module is the only place that knows the complete runtime graph, final manifest, and destination set; feature modules remain unaware of their siblings.
 - `sampleToolkitModules` loads the Toolkit defaults before the feature modules. `sampleAppModules` adds the app's settings, startup permissions, and ads overrides afterward.
 - `ShellHost` decides the start in `resolveStart` before its first frame: the Toolkit's first-launch start screens while onboarding is not done, the stored start page after. The splash screen stays up until `onReady`, so a default tab never flashes before the chosen one, and first launch no longer leaves for a second activity.

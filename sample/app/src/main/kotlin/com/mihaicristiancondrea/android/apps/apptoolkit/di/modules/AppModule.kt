@@ -25,7 +25,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
@@ -44,8 +43,6 @@ val appModule: Module = module {
     viewModel {
         MainViewModel(
             consentRepository = get(),
-            requestInAppReviewUseCase = get<RequestInAppReviewUseCase>(),
-            inAppUpdateRepository = get(),
             telemetryRepository = get(),
         )
     }

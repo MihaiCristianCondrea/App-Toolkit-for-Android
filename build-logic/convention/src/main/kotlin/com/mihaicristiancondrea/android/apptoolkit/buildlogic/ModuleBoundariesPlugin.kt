@@ -256,9 +256,12 @@ class ModuleBoundariesPlugin : Plugin<Project> {
             BANNED_FILE_SUFFIXES.firstOrNull { suffix -> file.name.endsWith(suffix) }?.let { suffix ->
                 violations += "$where is named `*$suffix`; name the file for the responsibility it owns"
             }
-            FILE_PLACEMENT.forEach { (suffix, rule) ->
-                if (file.name.endsWith(suffix) && !rule.allows(packageName)) {
-                    violations += "$where: ${rule.message}"
+            val isCompositionLocal = file.name.startsWith("Local") && packageName.endsWith(".ui.compositions")
+            if (!isCompositionLocal) {
+                FILE_PLACEMENT.forEach { (suffix, rule) ->
+                    if (file.name.endsWith(suffix) && !rule.allows(packageName)) {
+                        violations += "$where: ${rule.message}"
+                    }
                 }
             }
             VAGUE_MAPPER_REGEX.find(text)?.let { match ->

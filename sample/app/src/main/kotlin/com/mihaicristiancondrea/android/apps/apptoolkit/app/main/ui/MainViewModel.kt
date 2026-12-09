@@ -17,35 +17,22 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.InAppReviewAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.logInAppReview
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.analytics.logInAppUpdate
-
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.RequestInAppReviewUseCase
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.repositories.InAppUpdateRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateResult
 import kotlinx.coroutines.Job
 
 /**
- * Applies the stored consent at startup and runs the review and update requests raised on activity
- * resume. The session's UMP consent update is App Toolkit's own (`ConsentSessionStartup`). Guards
- * live in this ViewModel so configuration changes do not repeat completed requests. Review runs
- * once per ViewModel session; an interrupted immediate update and an update request whose host
- * became temporarily unavailable remain eligible for a later resume. The repositories are main-safe, and the update flow talks to Play on the main thread.
+ * Applies stored consent at startup for the sample host activity. The session's UMP consent update
+ * is App Toolkit's own (`ConsentSessionStartup`), and Play in-app updates and reviews run at the UI
+ * boundary through `InAppUpdateEffect` and `InAppReviewEffect`.
  */
 class MainViewModel(
     private val consentRepository: ConsentRepository,
-    private val requestInAppReviewUseCase: RequestInAppReviewUseCase,
-    private val inAppUpdateRepository: InAppUpdateRepository,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<MainUiState, MainEvent>(
     initialState = MainUiState,
@@ -55,22 +42,14 @@ class MainViewModel(
 ) {
 
     private var initialConsentJob: Job? = null
-    private var reviewJob: Job? = null
-    private var updateJob: Job? = null
-
-    private var hasRequestedReview: Boolean = false
-
-    private var isUpdateSettledForSession: Boolean = false
 
     init {
-        onEvent(MainEvent.ApplyInitialConsent)
+        onEvent(event = MainEvent.ApplyInitialConsent)
     }
 
     override fun handleEvent(event: MainEvent) {
         when (event) {
-            MainEvent.ApplyInitialConsent -> applyInitialConsent()
-            is MainEvent.RequestReview -> requestReview(host = event.host)
-            is MainEvent.RequestInAppUpdate -> requestInAppUpdate(host = event.host)
+            is MainEvent.ApplyInitialConsent -> applyInitialConsent()
         }
     }
 
@@ -90,62 +69,7 @@ class MainViewModel(
         }
     }
 
-    /** The use case records a session per call, so a resume must not ask again. */
-    private fun requestReview(host: ReviewHost) {
-        if (hasRequestedReview) return
-        hasRequestedReview = true
-
-        val hostAttributes = mapOf(ExtraKeys.HOST to host.activity::class.java.name)
-        reviewJob = reviewJob.restart {
-            launchReport(action = MainOperationNames.REQUEST_REVIEW, extra = hostAttributes) {
-                val outcome = requestInAppReviewUseCase(host = host)
-                telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.AUTOMATIC, outcome = outcome)
-                breadcrumb(
-                    message = "review_outcome",
-                    attributes = hostAttributes + (ExtraKeys.OUTCOME to outcome::class.java.simpleName),
-                )
-            }
-        }
-    }
-
-    /**
-     * Checks for an update on each resume until Play gives a settled answer. A started immediate
-     * update or a temporarily unavailable host stays unsettled, so the next normal activity resume
-     * can check or resume it as Play expects.
-     */
-    private fun requestInAppUpdate(host: InAppUpdateHost) {
-        if (isUpdateSettledForSession) {
-            breadcrumb(
-                message = "update_request_skipped",
-                attributes = mapOf(ExtraKeys.REASON to "already_settled_this_session"),
-            )
-            return
-        }
-
-        updateJob = updateJob.restart {
-            inAppUpdateRepository.requestUpdate(host = host).collectReport(
-                action = MainOperationNames.REQUEST_UPDATE,
-                onError = { isUpdateSettledForSession = true },
-            ) { result ->
-                telemetryRepository.logInAppUpdate(result = result)
-                isUpdateSettledForSession = when (result) {
-                    InAppUpdateResult.Started,
-                    InAppUpdateResult.HostUnavailable,
-                    -> false
-
-                    InAppUpdateResult.Failed,
-                    InAppUpdateResult.NotAvailable,
-                    InAppUpdateResult.NotAllowed,
-                    -> true
-                }
-            }
-        }
-    }
-
     private object ExtraKeys {
-        const val HOST: String = "host"
-        const val OUTCOME: String = "outcome"
         const val ERROR: String = "error"
-        const val REASON: String = "reason"
     }
 }

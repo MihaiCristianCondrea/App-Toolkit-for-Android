@@ -27,6 +27,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.ImmutableList
@@ -47,13 +48,18 @@ class ReactionTestToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val timeProvider: () -> Long = SystemClock::elapsedRealtime,
     private val signalDelayMs: () -> Long = { Random.nextLong(from = 1_500L, until = 5_000L) },
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
 ) : LoggedScreenViewModel<ReactionTestToolUiState, ReactionTestToolEvent>(
     initialState = ReactionTestToolUiState(),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ReactionTestToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.REACTION_TEST)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.REACTION_TEST,
+        reviewReadiness = reviewReadiness,
+    )
     private var waitingJob: Job? = null
     private var signalTimeMs: Long = 0L
 
@@ -69,6 +75,7 @@ class ReactionTestToolViewModel(
     private fun startRound() {
         if (currentState.phase == ReactionTestPhase.Waiting || currentState.phase == ReactionTestPhase.Signal) return
 
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = true)
         setState { copy(phase = ReactionTestPhase.Waiting) }
         val delayMs: Long = signalDelayMs()
         waitingJob = waitingJob.restart {
@@ -86,6 +93,7 @@ class ReactionTestToolViewModel(
         when (currentState.phase) {
             ReactionTestPhase.Waiting -> {
                 waitingJob?.cancel()
+                reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
                 setState { copy(phase = ReactionTestPhase.FalseStart) }
             }
 
@@ -98,6 +106,7 @@ class ReactionTestToolViewModel(
         // The result lands before anything is launched, so a second tap on the same signal finds the
         // round over and is ignored rather than recorded twice.
         setState { withResult(reactionTimeMs) }
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
         launchReport(action = ReactionTestToolOperationNames.FINISH_ROUND) {
             telemetryRepository.logReactionScore(reactionTimeMs = reactionTimeMs)
             usage.markUsed()
@@ -106,13 +115,20 @@ class ReactionTestToolViewModel(
 
     private fun reset() {
         waitingJob?.cancel()
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
         setState { ReactionTestToolUiState() }
     }
 
     private fun dismiss() {
         waitingJob?.cancel()
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
         setState { copy(phase = ReactionTestPhase.Idle) }
         usage.endSession()
+    }
+
+    override fun onCleared() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
+        super.onCleared()
     }
 
     /** Adds a round to the results; the average covers the last [HISTORY_SIZE] rounds. */

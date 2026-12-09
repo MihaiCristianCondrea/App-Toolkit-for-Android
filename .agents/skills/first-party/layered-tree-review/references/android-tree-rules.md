@@ -113,6 +113,7 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `ui/views/slots/`         | injectable or replaceable composable content contracts                   |
 | `ui/views/sheets/`        | bottom sheet components and their rendering contracts                    |
 | `ui/styles/`              | independent UI style and defaults declarations                           |
+| `ui/compositions/`        | Compose `CompositionLocal` bindings (`Local*.kt`) and root providers     |
 | `ui/effects/`             | UI side effects and lifecycle operations, such as main-thread posting    |
 | `ui/features/<name>/`     | a parent-owned destination or independently stateful surface (see below) |
 | `workers/`                | WorkManager workers: entry points that delegate to data or domain        |

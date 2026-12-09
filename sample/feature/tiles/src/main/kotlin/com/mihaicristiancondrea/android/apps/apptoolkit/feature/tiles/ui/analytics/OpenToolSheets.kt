@@ -18,13 +18,16 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 
 /**
  * The tools whose sheet is open, so `tool_used` can say whether a tool was used in its sheet or
  * straight on its card. The sheets register themselves while they are shown; a tool's ViewModel is
  * shared by its card and its sheet, so the sheet being open is what tells the two apart.
  */
-open class OpenToolSheets {
+open class OpenToolSheets(
+    private val reviewReadiness: ToolReviewReadiness? = null,
+) {
     private val open: MutableMap<String, Int> = mutableMapOf()
 
     /** Whether the sheet of [toolId] is open. */
@@ -35,6 +38,7 @@ open class OpenToolSheets {
     @Synchronized
     fun opened(toolId: String) {
         toolsOf(toolId).forEach { id -> open[id] = (open[id] ?: 0) + 1 }
+        reviewReadiness?.setHasOpenSheets(hasOpenSheets = open.isNotEmpty())
     }
 
     /** The sheet of [toolId] closed. */
@@ -44,6 +48,7 @@ open class OpenToolSheets {
             val count: Int = (open[id] ?: 0) - 1
             if (count > 0) open[id] = count else open.remove(id)
         }
+        reviewReadiness?.setHasOpenSheets(hasOpenSheets = open.isNotEmpty())
     }
 
     private fun toolsOf(toolId: String): Set<String> = when (toolId) {
@@ -52,5 +57,5 @@ open class OpenToolSheets {
     }
 
     /** The app's one registry, shared by the sheets and every tool's usage tracker. */
-    companion object : OpenToolSheets()
+    companion object : OpenToolSheets(reviewReadiness = ToolReviewReadiness)
 }

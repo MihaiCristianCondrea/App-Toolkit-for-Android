@@ -20,9 +20,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.activity.result.ActivityResultLauncher
-import androidx.activity.result.IntentSenderRequest
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -36,14 +33,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.MoreAppsLinkEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.PaintChipsMaterialColorsSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.AppDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.appGraph
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.startKeyFor
@@ -52,23 +50,24 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constan
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.ChangelogDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.effects.InAppReviewEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.effects.InAppUpdateEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.ui.compositions.ProvideAppToolkit
 import kotlinx.coroutines.flow.first
 import org.koin.android.ext.android.inject
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
 /**
  * The sample's only activity: [ShellHost] with the graph from `appGraph`, which draws every tab,
- * page, bar and drawer, and the first-launch start screens. Consent, review, update, the changelog
- * dialog and Paint Chips widget sheet requests run from here, where the activity is.
+ * page, bar and drawer, and the first-launch start screens. Play updates, contextual in-app review
+ * requests, the changelog dialog and Paint Chips widget sheet requests run from here through
+ * Toolkit composition effects.
  */
 class MainActivity : AppCompatActivity() {
 
@@ -76,8 +75,6 @@ class MainActivity : AppCompatActivity() {
     private val displayPreferences: DisplayPreferencesRepository by inject()
     private val telemetry: TelemetryRepository by inject()
     private val viewModel: MainViewModel by viewModel()
-    private var updateResultLauncher: ActivityResultLauncher<IntentSenderRequest> =
-        registerForActivityResult(contract = ActivityResultContracts.StartIntentSenderForResult()) {}
     private var keepSplashVisible: Boolean = true
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -88,21 +85,19 @@ class MainActivity : AppCompatActivity() {
         setShellContent()
     }
 
-    override fun onResume() {
-        super.onResume()
-        handleGmsEvents()
-    }
-
     private fun setShellContent() {
         setContent {
-            // Around everything, not only ShellHost: dialogs hosted here report telemetry too.
-            ProvideTelemetry {
+            // Around everything, not only ShellHost: effects and dialogs hosted here share
+            // telemetry, update and review bindings.
+            ProvideAppToolkit {
                 AppTheme {
                     var showChangelog by rememberSaveable { mutableStateOf(value = false) }
                     var shellReady by remember { mutableStateOf(value = false) }
                     var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
                     var workspaceReady by rememberSaveable { mutableStateOf(value = false) }
                     var revealMoreApps by rememberSaveable { mutableStateOf(value = false) }
+                    val toolsReadyForReview by ToolReviewReadiness.isReady.collectAsStateWithLifecycle()
+                    val reviewReady: Boolean = workspaceReady && !showChangelog && toolsReadyForReview
                     val graph = remember {
                         appGraph(
                             showDebugPages = BuildConfig.DEBUG,
@@ -112,6 +107,10 @@ class MainActivity : AppCompatActivity() {
                         )
                     }
                     MoreAppsLinkEffect(onMoreAppsLink = { revealMoreApps = true })
+                    InAppUpdateEffect()
+                    InAppReviewEffect(
+                        shouldRequest = reviewReady,
+                    )
 
                     val shellSnackbars = remember { SnackbarHostState() }
                     MessageHost(
@@ -176,17 +175,6 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    private fun handleGmsEvents() {
-        viewModel.onEvent(
-            event = MainEvent.RequestReview(host = ReviewHost(activity = this))
-        )
-        viewModel.onEvent(
-            event = MainEvent.RequestInAppUpdate(
-                host = InAppUpdateHost(activity = this, updateResultLauncher = updateResultLauncher)
-            )
-        )
     }
 
     private companion object {

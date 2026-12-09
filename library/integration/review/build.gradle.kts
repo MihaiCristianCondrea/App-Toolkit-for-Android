@@ -19,6 +19,7 @@ import com.mihaicristiancondrea.android.apptoolkit.buildlogic.VersioningExtensio
 
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.compose)
     id("com.mihaicristiancondrea.android.apptoolkit.versioning")
     id("com.mihaicristiancondrea.android.apptoolkit.unit-test")
     id("com.mihaicristiancondrea.android.apptoolkit.jvm-target")
@@ -35,14 +36,37 @@ android {
     defaultConfig {
         minSdk = versioning.minSdk
     }
+
+    buildFeatures {
+        compose = true
+    }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // Robolectric reaches into these JDK internals; newer JDKs close them by default.
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
     implementation(project(":library:core:system"))
+    implementation(project(":library:integration:update"))
     testImplementation(project(":library:core:testing"))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
     api(project(":library:core:common"))
     // The ready-made product analytics in `ui/analytics` report through its `AnalyticsReporter`.
     api(project(":library:core:telemetry"))
     api(project(":library:core:datastore"))
+    api(project(":library:core:ui"))
     implementation(libs.google.play.review.ktx)
 }

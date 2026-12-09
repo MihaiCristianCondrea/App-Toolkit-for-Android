@@ -25,6 +25,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.breathing.contracts.BreathingToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.breathing.states.BreathingToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.coroutines.Job
@@ -37,13 +38,18 @@ import kotlinx.coroutines.flow.onStart
 class BreathingToolViewModel(
     private val repository: BreathingRepository,
     telemetryRepository: TelemetryRepository,
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
 ) : LoggedScreenViewModel<BreathingToolUiState, BreathingToolEvent>(
     initialState = BreathingToolUiState(),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "BreathingToolViewModel",
 ) {
-    private val usage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.BREATHING)
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.BREATHING,
+        reviewReadiness = reviewReadiness,
+    )
     private var sessionJob: Job? = null
 
     override fun handleEvent(event: BreathingToolEvent) {
@@ -54,6 +60,7 @@ class BreathingToolViewModel(
     }
 
     private fun startSession() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.BREATHING, active = true)
         sessionJob = sessionJob.restart {
             repository.breathingState
                 .onStart { repository.start() }
@@ -68,9 +75,15 @@ class BreathingToolViewModel(
         sessionJob?.cancel()
         sessionJob = null
         usage.endSession()
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.BREATHING, active = false)
         launchReport(action = BreathingToolOperationNames.STOP_SESSION) {
             repository.stop()
         }
         setState { BreathingToolUiState() }
+    }
+
+    override fun onCleared() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.BREATHING, active = false)
+        super.onCleared()
     }
 }

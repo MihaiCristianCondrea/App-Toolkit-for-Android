@@ -8,6 +8,7 @@ Acts as the host-facing entry point and composition root for reusable AppToolkit
 
 - `appToolkitModules`, the single entry point returning the toolkit's whole Koin graph. Its `defaultAdsEnabled` argument controls the fresh-install default; stored choices take priority.
 - `appToolkitFoundationModules`, `appToolkitFeatureModules`, and `appToolkitSettingsModules`, the granular lists `appToolkitModules` composes.
+- `ProvideAppToolkit` (`ui/compositions`), the root Compose composition boundary that resolves and provides `LocalTelemetry`, `LocalInAppUpdateRepository`, and `LocalRequestInAppReview` from Koin (with safe defaults when Koin is absent, such as in previews).
 - `toolkitGraph { }` and `ShellGraphBuilder.toolkitScreens()`, which register the Toolkit's pages in an app's shell graph. See [Navigation](#navigation).
 - Host-to-library composition using `AppToolkitHostBuildConfig` and overridable host bindings (`LegalLinks`, `StartupPermissions`, `ApplicationStartup`, `StartupDestinations`, `SettingsLocalDataSource`, `SettingsSearchDataSource`, and `OnboardingPagesDataSource`).
 - Common host defaults contributed through manifest/resource merging: the AppCompat application theme, RTL/window behavior, backup and data-extraction rules, locale configuration resource, splash resources, shared colors, and host identity fallbacks.
@@ -28,7 +29,7 @@ All dependencies are exported with `api`, making this a convenience module rathe
 
 ## Used by
 
-- `:sample`, which loads the assembled DI modules and builds its graph with `toolkitGraph { }`.
+- `:sample`, which loads the assembled DI modules, wraps its root UI in `ProvideAppToolkit`, and builds its graph with `toolkitGraph { }`.
 
 ## Flow chart
 
@@ -45,6 +46,8 @@ flowchart TD
     Settings --> SettingsVMs[Settings ViewModels and search entries]
     Features --> FeatureVMs[Feature repositories and ViewModels]
     Features --> Integrations[SDK-backed integrations]
+    Host --> RootCompose["ProvideAppToolkit { }"]
+    RootCompose --> Locals[LocalTelemetry, LocalInAppUpdateRepository, LocalRequestInAppReview]
     Host --> Graph["toolkitGraph { }"]
     Graph --> Pages[Toolkit pages, unless the app registered the key]
     Pages --> Screens[Toolkit screens in the page frame]
@@ -53,14 +56,14 @@ flowchart TD
 
 ## Architectural decisions
 
-- This module is a composition boundary, not an implementation layer: constructors, SDK behavior, and Koin bindings remain owned by their source modules; this module only assembles their public DI modules. The Ktor `HttpClient` is the one binding written here, because `:library:core:network` has no Koin dependency.
+- This module is a composition boundary, not an implementation layer: constructors, SDK behavior, and Koin bindings remain owned by their source modules; this module only assembles their public DI modules and root composition locals (`ProvideAppToolkit`). The Ktor `HttpClient` is the one binding written here, because `:library:core:network` has no Koin dependency.
 - The all-in-one `appToolkitModules` entry point includes every toolkit-owned binding. A host still supplies its required settings and onboarding extensions (`SettingsLocalDataSource`, `OnboardingPagesDataSource`) and may add or replace settings search rows with named `SettingsSearchDataSource` bindings; granular factories remain public for hosts intentionally building a partial graph.
 - All production child modules are `api` dependencies so a host can configure their public types; this convenience intentionally trades away strict implementation hiding.
 - Manifest and resource values are overridable defaults. Product identity and policy remain owned by the consuming application, which has higher merger priority.
 
 ## Public contracts
 
-- `appToolkitModules`, the three DI module-list factories it composes, `toolkitGraph`, and `toolkitScreens`.
+- `appToolkitModules`, the three DI module-list factories it composes, `ProvideAppToolkit`, `toolkitGraph`, and `toolkitScreens`.
 - Transitive APIs from all `api(project(...))` dependencies are also visible to consumers.
 
 ### Manifest and resource defaults

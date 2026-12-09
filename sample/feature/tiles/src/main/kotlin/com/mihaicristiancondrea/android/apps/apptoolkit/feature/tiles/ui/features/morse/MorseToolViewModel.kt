@@ -27,6 +27,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 
@@ -42,6 +43,7 @@ class MorseToolViewModel(
     private val repository: MorseRepository,
     telemetryRepository: TelemetryRepository,
     private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
     initialState = repository.stateFor(
         input = savedStateHandle[INPUT_KEY] ?: MorseRepository.SOS_MESSAGE,
@@ -51,8 +53,16 @@ class MorseToolViewModel(
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "MorseToolViewModel",
 ) {
-    private val sosUsage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.SOS)
-    private val morseUsage = ToolUsageTracker(telemetryRepository, ToolkitTileIds.MORSE)
+    private val sosUsage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.SOS,
+        reviewReadiness = reviewReadiness,
+    )
+    private val morseUsage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.MORSE,
+        reviewReadiness = reviewReadiness,
+    )
 
     init {
         observePlayback()
@@ -76,6 +86,7 @@ class MorseToolViewModel(
 
     private fun observePlayback() {
         repository.state.collectReport(action = MorseToolOperationNames.OBSERVE_PLAYBACK) { playback ->
+            reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = playback.isActive)
             setState { copy(playback = playback) }
         }
     }
@@ -99,12 +110,18 @@ class MorseToolViewModel(
         stopMessage()
         sosUsage.endSession()
         morseUsage.endSession()
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = false)
     }
 
     private fun stopMessage() {
         launchReport(action = MorseToolOperationNames.STOP_MESSAGE) {
             repository.stop()
         }
+    }
+
+    override fun onCleared() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = false)
+        super.onCleared()
     }
 
     private companion object {

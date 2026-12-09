@@ -20,34 +20,64 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import kotlinx.collections.immutable.toImmutableList
 import kotlin.random.Random
 
-class WheelToolViewModel(telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(), private val choose: (Int) -> Int = { Random.nextInt(it) },
+class WheelToolViewModel(
+    telemetryRepository: TelemetryRepository,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val choose: (Int) -> Int = { Random.nextInt(it) },
+    private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness,
 ) : LoggedScreenViewModel<WheelToolUiState, WheelToolEvent>(
-    initialState = WheelToolUiState(), telemetryRepository = telemetryRepository,
-    screenName = PLAY_SCREEN.name, viewModelName = "WheelToolViewModel",
+    initialState = WheelToolUiState(),
+    telemetryRepository = telemetryRepository,
+    screenName = PLAY_SCREEN.name,
+    viewModelName = "WheelToolViewModel",
 ) {
-    private val usage = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker(telemetryRepository, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds.DECISION_WHEEL)
-    init { updateChoices(savedStateHandle["choices"] ?: "") }
+    private val usage = ToolUsageTracker(
+        telemetryRepository = telemetryRepository,
+        toolId = ToolkitTileIds.DECISION_WHEEL,
+        reviewReadiness = reviewReadiness,
+    )
+
+    init {
+        updateChoices(savedStateHandle["choices"] ?: "")
+    }
+
     override fun handleEvent(event: WheelToolEvent) {
         when (event) {
             is WheelToolEvent.ChoicesChanged -> if (!currentState.spinning && event.text.length <= 1000) updateChoices(event.text)
             WheelToolEvent.Spin -> {
                 if (!currentState.valid || currentState.spinning) return
+                reviewReadiness.setOperationActive(toolId = ToolkitTileIds.DECISION_WHEEL, active = true)
                 usage.markUsed()
                 val picked = choose(currentState.choices.size)
                 val target = 360f - (picked + .5f) * 360f / currentState.choices.size
                 setState { copy(spinning = true, winner = choices[picked], target = rotation + 1800f + ((target - rotation % 360f + 360f) % 360f)) }
             }
-            WheelToolEvent.Settled -> setState { copy(spinning = false, rotation = target) }
-            WheelToolEvent.Dismiss -> { setState { copy(spinning = false, rotation = target) }; usage.endSession() }
+            WheelToolEvent.Settled -> {
+                reviewReadiness.setOperationActive(toolId = ToolkitTileIds.DECISION_WHEEL, active = false)
+                setState { copy(spinning = false, rotation = target) }
+            }
+            WheelToolEvent.Dismiss -> {
+                reviewReadiness.setOperationActive(toolId = ToolkitTileIds.DECISION_WHEEL, active = false)
+                setState { copy(spinning = false, rotation = target) }
+                usage.endSession()
+            }
         }
     }
+
+    override fun onCleared() {
+        reviewReadiness.setOperationActive(toolId = ToolkitTileIds.DECISION_WHEEL, active = false)
+        super.onCleared()
+    }
+
     private fun updateChoices(text: String) {
         val choices = text.lineSequence().map(String::trim).filter(String::isNotEmpty).toList().toImmutableList()
         savedStateHandle["choices"] = text

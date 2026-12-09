@@ -67,6 +67,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.Module
@@ -75,13 +76,26 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 val tilesModule: Module = module {
+    single<ToolReviewReadiness> { ToolReviewReadiness }
     single<BellAudioDataSource> { AndroidBellAudioDataSource(context = androidContext(), dispatchers = get()) }
     single<BellShakeDataSource> { AndroidBellShakeDataSource(context = androidContext(), dispatchers = get()) }
     single<BellRepository> { DefaultBellRepository(audio = get(), sensors = get()) }
     viewModel { BellToolViewModel(repository = get(), telemetryRepository = get()) }
     single<WaterEjectRepository> { SpeakerWaterEjectRepository(context = androidContext(), dispatchers = get()) }
-    viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel(telemetryRepository = get(), savedStateHandle = get()) }
+    viewModel {
+        com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.WaterEjectToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
+        com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.WheelToolViewModel(
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
     single<TorchDataSource> { AndroidTorchDataSource(context = androidContext()) }
     single<BreathingHapticsDataSource> {
         AndroidBreathingHapticsDataSource(context = androidContext())
@@ -136,14 +150,22 @@ val tilesModule: Module = module {
     viewModel { CounterToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { CompassToolViewModel(repository = get(), telemetryRepository = get()) }
     viewModel { LevelToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { BreathingToolViewModel(repository = get(), telemetryRepository = get()) }
-    viewModel { MorseToolViewModel(repository = get(), telemetryRepository = get(), savedStateHandle = get()) }
+    viewModel { BreathingToolViewModel(repository = get(), telemetryRepository = get(), reviewReadiness = get()) }
+    viewModel {
+        MorseToolViewModel(
+            repository = get(),
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
     viewModel {
         FlashDimmerToolViewModel(
             torchRepository = get(),
             controlTorch = get(),
             telemetryRepository = get(),
+            reviewReadiness = get(),
         )
     }
-    viewModel { ReactionTestToolViewModel(telemetryRepository = get()) }
+    viewModel { ReactionTestToolViewModel(telemetryRepository = get(), reviewReadiness = get()) }
 }
