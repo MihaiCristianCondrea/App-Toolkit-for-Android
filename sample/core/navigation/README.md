@@ -9,7 +9,7 @@ The sample's route keys: the Navigation3 keys of its tabs and pages, with the pe
 - `QuickToolsScreen`, `MeasureScreen` and `PlayScreen`, the three tabs, each with the `ROUTE_ID` the startup-page setting stores.
 - `ComponentsScreen`, the debug components page, with its `ROUTE_ID`, and `ArticleDemoScreen`, the article app bar demo it opens.
 - `MaterialColorsLink` in `ui/navigation`: the link contract a Paint Chips widget chip sends for a `SystemColor`. `intentFor` builds the intent whose data (`apptoolkit://system-color/A1/500`) names the colour, and `colorOf` reads it back in `MainActivity`.
-- `MoreAppsLink` in `ui/navigation`: the link contract the App Icons widget header sends to open the More apps bottom sheet in `MainActivity`. `intentFor` builds the `ACTION_OPEN_MORE_APPS` intent with `apptoolkit://more-apps` data, and `matches` validates it in `MainActivity`.
+- `MoreAppsLink` in `ui/navigation`: the link contract the App Icons widget's arrow sends to open Quick Tools at its More apps section in `MainActivity`. `intentFor` builds the `ACTION_OPEN_MORE_APPS` intent with `apptoolkit://more-apps` data, and `matches` validates it in `MainActivity`.
 - `SystemPalette`, `SystemShade` and `SystemColor` in `ui/models`: Android 12's five dynamic palettes with the public `android.R.color.system_*` resource of each of their 13 tones. They are the link's payload, and the Paint Chips widget and the Material Colors tool both read the resources from here, so the 65 resources are listed once.
 
 Each key is in its own file under `ui/navigation/keys` and keeps an explicit `@SerialName`. The names are the ones the keys had in `:sample:app`, so back stacks saved before the move restore.

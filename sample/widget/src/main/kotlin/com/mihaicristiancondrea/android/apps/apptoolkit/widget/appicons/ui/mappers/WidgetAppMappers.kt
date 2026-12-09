@@ -17,18 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers
 
-import android.content.Intent
-import android.net.Uri
-import androidx.core.net.toUri
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.models.WidgetApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
 
 internal fun WidgetApp.toWidgetAppEntry(): WidgetAppEntry = WidgetAppEntry(
     app = app,
     icon = icon,
-    destination = launchIntent ?: Intent(
-        Intent.ACTION_VIEW,
-        "https://play.google.com/store/apps/details?id=${Uri.encode(app.packageName)}".toUri(),
-    ),
-    isInstalled = launchIntent != null,
+    launchIntent = launchIntent,
 )

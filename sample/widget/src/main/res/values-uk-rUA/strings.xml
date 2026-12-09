@@ -17,11 +17,10 @@
 <resources>
     <string name="paint_chips_widget_description">Динамічні кольори ваших шпалер у вигляді сітки підписаних зразків.</string>
     <string name="widget_apps_description">Швидко відкривайте рекомендовані застосунки від Mihai-Cristian Condrea.</string>
-    <string name="widget_apps_empty_message">Зараз немає доступних додатків.</string>
+    <string name="widget_apps_empty_message">Поки немає встановлених застосунків.</string>
     <string name="widget_apps_error_message">Зараз не вдається завантажити застосунки.</string>
     <string name="widget_apps_error_retry">Спробувати ще раз</string>
     <string name="widget_apps_header_title">Інші додатки</string>
-    <string name="widget_apps_installed_content_description">%1$s, встановлено</string>
     <string name="widget_apps_loading_message">Завантаження…</string>
     <string name="widget_apps_open_more_apps">Відкрити Інші додатки в App Toolkit</string>
     <string name="widget_apps_refresh">Оновити</string>

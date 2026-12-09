@@ -17,11 +17,10 @@
 <resources>
     <string name="paint_chips_widget_description">Динамические цвета ваших обоев в виде сетки подписанных образцов.</string>
     <string name="widget_apps_description">Быстро открывайте рекомендуемые приложения от Mihai-Cristian Condrea.</string>
-    <string name="widget_apps_empty_message">Сейчас нет доступных приложений.</string>
+    <string name="widget_apps_empty_message">Пока нет установленных приложений.</string>
     <string name="widget_apps_error_message">Сейчас не удаётся загрузить приложения.</string>
     <string name="widget_apps_error_retry">Повторить</string>
     <string name="widget_apps_header_title">Другие приложения</string>
-    <string name="widget_apps_installed_content_description">%1$s, установлено</string>
     <string name="widget_apps_loading_message">Загрузка…</string>
     <string name="widget_apps_open_more_apps">Открыть Другие приложения в App Toolkit</string>
     <string name="widget_apps_refresh">Обновить</string>

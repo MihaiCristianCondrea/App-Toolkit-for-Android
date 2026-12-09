@@ -24,7 +24,7 @@ import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.components.FilledButton
+import androidx.glance.appwidget.components.CircleIconButton
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.background
 import androidx.glance.layout.Alignment
@@ -46,7 +46,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
 /**
- * Empty state displayed when the developer catalog succeeds with zero entries.
+ * Empty state shown when none of the developer's apps is installed, or the catalog has none. Its
+ * refresh button checks again after an app is installed.
  */
 @Composable
 internal fun AppIconsWidgetEmpty(
@@ -91,10 +92,12 @@ internal fun AppIconsWidgetEmpty(
                 )
                 if (layoutSpec.showStateMessage) {
                     Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.STATE_ITEM_SPACING))
-                    FilledButton(
-                        text = strings.refreshLabel,
+                    CircleIconButton(
+                        imageProvider = ImageProvider(R.drawable.ic_widget_refresh),
+                        contentDescription = strings.refreshLabel,
                         onClick = actionRunCallback<RefreshAppIconsWidgetAction>(),
-                        maxLines = 1,
+                        backgroundColor = GlanceTheme.colors.primary,
+                        contentColor = GlanceTheme.colors.onPrimary,
                     )
                 }
             }

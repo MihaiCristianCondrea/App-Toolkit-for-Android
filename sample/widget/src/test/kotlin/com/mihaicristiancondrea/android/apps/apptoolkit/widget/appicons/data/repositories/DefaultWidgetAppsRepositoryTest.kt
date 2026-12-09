@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories
 
+import android.content.Intent
 import android.graphics.Bitmap
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
@@ -29,6 +30,7 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import io.mockk.verify
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
@@ -61,14 +63,40 @@ class DefaultWidgetAppsRepositoryTest {
         shortDescription = "",
     )
     private val icon = mockk<Bitmap>()
+    private val launchIntent = mockk<Intent>()
 
     init {
         every { bitmapBudget.iconSizePxFor(any()) } returns 96
-        coEvery { installedApps.getLaunchIntent(any()) } returns null
+        coEvery { installedApps.getLaunchIntent(any()) } returns launchIntent
         coEvery { local.installedIcon(any(), any()) } returns null
         coEvery { remote.icon(any(), any()) } returns null
         coEvery { local.fallbackIcon(any()) } returns icon
         coEvery { catalog.fetchDeveloperApps() } returns listOf(app)
+    }
+
+    @Test
+    fun `only installed apps are kept, before any icon loads`() = runTest {
+        val installed = app.copy(name = "Installed", packageName = "example.installed")
+        val missing = app.copy(name = "Missing", packageName = "example.missing")
+        coEvery { catalog.fetchDeveloperApps() } returns listOf(installed, missing)
+        coEvery { installedApps.getLaunchIntent(missing.packageName) } returns null
+        coEvery { remote.icon(any(), any()) } returns icon
+
+        val loaded = repository.fetchApps()
+
+        assertEquals(listOf(installed), loaded.map { it.app })
+        assertSame(launchIntent, loaded.single().launchIntent)
+        verify(exactly = 1) { bitmapBudget.iconSizePxFor(1) }
+        coVerify(exactly = 0) { local.installedIcon(missing.packageName, any()) }
+    }
+
+    @Test
+    fun `a catalog with no installed app loads no icons`() = runTest {
+        coEvery { installedApps.getLaunchIntent(any()) } returns null
+
+        assertTrue(repository.fetchApps().isEmpty())
+        coVerify(exactly = 0) { local.installedIcon(any(), any()) }
+        coVerify(exactly = 0) { remote.icon(any(), any()) }
     }
 
     @Test

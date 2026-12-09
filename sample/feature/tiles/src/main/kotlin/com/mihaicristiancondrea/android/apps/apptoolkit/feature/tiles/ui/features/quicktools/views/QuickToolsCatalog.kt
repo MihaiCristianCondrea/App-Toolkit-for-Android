@@ -67,6 +67,7 @@ import kotlinx.collections.immutable.ImmutableList
  * @param live Supplies current live sensor and flashlight readings for overview cards.
  * @param onFlashLevel Applies flashlight dimming gestures from the Flashlight overview card.
  * @param footer Host content placed after the final section while [searchQuery] is blank.
+ * @param revealFooter Scrolls the footer section into view, then calls [onFooterRevealed].
  * @param onAddPaintChipsWidget Offered by the Material Colors dialog when available.
  */
 @Composable
@@ -79,6 +80,8 @@ internal fun QuickToolsCatalog(
     onFlashLevel: (Int) -> Unit,
     footer: @Composable () -> Unit,
     onAddPaintChipsWidget: (() -> Boolean)? = null,
+    revealFooter: Boolean = false,
+    onFooterRevealed: () -> Unit = {},
 ) {
     val showAds = rememberAdsEnabled()
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -110,6 +113,8 @@ internal fun QuickToolsCatalog(
                     padding = contentPadding,
                     modifier = Modifier.testTag("workspace_quick_tools"),
                     footer = footer,
+                    revealFooter = revealFooter,
+                    onFooterRevealed = onFooterRevealed,
                 ) {
                     if (filtered.isEmpty()) EmptyFilterCard()
                     filtered.forEach { category ->

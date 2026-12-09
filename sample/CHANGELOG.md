@@ -11,7 +11,7 @@
 
 ### Improved
 
-- Redesigned the App Icons home screen widget into an adaptive, scrollable app catalog with dynamic colours, a compact More apps header that opens the catalog sheet, an on-demand refresh button, app names when space permits, and installed indicators across light and dark themes.
+- Redesigned the App Icons home screen widget into an adaptive, scrollable grid of the apps you have installed, with dynamic colours and app names when space permits. Tap an app to open it, the refresh button to update the list, or the arrow to open More apps in Quick Tools.
 - Section icons in Quick Tools and Measure now match the colours of the tools beneath them, and Unit Converter shares the pink palette with Tip & Bill Splitter.
 - Find and open any available tool by searching from Quick Tools, Measure or Play & Decide.
 - The widget picker shows the apps widget as it looks on your home screen: a grid of app icons in your wallpaper's colours.

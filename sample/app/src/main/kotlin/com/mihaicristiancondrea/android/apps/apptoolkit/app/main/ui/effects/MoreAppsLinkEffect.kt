@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views
+package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects
 
 import android.content.Intent
 import androidx.activity.ComponentActivity
@@ -29,56 +29,36 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.core.util.Consumer
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.appIconsAppEntryEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MoreAppsLink
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsBottomSheet
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 
 /**
- * Listens for App Icons widget header intents on the host activity and presents
- * [MoreAppsBottomSheet] once the workspace is ready.
+ * Calls [onMoreAppsLink] for each App Icons widget [MoreAppsLink] the activity receives: the one it
+ * was launched with, once across configuration changes, and any that arrive while it runs.
  *
- * The launch intent is inspected once across configuration changes so rotating or dismissing
- * the sheet does not re-open it or log a duplicate `app_entry`. New intents delivered while
- * the activity is running open the sheet in place. Unrecognized links are ignored.
- *
- * @param workspaceReady Whether startup has completed and a workspace is active underneath.
+ * The shell's deep link opens Quick Tools for the same intent; this only asks Quick Tools to scroll
+ * to its More apps section.
  */
 @Composable
-internal fun AppIconsMoreAppsSheet(
-    workspaceReady: Boolean,
-) {
+internal fun MoreAppsLinkEffect(onMoreAppsLink: () -> Unit) {
     val activity = LocalActivity.current as? ComponentActivity
-    val telemetry = LocalTelemetry.current
     var launchHandled by rememberSaveable { mutableStateOf(value = false) }
-    var showSheet by rememberSaveable { mutableStateOf(value = false) }
-
+    val currentOnMoreAppsLink by rememberUpdatedState(newValue = onMoreAppsLink)
     val handleIntent: (Intent) -> Unit = { intent ->
-        if (MoreAppsLink.matches(intent = intent)) {
-            telemetry.logEvent(event = appIconsAppEntryEvent())
-            showSheet = true
-        }
+        if (MoreAppsLink.matches(intent = intent)) currentOnMoreAppsLink()
     }
-    val currentHandleIntent by rememberUpdatedState(newValue = handleIntent)
 
     LaunchedEffect(activity) {
         if (!launchHandled) {
             launchHandled = true
-            activity?.intent?.let(currentHandleIntent)
+            activity?.intent?.let(handleIntent)
         }
     }
 
     if (activity != null) {
         DisposableEffect(activity) {
-            val listener = Consumer<Intent> { intent -> currentHandleIntent(intent) }
+            val listener = Consumer<Intent> { intent -> handleIntent(intent) }
             activity.addOnNewIntentListener(listener)
             onDispose { activity.removeOnNewIntentListener(listener) }
         }
-    }
-
-    if (workspaceReady && showSheet) {
-        MoreAppsBottomSheet(
-            onDismissRequest = { showSheet = false },
-        )
     }
 }

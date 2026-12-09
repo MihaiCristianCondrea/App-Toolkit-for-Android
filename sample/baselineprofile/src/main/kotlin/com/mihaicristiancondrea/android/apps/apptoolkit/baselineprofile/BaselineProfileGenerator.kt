@@ -70,8 +70,8 @@ class BaselineProfileGenerator {
     }
 
     /**
-     * Widget-to-app sheet entry paths (Material Colors from Paint Chips and More Apps from App
-     * Icons) followed by navigation drawer traversal into Settings and Display.
+     * Widget-to-app entry paths (the Material Colors sheet from Paint Chips and Quick Tools' More apps
+     * section from App Icons) followed by navigation drawer traversal into Settings and Display.
      */
     @Test
     fun sheetsAndSettingsJourneys() = rule.collect(
@@ -80,7 +80,7 @@ class BaselineProfileGenerator {
         stableIterations = 2,
     ) {
         openAndScrollMaterialColorsSheet()
-        openAndCloseMoreAppsSheet()
+        openMoreAppsFromWidgetLink()
         openSettingsAndDisplay()
     }
 }

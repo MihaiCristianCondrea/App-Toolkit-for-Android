@@ -29,18 +29,17 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
 import kotlinx.collections.immutable.ImmutableList
 
 /**
- * Vertically scrollable adaptive grid clipped to the inner rounded container corners.
+ * Vertically scrollable adaptive grid of the installed apps, clipped to the inner rounded
+ * container corners.
  */
 @Composable
 internal fun AppIconsWidgetGrid(
     apps: ImmutableList<WidgetAppEntry>,
     layoutSpec: AppIconsWidgetLayoutSpec,
-    strings: AppIconsWidgetStrings,
 ) {
     Box(
         modifier = GlanceModifier
@@ -64,7 +63,6 @@ internal fun AppIconsWidgetGrid(
                     AppIconsWidgetItem(
                         entry = entry,
                         layoutSpec = layoutSpec,
-                        strings = strings,
                     )
                 }
             }

@@ -22,10 +22,10 @@ import android.graphics.Bitmap
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 
+/** An installed app's tile: its catalog entry, its icon and the intent that launches it. */
 @Immutable
 internal data class WidgetAppEntry(
     val app: AppSummary,
     val icon: Bitmap,
-    val destination: Intent,
-    val isInstalled: Boolean,
+    val launchIntent: Intent,
 )

@@ -64,17 +64,18 @@ class AppIconsWidgetContentTest {
     }
 
     @Test
-    fun `empty state renders empty message and refresh button`() = runGlanceAppWidgetUnitTest {
+    fun `empty state renders empty message and an icon-only refresh button`() = runGlanceAppWidgetUnitTest {
         setContext(context)
         setAppWidgetSize(AppIconsWidgetDefaults.SIZE_3X3)
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Empty) }
 
         onNode(hasTextEqualTo(context.getString(R.string.widget_apps_empty_message))).assertExists()
-        onNode(
+        onNode(hasTextEqualTo(context.getString(R.string.widget_apps_refresh))).assertDoesNotExist()
+        onAllNodes(
             hasRunCallbackClickAction<RefreshAppIconsWidgetAction>() and
-                hasAnyDescendant(hasTextEqualTo(context.getString(R.string.widget_apps_refresh))),
-        ).assertExists()
+                hasAnyDescendant(hasContentDescription(context.getString(R.string.widget_apps_refresh))),
+        ).assertCountEquals(2)
     }
 
     @Test
@@ -102,8 +103,12 @@ class AppIconsWidgetContentTest {
         onNode(hasTextEqualTo("App 1")).assertExists()
         onNode(hasTextEqualTo("App 10")).assertExists()
         onNode(hasTextEqualTo("App 14")).assertExists()
-        onNode(hasContentDescription(context.getString(R.string.widget_apps_open_more_apps)))
-            .assertHasStartActivityClickAction(MoreAppsLink.intentFor(context.packageName))
+        onNode(
+            hasStartActivityClickAction(MoreAppsLink.intentFor(context.packageName)) and
+                hasAnyDescendant(hasContentDescription(context.getString(R.string.widget_apps_open_more_apps))),
+        ).assertExists()
+        // Only the arrow opens More apps; the title is a label, not a second way in.
+        onAllNodes(hasStartActivityClickAction(MoreAppsLink.intentFor(context.packageName))).assertCountEquals(1)
     }
 
     @Test
@@ -139,43 +144,27 @@ class AppIconsWidgetContentTest {
     }
 
     @Test
-    fun `installed apps launch directly with installed indicator and uninstalled apps open Play Store`() = runGlanceAppWidgetUnitTest {
+    fun `a tile launches its installed app directly`() = runGlanceAppWidgetUnitTest {
         setContext(context)
         setAppWidgetSize(AppIconsWidgetDefaults.SIZE_4X4)
         val launchIntent = Intent("com.example.LAUNCH_INSTALLED_APP")
-        val icon = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888)
-        val installedEntry = WidgetApp(
+        val entry = WidgetApp(
             app = AppSummary(
                 name = "Installed App",
                 packageName = "com.example.installed",
                 iconUrl = "",
                 shortDescription = "",
             ),
-            icon = icon,
+            icon = Bitmap.createBitmap(16, 16, Bitmap.Config.ARGB_8888),
             launchIntent = launchIntent,
-        ).toWidgetAppEntry()
-        val uninstalledEntry = WidgetApp(
-            app = AppSummary(
-                name = "Store App",
-                packageName = "com.example.uninstalled",
-                iconUrl = "",
-                shortDescription = "",
-            ),
-            icon = icon,
-            launchIntent = null,
         ).toWidgetAppEntry()
 
         provideComposable {
-            AppIconsWidgetContent(
-                state = AppIconsWidgetState.Content(listOf(installedEntry, uninstalledEntry).toImmutableList()),
-            )
+            AppIconsWidgetContent(state = AppIconsWidgetState.Content(listOf(entry).toImmutableList()))
         }
 
-        val installedDesc = context.getString(R.string.widget_apps_installed_content_description, "Installed App")
-        onNode(hasContentDescription(installedDesc))
+        onNode(hasContentDescription("Installed App"))
             .assertHasStartActivityClickAction(launchIntent)
-        onNode(hasContentDescription("Store App"))
-            .assertHasStartActivityClickAction(uninstalledEntry.destination)
     }
 
     private fun sampleEntries(count: Int) = List(count) { index ->
@@ -189,7 +178,7 @@ class AppIconsWidgetContentTest {
                 shortDescription = "",
             ),
             icon = icon,
-            launchIntent = if (number % 2 == 1) Intent("com.example.OPEN_$number") else null,
+            launchIntent = Intent("com.example.OPEN_$number"),
         ).toWidgetAppEntry()
     }.toImmutableList()
 }

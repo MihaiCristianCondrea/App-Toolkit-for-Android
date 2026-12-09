@@ -21,9 +21,9 @@ import android.content.Intent
 import android.graphics.Bitmap
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 
-/** Loaded widget data. Destination selection and rendering belong to the UI. */
+/** An installed app the widget shows, with its icon and the intent that launches it. */
 internal data class WidgetApp(
     val app: AppSummary,
     val icon: Bitmap,
-    val launchIntent: Intent?,
+    val launchIntent: Intent,
 )

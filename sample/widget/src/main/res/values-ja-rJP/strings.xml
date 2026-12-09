@@ -17,11 +17,10 @@
 <resources>
     <string name="paint_chips_widget_description">壁紙のダイナミック カラーを、ラベル付きのチップのグリッドで表示します。</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea の注目アプリをすばやく開きます。</string>
-    <string name="widget_apps_empty_message">現在利用できるアプリはありません。</string>
+    <string name="widget_apps_empty_message">インストール済みのアプリはまだありません。</string>
     <string name="widget_apps_error_message">現在アプリを読み込めません。</string>
     <string name="widget_apps_error_retry">再試行</string>
     <string name="widget_apps_header_title">その他のアプリ</string>
-    <string name="widget_apps_installed_content_description">%1$s、インストール済み</string>
     <string name="widget_apps_loading_message">読み込み中…</string>
     <string name="widget_apps_open_more_apps">App Toolkit でその他のアプリを開く</string>
     <string name="widget_apps_refresh">更新</string>

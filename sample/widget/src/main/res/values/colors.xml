@@ -22,6 +22,4 @@
     <color name="app_icons_widget_preview_on_surface">#FF1D1B20</color>
     <color name="app_icons_widget_preview_on_surface_variant">#FF49454F</color>
     <color name="app_icons_widget_preview_on_secondary_container">#FF1D192B</color>
-    <color name="app_icons_widget_preview_primary">#FF6750A4</color>
-    <color name="app_icons_widget_preview_on_primary">#FFFFFFFF</color>
 </resources>

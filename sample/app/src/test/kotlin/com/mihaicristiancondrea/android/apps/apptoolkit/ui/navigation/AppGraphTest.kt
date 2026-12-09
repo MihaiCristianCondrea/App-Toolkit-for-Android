@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation
 import android.content.Intent
 import android.net.Uri
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MoreAppsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
@@ -265,5 +266,26 @@ class AppGraphTest {
 
         assertNull(graph().keyFor(chip))
         assertNull(graph().entryPointFor(chip))
+    }
+
+    @Test
+    fun `the App Icons widget arrow opens Quick Tools as an app icons widget entry`() {
+        val uri = mockk<Uri> {
+            every { scheme } returns MoreAppsLink.SCHEME
+            every { host } returns MoreAppsLink.HOST
+            every { pathSegments } returns emptyList()
+        }
+        val arrow = mockk<Intent> {
+            every { action } returns MoreAppsLink.ACTION_OPEN_MORE_APPS
+            every { data } returns uri
+        }
+        val unrelated = mockk<Intent> {
+            every { action } returns Intent.ACTION_VIEW
+            every { data } returns uri
+        }
+
+        assertEquals(QuickToolsScreen, graph().keyFor(arrow))
+        assertEquals(AppNavigationConstants.APP_ICONS_ENTRY_POINT, graph().entryPointFor(arrow))
+        assertNull(graph().keyFor(unrelated))
     }
 }

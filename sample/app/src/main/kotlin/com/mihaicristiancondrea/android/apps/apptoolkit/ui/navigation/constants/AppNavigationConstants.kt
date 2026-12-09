@@ -25,6 +25,6 @@ internal object AppNavigationConstants {
     /** The `app_entry` entry point of a Paint Chips widget chip, which opens the Material Colors sheet. */
     const val PAINT_CHIPS_ENTRY_POINT: String = "paint_chips_widget"
 
-    /** The `app_entry` entry point of the App Icons widget header, which opens the More Apps sheet. */
+    /** The `app_entry` entry point of the App Icons widget's arrow, which opens Quick Tools at More apps. */
     const val APP_ICONS_ENTRY_POINT: String = "app_icons_widget"
 }

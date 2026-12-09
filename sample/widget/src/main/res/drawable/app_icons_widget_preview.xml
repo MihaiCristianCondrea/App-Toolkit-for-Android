@@ -17,8 +17,8 @@
 
 <!--
   Pre-Android 12 static widget picker preview: mirrors the redesigned App Icons widget with a
-  rounded widget surface, compact header icons, expressive rounded tiles, nine bundled offline
-  app icons, and subtle installed badges in baseline Material 3 colours.
+  rounded widget surface, compact header with refresh and a tonal arrow button, expressive rounded
+  tiles and nine bundled offline app icons in baseline Material 3 colours.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
@@ -45,8 +45,24 @@
         android:height="18dp"
         android:drawable="@drawable/ic_widget_refresh"
         android:gravity="top|left"
-        android:left="178dp"
+        android:left="148dp"
         android:top="12dp" />
+
+    <item
+        android:width="26dp"
+        android:height="26dp"
+        android:drawable="@drawable/app_icons_widget_preview_action"
+        android:gravity="top|left"
+        android:left="174dp"
+        android:top="8dp" />
+
+    <item
+        android:width="16dp"
+        android:height="16dp"
+        android:drawable="@drawable/ic_widget_arrow_forward"
+        android:gravity="top|left"
+        android:left="179dp"
+        android:top="13dp" />
 
     <!-- Row 1 -->
     <item
@@ -63,13 +79,6 @@
         android:gravity="top|left"
         android:left="25dp"
         android:top="48dp" />
-    <item
-        android:width="10dp"
-        android:height="10dp"
-        android:drawable="@drawable/app_icons_widget_preview_badge"
-        android:gravity="top|left"
-        android:left="48dp"
-        android:top="71dp" />
 
     <item
         android:width="58dp"
@@ -85,13 +94,6 @@
         android:gravity="top|left"
         android:left="89dp"
         android:top="48dp" />
-    <item
-        android:width="10dp"
-        android:height="10dp"
-        android:drawable="@drawable/app_icons_widget_preview_badge"
-        android:gravity="top|left"
-        android:left="112dp"
-        android:top="71dp" />
 
     <item
         android:width="58dp"
@@ -138,13 +140,6 @@
         android:gravity="top|left"
         android:left="89dp"
         android:top="102dp" />
-    <item
-        android:width="10dp"
-        android:height="10dp"
-        android:drawable="@drawable/app_icons_widget_preview_badge"
-        android:gravity="top|left"
-        android:left="112dp"
-        android:top="125dp" />
 
     <item
         android:width="58dp"

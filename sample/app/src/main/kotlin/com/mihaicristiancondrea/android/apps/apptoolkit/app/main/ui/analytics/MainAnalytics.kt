@@ -52,11 +52,3 @@ fun paintChipsAppEntryEvent(): AnalyticsEvent = AnalyticsEvent(
         ShellAnalytics.Params.ENTRY_POINT to AnalyticsValue.Str(value = AppNavigationConstants.PAINT_CHIPS_ENTRY_POINT),
     ),
 )
-
-/** The `app_entry` event logged when the App Icons widget header opens the More Apps sheet. */
-fun appIconsAppEntryEvent(): AnalyticsEvent = AnalyticsEvent(
-    name = ShellAnalytics.Events.APP_ENTRY,
-    params = mapOf(
-        ShellAnalytics.Params.ENTRY_POINT to AnalyticsValue.Str(value = AppNavigationConstants.APP_ICONS_ENTRY_POINT),
-    ),
-)

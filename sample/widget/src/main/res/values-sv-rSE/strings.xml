@@ -17,11 +17,10 @@
 <resources>
     <string name="paint_chips_widget_description">Bakgrundens dynamiska färger som ett rutnät av märkta färgprover.</string>
     <string name="widget_apps_description">Öppna snabbt utvalda appar av Mihai-Cristian Condrea.</string>
-    <string name="widget_apps_empty_message">Inga appar är tillgängliga just nu.</string>
+    <string name="widget_apps_empty_message">Inga appar installerade än.</string>
     <string name="widget_apps_error_message">Det går inte att läsa in appar just nu.</string>
     <string name="widget_apps_error_retry">Försök igen</string>
     <string name="widget_apps_header_title">Fler appar</string>
-    <string name="widget_apps_installed_content_description">%1$s, installerad</string>
     <string name="widget_apps_loading_message">Läser in…</string>
     <string name="widget_apps_open_more_apps">Öppna Fler appar i App Toolkit</string>
     <string name="widget_apps_refresh">Uppdatera</string>

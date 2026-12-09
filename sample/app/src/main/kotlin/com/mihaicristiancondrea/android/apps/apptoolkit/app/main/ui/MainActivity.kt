@@ -41,7 +41,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.AppIconsMoreAppsSheet
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.MoreAppsLinkEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.PaintChipsMaterialColorsSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.AppDefaults
@@ -102,12 +102,16 @@ class MainActivity : AppCompatActivity() {
                     var shellReady by remember { mutableStateOf(value = false) }
                     var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
                     var workspaceReady by rememberSaveable { mutableStateOf(value = false) }
+                    var revealMoreApps by rememberSaveable { mutableStateOf(value = false) }
                     val graph = remember {
                         appGraph(
                             showDebugPages = BuildConfig.DEBUG,
                             onShowChangelog = { showChangelog = true },
+                            revealMoreApps = { revealMoreApps },
+                            onMoreAppsRevealed = { revealMoreApps = false },
                         )
                     }
+                    MoreAppsLinkEffect(onMoreAppsLink = { revealMoreApps = true })
 
                     val shellSnackbars = remember { SnackbarHostState() }
                     MessageHost(
@@ -161,10 +165,6 @@ class MainActivity : AppCompatActivity() {
                     PaintChipsMaterialColorsSheet(
                         workspaceReady = workspaceReady,
                         onAddWidget = rememberPaintChipsWidgetRequest(),
-                    )
-
-                    AppIconsMoreAppsSheet(
-                        workspaceReady = workspaceReady,
                     )
 
                     if (showChangelog) {

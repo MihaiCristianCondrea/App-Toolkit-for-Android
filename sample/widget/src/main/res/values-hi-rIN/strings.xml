@@ -17,11 +17,10 @@
 <resources>
     <string name="paint_chips_widget_description">आपके वॉलपेपर के डायनैमिक रंग, लेबल वाले चिप्स के ग्रिड में।</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea के चुने हुए ऐप्स तुरंत खोलें।</string>
-    <string name="widget_apps_empty_message">अभी कोई ऐप्लिकेशन उपलब्ध नहीं है।</string>
+    <string name="widget_apps_empty_message">अभी तक कोई ऐप इंस्टॉल नहीं है।</string>
     <string name="widget_apps_error_message">अभी ऐप्स लोड नहीं हो सके।</string>
     <string name="widget_apps_error_retry">फिर से कोशिश करें</string>
     <string name="widget_apps_header_title">और ऐप्लिकेशन</string>
-    <string name="widget_apps_installed_content_description">%1$s, इंस्टॉल है</string>
     <string name="widget_apps_loading_message">लोड हो रहा है…</string>
     <string name="widget_apps_open_more_apps">App Toolkit में और ऐप्लिकेशन खोलें</string>
     <string name="widget_apps_refresh">रीफ़्रेश करें</string>

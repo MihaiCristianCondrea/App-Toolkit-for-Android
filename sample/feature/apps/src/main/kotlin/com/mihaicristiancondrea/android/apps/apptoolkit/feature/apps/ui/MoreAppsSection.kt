@@ -97,7 +97,6 @@ internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks
 @Composable
 fun MoreAppsSection(
     modifier: Modifier = Modifier,
-    hideWhenUnavailable: Boolean = true,
 ) {
     val viewModel: MoreAppsViewModel = koinViewModel()
     val state: MoreAppsUiState by viewModel.state.collectAsStateWithLifecycle()
@@ -175,7 +174,6 @@ fun MoreAppsSection(
         onDetailsCopyPackage = { app -> context.copyPackageName(clipboard = clipboard, packageName = app.packageName) },
         onCardsVisibilityChanged = { cardsVisible = it },
         modifier = modifier,
-        hideWhenUnavailable = hideWhenUnavailable,
         contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
     )
 }
@@ -202,25 +200,20 @@ internal fun MoreAppsSectionContent(
     onDetailsOpenAppInfo: (AppSummary) -> Unit,
     onDetailsCopyPackage: (AppSummary) -> Unit,
     modifier: Modifier = Modifier,
-    hideWhenUnavailable: Boolean = true,
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
 ) {
     val apps = (state.apps as? Loadable.Ready)?.value.orEmpty()
     val summaries = remember(apps) { apps.associateBy { it.packageName } }
-    val showcaseState: AppShowcaseState? = when (val loadable = state.apps) {
-        Loadable.Loading -> if (hideWhenUnavailable) null else AppShowcaseState.Loading
-        is Loadable.Empty -> if (hideWhenUnavailable) null else AppShowcaseState.Empty
-        is Loadable.Failed -> if (hideWhenUnavailable) null else AppShowcaseState.Failed
-        is Loadable.Ready -> when {
-            loadable.value.isNotEmpty() -> AppShowcaseState.Ready(
-                loadable.value.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
+    // The section ends Quick Tools, so it shows only a catalogue with apps in it, and nothing while
+    // the catalogue loads, is empty or failed without a cached copy.
+    val showcaseState: AppShowcaseState? = (state.apps as? Loadable.Ready)?.value
+        ?.takeIf { it.isNotEmpty() }
+        ?.let { ready ->
+            AppShowcaseState.Ready(
+                ready.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
             )
-
-            hideWhenUnavailable -> null
-            else -> AppShowcaseState.Empty
         }
-    }
     if (showcaseState != null) {
         AppShowcase(
             state = showcaseState,

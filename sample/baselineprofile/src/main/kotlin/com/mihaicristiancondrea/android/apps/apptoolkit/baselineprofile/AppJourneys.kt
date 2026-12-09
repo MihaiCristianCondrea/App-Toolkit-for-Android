@@ -181,21 +181,17 @@ internal fun MacrobenchmarkScope.openAndScrollMaterialColorsSheet() {
 }
 
 /**
- * Opens the More Apps bottom sheet through the App Icons widget header deep-link contract and
- * dismisses the sheet.
+ * Opens Quick Tools through the App Icons widget's arrow link, which scrolls the workspace to its
+ * More apps section.
  */
-internal fun MacrobenchmarkScope.openAndCloseMoreAppsSheet() {
+internal fun MacrobenchmarkScope.openMoreAppsFromWidgetLink() {
     val intent = Intent(ACTION_OPEN_MORE_APPS, Uri.parse(MORE_APPS_WIDGET_URI))
         .setPackage(TARGET_PACKAGE)
     startActivityAndWait(intent)
-    check(device.wait(Until.hasObject(By.res("more_apps_sheet")), UI_TIMEOUT_MS)) {
-        "More Apps sheet did not open from widget link."
+    check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), UI_TIMEOUT_MS)) {
+        "Quick Tools did not open from the widget link."
     }
     device.waitForIdle()
-    device.pressBack()
-    check(device.wait(Until.gone(By.res("more_apps_sheet")), UI_TIMEOUT_MS)) {
-        "More Apps sheet did not close."
-    }
 }
 
 /** Opens Settings from the navigation drawer, then the Display page, and returns to Quick Tools. */

@@ -22,6 +22,6 @@ import androidx.glance.GlanceModifier
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionStartActivity
 
-/** Opens [destination], an app's launch intent or its store page, when the icon is tapped. */
-internal fun GlanceModifier.appWidgetClickAction(destination: Intent): GlanceModifier =
-    clickable(onClick = actionStartActivity(destination))
+/** Launches the app [launchIntent] opens when its tile is tapped. */
+internal fun GlanceModifier.appWidgetClickAction(launchIntent: Intent): GlanceModifier =
+    clickable(onClick = actionStartActivity(launchIntent))

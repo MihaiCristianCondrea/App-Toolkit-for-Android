@@ -63,11 +63,15 @@ import org.koin.compose.viewmodel.koinViewModel
  * active.
  * @param onAddPaintChipsWidget Asks the launcher to add the Paint Chips widget and returns whether
  * it accepted; the Material Colors sheet offers it when not null.
+ * @param revealFooter Scrolls to the [footer] section once the workspace shows it, such as when
+ * the App Icons widget opens More apps, then calls [onFooterRevealed] to clear the request.
  */
 @Composable
 fun QuickToolsScreen(
     footer: @Composable () -> Unit = {},
     onAddPaintChipsWidget: (() -> Boolean)? = null,
+    revealFooter: Boolean = false,
+    onFooterRevealed: () -> Unit = {},
 ) {
     val compass: CompassToolViewModel = koinViewModel(key = "overview-compass")
     val level: LevelToolViewModel = koinViewModel(key = "overview-level")
@@ -147,6 +151,8 @@ fun QuickToolsScreen(
                 },
                 footer = footer,
                 onAddPaintChipsWidget = onAddPaintChipsWidget,
+                revealFooter = revealFooter,
+                onFooterRevealed = onFooterRevealed,
             )
         }
     }
@@ -164,6 +170,7 @@ fun QuickToolsScreen(
  * @param onFlashLevel Dispatches torch brightness changes from the Flashlight overview card.
  * @param footer Host content drawn after the last section while [searchQuery] is blank.
  * @param onAddPaintChipsWidget Offered by the Material Colors sheet when not null.
+ * @param revealFooter Scrolls the [footer] section into view, then calls [onFooterRevealed].
  */
 @Composable
 internal fun QuickToolsScreenContent(
@@ -175,6 +182,8 @@ internal fun QuickToolsScreenContent(
     onFlashLevel: (Int) -> Unit = {},
     footer: @Composable () -> Unit = {},
     onAddPaintChipsWidget: (() -> Boolean)? = null,
+    revealFooter: Boolean = false,
+    onFooterRevealed: () -> Unit = {},
 ) {
     ToolDesignTheme {
         ScreenStateHandler(
@@ -192,6 +201,8 @@ internal fun QuickToolsScreenContent(
                 onFlashLevel = onFlashLevel,
                 footer = footer,
                 onAddPaintChipsWidget = onAddPaintChipsWidget,
+                revealFooter = revealFooter,
+                onFooterRevealed = onFooterRevealed,
             )
         }
     }

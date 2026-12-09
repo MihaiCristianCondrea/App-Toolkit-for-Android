@@ -122,11 +122,11 @@ class SampleManifestContractTest {
     }
 
     /**
-     * The App Icons widget header sends `MoreAppsLink.intentFor`, an implicit intent for this
-     * package, so the launcher activity must answer its action and URI to open the More Apps sheet.
+     * The App Icons widget's arrow sends `MoreAppsLink.intentFor`, an implicit intent for this
+     * package, so the launcher activity must answer its action and URI to open More apps in Quick Tools.
      */
     @Test
-    fun `App Icons widget header enters through the sample launcher with the More Apps link`() {
+    fun `App Icons widget arrow enters through the sample launcher with the More Apps link`() {
         val manifest = File(repositoryRoot, SAMPLE_MANIFEST).readText().replace(XML_COMMENT, "")
         val activity = Regex(
             """<activity\b[^>]*android:name="\.app\.main\.ui\.MainActivity"[^>]*>.*?</activity>""",

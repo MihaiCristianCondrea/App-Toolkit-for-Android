@@ -25,11 +25,9 @@ import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
-import androidx.glance.action.clickable
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.components.CircleIconButton
-import androidx.glance.appwidget.cornerRadius
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Row
 import androidx.glance.layout.Spacer
@@ -38,8 +36,6 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
-import androidx.glance.semantics.contentDescription
-import androidx.glance.semantics.semantics
 import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextStyle
@@ -51,8 +47,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
 /**
- * Compact widget header with an action that opens the More Apps bottom sheet in App Toolkit
- * and a refresh button that reloads the catalog on demand.
+ * The widget header: its title when there is room, an icon-only refresh button that reloads the
+ * apps, and a tonal arrow button that opens App Toolkit's Quick Tools at its More apps section.
  */
 @Composable
 internal fun AppIconsWidgetHeader(
@@ -61,21 +57,21 @@ internal fun AppIconsWidgetHeader(
 ) {
     val moreAppsIntent = MoreAppsLink.intentFor(LocalContext.current.packageName)
 
-    if (layoutSpec.showHeaderTitle) {
-        Row(
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .padding(horizontal = layoutSpec.horizontalPadding, vertical = 2.dp),
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
+    Row(
+        modifier = GlanceModifier
+            .fillMaxWidth()
+            .padding(
+                horizontal = if (layoutSpec.showHeaderTitle) layoutSpec.horizontalPadding else 4.dp,
+                vertical = 2.dp,
+            ),
+        verticalAlignment = Alignment.Vertical.CenterVertically,
+    ) {
+        if (layoutSpec.showHeaderTitle) {
             Row(
                 modifier = GlanceModifier
                     .defaultWeight()
                     .height(AppIconsWidgetDefaults.HEADER_HEIGHT)
-                    .cornerRadius(AppIconsWidgetDefaults.HEADER_ACTION_CORNER_RADIUS)
-                    .padding(horizontal = 4.dp)
-                    .clickable(actionStartActivity(moreAppsIntent))
-                    .semantics { contentDescription = strings.openMoreAppsDescription },
+                    .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
                 Image(
@@ -95,36 +91,23 @@ internal fun AppIconsWidgetHeader(
                     ),
                 )
             }
-            CircleIconButton(
-                imageProvider = ImageProvider(R.drawable.ic_widget_refresh),
-                contentDescription = strings.refreshLabel,
-                onClick = actionRunCallback<RefreshAppIconsWidgetAction>(),
-                backgroundColor = null,
-                contentColor = GlanceTheme.colors.onSurfaceVariant,
-            )
-        }
-    } else {
-        Row(
-            modifier = GlanceModifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
-            CircleIconButton(
-                imageProvider = ImageProvider(R.drawable.ic_widget_more_apps),
-                contentDescription = strings.openMoreAppsDescription,
-                onClick = actionStartActivity(moreAppsIntent),
-                backgroundColor = null,
-                contentColor = GlanceTheme.colors.onSurface,
-            )
+        } else {
             Spacer(modifier = GlanceModifier.defaultWeight())
-            CircleIconButton(
-                imageProvider = ImageProvider(R.drawable.ic_widget_refresh),
-                contentDescription = strings.refreshLabel,
-                onClick = actionRunCallback<RefreshAppIconsWidgetAction>(),
-                backgroundColor = null,
-                contentColor = GlanceTheme.colors.onSurfaceVariant,
-            )
         }
+        CircleIconButton(
+            imageProvider = ImageProvider(R.drawable.ic_widget_refresh),
+            contentDescription = strings.refreshLabel,
+            onClick = actionRunCallback<RefreshAppIconsWidgetAction>(),
+            backgroundColor = null,
+            contentColor = GlanceTheme.colors.onSurfaceVariant,
+        )
+        Spacer(modifier = GlanceModifier.width(4.dp))
+        CircleIconButton(
+            imageProvider = ImageProvider(R.drawable.ic_widget_arrow_forward),
+            contentDescription = strings.openMoreAppsDescription,
+            onClick = actionStartActivity(moreAppsIntent),
+            backgroundColor = GlanceTheme.colors.secondaryContainer,
+            contentColor = GlanceTheme.colors.onSecondaryContainer,
+        )
     }
 }

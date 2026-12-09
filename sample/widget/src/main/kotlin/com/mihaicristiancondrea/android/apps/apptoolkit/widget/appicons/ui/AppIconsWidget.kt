@@ -60,7 +60,9 @@ import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
 
 /**
- * Adaptive, vertically scrollable app catalog widget backed by Jetpack Glance.
+ * Adaptive, vertically scrollable widget of the developer's installed apps, backed by Jetpack
+ * Glance. A tile launches its app, the header refreshes the list or opens App Toolkit's More apps
+ * section.
  *
  * Displays cached catalog content immediately when available, avoids redundant network fetches
  * during launcher resizes or orientation updates, and keeps per-instance refresh state isolated
@@ -232,7 +234,6 @@ internal fun AppIconsWidgetContent(state: AppIconsWidgetState) {
                 is AppIconsWidgetState.Content -> AppIconsWidgetGrid(
                     apps = state.apps,
                     layoutSpec = layoutSpec,
-                    strings = strings,
                 )
             }
         }

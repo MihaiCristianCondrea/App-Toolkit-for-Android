@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories
 
+import android.content.Intent
 import android.graphics.Bitmap
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
@@ -35,8 +36,10 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.sync.withPermit
 
 /**
- * Loads the full developer catalog for the App Icons widget while keeping icon decoding within
- * the display's `RemoteViews` bitmap budget and bounding concurrent PackageManager and Coil work.
+ * Loads the developer's apps that are installed on this device for the App Icons widget, keeping
+ * icon decoding within the display's `RemoteViews` bitmap budget and bounding concurrent
+ * PackageManager and Coil work. Apps without a launch intent are left out before any icon loads,
+ * so the budget is shared only by the apps the widget shows.
  *
  * Prefers installed launcher icons, then Coil's shared cache/network loader, and shares a single
  * decoded fallback icon instance across any entries that fail to load.
@@ -50,14 +53,17 @@ internal class DefaultWidgetAppsRepository(
 ) : WidgetAppsRepository {
 
     override suspend fun savedApps(): List<WidgetApp>? =
-        developerApps.savedDeveloperApps()?.loadIcons()
+        developerApps.savedDeveloperApps()?.loadInstalledApps()
 
     override suspend fun fetchApps(): List<WidgetApp> =
-        developerApps.fetchDeveloperApps().loadIcons()
+        developerApps.fetchDeveloperApps().loadInstalledApps()
 
-    private suspend fun List<AppSummary>.loadIcons(): List<WidgetApp> {
-        if (isEmpty()) return emptyList()
-        val iconSizePx = bitmapBudget.iconSizePxFor(appCount = size)
+    private suspend fun List<AppSummary>.loadInstalledApps(): List<WidgetApp> {
+        val installed: List<Pair<AppSummary, Intent>> = mapNotNull { app ->
+            installedApps.getLaunchIntent(app.packageName)?.let { launchIntent -> app to launchIntent }
+        }
+        if (installed.isEmpty()) return emptyList()
+        val iconSizePx = bitmapBudget.iconSizePxFor(appCount = installed.size)
         val semaphore = Semaphore(permits = AppIconsWidgetBitmapConstants.MAX_CONCURRENT_ICON_LOADS)
         val fallbackMutex = Mutex()
         var sharedFallbackIcon: Bitmap? = null
@@ -67,7 +73,7 @@ internal class DefaultWidgetAppsRepository(
         }
 
         return coroutineScope {
-            map { app ->
+            installed.map { (app, launchIntent) ->
                 async {
                     semaphore.withPermit {
                         val icon = local.installedIcon(app.packageName, iconSizePx)
@@ -76,7 +82,7 @@ internal class DefaultWidgetAppsRepository(
                         WidgetApp(
                             app = app,
                             icon = icon,
-                            launchIntent = installedApps.getLaunchIntent(app.packageName),
+                            launchIntent = launchIntent,
                         )
                     }
                 }

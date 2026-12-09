@@ -26,6 +26,7 @@ import androidx.compose.material.icons.outlined.Widgets
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MoreAppsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ArticleDemoScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.ComponentsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
@@ -77,10 +78,15 @@ const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.actio
  * @param showDebugPages Whether the drawer offers the debug pages, the components showcase: in debug
  * builds.
  * @param onShowChangelog Shows the changelog dialog, which the drawer's Updates entry opens.
+ * @param revealMoreApps Whether Quick Tools should scroll to its More apps section: the App Icons
+ * widget's arrow asked for it, through a [MoreAppsLink] that the graph also opens Quick Tools for.
+ * @param onMoreAppsRevealed Clears that request once Quick Tools has scrolled.
  */
 fun appGraph(
     showDebugPages: Boolean,
     onShowChangelog: () -> Unit,
+    revealMoreApps: () -> Boolean = { false },
+    onMoreAppsRevealed: () -> Unit = {},
 ): ShellGraph = toolkitGraph(
     appTitle = R.string.app_name,
     appIcon = IconSource.Resource(R.drawable.app_logo),
@@ -101,6 +107,8 @@ fun appGraph(
         QuickToolsScreen(
             footer = { MoreAppsSection() },
             onAddPaintChipsWidget = rememberPaintChipsWidgetRequest(),
+            revealFooter = revealMoreApps(),
+            onFooterRevealed = onMoreAppsRevealed,
         )
     }
     tab(
@@ -157,6 +165,10 @@ fun appGraph(
     overflow { supportUs() }
     deepLinks {
         action(ACTION_OPEN_SETTINGS) { SettingsScreen }
+        // The App Icons widget's arrow: Quick Tools, which scrolls to More apps through revealMoreApps.
+        match(entryPoint = AppNavigationConstants.APP_ICONS_ENTRY_POINT) { intent ->
+            QuickToolsScreen.takeIf { MoreAppsLink.matches(intent = intent) }
+        }
     }
 }
 

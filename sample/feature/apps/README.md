@@ -12,7 +12,7 @@ The developer's app catalogue as "More apps", the last section of Quick Tools: t
 - Per-package Settings actions reuse `:library:core:system`'s `Context.openAppNotificationSettings` and `Context.openAppInfoSettings`, and package-name validation reuses `String.isValidPackageName()`.
 - `FavoritesRepository` and its `Default` implementation. Installed-package queries use the Toolkit's `InstalledAppsRepository`, whose local data source owns PackageManager access.
 - `FavoritesPreferencesDataSource`, the favorited package names under the `favorite_apps` key of the shared settings file.
-- `MoreAppsViewModel`, `MoreAppsUiState`, `MoreAppsEvent`, `MoreAppsSection` (with its stateless `MoreAppsSectionContent`), and `MoreAppsBottomSheet` in `ui/views`, which wraps `MoreAppsSection(hideWhenUnavailable = false)` inside a Material 3 modal bottom sheet for host entry points such as the App Icons widget header.
+- `MoreAppsViewModel`, `MoreAppsUiState`, `MoreAppsEvent` and `MoreAppsSection` (with its stateless `MoreAppsSectionContent`), the More apps footer of Quick Tools. The App Icons widget's arrow opens Quick Tools scrolled to it.
 - A card tap always opens its details sheet. The card's Open button launches an installed app; otherwise Open details opens the sheet. The sheet provides the Play Store action, and "View all" opens the developer's page on Google Play.
 - Localized strings, and `ui/mappers/MoreAppsErrorMappers.kt`, which gives each failure the shared `toUiText` text or the feature's fallback.
 - `MoreAppsIcon`, the Material Symbols Rounded "apps" icon of the section's title.
@@ -74,7 +74,7 @@ The Toolkit's `InstalledAppsRepository` supplies batch installation checks and `
 
 ## Public contracts
 
-- `FavoritesRepository`, `MoreAppsViewModel`, `MoreAppsSection`, `MoreAppsBottomSheet`.
+- `FavoritesRepository`, `MoreAppsViewModel`, `MoreAppsSection`.
 
 ## Internal implementations
 
@@ -101,6 +101,6 @@ Navigation keys live in `:sample:core:navigation`, and the complete graph lives 
 
 ON_RESUME sends RefreshInstalled. Only PackageManager is queried; the catalogue and its remote details are not downloaded again. Batch installation results update the cards, and a separate guarded lookup refreshes the selected app's installed version and available actions. Repeated refreshes cancel the preceding lookup; results cannot replace a newer details selection.
 
-The optional footer (`hideWhenUnavailable = true`) renders only a non-empty Ready catalogue, including stale cached data. Loading, Empty, Failed without cached data and Ready(emptyList) contribute no layout node or message of their own. When presented explicitly inside `MoreAppsBottomSheet` (`hideWhenUnavailable = false`), loading, empty, and retryable error states render so the sheet never opens blank. The ViewModel retains the failure for diagnostics; the next explicit Load or a new instance can retry. Quick Tools loading and tool state are independent.
+The footer renders only a non-empty Ready catalogue, including stale cached data. Loading, Empty, Failed without cached data and Ready(emptyList) contribute no layout node or message of their own. The ViewModel retains the failure for diagnostics; the next explicit Load or a new instance can retry. Quick Tools loading and tool state are independent.
 
 The library reports geometric visibility of the cards row. The stateful section requires at least 50% visibility and one continuous foreground second before CarouselExposed. The ViewModel deduplicates a continuous exposure; data refresh does not create an impression. Hidden, background and an open details sheet end it. Another qualifying exposure can report again. No app values, package inventory outside the catalogue or search queries are added to the impression payload.

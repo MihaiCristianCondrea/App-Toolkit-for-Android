@@ -30,5 +30,4 @@ internal fun Context.appIconsWidgetStrings(): AppIconsWidgetStrings = AppIconsWi
     emptyMessage = getString(R.string.widget_apps_empty_message),
     errorMessage = getString(R.string.widget_apps_error_message),
     retryLabel = getString(R.string.widget_apps_error_retry),
-    installedDescriptionFormat = getString(R.string.widget_apps_installed_content_description),
 )

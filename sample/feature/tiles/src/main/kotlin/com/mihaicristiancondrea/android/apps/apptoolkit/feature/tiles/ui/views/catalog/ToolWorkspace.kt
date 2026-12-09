@@ -17,17 +17,24 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog
 
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
@@ -40,14 +47,29 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * is hidden [padding] no longer covers the gesture or button bar. The shell consumes what its
  * padding covers, so `navigationBarsPadding` adds only the part of the system bar left uncovered:
  * nothing while the bottom bar shows, the whole bar once it has gone.
+ *
+ * @param footer Host content after the sections, such as Quick Tools' More apps section.
+ * @param revealFooter Scrolls the footer section itself into view, wherever it sits, then calls
+ * [onFooterRevealed] so the caller can clear the request.
  */
 @Composable
 internal fun ToolWorkspace(
     padding: PaddingValues,
     modifier: Modifier = Modifier,
-    footer: @Composable () -> Unit = {},
+    footer: (@Composable () -> Unit)? = null,
+    revealFooter: Boolean = false,
+    onFooterRevealed: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val footerRequester: BringIntoViewRequester = remember { BringIntoViewRequester() }
+    val currentOnFooterRevealed: () -> Unit by rememberUpdatedState(newValue = onFooterRevealed)
+    LaunchedEffect(revealFooter, footer != null) {
+        if (revealFooter && footer != null) {
+            footerRequester.bringIntoView()
+            currentOnFooterRevealed()
+        }
+    }
+
     Column(
         modifier = modifier
             .fillMaxSize()
@@ -62,6 +84,10 @@ internal fun ToolWorkspace(
             verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraLargeCompact),
             content = content,
         )
-        footer()
+        if (footer != null) {
+            Box(modifier = Modifier.bringIntoViewRequester(bringIntoViewRequester = footerRequester)) {
+                footer()
+            }
+        }
     }
 }

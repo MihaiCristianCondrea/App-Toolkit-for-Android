@@ -21,16 +21,16 @@ import android.content.Intent
 import android.net.Uri
 
 /**
- * The external link the App Icons widget header sends to open the More Apps bottom sheet inside
- * App Toolkit.
+ * The external link the App Icons widget's arrow button sends to open App Toolkit's Quick Tools at
+ * its More apps section.
  *
  * [intentFor] attaches a fixed data URI (`apptoolkit://more-apps`) and scopes delivery to the host
- * package. [matches] validates the action, scheme, host and empty path before the host activity
- * opens the sheet.
+ * package. [matches] validates the action, scheme, host and empty path before the app navigates.
+ * The action and URI are stable, so widgets already on a home screen keep working.
  */
 object MoreAppsLink {
 
-    /** The intent action the App Icons widget header sends; the main activity declares a filter for it. */
+    /** The intent action the App Icons widget sends; the main activity declares a filter for it. */
     const val ACTION_OPEN_MORE_APPS: String =
         "com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_MORE_APPS"
 
@@ -40,11 +40,11 @@ object MoreAppsLink {
     /** The host of the link's data URI. */
     const val HOST: String = "more-apps"
 
-    /** Returns the intent that opens the More Apps bottom sheet in [packageName]. */
+    /** Returns the intent that opens the More apps section of Quick Tools in [packageName]. */
     fun intentFor(packageName: String): Intent =
         Intent(ACTION_OPEN_MORE_APPS, uri()).setPackage(packageName)
 
-    /** Returns true when [intent] is a valid More Apps bottom sheet link. */
+    /** Returns true when [intent] is a valid More apps link. */
     fun matches(intent: Intent): Boolean {
         if (intent.action != ACTION_OPEN_MORE_APPS) return false
         val uri: Uri = intent.data ?: return false

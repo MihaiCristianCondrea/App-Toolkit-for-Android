@@ -63,16 +63,17 @@ flowchart TD
     WidgetRepo --> Local[AndroidWidgetAppsDataSource]
     WidgetRepo --> Budget[WidgetBitmapBudgetDataSource]
     WidgetRepo --> Icons[CoilWidgetIconDataSource]
+    WidgetRepo -->|keeps apps with a launch intent| Installed[Installed apps only]
     Repo -->|savedDeveloperApps| Cache[Persistent catalog snapshot]
     Repo -->|fetchDeveloperApps| Remote[Apps metadata API]
     Cache -->|nothing saved| Loading[Loading content]
     Cache -->|saved apps| Grid[Scrollable adaptive LazyVerticalGrid]
     Remote -->|apps| Grid
-    Remote -->|no apps| Empty[Empty content]
+    Remote -->|no installed apps| Empty[Empty content, icon-only refresh]
     Remote -->|throws, saved apps shown| Grid
     Remote -->|throws, nothing saved| Error[Error and retry content]
-    Grid --> Launch[Glance activity / store action]
-    Widget -->|MoreAppsLink.intentFor| Activity[MainActivity MoreAppsBottomSheet]
+    Grid --> Launch[Glance activity action: launches the app]
+    Widget -->|arrow: MoreAppsLink.intentFor| Activity[MainActivity: Quick Tools, scrolled to More apps]
     Widget --> Refresh[RefreshAppIconsWidgetAction]
     Error --> Refresh
     Refresh -->|Per-instance refresh token| Widget
@@ -100,11 +101,12 @@ flowchart TD
 - `DefaultWidgetAppsRepository` reuses the shared catalogue repository and coordinates package, bitmap-budget, and icon sources. The widget maps loaded entries into render models; it performs no package lookups, image requests, or bitmap drawing. No second catalog store is introduced.
 - Framework construction prevents constructor injection, so the repository lookup is isolated at the widget boundary and protected by host graph tests.
 - `AppIconsWidget` uses `SizeMode.Exact` and `PreferencesGlanceStateDefinition` so each widget instance adapts its column count (2 to 5), icon size, header title, and app label visibility to its exact dp dimensions while tracking refresh tokens independently per instance. Maximum resize restrictions are omitted so users can resize vertically and horizontally across launcher grids.
-- The widget renders the full developer catalogue in a vertically scrollable `LazyVerticalGrid` with stable positive item IDs derived from each package name. Installed apps open directly and display a subtle badge; uninstalled apps open their Play Store listing. The header action opens `MoreAppsBottomSheet` in `MainActivity` via `MoreAppsLink.intentFor`, and the refresh button increments that instance's refresh token before triggering an update.
+- The widget shows only the developer's apps installed on the device, in a vertically scrollable `LazyVerticalGrid` with stable positive item IDs derived from each package name. `DefaultWidgetAppsRepository` drops apps without a launch intent before loading any icon, so the bitmap budget is shared by the apps shown. A tile launches its app directly.
+- The header holds the title (when there is room), an icon-only refresh button and a tonal arrow `CircleIconButton`. The arrow sends `MoreAppsLink.intentFor`: the app's graph opens Quick Tools for it and scrolls to the More apps section itself, so the destination holds if the screen's sections change. Refresh increments that instance's refresh token before triggering an update; the empty state's refresh is the same icon-only action. The text keeps Glance's default typography.
 - Loading, empty, stale-success, and error states render independently; refresh and retry share `RefreshAppIconsWidgetAction` so they run outside an activity. `onCompositionError` falls back to the zero-bitmap error layout `R.layout.app_icons_widget_error`.
-- An update draws the last saved catalogue (`DeveloperAppsRepository.savedDeveloperApps`) straight away and replaces it once the network answers, so the widget does not wait on the network. It shows its loading content only when nothing has been saved yet. When `fetchDeveloperApps` throws, the saved catalogue stays; the error content shows only when there is none. An unreadable snapshot counts as nothing saved. Resizing or scrolling reuses the in-session state and skips redundant network fetches within the freshness window unless the user taps Refresh.
+- An update draws the last saved catalogue (`DeveloperAppsRepository.savedDeveloperApps`) straight away and replaces it once the network answers, so the widget does not wait on the network. It shows its loading content only when nothing has been saved yet. When `fetchDeveloperApps` throws, the saved catalogue stays; the error content shows only when there is none. An unreadable snapshot counts as nothing saved. Resizing or scrolling reuses the in-session state and skips redundant network fetches within the freshness window unless the user taps Refresh. Refresh also picks up an app installed since the last update.
 - Because the 9-app cap is removed, `WidgetBitmapBudgetDataSource` computes a per-icon pixel dimension that keeps total widget bitmap memory within half of Android's `6 * width * height` RemoteViews display cap (with a minimum readable floor and maximum cap). Concurrent icon loading is bounded with a semaphore of 4 permits, and missing icons share a single fallback bitmap instance.
-- Icons that are not installed load through the app's Coil image loader, the one the apps screen uses, so an icon the app has already shown comes from its disk cache. They are decoded as software bitmaps at the budgeted pixel size, as `RemoteViews` requires.
+- Icons the launcher cannot provide load through the app's Coil image loader, the one the apps screen uses, so an icon the app has already shown comes from its disk cache. They are decoded as software bitmaps at the budgeted pixel size, as `RemoteViews` requires.
 
 ### Paint Chips
 
@@ -117,7 +119,7 @@ flowchart TD
 
 ### Widget picker previews
 
-- App Icons shows the real widget, not a logo. On Android 12 and later `app_icons_widget_preview` is a `previewLayout`: the compact header ("More apps" plus refresh icon), expressive rounded surface container, and 3 x 3 grid of rounded tiles with app icons, subtle installed check badges, and app names that `AppIconsWidget` draws at its 3 x 3 default size, in the wallpaper's colours. Before Android 12 the picker takes an image, so `drawable/app_icons_widget_preview` draws the same header and 3 x 3 grid in the theme's baseline colours. Both use the colours of Glance's default theme (`app_icons_widget_preview_*`, light and dark, dynamic from Android 12), defined here because Glance's own colour resources are private.
+- App Icons shows the real widget, not a logo. On Android 12 and later `app_icons_widget_preview` is a `previewLayout`: the compact header ("More apps" with the refresh icon and the tonal arrow button), expressive rounded surface container, and 3 x 3 grid of rounded tiles with app icons and app names that `AppIconsWidget` draws at its 3 x 3 default size, in the wallpaper's colours. Before Android 12 the picker takes an image, so `drawable/app_icons_widget_preview` draws the same header and 3 x 3 grid in the theme's baseline colours. Both use the colours of Glance's default theme (`app_icons_widget_preview_*`, light and dark, dynamic from Android 12), defined here because Glance's own colour resources are private.
 - The nine icons are the first nine apps of the catalogue, bundled in `drawable-nodpi`, so the preview is the same every time and needs no network or catalogue.
 - Paint Chips' `paint_chips_widget_preview` is the grid the widget draws at its 3 x 2 default: N1, N2, A1 and A2 in columns, tones 300, 500 and 700 in rows, in the wallpaper's colours on a transparent background. On launchers whose three cells are 250 dp or wider the widget shows a fifth palette.
 - Paint Chips' initial layout is separate: `paint_chips_widget_initial` is a single A1-500 chip, Android 12's starting layout, so it fits any size, from one cell to a widget a launcher restores at full size after a restart.

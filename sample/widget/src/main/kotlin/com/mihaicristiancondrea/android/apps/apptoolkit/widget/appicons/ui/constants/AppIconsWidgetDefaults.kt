@@ -64,7 +64,6 @@ internal object AppIconsWidgetDefaults {
     val GRID_CONTAINER_CORNER_RADIUS: Dp = 16.dp
     val HEADER_HEIGHT: Dp = 48.dp
     val HEADER_ICON_SIZE: Dp = 22.dp
-    val HEADER_ACTION_CORNER_RADIUS: Dp = 24.dp
     val HEADER_TITLE_FONT_SIZE: TextUnit = 15.sp
 
     // Tile and icon dimensions.
@@ -83,11 +82,6 @@ internal object AppIconsWidgetDefaults {
     val ICON_CORNER_RADIUS_STANDARD: Dp = 12.dp
     val LABEL_TOP_SPACING: Dp = 6.dp
     val LABEL_FONT_SIZE: TextUnit = 11.sp
-
-    // Installed badge geometry.
-    val INSTALLED_BADGE_SIZE: Dp = 16.dp
-    val INSTALLED_BADGE_CORNER_RADIUS: Dp = 8.dp
-    val INSTALLED_BADGE_ICON_SIZE: Dp = 10.dp
 
     // State card spacing.
     val STATE_CARD_PADDING: Dp = 12.dp

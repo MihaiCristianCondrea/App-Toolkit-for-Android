@@ -31,12 +31,4 @@ internal data class AppIconsWidgetStrings(
     val emptyMessage: String,
     val errorMessage: String,
     val retryLabel: String,
-    val installedDescriptionFormat: String,
-) {
-    fun tileDescription(appName: String, isInstalled: Boolean): String =
-        if (isInstalled) {
-            String.format(installedDescriptionFormat, appName)
-        } else {
-            appName
-        }
-}
+)

@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components
 
 import androidx.compose.runtime.Composable
-import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
@@ -40,30 +39,20 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.extensions.appWidgetClickAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
 
 /**
- * Single expressive catalog tile inside the scrollable App Icons grid.
- *
- * Shows a subtle corner badge when the app is installed on the device and reveals the app name
- * when the current widget dimensions allow comfortable reading.
+ * One installed app's tile in the scrollable App Icons grid. A tap launches the app. The app's name
+ * shows under its icon when the widget is wide enough to read it.
  */
 @Composable
 internal fun AppIconsWidgetItem(
     entry: WidgetAppEntry,
     layoutSpec: AppIconsWidgetLayoutSpec,
-    strings: AppIconsWidgetStrings,
 ) {
-    val tileDescription = strings.tileDescription(
-        appName = entry.app.name,
-        isInstalled = entry.isInstalled,
-    )
-
     Box(
         modifier = GlanceModifier
             .fillMaxWidth()
@@ -79,15 +68,12 @@ internal fun AppIconsWidgetItem(
                         horizontal = AppIconsWidgetDefaults.LABELED_TILE_HORIZONTAL_PADDING,
                         vertical = AppIconsWidgetDefaults.LABELED_TILE_VERTICAL_PADDING,
                     )
-                    .appWidgetClickAction(entry.destination)
-                    .semantics { contentDescription = tileDescription },
+                    .appWidgetClickAction(entry.launchIntent)
+                    .semantics { contentDescription = entry.app.name },
                 horizontalAlignment = Alignment.Horizontal.CenterHorizontally,
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
-                AppIconWithInstalledBadge(
-                    entry = entry,
-                    layoutSpec = layoutSpec,
-                )
+                AppIcon(entry = entry, layoutSpec = layoutSpec)
                 Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.LABEL_TOP_SPACING))
                 Text(
                     text = entry.app.name,
@@ -107,48 +93,27 @@ internal fun AppIconsWidgetItem(
                     .height(layoutSpec.iconOnlyTileHeight)
                     .background(GlanceTheme.colors.secondaryContainer)
                     .cornerRadius(layoutSpec.tileCornerRadius)
-                    .appWidgetClickAction(entry.destination)
-                    .semantics { contentDescription = tileDescription },
+                    .appWidgetClickAction(entry.launchIntent)
+                    .semantics { contentDescription = entry.app.name },
                 contentAlignment = Alignment.Center,
             ) {
-                AppIconWithInstalledBadge(
-                    entry = entry,
-                    layoutSpec = layoutSpec,
-                )
+                AppIcon(entry = entry, layoutSpec = layoutSpec)
             }
         }
     }
 }
 
 @Composable
-private fun AppIconWithInstalledBadge(
+private fun AppIcon(
     entry: WidgetAppEntry,
     layoutSpec: AppIconsWidgetLayoutSpec,
 ) {
-    Box(contentAlignment = Alignment.BottomEnd) {
-        Image(
-            provider = ImageProvider(entry.icon),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = GlanceModifier
-                .size(layoutSpec.iconSize)
-                .cornerRadius(layoutSpec.iconCornerRadius),
-        )
-        if (entry.isInstalled) {
-            Box(
-                modifier = GlanceModifier
-                    .size(AppIconsWidgetDefaults.INSTALLED_BADGE_SIZE)
-                    .background(GlanceTheme.colors.primary)
-                    .cornerRadius(AppIconsWidgetDefaults.INSTALLED_BADGE_CORNER_RADIUS),
-                contentAlignment = Alignment.Center,
-            ) {
-                Image(
-                    provider = ImageProvider(R.drawable.ic_widget_installed_check),
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(GlanceTheme.colors.onPrimary),
-                    modifier = GlanceModifier.size(AppIconsWidgetDefaults.INSTALLED_BADGE_ICON_SIZE),
-                )
-            }
-        }
-    }
+    Image(
+        provider = ImageProvider(entry.icon),
+        contentDescription = null,
+        contentScale = ContentScale.Crop,
+        modifier = GlanceModifier
+            .size(layoutSpec.iconSize)
+            .cornerRadius(layoutSpec.iconCornerRadius),
+    )
 }
