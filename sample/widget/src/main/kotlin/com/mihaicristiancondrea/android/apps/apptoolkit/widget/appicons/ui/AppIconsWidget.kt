@@ -17,105 +17,151 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui
 
+import android.appwidget.AppWidgetManager
 import android.content.Context
+import android.widget.RemoteViews
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
-import androidx.compose.ui.unit.DpSize
-import androidx.compose.ui.unit.dp
+import androidx.datastore.preferences.core.Preferences
 import androidx.glance.GlanceId
-import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
-import androidx.glance.Image
-import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
 import androidx.glance.LocalSize
-import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.SizeMode
-import androidx.glance.appwidget.action.actionRunCallback
-import androidx.glance.appwidget.appWidgetBackground
-import androidx.glance.appwidget.cornerRadius
+import androidx.glance.appwidget.components.Scaffold
 import androidx.glance.appwidget.provideContent
-import androidx.glance.background
-import androidx.glance.layout.Alignment
-import androidx.glance.layout.Box
-import androidx.glance.layout.Column
-import androidx.glance.layout.Row
-import androidx.glance.layout.fillMaxHeight
-import androidx.glance.layout.fillMaxSize
-import androidx.glance.layout.fillMaxWidth
-import androidx.glance.layout.padding
-import androidx.glance.layout.size
-import androidx.glance.text.FontWeight
-import androidx.glance.text.Text
-import androidx.glance.text.TextStyle
+import androidx.glance.appwidget.state.getAppWidgetState
+import androidx.glance.appwidget.state.updateAppWidgetState
+import androidx.glance.currentState
+import androidx.glance.state.GlanceStateDefinition
+import androidx.glance.state.PreferencesGlanceStateDefinition
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories.WidgetAppsRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.actions.RefreshAppIconsWidgetAction
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.extensions.appWidgetClickAction
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toWidgetAppEntry
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.formatters.appIconsWidgetStrings
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toAppIconsWidgetLayoutSpec
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toWidgetAppEntry
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.states.AppIconsWidgetState
-import kotlinx.collections.immutable.ImmutableList
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.AppIconsWidgetEmpty
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.AppIconsWidgetError
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.AppIconsWidgetGrid
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.AppIconsWidgetHeader
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.AppIconsWidgetLoading
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 import org.koin.core.context.GlobalContext
 
 /**
- * Resizable app-launch grid. Icon decoding is bounded to the nine visible entries, avoiding
- * work for catalog apps the widget cannot show.
+ * Adaptive, vertically scrollable app catalog widget backed by Jetpack Glance.
+ *
+ * Displays cached catalog content immediately when available, avoids redundant network fetches
+ * during launcher resizes or orientation updates, and keeps per-instance refresh state isolated
+ * in Glance's [PreferencesGlanceStateDefinition].
  */
 class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.app_icons_widget_error) {
 
-    override val sizeMode: SizeMode = SizeMode.Responsive(
-        sizes = setOf(SMALL_SIZE, MEDIUM_SIZE, LARGE_SIZE),
-    )
+    override val sizeMode: SizeMode = SizeMode.Exact
 
-    /**
-     * Displays the saved catalog while fetching its replacement. Loading content is used only
-     * when no saved catalog is available, and a failed fetch keeps the saved catalog on screen.
-     */
+    override val stateDefinition: GlanceStateDefinition<Preferences> = PreferencesGlanceStateDefinition
+
     override suspend fun provideGlance(context: Context, id: GlanceId) {
-        val savedState: AppIconsWidgetState? = loadSavedApps()
-        provideContent {
-            val freshState = remember { flow { emit(loadApps(savedState = savedState)) } }
-            val state: AppIconsWidgetState by freshState.collectAsState(
-                initial = savedState ?: AppIconsWidgetState.Loading,
-            )
-            AppIconsWidgetContent(state = state)
+        val savedState: AppIconsWidgetState.Content? = loadSavedApps()
+        val stateFlow = MutableStateFlow<AppIconsWidgetState>(savedState ?: AppIconsWidgetState.Loading)
+        val refreshTokenFlow = MutableStateFlow<Long?>(null)
+
+        coroutineScope {
+            val refreshJob = launch {
+                var lastHandledToken: Long? = null
+                refreshTokenFlow.filterNotNull().collectLatest { token ->
+                    if (lastHandledToken == token) return@collectLatest
+                    val prefs = getAppWidgetState(context, PreferencesGlanceStateDefinition, id)
+                    val hasContent = stateFlow.value is AppIconsWidgetState.Content
+                    val needsRefresh = shouldRefreshCatalog(
+                        hasSavedCatalog = hasContent,
+                        refreshToken = token,
+                        lastFetchedToken = prefs[AppIconsWidgetDefaults.KEY_LAST_FETCHED_TOKEN],
+                        lastFetchAtMs = prefs[AppIconsWidgetDefaults.KEY_LAST_FETCH_AT_MS],
+                        nowMs = System.currentTimeMillis(),
+                    )
+                    lastHandledToken = token
+                    if (!needsRefresh) return@collectLatest
+
+                    val fallback = (stateFlow.value as? AppIconsWidgetState.Content) ?: savedState
+                    if (fallback == null) {
+                        stateFlow.value = AppIconsWidgetState.Loading
+                    }
+                    stateFlow.value = loadApps(savedState = fallback)
+                    updateAppWidgetState(context, PreferencesGlanceStateDefinition, id) { currentPrefs ->
+                        currentPrefs.toMutablePreferences().apply {
+                            this[AppIconsWidgetDefaults.KEY_LAST_FETCHED_TOKEN] = token
+                            this[AppIconsWidgetDefaults.KEY_LAST_FETCH_AT_MS] = System.currentTimeMillis()
+                        }
+                    }
+                }
+            }
+
+            try {
+                provideContent {
+                    val prefs = currentState<Preferences>()
+                    val refreshToken = prefs[AppIconsWidgetDefaults.KEY_REFRESH_TOKEN] ?: 0L
+                    SideEffect {
+                        refreshTokenFlow.value = refreshToken
+                    }
+                    val state: AppIconsWidgetState by stateFlow.collectAsState()
+                    AppIconsWidgetContent(state = state)
+                }
+            } finally {
+                refreshJob.cancel()
+            }
         }
     }
 
+    override fun onCompositionError(
+        context: Context,
+        glanceId: GlanceId,
+        appWidgetId: Int,
+        throwable: Throwable,
+    ) {
+        AppWidgetManager.getInstance(context).updateAppWidget(
+            appWidgetId,
+            RemoteViews(context.packageName, R.layout.app_icons_widget_error),
+        )
+    }
+
     /**
-     * The catalogue the apps screen saved, read without the network, or null when there is none or
-     * it cannot be read. The widget has no failure of its own to show here: the fetch that follows
-     * decides between the grid and the error content.
+     * Reads the previously persisted developer catalog without network access so cached apps
+     * render immediately before any remote refresh finishes.
      */
-    private suspend fun loadSavedApps(): AppIconsWidgetState? =
+    private suspend fun loadSavedApps(): AppIconsWidgetState.Content? =
         try {
-            widgetAppsRepository().savedApps(limit = GRID_COLUMNS * GRID_ROWS)
+            widgetAppsRepository().savedApps()
                 ?.takeIf { it.isNotEmpty() }
-                ?.let { apps -> AppIconsWidgetState.Content(apps.map { it.toWidgetAppEntry() }.toImmutableList()) }
+                ?.let { apps ->
+                    AppIconsWidgetState.Content(apps.map { it.toWidgetAppEntry() }.toImmutableList())
+                }
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (failure: Exception) {
+        } catch (_: Exception) {
             null
         }
 
     /**
-     * Downloads the catalogue. A failed download falls back to [savedState], and shows the error
-     * content with its retry action only when nothing was saved.
+     * Fetches the latest developer catalog, retaining [savedState] on failure so previously
+     * cached content remains usable offline.
      */
     private suspend fun loadApps(
-        savedState: AppIconsWidgetState?,
+        savedState: AppIconsWidgetState.Content?,
     ): AppIconsWidgetState =
         try {
-            val apps = widgetAppsRepository().fetchApps(limit = GRID_COLUMNS * GRID_ROWS)
+            val apps = widgetAppsRepository().fetchApps()
             if (apps.isEmpty()) {
                 AppIconsWidgetState.Empty
             } else {
@@ -123,135 +169,71 @@ class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.app_icons_widget
             }
         } catch (cancellation: CancellationException) {
             throw cancellation
-        } catch (failure: Exception) {
+        } catch (_: Exception) {
             savedState ?: AppIconsWidgetState.Error
         }
 
     private fun widgetAppsRepository(): WidgetAppsRepository =
         GlobalContext.get().get<WidgetAppsRepository>()
+}
 
-    companion object {
-        const val GRID_COLUMNS: Int = 3
-        const val GRID_ROWS: Int = 3
-
-        val SMALL_SIZE: DpSize = DpSize(width = 120.dp, height = 120.dp)
-        val MEDIUM_SIZE: DpSize = DpSize(width = 180.dp, height = 180.dp)
-        val LARGE_SIZE: DpSize = DpSize(width = 250.dp, height = 250.dp)
-    }
+/**
+ * Decides whether a widget session should fetch from the network or reuse its cached catalog.
+ *
+ * Resizes and launcher re-renders reuse the cache when a saved catalog is present, no explicit
+ * refresh token was requested, and the last fetch is still within [autoRefreshIntervalMs].
+ */
+internal fun shouldRefreshCatalog(
+    hasSavedCatalog: Boolean,
+    refreshToken: Long,
+    lastFetchedToken: Long?,
+    lastFetchAtMs: Long?,
+    nowMs: Long,
+    autoRefreshIntervalMs: Long = AppIconsWidgetDefaults.AUTO_REFRESH_INTERVAL_MS,
+): Boolean {
+    if (!hasSavedCatalog) return true
+    if (lastFetchedToken == null || refreshToken != lastFetchedToken) return true
+    if (lastFetchAtMs == null) return true
+    return (nowMs - lastFetchAtMs) >= autoRefreshIntervalMs
 }
 
 @Composable
 internal fun AppIconsWidgetContent(state: AppIconsWidgetState) {
     GlanceTheme {
+        val layoutSpec = LocalSize.current.toAppIconsWidgetLayoutSpec()
         val strings = LocalContext.current.appIconsWidgetStrings()
-        when (state) {
-            AppIconsWidgetState.Loading -> WidgetMessage(strings.title)
-            AppIconsWidgetState.Empty -> WidgetMessage(strings.errorMessage)
-            AppIconsWidgetState.Error -> WidgetError(strings)
-            is AppIconsWidgetState.Content -> WidgetGrid(state.apps, strings.title)
-        }
-    }
-}
 
-@Composable
-internal fun WidgetError(strings: AppIconsWidgetStrings) {
-    Box(
-        modifier = GlanceModifier.fillMaxSize().appWidgetBackground(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(strings.errorMessage)
-            Text(
-                text = strings.retryLabel,
-                modifier = GlanceModifier.clickable(actionRunCallback<RefreshAppIconsWidgetAction>()),
-            )
-        }
-    }
-}
-
-@Composable
-internal fun WidgetMessage(message: String) {
-    Box(
-        modifier = GlanceModifier.fillMaxSize().appWidgetBackground(),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(message)
-    }
-}
-
-@Composable
-private fun WidgetGrid(apps: ImmutableList<WidgetAppEntry>, title: String) {
-    val widgetSize = LocalSize.current
-    val showTitle = widgetSize.width >= AppIconsWidget.MEDIUM_SIZE.width
-    val iconSize = when {
-        widgetSize.width < 150.dp -> 28.dp
-        widgetSize.width < 200.dp -> 36.dp
-        else -> 48.dp
-    }
-
-    Box(
-        modifier = GlanceModifier
-            .fillMaxSize()
-            .appWidgetBackground()
-            .background(GlanceTheme.colors.surface)
-            .padding(8.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            modifier = GlanceModifier
-                .fillMaxSize()
-                .background(GlanceTheme.colors.secondaryContainer)
-                .cornerRadius(16.dp)
-                .padding(horizontal = 6.dp, vertical = 4.dp)
-        ) {
-            if (showTitle) {
-                Text(
-                    text = title,
-                    style = TextStyle(fontWeight = FontWeight.Medium),
-                    modifier = GlanceModifier.padding(start = 4.dp, top = 2.dp, bottom = 2.dp)
+        Scaffold(
+            backgroundColor = GlanceTheme.colors.widgetBackground,
+            horizontalPadding = layoutSpec.horizontalPadding,
+            titleBar = {
+                AppIconsWidgetHeader(
+                    layoutSpec = layoutSpec,
+                    strings = strings,
                 )
-            }
+            },
+        ) {
+            when (state) {
+                AppIconsWidgetState.Loading -> AppIconsWidgetLoading(
+                    layoutSpec = layoutSpec,
+                    strings = strings,
+                )
 
-            val rows = apps.chunked(AppIconsWidget.GRID_COLUMNS)
+                AppIconsWidgetState.Empty -> AppIconsWidgetEmpty(
+                    layoutSpec = layoutSpec,
+                    strings = strings,
+                )
 
-            for (rowIndex in 0 until AppIconsWidget.GRID_ROWS) {
-                val rowApps = rows.getOrNull(rowIndex) ?: emptyList()
+                AppIconsWidgetState.Error -> AppIconsWidgetError(
+                    layoutSpec = layoutSpec,
+                    strings = strings,
+                )
 
-                Row(
-                    modifier = GlanceModifier
-                        .fillMaxWidth()
-                        .defaultWeight()
-                ) {
-                    for (colIndex in 0 until AppIconsWidget.GRID_COLUMNS) {
-                        val item = rowApps.getOrNull(colIndex)
-
-                        if (item != null) {
-                            Box(
-                                modifier = GlanceModifier
-                                    .defaultWeight()
-                                    .fillMaxHeight()
-                                    .padding(4.dp)
-                                    .background(GlanceTheme.colors.primaryContainer)
-                                    .cornerRadius(8.dp)
-                                    .appWidgetClickAction(item.destination),
-                                contentAlignment = Alignment.Center
-                            ) {
-                                Image(
-                                    provider = ImageProvider(item.icon),
-                                    contentDescription = item.app.name,
-                                    modifier = GlanceModifier.size(iconSize)
-                                )
-                            }
-                        } else {
-                            Box(
-                                modifier = GlanceModifier
-                                    .defaultWeight()
-                                    .fillMaxHeight()
-                                    .padding(4.dp)
-                            ) {}
-                        }
-                    }
-                }
+                is AppIconsWidgetState.Content -> AppIconsWidgetGrid(
+                    apps = state.apps,
+                    layoutSpec = layoutSpec,
+                    strings = strings,
+                )
             }
         }
     }

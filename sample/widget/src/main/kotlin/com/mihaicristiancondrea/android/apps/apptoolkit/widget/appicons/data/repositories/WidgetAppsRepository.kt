@@ -20,6 +20,6 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.re
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.models.WidgetApp
 
 internal interface WidgetAppsRepository {
-    suspend fun savedApps(limit: Int): List<WidgetApp>?
-    suspend fun fetchApps(limit: Int): List<WidgetApp>
+    suspend fun savedApps(): List<WidgetApp>?
+    suspend fun fetchApps(): List<WidgetApp>
 }

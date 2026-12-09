@@ -15,9 +15,9 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- One App Icons widget cell: primary container, 8 dp corners, as AppIconsWidget draws it. -->
+<!-- Expressive rounded catalog tile: secondaryContainer with 16 dp corners. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
-    <solid android:color="@color/app_icons_widget_preview_primary_container" />
-    <corners android:radius="8dp" />
+    <solid android:color="@color/app_icons_widget_preview_secondary_container" />
+    <corners android:radius="16dp" />
 </shape>

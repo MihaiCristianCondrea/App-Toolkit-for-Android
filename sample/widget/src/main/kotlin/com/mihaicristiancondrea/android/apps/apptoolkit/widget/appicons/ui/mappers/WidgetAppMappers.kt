@@ -30,4 +30,5 @@ internal fun WidgetApp.toWidgetAppEntry(): WidgetAppEntry = WidgetAppEntry(
         Intent.ACTION_VIEW,
         "https://play.google.com/store/apps/details?id=${Uri.encode(app.packageName)}".toUri(),
     ),
+    isInstalled = launchIntent != null,
 )

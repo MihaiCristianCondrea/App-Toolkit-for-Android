@@ -15,9 +15,13 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- The App Icons widget preview's colours: Glance's default theme tokens, which the live widget draws with. Light, before Android 12. -->
+<!-- App Icons widget preview colours matching Glance's light Material 3 baseline tokens before Android 12. -->
 <resources>
-    <color name="app_icons_widget_preview_surface">#FFFFFBFE</color>
+    <color name="app_icons_widget_preview_surface">#FFF3EDF7</color>
     <color name="app_icons_widget_preview_secondary_container">#FFE8DEF8</color>
-    <color name="app_icons_widget_preview_primary_container">#FFEADDFF</color>
+    <color name="app_icons_widget_preview_on_surface">#FF1D1B20</color>
+    <color name="app_icons_widget_preview_on_surface_variant">#FF49454F</color>
+    <color name="app_icons_widget_preview_on_secondary_container">#FF1D192B</color>
+    <color name="app_icons_widget_preview_primary">#FF6750A4</color>
+    <color name="app_icons_widget_preview_on_primary">#FFFFFFFF</color>
 </resources>

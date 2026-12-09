@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.app
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MaterialColorsLink
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MoreAppsLink
 import org.junit.jupiter.api.Test
 import java.io.File
 import kotlin.test.assertContains
@@ -118,6 +119,27 @@ class SampleManifestContractTest {
         assertContains(chips, "android.intent.category.DEFAULT")
         assertContains(chips, "android:scheme=\"${MaterialColorsLink.SCHEME}\"")
         assertContains(chips, "android:host=\"${MaterialColorsLink.HOST}\"")
+    }
+
+    /**
+     * The App Icons widget header sends `MoreAppsLink.intentFor`, an implicit intent for this
+     * package, so the launcher activity must answer its action and URI to open the More Apps sheet.
+     */
+    @Test
+    fun `App Icons widget header enters through the sample launcher with the More Apps link`() {
+        val manifest = File(repositoryRoot, SAMPLE_MANIFEST).readText().replace(XML_COMMENT, "")
+        val activity = Regex(
+            """<activity\b[^>]*android:name="\.app\.main\.ui\.MainActivity"[^>]*>.*?</activity>""",
+            RegexOption.DOT_MATCHES_ALL,
+        ).find(manifest)?.value
+
+        assertNotNull(activity)
+        val moreAppsFilter = Regex("""<intent-filter\b[^>]*>.*?</intent-filter>""", RegexOption.DOT_MATCHES_ALL)
+            .findAll(activity).map { it.value }
+            .single { "${MoreAppsLink.ACTION_OPEN_MORE_APPS}\"" in it }
+        assertContains(moreAppsFilter, "android.intent.category.DEFAULT")
+        assertContains(moreAppsFilter, "android:scheme=\"${MoreAppsLink.SCHEME}\"")
+        assertContains(moreAppsFilter, "android:host=\"${MoreAppsLink.HOST}\"")
     }
 
     /** The toolkit declares the permission usage entry point; a second one here would give the system two. */

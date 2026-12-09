@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">As cores dinâmicas do seu plano de fundo em uma grade de amostras com rótulo.</string>
     <string name="widget_apps_description">Abra rapidamente os apps em destaque de Mihai-Cristian Condrea.</string>
+    <string name="widget_apps_empty_message">Nenhum app disponível no momento.</string>
     <string name="widget_apps_error_message">Não foi possível carregar os apps agora.</string>
     <string name="widget_apps_error_retry">Tentar novamente</string>
+    <string name="widget_apps_header_title">Mais apps</string>
+    <string name="widget_apps_installed_content_description">%1$s, instalado</string>
+    <string name="widget_apps_loading_message">Carregando…</string>
+    <string name="widget_apps_open_more_apps">Abrir Mais apps no App Toolkit</string>
+    <string name="widget_apps_refresh">Atualizar</string>
     <string name="widget_apps_title">Apps de Mihai-Cristian Condrea</string>
 </resources>

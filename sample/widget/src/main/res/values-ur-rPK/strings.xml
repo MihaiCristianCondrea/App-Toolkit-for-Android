@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">آپ کے وال پیپر کے متحرک رنگ، لیبل والی چپس کے گرڈ میں۔</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea کی نمایاں ایپس فوراً کھولیں۔</string>
+    <string name="widget_apps_empty_message">اس وقت کوئی ایپ دستیاب نہیں ہے۔</string>
     <string name="widget_apps_error_message">اس وقت ایپس لوڈ نہیں ہو سکیں۔</string>
     <string name="widget_apps_error_retry">دوبارہ کوشش کریں</string>
+    <string name="widget_apps_header_title">مزید ایپس</string>
+    <string name="widget_apps_installed_content_description">%1$s، انسٹال شدہ</string>
+    <string name="widget_apps_loading_message">لوڈ ہو رہا ہے…</string>
+    <string name="widget_apps_open_more_apps">App Toolkit میں مزید ایپس کھولیں</string>
+    <string name="widget_apps_refresh">تازہ کریں</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea کی ایپس</string>
 </resources>

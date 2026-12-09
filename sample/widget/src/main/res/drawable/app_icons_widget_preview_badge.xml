@@ -15,9 +15,8 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- The App Icons widget's inner panel: secondary container, 16 dp corners, as AppIconsWidget draws it. -->
+<!-- Circular primary badge background for installed apps in the widget preview. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
-    android:shape="rectangle">
-    <solid android:color="@color/app_icons_widget_preview_secondary_container" />
-    <corners android:radius="16dp" />
+    android:shape="oval">
+    <solid android:color="@color/app_icons_widget_preview_primary" />
 </shape>

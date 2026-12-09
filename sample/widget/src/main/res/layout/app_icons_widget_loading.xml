@@ -16,13 +16,18 @@
   -->
 
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@drawable/app_icons_widget_preview_surface"
+    android:clipToOutline="true"
     android:gravity="center"
     android:orientation="vertical"
-    android:padding="12dp">
+    android:padding="12dp"
+    tools:targetApi="31">
 
     <ProgressBar
-        android:layout_width="24dp"
-        android:layout_height="24dp" />
+        android:layout_width="28dp"
+        android:layout_height="28dp" />
 </LinearLayout>

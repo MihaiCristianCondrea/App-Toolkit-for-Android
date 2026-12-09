@@ -20,30 +20,50 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.re
 import android.graphics.Bitmap
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.constants.AppIconsWidgetBitmapConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.AndroidWidgetAppsDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.WidgetBitmapBudgetDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.remote.CoilWidgetIconDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
+import java.util.concurrent.atomic.AtomicInteger
+import kotlin.time.Duration.Companion.milliseconds
 
 class DefaultWidgetAppsRepositoryTest {
     private val catalog = mockk<DeveloperAppsRepository>()
     private val local = mockk<AndroidWidgetAppsDataSource>()
     private val remote = mockk<CoilWidgetIconDataSource>()
     private val installedApps = mockk<InstalledAppsRepository>()
-    private val repository = DefaultWidgetAppsRepository(catalog, local, remote, installedApps)
-    private val app = AppSummary(name = "App", packageName = "example.app", iconUrl = "https://example.test/icon.png", shortDescription = "")
+    private val bitmapBudget = mockk<WidgetBitmapBudgetDataSource>()
+    private val repository = DefaultWidgetAppsRepository(
+        developerApps = catalog,
+        local = local,
+        remote = remote,
+        installedApps = installedApps,
+        bitmapBudget = bitmapBudget,
+    )
+    private val app = AppSummary(
+        name = "App",
+        packageName = "example.app",
+        iconUrl = "https://example.test/icon.png",
+        shortDescription = "",
+    )
     private val icon = mockk<Bitmap>()
 
     init {
+        every { bitmapBudget.iconSizePxFor(any()) } returns 96
         coEvery { installedApps.getLaunchIntent(any()) } returns null
         coEvery { local.installedIcon(any(), any()) } returns null
         coEvery { remote.icon(any(), any()) } returns null
@@ -53,36 +73,84 @@ class DefaultWidgetAppsRepositoryTest {
 
     @Test
     fun `installed icons avoid remote loading`() = runTest {
-        coEvery { local.installedIcon(app.packageName, any()) } returns icon
-        assertSame(icon, repository.fetchApps(limit = 9).single().icon)
+        coEvery { local.installedIcon(app.packageName, 96) } returns icon
+        assertSame(icon, repository.fetchApps().single().icon)
         coVerify(exactly = 0) { remote.icon(any(), any()) }
         coVerify(exactly = 0) { local.fallbackIcon(any()) }
     }
 
     @Test
     fun `catalog icons avoid the fallback icon`() = runTest {
-        coEvery { remote.icon(app.iconUrl, any()) } returns icon
-        assertSame(icon, repository.fetchApps(limit = 9).single().icon)
+        coEvery { remote.icon(app.iconUrl, 96) } returns icon
+        assertSame(icon, repository.fetchApps().single().icon)
         coVerify(exactly = 0) { local.fallbackIcon(any()) }
     }
 
     @Test
-    fun `missing installed and catalog icons use the app icon`() = runTest {
-        assertSame(icon, repository.fetchApps(limit = 9).single().icon)
-        coVerify(exactly = 1) { local.fallbackIcon(any()) }
+    fun `missing installed and catalog icons share a single decoded fallback bitmap`() = runTest {
+        val apps = List(15) { index -> app.copy(name = "App $index", packageName = "example.app.$index") }
+        coEvery { catalog.fetchDeveloperApps() } returns apps
+
+        val loaded = repository.fetchApps()
+
+        assertEquals(15, loaded.size)
+        loaded.forEach { entry -> assertSame(icon, entry.icon) }
+        coVerify(exactly = 1) { local.fallbackIcon(96) }
     }
 
     @Test
-    fun `only the nine visible apps load icons`() = runTest {
-        coEvery { catalog.fetchDeveloperApps() } returns List(12) { app.copy(packageName = "example.app" + it) }
-        assertEquals(9, repository.fetchApps(limit = 9).size)
-        coVerify(exactly = 9) { local.installedIcon(any(), any()) }
+    fun `full catalog beyond nine apps loads with budgeted icon dimensions`() = runTest {
+        val apps = List(20) { index -> app.copy(name = "App $index", packageName = "example.app.$index") }
+        every { bitmapBudget.iconSizePxFor(20) } returns 72
+        coEvery { catalog.fetchDeveloperApps() } returns apps
+        coEvery { remote.icon(any(), 72) } returns icon
+
+        val loaded = repository.fetchApps()
+
+        assertEquals(20, loaded.size)
+        coVerify(exactly = 20) { local.installedIcon(any(), 72) }
+        coVerify(exactly = 20) { remote.icon(any(), 72) }
+    }
+
+    @Test
+    fun `concurrent icon loading stays within the configured semaphore bound`() = runTest {
+        val apps = List(18) { index -> app.copy(name = "App $index", packageName = "example.app.$index") }
+        val inFlight = AtomicInteger(0)
+        val peakInFlight = AtomicInteger(0)
+        coEvery { catalog.fetchDeveloperApps() } returns apps
+        coEvery { remote.icon(any(), any()) } coAnswers {
+            val active = inFlight.incrementAndGet()
+            peakInFlight.accumulateAndGet(active, ::maxOf)
+            delay(10.milliseconds)
+            inFlight.decrementAndGet()
+            icon
+        }
+
+        val loaded = repository.fetchApps()
+
+        assertEquals(18, loaded.size)
+        assertTrue(
+            peakInFlight.get() <= AppIconsWidgetBitmapConstants.MAX_CONCURRENT_ICON_LOADS,
+            "Expected peak concurrency <= ${AppIconsWidgetBitmapConstants.MAX_CONCURRENT_ICON_LOADS}, was ${peakInFlight.get()}",
+        )
+    }
+
+    @Test
+    fun `saved catalog loads icons without triggering a network catalog fetch`() = runTest {
+        val apps = List(12) { index -> app.copy(name = "Cached $index", packageName = "example.cached.$index") }
+        coEvery { catalog.savedDeveloperApps() } returns apps
+        coEvery { remote.icon(any(), any()) } returns icon
+
+        val loaded = repository.savedApps()
+
+        assertEquals(12, loaded?.size)
+        coVerify(exactly = 0) { catalog.fetchDeveloperApps() }
     }
 
     @Test
     fun `an absent saved catalog does no icon or network work`() = runTest {
         coEvery { catalog.savedDeveloperApps() } returns null
-        assertNull(repository.savedApps(limit = 9))
+        assertNull(repository.savedApps())
         coVerify(exactly = 0) { catalog.fetchDeveloperApps() }
         coVerify(exactly = 0) { remote.icon(any(), any()) }
     }
@@ -90,7 +158,7 @@ class DefaultWidgetAppsRepositoryTest {
     @Test
     fun `icon loading cancellation propagates`() = runTest {
         coEvery { remote.icon(any(), any()) } throws CancellationException("cancelled")
-        assertThrows<CancellationException> { repository.fetchApps(limit = 9) }
+        assertThrows<CancellationException> { repository.fetchApps() }
         coVerify(exactly = 0) { local.fallbackIcon(any()) }
     }
 }

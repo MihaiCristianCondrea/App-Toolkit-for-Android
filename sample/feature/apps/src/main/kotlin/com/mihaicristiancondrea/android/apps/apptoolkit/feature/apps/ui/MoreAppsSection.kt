@@ -95,7 +95,10 @@ internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks
  * sheet are ad-free.
  */
 @Composable
-fun MoreAppsSection(modifier: Modifier = Modifier) {
+fun MoreAppsSection(
+    modifier: Modifier = Modifier,
+    hideWhenUnavailable: Boolean = true,
+) {
     val viewModel: MoreAppsViewModel = koinViewModel()
     val state: MoreAppsUiState by viewModel.state.collectAsStateWithLifecycle()
     val messages by viewModel.messages.collectAsStateWithLifecycle()
@@ -172,6 +175,7 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
         onDetailsCopyPackage = { app -> context.copyPackageName(clipboard = clipboard, packageName = app.packageName) },
         onCardsVisibilityChanged = { cardsVisible = it },
         modifier = modifier,
+        hideWhenUnavailable = hideWhenUnavailable,
         contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
     )
 }
@@ -198,17 +202,28 @@ internal fun MoreAppsSectionContent(
     onDetailsOpenAppInfo: (AppSummary) -> Unit,
     onDetailsCopyPackage: (AppSummary) -> Unit,
     modifier: Modifier = Modifier,
+    hideWhenUnavailable: Boolean = true,
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
     contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
 ) {
     val apps = (state.apps as? Loadable.Ready)?.value.orEmpty()
     val summaries = remember(apps) { apps.associateBy { it.packageName } }
-    // This optional footer contributes no layout node until a catalogue is available.
-    if (apps.isNotEmpty()) {
+    val showcaseState: AppShowcaseState? = when (val loadable = state.apps) {
+        Loadable.Loading -> if (hideWhenUnavailable) null else AppShowcaseState.Loading
+        is Loadable.Empty -> if (hideWhenUnavailable) null else AppShowcaseState.Empty
+        is Loadable.Failed -> if (hideWhenUnavailable) null else AppShowcaseState.Failed
+        is Loadable.Ready -> when {
+            loadable.value.isNotEmpty() -> AppShowcaseState.Ready(
+                loadable.value.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
+            )
+
+            hideWhenUnavailable -> null
+            else -> AppShowcaseState.Empty
+        }
+    }
+    if (showcaseState != null) {
         AppShowcase(
-            state = AppShowcaseState.Ready(
-                apps.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
-            ),
+            state = showcaseState,
             labels = moreAppsLabels(),
             icon = MoreAppsIcon,
             onAppClick = { app ->

@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">A háttérkép dinamikus színei feliratozott színminták rácsában.</string>
     <string name="widget_apps_description">Nyisd meg gyorsan Mihai-Cristian Condrea kiemelt alkalmazásait.</string>
+    <string name="widget_apps_empty_message">Jelenleg nincs elérhető alkalmazás.</string>
     <string name="widget_apps_error_message">Az alkalmazások jelenleg nem tölthetők be.</string>
     <string name="widget_apps_error_retry">Próbáld újra</string>
+    <string name="widget_apps_header_title">További alkalmazások</string>
+    <string name="widget_apps_installed_content_description">%1$s, telepítve</string>
+    <string name="widget_apps_loading_message">Betöltés…</string>
+    <string name="widget_apps_open_more_apps">További alkalmazások megnyitása az App Toolkit appban</string>
+    <string name="widget_apps_refresh">Frissítés</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea alkalmazásai</string>
 </resources>

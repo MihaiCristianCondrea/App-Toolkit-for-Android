@@ -60,6 +60,15 @@
                     android:scheme="apptoolkit" />
             </intent-filter>
 
+            <!-- The App Icons widget header: opens the More Apps bottom sheet inside App Toolkit. -->
+            <intent-filter>
+                <action android:name="com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_MORE_APPS" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="more-apps"
+                    android:scheme="apptoolkit" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

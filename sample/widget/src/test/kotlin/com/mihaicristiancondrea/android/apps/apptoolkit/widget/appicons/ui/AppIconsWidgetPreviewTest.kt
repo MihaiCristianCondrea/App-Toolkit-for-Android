@@ -25,12 +25,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -39,9 +42,8 @@ import org.xmlpull.v1.XmlPullParser
 import java.io.File
 
 /**
- * The App Icons widget's picker previews: the Android 12+ layout and the older versions' image
- * both draw the real widget's 3 x 3 grid of app icons at its 2 x 2 default size. Each test also
- * writes its render to `build/outputs/widget-previews/` for a visual check.
+ * Verifies the redesigned App Icons widget picker previews across Android 12+ light/dark themes
+ * and pre-Android 12 static drawables, and guards the unrestricted resize metadata.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,12 +53,18 @@ class AppIconsWidgetPreviewTest {
 
     @Test
     @Config(sdk = [31], qualifiers = "xxhdpi")
-    fun `the Android 12 preview is the real 3 by 3 grid of bundled app icons`() {
+    fun `the Android 12 preview renders the redesigned header, nine bundled icons, and app labels`() {
         val preview = inflate(R.layout.app_icons_widget_preview)
 
-        val icons = preview.descendants().filterIsInstance<ImageView>()
-        assertEquals(9, icons.size)
-        icons.forEach { icon -> assertNotNull(icon.drawable) }
+        val appIcons = preview.descendants()
+            .filterIsInstance<ImageView>()
+            .filter { it.tag == "preview_app_icon" }
+        val texts = preview.descendants().filterIsInstance<TextView>().map { it.text.toString() }
+
+        assertEquals(9, appIcons.size)
+        appIcons.forEach { icon -> assertNotNull(icon.drawable) }
+        assertTrue(context.getString(R.string.widget_apps_header_title) in texts)
+        assertTrue("App Toolkit" in texts)
         assertEquals(android.R.id.background, preview.id)
         save(preview, "app_icons_preview_v31_light")
     }
@@ -69,11 +77,11 @@ class AppIconsWidgetPreviewTest {
 
     @Test
     @Config(sdk = [30], qualifiers = "xxhdpi")
-    fun `older versions get an image of the same grid at the default size`() {
+    fun `older versions get a static image mirroring the redesigned catalog grid`() {
         val image = ContextCompat.getDrawable(context, R.drawable.app_icons_widget_preview)!!
 
-        assertEquals(dp(150), image.intrinsicWidth)
-        assertEquals(dp(150), image.intrinsicHeight)
+        assertEquals(dp(210), image.intrinsicWidth)
+        assertEquals(dp(210), image.intrinsicHeight)
         val bitmap = Bitmap.createBitmap(image.intrinsicWidth, image.intrinsicHeight, Bitmap.Config.ARGB_8888)
         image.setBounds(0, 0, bitmap.width, bitmap.height)
         image.draw(Canvas(bitmap))
@@ -82,19 +90,21 @@ class AppIconsWidgetPreviewTest {
 
     @Test
     @Config(sdk = [31], qualifiers = "xxhdpi")
-    fun `the provider shows the layout from Android 12, the image before it, and a 2 by 2 default`() {
+    fun `the provider removes max resize restrictions and declares 3 by 3 target size`() {
         val info = providerAttributes(R.xml.app_icons_widget_info)
 
         assertEquals("@${R.layout.app_icons_widget_preview}", info["previewLayout"])
         assertEquals("@${R.drawable.app_icons_widget_preview}", info["previewImage"])
         assertEquals("@${R.layout.app_icons_widget_loading}", info["initialLayout"])
-        assertEquals("2", info["targetCellWidth"])
-        assertEquals("2", info["targetCellHeight"])
+        assertEquals("3", info["targetCellWidth"])
+        assertEquals("3", info["targetCellHeight"])
+        assertNull(info["maxResizeWidth"])
+        assertNull(info["maxResizeHeight"])
     }
 
     private fun inflate(layout: Int): View {
         val root = LayoutInflater.from(context).inflate(layout, null)
-        val size = View.MeasureSpec.makeMeasureSpec(dp(150), View.MeasureSpec.EXACTLY)
+        val size = View.MeasureSpec.makeMeasureSpec(dp(220), View.MeasureSpec.EXACTLY)
         root.measure(size, size)
         root.layout(0, 0, root.measuredWidth, root.measuredHeight)
         return root

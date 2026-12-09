@@ -17,42 +17,70 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories
 
+import android.graphics.Bitmap
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.constants.AppIconsWidgetBitmapConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.AndroidWidgetAppsDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.WidgetBitmapBudgetDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.models.WidgetApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.remote.CoilWidgetIconDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 
-/** Loads only the requested visible apps, preferring installed icons, then catalog icons, then ours. */
+/**
+ * Loads the full developer catalog for the App Icons widget while keeping icon decoding within
+ * the display's `RemoteViews` bitmap budget and bounding concurrent PackageManager and Coil work.
+ *
+ * Prefers installed launcher icons, then Coil's shared cache/network loader, and shares a single
+ * decoded fallback icon instance across any entries that fail to load.
+ */
 internal class DefaultWidgetAppsRepository(
     private val developerApps: DeveloperAppsRepository,
     private val local: AndroidWidgetAppsDataSource,
     private val remote: CoilWidgetIconDataSource,
     private val installedApps: InstalledAppsRepository,
+    private val bitmapBudget: WidgetBitmapBudgetDataSource,
 ) : WidgetAppsRepository {
-    override suspend fun savedApps(limit: Int): List<WidgetApp>? = developerApps.savedDeveloperApps()?.loadIcons(limit)
 
-    override suspend fun fetchApps(limit: Int): List<WidgetApp> = developerApps.fetchDeveloperApps().loadIcons(limit)
+    override suspend fun savedApps(): List<WidgetApp>? =
+        developerApps.savedDeveloperApps()?.loadIcons()
 
-    private suspend fun List<AppSummary>.loadIcons(limit: Int): List<WidgetApp> = coroutineScope {
-        take(limit).map { app ->
-            async {
-                WidgetApp(
-                    app = app,
-                    icon = local.installedIcon(app.packageName, ICON_SIZE_PX)
-                        ?: remote.icon(app.iconUrl, ICON_SIZE_PX)
-                        ?: local.fallbackIcon(ICON_SIZE_PX),
-                    launchIntent = installedApps.getLaunchIntent(app.packageName),
-                )
-            }
-        }.awaitAll()
-    }
+    override suspend fun fetchApps(): List<WidgetApp> =
+        developerApps.fetchDeveloperApps().loadIcons()
 
-    private companion object {
-        const val ICON_SIZE_PX = 72
+    private suspend fun List<AppSummary>.loadIcons(): List<WidgetApp> {
+        if (isEmpty()) return emptyList()
+        val iconSizePx = bitmapBudget.iconSizePxFor(appCount = size)
+        val semaphore = Semaphore(permits = AppIconsWidgetBitmapConstants.MAX_CONCURRENT_ICON_LOADS)
+        val fallbackMutex = Mutex()
+        var sharedFallbackIcon: Bitmap? = null
+
+        suspend fun resolveFallbackIcon(): Bitmap = fallbackMutex.withLock {
+            sharedFallbackIcon ?: local.fallbackIcon(iconSizePx).also { sharedFallbackIcon = it }
+        }
+
+        return coroutineScope {
+            map { app ->
+                async {
+                    semaphore.withPermit {
+                        val icon = local.installedIcon(app.packageName, iconSizePx)
+                            ?: remote.icon(app.iconUrl, iconSizePx)
+                            ?: resolveFallbackIcon()
+                        WidgetApp(
+                            app = app,
+                            icon = icon,
+                            launchIntent = installedApps.getLaunchIntent(app.packageName),
+                        )
+                    }
+                }
+            }.awaitAll()
+        }
     }
 }

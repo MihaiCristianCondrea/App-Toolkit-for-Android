@@ -27,4 +27,5 @@ internal data class WidgetAppEntry(
     val app: AppSummary,
     val icon: Bitmap,
     val destination: Intent,
+    val isInstalled: Boolean,
 )

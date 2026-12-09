@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.di
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.AndroidWidgetAppsDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.local.WidgetBitmapBudgetDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.remote.CoilWidgetIconDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories.DefaultWidgetAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories.WidgetAppsRepository
@@ -29,8 +30,15 @@ import org.koin.dsl.module
  */
 val appIconsWidgetModule = module {
     single { AndroidWidgetAppsDataSource(context = get(), dispatchers = get()) }
+    single { WidgetBitmapBudgetDataSource(context = get()) }
     single { CoilWidgetIconDataSource(context = get(), dispatchers = get()) }
     single<WidgetAppsRepository> {
-        DefaultWidgetAppsRepository(developerApps = get(), local = get(), remote = get(), installedApps = get())
+        DefaultWidgetAppsRepository(
+            developerApps = get(),
+            local = get(),
+            remote = get(),
+            installedApps = get(),
+            bitmapBudget = get(),
+        )
     }
 }

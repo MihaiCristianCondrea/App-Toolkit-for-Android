@@ -9,6 +9,7 @@ The sample's route keys: the Navigation3 keys of its tabs and pages, with the pe
 - `QuickToolsScreen`, `MeasureScreen` and `PlayScreen`, the three tabs, each with the `ROUTE_ID` the startup-page setting stores.
 - `ComponentsScreen`, the debug components page, with its `ROUTE_ID`, and `ArticleDemoScreen`, the article app bar demo it opens.
 - `MaterialColorsLink` in `ui/navigation`: the link contract a Paint Chips widget chip sends for a `SystemColor`. `intentFor` builds the intent whose data (`apptoolkit://system-color/A1/500`) names the colour, and `colorOf` reads it back in `MainActivity`.
+- `MoreAppsLink` in `ui/navigation`: the link contract the App Icons widget header sends to open the More apps bottom sheet in `MainActivity`. `intentFor` builds the `ACTION_OPEN_MORE_APPS` intent with `apptoolkit://more-apps` data, and `matches` validates it in `MainActivity`.
 - `SystemPalette`, `SystemShade` and `SystemColor` in `ui/models`: Android 12's five dynamic palettes with the public `android.R.color.system_*` resource of each of their 13 tones. They are the link's payload, and the Paint Chips widget and the Material Colors tool both read the resources from here, so the 65 resources are listed once.
 
 Each key is in its own file under `ui/navigation/keys` and keeps an explicit `@SerialName`. The names are the ones the keys had in `:sample:app`, so back stacks saved before the move restore.
@@ -25,8 +26,8 @@ Each key is in its own file under `ui/navigation/keys` and keeps an explicit `@S
 
 ## Used by
 
-- `:sample:app`, whose `appGraph`, `startKeyFor`, `appModule` and `MainActivity` name the keys.
-- `:sample:widget`, whose Paint Chips chips draw the palettes and send `MaterialColorsLink` intents.
+- `:sample:app`, whose `appGraph`, `startKeyFor`, `appModule` and `MainActivity` name the keys and handle `MaterialColorsLink` and `MoreAppsLink` intents.
+- `:sample:widget`, whose Paint Chips chips draw the palettes and send `MaterialColorsLink` intents, and whose App Icons header sends `MoreAppsLink` intents.
 - `:sample:feature:tiles`, whose Material Colors tool draws the palettes and marks a `SystemColor`.
 
 ## Flow chart
@@ -37,6 +38,7 @@ flowchart TD
     Palettes["SystemPalette resources"] --> Widget[":sample:widget Paint Chips"]
     Palettes --> Tiles[":sample:feature:tiles Material Colors"]
     Widget -->|MaterialColorsLink.intentFor| Activity[":sample:app MainActivity"]
+    AppIcons[":sample:widget App Icons"] -->|MoreAppsLink.intentFor| Activity
     Keys --> Start["startKeyFor and StartupDestinations"]
     Graph --> Screens[":sample:feature:* screens"]
 ```
@@ -53,6 +55,7 @@ flowchart TD
 
 - The five keys and their `ROUTE_ID` constants in `ui/navigation/keys`.
 - `MaterialColorsLink` (`ACTION_OPEN_SYSTEM_COLOR`, `SCHEME`, `HOST`, `intentFor`, `colorOf`) in `ui/navigation`.
+- `MoreAppsLink` (`ACTION_OPEN_MORE_APPS`, `SCHEME`, `HOST`, `intentFor`, `matches`) in `ui/navigation`.
 - `SystemPalette`, `SystemShade` and `SystemColor`.
 
 ## Internal implementations

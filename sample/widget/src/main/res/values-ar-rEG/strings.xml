@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">ألوان الخلفية الديناميكية في شبكة من الشرائح المعنونة.</string>
     <string name="widget_apps_description">افتح بسرعة التطبيقات المميزة من Mihai-Cristian Condrea.</string>
+    <string name="widget_apps_empty_message">لا تتوفر تطبيقات حاليًا.</string>
     <string name="widget_apps_error_message">يتعذر تحميل التطبيقات الآن.</string>
     <string name="widget_apps_error_retry">حاول مرة أخرى</string>
+    <string name="widget_apps_header_title">مزيد من التطبيقات</string>
+    <string name="widget_apps_installed_content_description">%1$s، مثبّت</string>
+    <string name="widget_apps_loading_message">جارٍ التحميل…</string>
+    <string name="widget_apps_open_more_apps">افتح مزيد من التطبيقات في App Toolkit</string>
+    <string name="widget_apps_refresh">تحديث</string>
     <string name="widget_apps_title">تطبيقات من Mihai-Cristian Condrea</string>
 </resources>

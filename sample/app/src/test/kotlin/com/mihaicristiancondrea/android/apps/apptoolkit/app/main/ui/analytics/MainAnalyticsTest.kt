@@ -56,4 +56,19 @@ class MainAnalyticsTest {
             event.params,
         )
     }
+
+    @Test
+    fun `app icons app entry event reports the app_icons_widget entry point`() {
+        val event = appIconsAppEntryEvent()
+
+        assertEquals(ShellAnalytics.Events.APP_ENTRY, event.name)
+        assertEquals(
+            mapOf(
+                ShellAnalytics.Params.ENTRY_POINT to AnalyticsValue.Str(
+                    AppNavigationConstants.APP_ICONS_ENTRY_POINT,
+                ),
+            ),
+            event.params,
+        )
+    }
 }

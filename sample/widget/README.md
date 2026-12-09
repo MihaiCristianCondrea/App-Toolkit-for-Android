@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The sample's home screen widgets: App Icons, a grid of the developer's apps, and Paint Chips, Android's dynamic colour palettes as a grid of labelled chips.
+The sample's home screen widgets: App Icons, an adaptive scrollable catalog grid of the developer's apps, and Paint Chips, Android's dynamic colour palettes as a grid of labelled chips.
 
 ## Package structure
 
@@ -11,10 +11,10 @@ Code is grouped by widget first, then by layer inside each widget. A widget owns
 ```text
 widget/
 ├── appicons/                 App Icons (Glance)
-│   ├── data/                 local, remote, models, repositories
+│   ├── data/                 constants, local, remote, models, repositories
 │   ├── di/                   appIconsWidgetModule
 │   ├── receivers/            AppIconsWidgetReceiver
-│   └── ui/                   AppIconsWidget, actions, extensions, formatters, mappers, models, states
+│   └── ui/                   AppIconsWidget, actions, constants, extensions, formatters, mappers, models, states, views/components
 ├── paintchips/               Paint Chips (RemoteViews)
 │   ├── receivers/            PaintChipsWidgetReceiver
 │   └── ui/                   responsive RemoteViews, pin requests, constants, models
@@ -35,13 +35,13 @@ A widget may use `data/`, `domain/`, `di/`, `receivers/` and `ui/`, and `shared/
 ## Does not own
 
 - The app catalogue App Icons renders, owned by [`:sample:core:catalog`](../core/catalog/README.md).
-- The system palettes and link contract a chip uses: `SystemPalette`, `SystemShade`, `SystemColor` and `MaterialColorsLink`, owned by [`:sample:core:navigation`](../core/navigation/README.md). The Material Colors sheet itself is owned by `:sample:feature:tiles` and presented by `:sample:app`.
+- The system palettes and widget link contracts: `SystemPalette`, `SystemShade`, `SystemColor`, `MaterialColorsLink`, and `MoreAppsLink`, owned by [`:sample:core:navigation`](../core/navigation/README.md). The Material Colors sheet is owned by `:sample:feature:tiles`, the More apps sheet is owned by `:sample:feature:apps`, and both are presented by `:sample:app`.
 
 ## Depends on
 
 - `:library:core:system` for installed application launcher lookups.
 - `:sample:core:catalog` for `DeveloperAppsRepository` and `AppSummary`. No public type of the widget names them, so the dependency is not exported.
-- `:sample:core:navigation` for the system palettes Paint Chips draws and the link each chip sends. Not exported either.
+- `:sample:core:navigation` for the system palettes Paint Chips draws and the `MaterialColorsLink` and `MoreAppsLink` intents each widget sends. Not exported either.
 - [`:library:apptoolkit`](../../library/apptoolkit/README.md) for the shared Toolkit types.
 - Glance, declared here and exported because the receiver and the widget extend Glance types.
 - No sample feature module. The build rejects a dependency on one.
@@ -61,18 +61,21 @@ flowchart TD
     Widget -->|Koin boundary lookup| WidgetRepo[WidgetAppsRepository]
     WidgetRepo --> Repo[DeveloperAppsRepository]
     WidgetRepo --> Local[AndroidWidgetAppsDataSource]
+    WidgetRepo --> Budget[WidgetBitmapBudgetDataSource]
     WidgetRepo --> Icons[CoilWidgetIconDataSource]
     Repo -->|savedDeveloperApps| Cache[Persistent catalog snapshot]
     Repo -->|fetchDeveloperApps| Remote[Apps metadata API]
     Cache -->|nothing saved| Loading[Loading content]
-    Cache -->|saved apps| Grid[Bounded app-icon grid]
+    Cache -->|saved apps| Grid[Scrollable adaptive LazyVerticalGrid]
     Remote -->|apps| Grid
     Remote -->|no apps| Empty[Empty content]
     Remote -->|throws, saved apps shown| Grid
     Remote -->|throws, nothing saved| Error[Error and retry content]
     Grid --> Launch[Glance activity / store action]
-    Error --> Retry[RefreshAppIconsWidgetAction]
-    Retry --> Widget
+    Widget -->|MoreAppsLink.intentFor| Activity[MainActivity MoreAppsBottomSheet]
+    Widget --> Refresh[RefreshAppIconsWidgetAction]
+    Error --> Refresh
+    Refresh -->|Per-instance refresh token| Widget
     Glance[Glance trampoline alias] --> Guard[shared: SampleInvisibleActionTrampolineActivity]
 ```
 
@@ -94,12 +97,14 @@ flowchart TD
 
 ### App Icons
 
-- `DefaultWidgetAppsRepository` reuses the shared catalogue repository and coordinates package and icon sources. The widget maps loaded entries into render models; it performs no package lookups, image requests, or bitmap drawing. No second catalog store is introduced.
+- `DefaultWidgetAppsRepository` reuses the shared catalogue repository and coordinates package, bitmap-budget, and icon sources. The widget maps loaded entries into render models; it performs no package lookups, image requests, or bitmap drawing. No second catalog store is introduced.
 - Framework construction prevents constructor injection, so the repository lookup is isolated at the widget boundary and protected by host graph tests.
-- Loading, empty, stale-success, and error states render independently; retry is a Glance action so it can run outside an activity.
-- An update draws the last saved catalogue (`DeveloperAppsRepository.savedDeveloperApps`) straight away and replaces it once the network answers, so the widget does not wait on the network. It shows its loading content only when nothing has been saved yet. When `fetchDeveloperApps` throws, the saved catalogue stays; the error content shows only when there is none. An unreadable snapshot counts as nothing saved.
-- Icon work is bounded to the visible widget capacity to avoid unbounded network/bitmap work during an update.
-- Icons that are not installed load in parallel through the app's Coil image loader, the one the apps screen uses, so an icon the app has already shown comes from its disk cache. They are decoded as software bitmaps at the widget's size, as `RemoteViews` requires.
+- `AppIconsWidget` uses `SizeMode.Exact` and `PreferencesGlanceStateDefinition` so each widget instance adapts its column count (2 to 5), icon size, header title, and app label visibility to its exact dp dimensions while tracking refresh tokens independently per instance. Maximum resize restrictions are omitted so users can resize vertically and horizontally across launcher grids.
+- The widget renders the full developer catalogue in a vertically scrollable `LazyVerticalGrid` with stable positive item IDs derived from each package name. Installed apps open directly and display a subtle badge; uninstalled apps open their Play Store listing. The header action opens `MoreAppsBottomSheet` in `MainActivity` via `MoreAppsLink.intentFor`, and the refresh button increments that instance's refresh token before triggering an update.
+- Loading, empty, stale-success, and error states render independently; refresh and retry share `RefreshAppIconsWidgetAction` so they run outside an activity. `onCompositionError` falls back to the zero-bitmap error layout `R.layout.app_icons_widget_error`.
+- An update draws the last saved catalogue (`DeveloperAppsRepository.savedDeveloperApps`) straight away and replaces it once the network answers, so the widget does not wait on the network. It shows its loading content only when nothing has been saved yet. When `fetchDeveloperApps` throws, the saved catalogue stays; the error content shows only when there is none. An unreadable snapshot counts as nothing saved. Resizing or scrolling reuses the in-session state and skips redundant network fetches within the freshness window unless the user taps Refresh.
+- Because the 9-app cap is removed, `WidgetBitmapBudgetDataSource` computes a per-icon pixel dimension that keeps total widget bitmap memory within half of Android's `6 * width * height` RemoteViews display cap (with a minimum readable floor and maximum cap). Concurrent icon loading is bounded with a semaphore of 4 permits, and missing icons share a single fallback bitmap instance.
+- Icons that are not installed load through the app's Coil image loader, the one the apps screen uses, so an icon the app has already shown comes from its disk cache. They are decoded as software bitmaps at the budgeted pixel size, as `RemoteViews` requires.
 
 ### Paint Chips
 
@@ -112,7 +117,7 @@ flowchart TD
 
 ### Widget picker previews
 
-- App Icons shows the real widget, not a logo. On Android 12 and later `app_icons_widget_preview` is a `previewLayout`: the same surface, 16 dp secondary-container panel and 3 x 3 grid of 8 dp primary-container cells with 28 dp icons that `AppIconsWidget` draws at its 2 x 2 default size, in the wallpaper's colours. Before Android 12 the picker takes an image, so `drawable/app_icons_widget_preview` draws the same grid at 150 x 150 dp in the theme's baseline colours. Both use the colours of Glance's default theme (`app_icons_widget_preview_*`, light and dark, dynamic from Android 12), defined here because Glance's own colour resources are private.
+- App Icons shows the real widget, not a logo. On Android 12 and later `app_icons_widget_preview` is a `previewLayout`: the compact header ("More apps" plus refresh icon), expressive rounded surface container, and 3 x 3 grid of rounded tiles with app icons, subtle installed check badges, and app names that `AppIconsWidget` draws at its 3 x 3 default size, in the wallpaper's colours. Before Android 12 the picker takes an image, so `drawable/app_icons_widget_preview` draws the same header and 3 x 3 grid in the theme's baseline colours. Both use the colours of Glance's default theme (`app_icons_widget_preview_*`, light and dark, dynamic from Android 12), defined here because Glance's own colour resources are private.
 - The nine icons are the first nine apps of the catalogue, bundled in `drawable-nodpi`, so the preview is the same every time and needs no network or catalogue.
 - Paint Chips' `paint_chips_widget_preview` is the grid the widget draws at its 3 x 2 default: N1, N2, A1 and A2 in columns, tones 300, 500 and 700 in rows, in the wallpaper's colours on a transparent background. On launchers whose three cells are 250 dp or wider the widget shows a fifth palette.
 - Paint Chips' initial layout is separate: `paint_chips_widget_initial` is a single A1-500 chip, Android 12's starting layout, so it fits any size, from one cell to a widget a launcher restores at full size after a restart.
@@ -137,14 +142,17 @@ The widget restores the Paint Chips widget of Android 12's Easter egg (`android-
 
 ## Internal implementations
 
+- `appicons/data/constants/AppIconsWidgetBitmapConstants` and `appicons/data/local/WidgetBitmapBudgetDataSource`: display-derived RemoteViews bitmap memory budgeting and icon pixel sizing.
 - `appicons/data/local/AndroidWidgetAppsDataSource`: package icon lookups on IO and icon drawing on Default.
 - `appicons/data/remote/CoilWidgetIconDataSource`: shared Coil cache/network loading and software bitmaps.
-- `appicons/data/repositories/DefaultWidgetAppsRepository`: bounds icon loading to the requested capacity and reuses the Toolkit's `InstalledAppsRepository` for launcher lookup.
-- `appicons/ui/mappers/WidgetAppMappers`: loaded data to render entries and launch/store destinations.
+- `appicons/data/repositories/DefaultWidgetAppsRepository`: loads the full developer catalogue with bounded concurrent icon decoding, shared fallback bitmaps, and Toolkit `InstalledAppsRepository` launcher lookups.
+- `appicons/ui/constants/AppIconsWidgetDefaults`, `appicons/ui/models/AppIconsWidgetLayoutSpec`, and `appicons/ui/mappers/AppIconsWidgetLayoutMapper`: dp-driven adaptive layout tokens, column and label breakpoints, and icon size clamping.
+- `appicons/ui/views/components/`: `AppIconsWidgetHeader`, `AppIconsWidgetGrid`, `AppIconsWidgetItem`, `AppIconsWidgetLoading`, `AppIconsWidgetEmpty`, and `AppIconsWidgetError`.
+- `appicons/ui/mappers/WidgetAppMappers`: loaded data to render entries, install state, and launch/store destinations.
 - `appicons/ui/extensions/GlanceModifierExtensions`: the icon's launch action.
-- `Context.appIconsWidgetStrings()` in `appicons/ui/formatters/`: the title and error text, resolved before Glance renders.
+- `Context.appIconsWidgetStrings()` in `appicons/ui/formatters/`: header, accessibility, empty, and error strings resolved before Glance renders.
 - `shared/ui/extensions/GlanceTrampolineExtensions` and `shared/ui/constants/WidgetLogTags`: the trampoline guard's failure check and log tag.
-- Tests mirror the packages: Glance tests for state content and retry, receiver and manifest registration checks, trampoline guard and alias tests, Robolectric tests for Paint Chips' size steps, chips, `PendingIntent`s, instances, API 30 and 31 availability and pin requests, and preview tests that inflate both widgets' previews and check their content and provider metadata. The preview tests write their renders to `build/outputs/widget-previews/`.
+- Tests mirror the packages: Glance tests for adaptive layout states, header actions, and retry; bitmap budget and layout mapper unit tests; receiver and manifest registration checks; trampoline guard and alias tests; Robolectric tests for Paint Chips; and preview tests that inflate both widgets' previews and write their renders to `build/outputs/widget-previews/`.
 
 ## Current risks
 

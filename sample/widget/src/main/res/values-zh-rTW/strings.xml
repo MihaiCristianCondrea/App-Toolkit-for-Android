@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">以加上標籤的色票格線呈現桌布的動態色彩。</string>
     <string name="widget_apps_description">快速開啟 Mihai-Cristian Condrea 精選的應用程式。</string>
+    <string name="widget_apps_empty_message">目前沒有可用的應用程式。</string>
     <string name="widget_apps_error_message">目前無法載入應用程式。</string>
     <string name="widget_apps_error_retry">再試一次</string>
+    <string name="widget_apps_header_title">更多應用程式</string>
+    <string name="widget_apps_installed_content_description">%1$s，已安裝</string>
+    <string name="widget_apps_loading_message">載入中…</string>
+    <string name="widget_apps_open_more_apps">在 App Toolkit 中開啟更多應用程式</string>
+    <string name="widget_apps_refresh">重新整理</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea 的應用程式</string>
 </resources>

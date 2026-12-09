@@ -40,6 +40,8 @@ internal class CoilWidgetIconDataSource(
             .build()
         val image = (SingletonImageLoader.get(context).execute(request) as? SuccessResult)?.image
             ?: return null
-        return withContext(dispatchers.default) { image.toBitmap(sizePx, sizePx) }
+        val targetWidth = image.width.takeIf { it > 0 }?.coerceAtMost(sizePx) ?: sizePx
+        val targetHeight = image.height.takeIf { it > 0 }?.coerceAtMost(sizePx) ?: sizePx
+        return withContext(dispatchers.default) { image.toBitmap(targetWidth, targetHeight) }
     }
 }

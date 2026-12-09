@@ -16,168 +16,194 @@
   -->
 
 <!--
-  The App Icons widget in the widget picker before Android 12, which shows an image rather than a
-  layout: the same panel, cells and icons as app_icons_widget_preview, drawn at 150 x 150 dp in the
-  theme's baseline colours, since older versions have no dynamic colours.
+  Pre-Android 12 static widget picker preview: mirrors the redesigned App Icons widget with a
+  rounded widget surface, compact header icons, expressive rounded tiles, nine bundled offline
+  app icons, and subtle installed badges in baseline Material 3 colours.
 -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
             <size
-                android:width="150dp"
-                android:height="150dp" />
+                android:width="210dp"
+                android:height="210dp" />
             <solid android:color="@color/app_icons_widget_preview_surface" />
+            <corners android:radius="20dp" />
         </shape>
     </item>
 
+    <!-- Compact header icons -->
     <item
-        android:bottom="8dp"
-        android:drawable="@drawable/app_icons_widget_preview_container"
-        android:left="8dp"
-        android:right="8dp"
-        android:top="8dp" />
+        android:width="18dp"
+        android:height="18dp"
+        android:drawable="@drawable/ic_widget_more_apps"
+        android:gravity="top|left"
+        android:left="14dp"
+        android:top="12dp" />
 
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="18dp"
+        android:height="18dp"
+        android:drawable="@drawable/ic_widget_refresh"
+        android:gravity="top|left"
+        android:left="178dp"
+        android:top="12dp" />
+
+    <!-- Row 1 -->
+    <item
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="18dp"
-        android:top="16dp" />
-
+        android:left="12dp"
+        android:top="40dp" />
     <item
-        android:width="28dp"
-        android:height="28dp"
-        android:drawable="@drawable/app_icons_widget_preview_androidtutorials"
-        android:gravity="top|left"
-        android:left="20.33dp"
-        android:top="19dp" />
-
-    <item
-        android:width="32.67dp"
-        android:height="34dp"
-        android:drawable="@drawable/app_icons_widget_preview_cell"
-        android:gravity="top|left"
-        android:left="58.67dp"
-        android:top="16dp" />
-
-    <item
-        android:width="28dp"
-        android:height="28dp"
-        android:drawable="@drawable/app_icons_widget_preview_androidtutorials_java"
-        android:gravity="top|left"
-        android:left="61dp"
-        android:top="19dp" />
-
-    <item
-        android:width="32.67dp"
-        android:height="34dp"
-        android:drawable="@drawable/app_icons_widget_preview_cell"
-        android:gravity="top|left"
-        android:left="99.33dp"
-        android:top="16dp" />
-
-    <item
-        android:width="28dp"
-        android:height="28dp"
+        android:width="32dp"
+        android:height="32dp"
         android:drawable="@drawable/app_icons_widget_preview_apptoolkit"
         android:gravity="top|left"
-        android:left="101.67dp"
-        android:top="19dp" />
+        android:left="25dp"
+        android:top="48dp" />
+    <item
+        android:width="10dp"
+        android:height="10dp"
+        android:drawable="@drawable/app_icons_widget_preview_badge"
+        android:gravity="top|left"
+        android:left="48dp"
+        android:top="71dp" />
 
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="18dp"
-        android:top="58dp" />
-
+        android:left="76dp"
+        android:top="40dp" />
     <item
-        android:width="28dp"
-        android:height="28dp"
+        android:width="32dp"
+        android:height="32dp"
         android:drawable="@drawable/app_icons_widget_preview_cleaner"
         android:gravity="top|left"
-        android:left="20.33dp"
-        android:top="61dp" />
+        android:left="89dp"
+        android:top="48dp" />
+    <item
+        android:width="10dp"
+        android:height="10dp"
+        android:drawable="@drawable/app_icons_widget_preview_badge"
+        android:gravity="top|left"
+        android:left="112dp"
+        android:top="71dp" />
 
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="58.67dp"
-        android:top="58dp" />
-
+        android:left="140dp"
+        android:top="40dp" />
     <item
-        android:width="28dp"
-        android:height="28dp"
-        android:drawable="@drawable/app_icons_widget_preview_englishwithlidia_plus"
+        android:width="32dp"
+        android:height="32dp"
+        android:drawable="@drawable/app_icons_widget_preview_androidtutorials"
         android:gravity="top|left"
-        android:left="61dp"
-        android:top="61dp" />
+        android:left="153dp"
+        android:top="48dp" />
 
+    <!-- Row 2 -->
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="99.33dp"
-        android:top="58dp" />
-
+        android:left="12dp"
+        android:top="94dp" />
     <item
-        android:width="28dp"
-        android:height="28dp"
-        android:drawable="@drawable/app_icons_widget_preview_lowbrightness"
+        android:width="32dp"
+        android:height="32dp"
+        android:drawable="@drawable/app_icons_widget_preview_androidtutorials_java"
         android:gravity="top|left"
-        android:left="101.67dp"
-        android:top="61dp" />
+        android:left="25dp"
+        android:top="102dp" />
 
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="18dp"
-        android:top="100dp" />
-
+        android:left="76dp"
+        android:top="94dp" />
     <item
-        android:width="28dp"
-        android:height="28dp"
-        android:drawable="@drawable/app_icons_widget_preview_musicsleeptimer_plus"
-        android:gravity="top|left"
-        android:left="20.33dp"
-        android:top="103dp" />
-
-    <item
-        android:width="32.67dp"
-        android:height="34dp"
-        android:drawable="@drawable/app_icons_widget_preview_cell"
-        android:gravity="top|left"
-        android:left="58.67dp"
-        android:top="100dp" />
-
-    <item
-        android:width="28dp"
-        android:height="28dp"
+        android:width="32dp"
+        android:height="32dp"
         android:drawable="@drawable/app_icons_widget_preview_netprobe"
         android:gravity="top|left"
-        android:left="61dp"
-        android:top="103dp" />
+        android:left="89dp"
+        android:top="102dp" />
+    <item
+        android:width="10dp"
+        android:height="10dp"
+        android:drawable="@drawable/app_icons_widget_preview_badge"
+        android:gravity="top|left"
+        android:left="112dp"
+        android:top="125dp" />
 
     <item
-        android:width="32.67dp"
-        android:height="34dp"
+        android:width="58dp"
+        android:height="48dp"
         android:drawable="@drawable/app_icons_widget_preview_cell"
         android:gravity="top|left"
-        android:left="99.33dp"
-        android:top="100dp" />
+        android:left="140dp"
+        android:top="94dp" />
+    <item
+        android:width="32dp"
+        android:height="32dp"
+        android:drawable="@drawable/app_icons_widget_preview_lowbrightness"
+        android:gravity="top|left"
+        android:left="153dp"
+        android:top="102dp" />
+
+    <!-- Row 3 -->
+    <item
+        android:width="58dp"
+        android:height="48dp"
+        android:drawable="@drawable/app_icons_widget_preview_cell"
+        android:gravity="top|left"
+        android:left="12dp"
+        android:top="148dp" />
+    <item
+        android:width="32dp"
+        android:height="32dp"
+        android:drawable="@drawable/app_icons_widget_preview_englishwithlidia_plus"
+        android:gravity="top|left"
+        android:left="25dp"
+        android:top="156dp" />
 
     <item
-        android:width="28dp"
-        android:height="28dp"
+        android:width="58dp"
+        android:height="48dp"
+        android:drawable="@drawable/app_icons_widget_preview_cell"
+        android:gravity="top|left"
+        android:left="76dp"
+        android:top="148dp" />
+    <item
+        android:width="32dp"
+        android:height="32dp"
+        android:drawable="@drawable/app_icons_widget_preview_musicsleeptimer_plus"
+        android:gravity="top|left"
+        android:left="89dp"
+        android:top="156dp" />
+
+    <item
+        android:width="58dp"
+        android:height="48dp"
+        android:drawable="@drawable/app_icons_widget_preview_cell"
+        android:gravity="top|left"
+        android:left="140dp"
+        android:top="148dp" />
+    <item
+        android:width="32dp"
+        android:height="32dp"
         android:drawable="@drawable/app_icons_widget_preview_qrcodescanner_plus"
         android:gravity="top|left"
-        android:left="101.67dp"
-        android:top="103dp" />
+        android:left="153dp"
+        android:top="156dp" />
 </layer-list>

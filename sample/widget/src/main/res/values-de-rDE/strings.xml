@@ -17,7 +17,13 @@
 <resources>
     <string name="paint_chips_widget_description">Die dynamischen Farben Ihres Hintergrunds als Raster beschrifteter Farbkarten.</string>
     <string name="widget_apps_description">Öffnen Sie schnell empfohlene Apps von Mihai-Cristian Condrea.</string>
+    <string name="widget_apps_empty_message">Gerade sind keine Apps verfügbar.</string>
     <string name="widget_apps_error_message">Apps können derzeit nicht geladen werden.</string>
     <string name="widget_apps_error_retry">Erneut versuchen</string>
+    <string name="widget_apps_header_title">Weitere Apps</string>
+    <string name="widget_apps_installed_content_description">%1$s, installiert</string>
+    <string name="widget_apps_loading_message">Wird geladen…</string>
+    <string name="widget_apps_open_more_apps">Weitere Apps in App Toolkit öffnen</string>
+    <string name="widget_apps_refresh">Aktualisieren</string>
     <string name="widget_apps_title">Apps von Mihai-Cristian Condrea</string>
 </resources>

@@ -21,9 +21,14 @@ import android.content.Context
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
-/** The widget's title and error text in the person's language. */
+/** Resolves all App Icons widget strings in the user's current locale. */
 internal fun Context.appIconsWidgetStrings(): AppIconsWidgetStrings = AppIconsWidgetStrings(
-    title = getString(R.string.widget_apps_title),
+    headerTitle = getString(R.string.widget_apps_header_title),
+    openMoreAppsDescription = getString(R.string.widget_apps_open_more_apps),
+    refreshLabel = getString(R.string.widget_apps_refresh),
+    loadingMessage = getString(R.string.widget_apps_loading_message),
+    emptyMessage = getString(R.string.widget_apps_empty_message),
     errorMessage = getString(R.string.widget_apps_error_message),
     retryLabel = getString(R.string.widget_apps_error_retry),
+    installedDescriptionFormat = getString(R.string.widget_apps_installed_content_description),
 )

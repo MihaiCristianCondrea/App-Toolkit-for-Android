@@ -19,10 +19,24 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mode
 
 import androidx.compose.runtime.Immutable
 
-/** The widget's text, resolved before rendering because Glance draws outside the app's resources. */
+/**
+ * The widget's localized text, resolved once from [android.content.Context] before rendering.
+ */
 @Immutable
 internal data class AppIconsWidgetStrings(
-    val title: String,
+    val headerTitle: String,
+    val openMoreAppsDescription: String,
+    val refreshLabel: String,
+    val loadingMessage: String,
+    val emptyMessage: String,
     val errorMessage: String,
     val retryLabel: String,
-)
+    val installedDescriptionFormat: String,
+) {
+    fun tileDescription(appName: String, isInstalled: Boolean): String =
+        if (isInstalled) {
+            String.format(installedDescriptionFormat, appName)
+        } else {
+            appName
+        }
+}
