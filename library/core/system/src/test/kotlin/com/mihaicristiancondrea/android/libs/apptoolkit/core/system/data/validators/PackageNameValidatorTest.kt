@@ -15,13 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators
 
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 
-class PackageNameExtensionsTest {
+class PackageNameValidatorTest {
 
     @Test
     fun `accepts standard multi-segment package names`() {

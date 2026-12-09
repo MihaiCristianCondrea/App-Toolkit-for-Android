@@ -12,7 +12,7 @@ Shares Android device and OS details, installed-package queries, version metadat
 - `ClipboardRepository` writes through the Android clipboard service. It marks sensitive clips, exposes whether Android provides its own confirmation from Android 13 onward, and reports write errors to the caller.
 - `Context.openInstalledApp` asks the repository for the API 33+ intent sender and falls back to the launcher intent. It validates the package name, starts the app on the main dispatcher, and returns `AppLaunchResult` so the caller can handle failure.
 - `AppSettingsExtensions` provides `Context.openAppInfoSettings(packageName)` with OEM settings fallbacks (`ACTION_APPLICATION_DETAILS_SETTINGS`, `ACTION_APPLICATION_SETTINGS`, `ACTION_MANAGE_APPLICATIONS_SETTINGS`, `ACTION_SETTINGS`) and `Context.openAppNotificationSettings(packageName)` with legacy OEM package extras and fallback to `openAppInfoSettings`. Both reuse `Context.startActivitySafely`, `AppActionConstants`, and `String.isValidPackageName()`.
-- `PackageNameExtensions` exposes `String.isValidPackageName()` for shared package-name format validation across system actions and host features.
+- `data/validators/PackageNameValidator` holds `String.isValidPackageName()`, the package-name format check that the system actions and host features run before they use a package name.
 
 ## Dependencies and host integration
 

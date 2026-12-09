@@ -72,7 +72,7 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `data/remote/converters/` | wire/API encoding and decoding when not a model mapper                   |
 | `data/reducers/`          | pure data-owned state transitions                                        |
 | `data/transformers/`      | shared data streams and representation combinations                      |
-| `data/validators/`        | storage or transport data constraints                                    |
+| `data/validators/`        | external data, storage, URL and API response validation                  |
 | `data/formatters/`        | data-owned export or serialization text, not UI copy                     |
 | `data/adapters/`          | data-layer API or legacy interface bridges                               |
 | `data/extensions/`        | data-layer extensions that are not mappers, formatters, etc.             |
@@ -83,7 +83,7 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `domain/mappers/`         | domain to domain mappings                                                |
 | `domain/reducers/`        | business-state transitions, when a domain layer already exists           |
 | `domain/transformers/`    | domain-owned derivations for use cases                                   |
-| `domain/validators/`      | business-rule validation for use cases                                   |
+| `domain/validators/`      | business rules and invariants that use cases share                       |
 | `domain/formatters/`      | domain-owned representations, not UI display text                        |
 | `domain/adapters/`        | domain boundary adapters only when justified                             |
 | `domain/extensions/`      | domain-only extensions supporting use cases                              |
@@ -98,7 +98,7 @@ Package names are lowercase plurals from this list. **Checked** for the singular
 | `ui/mappers/`             | application model to UI model, failures to UI text                       |
 | `ui/reducers/`            | pure `UiState` + action to next `UiState` operations                     |
 | `ui/transformers/`        | combined UI streams and derived presentation data                        |
-| `ui/validators/`          | input/form validation for UI feedback                                    |
+| `ui/validators/`          | input validation, presentation constraints and eligibility rules         |
 | `ui/formatters/`          | display-ready dates, sizes, labels, and other UI text                    |
 | `ui/adapters/`            | UI-specific API or component bridges                                     |
 | `ui/extensions/`          | UI-layer extensions that are not mappers, formatters, etc.               |
@@ -151,7 +151,7 @@ Classify by responsibility first and Kotlin syntax second.
 | Mapper              | `mappers/` next to the boundary                                  | see the mapper table                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Reducer             | `ui/reducers/`, `data/reducers/`, or existing `domain/reducers/` | independently defined pure state transition                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | Transformer         | owning layer's `transformers/`                                   | separate any transformation responsibility; size is irrelevant                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| Validator           | owning layer's `validators/`                                     | distinguish UI input checks from business and storage rules                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Validator           | owning layer's `validators/`                                     | classify by what the rule protects, never `extensions/`; see [Validators](#validators)                                                                                                                                                                                                                                                                                                                                                                                          |
 | Formatter           | `ui/formatters/` for display text                                | data/domain only when the text is their own contract                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | Converter           | `data/local/converters/` or `data/remote/converters/`            | persistence/API encoding, not DTO-to-model mapping                                                                                                                                                                                                                                                                                                                                                                                                                              |
 | Adapter             | owning layer's `adapters/`                                       | bridges genuinely incompatible APIs or contracts                                                                                                                                                                                                                                                                                                                                                                                                                                |
@@ -199,22 +199,22 @@ A mapper is deterministic. It does not perform I/O, read preferences, or silentl
 
 The category describes the **operation's contract**, not whether it is a Kotlin extension, function, class, or Flow operator. Use only the category that clarifies actual ownership.
 
-| Kind                  | Responsibility                                                               | Example                                          | Preferred package                                                                                                       |
-|-----------------------|------------------------------------------------------------------------------|--------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------|
-| Reducer               | Calculates next state from current state and an action, without side effects | `reduce(state, action)`                          | `ui/reducers/` for UI state; data/domain equivalent only if it owns the state                                           |
-| Mapper                | Maps one model across a representation boundary                              | `ArticleDto.toArticle()`                         | the boundary's `mappers/` (see above)                                                                                   |
-| Extension             | Adds useful operations to a type; placement follows the operation's meaning  | `Context.isDarkMode()`                           | `ui/extensions/` if UI-only, otherwise owning layer's `extensions/`                                                     |
-| Parser                | Reads encoded content into a structured form                                 | `MarkdownReleaseParser.parse(markdown)`          | `ui/parsers/` when the result is presentation-owned; otherwise the data source owns the format                          |
-| Transformer           | Derives or combines information into a representation or stream              | combining `Flow<Article>` streams for a UI model | owning layer's `transformers/`                                                                                          |
-| Validator             | Checks rules and returns an outcome/violation                                | `EmailValidator.validate(input)`                 | `ui/validators/` for form feedback; `domain/validators/` for business rules; `data/validators/` for storage constraints |
-| Formatter             | Produces display-ready text                                                  | `date.formatForDisplay()`                        | `ui/formatters/` for user-visible formatting                                                                            |
-| Converter             | Encodes/decodes storage or wire representations                              | Room `@TypeConverter`                            | `data/local/converters/`; `data/remote/converters/` for wire formats                                                    |
-| Adapter               | Bridges incompatible APIs or interfaces                                      | `LegacyApiAdapter`                               | `data/adapters/` for data integrations; another layer only if it owns the bridge                                        |
-| Use case / interactor | Encapsulates a meaningful, reusable business operation                       | `GetArticlesUseCase`                             | `domain/usecases/` only when the optional domain layer is warranted                                                     |
+| Kind                  | Responsibility                                                               | Example                                          | Preferred package                                                                                                     |
+|-----------------------|------------------------------------------------------------------------------|--------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|
+| Reducer               | Calculates next state from current state and an action, without side effects | `reduce(state, action)`                          | `ui/reducers/` for UI state; data/domain equivalent only if it owns the state                                         |
+| Mapper                | Maps one model across a representation boundary                              | `ArticleDto.toArticle()`                         | the boundary's `mappers/` (see above)                                                                                 |
+| Extension             | Adds useful operations to a type; placement follows the operation's meaning  | `Context.isDarkMode()`                           | `ui/extensions/` if UI-only, otherwise owning layer's `extensions/`                                                   |
+| Parser                | Reads encoded content into a structured form                                 | `MarkdownReleaseParser.parse(markdown)`          | `ui/parsers/` when the result is presentation-owned; otherwise the data source owns the format                        |
+| Transformer           | Derives or combines information into a representation or stream              | combining `Flow<Article>` streams for a UI model | owning layer's `transformers/`                                                                                        |
+| Validator             | Checks a rule and returns an outcome, a violation, a sanitized value or null | `String.isValidPackageName()`                    | `data/validators/`, `domain/validators/` or `ui/validators/` by what the rule protects; see [Validators](#validators) |
+| Formatter             | Produces display-ready text                                                  | `date.formatForDisplay()`                        | `ui/formatters/` for user-visible formatting                                                                          |
+| Converter             | Encodes/decodes storage or wire representations                              | Room `@TypeConverter`                            | `data/local/converters/`; `data/remote/converters/` for wire formats                                                  |
+| Adapter               | Bridges incompatible APIs or interfaces                                      | `LegacyApiAdapter`                               | `data/adapters/` for data integrations; another layer only if it owns the bridge                                      |
+| Use case / interactor | Encapsulates a meaningful, reusable business operation                       | `GetArticlesUseCase`                             | `domain/usecases/` only when the optional domain layer is warranted                                                   |
 
 - **Reducers:** a UI reducer computes the next `UiState` from state and action without performing repository calls, navigation, GA4 logging, or persistence. The ViewModel or appropriate effect owner handles side effects. Always place a reducer in its own `reducers/` file, including a short reducer with a distinct contract. A local `setState { copy(...) }` or `MutableStateFlow.update { it.copy(...) }` does not require a reducer.
 - **Transformers:** classify the operation by responsibility, not syntax. Place a named transformation with its own contract in `transformers/`. Keep a local Flow composition with its caller when it only assembles that operation's inputs. A DTO-to-model mapping inside a Flow still belongs to `mappers/`. Do not mix transformation and reduction responsibilities in one file. Normalizing or decoding a value for the layer's own use, such as localized number input before `toBigDecimalOrNull()` or a Base64 host token, is a transformation in that layer's `transformers/`. It is not a reason for a new `parsers/` or `converters/` package: `ui/parsers/` reads encoded presentation content into structures, and converters stay storage or wire encodings under `data/local/converters/` or `data/remote/converters/`. Do not add a package whenever a declaration could technically fit a new category; extend the established one.
-- **Validators:** input formatting and presentation checks live in UI. Shared business invariants must not depend on UI; if they justify a use case, its domain rules can live in that domain layer. Data format, schema and persistence checks belong in data.
+- **Validators:** see [Validators](#validators) below.
 - **Formatters vs converters:** user-facing dates/sizes are UI formatters. `@TypeConverter` and wire encoding belong in data. Do not label unit-conversion business logic a Room converter.
 - **Adapters:** bridge an actual API mismatch, not a routine model transformation. Do not wrap an existing compatible interface without a reason.
 
@@ -222,9 +222,26 @@ The category describes the **operation's contract**, not whether it is a Kotlin 
 
 For example, `CatalogItemDto.toCatalogItem()` crosses the wire-to-application boundary and belongs in `data/remote/mappers/` even if the body is short. A local query update in `setState { copy(...) }` stays in the ViewModel. A named operation that derives matching rows is a transformer if it has an independent contract. Checking whether a query is valid is validation, formatting a result label is formatting, and extension syntax changes none of those responsibilities.
 
+### Validators
+
+A validator checks a rule and reports the outcome: a `Boolean`, a violation or result type, the sanitized value or `null`, or a typed failure it throws. Classify it by the rule it protects, not by its syntax. `String.isValidPackageName()` is a validator even though it is an extension, so it belongs in `validators/`, not `extensions/`.
+
+| Package              | Rules it holds                                                                                             | App Toolkit examples                                                                                                                                                           |
+|----------------------|------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `data/validators/`   | external data, storage, URLs and API responses: formats and limits that the source or the platform defines | `sanitizeUrlOrNull` in `core.common`, `isValidPackageName` in `core.system`, the GA4 name rules in `integration.firebase`, `HttpResponse.requireSuccess` in the sample catalog |
+| `domain/validators/` | business rules and invariants that several use cases share                                                 | none yet                                                                                                                                                                       |
+| `ui/validators/`     | input validation, presentation constraints and eligibility rules                                           | `isAmoledAllowed` in `core.ui`, `randomNumberRangeOrNull` in the sample's random number tool                                                                                   |
+
+- **Keep validators pure.** A validator reads its inputs and returns its outcome, or throws it as a typed failure. It does not update state, log or perform I/O: the ViewModel, repository or data source that calls it does that with the outcome. A private `validateRange()` that parses inputs and calls `setState` becomes a pure validator plus a short private function in the ViewModel that applies its result.
+- **No domain layer for validation alone.** Without a use case, input rules go to `ui/validators/` and source rules to `data/validators/`. A validation use case that runs meaningful rules, such as `ValidateIssueReportUseCase` in `:library:feature:issuereporter`, stays in `domain/usecases/`. Add `domain/validators/` only when use cases share a rule.
+- **Extract rules, not expressions.** A named declaration whose job is to check a rule is a validator, even when it is private, short or has one caller. An inline guard such as `if (input.length > 20) return`, or a computed property that reads only its own state class, such as `val valid: Boolean get() = choices.size in 2..12` on a `UiState`, stays where it is. Do not add a validator to wrap one comparison.
+- **Not every Boolean is a validator.** Platform and capability queries (`Context.hasPlayStore()`, `AppWidgetManager.isRequestPinAppWidgetSupported`), lifecycle and state queries (`Activity.isAvailable`), default policies (`BuildInfo.grantsUnsetConsent`) and date classifications (`LocalDate.isChristmasSeason`) answer a question about the world rather than check a value against a rule. They stay in `extensions/` or with their owner.
+- **Name and file.** Put a validator in `XValidator.kt`, named for the rule or the value it checks, such as `PackageNameValidator.kt` or `AnalyticsNameValidator.kt`. Name functions `isValidX()`, `xOrNull()` for a sanitizing check, or `requireX()` for one that throws. Keep them `internal` unless another module calls them, and keep the constants they read in the layer's `constants/`.
+
 ## Extensions and constants
 
 - Classify an extension by what it does, not its `Receiver.method()` syntax. An extension that converts representations is a mapper; one that produces display text is a formatter; one that performs a state transition is a reducer. Use those packages instead of `extensions/`.
+- An extension that checks a value against a rule is a validator and goes to `validators/`. One that queries the platform or a state, such as `Context.hasPlayStore()`, stays an extension.
 - Every extension whose responsibility is not already classified as a mapper, formatter, reducer, validator, or other category gets its own descriptive file in `data/extensions/`, `domain/extensions/` (when domain exists), or `ui/extensions/`. This applies even if it has one caller. More specialized source ownership can justify a narrower package.
 - When an operation crosses layers, first identify its owner. Platform queries and source transformations belong to data. Display formatting and effects belong to UI. Navigation, telemetry, startup, and dispatcher contracts belong to their existing responsibility packages. Put a genuinely shared operation in a core module only when independent modules need it.
 ### Single-use values
@@ -267,7 +284,8 @@ feature/
 │   └── extensions/
 ├── domain/
 │   ├── models/
-│   └── usecases/
+│   ├── usecases/
+│   └── validators/
 ├── di/
 │   └── XModule.kt
 └── ui/
@@ -312,7 +330,7 @@ feature/
 | Transformer                  | `XTransformer.kt`                         | Functions                                              |
 | Formatter                    | `XFormatter.kt`                           | Functions                                              |
 | Parser                       | `XParser.kt`                              | Functions or a stateful class when parsing needs state |
-| Validator                    | `XValidator.kt`                           | Functions returning a validation result                |
+| Validator                    | `XValidator.kt`                           | Pure functions returning a validation outcome          |
 | Settings search rows         | `data/local/XSettingsSearchDataSource.kt` | Class implementing `SettingsSearchDataSource`          |
 | Navigation registration      | `XNavigation.kt`                          | Graph builder extension functions                      |
 | DI                           | `XModule.kt`                              | Typed module property                                  |
@@ -363,7 +381,7 @@ List all top-level declarations in every reviewed file, including private declar
 3. Preview declarations outside their dedicated `*Preview.kt` files.
 4. Private aliases, constants objects or files holding straightforward single-use values, or the reverse: SDK identifiers, lifecycle durations or integration configuration in an implementation class, its companion object or a private top-level value.
 5. A `domain/` package without a use case or packages outside the vocabulary.
-6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced transformers, validators, formatters or converters.
+6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced transformers, validators, formatters or converters. A rule check in `extensions/`, a validator that updates state or performs I/O, or a `domain/` package that exists only to validate.
 7. Extensions, log tags or shared constants outside their owning responsibility.
 8. Implementation types that leak across modules or nested features that warrant their own module.
 9. Folders with no real responsibility.

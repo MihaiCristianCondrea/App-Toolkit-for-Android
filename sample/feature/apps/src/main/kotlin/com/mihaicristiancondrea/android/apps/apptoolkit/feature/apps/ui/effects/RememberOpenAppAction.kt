@@ -27,7 +27,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openInstalledApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.models.AppLaunchResult
 import kotlinx.coroutines.CoroutineDispatcher

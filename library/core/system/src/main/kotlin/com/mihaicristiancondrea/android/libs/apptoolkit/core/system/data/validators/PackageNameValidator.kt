@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions
+package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators
 
 /**
  * Returns `true` when this string matches the basic Android package-name format: at least two

@@ -31,6 +31,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.dat
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.TestLabLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.mappers.toFirebaseConsentStatus
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.validators.isValidEventName
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.validators.isValidParamName
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.validators.isValidUserPropertyName
 
 /**
  * [TelemetryRepository] backed by Firebase Analytics, Crashlytics and Performance Monitoring.
@@ -268,16 +271,4 @@ class FirebaseTelemetryRepository(
         val trimmedValue = value?.take(AnalyticsLimitConstants.MAX_USER_PROP_VALUE_LEN)
         analyticsOrNull()?.setUserProperty(name, trimmedValue)
     }
-
-    private fun isValidEventName(name: String): Boolean =
-        AnalyticsLimitConstants.NAME_REGEX.matches(name) &&
-            AnalyticsLimitConstants.RESERVED_EVENT_PREFIXES.none(name::startsWith)
-
-    private fun isValidParamName(name: String): Boolean =
-        AnalyticsLimitConstants.NAME_REGEX.matches(name) &&
-            AnalyticsLimitConstants.RESERVED_PARAM_PREFIXES.none(name::startsWith)
-
-    private fun isValidUserPropertyName(name: String): Boolean =
-        AnalyticsLimitConstants.USER_PROPERTY_NAME_REGEX.matches(name) &&
-            AnalyticsLimitConstants.RESERVED_USER_PROPERTY_PREFIXES.none(name::startsWith)
 }

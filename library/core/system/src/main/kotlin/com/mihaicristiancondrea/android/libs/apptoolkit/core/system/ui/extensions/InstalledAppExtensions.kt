@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensio
 import android.content.Context
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.startActivitySafely
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.models.AppLaunchResult
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher

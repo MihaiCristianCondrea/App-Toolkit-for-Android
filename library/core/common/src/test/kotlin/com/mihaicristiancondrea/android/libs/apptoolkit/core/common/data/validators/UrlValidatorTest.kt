@@ -22,7 +22,7 @@ import kotlin.test.assertNull
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertAll
 
-class UrlValidatorsTest {
+class UrlValidatorTest {
 
     @Test
     fun `sanitizeUrlOrNull trims whitespace and handles blank input`() {

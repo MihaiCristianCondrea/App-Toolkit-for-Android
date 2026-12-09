@@ -22,6 +22,7 @@ import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.startActivitySafely
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.constants.AppActionConstants
 
 /**

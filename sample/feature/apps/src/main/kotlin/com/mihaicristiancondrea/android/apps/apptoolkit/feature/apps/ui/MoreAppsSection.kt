@@ -61,7 +61,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppInfoSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppNotificationSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink

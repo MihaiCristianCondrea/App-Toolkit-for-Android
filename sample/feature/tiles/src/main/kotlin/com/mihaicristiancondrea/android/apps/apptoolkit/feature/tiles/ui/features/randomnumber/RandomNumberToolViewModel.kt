@@ -19,11 +19,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.lifecycle.SavedStateHandle
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers.toToolLongOrNull
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.validators.randomNumberRangeOrNull
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
@@ -74,14 +74,13 @@ class RandomNumberToolViewModel(
         savedStateHandle["result"] = currentState.result
     }
 
+    /** Checks the entered bounds, shows whether they are invalid and returns the range, if any. */
     private fun validateRange(): LongRange? {
-        val minimum = toToolLongOrNull(input = currentState.minimum)
-        val maximum = toToolLongOrNull(input = currentState.maximum)
-        if (minimum == null || maximum == null || minimum > maximum) {
-            setState { copy(invalidInput = true) }
-            return null
-        }
-        setState { copy(invalidInput = false) }
-        return minimum..maximum
+        val range: LongRange? = randomNumberRangeOrNull(
+            minimum = currentState.minimum,
+            maximum = currentState.maximum,
+        )
+        setState { copy(invalidInput = range == null) }
+        return range
     }
 }

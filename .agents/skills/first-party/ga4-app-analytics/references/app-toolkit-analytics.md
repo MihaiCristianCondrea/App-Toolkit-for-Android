@@ -95,6 +95,8 @@ Current protections include:
 - User property name and value limits.
 - Firebase Test Lab and Play pre-launch devices: recognised by the `firebase.test.lab` system setting, they send no events, screen views or user properties, and Analytics collection stays off. Crashlytics and DebugView are unaffected.
 
+The name rules are in `AnalyticsNameValidator.kt` (`integration.firebase.data.validators`) and the limits in `AnalyticsLimitConstants` (`integration.firebase.data.constants`). The repository applies them: it drops an event or user property with an invalid name and skips an invalid parameter, leaving a breadcrumb for each.
+
 Do not rely only on transport validation for analytics quality. A technically valid event can still be semantically wrong, noisy, unsafe, or useless.
 
 ## LoggedScreenViewModel

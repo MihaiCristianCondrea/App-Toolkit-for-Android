@@ -21,7 +21,7 @@ import android.content.Context
 import android.widget.Toast
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.isValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 
 /**
  * Copies [packageName] and shows the "copied" toast, unless the system already confirms copies.

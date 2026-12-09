@@ -48667,8 +48667,8 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/DynamicPaletteVariantTransformerKt;->clampDynamicPaletteVariant(I)I
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/StaticPaletteTransformerKt;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/StaticPaletteTransformerKt;->sanitizeStaticPaletteId(Ljava/lang/String;)Ljava/lang/String;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorsKt;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorsKt;->sanitizeUrlOrNull(Ljava/lang/String;)Ljava/lang/String;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;->sanitizeUrlOrNull(Ljava/lang/String;)Ljava/lang/String;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;->toBuildInfo(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;
@@ -51987,9 +51987,10 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/re
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->analyticsOrNull()Lcom/google/firebase/analytics/FirebaseAnalytics;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->crashlyticsOrNull()Lcom/google/firebase/crashlytics/FirebaseCrashlytics;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->isTestLabDevice()Z
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->isValidEventName(Ljava/lang/String;)Z
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->isValidParamName(Ljava/lang/String;)Z
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->isValidUserPropertyName(Ljava/lang/String;)Z
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/validators/AnalyticsNameValidatorKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/validators/AnalyticsNameValidatorKt;->isValidEventName(Ljava/lang/String;)Z
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/validators/AnalyticsNameValidatorKt;->isValidParamName(Ljava/lang/String;)Z
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/validators/AnalyticsNameValidatorKt;->isValidUserPropertyName(Ljava/lang/String;)Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->logBreadcrumb$lambda$0(Ljava/util/Map$Entry;)Ljava/lang/CharSequence;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->logBreadcrumb(Ljava/lang/String;Ljava/util/Map;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/firebase/data/repositories/FirebaseTelemetryRepository;->logEvent(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/telemetry/models/AnalyticsEvent;)V
