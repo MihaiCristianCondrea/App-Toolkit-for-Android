@@ -48,9 +48,9 @@ internal fun MoreAppsLinkEffect(onMoreAppsLink: () -> Unit) {
     }
 
     LaunchedEffect(activity) {
-        if (!launchHandled) {
+        if (!launchHandled && activity != null) {
             launchHandled = true
-            activity?.intent?.let(handleIntent)
+            activity.intent?.let(handleIntent)
         }
     }
 

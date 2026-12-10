@@ -140,4 +140,17 @@ class MoreAppsSectionTest {
         compose.onNodeWithContentDescription("Open Smart Cleaner").performScrollTo().assertIsDisplayed().performClick()
         assertEquals(listOf(installed.packageName), opened)
     }
+
+    @Test
+    fun `availability distinguishes loading, ready, empty, failed and retrying states`() {
+        val failed = Loadable.Failed(
+            com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText.DynamicString(content = "offline"),
+        )
+        assertEquals(null, moreAppsAvailability(apps = Loadable.Loading))
+        assertEquals(true, moreAppsAvailability(apps = Loadable.Ready(value = persistentListOf(installed))))
+        assertEquals(false, moreAppsAvailability(apps = Loadable.Ready(value = persistentListOf())))
+        assertEquals(false, moreAppsAvailability(apps = Loadable.Empty()))
+        assertEquals(false, moreAppsAvailability(apps = failed, retrying = false))
+        assertEquals(null, moreAppsAvailability(apps = failed, retrying = true))
+    }
 }

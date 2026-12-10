@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -102,7 +103,8 @@ class MainActivity : AppCompatActivity() {
                     var shellReady by remember { mutableStateOf(value = false) }
                     var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
                     var workspaceReady by rememberSaveable { mutableStateOf(value = false) }
-                    var revealMoreApps by rememberSaveable { mutableStateOf(value = false) }
+                    var moreAppsRequestCount by rememberSaveable { mutableIntStateOf(value = 0) }
+                    var handledMoreAppsRequest by rememberSaveable { mutableIntStateOf(value = 0) }
                     val toolsReadyForReview by reviewReadiness.isReady.collectAsStateWithLifecycle()
                     val hasOpenToolSheets by OpenToolSheets.hasOpenSheets.collectAsStateWithLifecycle()
                     val reviewReady: Boolean =
@@ -111,11 +113,17 @@ class MainActivity : AppCompatActivity() {
                         appGraph(
                             showDebugPages = BuildConfig.DEBUG,
                             onShowChangelog = { showChangelog = true },
-                            revealMoreApps = { revealMoreApps },
-                            onMoreAppsRevealed = { revealMoreApps = false },
+                            revealMoreAppsRequest = {
+                                moreAppsRequestCount.takeIf { request -> request > handledMoreAppsRequest } ?: 0
+                            },
+                            onMoreAppsRevealed = { request ->
+                                if (request > handledMoreAppsRequest) {
+                                    handledMoreAppsRequest = request
+                                }
+                            },
                         )
                     }
-                    MoreAppsLinkEffect(onMoreAppsLink = { revealMoreApps = true })
+                    MoreAppsLinkEffect(onMoreAppsLink = { moreAppsRequestCount++ })
                     InAppUpdateEffect()
                     InAppReviewEffect(
                         shouldRequest = reviewReady,

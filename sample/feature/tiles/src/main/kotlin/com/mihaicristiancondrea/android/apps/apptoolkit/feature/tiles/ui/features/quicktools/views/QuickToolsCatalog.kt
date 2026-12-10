@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,7 +68,9 @@ import kotlinx.collections.immutable.ImmutableList
  * @param live Supplies current live sensor and flashlight readings for overview cards.
  * @param onFlashLevel Applies flashlight dimming gestures from the Flashlight overview card.
  * @param footer Host content placed after the final section while [searchQuery] is blank.
- * @param revealFooter Scrolls the footer section into view, then calls [onFooterRevealed].
+ * @param revealFooterRequest Non-zero request token that scrolls the footer section into view,
+ * then passes the handled token to [onFooterRevealed].
+ * @param footerAvailable Whether [footer] can render content (`null` while loading).
  * @param onAddPaintChipsWidget Offered by the Material Colors dialog when available.
  */
 @Composable
@@ -80,11 +83,17 @@ internal fun QuickToolsCatalog(
     onFlashLevel: (Int) -> Unit,
     footer: @Composable () -> Unit,
     onAddPaintChipsWidget: (() -> Boolean)? = null,
-    revealFooter: Boolean = false,
-    onFooterRevealed: () -> Unit = {},
+    revealFooterRequest: Int = 0,
+    footerAvailable: Boolean? = true,
+    onFooterRevealed: (Int) -> Unit = {},
 ) {
     val showAds = rememberAdsEnabled()
     var selectedId by rememberSaveable { mutableStateOf<String?>(null) }
+    LaunchedEffect(revealFooterRequest) {
+        if (revealFooterRequest > 0) {
+            selectedId = null
+        }
+    }
     val filtered = remember(categories) { categories.quickToolsCategories() }
     val adAfterCategoryId = remember(filtered) {
         filtered.quickToolsAdAfterCategoryId()
@@ -113,7 +122,8 @@ internal fun QuickToolsCatalog(
                     padding = contentPadding,
                     modifier = Modifier.testTag("workspace_quick_tools"),
                     footer = footer,
-                    revealFooter = revealFooter,
+                    revealFooterRequest = revealFooterRequest,
+                    footerAvailable = footerAvailable,
                     onFooterRevealed = onFooterRevealed,
                 ) {
                     if (filtered.isEmpty()) EmptyFilterCard()

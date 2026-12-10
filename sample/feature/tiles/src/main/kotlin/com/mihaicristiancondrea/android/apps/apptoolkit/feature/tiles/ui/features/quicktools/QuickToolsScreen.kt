@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.lifecycle.Lifecycle
@@ -63,15 +64,19 @@ import org.koin.compose.viewmodel.koinViewModel
  * active.
  * @param onAddPaintChipsWidget Asks the launcher to add the Paint Chips widget and returns whether
  * it accepted; the Material Colors sheet offers it when not null.
- * @param revealFooter Scrolls to the [footer] section once the workspace shows it, such as when
- * the App Icons widget opens More apps, then calls [onFooterRevealed] to clear the request.
+ * @param revealFooterRequest Non-zero request token that scrolls to the [footer] section once
+ * the workspace shows it, such as when the App Icons widget opens More apps, then passes the
+ * handled token to [onFooterRevealed].
+ * @param footerAvailable Whether [footer] can render content: `null` while loading, `true` when
+ * ready to lay out and scroll to, and `false` when unavailable.
  */
 @Composable
 fun QuickToolsScreen(
     footer: @Composable () -> Unit = {},
     onAddPaintChipsWidget: (() -> Boolean)? = null,
-    revealFooter: Boolean = false,
-    onFooterRevealed: () -> Unit = {},
+    revealFooterRequest: Int = 0,
+    footerAvailable: Boolean? = true,
+    onFooterRevealed: (Int) -> Unit = {},
 ) {
     val compass: CompassToolViewModel = koinViewModel(key = "overview-compass")
     val level: LevelToolViewModel = koinViewModel(key = "overview-level")
@@ -126,6 +131,13 @@ fun QuickToolsScreen(
         errorDuration = Toast.LENGTH_SHORT,
     )
 
+    val shellSearch = LocalShellSearch.current
+    LaunchedEffect(revealFooterRequest) {
+        if (revealFooterRequest > 0 && !shellSearch?.query.isNullOrEmpty()) {
+            shellSearch.query = ""
+        }
+    }
+
     ScreenHost(screen = AppScreenTracking.Screens.QUICK_TOOLS, status = state.categories) {
         CompositionLocalProvider(
             LocalNativeAdViewFactory provides remember { ToolNativeAdViewFactory() },
@@ -134,7 +146,7 @@ fun QuickToolsScreen(
                 state = state,
                 contentPadding = contentPadding(),
                 onEvent = viewModel::onEvent,
-                searchQuery = LocalShellSearch.current?.query.orEmpty(),
+                searchQuery = shellSearch?.query.orEmpty(),
                 live = {
                     val heading = headingState.value
                     val tilt = tiltState.value
@@ -151,7 +163,8 @@ fun QuickToolsScreen(
                 },
                 footer = footer,
                 onAddPaintChipsWidget = onAddPaintChipsWidget,
-                revealFooter = revealFooter,
+                revealFooterRequest = revealFooterRequest,
+                footerAvailable = footerAvailable,
                 onFooterRevealed = onFooterRevealed,
             )
         }
@@ -170,7 +183,9 @@ fun QuickToolsScreen(
  * @param onFlashLevel Dispatches torch brightness changes from the Flashlight overview card.
  * @param footer Host content drawn after the last section while [searchQuery] is blank.
  * @param onAddPaintChipsWidget Offered by the Material Colors sheet when not null.
- * @param revealFooter Scrolls the [footer] section into view, then calls [onFooterRevealed].
+ * @param revealFooterRequest Non-zero request token that scrolls the [footer] section into view,
+ * then passes the handled token to [onFooterRevealed].
+ * @param footerAvailable Whether [footer] can render content (`null` while loading).
  */
 @Composable
 internal fun QuickToolsScreenContent(
@@ -182,8 +197,9 @@ internal fun QuickToolsScreenContent(
     onFlashLevel: (Int) -> Unit = {},
     footer: @Composable () -> Unit = {},
     onAddPaintChipsWidget: (() -> Boolean)? = null,
-    revealFooter: Boolean = false,
-    onFooterRevealed: () -> Unit = {},
+    revealFooterRequest: Int = 0,
+    footerAvailable: Boolean? = true,
+    onFooterRevealed: (Int) -> Unit = {},
 ) {
     ToolDesignTheme {
         ScreenStateHandler(
@@ -201,7 +217,8 @@ internal fun QuickToolsScreenContent(
                 onFlashLevel = onFlashLevel,
                 footer = footer,
                 onAddPaintChipsWidget = onAddPaintChipsWidget,
-                revealFooter = revealFooter,
+                revealFooterRequest = revealFooterRequest,
+                footerAvailable = footerAvailable,
                 onFooterRevealed = onFooterRevealed,
             )
         }

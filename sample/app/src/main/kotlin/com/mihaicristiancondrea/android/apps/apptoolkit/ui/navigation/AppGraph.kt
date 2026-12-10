@@ -23,6 +23,10 @@ import androidx.compose.material.icons.filled.Straighten
 import androidx.compose.material.icons.outlined.Casino
 import androidx.compose.material.icons.outlined.Straighten
 import androidx.compose.material.icons.outlined.Widgets
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.R
@@ -85,15 +89,16 @@ const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.actio
  * @param showDebugPages Whether the drawer offers the debug pages, the components showcase: in debug
  * builds.
  * @param onShowChangelog Shows the changelog dialog, which the drawer's Updates entry opens.
- * @param revealMoreApps Whether Quick Tools should scroll to its More apps section: the App Icons
- * widget's arrow asked for it, through a [MoreAppsLink] that the graph also opens Quick Tools for.
- * @param onMoreAppsRevealed Clears that request once Quick Tools has scrolled.
+ * @param revealMoreAppsRequest Monotonic request token asking Quick Tools to scroll to its More
+ * apps section, or `0` when no scroll is pending.
+ * @param onMoreAppsRevealed Marks the handled request token once Quick Tools finishes scrolling or
+ * sees that the catalogue is unavailable.
  */
 fun appGraph(
     showDebugPages: Boolean,
     onShowChangelog: () -> Unit,
-    revealMoreApps: () -> Boolean = { false },
-    onMoreAppsRevealed: () -> Unit = {},
+    revealMoreAppsRequest: () -> Int = { 0 },
+    onMoreAppsRevealed: (Int) -> Unit = {},
 ): ShellGraph = toolkitGraph(
     appTitle = R.string.app_name,
     appIcon = IconSource.Resource(R.drawable.app_logo),
@@ -111,10 +116,18 @@ fun appGraph(
     ) {
         // "More apps" ends Quick Tools: the apps feature's carousel, placed by the app since the two
         // features may not depend on each other.
+        var footerAvailable by remember { mutableStateOf<Boolean?>(value = null) }
+        val revealRequest = revealMoreAppsRequest()
         QuickToolsScreen(
-            footer = { MoreAppsSection() },
+            footer = {
+                MoreAppsSection(
+                    retryRequest = revealRequest,
+                    onAvailabilityChanged = { available -> footerAvailable = available },
+                )
+            },
             onAddPaintChipsWidget = rememberPaintChipsWidgetRequest(),
-            revealFooter = revealMoreApps(),
+            revealFooterRequest = revealRequest,
+            footerAvailable = footerAvailable,
             onFooterRevealed = onMoreAppsRevealed,
         )
     }

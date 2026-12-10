@@ -30,7 +30,10 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -71,6 +74,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -85,6 +89,9 @@ private const val DEVELOPER_PAGE_LINK: String = "developer_page"
 /** The developer's page on Google Play, which "View all" opens. */
 internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
 
+/** Sentinel so the initial availability value is always reported on first composition. */
+private val UNSET_AVAILABILITY: Any = Any()
+
 /**
  * "More apps": the developer's other apps as a carousel at the end of Quick Tools, which the app
  * places there through the screen's footer.
@@ -93,10 +100,17 @@ internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks
  * for an app that is not installed. The sheet provides the Play Store action, and
  * "View all" opens the developer's page on Google Play. The section and its details
  * sheet are ad-free.
+ *
+ * @param retryRequest Non-zero request token that retries a failed catalogue once so a host scroll
+ * request can recover after coming back online.
+ * @param onAvailabilityChanged Reports whether the section can render content: `null` while
+ * loading or retrying, `true` when apps are ready, and `false` when empty or failed without cache.
  */
 @Composable
 fun MoreAppsSection(
     modifier: Modifier = Modifier,
+    retryRequest: Int = 0,
+    onAvailabilityChanged: (Boolean?) -> Unit = {},
 ) {
     val viewModel: MoreAppsViewModel = koinViewModel()
     val state: MoreAppsUiState by viewModel.state.collectAsStateWithLifecycle()
@@ -104,6 +118,23 @@ fun MoreAppsSection(
     val lifecycleOwner = LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
     var cardsVisible by remember { mutableStateOf(false) }
+    var retriedRequest by remember { mutableIntStateOf(value = 0) }
+    val needsRetry = retryRequest > 0 && retriedRequest != retryRequest && state.apps is Loadable.Failed
+    LaunchedEffect(retryRequest, needsRetry) {
+        if (needsRetry) {
+            retriedRequest = retryRequest
+            viewModel.onEvent(MoreAppsEvent.Load)
+        }
+    }
+    val availability: Boolean? = moreAppsAvailability(apps = state.apps, retrying = needsRetry)
+    val currentOnAvailabilityChanged by rememberUpdatedState(newValue = onAvailabilityChanged)
+    var lastReportedAvailability by remember { mutableStateOf<Any?>(value = UNSET_AVAILABILITY) }
+    SideEffect {
+        if (lastReportedAvailability != availability) {
+            lastReportedAvailability = availability
+            currentOnAvailabilityChanged(availability)
+        }
+    }
     val hasApps = !(state.apps as? Loadable.Ready)?.value.isNullOrEmpty()
     LifecycleResumeEffect(viewModel) {
         viewModel.onEvent(MoreAppsEvent.RefreshInstalled)
@@ -269,4 +300,14 @@ internal fun MoreAppsSectionContent(
             )
         }
     }
+}
+
+internal fun moreAppsAvailability(
+    apps: Loadable<ImmutableList<AppSummary>>,
+    retrying: Boolean = false,
+): Boolean? = when (apps) {
+    is Loadable.Loading -> null
+    is Loadable.Ready -> apps.value.isNotEmpty()
+    is Loadable.Empty -> false
+    is Loadable.Failed -> if (retrying) null else false
 }

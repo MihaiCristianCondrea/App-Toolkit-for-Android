@@ -48,6 +48,7 @@ private const val MORE_APPS_WIDGET_URI = "apptoolkit://more-apps"
 private const val MAX_SCROLLS = 6
 private const val STARTUP_TIMEOUT_MS = 15_000L
 private const val UI_TIMEOUT_MS = 10_000L
+private const val DRAWER_CLICK_TIMEOUT_MS = 2_000L
 
 private val CloseSheet = By.res("tool_sheet_close")
 
@@ -226,6 +227,11 @@ internal fun MacrobenchmarkScope.openSettingsAndDisplay() {
         "The navigation drawer has no Settings entry."
     }
     settingsEntry.click()
+    if (!device.wait(Until.hasObject(By.res("settings_list")), DRAWER_CLICK_TIMEOUT_MS)) {
+        // Material 3's drawer spring can still be settling its sub-pixel tail when waitForIdle()
+        // returns, causing anchoredDraggable to absorb the first tap.
+        device.findObject(By.res("shell_drawer_settings"))?.click()
+    }
     device.waitForIdle()
     check(device.wait(Until.hasObject(By.res("settings_list")), UI_TIMEOUT_MS)) {
         "Settings screen did not open."
