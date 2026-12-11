@@ -1,15 +1,13 @@
-Automated testing for camera features is notoriously difficult because you
-can't easily mock physical hardware, lighting, or motion. This guide provides
-patterns for reliable, hermetic camera tests.
+Automated testing for camera features is notoriously difficult because you can't easily mock physical hardware, lighting, or motion. This guide provides patterns for reliable, hermetic camera tests.
 
 ## Develop a testing mindset
 
-| Challenge | Conventional approach | Camera technical approach |
-|---|---|---|
-| **Frameworks** | `Mockito` or `MockK` | **Fakes over mocks** |
-| **Assertions** | `assertEquals`, `assertTrue` | **Google Truth, `assertThat`** |
-| **Environment** | Implied environments | **Explicit `@RunWith` annotations** |
-| **Async operations** | `Thread.sleep` | **Explicit `timeoutMillis` or `IdlingResource`** |
+| Challenge            | Conventional approach        | Camera technical approach                        |
+|----------------------|------------------------------|--------------------------------------------------|
+| **Frameworks**       | `Mockito` or `MockK`         | **Fakes over mocks**                             |
+| **Assertions**       | `assertEquals`, `assertTrue` | **Google Truth, `assertThat`**                   |
+| **Environment**      | Implied environments         | **Explicit `@RunWith` annotations**              |
+| **Async operations** | `Thread.sleep`               | **Explicit `timeoutMillis` or `IdlingResource`** |
 
 *** ** * ** ***
 
@@ -17,9 +15,7 @@ patterns for reliable, hermetic camera tests.
 
 ### Fakes over mocks
 
-**Don't use Mockito.** Relying on mocks for complex, rapidly changing interfaces
-like `ImageProxy` or `CameraInfo` makes tests brittle. Instead, build "Fake"
-implementations that verify state rather than behavior.
+**Don't use Mockito.** Relying on mocks for complex, rapidly changing interfaces like `ImageProxy` or `CameraInfo` makes tests brittle. Instead, build "Fake" implementations that verify state rather than behavior.
 
 
 ```kotlin
@@ -33,8 +29,7 @@ val fakeImage = FakeImageProxy(w = 640, h = 480)
 
 ### Mock camera capabilities
 
-Use `FakeAppConfig` from `androidx.camera:camera-testing` to simulate specific
-hardware constraints in tests, such as a device without a flash.
+Use `FakeAppConfig` from `androidx.camera:camera-testing` to simulate specific hardware constraints in tests, such as a device without a flash.
 
 
 ```kotlin
@@ -46,13 +41,11 @@ val cameraProvider = ProcessCameraProvider.awaitInstance(context)
 
 ### Use Truth assertions
 
-Use Google Truth, `assertThat`, instead of standard JUnit assertions. It
-provides more readable assertion chains and useful failure messages.
+Use Google Truth, `assertThat`, instead of standard JUnit assertions. It provides more readable assertion chains and useful failure messages.
 
 ### Test asynchronous lifecycles
 
-Camera initialization is asynchronous. Use `IdlingResource` to ensure
-your test waits for the `UseCase` to be bound before asserting.
+Camera initialization is asynchronous. Use `IdlingResource` to ensure your test waits for the `UseCase` to be bound before asserting.
 
 To test asynchronous lifecycles, use the following pattern:
 

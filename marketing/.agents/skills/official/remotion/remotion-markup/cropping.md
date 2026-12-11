@@ -1,7 +1,6 @@
 # Cropping
 
-Preferably, the `cropLeft`, `cropRight`, `cropTop` and `cropBottom` props are used to crop content.
-It allows for interactively dragging the components and adapting the outlines in the canvas to the crop.
+Preferably, the `cropLeft`, `cropRight`, `cropTop` and `cropBottom` props are used to crop content. It allows for interactively dragging the components and adapting the outlines in the canvas to the crop.
 
 The following components support `crop*` props:
 
@@ -17,10 +16,7 @@ The following components support `crop*` props:
 - `<Gif>` from `@remotion/gif`
 - `<RemotionRiveCanvas>` from `@remotion/rive`
 
-Crop values are ratios between `0` and `1`.
-A value of `0` applies no crop on that edge.
-A value of `1` is a full crop.
-Keep Interactivity Best Practices (`remotion-interactivity` skill) also for cropping, to keep it editable and keyframable.
+Crop values are ratios between `0` and `1`. A value of `0` applies no crop on that edge. A value of `1` is a full crop. Keep Interactivity Best Practices (`remotion-interactivity` skill) also for cropping, to keep it editable and keyframable.
 
 ```tsx
 <CanvasImage

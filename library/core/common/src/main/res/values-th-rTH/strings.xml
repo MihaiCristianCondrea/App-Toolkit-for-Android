@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">ไม่ได้ติดตั้งแอป</string>
     <string name="welcome">ยินดีต้อนรับ</string>
+    <string name="share_chooser_title">แชร์</string>
 </resources>

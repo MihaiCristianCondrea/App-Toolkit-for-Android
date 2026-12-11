@@ -1,5 +1,4 @@
-When creating a Glimmer Stack component, refer to the following source code in
-`StackItemScope.kt` for setting the stack item scope:
+When creating a Glimmer Stack component, refer to the following source code in `StackItemScope.kt` for setting the stack item scope:
 
 
 ```kotlin

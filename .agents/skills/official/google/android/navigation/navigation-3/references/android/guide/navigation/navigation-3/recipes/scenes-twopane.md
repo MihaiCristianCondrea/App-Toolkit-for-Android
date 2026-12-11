@@ -7,8 +7,7 @@ A `TwoPaneSceneStrategy` will return a `TwoPaneScene` if:
 - the window width is over 600dp
 - the last two nav entries on the back stack have indicated that they support being displayed in a `TwoPaneScene` in their metadata.
 
-See `TwoPaneScene.kt` for more implementation details.
-[![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/scenes/twopane)
+See `TwoPaneScene.kt` for more implementation details. [![](https://developer.android.com/static/images/picto-icons/code.svg) Explore View the full recipe on GitHub.](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/scenes/twopane)
 
 ```
 package com.example.nav3recipes.scenes.twopane

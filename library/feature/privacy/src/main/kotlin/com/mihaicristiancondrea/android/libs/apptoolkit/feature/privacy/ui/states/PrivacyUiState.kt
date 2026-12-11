@@ -25,8 +25,7 @@ import kotlinx.collections.immutable.ImmutableList
 /**
  * Everything the privacy page renders.
  *
- * @property items The category headers and preference rows, in order, built from the host's
- * `PrivacySettingsProvider`. Failed when the provider throws.
+ * @property items The current load state of the privacy and legal rows.
  */
 @Immutable
 data class PrivacyUiState(

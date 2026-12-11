@@ -23,7 +23,7 @@
             android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
             tools:node="remove" />
         <activity
-            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.SampleInvisibleActionTrampolineActivity"
+            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.shared.ui.SampleInvisibleActionTrampolineActivity"
             android:exported="false"
             android:excludeFromRecents="true"
             android:noHistory="true"
@@ -31,10 +31,10 @@
         <!-- Keep existing Glance PendingIntents valid after updating the app. -->
         <activity-alias
             android:name="androidx.glance.appwidget.action.InvisibleActionTrampolineActivity"
-            android:targetActivity="com.mihaicristiancondrea.android.apps.apptoolkit.widget.ui.SampleInvisibleActionTrampolineActivity"
+            android:targetActivity="com.mihaicristiancondrea.android.apps.apptoolkit.widget.shared.ui.SampleInvisibleActionTrampolineActivity"
             android:exported="false" />
         <receiver
-            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.receivers.AppIconsWidgetReceiver"
+            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.receivers.AppIconsWidgetReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
@@ -43,6 +43,22 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/app_icons_widget_info" />
+        </receiver>
+        <!-- Paint Chips, after Android 12's Easter egg widget. Enabled from Android 12 only, through a
+             version-qualified resource, so it is in the widget picker from installation there and
+             absent on older versions, which have no dynamic palettes. -->
+        <receiver
+            android:name="com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.receivers.PaintChipsWidgetReceiver"
+            android:enabled="@bool/paint_chips_widget_enabled"
+            android:exported="false"
+            android:label="@string/paint_chips_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/paint_chips_widget_info" />
         </receiver>
     </application>
 

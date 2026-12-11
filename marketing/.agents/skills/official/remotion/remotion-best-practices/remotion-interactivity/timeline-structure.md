@@ -1,60 +1,35 @@
 # Editable timeline structure
 
-Choose what the user should be able to move, trim, style, duplicate, or delete
-together before adding timeline items. A scene, a captioned shot, a summary
-card, or a sticker with its entrance sound can each be one editable unit.
-Use plain HTML for the layout and decoration inside that unit. Add an
-`Interactive` element when it needs independent selection or controls.
+Choose what the user should be able to move, trim, style, duplicate, or delete together before adding timeline items. A scene, a captioned shot, a summary card, or a sticker with its entrance sound can each be one editable unit. Use plain HTML for the layout and decoration inside that unit. Add an `Interactive` element when it needs independent selection or controls.
 
-Write each independently editable instance as its own JSX node, with a literal
-name and inline timing and appearance props. Reuse the component implementation
-for repeated cards or stickers, but keep their instances separate. Use loops for
-output intentionally controlled as one template, such as particles or chart
-bars, rather than independently editable clips.
+Write each independently editable instance as its own JSX node, with a literal name and inline timing and appearance props. Reuse the component implementation for repeated cards or stickers, but keep their instances separate. Use loops for output intentionally controlled as one template, such as particles or chart bars, rather than independently editable clips.
 
 ## Choose how items share time
 
 | Editing behavior                                                 | Structure                                                           |
-| ---------------------------------------------------------------- | ------------------------------------------------------------------- |
+|------------------------------------------------------------------|---------------------------------------------------------------------|
 | Items have independent start times and do not overlap            | A named `Track`, with timing on each item                           |
 | Consecutive clips should stay adjacent when one changes duration | `TransitionSeries`, with timing on each `TransitionSeries.Sequence` |
 | Several layers must move, trim, or change speed together         | One timed component or `Sequence` containing those layers           |
 
-A track is useful for scenes, music segments, cutaways, stickers, or sound
-effects. Group non-overlapping siblings by role instead of giving every item
-its own row. Items that remain visible together need separate tracks or a
-component that contains their shared layout. Staggered entrances do not make
-overlapping cards suitable for one track.
+A track is useful for scenes, music segments, cutaways, stickers, or sound effects. Group non-overlapping siblings by role instead of giving every item its own row. Items that remain visible together need separate tracks or a component that contains their shared layout. Staggered entrances do not make overlapping cards suitable for one track.
 
-Put timing directly on components that accept it. Avoid a `Sequence` around a
-single timing-capable child just to name or register it. Keep wrappers that
-provide shared timing, dimensions, or `TransitionSeries` behavior. Use
-`layout="none"` on a `Sequence` when it should not introduce a layout element.
+Put timing directly on components that accept it. Avoid a `Sequence` around a single timing-capable child just to name or register it. Keep wrappers that provide shared timing, dimensions, or `TransitionSeries` behavior. Use `layout="none"` on a `Sequence` when it should not introduce a layout element.
 
-For captioned footage and overlays spanning cuts, read
-[editable video timelines](../remotion-markup/video-editing.md).
+For captioned footage and overlays spanning cuts, read [editable video timelines](../remotion-markup/video-editing.md).
 
 ## Give substantial groups their own timelines
 
-Create a connected composition when a scene or reusable element benefits from
-being edited on its own. Export it with `Interactive.create()` and register the
-same reference with `Composition`.
+Create a connected composition when a scene or reusable element benefits from being edited on its own. Export it with `Interactive.create()` and register the same reference with `Composition`.
 
-- Use `layout: 'absolute-fill'` for a scene. Return a fragment and put its
-  background and alignment styles on the instance; the managed root applies them.
-- Use `layout: 'none'` for a bounded element. Forward `style` to its plain root.
-  The component already owns a timeline item, so the root does not need another
-  `Interactive.Div` for the same controls.
+- Use `layout: 'absolute-fill'` for a scene. Return a fragment and put its background and alignment styles on the instance; the managed root applies them.
+- Use `layout: 'none'` for a bounded element. Forward `style` to its plain root. The component already owns a timeline item, so the root does not need another `Interactive.Div` for the same controls.
 
-Connection enables drill-down and shared implementation. It does not guarantee
-fewer rows in the parent: Studio can display connected children inside a series.
-Choose useful editing boundaries, then inspect the actual parent timeline.
-Do not add wrapper components or hide editable content just to alter row counts.
+Connection enables drill-down and shared implementation. It does not guarantee fewer rows in the parent: Studio can display connected children inside a series. Choose useful editing boundaries, then inspect the actual parent timeline. Do not add wrapper components or hide editable content just to alter row counts.
 
 ## Complete example
 
-The title is one editable element. Its scene has a connected timeline, while
-independently timed scenes and music segments each share a named track.
+The title is one editable element. Its scene has a connected timeline, while independently timed scenes and music segments each share a named track.
 
 ```tsx title="Title.tsx"
 import type React from 'react';
@@ -210,6 +185,4 @@ export const RemotionRoot = () => (
 );
 ```
 
-Keep metadata and defaults inline on each registration. See
-[connected compositions](../remotion-markup/connected-compositions.md) for
-extracting existing groups and checking both the parent and standalone views.
+Keep metadata and defaults inline on each registration. See [connected compositions](../remotion-markup/connected-compositions.md) for extracting existing groups and checking both the parent and standalone views.

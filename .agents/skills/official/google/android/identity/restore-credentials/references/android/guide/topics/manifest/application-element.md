@@ -1,5 +1,4 @@
-syntax:
-:
+syntax: :
 
     ```xml
     <application android:allowTaskReparenting=["true" | "false"]
@@ -58,11 +57,9 @@ syntax:
     </application>
     ```
 
-contained in:
-:   `<manifest>`
+contained in: :   `<manifest>`
 
-can contain:
-:   `<activity>`
+can contain: :   `<activity>`
 
     `<activity-alias>`
 
@@ -84,9 +81,7 @@ can contain:
 
 description:
 
-:   The declaration of the application. This element contains subelements
-    that declare each of the application's components and has attributes
-    that can affect all the components.
+:   The declaration of the application. This element contains subelements     that declare each of the application's components and has attributes     that can affect all the components.
 
     Many of these attributes, such as
     `icon`, `label`, `permission`, `process`,
@@ -96,8 +91,7 @@ description:
     `allowClearUserData`, set values for the application as a whole and
     aren't overridden by the components.
 
-attributes
-:
+attributes :
 
     `android:allowTaskReparenting`
     :   Whether activities that the application defines can move from
@@ -819,11 +813,9 @@ attributes
         This attribute was adapted in API level 22, where a value of `"true"`
         disabled the ART ahead-of-time (AOT) compiler.
 
-introduced in:
-:   API level 1
+introduced in: :   API level 1
 
-see also:
-:   `<activity>`
+see also: :   `<activity>`
 
     `<service>`
 

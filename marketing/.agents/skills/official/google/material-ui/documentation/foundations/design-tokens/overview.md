@@ -43,11 +43,11 @@ _Using design tokens instead of hardcoded values can streamline the work of buil
 
 ## Resources
 
-| Type | Link | Status |
-| --- | --- | --- |
-| Design | [Design Kit](http://goo.gle/m3-design-kit) (Figma) | Available |
-| [Material Theme Builder Figma plugin](https://goo.gle/material-theme-builder-figma) | Available |  |
-| Implementation | [Material baseline theme and tokens](https://github.com/material-foundation/material-tokens) (DSP) | Available |
+| Type                                                                                | Link                                                                                               | Status    |
+|-------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------|-----------|
+| Design                                                                              | [Design Kit](http://goo.gle/m3-design-kit) (Figma)                                                 | Available |
+| [Material Theme Builder Figma plugin](https://goo.gle/material-theme-builder-figma) | Available                                                                                          |           |
+| Implementation                                                                      | [Material baseline theme and tokens](https://github.com/material-foundation/material-tokens) (DSP) | Available |
 
 ## What’s a design token?
 
@@ -163,12 +163,9 @@ _Communicates design system; Communicates token class; Communicates token’s pu
 
 There are three classes of tokens in Material:
 
-1.  Reference tokens
-    All available tokens with associated values.
-2.  System tokens
-    Decisions and roles that give the design system its character, from color and typography, to elevation and shape.
-3.  Component tokens
-    The design properties assigned to elements in a component, such as the color of a button icon.
+1.  Reference tokens All available tokens with associated values.
+2.  System tokens Decisions and roles that give the design system its character, from color and typography, to elevation and shape.
+3.  Component tokens The design properties assigned to elements in a component, such as the color of a button icon.
 
 With three classes of tokens, teams can update design decisions globally or apply a change to a single component.
 

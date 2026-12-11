@@ -34,13 +34,13 @@ _Plain tooltip; Rich tooltip_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | UNAVAILABLE |  |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/tooltip |
-| FLUTTER_IMPLEMENTATION | Flutter | UNAVAILABLE |  |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
+| Type                   | Resource                    | Status      | URL                                                                 |
+|------------------------|-----------------------------|-------------|---------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | UNAVAILABLE |                                                                     |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460            |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/tooltip |
+| FLUTTER_IMPLEMENTATION | Flutter                     | UNAVAILABLE |                                                                     |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                     |
 
 ## Differences from M2
 

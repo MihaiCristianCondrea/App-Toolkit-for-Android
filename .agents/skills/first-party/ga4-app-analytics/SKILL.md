@@ -3,7 +3,7 @@ name: ga4-app-analytics
 description: Review and improve GA4 analytics instrumentation for Android host apps, especially apps that use App Toolkit. Inspect the project first, design a project-specific analytics strategy, present implementation options, ask for approval, then implement the selected strategy using the existing analytics architecture.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-03-30'
+  last-updated: '2026-12-09'
   keywords:
   - ga4
   - google analytics
@@ -17,33 +17,20 @@ metadata:
 
 # GA4 App Analytics
 
-Use this skill when reviewing, planning, or implementing Google Analytics 4 instrumentation in an
-Android application.
-
-The goal is not to maximize event count. The goal is to measure meaningful product behavior with a
-clean, stable analytics vocabulary that helps with product decisions, marketing, experimentation,
-retention, and monetization analysis.
-
-This skill is designed for host applications that use App Toolkit, but the event design principles
-are general.
+Use this skill to review, plan, or implement GA4 in an Android app. Choose stable event names that answer questions about product use, marketing, experiments, retention, or monetization. The integration examples use App Toolkit, and the event design guidance applies to other Android apps.
 
 ## Core principles
 
 1. Inspect the project before proposing analytics changes.
 2. Understand what the application actually does before choosing events.
 3. Prefer automatically collected events when they already cover the behavior.
-4. Prefer a Google recommended event when its documented meaning genuinely matches the product
-   behavior.
-5. Use custom events freely when the product has important behavior that Google recommendations do
-   not describe.
+4. Prefer a Google recommended event when its documented meaning genuinely matches the product behavior.
+5. Use custom events freely when the product has important behavior that Google recommendations do not describe.
 6. Do not force a recommended event onto unrelated behavior just because the event name exists.
-7. Do not duplicate events already collected automatically by Firebase, GA4, AdMob, or an existing
-   project integration.
+7. Do not duplicate events already collected automatically by Firebase, GA4, AdMob, or an existing project integration.
 8. Keep event names stable and parameters bounded.
-9. Never send sensitive, identifying, user-entered, or high-cardinality values without a clear and
-   safe reason.
-10. Separate analysis from implementation. Propose first. Implement only after approval unless the
-    user explicitly requests direct implementation.
+9. Never send sensitive, identifying, user-entered, or high-cardinality values without a clear and safe reason.
+10. Separate analysis from implementation. Propose first. Implement only after approval unless the user explicitly requests direct implementation.
 
 ## Required workflow
 
@@ -56,12 +43,8 @@ Review enough of the project to understand:
 - Application purpose and major user journeys.
 - Navigation destinations and meaningful screens.
 - Existing analytics modules, contracts, constants, tests, and helper functions.
-- App Toolkit usage, especially `TelemetryRepository`, `LoggedScreenViewModel`, `ScreenHost`,
-  `TrackedScreen`, `AnalyticsEvent`, `AnalyticsValue`, `Ga4EventData`, and reusable UI components
-  with GA4 support.
-- Existing Firebase Analytics, Crashlytics, Performance, consent, AdMob, mediation, purchases,
-  authentication, onboarding, search, content browsing, sharing, subscriptions, and Remote Config
-  usage.
+- App Toolkit usage, especially `TelemetryRepository`, `LoggedScreenViewModel`, `ScreenHost`, `TrackedScreen`, `AnalyticsEvent`, `AnalyticsValue`, `Ga4EventData`, and reusable UI components with GA4 support.
+- Existing Firebase Analytics, Crashlytics, Performance, consent, AdMob, mediation, purchases, authentication, onboarding, search, content browsing, sharing, subscriptions, and Remote Config usage.
 - Current automatic, recommended, and custom events.
 - Existing event parameters and user properties.
 - Existing screen tracking.
@@ -81,8 +64,7 @@ For each important journey, identify:
 - Successful completion.
 - Failure or cancellation when analytically useful.
 - Relevant content or feature category.
-- Whether the behavior can influence activation, retention, monetization, marketing, or
-  experimentation.
+- Whether the behavior can influence activation, retention, monetization, marketing, or experimentation.
 
 Classify existing and proposed events as:
 
@@ -97,11 +79,9 @@ Read `references/event-strategy.md` and `references/recommended-events.md` durin
 
 Inspect the navigation structure and top-level Compose destinations.
 
-Verify that meaningful destinations are tracked once when they become visible, not on every
-recomposition.
+Verify that meaningful destinations are tracked once when they become visible, not on every recomposition.
 
-Use stable screen names and classes. Do not encode IDs, URLs, search text, IP addresses, file paths,
-timestamps, or user data into screen names.
+Use stable screen names and classes. Do not encode IDs, URLs, search text, IP addresses, file paths, timestamps, or user data into screen names.
 
 Read `references/screen-tracking.md`.
 
@@ -120,11 +100,9 @@ Possible purposes include:
 - Google Ads key events and campaign optimization.
 - Firebase experiments and Remote Config measurement.
 
-Do not claim that an arbitrary custom event directly improves AdMob ad personalization unless
-current Google documentation explicitly supports that behavior.
+Do not claim that an arbitrary custom event directly improves AdMob ad personalization unless current Google documentation explicitly supports that behavior.
 
-Custom events can still be highly valuable because they can explain which features, content, or
-journeys correlate with retention, ad revenue, purchases, or high-value users.
+Custom events can still be highly valuable because they can explain which features, content, or journeys correlate with retention, ad revenue, purchases, or high-value users.
 
 Read `references/monetization-and-marketing.md`.
 
@@ -143,8 +121,7 @@ Before recommending an event or parameter, check whether it can contain:
 - Exception messages or stack traces.
 - Random IDs, timestamps, or values likely to create high cardinality.
 
-Prefer bounded categories such as `success`, `timeout`, `cancelled`, `wifi`, `cellular`, `beginner`,
-or `advanced`.
+Prefer bounded categories such as `success`, `timeout`, `cancelled`, `wifi`, `cellular`, `beginner`, or `advanced`.
 
 Read `references/privacy-and-data-quality.md`.
 
@@ -177,11 +154,9 @@ Choose one preferred strategy and explain why it best fits the project.
 
 Then ask for approval with a direct question in this form:
 
-> I think the Balanced strategy is the best fit for this project because it captures the important
-> product journey without adding noisy analytics. Can I implement it?
+> I think the Balanced strategy is the best fit for this project because it captures the important product journey without adding noisy analytics. Can I implement it?
 
-Do not modify the project before this approval unless the user already explicitly requested
-implementation without a review gate.
+Do not modify the project before this approval unless the user already explicitly requested implementation without a review gate.
 
 ### Phase 7: Implement after approval
 
@@ -191,17 +166,12 @@ After approval:
 2. Reuse App Toolkit analytics APIs when the project uses App Toolkit.
 3. Keep product-specific event names and schemas owned by the host application.
 4. Reuse Toolkit-owned analytics vocabulary where the Toolkit already defines the behavior.
-5. Prefer a stable event contract rather than scattering raw event strings across features. Each
-   feature owns its contract in its own `ui/analytics/` package (event names, parameters and
-   builders); the app's shared analytics module keeps only the vocabulary several features use.
-   See `android-ui-layer`.
+5. Prefer a stable event contract rather than scattering raw event strings across features. Each feature owns its contract in its own `ui/analytics/` package (event names, parameters and builders); the app's shared analytics module keeps only the vocabulary several features use. See `android-ui-layer`.
 6. Emit events at the point where the behavior is known accurately.
 7. Avoid duplicate logging between UI components and ViewModels.
-8. Update or add tests for event names, required parameters, forbidden parameters, screen
-   identifiers, and important emission paths.
+8. Update or add tests for event names, required parameters, forbidden parameters, screen identifiers, and important emission paths.
 9. Run the relevant tests and build checks.
-10. Summarize the implemented strategy and call out any analytics decisions that remain
-    intentionally unimplemented.
+10. Summarize the implemented strategy and call out any analytics decisions that remain intentionally unimplemented.
 
 Read `references/implementation-and-testing.md` before editing.
 
@@ -209,14 +179,11 @@ Read `references/implementation-and-testing.md` before editing.
 
 Recommended GA4 events are not a complete description of an application.
 
-A cleaner app may care more about which cleaner is opened and completed than about search behavior.
-A tutorials app may care more about Kotlin lesson usage than Python lesson usage. A network utility
-may care about scan completion, speed tests, or Wake-on-LAN usage.
+A cleaner app may care more about which cleaner is opened and completed than about search behavior. A tutorials app may care more about Kotlin lesson usage than Python lesson usage. A network utility may care about scan completion, speed tests, or Wake-on-LAN usage.
 
 Use custom events for important product behavior that recommended events do not describe.
 
-Prefer a shared event with bounded parameters when several features represent the same underlying
-action.
+Prefer a shared event with bounded parameters when several features represent the same underlying action.
 
 Example:
 
@@ -258,8 +225,7 @@ Examples include:
 
 Use the documented parameters correctly.
 
-For example, do not use `search` for a network probe or LAN discovery. A real GA4 search should
-represent an actual user search and use the documented search parameters.
+For example, do not use `search` for a network probe or LAN discovery. A real GA4 search should represent an actual user search and use the documented search parameters.
 
 ## Event design rules
 
@@ -300,18 +266,16 @@ When the host uses App Toolkit:
 
 - App Toolkit owns Firebase transport and common analytics helpers.
 - The host application owns its product-specific event vocabulary and screen identifiers.
-- `TelemetryRepository` is the normal path for event delivery, from the UI layer: a ViewModel
-  takes it and a composable reads `val telemetry = LocalTelemetry.current`.
-- Events are reported where the action happens, never from a repository or use case. A data
-  operation returns its outcome and the UI reports the event once it succeeded. Repositories
-  report only diagnostics, through `DiagnosticsReporter`.
-- `LoggedScreenViewModel` provides standardized operation and error telemetry.
-- `ScreenHost` reports one screen view per visit to a Compose destination, once it is visible and
-  active, and its optional `status` records bounded screen state transitions.
+- `TelemetryRepository` is the normal path for event delivery, from the UI layer: a ViewModel takes it and a composable reads `val telemetry = LocalTelemetry.current`.
+- Events are reported where the action happens, never from a repository or use case. A data operation returns its outcome and the UI reports the event once it succeeded. Repositories report only diagnostics, through `DiagnosticsReporter`.
+- `LoggedScreenViewModel` records operations and failures as Crashlytics breadcrumbs (`vm_op_start`, `vm_op_error`) and non-fatal reports. They are not GA4 events.
+- `ScreenHost` reports one screen view per visit to a Compose destination, once it is visible and active, and its optional `status` sends `screen_state` for errors and empty results only.
+- `rememberItemListExposure` and `Modifier.trackExposure` report which items of a list people actually saw, as `view_item_list` with an `items` array, once per item per visit.
+- Settings changes go through `logSettingChange` (`settings_change`), links through `logExternalLink` (`external_link_open`). A tap that opens another page is not an event.
+- The shell reports `app_entry` and the appearance user properties, and Firebase Test Lab devices send nothing.
 - Reusable Toolkit UI components may already support `Ga4EventData` and direct interaction logging.
 
-Always inspect existing component analytics support before adding another manual event around the
-same click.
+Always inspect existing component analytics support before adding another manual event around the same click.
 
 ## Event purpose classification
 
@@ -332,28 +296,18 @@ When presenting recommendations, classify each event by its main value:
 
 GA4, Firebase, AdMob, Google Ads, and privacy guidance changes over time.
 
-When a recommendation depends on current platform behavior, especially monetization, attribution,
-automatic events, limits, or privacy rules, verify the current official Google documentation before
-making a strong claim.
+When a recommendation depends on current platform behavior, especially monetization, attribution, automatic events, limits, or privacy rules, verify the current official Google documentation before making a strong claim.
 
 Use `references/official-sources.md` as the starting point.
 
 ## Reference files
 
-- `references/app-toolkit-analytics.md`: How App Toolkit sends events, tracks screens, handles
-  consent, and separates Toolkit-owned from host-owned analytics.
-- `references/project-review.md`: Mandatory project inspection checklist and strategy discovery
-  process.
-- `references/event-strategy.md`: Event taxonomy, custom event design, parameter design, and event
-  quality rules.
+- `references/app-toolkit-analytics.md`: How App Toolkit sends events, tracks screens, handles consent, and separates Toolkit-owned from host-owned analytics.
+- `references/project-review.md`: Mandatory project inspection checklist and strategy discovery process.
+- `references/event-strategy.md`: Event taxonomy, custom event design, parameter design, and event quality rules.
 - `references/recommended-events.md`: How to decide when a Google recommended event genuinely fits.
-- `references/screen-tracking.md`: Screen tracking rules for Compose and navigation-based Android
-  apps.
-- `references/monetization-and-marketing.md`: AdMob, GA4, Google Ads, key events, audiences,
-  experiments, and monetization analysis.
-- `references/privacy-and-data-quality.md`: Privacy, cardinality, naming, sensitive data, and data
-  quality safeguards.
-- `references/implementation-and-testing.md`: App Toolkit implementation patterns, approval gate,
-  tests, and validation.
-- `references/official-sources.md`: Official documentation links to re-check when current behavior
-  matters.
+- `references/screen-tracking.md`: Screen tracking rules for Compose and navigation-based Android apps.
+- `references/monetization-and-marketing.md`: AdMob, GA4, Google Ads, key events, audiences, experiments, and monetization analysis.
+- `references/privacy-and-data-quality.md`: Privacy, cardinality, naming, sensitive data, and data quality safeguards.
+- `references/implementation-and-testing.md`: App Toolkit implementation patterns, approval gate, tests, and validation.
+- `references/official-sources.md`: Official documentation links to re-check when current behavior matters.

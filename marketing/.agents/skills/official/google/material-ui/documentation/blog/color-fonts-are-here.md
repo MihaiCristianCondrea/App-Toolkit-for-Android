@@ -41,23 +41,19 @@ There are a few things. First, COLRv1 is a binary vector format (unlike the bitm
 
 COLRv1, which is already available in both Chrome, Android, and the Google Fonts API, adds support for:
 
--   **Gradients**
-    All the common CSS gradients are possible, and multiple gradients can be included in a single glyph.
+-   **Gradients** All the common CSS gradients are possible, and multiple gradients can be included in a single glyph.
 
 ![Type samples with various gradient types applied.](<https://lh3.googleusercontent.com/15q8Mesh9vuqN0WwlpfAFQLkGmZHlewh-euAdzw8LRZIUl2v2N4aVkudZ-1p6gXTpe_rmd6ppHAsytUkG_AyOAXvYNhlT_eI6gNJCYaO61eoNE6KrCM>)
 
--   **Multiple color palettes
-    **The typeface designer can choose to include multiple color palette options in the font for use in CSS (`base-palette`).
+-   **Multiple color palettes **The typeface designer can choose to include multiple color palette options in the font for use in CSS (`base-palette`).
 
 ![Type samples with six different gradient colors applied.](<https://lh3.googleusercontent.com/liq_8Gjm_jZ6VTbFM84YhvfV8CxYw3Lq0-_BChadKZtaCCQqWly7A_xQeoCjtVEv58i8ezS0QCS63DSdgukD2Dl9WKLV2sIiayRSq7a5IAVZp6FwNWg>)
 
--   **Color palette customization**
-    You can customize color palettes in CSS (`font-palette-values`).
+-   **Color palette customization** You can customize color palettes in CSS (`font-palette-values`).
 
 ![Type sample comparing two different sets of gradient color values.](<https://lh3.googleusercontent.com/82T1-SHs1T4N7X_nTuhXy2KHqfwARHVMpo-EWC9BnDVt09opdvq6zaRD1yf71T4bTEPIeZJEU6doKTje6Tlr6NWk45O_qGSe80So2UzmjyswNU3-f_w>)
 
--   **OpenType [Variations](https://fonts.google.com/knowledge/glossary/variable_fonts)**
-    With the ability to add variable axes too, the possibilities for customizing a COLRv1 font are literally infinite!
+-   **OpenType [Variations](https://fonts.google.com/knowledge/glossary/variable_fonts)** With the ability to add variable axes too, the possibilities for customizing a COLRv1 font are literally infinite!
 
 ![Type sample showing extrusion depth and edge highlight variables at various values.](<https://lh3.googleusercontent.com/fWyXFi2FqhR7k1WYjdZO6qDqPuYKSHg74FLQQ4T5oB33bwEYrhHmQI8h9g99-L5ZgDaYpIOcOq9naTGunQ7lhP3NekiO2KnolIoYl1x5t1Ef4gijooqy>)
 

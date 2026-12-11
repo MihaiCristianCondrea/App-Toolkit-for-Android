@@ -29,12 +29,12 @@ Peak energy. The primary communicative motion.
 
 ## Scaling to Duration
 
-| Total | Anticipation | Action | Reaction | Resolution |
-|-------|-------------|--------|----------|------------|
-| 100-200ms | skip | 60-70% | skip | 30-40% |
-| 200-400ms | 10-15% | 40-50% | 10-15% | 25-30% |
-| 400-800ms | 15-20% | 30-40% | 15-20% | 20-25% |
-| 800ms+ | 20% | 30-35% | 15-20% | 25-30% |
+| Total     | Anticipation | Action | Reaction | Resolution |
+|-----------|--------------|--------|----------|------------|
+| 100-200ms | skip         | 60-70% | skip     | 30-40%     |
+| 200-400ms | 10-15%       | 40-50% | 10-15%   | 25-30%     |
+| 400-800ms | 15-20%       | 30-40% | 15-20%   | 20-25%     |
+| 800ms+    | 20%          | 30-35% | 15-20%   | 25-30%     |
 
 ## Multi-Beat Narratives
 
@@ -47,12 +47,12 @@ Progressions:
 
 ## By Personality
 
-| Personality | Anticipation | Action | Resolution |
-|------------|-------------|--------|------------|
-| Playful | Exaggerated wind-up | Bouncy, overshoot | Wobble settle |
-| Premium | Subtle tension | Smooth, controlled | Elegant ease |
-| Corporate | Minimal/none | Direct, efficient | Clean stop |
-| Energetic | Quick gather | Explosive | Fast snap |
+| Personality | Anticipation        | Action             | Resolution    |
+|-------------|---------------------|--------------------|---------------|
+| Playful     | Exaggerated wind-up | Bouncy, overshoot  | Wobble settle |
+| Premium     | Subtle tension      | Smooth, controlled | Elegant ease  |
+| Corporate   | Minimal/none        | Direct, efficient  | Clean stop    |
+| Energetic   | Quick gather        | Explosive          | Fast snap     |
 
 ## Common Patterns
 

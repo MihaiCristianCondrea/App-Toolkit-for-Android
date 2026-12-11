@@ -12,9 +12,7 @@ metadata:
 - **Transitions** (`<TransitionSeries.Transition>`) — crossfade, slide, wipe, etc. between two scenes. Shortens the timeline because both scenes play simultaneously during the transition.
 - **Overlays** (`<TransitionSeries.Overlay>`) — render an effect (e.g. a light leak) on top of the cut point without shortening the timeline.
 
-For a multi-scene timeline, keep the outer `<TransitionSeries>` visible in the
-timeline. Studio favors the active scene sequence when the two have the same
-full-frame canvas outline.
+For a multi-scene timeline, keep the outer `<TransitionSeries>` visible in the timeline. Studio favors the active scene sequence when the two have the same full-frame canvas outline.
 
 Children are absolutely positioned.
 
@@ -26,8 +24,7 @@ bunx remotion add @remotion/transitions
 
 ## Transition example
 
-Use the connected `Chapter` scene from the
-composition example (`timeline-structure.md` in the `remotion-interactivity` skill).
+Use the connected `Chapter` scene from the composition example (`timeline-structure.md` in the `remotion-interactivity` skill).
 
 ```tsx title="TransitionVideo.tsx"
 import {TransitionSeries, linearTiming} from '@remotion/transitions';
@@ -187,8 +184,7 @@ export const MixedVideo = () => (
 
 ## Motion blur
 
-`<TransitionSeries.Transition>` CAN blur presentation movement with `motionBlur={{shutterAngle: 180, samples: 16}}`.
-All built-in presentations support it. For a complete example, custom presentation requirements, scene sampling, and CSS style restrictions, read [motion-blur.md](motion-blur.md#motion-blur-on-transitions).
+`<TransitionSeries.Transition>` CAN blur presentation movement with `motionBlur={{shutterAngle: 180, samples: 16}}`. All built-in presentations support it. For a complete example, custom presentation requirements, scene sampling, and CSS style restrictions, read [motion-blur.md](motion-blur.md#motion-blur-on-transitions).
 
 ## Overlay props
 

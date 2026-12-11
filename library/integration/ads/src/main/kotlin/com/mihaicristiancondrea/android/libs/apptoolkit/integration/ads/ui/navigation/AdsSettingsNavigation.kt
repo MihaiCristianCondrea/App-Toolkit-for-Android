@@ -20,9 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.navi
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.AdsSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.AdsSettingsScreen
 
 /**
  * Registers the ads settings page for [AdsSettingsScreen], unless the app registered its own.

@@ -1,5 +1,4 @@
-When creating a `Typography` instance with the Google Sans Flex configuration,
-refer to the following source code in `GoogleSansFlexTypography.kt`:
+When creating a `Typography` instance with the Google Sans Flex configuration, refer to the following source code in `GoogleSansFlexTypography.kt`:
 
 
 ```kotlin

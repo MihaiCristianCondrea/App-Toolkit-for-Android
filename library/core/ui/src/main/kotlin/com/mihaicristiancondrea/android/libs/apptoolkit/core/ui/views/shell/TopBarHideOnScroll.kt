@@ -19,17 +19,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.Layout
 import kotlin.math.roundToInt
-
-/**
- * Whether app bars slide away as content scrolls down, whatever their style. The shell provides
- * it from its settings; `PageScaffold` and the shell's tab scaffold read it.
- */
-val LocalHideTopBarOnScroll = staticCompositionLocalOf { false }
 
 @Composable
 fun rememberTopBarHideState(): TopBarHideState = remember { TopBarHideState() }

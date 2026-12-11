@@ -40,13 +40,13 @@ _Standard navigation drawer; Modal navigation drawer_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationDrawer.md |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/drawer |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/NavigationDrawer-class.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                    | Status      | URL                                                                                                                |
+|------------------------|-----------------------------|-------------|--------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/NavigationDrawer.md |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                                                                    |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/drawer                                                 |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE   | https://api.flutter.dev/flutter/material/NavigationDrawer-class.html                                               |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                           |
 
 ## M3 Expressive update
 

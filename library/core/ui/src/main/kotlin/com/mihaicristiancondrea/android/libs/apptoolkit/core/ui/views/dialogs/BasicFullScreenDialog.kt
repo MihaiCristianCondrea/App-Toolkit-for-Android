@@ -26,10 +26,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -37,8 +38,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 
@@ -74,32 +75,41 @@ fun BasicFullScreenDialog(
     ) {
         Scaffold(
             modifier = Modifier.fillMaxSize(), topBar = {
-                CenterAlignedTopAppBar(navigationIcon = {
-                    GeneralButton(
-                        style = GeneralButtonStyle.Text,
-                        onClick = onDismiss,
-                        icon = ToolkitIcon.Vector(imageVector = Icons.Filled.Close),
-                        contentDescription = title
-                    )
-                }, title = { Text(text = title) }, actions = {
-                    GeneralButton(
-                        style = GeneralButtonStyle.Text,
-                        onClick = onConfirm,
-                        enabled = confirmEnabled,
-                        label = confirmButtonText,
-                    )
-                })
+                CenterAlignedTopAppBar(
+                    navigationIcon = {
+                        GeneralButton(
+                            modifier = Modifier.padding(
+                                start = MaterialTheme.spacing.small,
+                                end = MaterialTheme.spacing.extraSmall,
+                            ),
+                            style = GeneralButtonStyle.Tonal,
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+                            onClick = onDismiss,
+                            icon = IconSource.Vector(imageVector = Icons.Rounded.Close),
+                            contentDescription = title,
+                        )
+                    },
+                    title = { Text(text = title) },
+                    actions = {
+                        GeneralButton(
+                            style = GeneralButtonStyle.Text,
+                            onClick = onConfirm,
+                            enabled = confirmEnabled,
+                            label = confirmButtonText,
+                        )
+                    },
+                )
             }) { innerPadding: PaddingValues ->
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(paddingValues = innerPadding)
                     .padding(
-                        horizontal = SizeConstants.LargeSize,
-                        vertical = SizeConstants.SmallSize
+                        horizontal = MaterialTheme.spacing.large,
+                        vertical = MaterialTheme.spacing.small,
                     )
                     .verticalScroll(state = rememberScrollState()),
-                verticalArrangement = Arrangement.spacedBy(space = SizeConstants.MediumSize)
+                verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.medium)
             ) {
                 content()
             }

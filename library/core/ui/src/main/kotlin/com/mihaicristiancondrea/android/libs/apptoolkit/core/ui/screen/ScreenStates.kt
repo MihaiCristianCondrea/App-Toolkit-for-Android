@@ -20,13 +20,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 import androidx.compose.animation.ContentTransform
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.LoadingScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.NoDataScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.LoadingScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.NoDataScreen
 
 /**
  * How an app draws loading, empty and failed content, and how one case replaces another. Every
- * [ScreenStateHandler] and [StateContent] follows the nearest [LocalScreenStates], so an app sets
+ * [ScreenStateHandler] and [StateContent] follows the nearest `LocalScreenStates`, so an app sets
  * its own once around its content and every screen follows; a single section passes its own
  * `onLoading`, `onEmpty` or `onError` instead.
  *
@@ -39,7 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.layouts.No
  * ```
  *
  * The defaults are the Toolkit's: [LoadingScreen], and [NoDataScreen] with the slot's icon, retry
- * and ad, cross-faded on the app's motion scheme.
+ * and ad, including the screen's own ad content, cross-faded on the app's motion scheme.
  *
  * @property transition How one case replaces another; null cross-fades on
  * `MaterialTheme.motionScheme`, so it follows the app's motion tempo.
@@ -55,6 +54,7 @@ class ScreenStates(
             onRetry = { slot.onRetry?.invoke() },
             showAd = slot.showAd,
             paddingValues = slot.contentPadding,
+            adContent = slot.adContent,
         )
     },
     val failed: @Composable (StateSlot, Loadable.Failed) -> Unit = { slot, failed ->
@@ -66,10 +66,8 @@ class ScreenStates(
             onRetry = { slot.onRetry?.invoke() },
             showAd = slot.showAd,
             paddingValues = slot.contentPadding,
+            adContent = slot.adContent,
         )
     },
     val transition: ContentTransform? = null,
 )
-
-/** The [ScreenStates] screens draw with here. */
-val LocalScreenStates = staticCompositionLocalOf { ScreenStates() }

@@ -68,8 +68,7 @@ Credential setup checklist:
 - add the same service account email to the target Search Console property with read access
 - use `--list-sites` after authorization if you need to confirm the exact property identifier for `GOOGLE_SEARCH_CONSOLE_SITE_URL`
 
-The same shared service account can be reused across this repository's Google skills.
-For setup details, see [docs/google-service-account-setup.md](../docs/google-service-account-setup.md).
+The same shared service account can be reused across this repository's Google skills. For setup details, see [docs/google-service-account-setup.md](../docs/google-service-account-setup.md).
 
 Install dependencies:
 

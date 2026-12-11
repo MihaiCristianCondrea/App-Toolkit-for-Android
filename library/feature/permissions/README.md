@@ -2,79 +2,73 @@
 
 ## Purpose
 
-Displays a localized explanation of the permissions used by AppToolkit hosts.
+Displays the permissions Android reports for the host's installed manifest, including requests merged from libraries.
 
 ## Owns
 
-- `PermissionsScreen`, the static permission catalogue and screen tracking.
-- `permissionsConfig()`, an internal composable that resolves existing resource IDs against the
-  current configuration, and `PermissionsContent`, the stateless grouped catalogue renderer.
-- `permissionsScreen()`, the registration of `PermissionsScreen`.
+- `PermissionCatalogLocalDataSource`, in `data/local`, reads the host package and resolves permission metadata through `PackageManager` on `DispatcherProvider.io`.
+- `PermissionsRepository` and `DefaultPermissionsRepository`, in `data/repositories`, expose the catalogue as `Permission` values from `data/models`, including entries whose metadata Android cannot resolve.
+- `PermissionsViewModel` loads the catalogue into `Loadable` and handles retry.
+- `PermissionsScreen` renders grouped, descriptive rows. Normal and runtime permissions have their existing localized headings. Other protection levels and unresolved permissions appear under the localized Other permissions heading.
+- `permissionsScreen()` registers the page as `PaneRole.None`, so it stacks above the privacy page.
+- `PermissionsActivity` and `PermissionInfoScreen` (`ui/views/screens`), the page Android's permission manager and privacy dashboard open from the information icon beside the app. See [Permission usage](#permission-usage).
+- The activity's manifest registration and its window theme, `PermissionsActivityTheme`.
 
-## Does not own
+## Host requirements
 
-- The privacy page that links here, owned by [`:library:feature:privacy`](../privacy/README.md).
-- The screen Android's permission manager opens, owned by `PermissionUsageActivity` in
-  [`:library:apptoolkit`](../../apptoolkit/README.md).
-- Runtime grant inspection or system-settings actions. This page is descriptive and does not
-  claim to report current grant state.
+`appToolkitModules` installs `permissionsModule`. Hosts assembling a partial graph also load it. To render a host-built catalogue, pass a `SettingsConfig` to `PermissionsScreenContent`.
+
+## Permission usage
+
+Android's permission manager (from each permission's page) and its privacy dashboard show an information icon beside an app that declares an activity for `VIEW_PERMISSION_USAGE` and `VIEW_PERMISSION_USAGE_FOR_PERIOD`, protected by `START_VIEW_PERMISSION_USAGE`. This module's manifest declares `PermissionsActivity` for both, so every app that includes the module, and every app built on `:library:apptoolkit`, gets the icon without declaring anything. Tapping it opens `PermissionInfoScreen`: the same catalogue as `PermissionsScreen`, under a large top app bar with a back arrow.
+
+- **Only the system can open it.** `START_VIEW_PERMISSION_USAGE` is held by the permission controller alone, which is why the activity may be exported.
+- **It opens over the system's settings.** It is a second activity on purpose: routing the intent to the app's own activity would bring the app's task forward (for a `singleTask` activity, push the page onto whatever the person had open) and back would stay in the app. Its empty `taskAffinity` keeps it out of the app's task even when the caller starts a new one. The back arrow and system back both finish it.
+- **It needs no shell.** It draws one page under `AppTheme`, edge to edge, and resolves only `permissionsModule` and the appearance and telemetry bindings every Toolkit app has. Its own window theme, `PermissionsActivityTheme`, lets a host use a different app theme.
+
+An app that wants its own screen removes this one and declares its own:
+
+```xml
+<activity
+    android:name="com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.PermissionsActivity"
+    tools:node="remove" />
+```
+
+`PermissionsActivityTest` resolves both actions to the activity under Robolectric, checks its protection, theme and task affinity, and launches it to check the page and both ways back.
 
 ## Depends on
 
-- `:library:core:common` and `:library:core:ui` for presentation models, tracking and shared rows.
-- [`:library:navigation`](../../navigation/README.md) for the route and graph builder.
-- No other feature module.
-
-## Used by
-
-- `:library:apptoolkit`, which calls `permissionsScreen()` from `toolkitScreens()`.
+- `:library:core:system` for the package lookup and `:library:core:common` for the dispatcher.
+- `:library:core:telemetry` and `:library:core:ui` for screen reporting and rendering, and `:library:core:designsystem` (through `:library:core:ui`) for `AppTheme` and the theme's font.
+- AndroidX AppCompat, so the activity applies the per-app language before Android 13.
+- `:library:navigation` for the destination key and registration.
+- `:library:feature:settings`, the shared settings capability, for the `SettingsConfig` rows the catalogue is drawn as.
 
 ## Flow chart
 
 ```mermaid
 flowchart TD
-    Page[permissionsScreen] --> Screen[PermissionsScreen]
-    Screen --> Resources[Current locale resources]
-    Resources --> Config[SettingsConfig]
-    Config --> Content[PermissionsContent]
+    Manifest[Installed host manifest] --> Manager[PackageManager]
+    Manager --> Source[PermissionCatalogLocalDataSource]
+    Source --> Repo[DefaultPermissionsRepository]
+    Repo --> VM[PermissionsViewModel]
+    VM --> Screen[PermissionsScreen]
+    Screen --> Mapper[toPermissionSettingsConfig]
+    Mapper --> Rows[PermissionsScreenContent]
+    System[Permission manager or privacy dashboard] --> Activity[PermissionsActivity]
+    Activity --> Info[PermissionInfoScreen]
+    VM --> Info
+    Info --> Mapper
 ```
 
 ## Architectural decisions
 
-- The page is `PaneRole.None`: opening it from the privacy detail stacks a page rather than
-  replacing the privacy pane.
-- The catalogue is presentation data. No repository, ViewModel, loading state, retry job or
-  dependency-injection module is needed to render fixed resource-backed descriptions.
-- `stringResource` runs in composition, so a configuration change resolves the new language
-  without relying on a retained ViewModel to reload strings. Built-in entries carry stable,
-  locale-independent keys (`PermissionKeys`) so a live locale change preserves list identity and
-  scroll position.
-- Screen-view tracking keeps the existing `Permissions` identity (`ScreenHost(screen = ...)`), and
-  no `screen_state` event is emitted because nothing loads.
-- The public `PermissionsContent` still accepts a host-built `SettingsConfig` (including optional
-  row icons and click actions); rows without an `action` render as non-clickable descriptive cards.
+- The catalogue excludes Android's implicit compatibility permissions. Toolkit translations resolve in Compose when the UI locale changes. For other entries, the mapper uses the platform label and description when available and falls back to the fully qualified name.
+- `ScreenHost` keeps the existing `Permissions` screen-view identity. `ScreenStateHandler` displays loading, empty and retryable failure states.
+- This is an informational page. Android's current grant state and runtime requests belong to the platform and the host's permission flows.
 
 ## Public contracts
 
-- `PermissionsScreen`, `PermissionsContent`, and `permissionsScreen()`.
-
-## Internal implementations
-
-- Localized catalogue assembly and grouped row rendering in `ui/PermissionsScreen.kt`, sibling
-  preview in `ui/PermissionsScreenPreview.kt`, and stable keys in `ui/constants/PermissionKeys.kt`.
-- `PermissionsPageTest` covers `permissionsScreen()` registration and host override behavior.
-- `PermissionsLocaleTest` in `:sample:app` verifies English-to-Romanian resource updates without
-  recreating the screen. It passed on the API 37 emulator.
-
-## Current risks
-
-The catalogue is descriptive and fixed at build time: adding a manifest permission requires updating
-its descriptions separately. It is not an inventory of the host's actual manifest.
-
-## Migration notes
-
-`PermissionsRepository`, `DefaultPermissionsRepository`, `PermissionsViewModel`, `PermissionsUiState`,
-`PermissionsEvent` and `permissionsModule` were removed. Hosts using `appToolkitModules` need no
-registration change. Hosts assembling the graph manually must remove `permissionsModule` and call
-`PermissionsScreen()` through the existing page registration. See the
-[3.0 migration guide](../../../docs/migration/3.0.0.md).
+- `PermissionsScreen`, `PermissionsScreenContent` and `permissionsScreen()`.
+- `PermissionsActivity`, `PermissionInfoScreen` and the `PermissionsActivityTheme` style.
+- `permissionsModule`, `PermissionsRepository`, `Permission`, `PermissionsViewModel`, `PermissionsUiState` and `PermissionsEvent`.

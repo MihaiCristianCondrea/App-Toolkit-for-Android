@@ -1,13 +1,9 @@
 > [!WARNING]
 > **Experimental:** Compose Preview Screenshot Testing with AGP test suites is in active development. APIs and DSL syntax are subject to change. Report feedback and issues through the [issue tracker](https://issuetracker.google.com/issues/new?component=192708&template=840533).
 
-Starting with Android Gradle Plugin (AGP) 9.5.0-alpha03 and Compose Preview
-Screenshot Testing engine `0.0.1-alpha16`, screenshot testing is integrated with
-AGP's native [test suites](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/AgpTestSuite) framework.
+Starting with Android Gradle Plugin (AGP) 9.5.0-alpha03 and Compose Preview Screenshot Testing engine `0.0.1-alpha16`, screenshot testing is integrated with AGP's native [test suites](https://developer.android.com/reference/tools/gradle-api/9.5/com/android/build/api/dsl/AgpTestSuite) framework.
 
-This approach replaces the standalone screenshot plugin
-(`com.android.compose.screenshot`). We recommend adopting AGP test suites for
-the following reasons:
+This approach replaces the standalone screenshot plugin (`com.android.compose.screenshot`). We recommend adopting AGP test suites for the following reasons:
 
 - **Native Gradle task lifecycle**: Screenshot tests integrate directly into standard Gradle and AGP testing lifecycles, improving task isolation and test execution reliability.
 - **Multi-variant and custom suite support** : You can create multiple distinct screenshot test suites (such as `screenshotTest`, `uiTests`, or `smokeTests`) within a single module and target specific build variants (such as `demoDebug` or `release`), rather than being restricted to a single pre-configured source set.
@@ -28,8 +24,7 @@ Use the `testing-setup` [Android skill](https://developer.android.com/tools/agen
 
 ## Requirements
 
-To use Compose Screenshot Testing with test suites, ensure your environment
-meets the following requirements:
+To use Compose Screenshot Testing with test suites, ensure your environment meets the following requirements:
 
 - Android Studio Rabbit 1 Canary 4 or higher.
 - Android Gradle Plugin (AGP) version 9.5.0-alpha03 or higher.
@@ -39,13 +34,11 @@ meets the following requirements:
 
 ## Setup and configuration
 
-To configure Compose screenshot testing with test suites, complete the
-following steps:
+To configure Compose screenshot testing with test suites, complete the following steps:
 
 ### 1. Enable experimental flags
 
-In your project's root `gradle.properties` file, enable screenshot testing and
-test suite support:
+In your project's root `gradle.properties` file, enable screenshot testing and test suite support:
 
 ```properties
 android.experimental.enableScreenshotTest=true
@@ -54,8 +47,7 @@ android.experimental.testSuiteSupport=true
 
 ### 2. Configure the test suite in the `build.gradle.kts` file
 
-In your module's `build.gradle.kts` file, define a screenshot test suite within
-the `testOptions` block:
+In your module's `build.gradle.kts` file, define a screenshot test suite within the `testOptions` block:
 
 ```kotlin
 android {
@@ -85,8 +77,7 @@ For example, for a suite named `screenshotTest`:
 
 ### 4. Define composable preview tests
 
-Annotate composables with `@PreviewTest` and standard `@Preview` or
-multi-preview annotations:
+Annotate composables with `@PreviewTest` and standard `@Preview` or multi-preview annotations:
 
 ```kotlin
 package com.example.app
@@ -108,8 +99,7 @@ fun ForYouScreenPreview() {
 
 ## Run screenshot tests
 
-AGP test suites generate dedicated Gradle tasks based on your suite name,
-target, and variants.
+AGP test suites generate dedicated Gradle tasks based on your suite name, target, and variants.
 
 ### 1. Generate or update reference images
 
@@ -143,8 +133,7 @@ The updated report includes:
 
 ## Migrate from the legacy standalone plugin
 
-To migrate from the legacy standalone screenshot plugin to AGP test suites,
-update your Gradle configuration and task commands.
+To migrate from the legacy standalone screenshot plugin to AGP test suites, update your Gradle configuration and task commands.
 
 ### Build configuration DSL comparison
 
@@ -183,9 +172,9 @@ android {
 
 ### Tasks and paths mapping
 
-| Concept | Legacy setup (deprecated) | AGP test suites (recommended) |
-|---|---|---|
-| **Update task** | `./gradlew updateDebugScreenshotTest` | `./gradlew update{SuiteName}{Target}{Variant}TestSuite` |
-| **Test task** | `./gradlew validateDebugScreenshotTest` | `./gradlew test{SuiteName}{Target}{Variant}TestSuite` |
-| **Reference path** | `src/screenshotTestDebug/reference` | `src/{suiteName}{Target}{Variant}/reference` |
-| **Report path** | `build/reports/screenshotTest/debug/` | `build/reports/tests/{taskName}/` |
+| Concept            | Legacy setup (deprecated)               | AGP test suites (recommended)                           |
+|--------------------|-----------------------------------------|---------------------------------------------------------|
+| **Update task**    | `./gradlew updateDebugScreenshotTest`   | `./gradlew update{SuiteName}{Target}{Variant}TestSuite` |
+| **Test task**      | `./gradlew validateDebugScreenshotTest` | `./gradlew test{SuiteName}{Target}{Variant}TestSuite`   |
+| **Reference path** | `src/screenshotTestDebug/reference`     | `src/{suiteName}{Target}{Variant}/reference`            |
+| **Report path**    | `build/reports/screenshotTest/debug/`   | `build/reports/tests/{taskName}/`                       |

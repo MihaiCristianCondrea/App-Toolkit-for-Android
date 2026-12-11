@@ -13,18 +13,18 @@ Small patches may lead with the fix. A release that adds one feature should not 
 
 ## Category rules
 
-| Source type | Category | Example user-facing wording |
-|---|---|---|
-| Search added to top bar | Added | `• Search tools and apps from the top bar.` |
-| Tablet layout changed | Changed | `• A new side rail and two-pane layout on tablets.` |
-| Bottom banner removed | Changed | `• Removed the bottom banner ad.` |
-| Broken sensor service no longer runs continuously | Fixed | `• Fixed battery drain caused by background sensors.` |
-| Profile-guided startup improvements | Improved only when tested | `• Improved app startup responsiveness.` |
-| Dependency injection refactor | Omit, absent impact | No user-facing claim just from DI |
-| Main-thread offloading | Improved if validated | `• Smoother navigation while loading installed apps.` (only if corroborated) |
-| New unit tests or CI improvements | Omit | Not user-visible |
-| Internal crash log change | Omit unless fix verified | Avoid claims about fewer crashes without evidence |
-| New fallback or retry for consent interruptions | Fixed | `• Consent setup now recovers from interruptions.` |
+| Source type                                       | Category                  | Example user-facing wording                                                  |
+|---------------------------------------------------|---------------------------|------------------------------------------------------------------------------|
+| Search added to top bar                           | Added                     | `• Search tools and apps from the top bar.`                                  |
+| Tablet layout changed                             | Changed                   | `• A new side rail and two-pane layout on tablets.`                          |
+| Bottom banner removed                             | Changed                   | `• Removed the bottom banner ad.`                                            |
+| Broken sensor service no longer runs continuously | Fixed                     | `• Fixed battery drain caused by background sensors.`                        |
+| Profile-guided startup improvements               | Improved only when tested | `• Improved app startup responsiveness.`                                     |
+| Dependency injection refactor                     | Omit, absent impact       | No user-facing claim just from DI                                            |
+| Main-thread offloading                            | Improved if validated     | `• Smoother navigation while loading installed apps.` (only if corroborated) |
+| New unit tests or CI improvements                 | Omit                      | Not user-visible                                                             |
+| Internal crash log change                         | Omit unless fix verified  | Avoid claims about fewer crashes without evidence                            |
+| New fallback or retry for consent interruptions   | Fixed                     | `• Consent setup now recovers from interruptions.`                           |
 
 ## Technically correct does not always equal user-relevant
 
@@ -38,26 +38,19 @@ Small patches may lead with the fix. A release that adds one feature should not 
 
 ## Compression examples
 
-Original:
-`Offloaded package-manager reads from the main thread and switched background work to an IO dispatcher.`
+Original: `Offloaded package-manager reads from the main thread and switched background work to an IO dispatcher.`
 
-Safe if the source confirms freezes were fixed:
-`• Fixed freezes while loading the apps list.`
+Safe if the source confirms freezes were fixed: `• Fixed freezes while loading the apps list.`
 
-Otherwise:
-Omit, or explicitly describe it in a technical changelog separate from the Play note.
+Otherwise: Omit, or explicitly describe it in a technical changelog separate from the Play note.
 
-Original:
-`Fixed orientation changes in the compass sensor lifecycle handler, preventing continued listening after leaving the screen.`
+Original: `Fixed orientation changes in the compass sensor lifecycle handler, preventing continued listening after leaving the screen.`
 
-User-facing:
-`• Fixed background compass sensor activity.`
+User-facing: `• Fixed background compass sensor activity.`
 
-Original:
-`Implemented list/detail adaptive navigation and side rail at expanded width.`
+Original: `Implemented list/detail adaptive navigation and side rail at expanded width.`
 
-User-facing:
-`• Added tablet-friendly side navigation and two-pane layouts.`
+User-facing: `• Added tablet-friendly side navigation and two-pane layouts.`
 
 ## Style and voice
 

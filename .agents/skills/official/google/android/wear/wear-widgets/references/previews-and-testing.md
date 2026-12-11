@@ -1,8 +1,6 @@
 ## 1. Composable preview suites (`Squircle`, `Round`, and `Rectangular`)
 
-Annotate preview functions with `@Preview` and pass one of the predefined
-`PreviewParameterProvider` suites to `@PreviewParameter`. Call
-`WearWidgetPreview(widget, params)` to render `SMALL` and `LARGE` containers:
+Annotate preview functions with `@Preview` and pass one of the predefined `PreviewParameterProvider` suites to `@PreviewParameter`. Call `WearWidgetPreview(widget, params)` to render `SMALL` and `LARGE` containers:
 
 - **`SquircleAllWidgetPreviewParams`**: Rounded rectangle containers.
 - **`RoundAllWidgetPreviewParams`**: Pill-shaped containers.
@@ -57,8 +55,7 @@ fun MyWidgetCatalogPreview(
 
 ## 2. Widget picker preview PNGs (`res/drawable-nodpi/`)
 
-Wear OS displays static preview images in the system widget picker for each
-`<container>` declared in the `@xml/` provider configuration.
+Wear OS displays static preview images in the system widget picker for each `<container>` declared in the `@xml/` provider configuration.
 
 ### Generating and saving rectangular preview assets
 
@@ -76,13 +73,7 @@ Wear OS displays static preview images in the system widget picker for each
 
 ## 3. Robolectric unit testing (`provideWidgetData` and `captureRawContent`)
 
-When unit-testing a widget with JUnit 4 and Robolectric, call
-`widget.provideWidgetData(context, params)` followed by
-`data.captureRawContent(context, params)`. This evaluates the
-`WearWidgetDocument` composable lambda and verifies that the Remote Compose
-`rcDocument` payload serializes without errors. Because `WearWidgetParams` and
-`captureRawContent` carry `@RestrictTo(LIBRARY_GROUP)` in alpha releases, add
-`@SuppressLint("RestrictedApi")` to the test class:
+When unit-testing a widget with JUnit 4 and Robolectric, call `widget.provideWidgetData(context, params)` followed by `data.captureRawContent(context, params)`. This evaluates the `WearWidgetDocument` composable lambda and verifies that the Remote Compose `rcDocument` payload serializes without errors. Because `WearWidgetParams` and `captureRawContent` carry `@RestrictTo(LIBRARY_GROUP)` in alpha releases, add `@SuppressLint("RestrictedApi")` to the test class:
 
 ```kotlin
 import android.annotation.SuppressLint

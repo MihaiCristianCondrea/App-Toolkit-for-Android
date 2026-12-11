@@ -8,34 +8,27 @@ Detected when imports match `retrofit2.*` or `okhttp3.*`.
 
 ### 1. Interface declarations
 
-Retrofit service interfaces convert directly — Kotlin interfaces are structurally
-identical to Java interfaces for this purpose.
+Retrofit service interfaces convert directly — Kotlin interfaces are structurally identical to Java interfaces for this purpose.
 
 ### 2. Call\<T\> to suspend functions
 
-Replace `Call<T>` return types with `suspend fun` returning `T` directly. This requires
-the Retrofit coroutine adapter (built-in since Retrofit 2.6.0). The `Callback<T>`
-async pattern is eliminated entirely.
+Replace `Call<T>` return types with `suspend fun` returning `T` directly. This requires the Retrofit coroutine adapter (built-in since Retrofit 2.6.0). The `Callback<T>` async pattern is eliminated entirely.
 
 ### 3. Annotation preservation
 
 All Retrofit annotations transfer directly with no changes:
 - HTTP method annotations: `@GET`, `@POST`, `@PUT`, `@DELETE`, `@PATCH`, `@HTTP`
 - Header annotations: `@Headers`, `@Header`, `@HeaderMap`
-- Parameter annotations: `@Path`, `@Query`, `@QueryMap`, `@Body`, `@Field`,
-  `@FieldMap`, `@Part`, `@PartMap`
+- Parameter annotations: `@Path`, `@Query`, `@QueryMap`, `@Body`, `@Field`, `@FieldMap`, `@Part`, `@PartMap`
 - `@FormUrlEncoded`, `@Multipart`, `@Streaming`
 
 ### 4. Response\<T\> handling
 
-For endpoints where HTTP status codes matter, keep `Response<T>` as the return type
-with `suspend fun`. For simple cases where only the body is needed, return `T` directly
-and let Retrofit throw on non-2xx responses.
+For endpoints where HTTP status codes matter, keep `Response<T>` as the return type with `suspend fun`. For simple cases where only the body is needed, return `T` directly and let Retrofit throw on non-2xx responses.
 
 ### 5. OkHttpClient.Builder
 
-Java builder chains convert directly. Use `.apply {}` or `.also {}` for grouping
-related configuration:
+Java builder chains convert directly. Use `.apply {}` or `.also {}` for grouping related configuration:
 
 ```kotlin
 val client = OkHttpClient.Builder().apply {
@@ -47,13 +40,11 @@ val client = OkHttpClient.Builder().apply {
 
 ### 6. Interceptor SAM conversion
 
-Java `Interceptor` anonymous classes become Kotlin SAM lambdas:
-`Interceptor { chain -> chain.proceed(chain.request()) }`
+Java `Interceptor` anonymous classes become Kotlin SAM lambdas: `Interceptor { chain -> chain.proceed(chain.request()) }`
 
 ### 7. Request/Response body handling
 
-`RequestBody.create(mediaType, content)` → `content.toRequestBody(mediaType)` when
-using the `okhttp3-kotlin-extensions` artifact (or `okhttp-bom` with Kotlin extensions).
+`RequestBody.create(mediaType, content)` → `content.toRequestBody(mediaType)` when using the `okhttp3-kotlin-extensions` artifact (or `okhttp-bom` with Kotlin extensions).
 
 ---
 
@@ -139,13 +130,9 @@ interface UserApi {
 ```
 
 **Key points:**
-- `Call<T>` is removed — each method becomes a `suspend fun` returning `T` directly.
-  Retrofit 2.6.0+ supports this natively without an additional adapter.
-- `Call<Void>` becomes `Response<Unit>`. `Unit` is Kotlin's equivalent of `Void`.
-  `Response<Unit>` is used here to allow checking the HTTP status code on delete.
+- `Call<T>` is removed — each method becomes a `suspend fun` returning `T` directly. Retrofit 2.6.0+ supports this natively without an additional adapter.
+- `Call<Void>` becomes `Response<Unit>`. `Unit` is Kotlin's equivalent of `Void`. `Response<Unit>` is used here to allow checking the HTTP status code on delete.
 - `Call` and `Callback` imports are removed since they are no longer referenced.
-- All HTTP method and parameter annotations (`@GET`, `@POST`, `@Path`, `@Query`,
-  `@Body`, `@Headers`, etc.) are preserved exactly as-is.
+- All HTTP method and parameter annotations (`@GET`, `@POST`, `@Path`, `@Query`, `@Body`, `@Headers`, etc.) are preserved exactly as-is.
 - Java `int` → Kotlin `Int`, Java `long` → Kotlin `Long`.
-- The `public` modifier on the interface is removed — Kotlin's default visibility
-  is public.
+- The `public` modifier on the interface is removed — Kotlin's default visibility is public.

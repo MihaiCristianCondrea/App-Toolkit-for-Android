@@ -45,10 +45,10 @@ _Dial selector targets should be 48x48dp_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Focus lands on (non-disabled) time slot |
-| **Space** or **Enter** | Activates the (non-disabled) time slot |
+| Keys                   | Actions                                 |
+|------------------------|-----------------------------------------|
+| **Tab**                | Focus lands on (non-disabled) time slot |
+| **Space** or **Enter** | Activates the (non-disabled) time slot  |
 
 ## Labeling elements
 
@@ -66,22 +66,22 @@ _A screen reader reads the text label of a dial selector_
 
 ### Dial selector
 
-| Element | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
-| --- | --- | --- | --- |
-| Hour input (input picker) | Hour | Text input | \- |
-| Minutes input | Minute | Text input | \- |
-| AM/PM selection | AM or PM | Radio button (in list) | Checkbox (in list) |
-| Keyboard button | Toggle input picker | Button | Button |
-| Cancel button | Cancel | Button | Button |
-| OK button | OK | Button | Button |
-| Clock dial time selection (dial selector) | {Value} Hours or minutes of {Total} | Button | \- |
+| Element                                   | Accessibility label                 | Role (Wiz and Jetpack Compose) | Role (Android Views) |
+|-------------------------------------------|-------------------------------------|--------------------------------|----------------------|
+| Hour input (input picker)                 | Hour                                | Text input                     | \-                   |
+| Minutes input                             | Minute                              | Text input                     | \-                   |
+| AM/PM selection                           | AM or PM                            | Radio button (in list)         | Checkbox (in list)   |
+| Keyboard button                           | Toggle input picker                 | Button                         | Button               |
+| Cancel button                             | Cancel                              | Button                         | Button               |
+| OK button                                 | OK                                  | Button                         | Button               |
+| Clock dial time selection (dial selector) | {Value} Hours or minutes of {Total} | Button                         | \-                   |
 
 ### Input selector
 
-| Element | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
-| --- | --- | --- | --- |
-| Hour input (input picker) | Hour | Text input | \- |
-| Minutes input | Minute | Text input | \- |
-| Clock button | Toggle dial picker | Button | Button |
-| Cancel button | Cancel | Button | Button |
-| OK button | OK | Button | Button |
+| Element                   | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
+|---------------------------|---------------------|--------------------------------|----------------------|
+| Hour input (input picker) | Hour                | Text input                     | \-                   |
+| Minutes input             | Minute              | Text input                     | \-                   |
+| Clock button              | Toggle dial picker  | Button                         | Button               |
+| Cancel button             | Cancel              | Button                         | Button               |
+| OK button                 | OK                  | Button                         | Button               |

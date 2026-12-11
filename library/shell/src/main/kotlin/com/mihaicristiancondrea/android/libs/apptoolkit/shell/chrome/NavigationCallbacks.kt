@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 
 /** What a navigation surface does when one of its rows is chosen. */
 internal class NavigationCallbacks(

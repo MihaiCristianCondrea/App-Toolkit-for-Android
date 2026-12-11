@@ -89,10 +89,10 @@ Focus exits the snackbar differently per platform:
 
 ### Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Moves focus between interactive elements |
-| Esc | Dismisses the snackbar when in focus |
+| Keys | Actions                                  |
+|------|------------------------------------------|
+| Tab  | Moves focus between interactive elements |
+| Esc  | Dismisses the snackbar when in focus     |
 
 ### Labeling elements
 

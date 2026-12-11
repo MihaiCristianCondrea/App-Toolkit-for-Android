@@ -1,13 +1,12 @@
-Developing camera features for XR devices, headsets, and AR glasses requires a
-shift from 2D pixel-pushing to 3D spatial awareness.
+Developing camera features for XR devices, headsets, and AR glasses requires a shift from 2D pixel-pushing to 3D spatial awareness.
 
 ## Understand the XR development mindset
 
-| Concept | Mobile focus | **XR focus** |
-|---|---|---|
-| **Input** | Raw camera stream | **Spatial tracking (visual-inertial odometry (VIO) or simultaneous localization and mapping (SLAM))** |
-| **Output** | Screen viewfinder | **Stereo passthrough and occlusion** |
-| **Constraint** | Battery life | **Motion-to-photon latency (less than 20 ms)** |
+| Concept        | Mobile focus      | **XR focus**                                                                                          |
+|----------------|-------------------|-------------------------------------------------------------------------------------------------------|
+| **Input**      | Raw camera stream | **Spatial tracking (visual-inertial odometry (VIO) or simultaneous localization and mapping (SLAM))** |
+| **Output**     | Screen viewfinder | **Stereo passthrough and occlusion**                                                                  |
+| **Constraint** | Battery life      | **Motion-to-photon latency (less than 20 ms)**                                                        |
 
 *** ** * ** ***
 
@@ -15,8 +14,7 @@ shift from 2D pixel-pushing to 3D spatial awareness.
 
 ### API selection
 
-On XR devices, standard `CameraX` implementations are often restricted or
-insufficient. Always use spatial software development kits (SDKs):
+On XR devices, standard `CameraX` implementations are often restricted or insufficient. Always use spatial software development kits (SDKs):
 
 - **ARCore**: Use ARCore for plane detection, depth sensing, and motion tracking.
 - **OpenXR**: Use OpenXR as the cross-platform standard for VR and AR rendering and input.
@@ -26,8 +24,7 @@ insufficient. Always use spatial software development kits (SDKs):
 
 Unlike a 2D viewport, XR passthrough is often system-managed.
 
-**\[Key requirement\] Frame synchronization**: Synchronize your application's
-frame clock with the headset's head-mounted display (HMD) pose.
+**\[Key requirement\] Frame synchronization**: Synchronize your application's frame clock with the headset's head-mounted display (HMD) pose.
 
 
 ```kotlin

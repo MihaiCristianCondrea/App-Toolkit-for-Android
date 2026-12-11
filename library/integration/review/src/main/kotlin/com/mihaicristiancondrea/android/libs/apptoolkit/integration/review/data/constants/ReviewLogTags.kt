@@ -19,5 +19,5 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data
 
 /** Logcat tags for the in-app review data layer. */
 internal object ReviewLogTags {
-    const val REVIEW_REPOSITORY: String = "ReviewRepository"
+    const val REVIEW_REMOTE_DATA_SOURCE: String = "ReviewRemoteDataSource"
 }

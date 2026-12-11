@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesFilter
 
 /** What the Toolkit Tiles screen asks its ViewModel to do. */
@@ -30,14 +31,14 @@ sealed interface ToolkitTilesEvent {
     data class CategoryToggled(val categoryId: String) : ToolkitTilesEvent
     data class AddTileClicked(val requestKey: String?) : ToolkitTilesEvent
 
-    /** The screen asked Android to add the pending tile. */
+    /** The screen consumed the pending tile request. */
     data object TileRequestLaunched : ToolkitTilesEvent
 
-    /** Android answered a request to add [requestKey]; [outcome] is a `TileRequestOutcome`. */
-    data class TileRequestFinished(val requestKey: String, val outcome: String) : ToolkitTilesEvent
+    /** Android answered a request to add [requestKey] with [result]. */
+    data class TileRequestFinished(
+        val requestKey: String,
+        val result: TileRequestResult,
+    ) : ToolkitTilesEvent
 
-    /** Android confirmed the tile behind [componentName] is in Quick Settings. */
-    data class TileAdded(val componentName: String) : ToolkitTilesEvent
     data class TileSetupClicked(val tileId: String) : ToolkitTilesEvent
-    data class AdStatusChanged(val adId: String, val isLoaded: Boolean) : ToolkitTilesEvent
 }

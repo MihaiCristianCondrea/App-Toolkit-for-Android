@@ -27,6 +27,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.unit.Velocity
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.FabScrollConstants.SCROLL_THRESHOLD
 
 /**
  * Collapses extended FAB labels when content scrolls forward and expands them on reverse
@@ -66,14 +67,11 @@ class FabScrollBehavior {
 
     private fun follow(consumedY: Float) {
         when {
-            consumedY < -ScrollThreshold -> expanded = false
-            consumedY > ScrollThreshold -> expanded = true
+            consumedY < -SCROLL_THRESHOLD -> expanded = false
+            consumedY > SCROLL_THRESHOLD -> expanded = true
         }
     }
 }
 
 @Composable
 fun rememberFabScrollBehavior(): FabScrollBehavior = remember { FabScrollBehavior() }
-
-/** Pixels of scrolling below which a jitter is ignored. */
-private const val ScrollThreshold = 1f

@@ -16,8 +16,7 @@ metadata:
   - Gemini Nano
 ---
 
-This skill provides step-by-step guidance for integrating and optimizing the ML
-Kit GenAI Prompt API in Android apps.
+This skill provides step-by-step guidance for integrating and optimizing the ML Kit GenAI Prompt API in Android apps.
 
 ## Prerequisites
 
@@ -29,8 +28,7 @@ Kit GenAI Prompt API in Android apps.
 
 ### 1. Prompt optimization
 
-To optimize prompts for use with the ML Kit Prompt API, follow the
-[prompt optimization guide](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prompt-optimization).
+To optimize prompts for use with the ML Kit Prompt API, follow the [prompt optimization guide](https://developer.android.com/agents/skills/device-ai/prompt-api/references/prompt-optimization).
 
 ### 2. Prefix caching optimization
 
@@ -39,8 +37,7 @@ If the prompt is more than 200 words, implement the [prefix caching API](https:/
 ### 3. Lifecycle and best practices
 
 - The model must be fully downloaded and available before calling the first inference. Follow the guide on [implementing a generative model](https://developer.android.com/agents/skills/device-ai/prompt-api/references/get-started) to check that the `FeatureStatus` of a model is `AVAILABLE` before making an inference.
-- Release ML Kit instances by calling `close()` when an `Activity`,
-  `Fragment`, or `ViewModel` is destroyed. Example:
+- Release ML Kit instances by calling `close()` when an `Activity`, `Fragment`, or `ViewModel` is destroyed. Example:
 
 
   ```kotlin
@@ -55,12 +52,10 @@ If the prompt is more than 200 words, implement the [prefix caching API](https:/
 
 ### 4. Structured output
 
-When implementing or refactoring a prompt to use structured output, follow
-these rules:
+When implementing or refactoring a prompt to use structured output, follow these rules:
 
 1. **Check for API availability:** Verify Structured Output feature is available on the device with `isStructuredOutputFeatureAvailable()` before using it. Refer to the [Structured Output API guide](https://developer.android.com/agents/skills/device-ai/prompt-api/references/structured-output) for full instructions.
-2. **Return type:** Return the `@Generable` typed object from the function
-   signature instead of a `String` or JSON string.
+2. **Return type:** Return the `@Generable` typed object from the function signature instead of a `String` or JSON string.
 
    For example:
 

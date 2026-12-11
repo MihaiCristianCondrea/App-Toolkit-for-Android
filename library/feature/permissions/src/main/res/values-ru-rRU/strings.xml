@@ -22,6 +22,7 @@
     <string name="foreground_service">Служба переднего плана [FOREGROUND_SERVICE]</string>
     <string name="internet">Интернет [INTERNET]</string>
     <string name="normal">Обычные</string>
+    <string name="other_permissions">Другие разрешения</string>
     <string name="permissions">Разрешения</string>
     <string name="post_notifications">Отправка уведомлений [POST_NOTIFICATIONS]</string>
     <string name="runtime">Время выполнения</string>

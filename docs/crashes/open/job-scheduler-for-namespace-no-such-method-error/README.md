@@ -39,23 +39,15 @@ WorkManager checks for API 34+ (Android 14) and invokes `JobScheduler34.forNames
 
 ## Investigation: October 17, 2026
 
-`debugRuntimeClasspath` resolves WorkManager 2.12.0. The Toolkit declares it in the `androidx-core`
-bundle and Glance 1.2.0 also requires it transitively. No application-owned workers were found, but
-removing WorkManager or its initializer blindly would risk Glance widget work.
+`debugRuntimeClasspath` resolves WorkManager 2.12.0. The Toolkit declares it in the `androidx-core` bundle and Glance 1.2.0 also requires it transitively. No application-owned workers were found, but removing WorkManager or its initializer blindly would risk Glance widget work.
 
-[`JobScheduler.forNamespace`](https://developer.android.com/reference/android/app/job/JobScheduler#forNamespace(java.lang.String))
-is an Android API 34 method. The report's Android 14 label and missing method are inconsistent with
-that contract. A device/framework mismatch is a hypothesis, not a confirmed diagnosis. The same
-signature is indexed in [upstream issue 556304570](https://issuetracker.google.com/issues/556304570);
-its full discussion requires sign-in and no upstream resolution was verified.
+[`JobScheduler.forNamespace`](https://developer.android.com/reference/android/app/job/JobScheduler#forNamespace(java.lang.String)) is an Android API 34 method. The report's Android 14 label and missing method are inconsistent with that contract. A device/framework mismatch is a hypothesis, not a confirmed diagnosis. The same signature is indexed in [upstream issue 556304570](https://issuetracker.google.com/issues/556304570); its full discussion requires sign-in and no upstream resolution was verified.
 
-Keep open pending a reproducing device or an upstream fallback verified in the resolved artifact.
-Moving initialization later would only defer this failure when Glance first requests work.
+Keep open pending a reproducing device or an upstream fallback verified in the resolved artifact. Moving initialization later would only defer this failure when Glance first requests work.
 
 ## References
 
-* [Resolved AAR audit, October 17](../../aar-audit-2026-10-17.md): WorkManager `2.12.0` still has
-  no namespace fallback. Its initialization exception handler does not guard scheduler creation.
+* Resolved AAR audit, October 17 (removed in `fb5dd507a`): WorkManager `2.12.0` still has no namespace fallback. Its initialization exception handler does not guard scheduler creation.
 * [`docs/crashes/README.md`](../../README.md)
 
 ## Artifacts

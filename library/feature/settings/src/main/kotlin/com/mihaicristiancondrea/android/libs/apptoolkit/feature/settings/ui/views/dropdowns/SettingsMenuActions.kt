@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.vie
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.HelpOutline
-import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -30,11 +30,12 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdown.CommonDropdownMenuItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.HelpScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dropdowns.CommonDropdownMenuItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.HelpScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
 
@@ -45,7 +46,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as Navigati
  * settings list's app bar carries it; `settingsScreen()` puts it there. It opens [HelpScreen].
  */
 @Composable
-fun SettingsMenuActions() {
+fun SettingsMenuActions(
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
+) {
     val navigator = LocalShellNavigator.current
     val showMenu = rememberSaveable { mutableStateOf(value = false) }
     val rotation by animateFloatAsState(
@@ -57,7 +60,13 @@ fun SettingsMenuActions() {
         modifier = Modifier.graphicsLayer { rotationZ = rotation },
         fromRight = true,
         contentDescription = stringResource(id = CoreUiR.string.content_description_more_options),
-        icon = ToolkitIcon.Vector(imageVector = Icons.Default.MoreVert),
+        icon = IconSource.Vector(imageVector = Icons.Rounded.MoreVert),
+        style = style,
+        containerColor = if (style == GeneralButtonStyle.Tonal) {
+            MaterialTheme.colorScheme.surfaceContainerHighest
+        } else {
+            null
+        },
         onClick = { showMenu.value = true },
     )
 

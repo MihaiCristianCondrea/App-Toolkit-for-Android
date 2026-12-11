@@ -166,14 +166,11 @@ _1. Use inset dividers, which don’t run the full width of a card, to separate 
 
 ### Media
 
-**Thumbnail**
-Cards can include thumbnails for an avatar or logo.
+**Thumbnail** Cards can include thumbnails for an avatar or logo.
 
-**Image**
-Cards can include photos, illustrations, and other graphics, such as weather icons.
+**Image** Cards can include photos, illustrations, and other graphics, such as weather icons.
 
-**Video**
-Cards can include video.
+**Video** Cards can include video.
 
 ![A mobile chat app with: 5 cards with images, 1 card with a thumbnail avatar, and 1 card with a video. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwuk7ixf-16.png?alt=media&token=8be9c48a-b857-4251-be30-27fb662351f7>)
 
@@ -181,14 +178,11 @@ _Cards can contain thumbnails, images, and video_
 
 ### Text
 
-**Headline**
-Headline text often communicates the subject of the card, such as the name of a photo album or article.
+**Headline** Headline text often communicates the subject of the card, such as the name of a photo album or article.
 
-**Subhead**
-Subheads are smaller text elements, such as an article byline or a tagged location.
+**Subhead** Subheads are smaller text elements, such as an article byline or a tagged location.
 
-**Supporting text**
-Supporting text includes body content, such as an article summary or a restaurant description.
+**Supporting text** Supporting text includes body content, such as an article summary or a restaurant description.
 
 ![card container with several elementsA tablet email app with an email summary card with multiple text elements.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukrum6-17.png?alt=media&token=6a042f0c-08aa-4406-83ca-3ad8ed923fc7>)
 
@@ -218,17 +212,13 @@ Cards can be one large touch target triggering an expanded detail screen.
 
 _Cards can include a primary action area that expands into a full-screen view_
 
-**Buttons**
-Cards can include buttons for actions such as **Learn more** or **Add to cart**.
+**Buttons** Cards can include buttons for actions such as **Learn more** or **Add to cart**.
 
-**Icon buttons**
-Cards can include icon buttons for actions such as **Save**, **Heart**, or **Leave a 4-star review**.
+**Icon buttons** Cards can include icon buttons for actions such as **Save**, **Heart**, or **Leave a 4-star review**.
 
-**Selection controls**
-Cards can also include chips, sliders, checkboxes, and other selection controls.
+**Selection controls** Cards can also include chips, sliders, checkboxes, and other selection controls.
 
-**Linked text**
-There can be a link in the supporting text on a card.
+**Linked text** There can be a link in the supporting text on a card.
 
 ![Supplemental text and actions at the top and bottom of the card.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukfjtw-21.png?alt=media&token=b45cbe2c-3206-4d87-b552-3919097b31cc>)
 
@@ -246,8 +236,7 @@ _Cards can contain choice chips in the action area_
 
 _Cards can contain a slider control in the action area_
 
-**Overflow menu**
-Overflow menus contain related actions. They are typically placed in the upper-right or lower-right corner of a card.
+**Overflow menu** Overflow menus contain related actions. They are typically placed in the upper-right or lower-right corner of a card.
 
 ![2 cards: 1 with an overflow menu in the upper-right corner, the other with it in the lower right.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flwukh83p-25.png?alt=media&token=b0bcfe54-83e6-4668-b466-d4fba42975b9>)
 

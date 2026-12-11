@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Nunca se activará automáticamente</string>
     <string name="will_turn_on_automatically_by_system">Se activará automáticamente por el sistema</string>
     <string name="display">Pantalla</string>
+    <string name="dialog_info_language">Personaliza tu experiencia con tu idioma preferido. Cualquier cambio de idioma que realices surtirá efecto de inmediato, garantizando una experiencia fluida en el idioma elegido.</string>
+    <string name="dialog_info_startup">Configura la pantalla inicial que se presenta a los usuarios al iniciar la aplicación. Esta configuración influye en la primera interacción del usuario con la aplicación y puede adaptarse a segmentos de usuarios específicos u objetivos del producto.</string>
+    <string name="dialog_language_subtitle">Selecciona tu idioma preferido</string>
+    <string name="dialog_startup_subtitle">Elige tu página de inicio preferida</string>
+    <string name="select_language_title">Seleccionar idioma</string>
+    <string name="startup_page">Página de inicio</string>
 </resources>

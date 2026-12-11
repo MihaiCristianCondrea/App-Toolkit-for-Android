@@ -1,5 +1,4 @@
-syntax:
-:
+syntax: :
 
     ```xml
     <permission android:description="string resource"
@@ -11,16 +10,11 @@ syntax:
                                          "signature" | ...] />
     ```
 
-contained in:
-:   `<manifest>`
+contained in: :   `<manifest>`
 
-description:
-:   Declares a security permission used to
-    limit access to specific components or features of this or other applications.
-    For more information about how permissions work, see the [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro#perms) section in the app manifest overview and [Security tips](https://developer.android.com/guide/topics/security/security).
+description: :   Declares a security permission used to     limit access to specific components or features of this or other applications.     For more information about how permissions work, see the [Permissions](https://developer.android.com/guide/topics/manifest/manifest-intro#perms) section in the app manifest overview and [Security tips](https://developer.android.com/guide/topics/security/security).
 
-attributes:
-:
+attributes: :
 
     `android:description`
 
@@ -100,11 +94,9 @@ attributes:
         | `"knownSigner"` | A permission that the system grants only if the requesting application is signed with [an allowed certificate](https://developer.android.com/guide/topics/permissions/defining#grant-signature-permissions). If the requester's certificate is listed, the system automatically grants the permission without notifying the user or asking for the user's explicit approval. |
         | `"signatureOrSystem"` | *Old synonym for `"signature|privileged"`. Deprecated in API level 23.* A permission that the system grants only to applications that are in a dedicated folder on the Android system image *or* that are signed with the same certificate as the application that declared the permission. Avoid using this option, as the `"signature"` protection level is sufficient for most needs and works regardless of where apps are installed. The `"signatureOrSystem"` permission is used for certain special situations where multiple vendors have applications built into a system image and need to share specific features explicitly because they are being built together. |
 
-introduced in:
-:   API level 1
+introduced in: :   API level 1
 
-see also:
-:   `<uses-permission>`
+see also: :   `<uses-permission>`
 
     `<permission-tree>`
 

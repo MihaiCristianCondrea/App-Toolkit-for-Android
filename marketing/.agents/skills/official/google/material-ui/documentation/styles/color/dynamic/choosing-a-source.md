@@ -62,8 +62,6 @@ Choose to use multiple color sources if:
 
 [**Get started with user-generated color**](user-generated-source.md) **before customizing**
 
-![Thumbnail of green plants with a line (1) indicating green edit buttons in a photo app.
-Thumbnail of red wallpaper with a line (2) indicating red share buttons in the same photo app.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j3qu9-03.png?alt=media&token=e06645b9-aa5e-4cf7-9ecc-e04edc9de657>)
+![Thumbnail of green plants with a line (1) indicating green edit buttons in a photo app. Thumbnail of red wallpaper with a line (2) indicating red share buttons in the same photo app. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln4j3qu9-03.png?alt=media&token=e06645b9-aa5e-4cf7-9ecc-e04edc9de657>)
 
 _An app colored with schemes from multiple sources. Content-based color sourced from the in-app photo; User-generated color sourced from the user's wallpaper_

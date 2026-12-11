@@ -15,8 +15,14 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">Duvar kağıdınızın dinamik renkleri, etiketli renk örnekleri ızgarasında.</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea tarafından öne çıkan uygulamaları hızla açın.</string>
+    <string name="widget_apps_empty_message">Henüz yüklü uygulama yok.</string>
     <string name="widget_apps_error_message">Uygulamalar şu anda yüklenemiyor.</string>
     <string name="widget_apps_error_retry">Tekrar dene</string>
+    <string name="widget_apps_header_title">Diğer uygulamalar</string>
+    <string name="widget_apps_loading_message">Yükleniyor…</string>
+    <string name="widget_apps_open_more_apps">App Toolkit içinde Diğer uygulamalar bölümünü aç</string>
+    <string name="widget_apps_refresh">Yenile</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea uygulamaları</string>
 </resources>

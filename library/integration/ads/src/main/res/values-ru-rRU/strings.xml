@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Выберите, как мы персонализируем рекламу на основе ваших интересов</string>
     <string name="error_ads_settings_storage">Ошибка хранилища.</string>
     <string name="error_ads_consent_failed">Не удалось загрузить информацию о согласии</string>
+    <string name="sponsored_ad_label_plain">Спонсируемая реклама</string>
 </resources>

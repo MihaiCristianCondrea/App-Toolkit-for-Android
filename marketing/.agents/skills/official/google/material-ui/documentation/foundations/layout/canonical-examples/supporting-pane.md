@@ -55,10 +55,10 @@ Depending on the breakpoint, the supporting pane may appear below or beside the 
 
 _Supporting panes can appear beside or below the primary area_
 
-| Supporting pane placement | Pane width | Breakpoint |
-| --- | --- | --- |
-| Below | Flexible | Compact or Medium |
-| Leading or trailing | Fixed (360 dp) | Expanded |
+| Supporting pane placement | Pane width     | Breakpoint        |
+|---------------------------|----------------|-------------------|
+| Below                     | Flexible       | Compact or Medium |
+| Leading or trailing       | Fixed (360 dp) | Expanded          |
 
 ## Across breakpoints
 

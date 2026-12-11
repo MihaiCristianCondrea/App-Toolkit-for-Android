@@ -64,14 +64,14 @@ _App elements in order of emphasis: The Start breathing button is the primary go
 
 ### Usability design tactics
 
-| Color & contrast | The prominent dark purple **Start breathing** button (1) on a soft light purple background uses [Material primary color roles](../../styles/color/roles.md) to create high contrast, making the button easy to find and remember. |
-| --- | --- |
-| Hierarchy | The main goal is to tap the large **Start breathing** button (1). The daily message (3) and settings (2) are in lighter colors and in subtle containers because they are supportive actions, but not required. |
-| Placement | The button (1) is close to the bottom so it’s easy to reach. It’s the final, most prominent element in the vertical flow, naturally guiding the eye down the screen without competing with other content. |
-| Shape | The rounded button form reinforces it as a distinct, touchable control. |
-| Size | The button (1) is extra large to make it the most emphasized element on the screen. |
-| Spacing | Generous spacing separates the button (1) from the message (3) and settings (2). |
-| Typography | The button (1) has larger text to emphasize the primary action. |
+| Color & contrast           | The prominent dark purple **Start breathing** button (1) on a soft light purple background uses [Material primary color roles](../../styles/color/roles.md) to create high contrast, making the button easy to find and remember.                                             |
+|----------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Hierarchy                  | The main goal is to tap the large **Start breathing** button (1). The daily message (3) and settings (2) are in lighter colors and in subtle containers because they are supportive actions, but not required.                                                                |
+| Placement                  | The button (1) is close to the bottom so it’s easy to reach. It’s the final, most prominent element in the vertical flow, naturally guiding the eye down the screen without competing with other content.                                                                     |
+| Shape                      | The rounded button form reinforces it as a distinct, touchable control.                                                                                                                                                                                                       |
+| Size                       | The button (1) is extra large to make it the most emphasized element on the screen.                                                                                                                                                                                           |
+| Spacing                    | Generous spacing separates the button (1) from the message (3) and settings (2).                                                                                                                                                                                              |
+| Typography                 | The button (1) has larger text to emphasize the primary action.                                                                                                                                                                                                               |
 | Visual harmony & hierarchy | The daily message is placed at the top in a soft blue container with medium sized text, setting a reflective tone without drawing too much focus. The hierarchy guides the user from the daily message (3) to settings (2) and finally to the **Start breathing** button (1). |
 
 ## Example 2: Breathing session (inhale & exhale)
@@ -92,13 +92,13 @@ Expressive components and styles used:
 
 ### Usability design tactics
 
-| Color & contrast | The vibrant yellow appears when inhaling to contrast the soft purple background and be obvious. |
-| --- | --- |
-| Motion | The flower expands and contracts to guide the pace of the breath. The motion uses [Material Spring Motion Tokens](http://figma.com/community/plugin/1397759704974764283/material-motion). |
-| Placement | The **pause** and **stop** buttons are at the bottom, spaced away from the flower, but easy to reach. The navigation bar hides during the breathing journey. |
-| Shape | The flower uses the “flower” and “sunny” [Material shapes](https://m3.material.io/google-material-3/pages/shape/overview-principles#76fb0225-57af-4497-83d0-2b8827505fba) to draw attention and clearly stand apart from the simple **pause** and **stop** buttons. |
-| Size | The size of the animating, breathing flower dominates the screen to draw attention. |
-| Typography | The countdown numbers are very large in comparison to the **inhale**, **hold**, and **exhale** text to focus attention on the exercise. This provides strong visual contrast, while still keeping the instructions associated with the countdown. |
+| Color & contrast | The vibrant yellow appears when inhaling to contrast the soft purple background and be obvious.                                                                                                                                                                     |
+|------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Motion           | The flower expands and contracts to guide the pace of the breath. The motion uses [Material Spring Motion Tokens](http://figma.com/community/plugin/1397759704974764283/material-motion).                                                                           |
+| Placement        | The **pause** and **stop** buttons are at the bottom, spaced away from the flower, but easy to reach. The navigation bar hides during the breathing journey.                                                                                                        |
+| Shape            | The flower uses the “flower” and “sunny” [Material shapes](https://m3.material.io/google-material-3/pages/shape/overview-principles#76fb0225-57af-4497-83d0-2b8827505fba) to draw attention and clearly stand apart from the simple **pause** and **stop** buttons. |
+| Size             | The size of the animating, breathing flower dominates the screen to draw attention.                                                                                                                                                                                 |
+| Typography       | The countdown numbers are very large in comparison to the **inhale**, **hold**, and **exhale** text to focus attention on the exercise. This provides strong visual contrast, while still keeping the instructions associated with the countdown.                   |
 
 ## Example 3: Breathing report
 
@@ -118,12 +118,12 @@ _Shapes and smaller sizes emphasize key information and draw attention down the 
 
 ### Usability design tactics
 
-| Color & contrast | Dark text on the light flower shapes creates a strong contrast, making each metric easy to read at a glance. The solid, dark purple **Finish** button stands out clearly against the light purple background, guiding users to the next step. |
-| --- | --- |
-| Placement | The metrics are spread out across the screen in a loose cluster, guiding the user from one to the next. The **Finish** button is centered at the bottom so it’s easy to reach. |
-| Shape | The metrics are inside Material flower shapes, making achievements stand out. The use of flower shapes make the design look consistent. |
-| Size & typography | Key numbers like **18** and **3min** are larger and use emphasized styles, making it easy to scan the most important data. |
-| Spacing & grouping | Ample spacing around each metric avoids clutter, while making the layout tide any scannable. Playful Material shapes serve as clear containers, making the grouping feel lively. |
+| Color & contrast   | Dark text on the light flower shapes creates a strong contrast, making each metric easy to read at a glance. The solid, dark purple **Finish** button stands out clearly against the light purple background, guiding users to the next step. |
+|--------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Placement          | The metrics are spread out across the screen in a loose cluster, guiding the user from one to the next. The **Finish** button is centered at the bottom so it’s easy to reach.                                                                |
+| Shape              | The metrics are inside Material flower shapes, making achievements stand out. The use of flower shapes make the design look consistent.                                                                                                       |
+| Size & typography  | Key numbers like **18** and **3min** are larger and use emphasized styles, making it easy to scan the most important data.                                                                                                                    |
+| Spacing & grouping | Ample spacing around each metric avoids clutter, while making the layout tide any scannable. Playful Material shapes serve as clear containers, making the grouping feel lively.                                                              |
 
 ## Example 4: Check progress
 
@@ -146,11 +146,11 @@ _Large text and colorful completed sessions draw attention to the key progress i
 
 ### Usability design tactics
 
-| Color & contrast | The data uses the **primary** role to be darker than all other elements and draw attention. The yellow accents on the daily goal bar and calendar use the **secondary** roles to highlight progress. |
-| --- | --- |
-| Grouping & spacing | The metrics (days, breaths, and minutes) are grouped together. The equal vertical spacing between elements makes it easy to scan data. |
-| Shape | The rounded Material flower shape on the highlighted days in the calendar makes data more expressive. The flower shapes remind the user of the breathing exercise visualization. |
-| Size | Custom-scaled numbers for key statistics such as days, breaths, and minutes are large enough to scan, but they don’t dominate the screen. |
+| Color & contrast   | The data uses the **primary** role to be darker than all other elements and draw attention. The yellow accents on the daily goal bar and calendar use the **secondary** roles to highlight progress. |
+|--------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Grouping & spacing | The metrics (days, breaths, and minutes) are grouped together. The equal vertical spacing between elements makes it easy to scan data.                                                               |
+| Shape              | The rounded Material flower shape on the highlighted days in the calendar makes data more expressive. The flower shapes remind the user of the breathing exercise visualization.                     |
+| Size               | Custom-scaled numbers for key statistics such as days, breaths, and minutes are large enough to scan, but they don’t dominate the screen.                                                            |
 
 ## Testing & iteration improves the experience
 

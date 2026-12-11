@@ -22,6 +22,7 @@
     <string name="foreground_service">Dịch vụ nền trước [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Bình thường</string>
+    <string name="other_permissions">Các quyền khác</string>
     <string name="permissions">Quyền</string>
     <string name="post_notifications">Gửi thông báo [POST_NOTIFICATIONS]</string>
     <string name="runtime">Thời gian chạy</string>

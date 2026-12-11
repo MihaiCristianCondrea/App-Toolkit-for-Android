@@ -108,9 +108,9 @@ _When selected, the icon fills, darkens, and is backed by an active indicator sh
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Move between navigation items |
+| Keys          | Actions                             |
+|---------------|-------------------------------------|
+| Tab           | Move between navigation items       |
 | Space / Enter | Selects the focused navigation item |
 
 ## Labeling elements

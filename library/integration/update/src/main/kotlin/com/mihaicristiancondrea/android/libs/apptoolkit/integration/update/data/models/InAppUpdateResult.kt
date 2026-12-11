@@ -1,4 +1,4 @@
-﻿/*
+/*
  * Copyright (©) 2026 Mihai-Cristian Condrea
  *
  * This program is free software: you can redistribute it and/or modify
@@ -21,9 +21,23 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data
  * Result of an in-app update request.
  */
 sealed class InAppUpdateResult {
+    /** An immediate Play update flow was launched or resumed. */
     data object Started : InAppUpdateResult()
+
+    /** Google Play reported an error or could not launch the update flow. */
     data object Failed : InAppUpdateResult()
+
+    /** No eligible update is available from Google Play. */
     data object NotAvailable : InAppUpdateResult()
+
+    /** An update is available, but immediate updates are not allowed for it. */
     data object NotAllowed : InAppUpdateResult()
+
+    /**
+     * The host activity was unavailable before querying Play Core, after receiving the
+     * asynchronous update response, or below [androidx.lifecycle.Lifecycle.State.RESUMED] when
+     * launching or resuming the update flow. Callers can check again on a later activity resume.
+     */
+    data object HostUnavailable : InAppUpdateResult()
 }
 

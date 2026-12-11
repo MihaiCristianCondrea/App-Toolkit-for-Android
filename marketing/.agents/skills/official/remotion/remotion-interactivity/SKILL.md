@@ -4,33 +4,20 @@ description: Structures Remotion markup so layers, timing and styles are editabl
 version: 4.0.545
 ---
 
-Make markup editable in Studio by default. Keep a part programmatic only if it is
-generated from external data or computed per frame, and tell the user it won't be
-editable. Text you write yourself is not external data.
+Make markup editable in Studio by default. Keep a part programmatic only if it is generated from external data or computed per frame, and tell the user it won't be editable. Text you write yourself is not external data.
 
-Studio edits the JSX nodes that create timeline items. Structure the code around
-what the user should be able to select, move, trim, or style independently.
-Keep editable values inline on each instance.
+Studio edits the JSX nodes that create timeline items. Structure the code around what the user should be able to select, move, trim, or style independently. Keep editable values inline on each instance.
 
-Before writing a scene or refactoring its layers, read
-[editable timeline structure](timeline-structure.md). It covers editing units,
-tracks, shared timing, plain layout containers, and a complete component-to-root
-example. For a timeline built from footage, also read
-editable video timelines (`video-editing.md` in the `remotion-markup` skill).
+Before writing a scene or refactoring its layers, read [editable timeline structure](timeline-structure.md). It covers editing units, tracks, shared timing, plain layout containers, and a complete component-to-root example. For a timeline built from footage, also read editable video timelines (`video-editing.md` in the `remotion-markup` skill).
 
-Use connected compositions (`connected-compositions.md` in the `remotion-markup` skill) when
-a scene or reusable group needs its own timeline. Validate both its standalone
-view and the full parent timeline; a connection alone does not guarantee fewer
-visible rows.
+Use connected compositions (`connected-compositions.md` in the `remotion-markup` skill) when a scene or reusable group needs its own timeline. Validate both its standalone view and the full parent timeline; a connection alone does not guarantee fewer visible rows.
 
 ## Choose schema fields
 
-Each key in the schema is a prop that Studio can read and edit at the call site.
-Props that are not in the schema still work, but are not editable in Studio.
-Keys may use dot notation, such as `style.color`.
+Each key in the schema is a prop that Studio can read and edit at the call site. Props that are not in the schema still work, but are not editable in Studio. Keys may use dot notation, such as `style.color`.
 
 | Type                                                                         | Use for                                                      | Keyframable   |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------ | ------------- |
+|------------------------------------------------------------------------------|--------------------------------------------------------------|---------------|
 | `string`                                                                     | Strings, such as a title, prompt, or code snippet            | No            |
 | `number`                                                                     | Numbers, with optional `min`, `max`, `step`, `integer`       | Yes           |
 | `boolean`                                                                    | On/off switches                                              | Yes (hold)    |
@@ -46,11 +33,9 @@ Keys may use dot notation, such as `style.color`.
 | `remotion-captions`                                                          | `Caption[]` data                                             | No            |
 | `hidden`                                                                     | A value kept out of the controls                             | —             |
 
-Every field needs a `default` and should have a `description`, which Studio shows as the label.
-Set `keyframable: false` to show a static control.
+Every field needs a `default` and should have a `description`, which Studio shows as the label. Set `keyframable: false` to show a static control.
 
-Expose content and per-instance appearance, such as the text and an accent color.
-Do not add fields for `style.translate`, `style.scale`, `style.rotate`, `style.transformOrigin` and `style.opacity`: `Interactive.create()` adds them automatically.
+Expose content and per-instance appearance, such as the text and an accent color. Do not add fields for `style.translate`, `style.scale`, `style.rotate`, `style.transformOrigin` and `style.opacity`: `Interactive.create()` adds them automatically.
 
 To make CSS properties of the root editable per instance, spread the built-in schema fragments:
 
@@ -62,16 +47,7 @@ const cardSchema = {
 } as const satisfies InteractivitySchema;
 ```
 
-Also available: `Interactive.borderSchema`, and `Interactive.captionsSchema` for components that accept captions.
-For components that accept `React.ReactNode` children, add `...Interactive.childrenSchema`.
-It provides controls for children content and may evolve to support richer content.
-Currently, it uses a string field labeled "Text" with a default of `''`.
-If a component requires string-only children, declare an explicit `children` field with `type: 'string'` instead.
-`Interactive.textSchema` controls typography styles; `childrenSchema` controls content.
-The children fragment is not included in `baseSchema` or automatically added to custom components.
-Nested markup and computed children are currently read-only.
-`text-content` is a deprecated alias for the `string` field type.
-See [`InteractivitySchema`](https://www.remotion.dev/docs/interactivity-schema) for all options.
+Also available: `Interactive.borderSchema`, and `Interactive.captionsSchema` for components that accept captions. For components that accept `React.ReactNode` children, add `...Interactive.childrenSchema`. It provides controls for children content and may evolve to support richer content. Currently, it uses a string field labeled "Text" with a default of `''`. If a component requires string-only children, declare an explicit `children` field with `type: 'string'` instead. `Interactive.textSchema` controls typography styles; `childrenSchema` controls content. The children fragment is not included in `baseSchema` or automatically added to custom components. Nested markup and computed children are currently read-only. `text-content` is a deprecated alias for the `string` field type. See [`InteractivitySchema`](https://www.remotion.dev/docs/interactivity-schema) for all options.
 
 ## Make an HTML element interactive using `Interactive`
 
@@ -86,9 +62,7 @@ Every HTML and SVG element (except `<Img>`, it already is interactive) such as `
 </Interactive.Div>
 ```
 
-Use this for text or graphics that need independent controls. Keep layout-only
-containers and decorative internals as plain HTML; an interactive component
-already provides controls for its root.
+Use this for text or graphics that need independent controls. Keep layout-only containers and decorative internals as plain HTML; an interactive component already provides controls for its root.
 
 ## Prefer inline text
 
@@ -105,8 +79,7 @@ Use a prop or variable only when the text is dynamic or reused.
 
 ## Give interactive elements a descriptive name
 
-Add a `name` prop to elements to make them easily identifyable.
-Avoid computed names, hardcode them.
+Add a `name` prop to elements to make them easily identifyable. Avoid computed names, hardcode them.
 
 ```tsx title="Interactive names"
 <>
@@ -238,8 +211,7 @@ import {Interactive} from 'remotion';
 ### Morph paths using inline `interpolatePaths()`
 
 Use `interpolatePaths()` from `@remotion/paths` directly in `d`.  
-It accepts a frame, an input range, an equally sized array of path strings, and options for easing, extrapolation, and posterization.
-Keep the output paths, ranges, and options inline, following the same input-range rules as `interpolate()` above.  
+It accepts a frame, an input range, an equally sized array of path strings, and options for easing, extrapolation, and posterization. Keep the output paths, ranges, and options inline, following the same input-range rules as `interpolate()` above.  
 Do not use `interpolatePath()` API or extract the interpolated result into a variable when the path keyframes should remain editable in Studio.
 
 ```tsx title="Editable path keyframes"
@@ -333,8 +305,7 @@ Keep effect arrays and parameters inline so their shape and keyframes remain edi
 
 ## Making your own component interactive
 
-To make a custom userland component interactive, use:
-[Make a component interactive](https://www.remotion.dev/docs/studio/make-component-interactive.md)
+To make a custom userland component interactive, use: [Make a component interactive](https://www.remotion.dev/docs/studio/make-component-interactive.md)
 
 ## Video editing
 

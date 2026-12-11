@@ -18,6 +18,7 @@
     <string name="help_and_feedback">Hjälp och feedback</string>
     <string name="settings">Inställningar</string>
     <string name="share">Dela</string>
+    <string name="summary_share_message">Kolla in den här fantastiska appen som jag använder. Den har några riktigt coola funktioner som du kanske tycker är intressanta. Du kan ladda ner den från Play Store på: %1$s</string>
     <string name="updates">Uppdateringar</string>
     <string name="shell_navigate_back">Tillbaka</string>
     <string name="shell_pane_separator">Ändra storlek på panelerna</string>

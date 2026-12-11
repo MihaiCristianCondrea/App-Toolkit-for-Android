@@ -39,15 +39,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 /**
- * Icon action button with slide, fade, and scale visibility transitions. Icon replacements
- * crossfade in place without replaying the entrance. Click feedback, playback, and analytics
- * follow [GeneralButton].
+ * Icon action button with slide, fade, and scale visibility transitions. Icon or style
+ * replacements crossfade in place without replaying the entrance. Click feedback, playback, and
+ * analytics follow [GeneralButton].
  *
  * Its place in the row grows as it appears and narrows as it leaves, so the buttons beside it
  * glide over instead of jumping once it is gone. The motion follows `MaterialTheme.motionScheme`,
@@ -58,6 +58,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics
  * @param autoAnimate Reveals a hidden button when [visible] becomes `true`. Disabling this
  * leaves a hidden button hidden.
  * @param fromRight Selects the physical right edge; `false` selects the left edge.
+ * @param measurements Material 3 Expressive button size class forwarded to [GeneralButton].
+ * @param iconSize Optional glyph size override. Left null, [GeneralButton] uses the native icon
+ * size for [measurements].
+ * @param style Material button style used by the underlying [GeneralButton]. Defaults to
+ * [GeneralButtonStyle.Text] to keep standard icon button chrome unless overridden.
+ * @param containerColor Optional container color override forwarded to [GeneralButton].
+ * @param contentColor Optional content color override forwarded to [GeneralButton].
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -65,14 +72,18 @@ fun AnimatedIconButtonDirection(
     modifier: Modifier = Modifier,
     visible: Boolean = true,
     enabled: Boolean = true,
-    icon: ToolkitIcon,
+    icon: IconSource,
     contentDescription: String? = null,
     onClick: () -> Unit,
     durationMillis: Int? = null,
     autoAnimate: Boolean = true,
     feedback: ButtonFeedback = ButtonFeedback(),
     fromRight: Boolean = false,
-    iconSize: Dp = SizeConstants.TwentyFourSize,
+    measurements: ButtonMeasurements = ButtonMeasurements.Small,
+    iconSize: Dp? = null,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
+    containerColor: Color? = null,
+    contentColor: Color? = null,
     ga4Event: Ga4EventData? = null,
 ) {
     val animatedVisibility: MutableState<Boolean> =
@@ -109,23 +120,34 @@ fun AnimatedIconButtonDirection(
                 shrinkHorizontally(shrinkTowards = edge, animationSpec = spatial(), clip = false),
     ) {
         AnimatedContent(
-            targetState = icon to contentDescription,
+            targetState = AnimatedIconButtonState(
+                icon = icon,
+                contentDescription = contentDescription,
+                measurements = measurements,
+                style = style,
+                iconSize = iconSize,
+                containerColor = containerColor,
+                contentColor = contentColor,
+            ),
             transitionSpec = {
                 (fadeIn(motion.fastEffectsSpec()) + scaleIn(motion.fastSpatialSpec(), initialScale = 0.92f))
                     .togetherWith(fadeOut(motion.fastEffectsSpec()))
             },
             label = "AnimatedIconButtonDirectionIcon",
-        ) { (targetIcon, targetDescription) ->
+        ) { target ->
             GeneralButton(
                 modifier = modifier,
                 onClick = onClick,
                 enabled = enabled,
-                contentDescription = targetDescription,
-                icon = targetIcon,
-                iconSize = iconSize,
+                contentDescription = target.contentDescription,
+                icon = target.icon,
+                measurements = target.measurements,
+                iconSize = target.iconSize,
+                style = target.style,
+                containerColor = target.containerColor,
+                contentColor = target.contentColor,
                 feedback = feedback,
                 ga4Event = ga4Event,
-                style = GeneralButtonStyle.Text,
             )
         }
     }

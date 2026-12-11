@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">เลือกวิธีที่เราใช้ข้อมูลส่วนตัวในการปรับแต่งโฆษณา</string>
     <string name="error_ads_settings_storage">เกิดข้อผิดพลาดในการจัดเก็บข้อมูล</string>
     <string name="error_ads_consent_failed">ไม่สามารถโหลดข้อมูลความยินยอมได้</string>
+    <string name="sponsored_ad_label_plain">โฆษณาที่ได้รับการสนับสนุน</string>
 </resources>

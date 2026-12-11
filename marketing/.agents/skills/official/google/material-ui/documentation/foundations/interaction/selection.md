@@ -24,8 +24,8 @@ Selection is how people interact with UI elements or choose which items to act o
 
 ## Resources
 
-| Type | Link | Status |
-| --- | --- | --- |
+| Type   | Link                                               | Status    |
+|--------|----------------------------------------------------|-----------|
 | Design | [Design Kit (Figma)](http://goo.gle/m3-design-kit) | Available |
 
 ## Selection indicators

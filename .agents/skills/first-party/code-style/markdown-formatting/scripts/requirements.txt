@@ -1,0 +1,3 @@
+# CommonMark parser with GitHub tables, and the footnote plugin. Python 3.9+.
+markdown-it-py==3.0.0
+mdit-py-plugins==0.4.2

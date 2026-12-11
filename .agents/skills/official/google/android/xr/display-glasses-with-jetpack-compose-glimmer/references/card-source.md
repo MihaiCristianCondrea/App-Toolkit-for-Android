@@ -1,5 +1,4 @@
-When creating a Glimmer Card component, refer to the following source code in
-`Card.kt`:
+When creating a Glimmer Card component, refer to the following source code in `Card.kt`:
 
 
 ```kotlin

@@ -13,32 +13,32 @@ Layout is the visual and strategic arrangement of elements on a screen. Use it t
 Column · Fold · Margin · Bar · Drag handle · Pane · Rail.
 
 Glossary (exact definitions):
-| Term | Definition |
-|---|---|
-| Adaptive design | Techniques that allow an interface to dynamically respond to contexts like user preferences, device type, state, and breakpoints |
-| Bars | Can frame the page to help people navigate through a product; typically house the app bar and bottom navigation bar |
-| Bidirectionality | A writing system that displays text and content from right-to-left (RTL) |
-| Breakpoints | Opinionated window sizes where a layout changes to match available space, device conventions, and ergonomics (previously window size classes) |
-| Column | One or more vertical blocks of content within a pane |
-| Drag handle | The component that resizes panes |
-| Fold | A flexible area of the screen or a hinge that separates two displays on foldable devices |
-| Gap | The space between components or elements within a container |
-| Margin | The space between the edge of the screen and any elements inside of it |
-| Multi-window mode | Enables multiple apps to share the same screen simultaneously |
-| Pane | A layout container that houses other components and elements within a single app; can be fixed, flexible, floating, or semi-permanent |
-| Rails | The perimeter space surrounding panes that holds key elements such as navigation rails, toolbars, and pane control |
-| RTL language | Languages written and read right-to-left, such as Arabic, Hebrew, and Farsi, used by over 2 billion people |
-| Rulers | An opinionated set of global alignment lines that help organize building blocks in a layout |
-| Safety region | Zones reserved for system UI elements outside the application space, such as status bar or gesture bar |
-| Scaffold | A fundamental UI design structure that provides a standard platform for assembling key screen components |
-| Spacer | The space between two panes on a foldable device |
+| Term              | Definition                                                                                                                                    |
+|-------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|
+| Adaptive design   | Techniques that allow an interface to dynamically respond to contexts like user preferences, device type, state, and breakpoints              |
+| Bars              | Can frame the page to help people navigate through a product; typically house the app bar and bottom navigation bar                           |
+| Bidirectionality  | A writing system that displays text and content from right-to-left (RTL)                                                                      |
+| Breakpoints       | Opinionated window sizes where a layout changes to match available space, device conventions, and ergonomics (previously window size classes) |
+| Column            | One or more vertical blocks of content within a pane                                                                                          |
+| Drag handle       | The component that resizes panes                                                                                                              |
+| Fold              | A flexible area of the screen or a hinge that separates two displays on foldable devices                                                      |
+| Gap               | The space between components or elements within a container                                                                                   |
+| Margin            | The space between the edge of the screen and any elements inside of it                                                                        |
+| Multi-window mode | Enables multiple apps to share the same screen simultaneously                                                                                 |
+| Pane              | A layout container that houses other components and elements within a single app; can be fixed, flexible, floating, or semi-permanent         |
+| Rails             | The perimeter space surrounding panes that holds key elements such as navigation rails, toolbars, and pane control                            |
+| RTL language      | Languages written and read right-to-left, such as Arabic, Hebrew, and Farsi, used by over 2 billion people                                    |
+| Rulers            | An opinionated set of global alignment lines that help organize building blocks in a layout                                                   |
+| Safety region     | Zones reserved for system UI elements outside the application space, such as status bar or gesture bar                                        |
+| Scaffold          | A fundamental UI design structure that provides a standard platform for assembling key screen components                                      |
+| Spacer            | The space between two panes on a foldable device                                                                                              |
 
 ### 3. Spacing values (layout-level)
-| Element | Value |
-|---|---|
-| Spacer (space between two panes) | 24dp wide |
-| Padding (space between UI elements) | measured in increments of 4dp; can be vertical or horizontal; need not span full height/width |
-| Margins | fixed or scaling values per window size class; can change at different breakpoints; wider margins for larger screens |
+| Element                             | Value                                                                                                                |
+|-------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| Spacer (space between two panes)    | 24dp wide                                                                                                            |
+| Padding (space between UI elements) | measured in increments of 4dp; can be vertical or horizontal; need not span full height/width                        |
+| Margins                             | fixed or scaling values per window size class; can change at different breakpoints; wider margins for larger screens |
 
 A spacer can contain a drag handle that adjusts the size and layout of the panes; the handle's touch target slightly overlaps the panes.
 
@@ -47,11 +47,11 @@ Responsive design scales a single layout to fit any screen; **adaptive design cu
 
 Three primary experience types layouts must adapt across: **mobile**, **desktop**, **spatial**. Start with mobile and scale up to spatial. Build for all inputs — touch, pointer, and physical keyboard — since users may use the product in a desktop environment regardless of device type.
 
-| Experience | Contents / window modes |
-|---|---|
-| Mobile | Phones, foldables, tablets. Window modes: Full-screen (default for mobile), Split-screen (two or more apps share the screen; common on tablets and foldables), Bubbles (floating windows for multitasking without leaving context) |
-| Desktop | Free-form windows that adapt across breakpoints; split screens, floating windows, free-form windows. A tablet converts to a desktop experience with physical keyboard + mouse; Android mobile devices transition to desktop-like when connected to an external monitor |
-| Spatial (XR) | Multiple free-form windows within virtually limitless screens. Immersive modes such as Android XR full space allow components positioned freely in 3D space; a navigation rail can become an orbiter and float to the side of the main pane |
+| Experience   | Contents / window modes                                                                                                                                                                                                                                                |
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Mobile       | Phones, foldables, tablets. Window modes: Full-screen (default for mobile), Split-screen (two or more apps share the screen; common on tablets and foldables), Bubbles (floating windows for multitasking without leaving context)                                     |
+| Desktop      | Free-form windows that adapt across breakpoints; split screens, floating windows, free-form windows. A tablet converts to a desktop experience with physical keyboard + mouse; Android mobile devices transition to desktop-like when connected to an external monitor |
+| Spatial (XR) | Multiple free-form windows within virtually limitless screens. Immersive modes such as Android XR full space allow components positioned freely in 3D space; a navigation rail can become an orbiter and float to the side of the main pane                            |
 
 Three adaptive strategies for panes: **show and hide**, **levitate**, **reflow**.
 
@@ -85,35 +85,35 @@ Default target size should be at least 48x48 CSS pixels. Accessible targets reta
 A breakpoint (previously window size class) is the window size at which a layout needs to change to match available space, device conventions, and ergonomics. Applies to Android and web. There are **five** main breakpoints. Rather than designing for an ever-increasing number of display states, focusing on breakpoints ensures layouts work across a wide range of devices. When moving across breakpoints, decide which elements to **reveal, divide, resize, reposition, or swap**. Layouts typically transition from a single pane to two or three panes as window size increases. Design for breakpoints instead of specific devices because (a) available window space is dynamic and changes with user behavior such as multi-window modes or unfolding a foldable, and (b) devices fall into different breakpoints based on orientation.
 
 ### 2. The five breakpoints
-| Breakpoint | Width (dp) | Common devices |
-|---|---|---|
-| Compact | Under 600dp | Phone in portrait |
-| Medium | 600–839dp | Tablet in portrait; Foldable in portrait (unfolded) |
-| Expanded | 840–1199dp | Phone in landscape; Tablet in landscape; Foldable in landscape (unfolded); Desktop |
-| Large | 1200–1599dp | Desktop |
-| Extra-large | 1600dp+ | Desktop; Ultra-wide monitors |
+| Breakpoint  | Width (dp)  | Common devices                                                                     |
+|-------------|-------------|------------------------------------------------------------------------------------|
+| Compact     | Under 600dp | Phone in portrait                                                                  |
+| Medium      | 600–839dp   | Tablet in portrait; Foldable in portrait (unfolded)                                |
+| Expanded    | 840–1199dp  | Phone in landscape; Tablet in landscape; Foldable in landscape (unfolded); Desktop |
+| Large       | 1200–1599dp | Desktop                                                                            |
+| Extra-large | 1600dp+     | Desktop; Ultra-wide monitors                                                       |
 
 Large and extra-large are used on devices like laptops, desktops, and external monitors; they are most useful for web experiences tailored to laptop and desktop. Some products may not need large and extra-large breakpoints — consider your platform's conventions and users when deciding which breakpoints to design for.
 
 **Height breakpoints**: on Android, compact, medium, and expanded breakpoints are also available for height, to adjust layout when available vertical space is unusually small or large. Since most layouts contain vertically scrolling content, it's rare that layouts need to adjust to available height.
 
 ### 3. Per-breakpoint component recommendations
-| Breakpoint | Panes | Navigation | Communication | Action |
-|---|---|---|---|---|
-| Compact | 1 | Navigation bar, modal expanded navigation rail | Simple dialog; Full-screen dialog | Bottom sheet |
-| Medium | 1 (recommended) or 2 | Navigation bar, modal expanded navigation rail | Simple dialog | Menu |
-| Expanded | 1 or 2 (recommended) | Modal or standard expanded navigation rail | Simple dialog | Menu |
-| Large | 1 or 2 (recommended) | Modal or standard expanded navigation rail | Simple dialog | Menu |
-| Extra-large | 1 to 3 (recommended) | Modal or standard expanded navigation rail | Simple dialog | Menu |
+| Breakpoint  | Panes                | Navigation                                     | Communication                     | Action       |
+|-------------|----------------------|------------------------------------------------|-----------------------------------|--------------|
+| Compact     | 1                    | Navigation bar, modal expanded navigation rail | Simple dialog; Full-screen dialog | Bottom sheet |
+| Medium      | 1 (recommended) or 2 | Navigation bar, modal expanded navigation rail | Simple dialog                     | Menu         |
+| Expanded    | 1 or 2 (recommended) | Modal or standard expanded navigation rail     | Simple dialog                     | Menu         |
+| Large       | 1 or 2 (recommended) | Modal or standard expanded navigation rail     | Simple dialog                     | Menu         |
+| Extra-large | 1 to 3 (recommended) | Modal or standard expanded navigation rail     | Simple dialog                     | Menu         |
 
 ### 4. Per-breakpoint spacing and pane widths
-| Breakpoint | Leading/trailing margin | Spacer between panes | Fixed pane default width |
-|---|---|---|---|
-| Compact | 16dp | — | — |
-| Medium | 24dp | 24dp | — (two panes each 50% of window width) |
-| Expanded | 24dp | 24dp | 360dp |
-| Large | 24dp | 24dp | 412dp |
-| Extra-large | 24dp | 24dp | 412dp (side-sheet third pane default max width 400dp) |
+| Breakpoint  | Leading/trailing margin | Spacer between panes | Fixed pane default width                              |
+|-------------|-------------------------|----------------------|-------------------------------------------------------|
+| Compact     | 16dp                    | —                    | —                                                     |
+| Medium      | 24dp                    | 24dp                 | — (two panes each 50% of window width)                |
+| Expanded    | 24dp                    | 24dp                 | 360dp                                                 |
+| Large       | 24dp                    | 24dp                 | 412dp                                                 |
+| Extra-large | 24dp                    | 24dp                 | 412dp (side-sheet third pane default max width 400dp) |
 
 ### 5. The five adaptation questions (design one breakpoint, then adjust)
 1. **What should be revealed?** UI hidden on smaller devices can be revealed in larger layouts — e.g. on mobile the navigation rail is collapsed by default; on an expanded device it can be open by default, revealing more actions and features. Same for panes: larger layouts can show an inbox pane and a selected-conversation pane simultaneously. Additional space doesn't just mean making the same thing bigger.
@@ -123,12 +123,12 @@ Large and extra-large are used on devices like laptops, desktops, and external m
 5. **What should be swapped?** Components with similar functions can be exchanged — e.g. a bottom navigation bar at compact swaps to a navigation rail at medium; a navigation rail swaps from collapsed to expanded at larger breakpoints. Ensure interchangeable components are functionally equivalent and the swap serves a functional and ergonomic purpose.
 
 Common swappable components:
-| Component type | Compact | Medium | Expanded |
-|---|---|---|---|
-| Navigation | Navigation bar | Collapsed navigation rail | Collapsed navigation rail |
-| Navigation | Modal expanded navigation rail | Modal expanded navigation rail | Standard expanded navigation rail |
-| Communication | Basic or full-screen dialog | Basic dialog | Basic dialog |
-| Supplemental selection | Bottom sheet | Menu | Menu |
+| Component type         | Compact                        | Medium                         | Expanded                          |
+|------------------------|--------------------------------|--------------------------------|-----------------------------------|
+| Navigation             | Navigation bar                 | Collapsed navigation rail      | Collapsed navigation rail         |
+| Navigation             | Modal expanded navigation rail | Modal expanded navigation rail | Standard expanded navigation rail |
+| Communication          | Basic or full-screen dialog    | Basic dialog                   | Basic dialog                      |
+| Supplemental selection | Bottom sheet                   | Menu                           | Menu                              |
 
 ### 6. Per-breakpoint placement rules
 
@@ -181,10 +181,7 @@ Role of each region (scaffold overview):
 ### 2. Anatomy
 Safety region · Bar · Pane · Rail. (Diagrams cover mobile and desktop layouts.)
 
-**Region color roles** (from `../color.md`): the pane/body region uses **`surface`** and the
-navigation region uses **`surface container`**. These mappings must stay the same for a region across
-every breakpoint — the body is `surface` on both phone and tablet. At larger breakpoints you may add
-other `surface container` levels for hierarchy, as long as they are applied consistently.
+**Region color roles** (from `../color.md`): the pane/body region uses **`surface`** and the navigation region uses **`surface container`**. These mappings must stay the same for a region across every breakpoint — the body is `surface` on both phone and tablet. At larger breakpoints you may add other `surface container` levels for hierarchy, as long as they are applied consistently.
 
 ### 3. Placement order
 Populate regions of the scaffold closest to the edges of the screen's usable space first — bars (navigation bar and rail) and components like toolbars and app bars — then populate the main region with panes containing content and components based on available space and structure.
@@ -237,13 +234,13 @@ A pane is a layout container that houses other components and elements within a 
 - A pane can be fixed, flexible, floating, or semi-permanent.
 
 ### 3. Pane count per breakpoint
-| Breakpoint | Recommended pane total | Other pane totals |
-|---|---|---|
-| Compact | 1 | -- |
-| Medium | 1 | 2 |
-| Expanded | 2 | 1 |
-| Large | 2 | 1 |
-| Extra-large | 2 | 1, 3 |
+| Breakpoint  | Recommended pane total | Other pane totals |
+|-------------|------------------------|-------------------|
+| Compact     | 1                      | --                |
+| Medium      | 1                      | 2                 |
+| Expanded    | 2                      | 1                 |
+| Large       | 2                      | 1                 |
+| Extra-large | 2                      | 1, 3              |
 
 ### 4. Configurations
 - **Single-pane layout**: one flexible pane extending to fit the available space in a layout's width. Usable at any breakpoint, recommended for compact and medium.
@@ -327,14 +324,14 @@ Column count, width, and spacing dynamically adjust to different breakpoints. As
 Rulers are a set of recommended **global alignment lines** that help create consistent focal points, keep content and components consistently aligned across all layers of the layout, and keep margins and placement consistent across a product.
 
 ### 2. Ruler types
-| Ruler | Purpose |
-|---|---|
-| Margin | Defines margin; comes with wiggle room to determine how tight or loose content feels; the standard ruler can be adjusted to the left or right |
-| Bar & safety | Reserve space for system UI elements like the status bar and gesture navigation; ensure actionable content like app bars isn't covered by system UI; align to the edges of a screen's usable space |
-| Title | Creates consistency for the screen's title, aligning the text, icons, and other components in an app bar |
-| Content (first) | Emphasizes major blocks like hero images, headlines, or primary components |
-| Content (secondary) | Determine where supplementary text or actions begin |
-| Rail | Labeled in the ruler diagram; the source gives no purpose statement for the rail ruler |
+| Ruler               | Purpose                                                                                                                                                                                            |
+|---------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Margin              | Defines margin; comes with wiggle room to determine how tight or loose content feels; the standard ruler can be adjusted to the left or right                                                      |
+| Bar & safety        | Reserve space for system UI elements like the status bar and gesture navigation; ensure actionable content like app bars isn't covered by system UI; align to the edges of a screen's usable space |
+| Title               | Creates consistency for the screen's title, aligning the text, icons, and other components in an app bar                                                                                           |
+| Content (first)     | Emphasizes major blocks like hero images, headlines, or primary components                                                                                                                         |
+| Content (secondary) | Determine where supplementary text or actions begin                                                                                                                                                |
+| Rail                | Labeled in the ruler diagram; the source gives no purpose statement for the rail ruler                                                                                                             |
 
 Full ruler set as labeled in the spec diagram: Margin · Bar or safety region · Title · Content 1 · Content 2 · Content 3 · Content 4 · Bar or safety region · Rail.
 
@@ -358,12 +355,12 @@ Margins per breakpoint: 16dp (compact), 24dp (medium, expanded, large, extra-lar
 - **Implicit grouping**: close proximity and open space; e.g. carousel items placed close together with space around the composition to separate them from other content.
 
 ### 4. Spacing to direct attention (four principles)
-| Principle | Rule |
-|---|---|
-| Rhythm | Keep consistent spacing between related elements or groups so they're easier to navigate with the eye; cards must maintain consistent horizontal spacing when their height varies |
+| Principle  | Rule                                                                                                                                                                                                                                                      |
+|------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Rhythm     | Keep consistent spacing between related elements or groups so they're easier to navigate with the eye; cards must maintain consistent horizontal spacing when their height varies                                                                         |
 | Similarity | Similar elements must have the same spacing and sizing to show they're related; leading elements like thumbnails, avatars, or icons must always be aligned; thumbnails must use identical sizes and styles even when source photos differ in aspect ratio |
-| Proximity | Place components near each other to create cohesive groups; buttons must be close to the content they affect |
-| Continuity | Place related elements in a container, row, or column to establish a clear group — e.g. a row of chips signals a single unified control |
+| Proximity  | Place components near each other to create cohesive groups; buttons must be close to the content they affect                                                                                                                                              |
+| Continuity | Place related elements in a container, row, or column to establish a clear group — e.g. a row of chips signals a single unified control                                                                                                                   |
 
 ### 5. Spacing as expression
 Give the most important content, tasks, or actions visual prominence with **generous spacing and the brightest surfaces**.
@@ -411,10 +408,10 @@ Dense components can be less accessible because interactive elements are smaller
 - **dp = (width in pixels * 160) / screen density**
 
 | Screen physical width | Screen density | Screen width in pixels | Screen width in dps |
-|---|---|---|---|
-| 1.5 in | 120 | 180 px | 240dp |
-| 1.5 in | 160 | 240 px | (not in source) |
-| 1.5 in | 240 | 360 px | (not in source) |
+|-----------------------|----------------|------------------------|---------------------|
+| 1.5 in                | 120            | 180 px                 | 240dp               |
+| 1.5 in                | 160            | 240 px                 | (not in source)     |
+| 1.5 in                | 240            | 360 px                 | (not in source)     |
 
 Breakpoints / window size classes provide the foundation for top-level layout decisions, but display-specific considerations are also needed.
 
@@ -426,10 +423,10 @@ Breakpoints / window size classes provide the foundation for top-level layout de
 Canonical layout examples are designs for common screen layouts across all breakpoints; they demonstrate how to implement the layout scaffold and are available in code as a starting point. Each considers common use cases and components to address expectations and user needs for how products adapt across breakpoints. **There are three**: feed, list-detail, and supporting pane — each with configurations for compact, medium, and expanded breakpoints.
 
 ### 2. Discriminating rules
-| Use | When |
-|---|---|
-| Feed | Arrange elements like cards in a configurable grid for a quick, convenient view of a large amount of content |
-| List-detail | Display explorable lists of items alongside each item's details; divides the window into two side-by-side panes; for parent-child pairings |
+| Use             | When                                                                                                                                                                                                              |
+|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Feed            | Arrange elements like cards in a configurable grid for a quick, convenient view of a large amount of content                                                                                                      |
+| List-detail     | Display explorable lists of items alongside each item's details; divides the window into two side-by-side panes; for parent-child pairings                                                                        |
 | Supporting pane | Organize content into primary and secondary sections; use when the secondary content is only meaningful in relation to the primary content. For content with a parent-child relationship, use list-detail instead |
 
 Supporting pane areas: **Primary display area** contains the main content and occupies the majority of the window (typically about two-thirds); **Secondary display area** presents supporting content in a panel taking the remainder.
@@ -448,10 +445,10 @@ A feed layout uses a grid composition to enable quick content browsing and disco
 A feed composition is flexible enough to allow content with varying proportions and sizing (e.g. small and large cards). Use size and position to establish relationships among content elements. **The order of items is determined by their position.** Feed items should reflow when available space changes — rotating or unfolding a device, entering multi-window mode. Feed items can change size to group content.
 
 ### 3. Across breakpoints
-| Breakpoint | Behavior |
-|---|---|
-| Compact | Stack vertically, like a list of cards with individual items filling the full width of the pane |
-| Medium | Can support components with different widths and be split across multiple columns |
+| Breakpoint                    | Behavior                                                                                                                                                                                  |
+|-------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Compact                       | Stack vertically, like a list of cards with individual items filling the full width of the pane                                                                                           |
+| Medium                        | Can support components with different widths and be split across multiple columns                                                                                                         |
 | Expanded, large & extra-large | Can support components with different widths and multiple columns; the number of columns should usually increase at expanded breakpoints; column width can increase at larger breakpoints |
 
 ---
@@ -465,13 +462,13 @@ Many layouts can be split into a list view and a detail view. Use list-detail fo
 Two panes: **List** (list area — several stacked cards, on the left pane in LTR) and **Detail** (detail area — a single section, on the right pane in LTR). Depending on the breakpoint, the two panes may appear together in the same layout or across separate layouts. List-detail uses the same pane guidance as all single- and two-pane layouts, including special behavior for foldables.
 
 ### 3. Visible panes per breakpoint
-| Breakpoint (dp) | Visible panes |
-|---|---|
-| Compact (0-599) | 1 pane |
-| Medium (600-839) | 1 (recommended) or 2 panes |
-| Expanded (840+) | 2 panes |
-| Large (1200-1599) | 2 panes |
-| Extra-large (1600+) | 2 panes |
+| Breakpoint (dp)     | Visible panes              |
+|---------------------|----------------------------|
+| Compact (0-599)     | 1 pane                     |
+| Medium (600-839)    | 1 (recommended) or 2 panes |
+| Expanded (840+)     | 2 panes                    |
+| Large (1200-1599)   | 2 panes                    |
+| Extra-large (1600+) | 2 panes                    |
 
 ### 4. Across breakpoints
 - **Compact**: single-pane layout; only one view is visible at a time, either list or detail. Devices: phone in portrait, closed foldable, tablet in split-screen mode.
@@ -499,10 +496,10 @@ Organizes content into primary and secondary areas. The primary area contains th
 ### 2. Dividing space
 The window is divided between a **focus pane** and a **supporting pane**. Depending on the breakpoint the supporting pane may appear below or beside the focus pane.
 
-| Supporting pane placement | Pane width | Breakpoint |
-|---|---|---|
-| Below | Flexible | Compact or Medium |
-| Leading or trailing | Fixed (360 dp) | Expanded |
+| Supporting pane placement | Pane width     | Breakpoint        |
+|---------------------------|----------------|-------------------|
+| Below                     | Flexible       | Compact or Medium |
+| Leading or trailing       | Fixed (360 dp) | Expanded          |
 
 ### 3. Across breakpoints
 - **Compact**: supporting pane appears below the focus pane. A **bottom sheet** can be useful for keeping focus on the primary pane while providing access to supporting information.
@@ -540,17 +537,17 @@ Directional UI icons like back and forward should be mirrored. In Hebrew, timeli
 - **Clocks**: directionality of time remains LTR and clocks still turn clockwise; **AM/PM symbols for 12h clocks should be placed to the left**; the 24-hour clock is often used where the primary language isn't English. Clock icons, circular refresh icons, and progress indicators with arrows pointing clockwise shouldn't be mirrored. 24-hour and 12-hour clocks in RTL move clockwise but mirror UI elements such as AM/PM and buttons.
 
 ### 6. Component RTL rules
-| Component | RTL rule |
-|---|---|
-| Badges | Change position and alignment for RTL — small badge appears on the top left of the icon; large badge appears on the top left of the icon |
-| Toolbars | Mirror the order of the tools; in a mirrored floating toolbar the FAB appears on the left |
-| App bars | Mirror the app bar's layout; flip appropriate icons, such as arrows. Variants shown in RTL: center-aligned, small; medium flexible; large flexible |
-| Navigation drawer | Drawers that open from the side are always placed on the leading edge — left for LTR, right for RTL |
-| Navigation rail | Placed on the leading edge — left for LTR, right for RTL |
-| Expanded navigation rail | Always placed on the leading edge — left for LTR, right for RTL; include mirrored icons |
-| Text fields | Icons are optional; leading and trailing icons change position based on LTR/RTL. RTL-affected parts: icon signifier, valid or error icon, clear icon, voice input icon, dropdown icon, image |
-| Chips | Leading icon of input chips can be an icon, logo, or circular image; the trailing icon is always aligned to the end side of the container — right for LTR, left for RTL |
-| Panes | For RTL languages, navigation components will be on the right |
+| Component                | RTL rule                                                                                                                                                                                     |
+|--------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Badges                   | Change position and alignment for RTL — small badge appears on the top left of the icon; large badge appears on the top left of the icon                                                     |
+| Toolbars                 | Mirror the order of the tools; in a mirrored floating toolbar the FAB appears on the left                                                                                                    |
+| App bars                 | Mirror the app bar's layout; flip appropriate icons, such as arrows. Variants shown in RTL: center-aligned, small; medium flexible; large flexible                                           |
+| Navigation drawer        | Drawers that open from the side are always placed on the leading edge — left for LTR, right for RTL                                                                                          |
+| Navigation rail          | Placed on the leading edge — left for LTR, right for RTL                                                                                                                                     |
+| Expanded navigation rail | Always placed on the leading edge — left for LTR, right for RTL; include mirrored icons                                                                                                      |
+| Text fields              | Icons are optional; leading and trailing icons change position based on LTR/RTL. RTL-affected parts: icon signifier, valid or error icon, clear icon, voice input icon, dropdown icon, image |
+| Chips                    | Leading icon of input chips can be an icon, logo, or circular image; the trailing icon is always aligned to the end side of the container — right for LTR, left for RTL                      |
+| Panes                    | For RTL languages, navigation components will be on the right                                                                                                                                |
 
 ### 7. Swipe gestures
 RTL swiping and gestures should mirror their LTR counterparts. If a delete icon is revealed when swiping from the right in LTR, the same must be possible from the left in RTL. People can navigate horizontally between peer views like tabs and to complete actions. On Android, predictive back allows swiping left or right to go back or dismiss modal components; RTL predictive back should mirror LTR.
@@ -569,11 +566,11 @@ An area on some devices that extends into the display surface, allowing an edge-
 The fold divides the screen into two portions, horizontally or vertically. It can be a flexible area of the screen or, on dual-screen devices, a hinge separating two displays. A flexible fold is barely visible (some users may feel a tactile difference) and content can flow over it fairly easily. Folds are typically found in the center of the device screen. On devices with a **physical hinge** there is no display hardware in that region — design the screen as two distinct sections (separate window areas or panes) so a composition works across the hinge and screens.
 
 ### 4. Foldables: device states
-| State | Definition / breakpoint effect |
-|---|---|
-| Folded | Can include a front screen, which often fits in the compact window size class, like a phone in portrait |
+| State     | Definition / breakpoint effect                                                                                      |
+|-----------|---------------------------------------------------------------------------------------------------------------------|
+| Folded    | Can include a front screen, which often fits in the compact window size class, like a phone in portrait             |
 | Open flat | Fully opened screen; usually increases the window size class to medium or expanded; usable in landscape or portrait |
-| Tabletop | Half-opened, forming a rough 90 degree angle with one half resting on a surface; resembles a laptop |
+| Tabletop  | Half-opened, forming a rough 90 degree angle with one half resting on a surface; resembles a laptop                 |
 
 Open portrait: longer device edge vertical, shorter edge horizontal. Open landscape: longer edge horizontal, vertical edge shorter. In tabletop, UI controls near the fold can be difficult to access and text overlaying the fold can be hard to read; if camera hardware is present a tabletop device is best positioned on a side without protruding hardware.
 
@@ -607,23 +604,19 @@ Note: none of these six pages contains a section literally titled "M3 Expressive
 ---
 
 ## Availability & resources (all pages)
-| Type | Resource | Status |
-|---|---|---|
-| Design | M3 Design Kit (Figma) | Available |
-| Design | Spacing system & tokens | Available |
-| Implementation | Jetpack Compose: Canonical layouts | Available |
-| Implementation | Jetpack Compose: Rulers | Available |
+| Type           | Resource                                       | Status    |
+|----------------|------------------------------------------------|-----------|
+| Design         | M3 Design Kit (Figma)                          | Available |
+| Design         | Spacing system & tokens                        | Available |
+| Implementation | Jetpack Compose: Canonical layouts             | Available |
+| Implementation | Jetpack Compose: Rulers                        | Available |
 | Implementation | Android Views (MDC-Android): Canonical layouts | Available |
 
 ---
 
 ## Gaps: referenced in these pages but values not present in the text
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](./component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](./component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 - No `md.sys.*` or `md.comp.*` token names appear anywhere in these six pages; no color-role mapping and no typography-role mapping is given for any layout region (bar, rail, pane, spacer, drag handle).
 - No corner-radius / shape token values for panes, spatial panels, or floating panes.

@@ -4,8 +4,7 @@ description: Content, animation and effects best practices
 version: 4.0.545
 ---
 
-This is guidance for writing Remotion React Markup.
-If this is not relevant, load [Remotion Best Practices](../SKILL.md) instead.
+This is guidance for writing Remotion React Markup. If this is not relevant, load [Remotion Best Practices](../SKILL.md) instead.
 
 `MUST` marks requirements, `SHOULD` recommendations, `MAY` optional actions, and `CAN` capabilities. Apply them to the requested task.
 
@@ -17,18 +16,9 @@ If you detect a surprising change made in the meanwhile, don't overwrite it, ass
 
 ## General rules
 
-Keep `useCurrentFrame()` in the smallest component that needs it. Extract
-frame-dependent audio volume, titles, and overlays into their own components
-instead of subscribing the whole composition or scene; otherwise unrelated
-descendants re-render on every frame. Preserve the existing frame coordinates
-when extracting across timing boundaries, and keep editable interpolations
-inline on the item's props.
+Keep `useCurrentFrame()` in the smallest component that needs it. Extract frame-dependent audio volume, titles, and overlays into their own components instead of subscribing the whole composition or scene; otherwise unrelated descendants re-render on every frame. Preserve the existing frame coordinates when extracting across timing boundaries, and keep editable interpolations inline on the item's props.
 
-Inside a composition or scene component, get `fps` from `useVideoConfig()` for
-all seconds-to-frames calculations, including timing props such as `from`,
-`trimBefore` and `durationInFrames`. Keeping the expression on
-the JSX node, such as `trimBefore={4 * fps}`, lets Studio edit the timing and
-keeps it correct if the composition frame rate changes.
+Inside a composition or scene component, get `fps` from `useVideoConfig()` for all seconds-to-frames calculations, including timing props such as `from`, `trimBefore` and `durationInFrames`. Keeping the expression on the JSX node, such as `trimBefore={4 * fps}`, lets Studio edit the timing and keeps it correct if the composition frame rate changes.
 
 Drive animations using `useCurrentFrame()` and `interpolate()`.  
 CSS `transition` or `animation` will not render correctly, they need to refactored.  
@@ -36,12 +26,7 @@ Tailwind animation class will not render correctly, they need to be refactored.
 
 Use `Easing.bezier()` and `Easing.spring()` to customize timing.
 
-Before choosing the markup hierarchy, read
-[editable timeline structure](../remotion-interactivity/timeline-structure.md).
-Choose editing units first, then the tracks or shared timing boundaries they
-need. It includes a complete example with interactive components and their
-registrations. For source-editable styles, schemas, and keyframes, see
-[Remotion Interactivity](../remotion-interactivity/REFERENCE.md).
+Before choosing the markup hierarchy, read [editable timeline structure](../remotion-interactivity/timeline-structure.md). Choose editing units first, then the tracks or shared timing boundaries they need. It includes a complete example with interactive components and their registrations. For source-editable styles, schemas, and keyframes, see [Remotion Interactivity](../remotion-interactivity/REFERENCE.md).
 
 ```tsx
 import { useCurrentFrame, useVideoConfig, Easing, interpolate, Interactive } from "remotion";
@@ -67,8 +52,7 @@ export const FadeIn = () => {
 };
 ```
 
-Keep the `interpolate()` call inline in the `style` prop.
-Use `scale`, `translate`, `rotate` CSS properties over `transform`.
+Keep the `interpolate()` call inline in the `style` prop. Use `scale`, `translate`, `rotate` CSS properties over `transform`.
 
 ```tsx
 // 👍 Inline editable keyframes and transform shorthands
@@ -101,15 +85,12 @@ style={{
 
 ## Assets
 
-Place assets in the `public/` folder at your project root.
-Use `staticFile()` to reference files from the `public/` folder.
+Place assets in the `public/` folder at your project root. Use `staticFile()` to reference files from the `public/` folder.
 
 ## Media components
 
 Add video and audio using `<Video>` and `<Audio>` from `@remotion/media`.  
-Add images using the `<CanvasImage>` component.
-Add animated GIFs, APNG, WebP or AVIF images using `<AnimatedImage>`, use `@remotion/gif` if not using Chrome.
-Use `staticFile()` for files in `public/` or pass a remote URL directly:
+Add images using the `<CanvasImage>` component. Add animated GIFs, APNG, WebP or AVIF images using `<AnimatedImage>`, use `@remotion/gif` if not using Chrome. Use `staticFile()` for files in `public/` or pass a remote URL directly:
 
 ```tsx
 import { Audio, Video } from "@remotion/media";
@@ -131,13 +112,11 @@ export const MyComposition = () => {
 };
 ```
 
-If the composition is primarily a timeline of video or audio clips, read
-[video-editing.md](video-editing.md) before choosing its source structure.
+If the composition is primarily a timeline of video or audio clips, read [video-editing.md](video-editing.md) before choosing its source structure.
 
 ## Delaying, trimming
 
-Use [sequencing](sequencing.md) to choose the timing boundary and
-[timing props](timing-props.md) for the supported props and order of operations.
+Use [sequencing](sequencing.md) to choose the timing boundary and [timing props](timing-props.md) for the supported props and order of operations.
 
 ## Maps
 
@@ -153,10 +132,7 @@ See [multi-scene-video.md](multi-scene-video.md) if planning to make a video wit
 
 ## Connected compositions
 
-Read [connected compositions](connected-compositions.md) when a scene or group
-needs its own editable timeline, or when handling a Studio pre-compose request.
-It covers extraction, registration, inherited styles, and verification in both
-the parent and standalone views.
+Read [connected compositions](connected-compositions.md) when a scene or group needs its own editable timeline, or when handling a Studio pre-compose request. It covers extraction, registration, inherited styles, and verification in both the parent and standalone views.
 
 ## Embedding Videos
 
@@ -172,9 +148,7 @@ See [cropping.md](cropping.md) if needing to crop the visible rectangle of a com
 
 ## Video matting
 
-For background removal, text behind a subject, background blur or replacement,
-and effects applied only to a subject, read [video-matting.md](video-matting.md).
-Generate reusable foreground layers with `@remotion/video-matting` before composing them.
+For background removal, text behind a subject, background blur or replacement, and effects applied only to a subject, read [video-matting.md](video-matting.md). Generate reusable foreground layers with `@remotion/video-matting` before composing them.
 
 ## Transitions
 
@@ -186,33 +160,23 @@ When adding motion blur or a movement trail, read [motion-blur.md](motion-blur.m
 
 ## Visual and pixel effects
 
-When adding a visual effect, first identify the element or group it should affect.
-If the target component supports `effects` and a built-in effect below matches the
-request, prefer that effect over a CSS approximation. For example, apply
-`vignette()` directly to a `<Video>`'s `effects` prop when the vignette should
-affect that video.
+When adding a visual effect, first identify the element or group it should affect. If the target component supports `effects` and a built-in effect below matches the request, prefer that effect over a CSS approximation. For example, apply `vignette()` directly to a `<Video>`'s `effects` prop when the vignette should affect that video.
 
 These components accept `effects` directly:
 
 | Import from        | Components                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | `remotion`         | `<Img>`, `<CanvasImage>`, `<AnimatedImage>`, `<Solid>`, `<HtmlInCanvas>`                                                      |
 | `@remotion/media`  | `<Video>`                                                                                                                     |
 | `@remotion/gif`    | `<Gif>`                                                                                                                       |
 | `@remotion/rive`   | `<RemotionRiveCanvas>`                                                                                                        |
 | `@remotion/shapes` | `<Arrow>`, `<Callout>`, `<Circle>`, `<Ellipse>`, `<Heart>`, `<Pie>`, `<Polygon>`, `<Rect>`, `<Spark>`, `<Star>`, `<Triangle>` |
 
-Ordinary HTML elements, `<Interactive.*>` DOM wrappers, `<AbsoluteFill>`, and
-`<Sequence>` do not accept `effects` directly. To apply effects to their content,
-wrap them in `<HtmlInCanvas>` and put the `effects` prop on the wrapper.
+Ordinary HTML elements, `<Interactive.*>` DOM wrappers, `<AbsoluteFill>`, and `<Sequence>` do not accept `effects` directly. To apply effects to their content, wrap them in `<HtmlInCanvas>` and put the `effects` prop on the wrapper.
 
-For other elements, prefer regular HTML and CSS where suitable. Consider wrapping
-a group in [`<HtmlInCanvas>`](html-in-canvas.md) when post-processing the whole
-group is appropriate and the environment supports it.
+For other elements, prefer regular HTML and CSS where suitable. Consider wrapping a group in [`<HtmlInCanvas>`](html-in-canvas.md) when post-processing the whole group is appropriate and the environment supports it.
 
-Read [effects.md](effects.md) before applying an effect for imports, parameters,
-and setup. It also covers reusable custom effects with `createEffect()` when no
-built-in effect matches.
+Read [effects.md](effects.md) before applying an effect for imports, parameters, and setup. It also covers reusable custom effects with `createEffect()` when no built-in effect matches.
 
 ### Available effects
 
@@ -228,9 +192,7 @@ Built-in effects from `@remotion/effects`:
 
 ## Color correction
 
-Read [color-correction.md](color-correction.md) for primary adjustments with
-`colorCorrection()`, tonal mapping with `levels()` or `curves()`, their Studio
-editors, and 3D `.cube` color grades with `lut()`.
+Read [color-correction.md](color-correction.md) for primary adjustments with `colorCorrection()`, tonal mapping with `levels()` or `curves()`, their Studio editors, and 3D `.cube` color grades with `lut()`.
 
 ## 3D content
 
@@ -324,7 +286,4 @@ This goes for `@remotion/*` packages, `mediabunny`, `@mediabunny/*`, `zod`, and 
 
 ## Visual checks
 
-Visual changes CAN be inspected in [Remotion Studio](../remotion-studio/REFERENCE.md)
-or [rendered frames](../remotion-render/REFERENCE.md). Comparisons CAN include visible
-layers, cut timing, and synchronized content across the full composition and
-connected components.
+Visual changes CAN be inspected in [Remotion Studio](../remotion-studio/REFERENCE.md) or [rendered frames](../remotion-render/REFERENCE.md). Comparisons CAN include visible layers, cut timing, and synchronized content across the full composition and connected components.

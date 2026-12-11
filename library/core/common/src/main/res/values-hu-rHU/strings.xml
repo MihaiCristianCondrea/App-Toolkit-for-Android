@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Az alkalmazás nincs telepítve</string>
     <string name="welcome">Üdvözlünk</string>
+    <string name="share_chooser_title">Megosztás</string>
 </resources>

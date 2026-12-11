@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui
 import kotlinx.coroutines.CompletableDeferred
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
@@ -117,7 +117,7 @@ class FaqViewModelTest {
             val questions = viewModel.state.value.questions as Loadable.Failed
             assertEquals(expected = R.string.error_failed_to_load_faq, actual = questions.resourceId)
             assertTrue(actual = questions.retryable)
-            assertContains(iterable = telemetryRepository.loggedEvents.map { it.name }, element = "vm_op_error")
+            assertContains(iterable = telemetryRepository.breadcrumbs.map { it.first }, element = "vm_op_error")
         }
 
     @Test
@@ -182,7 +182,7 @@ class FaqViewModelTest {
             advance()
 
             assertTrue(actual = viewModel.state.value.openStoreListing)
-            assertContains(iterable = telemetryRepository.loggedEvents.map { it.name }, element = "vm_op_error")
+            assertContains(iterable = telemetryRepository.breadcrumbs.map { it.first }, element = "vm_op_error")
         }
 
     private class FakeFaqRepository(

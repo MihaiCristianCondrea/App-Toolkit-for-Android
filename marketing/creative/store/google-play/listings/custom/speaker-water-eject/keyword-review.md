@@ -8,12 +8,12 @@ Play Console's acquisition reports for the 85 days reviewed showed 120 store-lis
 
 ## Counts
 
-| Step | Terms |
-| --- | --- |
-| Before (commit 07b60ea6) | 117 |
-| Candidates added | 169 |
-| Rejected | 6 |
-| In keywords.txt | 280 |
+| Step                     | Terms |
+|--------------------------|-------|
+| Before (commit 07b60ea6) | 117   |
+| Candidates added         | 169   |
+| Rejected                 | 6     |
+| In keywords.txt          | 280   |
 
 Every term is unique ignoring case and at most 80 characters (the longest is 46); Play allows 500.
 
@@ -28,14 +28,14 @@ Every term is unique ignoring case and at most 80 characters (the longest is 46)
 
 Rejected because they would bring people expecting something the app does not do.
 
-| Term | Reason |
-| --- | --- |
-| phone speaker tone | too generic: tone generators and ringtones |
-| stop speaker tone | ambiguous: people trying to silence a tone their phone plays |
+| Term                       | Reason                                                                |
+|----------------------------|-----------------------------------------------------------------------|
+| phone speaker tone         | too generic: tone generators and ringtones                            |
+| stop speaker tone          | ambiguous: people trying to silence a tone their phone plays          |
 | low frequency speaker tone | tone-generator and bass-test intent; the app has no frequency control |
-| speaker tone timer | timer and beep-timer intent, not a wet speaker |
-| speaker tone with timer | timer and beep-timer intent, not a wet speaker |
-| 30 seconds speaker tone | generic tone or timer intent, not a wet speaker |
+| speaker tone timer         | timer and beep-timer intent, not a wet speaker                        |
+| speaker tone with timer    | timer and beep-timer intent, not a wet speaker                        |
+| 30 seconds speaker tone    | generic tone or timer intent, not a wet speaker                       |
 
 Never add: iPhone or iOS-only targeting, microphone cleaning or repair, dust removal, speaker repair, hardware diagnostics or audio enhancement, ultrasonic cleaning, competitors' names, or frequency controls, automatic modes and speaker tests the app does not have.
 

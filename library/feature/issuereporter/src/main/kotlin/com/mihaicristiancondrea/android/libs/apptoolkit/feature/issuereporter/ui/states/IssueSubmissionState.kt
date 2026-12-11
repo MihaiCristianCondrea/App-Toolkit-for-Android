@@ -22,8 +22,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.TrackedSt
 
 /**
  * Mutually exclusive editor, pending-submission, and confirmation states. A failed submission
- * returns to the editor with the draft intact. The labels are the ones the reporter has always
- * reported in `screen_state`.
+ * returns to the editor with the draft intact. Its tracking labels are the ones the reporter has
+ * always used; only a failed send's `error` is sent as `screen_state`.
  */
 @Immutable
 sealed interface IssueSubmissionState : TrackedStatus {

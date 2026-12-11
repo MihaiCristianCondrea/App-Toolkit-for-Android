@@ -17,19 +17,21 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.repositories.FaqRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.constants.FaqOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.contracts.FaqEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.states.FaqUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.InAppReviewAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.logInAppReview
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases.ForceInAppReviewUseCase
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
@@ -46,7 +48,7 @@ class FaqViewModel(
 ) : LoggedScreenViewModel<FaqUiState, FaqEvent>(
     initialState = FaqUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = FaqAnalytics.SCREEN_NAME,
+    screenName = FAQ_SCREEN_NAME,
     viewModelName = "FaqViewModel",
 ) {
     private var loadJob: Job? = null
@@ -103,9 +105,13 @@ class FaqViewModel(
         reviewJob = reviewJob.restart {
             launchReport(
                 action = FaqOperationNames.REQUEST_REVIEW,
-                onError = { setState { copy(openStoreListing = true) } },
+                onError = {
+                    telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.USER, outcome = ReviewOutcome.Failed)
+                    setState { copy(openStoreListing = true) }
+                },
             ) {
                 val outcome: ReviewOutcome = forceInAppReviewUseCase(host = host)
+                telemetryRepository.logInAppReview(trigger = InAppReviewAnalytics.Triggers.USER, outcome = outcome)
                 if (outcome != ReviewOutcome.Launched) {
                     setState { copy(openStoreListing = true) }
                 }

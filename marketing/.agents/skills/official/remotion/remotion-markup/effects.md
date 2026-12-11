@@ -5,14 +5,11 @@ metadata:
   tags: effects, visual-effects, webgl, canvas, video, create-effect
 ---
 
-Read this guidance when adding an effect to a component that supports `effects`,
-or when considering canvas post-processing or a reusable custom effect.
+Read this guidance when adding an effect to a component that supports `effects`, or when considering canvas post-processing or a reusable custom effect.
 
-Docs: https://www.remotion.dev/docs/effects
-Custom effect docs: https://www.remotion.dev/docs/create-effect
+Docs: https://www.remotion.dev/docs/effects Custom effect docs: https://www.remotion.dev/docs/create-effect
 
-For exposure, white balance, Levels, Curves, and LUTs, read
-[color-correction.md](color-correction.md).
+For exposure, white balance, Levels, Curves, and LUTs, read [color-correction.md](color-correction.md).
 
 ## Usage
 
@@ -27,16 +24,14 @@ Effects are functions passed to the `effects` prop of supported components.
 These components accept `effects` directly:
 
 | Import from        | Components                                                                                                                    |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------- |
+|--------------------|-------------------------------------------------------------------------------------------------------------------------------|
 | `remotion`         | `<Img>`, `<CanvasImage>`, `<AnimatedImage>`, `<Solid>`, `<HtmlInCanvas>`                                                      |
 | `@remotion/media`  | `<Video>`                                                                                                                     |
 | `@remotion/gif`    | `<Gif>`                                                                                                                       |
 | `@remotion/rive`   | `<RemotionRiveCanvas>`                                                                                                        |
 | `@remotion/shapes` | `<Arrow>`, `<Callout>`, `<Circle>`, `<Ellipse>`, `<Heart>`, `<Pie>`, `<Polygon>`, `<Rect>`, `<Spark>`, `<Star>`, `<Triangle>` |
 
-Ordinary HTML elements, `<Interactive.*>` DOM wrappers, `<AbsoluteFill>`, and
-`<Sequence>` do not accept `effects` directly. To apply effects to their content,
-wrap them in `<HtmlInCanvas>` and put the `effects` prop on the wrapper.
+Ordinary HTML elements, `<Interactive.*>` DOM wrappers, `<AbsoluteFill>`, and `<Sequence>` do not accept `effects` directly. To apply effects to their content, wrap them in `<HtmlInCanvas>` and put the `effects` prop on the wrapper.
 
 For example, apply an effect directly to a video:
 

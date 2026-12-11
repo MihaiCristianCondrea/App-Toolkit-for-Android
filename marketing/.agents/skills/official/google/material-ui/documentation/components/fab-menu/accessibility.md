@@ -58,10 +58,10 @@ _Focus lands on the close button. People can then navigate through all the items
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| **Tab** | Navigate to the next interactive element |
-| **Space** or **Enter** | Activate the focused button or item |
+| **Keys**               | **Actions**                              |
+|------------------------|------------------------------------------|
+| **Tab**                | Navigate to the next interactive element |
+| **Space** or **Enter** | Activate the focused button or item      |
 
 ## Labeling elements
 

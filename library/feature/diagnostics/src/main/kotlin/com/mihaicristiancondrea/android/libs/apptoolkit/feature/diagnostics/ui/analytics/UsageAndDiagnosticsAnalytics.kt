@@ -17,9 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 
 internal const val USAGE_DIAGNOSTICS_SCREEN_NAME: String = "UsageAndDiagnostics"
@@ -29,23 +28,19 @@ internal val USAGE_DIAGNOSTICS_SCREEN: TrackedScreen = TrackedScreen(
     className = "UsageAndDiagnosticsScreen",
 )
 
-internal fun diagnosticsToggleEvent(enabled: Boolean): Ga4EventData = Ga4EventData(
-    name = SettingsAnalytics.Events.PREFERENCE_TOGGLE,
-    params = mapOf(
-        SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = USAGE_DIAGNOSTICS_SCREEN_NAME),
-        SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(
-            value = UsageAndDiagnosticsPreferenceKeys.USAGE_AND_DIAGNOSTICS,
-        ),
-        SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = enabled.toString()),
-    ),
-)
-
-internal fun diagnosticsPrivacyChoicesEvent(): Ga4EventData = Ga4EventData(
-    name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-    params = mapOf(
-        SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = USAGE_DIAGNOSTICS_SCREEN_NAME),
-        SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(
-            value = UsageAndDiagnosticsPreferenceKeys.PRIVACY_CHOICES,
-        ),
-    ),
-)
+/**
+ * The `settings_change` event for turning usage and diagnostics on, or null when it is turned off:
+ * reporting the moment someone turns analytics off would send one more event against their choice.
+ * The consent switches report nothing, for the same reason.
+ */
+internal fun diagnosticsToggleEvent(enabled: Boolean): Ga4EventData? =
+    if (enabled) {
+        val event = settingChangeEvent(
+            screen = USAGE_DIAGNOSTICS_SCREEN_NAME,
+            setting = UsageAndDiagnosticsPreferenceKeys.USAGE_AND_DIAGNOSTICS,
+            enabled = true,
+        )
+        Ga4EventData(name = event.name, params = event.params)
+    } else {
+        null
+    }

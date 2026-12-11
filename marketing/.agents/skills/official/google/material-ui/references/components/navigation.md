@@ -4,12 +4,12 @@ Source: m3.material.io pages `navigation-bar`, `navigation-rail`, `navigation-dr
 
 ## Cross-component selection rule (from the four pages)
 
-| Window size class | Use |
-|---|---|
-| Compact | Navigation bar, or modal navigation rail (nav bar page). Nav drawer page: modal navigation drawer, or swap for navigation bar. Don't use a standard navigation rail (space constraints). |
-| Medium | Navigation bar **or** navigation rail — "decide based on whether horizontal or vertical space is more important". Nav bar uses **horizontal** items here. Rail page: use rail especially if prioritizing persistent vertical navigation over maximizing vertical content space; with few destinations consider a nav bar instead. Nav drawer: modal, alone or with a nav rail. |
-| Expanded | Navigation rail, not a navigation bar. Standard navigation drawer (legacy) OK; standard drawer allowed in single-pane layouts. |
-| Large / extra-large | Navigation rail (choose standard vs modal by available horizontal space + number of destinations). Legacy: standard navigation drawer, or a nav rail that transitions into a modal navigation drawer. |
+| Window size class   | Use                                                                                                                                                                                                                                                                                                                                                                            |
+|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Compact             | Navigation bar, or modal navigation rail (nav bar page). Nav drawer page: modal navigation drawer, or swap for navigation bar. Don't use a standard navigation rail (space constraints).                                                                                                                                                                                       |
+| Medium              | Navigation bar **or** navigation rail — "decide based on whether horizontal or vertical space is more important". Nav bar uses **horizontal** items here. Rail page: use rail especially if prioritizing persistent vertical navigation over maximizing vertical content space; with few destinations consider a nav bar instead. Nav drawer: modal, alone or with a nav rail. |
+| Expanded            | Navigation rail, not a navigation bar. Standard navigation drawer (legacy) OK; standard drawer allowed in single-pane layouts.                                                                                                                                                                                                                                                 |
+| Large / extra-large | Navigation rail (choose standard vs modal by available horizontal space + number of destinations). Legacy: standard navigation drawer, or a nav rail that transitions into a modal navigation drawer.                                                                                                                                                                          |
 
 - Navigation bar: 3–5 destinations of equal importance. Fewer than 3 → use tabs. More than 5 → don't use a nav bar; use tabs for related content within a page, or hide navigation behind a menu icon using a **modal expanded navigation rail**.
 - Navigation rail: 3–7 destinations plus an optional FAB. If more than five destinations, consider a modal expanded nav rail.
@@ -34,8 +34,7 @@ Do not use for: accessing single tasks (such as viewing one email); desktop layo
 Destinations don't change — they should be consistent across app screens.
 
 ### 2. Anatomy
-Flexible navigation bar — 7 elements: Container; Icon; Label text; Active indicator; Small badge (optional); Large badge (optional); Large badge label.
-(Guidelines page lists 6: Container, Icon, Label text, Active indicator, Large badge (optional), Small badge (optional).)
+Flexible navigation bar — 7 elements: Container; Icon; Label text; Active indicator; Small badge (optional); Large badge (optional); Large badge label. (Guidelines page lists 6: Container, Icon, Label text, Active indicator, Large badge (optional), Small badge (optional).)
 
 - **Container** — always at the bottom of the product, spans the full length of the window; navigation items are centered within it; has a color fill to provide separation from other content.
 - **Navigation items** — hold the icon, label text, and active indicator for each destination. **Vertical**: text below the icon and indicator. **Horizontal**: icon and text beside each other *inside* the indicator. Horizontal items are centered in the nav bar with outer margins.
@@ -45,18 +44,17 @@ Flexible navigation bar — 7 elements: Container; Icon; Label text; Active indi
 - **Badges (optional)** — in the upper right corner of the destination icon; can contain dynamic information such as the number of new messages. Small badge = indicates an update; large badge = shows the amount of updates. Badges overlap the icon in both vertical and horizontal navigation items.
 
 ### 3. Variants / configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Flexible navigation bar | — | Available |
+| Variant                   | M3        | M3 Expressive                                     |
+|---------------------------|-----------|---------------------------------------------------|
+| Flexible navigation bar   | —         | Available                                         |
 | Navigation bar (baseline) | Available | Not recommended. Use **flexible navigation bar**. |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Navigation item layout | Vertical (default) | Available | Available |
-| Navigation item layout | Horizontal | — | Available |
+| Category               | Configuration      | M3        | M3 Expressive |
+|------------------------|--------------------|-----------|---------------|
+| Navigation item layout | Vertical (default) | Available | Available     |
+| Navigation item layout | Horizontal         | —         | Available     |
 
-Compact windows → vertical items. Medium windows → horizontal items.
-Baseline nav bar configurations: 3 destinations / 4 destinations / 5 destinations.
+Compact windows → vertical items. Medium windows → horizontal items. Baseline nav bar configurations: 3 destinations / 4 destinations / 5 destinations.
 
 ### 4. Placement / measurements
 - Nav bar stretches the **full window width**; container spans **100% of the window width**.
@@ -80,10 +78,7 @@ States: Enabled; Hovered (**8% state layer**); Focused (**10% state layer**); Pr
 - **Cursor**: on hover the active indicator appears in a **reduced state**; on click (active and inactive states) a ripple passes through the indicator; icon switches outlined → filled; icon changes color, becoming darker.
 
 ### 6. Color roles
-Flexible navigation bar (light and dark schemes), 6 roles: **Surface container**; **On-secondary container**; **Secondary**; **Secondary container**; **On-surface variant**; **On-surface variant**.
-Baseline navigation bar, 6 roles: **Surface**; **On secondary container**; **On surface**; **Secondary container**; **On surface variant**; **On surface variant**.
-Badge color roles: see badge specs.
-XR elevated nav bar container options: Surface container / Surface container high / Surface container highest / Tertiary container.
+Flexible navigation bar (light and dark schemes), 6 roles: **Surface container**; **On-secondary container**; **Secondary**; **Secondary container**; **On-surface variant**; **On-surface variant**. Baseline navigation bar, 6 roles: **Surface**; **On secondary container**; **On surface**; **Secondary container**; **On surface variant**; **On surface variant**. Badge color roles: see badge specs. XR elevated nav bar container options: Surface container / Surface container high / Surface container highest / Tertiary container.
 
 ### 8. M3 Expressive update (May 2025)
 A new **flexible navigation bar** was introduced to replace the baseline navigation bar. It's shorter and supports horizontal navigation items in medium windows.
@@ -144,9 +139,7 @@ Collapsed and expanded rails can transition between each other on **any device**
   - In immersive experiences the expanded rail can be hidden entirely, appearing only when the menu icon is selected.
 
 ### 2. Anatomy
-Collapsed + expanded (specs), 9 elements: Container; Menu (optional); FAB or Extended FAB (optional); Icon; Active indicator; Label text; Large badge (optional); Large badge label (optional); Small badge (optional).
-Guidelines list (labelled "10 elements" on the source diagram, but the caption itemizes 11): Container; Menu (optional); Floating action button (FAB) (optional); Icon – active; Label text – active; Active indicator; Icon – inactive; Large badge (optional); Large badge label; Small badge; Label text – inactive.
-Baseline nav rail, 8 elements: Container; Menu icon (optional); Icon; Active indicator; Label text; Large badge label (optional); Large badge (optional); Badge (optional).
+Collapsed + expanded (specs), 9 elements: Container; Menu (optional); FAB or Extended FAB (optional); Icon; Active indicator; Label text; Large badge (optional); Large badge label (optional); Small badge (optional). Guidelines list (labelled "10 elements" on the source diagram, but the caption itemizes 11): Container; Menu (optional); Floating action button (FAB) (optional); Icon – active; Label text – active; Active indicator; Icon – inactive; Large badge (optional); Large badge label; Small badge; Label text – inactive. Baseline nav rail, 8 elements: Container; Menu icon (optional); Icon; Active indicator; Label text; Large badge label (optional); Large badge (optional); Badge (optional).
 
 - **Container** — leading edge of the window (left for LTR, right for RTL). Fill can be **turned off** so the rail appears directly on the surface; if so, ensure all items have a minimum **3:1** color contrast. Must run vertically — don't make it horizontal (use a navigation bar for horizontal navigation).
 - **Menu (optional)** — transitions between collapsed and expanded. Once expanded, the rail can reveal secondary destinations. When expanded, the menu icon should change to represent that it can be collapsed.
@@ -159,20 +152,19 @@ Baseline nav rail, 8 elements: Container; Menu icon (optional); Icon; Active ind
 - Top of the rail can also hold a **logo**, but avoid logos that could be mistaken as buttons; don't use a logo as a menu button to expand the rail.
 
 ### 3. Variants / configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Collapsed navigation rail | — | Available |
-| Expanded navigation rail | — | Available |
+| Variant                    | M3        | M3 Expressive                                       |
+|----------------------------|-----------|-----------------------------------------------------|
+| Collapsed navigation rail  | —         | Available                                           |
+| Expanded navigation rail   | —         | Available                                           |
 | Navigation rail (baseline) | Available | Not recommended. Use **collapsed navigation rail**. |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Expanded layout | Standard (default) | Available as navigation drawer | Available |
-| Expanded layout | Modal | Available as navigation drawer | Available |
-| Expanded behavior | Hide when collapsed | — | Available |
+| Category          | Configuration       | M3                             | M3 Expressive |
+|-------------------|---------------------|--------------------------------|---------------|
+| Expanded layout   | Standard (default)  | Available as navigation drawer | Available     |
+| Expanded layout   | Modal               | Available as navigation drawer | Available     |
+| Expanded behavior | Hide when collapsed | —                              | Available     |
 
-Common layouts (collapsed and expanded), 4 each: three navigation items; three navigation items with a menu; three navigation items with a FAB; three navigation items with a menu and FAB.
-Baseline configurations, 5: with a menu; with a FAB; with menu and FAB, without labels; all destinations with text labels; with menu, FAB, and label text for all destinations.
+Common layouts (collapsed and expanded), 4 each: three navigation items; three navigation items with a menu; three navigation items with a FAB; three navigation items with a menu and FAB. Baseline configurations, 5: with a menu; with a FAB; with menu and FAB, without labels; all destinations with text labels; with menu, FAB, and label text for all destinations.
 
 ### 4. Placement
 - In adaptive layouts, place the rail **outside any panes**, always along the **leading edge** of the window. Don't place it within body content.
@@ -184,8 +176,7 @@ Baseline configurations, 5: with a menu; with a FAB; with menu and FAB, without 
 - When the rail transitions collapsed → expanded, page contents should automatically adjust to fit, and the rail's contents expand to fill the space.
 
 ### 5. States, interaction, motion
-States: Enabled; Hovered; Focused; Pressed (collapsed and expanded).
-Baseline nav rail exposes 8 states: Enabled / Hovered / Focused / Pressed **on active destination**, and Enabled / Hovered / Focused / Pressed **on inactive destination**.
+States: Enabled; Hovered; Focused; Pressed (collapsed and expanded). Baseline nav rail exposes 8 states: Enabled / Hovered / Focused / Pressed **on active destination**, and Enabled / Hovered / Focused / Pressed **on inactive destination**.
 - The navigation item's **target area always spans the full width of the nav rail**, even if the item container hugs its contents.
 - **Selection**: destination screen uses the **top level** transition pattern; the icon becomes filled and the active indicator **expands from the center of the icon**.
 - **Vertical scrolling**: destinations remain visible and fixed. **Horizontal scrolling**: the rail can scroll off-screen or remain fixed; to distinguish content scrolling underneath, use a **divider** or add elevation — **elevating the rail to level 1** creates visual distinction.
@@ -193,9 +184,7 @@ Baseline nav rail exposes 8 states: Enabled / Hovered / Focused / Pressed **on a
 - Touch: on tap the active indicator appears, a ripple passes through the indicator, the icon switches outlined → filled, and the icon and text change color. Hover: the hover state appears as a visual cue that the destination is interactive.
 
 ### 6. Color roles
-Collapsed + expanded (light and dark schemes), 9 roles in anatomy order: **Surface container (optional)**; **On secondary container**; **Secondary container**; **Secondary (vertical) / On secondary container (horizontal)**; **On surface variant**; **On surface variant**; **Error**; **On error**; **Error**.
-Baseline nav rail, 8 roles: **On secondary container**; **Secondary container**; **On surface**; **On surface variant**; **On surface variant**; **Error**; **On error**; **Error**.
-XR elevated nav rail container + FAB pairings: Surface container with **tertiary** FAB; Surface container high with **tertiary fixed dim** FAB; Surface container highest with **tertiary fixed dim** FAB; Tertiary container with **primary** FAB.
+Collapsed + expanded (light and dark schemes), 9 roles in anatomy order: **Surface container (optional)**; **On secondary container**; **Secondary container**; **Secondary (vertical) / On secondary container (horizontal)**; **On surface variant**; **On surface variant**; **Error**; **On error**; **Error**. Baseline nav rail, 8 roles: **On secondary container**; **Secondary container**; **On surface**; **On surface variant**; **On surface variant**; **Error**; **On error**; **Error**. XR elevated nav rail container + FAB pairings: Surface container with **tertiary** FAB; Surface container high with **tertiary fixed dim** FAB; Surface container highest with **tertiary fixed dim** FAB; Tertiary container with **primary** FAB.
 
 ### 8. M3 Expressive update (May 2025)
 A **collapsed** and **expanded** navigation rail have been introduced to replace the baseline nav rail. The **expanded nav rail is meant to replace the navigation drawer**.
@@ -231,8 +220,7 @@ Differences from M2: Behavior — predictive back interaction. Color — new col
 - Labeling: accessibility label is typically the same as the adjacent text label; when visible UI text is ambiguous, be more descriptive (visible "Recent" → "Recent images"). Note: on Android Views (MDC-Android) a more descriptive accessibility label is not available and the role is not announced.
 
 ### XR (navigation rail orbiter)
-Two variants: **contained FAB rail** (a contained FAB within the rail; compact and familiar layout; more subtle, aligns with the baseline navigation bar) and **spatialized FAB rail** (the FAB becomes its own orbiter placed outside the nav rail orbiter; use for higher emphasis and a distinct spatial effect, to emphasize key actions and leverage XR hierarchy).
-Anatomy, 9 elements: Container; Active indicator; Large badge (optional); Badge (optional); Large badge label (optional); Label text; Icon; Embedded or spatialized FAB (optional); Menu icon (optional).
+Two variants: **contained FAB rail** (a contained FAB within the rail; compact and familiar layout; more subtle, aligns with the baseline navigation bar) and **spatialized FAB rail** (the FAB becomes its own orbiter placed outside the nav rail orbiter; use for higher emphasis and a distinct spatial effect, to emphasize key actions and leverage XR hierarchy). Anatomy, 9 elements: Container; Active indicator; Large badge (optional); Badge (optional); Large badge label (optional); Label text; Icon; Embedded or spatialized FAB (optional); Menu icon (optional).
 - Full space → orbiter; home space → regular nav rail on the same plane as body content.
 - **Global context only**: centered along the left or right edge of the app it controls; stays anchored during layout/content changes. **Don't** place a nav rail orbiter in local context or between spatial panels — nav rails are for app-level navigation. For layouts spanning more than two spatial panels, consider a navigation bar orbiter.
 - **Offset positioning** for global actions; **inset positioning** for local actions specific to a spatial panel. Overlap, or sit adjacent to spatial panels with a **20dp margin**.
@@ -257,9 +245,7 @@ Recommended for: apps with **5 or more** top-level destinations; apps with **2 o
 Put the most frequent destinations at the top and group related destinations together.
 
 ### 2. Anatomy
-Specs list, 7 elements: Container; Headline; Label text; Active indicator; Badge label text; Scrim; Icon.
-Guidelines list, 8 elements: Active Indicator; Icon; Label; Badge label; Sheet; Divider; Section label (optional); Scrim.
-Drawers can also include **headers, subheads, and dividers** to organize longer lists.
+Specs list, 7 elements: Container; Headline; Label text; Active indicator; Badge label text; Scrim; Icon. Guidelines list, 8 elements: Active Indicator; Icon; Label; Badge label; Sheet; Divider; Section label (optional); Scrim. Drawers can also include **headers, subheads, and dividers** to organize longer lists.
 
 - **Sheet** — holds all drawer elements; a **side sheet** is the container for both standard and modal drawers. Side-opening drawers are always on the **start edge** (left for LTR, right for RTL).
 - **Active indicator** — a background shape communicating which destination is currently displayed.
@@ -271,20 +257,20 @@ Drawers can also include **headers, subheads, and dividers** to organize longer 
 ### 3. Measurements
 **Standard navigation drawer**
 
-| Attribute | Value |
-|---|---|
-| Container height | 100% |
-| Container width | 360dp |
-| Container shape | 0,16,16,0dp corner radii |
-| Icon size | 24dp |
-| Active indicator height | 56dp |
-| Active indicator shape | 28dp |
-| Active indicator width | 336dp |
-| Horizontal label alignment | Start-aligned |
-| Left padding | 28dp |
-| Right padding | 28dp |
-| Active indicator padding | 12dp |
-| Padding between elements | 0dp |
+| Attribute                  | Value                    |
+|----------------------------|--------------------------|
+| Container height           | 100%                     |
+| Container width            | 360dp                    |
+| Container shape            | 0,16,16,0dp corner radii |
+| Icon size                  | 24dp                     |
+| Active indicator height    | 56dp                     |
+| Active indicator shape     | 28dp                     |
+| Active indicator width     | 336dp                    |
+| Horizontal label alignment | Start-aligned            |
+| Left padding               | 28dp                     |
+| Right padding              | 28dp                     |
+| Active indicator padding   | 12dp                     |
+| Padding between elements   | 0dp                      |
 
 **Modal navigation drawer** — identical to the above, but the source table lists **no Container shape** row: Container height 100%; Container width 360dp; Icon size 24dp; Active indicator height 56dp; Active indicator shape 28dp; Active indicator width 336dp; Horizontal label alignment Start-aligned; Left padding 28dp; Right padding 28dp; Active indicator padding 12dp; Padding between elements 0dp.
 
@@ -307,8 +293,7 @@ States: Enabled; Hovered; Focused; Pressed.
 - Cursor: on hover the hover indicator appears; on click a ripple passes through the indicator; the icon switches outlined → filled; the icon changes color, becoming darker in light theme and lighter in dark theme, to increase contrast.
 
 ### 6. Color roles
-9 roles (light and dark schemes), in anatomy order: **Surface container low**; **On surface variant**; **On secondary container**; **On secondary container**; **Secondary container**; **On secondary container**; **On surface variant**; **On surface variant**; **Scrim**.
-Divider color roles: see divider specs.
+9 roles (light and dark schemes), in anatomy order: **Surface container low**; **On surface variant**; **On secondary container**; **On secondary container**; **Secondary container**; **On secondary container**; **On surface variant**; **On surface variant**; **Scrim**. Divider color roles: see divider specs.
 
 ### 8. M3 Expressive update (May 2025)
 The navigation drawer is **no longer recommended**. Use the **expanded navigation rail** instead.
@@ -349,8 +334,7 @@ Two variants:
 Discriminators vs navigation components: use navigation for distinct pages, tabs for related content within a page. Use tabs instead of a navigation bar when there are fewer than three destinations, or when there are more than five items to organize within a page. Use tabs to group **related** content, **not sequential** content.
 
 ### 2. Anatomy
-Primary tabs, 6 elements: Container; Badge (optional); Icon (optional); Label; Divider; Active indicator.
-Secondary tabs, 5 elements: Container; Badge (optional); Label; Divider; Active indicator.
+Primary tabs, 6 elements: Container; Badge (optional); Icon (optional); Label; Divider; Active indicator. Secondary tabs, 5 elements: Container; Badge (optional); Label; Divider; Active indicator.
 
 - **Container** — holds multiple tabs; contents can be fixed or scrollable; should always extend the **full width of the window** and be divided into **equal sections**, one per tab; defined by a **divider on the bottom edge** to separate it from content below. Content may scroll under the container.
 - **Icon (optional)** — communicates the kind of content within a tab; should be simple and recognizable. Icons alone aren't as effective as text labels at communicating complex content.
@@ -360,19 +344,19 @@ Secondary tabs, 5 elements: Container; Badge (optional); Label; Divider; Active 
 
 ### 3. Measurements
 
-| Attribute | Value |
-|---|---|
-| Container height (label text only) | 48dp |
-| Container height (icon and label text) | 64dp |
-| Icon size | 24dp |
-| Divider height | 1dp |
-| Primary active indicator height | 3dp |
-| Secondary active indicator height | 2dp |
-| Active indicator shape | 3, 3, 0, 0 |
-| Active indicator minimum length | 24dp |
-| Padding between inline icon and text | 8dp |
-| Padding between inline text and badge | 4dp |
-| Overlap of badge on stacked icon | 6dp |
+| Attribute                              | Value      |
+|----------------------------------------|------------|
+| Container height (label text only)     | 48dp       |
+| Container height (icon and label text) | 64dp       |
+| Icon size                              | 24dp       |
+| Divider height                         | 1dp        |
+| Primary active indicator height        | 3dp        |
+| Secondary active indicator height      | 2dp        |
+| Active indicator shape                 | 3, 3, 0, 0 |
+| Active indicator minimum length        | 24dp       |
+| Padding between inline icon and text   | 8dp        |
+| Padding between inline text and badge  | 4dp        |
+| Overlap of badge on stacked icon       | 6dp        |
 
 - Tabs are divided into equal sections, with labels and icons positioned **vertically centered**. The **divider is included in the height, placed inside the container**.
 - **Primary** tab active indicators are **inset 2dp on each side**, have a **fully rounded corner radius**, and a **minimum length of 24dp**.
@@ -386,8 +370,7 @@ Secondary tabs, 5 elements: Container; Badge (optional); Label; Divider; Active 
 - **Scrolling content**: tabs can either be fixed to the top of the screen, or scroll off the screen and return when the user scrolls upward. Don't scroll tabs behind an app bar — when tabs are attached to a component, they should appear and move as a single unit.
 
 ### 5. States, interaction, motion
-By default, tabs inherit **enabled** states with one **active** state. The inactive and active states of a tab can inherit **hover, focus, and pressed** states.
-Primary and secondary tabs each document 8 states: Enabled / Hover / Focused / Pressed on the **active** destination, and Enabled / Hover / Focused / Pressed on the **inactive** destination.
+By default, tabs inherit **enabled** states with one **active** state. The inactive and active states of a tab can inherit **hover, focus, and pressed** states. Primary and secondary tabs each document 8 states: Enabled / Hover / Focused / Pressed on the **active** destination, and Enabled / Hover / Focused / Pressed on the **inactive** destination.
 - **Fixed tabs** display all tabs in a set simultaneously; best for switching between related content quickly (e.g. between transportation methods in a map). Navigate by tapping an individual tab, or swiping left or right in the content area.
 - **Scrollable tabs** — use when a set of tabs cannot fit on screen; allow longer text labels and a larger number of tabs; best for browsing on touch interfaces. Navigate by swiping the set left or right, or by using **arrow/tab**; padding should remain the same with long labels.
 - Touch: a touch ripple appears on tap indicating interaction feedback; the selected indicator becomes active and **shifts into position** once the touch has been engaged.
@@ -395,12 +378,10 @@ Primary and secondary tabs each document 8 states: Enabled / Hover / Focused / P
 - Keyboard/Switch: on tab, a focus indicator appears; engaging the selected tab via Space/Enter in active states takes the user to a new destination; within the tab menu the user can arrow/tab through items, Space/Enter to select, or tab to exit the active state.
 
 ### 6. Color roles
-Primary tabs, 7 roles (light and dark schemes), in anatomy order: **Surface**; **Primary**; **Primary**; **On surface variant**; **On surface variant**; **Outline variant**; **Primary**.
-Secondary tabs, 5 roles: **Surface**; **On surface**; **On surface variant**; **Outline variant**; **Primary**.
+Primary tabs, 7 roles (light and dark schemes), in anatomy order: **Surface**; **Primary**; **Primary**; **On surface variant**; **On surface variant**; **Outline variant**; **Primary**. Secondary tabs, 5 roles: **Surface**; **On surface**; **On surface variant**; **Outline variant**; **Primary**.
 
 ### 8. M3 Expressive update
-Not present on the tabs page (no "M3 Expressive update" section).
-Differences from M2: Color — new color mappings and compatibility with dynamic color. Layout — **icons and labels are now vertically centered within the container**.
+Not present on the tabs page (no "M3 Expressive update" section). Differences from M2: Color — new color mappings and compatibility with dynamic color. Layout — **icons and labels are now vertically centered within the container**.
 
 ### 9. Do / Don't
 - Use tabs to categorize related groups of content into clearly defined sets.
@@ -432,11 +413,7 @@ Differences from M2: Color — new color mappings and compatibility with dynamic
 
 ## Gaps (specs referenced in these pages but whose values are not in the converted text)
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 
 - No `md.sys.*` or `md.comp.*` token identifiers appear anywhere in these four files. All four "Tokens & specs" modules are interactive tables that did not convert (nav bar has two sets, switchable between the navigation bar and the nav items; nav rail has collapsed/expanded plus a separate baseline set; nav drawer has one token set; tabs has per-variant sets).

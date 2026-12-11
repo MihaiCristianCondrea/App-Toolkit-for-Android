@@ -1,5 +1,4 @@
-When creating a Glimmer Stack component, refer to the following source code in
-`Stack.kt`:
+When creating a Glimmer Stack component, refer to the following source code in `Stack.kt`:
 
 
 ```kotlin

@@ -17,6 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
 internal val CHANGELOG_SCREEN = TrackedScreen(name = "Changelog", className = "ChangelogDialog")

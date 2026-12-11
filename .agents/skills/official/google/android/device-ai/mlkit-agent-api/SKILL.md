@@ -27,9 +27,7 @@ metadata:
   - AgentSession
 ---
 
-Targeting **AICore Developer Preview**. This skill provides authoritative
-execution patterns and failure-prevention rules for on-device agentic workflows
-in Android apps.
+Targeting **AICore Developer Preview**. This skill provides authoritative execution patterns and failure-prevention rules for on-device agentic workflows in Android apps.
 
 *** ** * ** ***
 
@@ -47,10 +45,7 @@ dependencies {
     implementation("androidx.appfunctions:appfunctions:1.0.0-alpha13")
 }
 ```
-> \[!IMPORTANT\] Always use official SDK interfaces from
-> `com.google.mlkit.genai.agent.*`, `androidx.appfunctions.*`,
-> `com.google.mlkit.genai.prompt.*`, and `com.google.mlkit.genai.common.*`.
-> Never declare local placeholder interfaces or fallback mocks.
+> \[!IMPORTANT\] Always use official SDK interfaces from `com.google.mlkit.genai.agent.*`, `androidx.appfunctions.*`, `com.google.mlkit.genai.prompt.*`, and `com.google.mlkit.genai.common.*`. Never declare local placeholder interfaces or fallback mocks.
 
 *** ** * ** ***
 
@@ -78,14 +73,9 @@ val runner = AgentRunner(agent)
 
 ## 3. Multi-turn chat and lifecycle (ViewModel)
 
-`AgentSession` preserves conversational history in memory and is **not
-`Parcelable`** . To preserve dialogue history across Android configuration
-changes (such as screen rotation), retain `session` inside an AndroidX
-`ViewModel`.
+`AgentSession` preserves conversational history in memory and is **not `Parcelable`** . To preserve dialogue history across Android configuration changes (such as screen rotation), retain `session` inside an AndroidX `ViewModel`.
 
-When executing single-turn ephemeral queries, managing concurrent
-multi-sessions, or requiring explicit RAM cleanup, you must follow the
-guidelines in [Session lifecycle](references/session_lifecycle.md).
+When executing single-turn ephemeral queries, managing concurrent multi-sessions, or requiring explicit RAM cleanup, you must follow the guidelines in [Session lifecycle](references/session_lifecycle.md).
 
 ```kotlin
 package com.example.app
@@ -148,12 +138,9 @@ class ChatViewModel : ViewModel() {
 ### Essential lifecycle and coroutine rules
 
 1. **`Content` object** : `session.runAsync` and `runner.runSingleTurnAsync` require a `Content` object. Always build it using `Content.builder().text(userPrompt).build()`.
-2. **`textTokens` extension** : `textTokens` is a Kotlin extension function on `Flow<AgentEvent>`. Always include `import
-   com.google.mlkit.genai.agent.textTokens`.
+2. **`textTokens` extension** : `textTokens` is a Kotlin extension function on `Flow<AgentEvent>`. Always include `import com.google.mlkit.genai.agent.textTokens`.
 3. **Session cleanup** : Always invoke `session.close` in `ViewModel.onCleared` to evict conversational RAM and cancel pending tasks.
-4. **`AgentEvent` stream** : When collecting `Flow<AgentEvent>` directly instead of `textTokens`, always include `import
-   com.google.mlkit.genai.agent.AgentEvent`. Match against `AgentEvent.TextMessage(text, isPartial)`, `AgentEvent.FunctionCall(name, args)`, and `AgentEvent.FunctionResponse(name, response)`, and always include an `else
-   -> {}` branch in `when (event)` expressions (`AgentEvent` is non-exhaustive for forward compatibility):
+4. **`AgentEvent` stream** : When collecting `Flow<AgentEvent>` directly instead of `textTokens`, always include `import com.google.mlkit.genai.agent.AgentEvent`. Match against `AgentEvent.TextMessage(text, isPartial)`, `AgentEvent.FunctionCall(name, args)`, and `AgentEvent.FunctionResponse(name, response)`, and always include an `else -> {}` branch in `when (event)` expressions (`AgentEvent` is non-exhaustive for forward compatibility):
 
 ```kotlin
 import com.google.mlkit.genai.agent.AgentEvent
@@ -184,14 +171,9 @@ session.runAsync(content).collect { event ->
 
 ## 4. Tool calling recipe
 
-All tools used with `Agent` originate from Android AppFunctions
-(`@AppFunctionDeclaration`), registered using the declarative path
-(`enableAppFunctions(true)` or `addAppFunctionIds(...)`) or advanced discovery
-(`AppFunctionAgentTools.discover(...)`).
+All tools used with `Agent` originate from Android AppFunctions (`@AppFunctionDeclaration`), registered using the declarative path (`enableAppFunctions(true)` or `addAppFunctionIds(...)`) or advanced discovery (`AppFunctionAgentTools.discover(...)`).
 
-When you need to restrict caller access levels for private in-app tools or wrap
-discovered AppFunctions with human-in-the-loop (HITL) confirmation decorators,
-you must consult [Tools and functions](references/tools_and_functions.md).
+When you need to restrict caller access levels for private in-app tools or wrap discovered AppFunctions with human-in-the-loop (HITL) confirmation decorators, you must consult [Tools and functions](references/tools_and_functions.md).
 
 ### Option A: Declarative AppFunctions path
 
@@ -247,14 +229,11 @@ val runner = AgentRunner(agent)
 ```
 
 - **AppFunction Contract** : Tool methods take domain parameters directly (no framework context parameter required). Returns must be primitives or `@AppFunctionSerializable` data classes (`Map<String, Any?>` isn't supported for AppFunctions).
-- **Restricting Callers with `ACCESS_LEVEL_SELF`** : AppFunctions don't have to be public to external callers. To restrict execution strictly to your app's internal agent (blocking external system assistants and IPC callers), annotate with `@OptIn(ExperimentalAppFunctionsApi::class)` and `@AppFunctionAccessLevel(level = AppFunctionMetadata.ACCESS_LEVEL_SELF,
-  isCompatEnforcementEnabled = true)`.
+- **Restricting Callers with `ACCESS_LEVEL_SELF`** : AppFunctions don't have to be public to external callers. To restrict execution strictly to your app's internal agent (blocking external system assistants and IPC callers), annotate with `@OptIn(ExperimentalAppFunctionsApi::class)` and `@AppFunctionAccessLevel(level = AppFunctionMetadata.ACCESS_LEVEL_SELF, isCompatEnforcementEnabled = true)`.
 
 ### Option B: Advanced discovery and decorator pattern
 
-For inspecting, filtering, or decorating discovered AppFunctions (such as
-Human-in-the-Loop confirmation wrappers using `AgentTool(delegate)`) before
-registering with the agent:
+For inspecting, filtering, or decorating discovered AppFunctions (such as Human-in-the-Loop confirmation wrappers using `AgentTool(delegate)`) before registering with the agent:
 
 ```kotlin
 import com.google.mlkit.genai.agent.Agent
@@ -291,29 +270,17 @@ val agent = Agent.builder()
 
 val runner = AgentRunner(agent)
 ```
-> \[!WARNING\] **Mutual exclusivity** : Configure AppFunctions using either the
-> declarative path (`enableAppFunctions(true)` on `Agent.Builder`) or the
-> advanced path (`AppFunctionAgentTools.discover` passed to `addTools`), but
-> not both. Using both simultaneously triggers a warning and registers
-> duplicate tool schemas.
+> \[!WARNING\] **Mutual exclusivity** : Configure AppFunctions using either the declarative path (`enableAppFunctions(true)` on `Agent.Builder`) or the advanced path (`AppFunctionAgentTools.discover` passed to `addTools`), but not both. Using both simultaneously triggers a warning and registers duplicate tool schemas.
 
 ### Deprecated annotations (@Tool and @Param)
 
-The legacy `@Tool` and `@Param` annotations in
-`com.google.mlkit.genai.schema.annotations.*`, along with
-`AgentTool.fromAnnotatedObject`, `Agent.Builder.addTools(annotatedObject:
-Any)`, and standalone `FunctionTool`, have been deprecated or removed. All tools
-added to `Agent` must originate from
-`@androidx.appfunctions.AppFunctionDeclaration` using
-`Agent.Builder.enableAppFunctions(true)` or `AppFunctionAgentTools.discover`.
+The legacy `@Tool` and `@Param` annotations in `com.google.mlkit.genai.schema.annotations.*`, along with `AgentTool.fromAnnotatedObject`, `Agent.Builder.addTools(annotatedObject: Any)`, and standalone `FunctionTool`, have been deprecated or removed. All tools added to `Agent` must originate from `@androidx.appfunctions.AppFunctionDeclaration` using `Agent.Builder.enableAppFunctions(true)` or `AppFunctionAgentTools.discover`.
 
 *** ** * ** ***
 
 ## 5. Ephemeral single-turn execution
 
-For one-off tasks where conversation history isn't needed (such as summarizing
-text, formatting data, or answering standalone questions), invoke
-`runner.runSingleTurnAsync(content)` directly:
+For one-off tasks where conversation history isn't needed (such as summarizing text, formatting data, or answering standalone questions), invoke `runner.runSingleTurnAsync(content)` directly:
 
 ```kotlin
 import com.google.mlkit.genai.agent.AgentRunner
@@ -337,8 +304,7 @@ fun askQuickQuestion(runner: AgentRunner, question: String): Flow<String> {
 
 ## 6. Error handling and GenAiException reference
 
-Runtime failures during on-device execution (such as model unavailability or
-exceeding maximum turn limits) are emitted or thrown as `GenAiException`:
+Runtime failures during on-device execution (such as model unavailability or exceeding maximum turn limits) are emitted or thrown as `GenAiException`:
 
 ```kotlin
 import com.google.mlkit.genai.common.GenAiException

@@ -1,7 +1,6 @@
 # Motion blur
 
-Motion blur samples times around the current frame and blends the results.
-`@remotion/motion-blur` CAN blur animated content.  
+Motion blur samples times around the current frame and blends the results. `@remotion/motion-blur` CAN blur animated content.  
 `@remotion/transitions` CAN blur presentation movement with its optimized `motionBlur` prop.
 
 ## `<HtmlInCanvasMotionBlur>`
@@ -99,8 +98,6 @@ Keep styling in the scene contents or implement it in a custom HTML-in-canvas pr
 
 ### `shutterAngle` and `samples`
 
-`shutterAngle` accepts values from `0` to `360` and defaults to `180`. `0` disables blur. `360` exposes one frame, `180` half a frame, and `90` a quarter of a frame.
-The exposure time in seconds is `(shutterAngle / 360) / fps`. At 30 fps, `180` gives an exposure time of `1 / 60` second.
+`shutterAngle` accepts values from `0` to `360` and defaults to `180`. `0` disables blur. `360` exposes one frame, `180` half a frame, and `90` a quarter of a frame. The exposure time in seconds is `(shutterAngle / 360) / fps`. At 30 fps, `180` gives an exposure time of `1 / 60` second.
 
-`samples` controls how many snapshots are blended within the exposure time. It defaults to `8` for `<HtmlInCanvasMotionBlur>` and `16` for transition `motionBlur`.
-`samples` MUST be a positive integer. `<HtmlInCanvasMotionBlur>` accepts `1` to `64`. More samples smooth the blur and increase preview and render cost.
+`samples` controls how many snapshots are blended within the exposure time. It defaults to `8` for `<HtmlInCanvasMotionBlur>` and `16` for transition `motionBlur`. `samples` MUST be a positive integer. `<HtmlInCanvasMotionBlur>` accepts `1` to `64`. More samples smooth the blur and increase preview and render cost.

@@ -7,14 +7,14 @@ import { billSummary, conversionSummary } from "../kit/measure.js";
 import { APP } from "../config/identity.js";
 
 /**
- * The Measure tab (route id `numbers`, NumbersScreen.kt): length and angle, conversion and splitting, counting and
+ * The Measure tab (route id `numbers`, MeasureScreen.kt): length and angle, conversion and splitting, counting and
  * timing. Visuals follow ToolkitTileVisuals.kt.
  */
 const TOOLS = {
   ruler: { id: "ruler", title: "Surface Ruler", subtitle: "Measure small objects on screen", icon: "square_foot", shape: "cookie_12sided", palette: "gold", supportsTile: false },
   protractor: { id: "protractor", title: "Protractor", subtitle: "Measure an angle", icon: "architecture", shape: "cookie_9sided", palette: "gold", supportsTile: false },
   bill_splitter: { id: "bill_splitter", title: "Tip & Bill Splitter", subtitle: "Calculate tip and each person's share", icon: "calculate", shape: "soft_burst", palette: "magenta", supportsTile: false },
-  unit_converter: { id: "unit_converter", title: "Unit Converter", subtitle: "Length, weight, temperature, volume and data", icon: "straighten", shape: "cookie_9sided", palette: "gold", supportsTile: false },
+  unit_converter: { id: "unit_converter", title: "Unit Converter", subtitle: "Length, weight, temperature, volume and data", icon: "straighten", shape: "cookie_9sided", palette: "magenta", supportsTile: false },
   counter: { id: "counter", title: "Counter", subtitle: "Tap to add to a running count", icon: "dehaze", shape: "flower", palette: "gold", supportsTile: true },
   reaction_test: { id: "reaction_test", title: "Reaction Test", subtitle: "Test your reflexes with random delays", icon: "timer", shape: "cookie_9sided", palette: "gold", supportsTile: false },
 };
@@ -80,11 +80,15 @@ export default {
     const angle = Math.max(0, Math.min(180, Number(s.protractorAngle ?? 45)));
     const armX = 90 + 65 * Math.cos(angle * Math.PI / 180);
     const armY = 90 - 65 * Math.sin(angle * Math.PI / 180);
-    const sectionTitle = (icon, title) => html`<h2 class="qt-section__title"><md-icon class="sc-rounded" aria-hidden="true">${icon}</md-icon>${title}</h2>`;
+    const sectionAccent = (toolIds) => {
+      const palettes = new Set(toolIds.map((id) => TOOLS[id]?.palette ?? "gold"));
+      return palettes.size === 1 ? [...palettes][0] : "gold";
+    };
+    const sectionTitle = (icon, title, accent = "gold") => html`<h2 class="qt-section__title" data-accent=${accent}><md-icon class="sc-rounded" aria-hidden="true">${icon}</md-icon>${title}</h2>`;
     const widget = (id, extra, visual, detail, actions = nothing) => {
       if (!matches(id)) return nothing;
       const tool = TOOLS[id];
-      return html`<article class="numbers-card mw-widget ${extra}" data-tool=${id}>
+      return html`<article class="numbers-card mw-widget ${extra}" data-tool=${id} data-accent=${tool.palette}>
         <h3 class="mw-title"><button class="mw-open" type="button" @click=${() => open(id)}>${tool.title}</button></h3>
         ${visual}
         <div class="mw-detail">${detail}</div>
@@ -97,7 +101,7 @@ export default {
         ${!Object.keys(TOOLS).some(matches) ? html`<p class="measure-empty" role="status">No tools found. Try another search.</p>` : nothing}
         ${["ruler","protractor"].some(matches) ? html`
         <section class="qt-section">
-          ${sectionTitle("square_foot", "Length & angle")}
+          ${sectionTitle("square_foot", "Length & angle", sectionAccent(["ruler", "protractor"]))}
           <div class="bento-row-2">
             ${widget("ruler", "corner-bento-left", html`
               <div class="mw-visual mw-ruler" aria-hidden="true">
@@ -115,7 +119,7 @@ export default {
         </section>` : nothing}
         ${["unit_converter","bill_splitter"].some(matches) ? html`
         <section class="qt-section">
-          ${sectionTitle("swap_horiz", "Convert & split")}
+          ${sectionTitle("swap_horiz", "Convert & split", sectionAccent(["unit_converter", "bill_splitter"]))}
           <div class="bento-row-2">
             ${widget("unit_converter", "corner-bento-left mw-widget--convert", html`
               <div class="mw-conversion"><span><b>${conversion.input}</b> ${conversion.inputUnit}</span><md-icon aria-hidden="true">swap_vert</md-icon><span><b>${conversion.output ?? "—"}</b> ${conversion.outputUnit}</span></div>
@@ -128,9 +132,9 @@ export default {
         ${s.showAds && !query && ["unit_converter","bill_splitter"].some(matches) ? nativeAdPreview() : nothing}
         ${["counter","reaction_test"].some(matches) ? html`
         <section class="qt-section">
-          ${sectionTitle("timer", "Count & time")}
+          ${sectionTitle("timer", "Count & time", sectionAccent(["counter", "reaction_test"]))}
           <div class="bento-stack">
-            ${matches("counter") ? html`<article class="numbers-card mw-widget mw-widget--counter corner-bento-top" data-tool="counter">
+            ${matches("counter") ? html`<article class="numbers-card mw-widget mw-widget--counter corner-bento-top" data-tool="counter" data-accent=${TOOLS.counter.palette}>
               <header class="mw-counter-header"><h3 class="mw-title"><button class="mw-open" type="button" @click=${() => open("counter")}>Counter</button></h3>
                 <md-text-button class="mw-counter-reset" ?disabled=${count === 0} @click=${() => s.set?.({counterValue: 0})}><md-icon slot="icon">refresh</md-icon>Reset</md-text-button>
               </header>

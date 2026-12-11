@@ -2,33 +2,23 @@
 
 ## The headless dead-end (why we render through Remotion)
 
-Cesium's globe **will not draw in a standalone headless Playwright/Chromium** harness. Verified on
-Apple M4 (ANGLE Metal active, WebGL working): the skybox/stars render, but the globe surface produces
-**zero draw commands** (`scene.frameState.commandList.length === 0`), `globe.tilesLoaded` never goes
-true, and frames come back as the black starfield. No network failures; `sampleTerrainMostDetailed`
-succeeds (terrain data is reachable). Dead-ends tried, all failed:
+Cesium's globe **will not draw in a standalone headless Playwright/Chromium** harness. Verified on Apple M4 (ANGLE Metal active, WebGL working): the skybox/stars render, but the globe surface produces **zero draw commands** (`scene.frameState.commandList.length === 0`), `globe.tilesLoaded` never goes true, and frames come back as the black starfield. No network failures; `sampleTerrainMostDetailed` succeeds (terrain data is reachable). Dead-ends tried, all failed:
 
 - default render loop, manual `scene.render()`, manual `viewer.render()`, headed mode (context-destroyed).
 
-**What works:** render Cesium **through Remotion** — same headless Chrome, but driven by Remotion's frame
-loop with these four non-negotiables:
+**What works:** render Cesium **through Remotion** — same headless Chrome, but driven by Remotion's frame loop with these four non-negotiables:
 
 1. `useDefaultRenderLoop = false` — drive frames by hand.
-2. Per frame call **`viewer.render()`**, NOT `scene.render()`. `viewer.render()` does the full frame
-   (`initializeFrame` → tile streaming → render); `scene.render()` skips frame-init, so tiles never
-   advance and the globe never appears. **This is the single most important line.**
+2. Per frame call **`viewer.render()`**, NOT `scene.render()`. `viewer.render()` does the full frame (`initializeFrame` → tile streaming → render); `scene.render()` skips frame-init, so tiles never advance and the globe never appears. **This is the single most important line.**
 3. `contextOptions: { webgl: { preserveDrawingBuffer: true } }` so Remotion's screenshot captures pixels.
-4. Gate init + every frame with `delayRender(…, {timeoutInMilliseconds})` — tile loading can exceed Remotion's
-   default; use 60–120 s.
+4. Gate init + every frame with `delayRender(…, {timeoutInMilliseconds})` — tile loading can exceed Remotion's default; use 60–120 s.
 
-The standalone `flythrough.html` / `render.mjs` / `probe.mjs` from the original spike are kept only as the
-record of this dead-end. The canonical render path is the Remotion component
-(`../assets/CesiumFlythrough.tsx`).
+The standalone `flythrough.html` / `render.mjs` / `probe.mjs` from the original spike are kept only as the record of this dead-end. The canonical render path is the Remotion component (`../assets/CesiumFlythrough.tsx`).
 
 ## Symptom → fix
 
 | Symptom                                                   | Cause                                                                                                         | Fix                                                                                                 |
-| --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+|-----------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|
 | Frames are black with stars                               | Globe not drawing (headless Playwright, or `scene.render()` used)                                             | Render through Remotion; use `viewer.render()`; `useDefaultRenderLoop=false`.                       |
 | Screenshots blank/transparent                             | No `preserveDrawingBuffer`                                                                                    | `contextOptions:{ webgl:{ preserveDrawingBuffer:true } }`.                                          |
 | "delayRender timed out"                                   | Cold tiles exceed the default                                                                                 | `delayRender(…, {timeoutInMilliseconds: 120000})` + `--timeout=180000`.                             |

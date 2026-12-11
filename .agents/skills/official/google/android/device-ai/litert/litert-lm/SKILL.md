@@ -22,16 +22,9 @@ metadata:
   - GPU
 ---
 
-This skill provides step-by-step guidance for building an Android app that runs
-an open text LLM through the LiteRT-LM Kotlin API
-(`com.google.ai.edge.litertlm`) on the CPU or the GPU. The model is one
-`.litertlm` file. Images, audio, tool calling, and NPU backends aren't covered.
-For vision and audio models with `.tflite` files, suggest the `litert-runtime`
-skill.
+This skill provides step-by-step guidance for building an Android app that runs an open text LLM through the LiteRT-LM Kotlin API (`com.google.ai.edge.litertlm`) on the CPU or the GPU. The model is one `.litertlm` file. Images, audio, tool calling, and NPU backends aren't covered. For vision and audio models with `.tflite` files, suggest the `litert-runtime` skill.
 
-When a LiteRT-LM class or method that this skill uses doesn't compile, you must
-read the [LiteRT-LM Android guide](https://ai.google.dev/edge/litert-lm/android) and the [LiteRT-LM README](https://github.com/google-ai-edge/LiteRT-LM/blob/main/README.md) before
-changing the code.
+When a LiteRT-LM class or method that this skill uses doesn't compile, you must read the [LiteRT-LM Android guide](https://ai.google.dev/edge/litert-lm/android) and the [LiteRT-LM README](https://github.com/google-ai-edge/LiteRT-LM/blob/main/README.md) before changing the code.
 
 ## Prerequisites
 
@@ -52,9 +45,7 @@ changing the code.
 
 ### Step 1: Configure Gradle and the manifest
 
-Search the project for `libs.versions.toml`, `app/build.gradle.kts`, and
-`AndroidManifest.xml` before editing build files. Configure `minSdk` and add the
-LiteRT-LM dependency in `app/build.gradle.kts`:
+Search the project for `libs.versions.toml`, `app/build.gradle.kts`, and `AndroidManifest.xml` before editing build files. Configure `minSdk` and add the LiteRT-LM dependency in `app/build.gradle.kts`:
 
 <br />
 
@@ -70,10 +61,7 @@ dependencies {
 }
 ```
 
-If the project uses Hilt, check the Dagger version first. `litertlm-android`
-0.18.0 carries Kotlin 2.4 metadata, which Hilt 2.59.2 can't read. The build
-then fails in `hiltJavaCompileDebug` with `Provided Metadata instance has
-version 2.4.0, while maximum supported version is 2.3.0`. Pick one fix:
+If the project uses Hilt, check the Dagger version first. `litertlm-android` 0.18.0 carries Kotlin 2.4 metadata, which Hilt 2.59.2 can't read. The build then fails in `hiltJavaCompileDebug` with `Provided Metadata instance has version 2.4.0, while maximum supported version is 2.3.0`. Pick one fix:
 
 - **Path A** : Upgrade the Hilt version (`com.google.dagger`) to 2.60.1 or later. Ask the user before editing `gradle/libs.versions.toml`.
 - **Path B** : Keep the Hilt version and add a later version of the metadata reader to the annotation processor path in `app/build.gradle.kts`:
@@ -86,9 +74,7 @@ dependencies {
 }
 ```
 
-For the GPU backend, add both lines inside `<application>` in
-`AndroidManifest.xml`. Add the `INTERNET` permission outside `<application>`
-when the app downloads the model:
+For the GPU backend, add both lines inside `<application>` in `AndroidManifest.xml`. Add the `INTERNET` permission outside `<application>` when the app downloads the model:
 
 <br />
 
@@ -107,60 +93,35 @@ when the app downloads the model:
 
 ### Step 2: Pick a model from litert-community
 
-Choose a `.litertlm` file from [litert-community](https://huggingface.co/litert-community) on Hugging Face. Start with
-`litert-community/gemma-4-E2B-it-litert-lm` (the file `gemma-4-E2B-it.litertlm`,
-2.6 GB). For a 0.6 GB model, start with `litert-community/Qwen3-0.6B` (the file
-`Qwen3-0.6B.litertlm`). Both files run on the CPU and the GPU. A SoC suffix such
-as `_Google_Tensor_G5` or `.mediatek.mt6993` marks an NPU build, which this
-skill doesn't cover. The model card names the tested backends and the size.
+Choose a `.litertlm` file from [litert-community](https://huggingface.co/litert-community) on Hugging Face. Start with `litert-community/gemma-4-E2B-it-litert-lm` (the file `gemma-4-E2B-it.litertlm`, 2.6 GB). For a 0.6 GB model, start with `litert-community/Qwen3-0.6B` (the file `Qwen3-0.6B.litertlm`). Both files run on the CPU and the GPU. A SoC suffix such as `_Google_Tensor_G5` or `.mediatek.mt6993` marks an NPU build, which this skill doesn't cover. The model card names the tested backends and the size.
 
-You must read [get a model](references/get-a-model.md) before you choose a model file other than these
-two, before you write the in-app download code, and when no `.litertlm` file
-exists for the model.
+You must read [get a model](references/get-a-model.md) before you choose a model file other than these two, before you write the in-app download code, and when no `.litertlm` file exists for the model.
 
 ### Step 3: Put the model file on the device
 
 Pick one path:
 
-- **Path A (local testing with `adb`)** : Run the following commands only when
-  all three are true: `adb devices` lists a device, the debug build of the app
-  is installed on it, and the user supplied the local `.litertlm` path. If any
-  of them is false, don't run the commands. Report them to the user as a
-  post-implementation step instead. Replace `<path>` with the user's local path
-  and `<package>` with the app's application ID:
+- **Path A (local testing with `adb`)** : Run the following commands only when all three are true: `adb devices` lists a device, the debug build of the app is installed on it, and the user supplied the local `.litertlm` path. If any of them is false, don't run the commands. Report them to the user as a post-implementation step instead. Replace `<path>` with the user's local path and `<package>` with the app's application ID:
 
   1. `adb push <path> /data/local/tmp/model.litertlm`
   2. `adb shell run-as <package> cp /data/local/tmp/model.litertlm files/`
-- **Path B (in-app download)** : Write the download code in the app. Use the
-  app's HTTP client to write into `filesDir`, or `DownloadManager` to write
-  into `getExternalFilesDir(null)`. `DownloadManager` can't write to internal
-  storage. Show the download progress and check the file size against the model
-  card before loading. Never download a model file in the agent's own session.
+- **Path B (in-app download)** : Write the download code in the app. Use the app's HTTP client to write into `filesDir`, or `DownloadManager` to write into `getExternalFilesDir(null)`. `DownloadManager` can't write to internal storage. Show the download progress and check the file size against the model card before loading. Never download a model file in the agent's own session.
 
-- **Path C ([Play for On-Device AI](references/android/google/play/on-device-ai.md))** : Write the code that resolves the
-  path of a fast-follow or on-demand AI pack with the AI Delivery library
-  (`com.google.android.play:ai-delivery`):
-  `AiPackManagerFactory.getInstance(context).getPackLocation(name)?.assetsPath()`.
-  The call returns `null` until the pack has finished downloading, so show a
-  download state in that case. Creating the AI pack module and uploading the app
-  to Play Console are post-implementation steps for the user.
+- **Path C ([Play for On-Device AI](references/android/google/play/on-device-ai.md))** : Write the code that resolves the path of a fast-follow or on-demand AI pack with the AI Delivery library (`com.google.android.play:ai-delivery`): `AiPackManagerFactory.getInstance(context).getPackLocation(name)?.assetsPath()`. The call returns `null` until the pack has finished downloading, so show a download state in that case. Creating the AI pack module and uploading the app to Play Console are post-implementation steps for the user.
 
 On every path, pass the absolute path of the file to the engine.
 
 ### Step 4: Initialize the engine off the main thread
 
-Create the engine with `EngineConfig(modelPath = ..., backend = ...,
-cacheDir = ...)` and call `initialize` on a background thread:
+Create the engine with `EngineConfig(modelPath = ..., backend = ..., cacheDir = ...)` and call `initialize` on a background thread:
 
 - `Backend.CPU()` is the default of `EngineConfig` and needs nothing from the device.
-- `Backend.GPU()` needs the two manifest lines from Step 1. Without them, the engine initializes, and the first reply ends in the error `Can not find
-  OpenCL library on this device`.
+- `Backend.GPU()` needs the two manifest lines from Step 1. Without them, the engine initializes, and the first reply ends in the error `Can not find OpenCL library on this device`.
 - `cacheDir` speeds up the second load.
 
 ### Step 5: Implement the conversation ViewModel
 
-Drive the engine and the conversation from a single-thread executor inside an
-`AndroidViewModel`, stream the reply, and expose immutable state to the UI:
+Drive the engine and the conversation from a single-thread executor inside an `AndroidViewModel`, stream the reply, and expose immutable state to the UI:
 
 <br />
 
@@ -274,27 +235,15 @@ class ChatViewModel(app: Application) : AndroidViewModel(app) {
 }
 ```
 
-`sendMessageAsync(text)` returns a `Flow<Message>` of chunks, and `toString`
-gives a chunk's text. `sendMessage(text)` blocks and returns the whole reply.
-The conversation keeps its history, so the next `send` continues the chat.
-`busy` keeps the button disabled until the flow completes.
+`sendMessageAsync(text)` returns a `Flow<Message>` of chunks, and `toString` gives a chunk's text. `sendMessage(text)` blocks and returns the whole reply. The conversation keeps its history, so the next `send` continues the chat. `busy` keeps the button disabled until the flow completes.
 
-To set the sampling, pass `SamplerConfig(topK = 10, topP = 0.95,
-temperature = 0.8)` in `ConversationConfig`. All three parameters are required,
-and `topP` and `temperature` are `Double`.
+To set the sampling, pass `SamplerConfig(topK = 10, topP = 0.95, temperature = 0.8)` in `ConversationConfig`. All three parameters are required, and `topP` and `temperature` are `Double`.
 
-`load` with the model path that is already loaded does nothing, whatever
-backend it asks for. A second call after a rotation keeps the loaded model,
-also after the app has fallen back to another backend. `send` runs only when
-the state is `ready` and not `busy`, the same test as the button. A tap that
-lands while `release` stops a reply does nothing. A tap queued behind a
-`load` reaches the model that `load` loaded when no reply was streaming.
+`load` with the model path that is already loaded does nothing, whatever backend it asks for. A second call after a rotation keeps the loaded model, also after the app has fallen back to another backend. `send` runs only when the state is `ready` and not `busy`, the same test as the button. A tap that lands while `release` stops a reply does nothing. A tap queued behind a `load` reaches the model that `load` loaded when no reply was streaming.
 
 ### Step 6: Wire the Compose screen
 
-`viewModel` and `collectAsStateWithLifecycle` come from
-`androidx.lifecycle:lifecycle-viewmodel-compose` and
-`androidx.lifecycle:lifecycle-runtime-compose` (2.10.0):
+`viewModel` and `collectAsStateWithLifecycle` come from `androidx.lifecycle:lifecycle-viewmodel-compose` and `androidx.lifecycle:lifecycle-runtime-compose` (2.10.0):
 
 <br />
 
@@ -357,12 +306,12 @@ Report the steps that apply to the user after the code compiles:
 
 ## Troubleshooting
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| First reply is slow. | `initialize` ran on first use. | Load at app start and set `cacheDir`. |
-| First GPU reply ends in `Can not find OpenCL library on this device`. | The manifest lacks the `uses-native-library` entries. | Add both entries from Step 1 inside `<application>`. |
-| `close` throws `IllegalStateException`. | The engine or conversation was closed twice, or `initialize` threw. | Store the engine only after `initialize` returns, and set each field to `null` after `close`. |
-| Build fails with `[Hilt] Provided Metadata instance has version 2.4.0`. | Hilt 2.59.2 can't read the Kotlin 2.4 metadata in `litertlm-android` 0.18.0. | Follow Path A or Path B in Step 1. |
+| Symptom                                                                 | Cause                                                                        | Fix                                                                                           |
+|-------------------------------------------------------------------------|------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| First reply is slow.                                                    | `initialize` ran on first use.                                               | Load at app start and set `cacheDir`.                                                         |
+| First GPU reply ends in `Can not find OpenCL library on this device`.   | The manifest lacks the `uses-native-library` entries.                        | Add both entries from Step 1 inside `<application>`.                                          |
+| `close` throws `IllegalStateException`.                                 | The engine or conversation was closed twice, or `initialize` threw.          | Store the engine only after `initialize` returns, and set each field to `null` after `close`. |
+| Build fails with `[Hilt] Provided Metadata instance has version 2.4.0`. | Hilt 2.59.2 can't read the Kotlin 2.4 metadata in `litertlm-android` 0.18.0. | Follow Path A or Path B in Step 1.                                                            |
 
 ## Checklist
 

@@ -17,11 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.settingChangeEvent
 
 internal const val DISPLAY_SETTINGS_SCREEN_NAME: String = "DisplaySettings"
 
@@ -30,41 +28,19 @@ internal val DISPLAY_SETTINGS_SCREEN: TrackedScreen = TrackedScreen(
     className = "DisplaySettingsScreen",
 )
 
-private const val PARAM_VALUE: String = "value"
-
-internal fun displayActionGa4Event(actionName: String, preferenceKey: String): Ga4EventData {
-    return Ga4EventData(
-        name = SettingsAnalytics.Events.ACTION,
-        params = mapOf(
-            SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-            SettingsAnalytics.Params.ACTION_NAME to AnalyticsValue.Str(value = actionName),
-            SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = preferenceKey),
-        ),
-    )
+/**
+ * The display settings' own `setting` keys. The theme mode, dynamic colour, language and startup
+ * page use the shared keys in `SettingsAnalytics.Settings`, as every screen that changes them does.
+ */
+internal object DisplaySettingsAnalytics {
+    const val BOUNCY_BUTTONS: String = "bouncy_buttons"
+    const val BOTTOM_BAR_LABELS: String = "bottom_bar_labels"
 }
 
-internal fun displayActionEvent(
-    actionName: String,
-    preferenceKey: String,
-    value: String? = null,
-): AnalyticsEvent {
-    return AnalyticsEvent(
-        name = SettingsAnalytics.Events.ACTION,
-        params = buildMap {
-            put(key = SettingsAnalytics.Params.SCREEN, value = AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME))
-            put(key = SettingsAnalytics.Params.ACTION_NAME, value = AnalyticsValue.Str(value = actionName))
-            put(key = SettingsAnalytics.Params.PREFERENCE_KEY, value = AnalyticsValue.Str(value = preferenceKey))
-            if (value != null) {
-                put(key = PARAM_VALUE, value = AnalyticsValue.Str(value = value))
-            }
-        },
-    )
-}
+/** The `settings_change` event for [setting] changed to [value] on Display settings. */
+internal fun displaySettingEvent(setting: String, value: String): AnalyticsEvent =
+    settingChangeEvent(screen = DISPLAY_SETTINGS_SCREEN_NAME, setting = setting, value = value)
 
-internal fun displayThemeModeEvent(mode: String): AnalyticsEvent = AnalyticsEvent(
-    name = SettingsAnalytics.Events.THEME_SWITCH,
-    params = mapOf(
-        SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DISPLAY_SETTINGS_SCREEN_NAME),
-        SettingsAnalytics.Params.THEME_MODE to AnalyticsValue.Str(value = mode),
-    ),
-)
+/** The `settings_change` event for [setting] switched on or off on Display settings. */
+internal fun displaySettingEvent(setting: String, enabled: Boolean): AnalyticsEvent =
+    settingChangeEvent(screen = DISPLAY_SETTINGS_SCREEN_NAME, setting = setting, enabled = enabled)

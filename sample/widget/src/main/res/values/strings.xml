@@ -15,8 +15,15 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">Your wallpaper\'s dynamic colors as a grid of labeled chips.</string>
+    <string name="paint_chips_widget_name" translatable="false">Paint Chips</string>
     <string name="widget_apps_description">Quickly open featured apps by Mihai-Cristian Condrea.</string>
+    <string name="widget_apps_empty_message">No apps installed yet.</string>
     <string name="widget_apps_error_message">Unable to load apps right now.</string>
     <string name="widget_apps_error_retry">Try again</string>
+    <string name="widget_apps_header_title">More apps</string>
+    <string name="widget_apps_loading_message">Loading…</string>
+    <string name="widget_apps_open_more_apps">Open More apps in App Toolkit</string>
+    <string name="widget_apps_refresh">Refresh</string>
     <string name="widget_apps_title">Apps by Mihai-Cristian Condrea</string>
 </resources>

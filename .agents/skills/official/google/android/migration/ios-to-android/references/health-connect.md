@@ -1,8 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill maps iOS `HealthKit` constructs and workflows to their Android
-equivalents using the Health Connect library.
+This skill maps iOS `HealthKit` constructs and workflows to their Android equivalents using the Health Connect library.
 
 **Official Reference Links:**
 
@@ -12,8 +11,7 @@ equivalents using the Health Connect library.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS implementation using `HealthKit` is **Mandatory**.
 - **API Requirements:** Health Connect requires Android 14 (API 34) integrated, or Android 8.0+ via the Health Connect app.
@@ -27,19 +25,18 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Term (`HealthKit`) | Android Equivalent (`Health Connect` / `Health Services`) | Definition |
-|---|---|---|
-| `HKHealthStore` | `HealthConnectClient` | The entry point for interacting with historical health data repository. |
-| `HKWorkoutSession` / Live Sensor | `ExerciseClient` / `MeasureClient` (Health Services) | Real-time workout tracking and live sensor streaming on Wear OS / wearable devices. |
-| `HKQuery` | `ReadRecordsRequest` | A request to read specific health records from Health Connect. |
-| `HKObjectType` | `Record` | The base class for all health data types in Health Connect. |
-| `HKQuantityType` | Specific `Record` subclasses | Types like `StepsRecord`, `DistanceRecord`. |
-| `HKSampleQuery` | `healthConnectClient.readRecords` | Querying for specific sample data. |
+| iOS Term (`HealthKit`)           | Android Equivalent (`Health Connect` / `Health Services`) | Definition                                                                          |
+|----------------------------------|-----------------------------------------------------------|-------------------------------------------------------------------------------------|
+| `HKHealthStore`                  | `HealthConnectClient`                                     | The entry point for interacting with historical health data repository.             |
+| `HKWorkoutSession` / Live Sensor | `ExerciseClient` / `MeasureClient` (Health Services)      | Real-time workout tracking and live sensor streaming on Wear OS / wearable devices. |
+| `HKQuery`                        | `ReadRecordsRequest`                                      | A request to read specific health records from Health Connect.                      |
+| `HKObjectType`                   | `Record`                                                  | The base class for all health data types in Health Connect.                         |
+| `HKQuantityType`                 | Specific `Record` subclasses                              | Types like `StepsRecord`, `DistanceRecord`.                                         |
+| `HKSampleQuery`                  | `healthConnectClient.readRecords`                         | Querying for specific sample data.                                                  |
 
 ## Architecture: Health Connect vs. Health Services
 
-When translating an iOS `HealthKit` implementation to Android, you **Must**
-distinguish between historical repository data and real-time sensor streaming:
+When translating an iOS `HealthKit` implementation to Android, you **Must** distinguish between historical repository data and real-time sensor streaming:
 
 1. **Health Connect (`androidx.health.connect:connect-client`)** :
    - **Purpose:** Central on-device repository for historical health and wellness records, aggregation, and cross-app sharing (equivalent to iOS `HKHealthStore`).
@@ -53,8 +50,7 @@ distinguish between historical repository data and real-time sensor streaming:
 
 ## Setup \& Dependencies
 
-You **Must** add the following dependencies to your `build.gradle.kts` file to
-enable Health Connect:
+You **Must** add the following dependencies to your `build.gradle.kts` file to enable Health Connect:
 
 ```kotlin
 dependencies {
@@ -63,8 +59,7 @@ dependencies {
 }
 ```
 
-You **Must** also declare the permissions and package visibility queries you
-need in your `AndroidManifest.xml`. For example:
+You **Must** also declare the permissions and package visibility queries you need in your `AndroidManifest.xml`. For example:
 
 ```xml
 <uses-permission android:name="android.permission.health.READ_STEPS" />
@@ -84,9 +79,7 @@ need in your `AndroidManifest.xml`. For example:
 </queries>
 ```
 
-You **Must** also declare an `<activity-alias>` for permissions rationale in
-`AndroidManifest.xml` so Health Connect recognizes your app as a valid health
-provider and lists it under Health Apps:
+You **Must** also declare an `<activity-alias>` for permissions rationale in `AndroidManifest.xml` so Health Connect recognizes your app as a valid health provider and lists it under Health Apps:
 
 ```xml
 <activity
@@ -126,10 +119,7 @@ provider and lists it under Health Apps:
 
 ### Requesting Health Connect Permissions at the Point of Use
 
-Declaring a launcher is not enough --- it **MUST** be invoked by the action that
-reads health data. Check granted permissions first, request if anything is
-missing, and only fall back to sample data after denial or when the SDK is
-unavailable:
+Declaring a launcher is not enough --- it **MUST** be invoked by the action that reads health data. Check granted permissions first, request if anything is missing, and only fall back to sample data after denial or when the SDK is unavailable:
 
 ```kotlin
 @Composable
@@ -156,30 +146,16 @@ fun HealthSyncButton(viewModel: HealthViewModel, client: HealthConnectClient?) {
 
 ### 1. Initializing the Client \& Checking SDK Status
 
-Map iOS `HKHealthStore` initialization to Android `HealthConnectClient`
-retrieval. You **Must** check SDK availability via
-`HealthConnectClient.getSdkStatus(context)` before initializing or requesting
-permissions.
+Map iOS `HKHealthStore` initialization to Android `HealthConnectClient` retrieval. You **Must** check SDK availability via `HealthConnectClient.getSdkStatus(context)` before initializing or requesting permissions.
 
 - **Input:** Application context.
 - **Output:** `HealthConnectClient` instance (if available) or SDK status error handling.
 
-**iOS**
-`swift
-let healthStore = HKHealthStore()`
+**iOS** `swift let healthStore = HKHealthStore()`
 
-**Android**
-\`\`\`kotlin
-val context = LocalContext.current
-val sdkStatus = HealthConnectClient.getSdkStatus(context)
+**Android** \`\`\`kotlin val context = LocalContext.current val sdkStatus = HealthConnectClient.getSdkStatus(context)
 
-val healthConnectClient = if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) {
-HealthConnectClient.getOrCreate(context)
-} else {
-// Handle SDK_UNAVAILABLE (e.g., prompt user to install Health Connect from Play Store)
-null
-}
-\`\`\`
+val healthConnectClient = if (sdkStatus == HealthConnectClient.SDK_AVAILABLE) { HealthConnectClient.getOrCreate(context) } else { // Handle SDK_UNAVAILABLE (e.g., prompt user to install Health Connect from Play Store) null } \`\`\`
 
 ### 2. Requesting Permissions (User-Initiated \& BAL Compliant)
 
@@ -194,13 +170,7 @@ Map iOS HealthKit authorization to Android Health Connect permission requests.
 - **Input:** Set of permissions to request.
 - **Output:** Permissions granted or denied.
 
-**Android Code Example:**
-\`\`\`kotlin
-@Composable
-fun HealthPermissionScreen(modifier: Modifier = Modifier) {
-val context = LocalContext.current
-// Status holds a string resource ID; the UI resolves it with stringResource().
-var statusRes by remember { mutableIntStateOf(R.string.hc_status_ready) }
+**Android Code Example:** \`\`\`kotlin @Composable fun HealthPermissionScreen(modifier: Modifier = Modifier) { val context = LocalContext.current // Status holds a string resource ID; the UI resolves it with stringResource(). var statusRes by remember { mutableIntStateOf(R.string.hc_status_ready) }
 
     val sdkStatus = remember { HealthConnectClient.getSdkStatus(context) }
     val healthConnectClient = remember {
@@ -246,8 +216,7 @@ var statusRes by remember { mutableIntStateOf(R.string.hc_status_ready) }
         }
     }
 
-}
-\`\`\`
+} \`\`\`
 
 ### 3. Reading Steps Data
 
@@ -256,30 +225,13 @@ Map iOS `HKSampleQuery` for steps to Android `readRecords`.
 - **Input:** Time range and data type.
 - **Output:** List of `StepsRecord`.
 
-**iOS**
-\`\`\`swift
-let stepsType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
-let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
+**iOS** \`\`\`swift let stepsType = HKQuantityType.quantityType(forIdentifier: .stepCount)! let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
 
-let query = HKSampleQuery(sampleType: stepsType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in
-// Process samples
-}
-healthStore.execute(query)
-\`\`\`
+let query = HKSampleQuery(sampleType: stepsType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in // Process samples } healthStore.execute(query) \`\`\`
 
-**Android**
-\`\`\`kotlin
-val request = ReadRecordsRequest(
-recordType = StepsRecord::class,
-timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
-)
+**Android** \`\`\`kotlin val request = ReadRecordsRequest( recordType = StepsRecord::class, timeRangeFilter = TimeRangeFilter.between(startTime, endTime) )
 
-val response = healthConnectClient.readRecords(request)
-for (stepRecord in response.records) {
-val steps = stepRecord.count
-// Process steps
-}
-\`\`\`
+val response = healthConnectClient.readRecords(request) for (stepRecord in response.records) { val steps = stepRecord.count // Process steps } \`\`\`
 
 ### 4. Reading Distance and Heart Rate
 
@@ -288,87 +240,30 @@ Map iOS queries for distance and heart rate to Android equivalents.
 - **Input:** Time range and data type.
 - **Output:** List of records.
 
-**iOS (Distance)**
-`swift
-let distanceType = HKQuantityType.quantityType(forIdentifier: .distanceWalkingRunning)!
-let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
-let query = HKSampleQuery(sampleType: distanceType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in
-// Process samples
-}
-healthStore.execute(query)`
+**iOS (Distance)** `swift let distanceType = HKQuantityType.quantityType(forIdentifier: .distanceWalkingRunning)! let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate) let query = HKSampleQuery(sampleType: distanceType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in // Process samples } healthStore.execute(query)`
 
-**Android Code Example (Distance):**
-\`\`\`kotlin
-val request = ReadRecordsRequest(
-recordType = DistanceRecord::class,
-timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
-)
+**Android Code Example (Distance):** \`\`\`kotlin val request = ReadRecordsRequest( recordType = DistanceRecord::class, timeRangeFilter = TimeRangeFilter.between(startTime, endTime) )
 
-val response = healthConnectClient.readRecords(request)
-for (distanceRecord in response.records) {
-val distanceMeters = distanceRecord.distance.inMeters
-// Process distance
-}
-\`\`\`
+val response = healthConnectClient.readRecords(request) for (distanceRecord in response.records) { val distanceMeters = distanceRecord.distance.inMeters // Process distance } \`\`\`
 
-**iOS (Heart Rate)**
-`swift
-let heartRateType = HKQuantityType.quantityType(forIdentifier: .heartRate)!
-let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
-let query = HKSampleQuery(sampleType: heartRateType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in
-// Process samples
-}
-healthStore.execute(query)`
+**iOS (Heart Rate)** `swift let heartRateType = HKQuantityType.quantityType(forIdentifier: .heartRate)! let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate) let query = HKSampleQuery(sampleType: heartRateType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in // Process samples } healthStore.execute(query)`
 
-**Android Code Example (Heart Rate):**
-\`\`\`kotlin
-val request = ReadRecordsRequest(
-recordType = HeartRateRecord::class,
-timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
-)
+**Android Code Example (Heart Rate):** \`\`\`kotlin val request = ReadRecordsRequest( recordType = HeartRateRecord::class, timeRangeFilter = TimeRangeFilter.between(startTime, endTime) )
 
-val response = healthConnectClient.readRecords(request)
-for (heartRateRecord in response.records) {
-val samples = heartRateRecord.samples
-for (sample in samples) {
-val bpm = sample.beatsPerMinute
-// Process heart rate
-}
-}
-\`\`\`
+val response = healthConnectClient.readRecords(request) for (heartRateRecord in response.records) { val samples = heartRateRecord.samples for (sample in samples) { val bpm = sample.beatsPerMinute // Process heart rate } } \`\`\`
 
 ### 5. Aggregating Data
 
-Map iOS statistics queries to Android `aggregate` requests. This is the
-recommended way to get sums or averages.
+Map iOS statistics queries to Android `aggregate` requests. This is the recommended way to get sums or averages.
 
 - **Input:** Time range and metrics to aggregate.
 - **Output:** Aggregated values.
 
-**iOS**
-`swift
-let stepsType = HKQuantityType.quantityType(forIdentifier: .stepCount)!
-let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
-let query = HKStatisticsQuery(quantityType: stepsType, quantitySamplePredicate: predicate, options: .cumulativeSum) { (query, statistics, error) in
-if let sum = statistics?.sumQuantity() {
-let totalSteps = sum.doubleValue(for: HKUnit.count())
-// Process total steps
-}
-}
-healthStore.execute(query)`
+**iOS** `swift let stepsType = HKQuantityType.quantityType(forIdentifier: .stepCount)! let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate) let query = HKStatisticsQuery(quantityType: stepsType, quantitySamplePredicate: predicate, options: .cumulativeSum) { (query, statistics, error) in if let sum = statistics?.sumQuantity() { let totalSteps = sum.doubleValue(for: HKUnit.count()) // Process total steps } } healthStore.execute(query)`
 
-**Android Code Example:**
-\`\`\`kotlin
-val response = healthConnectClient.aggregate(
-AggregateRequest(
-metrics = setOf(StepsRecord.COUNT_TOTAL, DistanceRecord.DISTANCE_TOTAL),
-timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
-)
-)
+**Android Code Example:** \`\`\`kotlin val response = healthConnectClient.aggregate( AggregateRequest( metrics = setOf(StepsRecord.COUNT_TOTAL, DistanceRecord.DISTANCE_TOTAL), timeRangeFilter = TimeRangeFilter.between(startTime, endTime) ) )
 
-val totalSteps = response\[StepsRecord.COUNT_TOTAL\]
-val totalDistance = response\[DistanceRecord.DISTANCE_TOTAL\]
-\`\`\`
+val totalSteps = response\[StepsRecord.COUNT_TOTAL\] val totalDistance = response\[DistanceRecord.DISTANCE_TOTAL\] \`\`\`
 
 ### 6. Writing Distance and Heart Rate Data
 
@@ -377,42 +272,13 @@ Map iOS writing samples to Android `insertRecords` for Distance and Heart Rate.
 - **Input:** Records with values and time ranges.
 - **Output:** Confirmation of insertion.
 
-**Android Code Example (Distance):**
-\`\`\`kotlin
-val distanceRecord = DistanceRecord(
-distance = 1000.meters,
-startTime = startTime,
-endTime = endTime,
-startZoneOffset = ZoneOffset.UTC,
-endZoneOffset = ZoneOffset.UTC
-)
+**Android Code Example (Distance):** \`\`\`kotlin val distanceRecord = DistanceRecord( distance = 1000.meters, startTime = startTime, endTime = endTime, startZoneOffset = ZoneOffset.UTC, endZoneOffset = ZoneOffset.UTC )
 
-val response = healthConnectClient.insertRecords(listOf(distanceRecord))
-// Handle response.recordIds
-\`\`\`
+val response = healthConnectClient.insertRecords(listOf(distanceRecord)) // Handle response.recordIds \`\`\`
 
-**Android Code Example (Heart Rate):**
-\`\`\`kotlin
-val heartRateRecord = HeartRateRecord(
-startTime = startTime,
-endTime = endTime,
-startZoneOffset = ZoneOffset.UTC,
-endZoneOffset = ZoneOffset.UTC,
-samples = listOf(
-HeartRateRecord.HeartRateSample(
-beatsPerMinute = 72,
-time = startTime
-),
-HeartRateRecord.HeartRateSample(
-beatsPerMinute = 80,
-time = endTime
-)
-)
-)
+**Android Code Example (Heart Rate):** \`\`\`kotlin val heartRateRecord = HeartRateRecord( startTime = startTime, endTime = endTime, startZoneOffset = ZoneOffset.UTC, endZoneOffset = ZoneOffset.UTC, samples = listOf( HeartRateRecord.HeartRateSample( beatsPerMinute = 72, time = startTime ), HeartRateRecord.HeartRateSample( beatsPerMinute = 80, time = endTime ) ) )
 
-val response = healthConnectClient.insertRecords(listOf(heartRateRecord))
-// Handle response.recordIds
-\`\`\`
+val response = healthConnectClient.insertRecords(listOf(heartRateRecord)) // Handle response.recordIds \`\`\`
 
 ### 7. Reading and Writing Sleep Data
 
@@ -421,54 +287,26 @@ Map iOS `categoryType` for sleep to Android `SleepSessionRecord`.
 - **Input:** Time range.
 - **Output:** Sleep records.
 
-**iOS Reading**
-`swift
-let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)!
-let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate)
-let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in
-// Process samples
-}
-healthStore.execute(query)`
+**iOS Reading** `swift let sleepType = HKObjectType.categoryType(forIdentifier: .sleepAnalysis)! let predicate = HKQuery.predicateForSamples(withStart: startDate, end: endDate, options: .strictStartDate) let query = HKSampleQuery(sampleType: sleepType, predicate: predicate, limit: HKObjectQueryNoLimit, sortDescriptors: nil) { (query, samples, error) in // Process samples } healthStore.execute(query)`
 
-**Android Reading**
-\`\`\`kotlin
-val request = ReadRecordsRequest(
-recordType = SleepSessionRecord::class,
-timeRangeFilter = TimeRangeFilter.between(startTime, endTime)
-)
+**Android Reading** \`\`\`kotlin val request = ReadRecordsRequest( recordType = SleepSessionRecord::class, timeRangeFilter = TimeRangeFilter.between(startTime, endTime) )
 
-val response = healthConnectClient.readRecords(request)
-for (sleepRecord in response.records) {
-val startTime = sleepRecord.startTime
-val endTime = sleepRecord.endTime
-// Process sleep session
-}
-\`\`\`
+val response = healthConnectClient.readRecords(request) for (sleepRecord in response.records) { val startTime = sleepRecord.startTime val endTime = sleepRecord.endTime // Process sleep session } \`\`\`
 
-**Android Writing**
-\`\`\`kotlin
-val sleepRecord = SleepSessionRecord(
-startTime = startTime,
-endTime = endTime,
-startZoneOffset = ZoneOffset.UTC,
-endZoneOffset = ZoneOffset.UTC
-)
+**Android Writing** \`\`\`kotlin val sleepRecord = SleepSessionRecord( startTime = startTime, endTime = endTime, startZoneOffset = ZoneOffset.UTC, endZoneOffset = ZoneOffset.UTC )
 
-val response = healthConnectClient.insertRecords(listOf(sleepRecord))
-// Handle response.recordIds
-\`\`\`
+val response = healthConnectClient.insertRecords(listOf(sleepRecord)) // Handle response.recordIds \`\`\`
 
 ### 8. Error Handling
 
-Health Connect operations can fail due to various reasons. You **Must** handle
-these errors gracefully.
+Health Connect operations can fail due to various reasons. You **Must** handle these errors gracefully.
 
-| Error Scenario | Description | Recovery Strategy |
-|---|---|---|
-| `SDK_UNAVAILABLE` | Health Connect is not installed or available. | Prompt the user to install Health Connect from the Play Store. |
-| `SDK_DISABLED` | Health Connect is disabled by the user. | Guide the user to enable Health Connect in system settings. |
-| `SecurityException` | Permission not granted. | Request permissions using the contract or check status. |
-| `RemoteException` | IPC communication failed. | Retry the operation or log the error. |
+| Error Scenario      | Description                                   | Recovery Strategy                                              |
+|---------------------|-----------------------------------------------|----------------------------------------------------------------|
+| `SDK_UNAVAILABLE`   | Health Connect is not installed or available. | Prompt the user to install Health Connect from the Play Store. |
+| `SDK_DISABLED`      | Health Connect is disabled by the user.       | Guide the user to enable Health Connect in system settings.    |
+| `SecurityException` | Permission not granted.                       | Request permissions using the contract or check status.        |
+| `RemoteException`   | IPC communication failed.                     | Retry the operation or log the error.                          |
 
 ## Antipatterns
 

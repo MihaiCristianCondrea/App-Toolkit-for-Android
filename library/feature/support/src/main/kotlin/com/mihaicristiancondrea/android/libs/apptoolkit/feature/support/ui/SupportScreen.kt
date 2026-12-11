@@ -20,59 +20,28 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui
 import android.app.Activity
 import android.content.Context
 import androidx.activity.compose.LocalActivity
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.MoneyOff
-import androidx.compose.material.icons.outlined.Paid
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedCard
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.models.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportPreferenceKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.supportPreferenceTapEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.ShortenLinkConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.contracts.SupportEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.states.SupportUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.views.ads.SupportNativeAdCard
-import kotlinx.collections.immutable.ImmutableMap
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.views.SupportList
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 import org.koin.core.qualifier.named
-
-/** Compatibility entry point that delegates directly to [SupportScreen]. */
-@Composable
-fun SupportComposable() {
-    SupportScreen()
-}
 
 /**
  * The support page: donation tiers bought through Google Play, a web ad link and a native ad. It
@@ -146,156 +115,4 @@ internal fun SupportScreenContent(
             adUnitId = adUnitId,
         )
     }
-}
-
-@Composable
-private fun SupportList(
-    donationOptions: ImmutableMap<String, DonationOption>,
-    isBillingInProgress: Boolean,
-    onDonate: (productId: String) -> Unit,
-    onOpenWebAd: () -> Unit,
-    contentPadding: PaddingValues,
-    adUnitId: String?,
-    modifier: Modifier = Modifier,
-) {
-    LazyColumn(
-        modifier = modifier,
-        contentPadding = contentPadding,
-    ) {
-        animatedItem(key = "support_paid_header") {
-            Text(
-                text = stringResource(id = R.string.paid_support),
-                modifier = Modifier.padding(
-                    start = SizeConstants.LargeSize,
-                    top = SizeConstants.LargeSize,
-                ),
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
-        animatedItem(key = "support_paid_card") {
-            OutlinedCard(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = SizeConstants.LargeSize),
-                shape = RoundedCornerShape(size = SizeConstants.ExtraLargeSize),
-            ) {
-                Column {
-                    Text(
-                        text = stringResource(id = R.string.summary_donations),
-                        modifier = Modifier.padding(all = SizeConstants.LargeSize),
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(horizontal = SizeConstants.LargeSize),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                    ) {
-                        DonationButton(
-                            productId = DonationProductIds.LOW_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_LOW,
-                            option = donationOptions[DonationProductIds.LOW_DONATION],
-                            isBillingInProgress = isBillingInProgress,
-                            onDonate = onDonate,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Spacer(modifier = Modifier.width(SizeConstants.MediumSize))
-                        DonationButton(
-                            productId = DonationProductIds.NORMAL_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_NORMAL,
-                            option = donationOptions[DonationProductIds.NORMAL_DONATION],
-                            isBillingInProgress = isBillingInProgress,
-                            onDonate = onDonate,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(all = SizeConstants.LargeSize),
-                        horizontalArrangement = Arrangement.SpaceEvenly,
-                    ) {
-                        DonationButton(
-                            productId = DonationProductIds.HIGH_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_HIGH,
-                            option = donationOptions[DonationProductIds.HIGH_DONATION],
-                            isBillingInProgress = isBillingInProgress,
-                            onDonate = onDonate,
-                            modifier = Modifier.weight(1f),
-                        )
-                        Spacer(modifier = Modifier.width(SizeConstants.MediumSize))
-                        DonationButton(
-                            productId = DonationProductIds.EXTREME_DONATION,
-                            preferenceKey = SupportPreferenceKeys.DONATE_EXTREME,
-                            option = donationOptions[DonationProductIds.EXTREME_DONATION],
-                            isBillingInProgress = isBillingInProgress,
-                            onDonate = onDonate,
-                            modifier = Modifier.weight(1f),
-                        )
-                    }
-                }
-            }
-        }
-        animatedItem(key = "support_non_paid_header") {
-            Text(
-                text = stringResource(id = R.string.non_paid_support),
-                modifier = Modifier.padding(start = SizeConstants.LargeSize),
-                style = MaterialTheme.typography.titleLarge,
-            )
-        }
-        animatedItem(key = "support_web_ad") {
-            GeneralButton(
-                style = GeneralButtonStyle.Tonal,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(all = SizeConstants.LargeSize),
-                onClick = onOpenWebAd,
-                ga4Event = supportPreferenceTapEvent(
-                    preferenceKey = SupportPreferenceKeys.WEB_AD,
-                    destination = ShortenLinkConstants.LINKVERTISE_APP_DIRECT_LINK,
-                ),
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Paid),
-                label = stringResource(id = R.string.web_ad),
-            )
-        }
-        if (!adUnitId.isNullOrBlank()) {
-            // A native ad enters on its own once it loads, so its item does not.
-            item(key = "support_native_ad") {
-                SupportNativeAdCard(
-                    modifier = Modifier
-                        .padding(all = SizeConstants.LargeSize)
-                        .animateItem(),
-                    adUnitId = adUnitId,
-                )
-            }
-        }
-    }
-}
-
-/** A tier without a one-time offer from Play shows as unavailable and cannot be tapped. */
-@Composable
-private fun DonationButton(
-    productId: String,
-    preferenceKey: String,
-    option: DonationOption?,
-    isBillingInProgress: Boolean,
-    onDonate: (productId: String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val eligibleOption: DonationOption? = option?.takeIf { it.isEligible }
-    GeneralButton(
-        style = GeneralButtonStyle.Tonal,
-        modifier = modifier,
-        onClick = { onDonate(productId) },
-        ga4Event = supportPreferenceTapEvent(
-            preferenceKey = preferenceKey,
-            productId = productId,
-        ),
-        enabled = eligibleOption != null && !isBillingInProgress,
-        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Paid),
-        label = if (eligibleOption != null) {
-            eligibleOption.formattedPrice.orEmpty()
-        } else {
-            stringResource(id = R.string.support_offer_unavailable)
-        },
-    )
 }

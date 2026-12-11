@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
 
@@ -38,5 +39,5 @@ data class IssueReporterUiState(
     val email: String = "",
     val fieldErrors: IssueReportValidation = IssueReportValidation(),
     val submissionState: IssueSubmissionState = IssueSubmissionState.Editing,
-    val deviceInfo: Loadable<String> = Loadable.Empty(),
+    val deviceInfo: Loadable<DeviceInfoUiModel> = Loadable.Empty(),
 )

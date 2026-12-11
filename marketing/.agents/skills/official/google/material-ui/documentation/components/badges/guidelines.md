@@ -66,8 +66,7 @@ _Large badge_
 
 Badges are most commonly used within other components, such as navigation bar, navigation rail, app bars, and tabs.
 
-![Navigation bar with 3 icon buttons. 2 icons buttons have badges and 1 doesn't.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8dp3k-5.png?alt=media&token=9e000d82-46f1-40c5-a9a7-e6b6046e04ae>)
+![Navigation bar with 3 icon buttons. 2 icons buttons have badges and 1 doesn't. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Flvm8dp3k-5.png?alt=media&token=9e000d82-46f1-40c5-a9a7-e6b6046e04ae>)
 
 _In navigation bars, hide the badge once the destination has been selected_
 
@@ -85,8 +84,7 @@ There are two container options for the badge: 
 
 -   Large badge with text
 
-![A small badge on a navigation item.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0womos-07.png?alt=media&token=50e7d36f-b594-4edc-84bd-980b95aa1331>)
+![A small badge on a navigation item. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmg0womos-07.png?alt=media&token=50e7d36f-b594-4edc-84bd-980b95aa1331>)
 
 _A small badge uses only shape to indicate a status change or new notification_
 

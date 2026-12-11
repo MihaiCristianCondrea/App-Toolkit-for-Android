@@ -19,8 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.MoreVert
+import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
@@ -34,10 +35,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
@@ -50,7 +53,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 internal fun OverflowMenu(
     entries: List<DrawerEntry>,
     callbacks: NavigationCallbacks,
-    visible: Boolean
+    visible: Boolean,
+    style: GeneralButtonStyle = GeneralButtonStyle.Text,
 ) {
     if (entries.isEmpty()) return
     var open by remember { mutableStateOf(false) }
@@ -61,8 +65,14 @@ internal fun OverflowMenu(
             modifier = Modifier.graphicsLayer { rotationZ = rotation },
             visible = visible,
             fromRight = true,
-            icon = ToolkitIcon.Vector(Icons.Outlined.MoreVert),
+            icon = IconSource.Vector(Icons.Rounded.MoreVert),
             contentDescription = stringResource(CoreUiR.string.content_description_more_options),
+            style = style,
+            containerColor = if (style == GeneralButtonStyle.Tonal) {
+                MaterialTheme.colorScheme.surfaceContainerHighest
+            } else {
+                null
+            },
             onClick = { open = true },
         )
         DropdownMenu(
@@ -78,7 +88,12 @@ internal fun OverflowMenu(
                 DropdownMenuItem(
                     text = { Text(stringResource(label)) },
                     leadingIcon = {
-                        AnimatedToolkitIcon(icon = icon, clickCount = 0, contentDescription = null)
+                        AnimatedIcon(
+                            icon = icon,
+                            clickCount = 0,
+                            contentDescription = null,
+                            modifier = Modifier.size(size = MaterialTheme.size.medium),
+                        )
                     },
                     onClick = {
                         feedback()

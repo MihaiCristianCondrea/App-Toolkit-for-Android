@@ -20,8 +20,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DefaultIssueReportHistoryDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
+import java.io.IOException
 import java.nio.file.Path
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
@@ -139,6 +141,18 @@ class DefaultIssueReportHistoryRepositoryTest {
         now -= DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS
 
         assertNull(repository.refusalFor(title = "A different title", description = "A different description"))
+    }
+
+    @Test
+    fun `a read IO failure falls back to empty history and a write IO failure is ignored`() = runTest {
+        val store = FakePreferencesDataStore().apply {
+            readFailure = IOException("read failed")
+            writeFailure = IOException("write failed")
+        }
+        val repository = repository(store)
+
+        assertNull(repository.refusalFor(title = TITLE, description = DESCRIPTION))
+        repository.recordSubmission(title = TITLE, description = DESCRIPTION)
     }
 
     private companion object {

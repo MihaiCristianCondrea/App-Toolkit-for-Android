@@ -126,6 +126,8 @@
     <string name="tool_reaction_rating_slow">Relaxed ☕</string>
     <string name="tool_generic_available_summary">This tool is ready for an expanded implementation and now has a Material preview so behavior can be validated before deeper integration.</string>
     <string name="tool_generic_setup_summary">This preview documents the intended behavior while keeping unavailable platform work clearly separated from live tile actions.</string>
+    <string name="tool_material_colors_add_widget">Add Paint Chips widget</string>
+    <string name="tool_material_colors_add_widget_failed">Your home screen couldn\'t add the widget</string>
     <string name="tool_material_colors_android_accent_1">Android accent 1</string>
     <string name="tool_material_colors_android_accent_2">Android accent 2</string>
     <string name="tool_material_colors_android_accent_3">Android accent 3</string>
@@ -236,6 +238,7 @@
     <string name="morse_sos_title">Morse &amp; SOS</string>
     <string name="morse_sos_summary">Send a message with the torch</string>
     <string name="morse_mode">Morse message</string>
+    <string name="morse_clear_message">Clear message</string>
     <string name="bill_rounding">Shares round up to %1$d decimal places.</string>
     <string name="water_failed">Could not play the speaker tone. Try again.</string>
     <string name="signal_guidance">Keep flashing light out of anyone\'s eyes.</string>

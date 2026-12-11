@@ -20,11 +20,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
-import kotlinx.coroutines.flow.Flow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -32,35 +33,27 @@ import kotlinx.coroutines.flow.map
  * Consent and diagnostics preferences stored in the shared `settings` Preferences DataStore.
  *
  * Implements both contracts because they overlap on the usage-and-diagnostics toggle: the consent
- * feature reads it alongside the ad consents, the diagnostics feature also writes it.
+ * feature reads it alongside the ad consents, the diagnostics feature also writes it. A failed
+ * read is thrown to the collector as a [StorageException].
  */
 class DefaultUsageAndDiagnosticsPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : UsageAndDiagnosticsPreferencesDataSource {
 
-    private val usageAndDiagnosticsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_USAGE_AND_DIAGNOSTICS)
-    private val analyticsConsentKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_ANALYTICS_CONSENT)
-    private val adStorageConsentKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_AD_STORAGE_CONSENT)
-    private val adUserDataConsentKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_AD_USER_DATA_CONSENT)
-    private val adPersonalizationConsentKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_AD_PERSONALIZATION_CONSENT)
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
-    override fun settings(default: Boolean): Flow<ConsentSettings> = dataStore.data.map { preferences ->
+    override fun settings(default: Boolean): Flow<ConsentSettings> = preferencesFlow.map { preferences ->
         ConsentSettings(
-            usageAndDiagnostics = preferences[usageAndDiagnosticsKey] ?: default,
-            analyticsConsent = preferences[analyticsConsentKey] ?: default,
-            adStorageConsent = preferences[adStorageConsentKey] ?: default,
-            adUserDataConsent = preferences[adUserDataConsentKey] ?: default,
-            adPersonalizationConsent = preferences[adPersonalizationConsentKey] ?: default,
+            usageAndDiagnostics = preferences[ConsentPreferenceKeys.usageAndDiagnostics] ?: default,
+            analyticsConsent = preferences[ConsentPreferenceKeys.analyticsConsent] ?: default,
+            adStorageConsent = preferences[ConsentPreferenceKeys.adStorageConsent] ?: default,
+            adUserDataConsent = preferences[ConsentPreferenceKeys.adUserDataConsent] ?: default,
+            adPersonalizationConsent = preferences[ConsentPreferenceKeys.adPersonalizationConsent] ?: default,
         )
     }.distinctUntilChanged()
 
     private fun booleanFlow(key: Preferences.Key<Boolean>, default: Boolean): Flow<Boolean> =
-        dataStore.data.map { preferences: Preferences ->
+        preferencesFlow.map { preferences: Preferences ->
             preferences[key] ?: default
         }.distinctUntilChanged()
 
@@ -71,34 +64,34 @@ class DefaultUsageAndDiagnosticsPreferencesDataSource(
     }
 
     override fun usageAndDiagnostics(default: Boolean): Flow<Boolean> =
-        booleanFlow(key = usageAndDiagnosticsKey, default = default)
+        booleanFlow(key = ConsentPreferenceKeys.usageAndDiagnostics, default = default)
 
     override suspend fun saveUsageAndDiagnostics(isChecked: Boolean) =
-        save(key = usageAndDiagnosticsKey, value = isChecked)
+        save(key = ConsentPreferenceKeys.usageAndDiagnostics, value = isChecked)
 
     override fun analyticsConsent(default: Boolean): Flow<Boolean> =
-        booleanFlow(key = analyticsConsentKey, default = default)
+        booleanFlow(key = ConsentPreferenceKeys.analyticsConsent, default = default)
 
     override suspend fun saveAnalyticsConsent(isGranted: Boolean) =
-        save(key = analyticsConsentKey, value = isGranted)
+        save(key = ConsentPreferenceKeys.analyticsConsent, value = isGranted)
 
     override fun adStorageConsent(default: Boolean): Flow<Boolean> =
-        booleanFlow(key = adStorageConsentKey, default = default)
+        booleanFlow(key = ConsentPreferenceKeys.adStorageConsent, default = default)
 
     override suspend fun saveAdStorageConsent(isGranted: Boolean) =
-        save(key = adStorageConsentKey, value = isGranted)
+        save(key = ConsentPreferenceKeys.adStorageConsent, value = isGranted)
 
     override fun adUserDataConsent(default: Boolean): Flow<Boolean> =
-        booleanFlow(key = adUserDataConsentKey, default = default)
+        booleanFlow(key = ConsentPreferenceKeys.adUserDataConsent, default = default)
 
     override suspend fun saveAdUserDataConsent(isGranted: Boolean) =
-        save(key = adUserDataConsentKey, value = isGranted)
+        save(key = ConsentPreferenceKeys.adUserDataConsent, value = isGranted)
 
     override fun adPersonalizationConsent(default: Boolean): Flow<Boolean> =
-        booleanFlow(key = adPersonalizationConsentKey, default = default)
+        booleanFlow(key = ConsentPreferenceKeys.adPersonalizationConsent, default = default)
 
     override suspend fun saveAdPersonalizationConsent(isGranted: Boolean) =
-        save(key = adPersonalizationConsentKey, value = isGranted)
+        save(key = ConsentPreferenceKeys.adPersonalizationConsent, value = isGranted)
 
     override suspend fun saveAll(
         usageAndDiagnostics: Boolean,
@@ -108,11 +101,11 @@ class DefaultUsageAndDiagnosticsPreferencesDataSource(
         adPersonalizationConsent: Boolean,
     ) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[usageAndDiagnosticsKey] = usageAndDiagnostics
-            preferences[analyticsConsentKey] = analyticsConsent
-            preferences[adStorageConsentKey] = adStorageConsent
-            preferences[adUserDataConsentKey] = adUserDataConsent
-            preferences[adPersonalizationConsentKey] = adPersonalizationConsent
+            preferences[ConsentPreferenceKeys.usageAndDiagnostics] = usageAndDiagnostics
+            preferences[ConsentPreferenceKeys.analyticsConsent] = analyticsConsent
+            preferences[ConsentPreferenceKeys.adStorageConsent] = adStorageConsent
+            preferences[ConsentPreferenceKeys.adUserDataConsent] = adUserDataConsent
+            preferences[ConsentPreferenceKeys.adPersonalizationConsent] = adPersonalizationConsent
         }
     }
 }

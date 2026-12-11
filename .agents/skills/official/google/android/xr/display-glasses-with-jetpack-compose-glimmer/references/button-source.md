@@ -1,5 +1,4 @@
-When creating a Glimmer Button component, refer to the following source code in
-`Button.kt`:
+When creating a Glimmer Button component, refer to the following source code in `Button.kt`:
 
 
 ```kotlin

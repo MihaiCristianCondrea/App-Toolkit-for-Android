@@ -18,24 +18,26 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DisplayPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.coroutines.flow.Flow
 
 /**
- * Reads and writes display preferences through the preference store. Writes throw
+ * Reads and writes display preferences through the preference store. Read and write failures throw
  * [com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException] when the store fails.
  */
 class DefaultDisplayPreferencesRepository(
     private val preferences: DisplayPreferencesDataSource,
 ) : DisplayPreferencesRepository {
 
-    override val showBottomBarLabels: Flow<Boolean> = preferences.showBottomBarLabels
+    override val showBottomBarLabels: Flow<Boolean> = preferences.showBottomBarLabels.asStorageFlow()
 
-    override val bouncyButtons: Flow<Boolean> = preferences.bouncyButtons
+    override val bouncyButtons: Flow<Boolean> = preferences.bouncyButtons.asStorageFlow()
 
-    override val language: Flow<String> = preferences.language
+    override val language: Flow<String> = preferences.language.asStorageFlow()
 
-    override fun startupPage(default: String): Flow<String> = preferences.startupPage(default = default)
+    override fun startupPage(default: String): Flow<String> =
+        preferences.startupPage(default = default).asStorageFlow()
 
     override suspend fun setShowBottomBarLabels(show: Boolean): Unit = storageCall {
         preferences.saveShowBottomBarLabels(show)

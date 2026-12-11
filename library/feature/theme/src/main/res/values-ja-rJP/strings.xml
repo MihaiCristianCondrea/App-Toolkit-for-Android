@@ -29,4 +29,8 @@
     <string name="weather_effect_off">オフ</string>
     <string name="weather_effect_rain">雨</string>
     <string name="weather_effect_info">自動では、クリスマスパレットの使用中に雪が降ります。雪と雨はどのパレットでも降ります。</string>
+    <string name="color_palette">カラーパレット</string>
+    <string name="screen_and_display_settings">画面と表示設定。</string>
+    <string name="summary_dark_theme">暗いテーマは、バッテリー寿命を大幅に延長するために深い背景を活用します。それをアクティブにするには、Androidのシステムマネージャーに移動して、希望するテーマを選択してください</string>
+    <string name="theme_mode">テーマモード</string>
 </resources>

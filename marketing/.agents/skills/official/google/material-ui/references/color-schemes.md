@@ -29,21 +29,21 @@ Customize how dynamic color appears by: setting the color source; adding static 
 
 ### 2. Anatomy: essential terms
 
-| Term | Definition |
-|---|---|
-| **Color role** | Like the "numbers" on a paint-by-number canvas; assigned to specific UI elements. Semantic names like **primary**, **on primary**, **primary container**, with matching color tokens. |
-| **Dynamic color** | Takes a single color from a user's wallpaper or in-app content and creates an accessible color scheme assigned to UI elements. If wallpaper/content changes, UI colors change to match. |
-| **Static color** | UI colors that don't change based on wallpaper or in-app content. Hand-picked or generated in tools like Material Theme Builder. Once assigned to color roles and UX elements, colors remain constant. |
-| **Baseline static color** | The default static color scheme for Material products. |
-| **Color scheme** | All of a product's colors, color roles, and color relationships across light and dark themes. Two kinds: static, dynamic. |
+| Term                      | Definition                                                                                                                                                                                             |
+|---------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Color role**            | Like the "numbers" on a paint-by-number canvas; assigned to specific UI elements. Semantic names like **primary**, **on primary**, **primary container**, with matching color tokens.                  |
+| **Dynamic color**         | Takes a single color from a user's wallpaper or in-app content and creates an accessible color scheme assigned to UI elements. If wallpaper/content changes, UI colors change to match.                |
+| **Static color**          | UI colors that don't change based on wallpaper or in-app content. Hand-picked or generated in tools like Material Theme Builder. Once assigned to color roles and UX elements, colors remain constant. |
+| **Baseline static color** | The default static color scheme for Material products.                                                                                                                                                 |
+| **Color scheme**          | All of a product's colors, color roles, and color relationships across light and dark themes. Two kinds: static, dynamic.                                                                              |
 
 **HCT color space** — the system uses HCT, defining all colors by three dimensions: hue, chroma, and tone. Changing HCT values lets you manipulate colors in **flexible but predictable** ways. Unlike other color spaces (HSL, RGB), HCT allows manipulation of hue and chroma **without affecting tone**.
 
-| Dimension | Definition | Range |
-|---|---|---|
-| **Hue** | Perception of a color as red, orange, yellow, green, blue, violet, etc. Circular spectrum (0 and 360 are the same hue). | 0–360 |
-| **Chroma** | How colorful or neutral (grey, black, white) a color appears. 0 = completely grey/black/white; infinity = most vibrant, though HCT chroma tops out at **roughly 120**. Different hues and tones have different maximal chroma values (biological + screen rendering limits). | 0 → ~120 |
-| **Tone** | How light or dark a color appears (sometimes called luminance). 0 = pure black / no luminance; 100 = pure white / complete luminance. **Crucial for visual accessibility because it determines contrast: colors with a greater difference in tone create higher contrast, a smaller difference creates lower contrast.** | 0–100 |
+| Dimension  | Definition                                                                                                                                                                                                                                                                                                               | Range    |
+|------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------|
+| **Hue**    | Perception of a color as red, orange, yellow, green, blue, violet, etc. Circular spectrum (0 and 360 are the same hue).                                                                                                                                                                                                  | 0–360    |
+| **Chroma** | How colorful or neutral (grey, black, white) a color appears. 0 = completely grey/black/white; infinity = most vibrant, though HCT chroma tops out at **roughly 120**. Different hues and tones have different maximal chroma values (biological + screen rendering limits).                                             | 0 → ~120 |
+| **Tone**   | How light or dark a color appears (sometimes called luminance). 0 = pure black / no luminance; 100 = pure white / complete luminance. **Crucial for visual accessibility because it determines contrast: colors with a greater difference in tone create higher contrast, a smaller difference creates lower contrast.** | 0–100    |
 
 ### 3. Sizes, variants, configurations: the generation pipeline
 
@@ -81,11 +81,11 @@ Custom components can support contrast levels by using Material's appropriate co
 
 **Three levels of contrast.** In addition to light and dark theme, color roles support three contrast levels so people can select the one best suiting their vision needs. Contrasts are also tokenized. Contrast settings are automatically applied to **both** light and dark themes.
 
-| Level | Spec |
-|---|---|
-| **Standard** (default) | Emphasizes visual hierarchy using high and low contrast elements. The baseline color scheme already uses mixed levels of contrast to reduce cognitive load. |
-| **Medium** | Provides a **minimum contrast ratio of 3:1** for those who need more contrast but may experience visual discomfort with higher contrasts from effects like halation. |
-| **High** | Further emphasizes essential elements with a **7:1 contrast ratio** to reduce visual distractions and enable focus. Example: high contrast is applied to the content in a card **but not** the card container. |
+| Level                  | Spec                                                                                                                                                                                                           |
+|------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Standard** (default) | Emphasizes visual hierarchy using high and low contrast elements. The baseline color scheme already uses mixed levels of contrast to reduce cognitive load.                                                    |
+| **Medium**             | Provides a **minimum contrast ratio of 3:1** for those who need more contrast but may experience visual discomfort with higher contrasts from effects like halation.                                           |
+| **High**               | Further emphasizes essential elements with a **7:1 contrast ratio** to reduce visual distractions and enable focus. Example: high contrast is applied to the content in a card **but not** the card container. |
 
 People with vision disabilities may choose medium or high contrast options for better support.
 
@@ -116,13 +116,13 @@ Affected components: Badges; Bottom app bar; Buttons (Buttons, Extended FAB, FAB
 
 ### Resources
 
-| Type | Link | Status |
-|---|---|---|
-| Design | Design Kit (Figma) | Available |
+| Type           | Link                        | Status    |
+|----------------|-----------------------------|-----------|
+| Design         | Design Kit (Figma)          | Available |
 | Implementation | Android Views (MDC-Android) | Available |
-| Implementation | Jetpack Compose | Available |
-| Implementation | Flutter | Available |
-| Tools | Material Theme Builder | Available |
+| Implementation | Jetpack Compose             | Available |
+| Implementation | Flutter                     | Available |
+| Tools          | Material Theme Builder      | Available |
 
 ---
 
@@ -140,13 +140,13 @@ Diagrams also reference **optional add-on roles for surface colors and fixed acc
 
 ### 2. Anatomy: naming vocabulary
 
-| Word in role name | Meaning |
-|---|---|
-| **Surface** | A role used for backgrounds and large, low-emphasis areas of the screen. |
-| **Primary, Secondary, Tertiary** | Accent color roles used to emphasize or de-emphasize foreground elements. |
-| **Container** | Roles used as a **fill color for foreground elements like buttons**. **They should not be used for text or icons.** |
-| **On** | A color for text or icons *on top* of its paired parent color. E.g. **on primary** is used for text and icons against the **primary** fill color. |
-| **Variant** | A lower-emphasis alternative to its non-variant pair. E.g. **outline variant** is a less emphasized version of **outline**. |
+| Word in role name                | Meaning                                                                                                                                           |
+|----------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Surface**                      | A role used for backgrounds and large, low-emphasis areas of the screen.                                                                          |
+| **Primary, Secondary, Tertiary** | Accent color roles used to emphasize or de-emphasize foreground elements.                                                                         |
+| **Container**                    | Roles used as a **fill color for foreground elements like buttons**. **They should not be used for text or icons.**                               |
+| **On**                           | A color for text or icons *on top* of its paired parent color. E.g. **on primary** is used for text and icons against the **primary** fill color. |
+| **Variant**                      | A lower-emphasis alternative to its non-variant pair. E.g. **outline variant** is a less emphasized version of **outline**.                       |
 
 ### 3. Variants: the full role inventory
 
@@ -156,57 +156,57 @@ Diagrams also reference **optional add-on roles for surface colors and fixed acc
 - **Tertiary roles**: smaller elements that need special emphasis but don't require immediate attention, such as a badge or notification.
 
 **Primary** — use for the most prominent components across the UI, such as the FAB, high-emphasis buttons, and active states.
-| Role | Use |
-|---|---|
-| Primary | High-emphasis fills, texts, and icons against surface |
-| On primary | Text and icons against primary |
-| Primary container | Standout fill color against surface, for key components like FAB |
-| On primary container | Text and icons against primary container |
+| Role                 | Use                                                              |
+|----------------------|------------------------------------------------------------------|
+| Primary              | High-emphasis fills, texts, and icons against surface            |
+| On primary           | Text and icons against primary                                   |
+| Primary container    | Standout fill color against surface, for key components like FAB |
+| On primary container | Text and icons against primary container                         |
 
 **Secondary** (four roles) — use for less prominent components such as filter chips.
-| Role | Use |
-|---|---|
-| Secondary | Less prominent fills, text, and icons against surface |
-| On secondary | Text and icons against secondary |
-| Secondary container | Less prominent fill color against surface, for recessive components like tonal buttons |
-| On secondary container | Text and icons against secondary container |
+| Role                   | Use                                                                                    |
+|------------------------|----------------------------------------------------------------------------------------|
+| Secondary              | Less prominent fills, text, and icons against surface                                  |
+| On secondary           | Text and icons against secondary                                                       |
+| Secondary container    | Less prominent fill color against surface, for recessive components like tonal buttons |
+| On secondary container | Text and icons against secondary container                                             |
 
 **Tertiary** (four roles) — use for contrasting accents that balance primary and secondary colors, or bring heightened attention to an element such as an input field. Tertiary roles can be applied at the designer's discretion; they're intended to support broader color expression.
-| Role | Use |
-|---|---|
-| Tertiary | Complementary fills, text, and icons against surface |
-| On tertiary | Text and icons against tertiary |
-| Tertiary container | Complementary container color against surface, for components like input fields |
-| On tertiary container | Text and icons against tertiary container |
+| Role                  | Use                                                                             |
+|-----------------------|---------------------------------------------------------------------------------|
+| Tertiary              | Complementary fills, text, and icons against surface                            |
+| On tertiary           | Text and icons against tertiary                                                 |
+| Tertiary container    | Complementary container color against surface, for components like input fields |
+| On tertiary container | Text and icons against tertiary container                                       |
 
 **Error** (four roles) — use to communicate error states, such as an incorrect password entered into a text field. **Error is an example of a static color** (it doesn't change even in dynamic color schemes); error roles are made static by default with any dynamic color scheme, but **still adapt to light and dark theme**.
-| Role | Use |
-|---|---|
-| Error | Attention-grabbing color against surface for fills, icons, and text, indicating urgency |
-| On error | Text and icons against error |
-| Error container | Attention-grabbing fill color against surface |
-| On error container | Text and icons against error container |
+| Role               | Use                                                                                     |
+|--------------------|-----------------------------------------------------------------------------------------|
+| Error              | Attention-grabbing color against surface for fills, icons, and text, indicating urgency |
+| On error           | Text and icons against error                                                            |
+| Error container    | Attention-grabbing fill color against surface                                           |
+| On error container | Text and icons against error container                                                  |
 
 **Surface** — use for more neutral backgrounds, and container colors for components like cards, sheets, and dialogs. **Three surface roles:**
-| Role | Use |
-|---|---|
-| Surface | Default color for backgrounds |
-| On surface | Text and icons against any **surface** or **surface container** color |
+| Role               | Use                                                                                            |
+|--------------------|------------------------------------------------------------------------------------------------|
+| Surface            | Default color for backgrounds                                                                  |
+| On surface         | Text and icons against any **surface** or **surface container** color                          |
 | On surface variant | Lower-emphasis color for text and icons against any **surface** or **surface container** color |
 
 **Five surface container roles**, named by level of emphasis: **Surface container lowest** (lowest-emphasis container color), **Surface container low** (low-emphasis), **Surface container** (default container color), **Surface container high** (high-emphasis), **Surface container highest** (highest-emphasis). **Surface container is the default role**; the others are especially helpful for creating hierarchy and nested containers in layouts for expanded screens.
 
 **Inverse colors** — applied selectively to components to achieve colors that are the reverse of the surrounding UI, creating a contrasting effect.
-| Role | Use |
-|---|---|
-| Inverse surface | Background fills for elements which contrast against surface |
-| Inverse on surface | Text and icons against inverse surface |
-| Inverse primary | Actionable elements, such as text buttons, against inverse surface |
+| Role               | Use                                                                |
+|--------------------|--------------------------------------------------------------------|
+| Inverse surface    | Background fills for elements which contrast against surface       |
+| Inverse on surface | Text and icons against inverse surface                             |
+| Inverse primary    | Actionable elements, such as text buttons, against inverse surface |
 
 **Outline** — two outline colors to be used against a surface.
-| Role | Use |
-|---|---|
-| Outline | Important boundaries, such as a text field outline |
+| Role            | Use                                                                                   |
+|-----------------|---------------------------------------------------------------------------------------|
+| Outline         | Important boundaries, such as a text field outline                                    |
 | Outline variant | Decorative elements, such as dividers, and when other elements provide 4.5:1 contrast |
 
 **Add-on color roles** — "Most products won't need to use these add-on color roles. However, some products require the greater flexibility and control that add-on roles provide. **If you aren't sure whether your product should use the add-on roles, it probably shouldn't and you can ignore them.**"
@@ -216,9 +216,9 @@ Diagrams also reference **optional add-on roles for surface colors and fixed acc
 *On fixed accent colors:* **On fixed** colors are for text and icons sitting on top of the corresponding fixed color (e.g. **on primary fixed** on **primary fixed**). **On fixed variant** colors are for text and icons needing **lower emphasis** against the corresponding fixed color (e.g. **on primary fixed variant** for low-emphasis text/icons against **primary fixed**). Same usage applies for secondary and tertiary equivalents.
 
 *Bright and dim surface roles* — two add-on surface roles:
-| Role | Use |
-|---|---|
-| Surface dim | Dimmest surface color in light and dark themes |
+| Role           | Use                                              |
+|----------------|--------------------------------------------------|
+| Surface dim    | Dimmest surface color in light and dark themes   |
 | Surface bright | Brightest surface color in light and dark themes |
 
 Inversion behavior: default **surface** automatically inverts between themes (light color in light theme, flips to dark in dark theme). **Surface bright** and **surface dim** invert differently — they **keep their relative brightness across both light and dark theme**. With default **surface**, the mapped area is the brightest in light theme and the dimmest in dark theme; with **surface bright**, the mapped area is the brightest in **both** themes.
@@ -233,29 +233,29 @@ Inversion behavior: default **surface** automatically inverts between themes (li
 
 ### 6. Color role mapping: worked component examples
 
-| Component / part | Role |
-|---|---|
-| Filled button container | Primary |
-| Filled button text | On primary |
-| FAB container | Primary container |
-| FAB text and icon | On primary container |
-| FAB container (fixed variant) | Primary fixed |
-| Icon button container (fixed dim example) | Primary fixed dim |
-| Icon button container | Secondary container |
-| Icon on that icon button | On secondary container |
-| Selected element background | Tertiary container |
-| Selected element text | On tertiary container |
-| Snackbar background | Inverse surface |
-| Snackbar text | Inverse on surface |
-| Snackbar text button | Inverse primary |
-| Text field container border | Outline |
-| List item divider line | Outline variant |
-| Main app background (body region) | Surface |
-| Navigation bar / navigation region background | Surface container |
-| Navigation rail background (large screen example) | Surface dim |
-| Chat window background (large screen example) | Surface bright |
-| Custom banner, deemphasized text | On primary fixed variant |
-| Custom banner, emphasized text | On primary fixed |
+| Component / part                                  | Role                     |
+|---------------------------------------------------|--------------------------|
+| Filled button container                           | Primary                  |
+| Filled button text                                | On primary               |
+| FAB container                                     | Primary container        |
+| FAB text and icon                                 | On primary container     |
+| FAB container (fixed variant)                     | Primary fixed            |
+| Icon button container (fixed dim example)         | Primary fixed dim        |
+| Icon button container                             | Secondary container      |
+| Icon on that icon button                          | On secondary container   |
+| Selected element background                       | Tertiary container       |
+| Selected element text                             | On tertiary container    |
+| Snackbar background                               | Inverse surface          |
+| Snackbar text                                     | Inverse on surface       |
+| Snackbar text button                              | Inverse primary          |
+| Text field container border                       | Outline                  |
+| List item divider line                            | Outline variant          |
+| Main app background (body region)                 | Surface                  |
+| Navigation bar / navigation region background     | Surface container        |
+| Navigation rail background (large screen example) | Surface dim              |
+| Chat window background (large screen example)     | Surface bright           |
+| Custom banner, deemphasized text                  | On primary fixed variant |
+| Custom banner, emphasized text                    | On primary fixed         |
 
 ### 9. Do / Don't
 
@@ -301,11 +301,11 @@ Onboarding note: **working with static color will be the most like other color w
 
 ### 3. Variants: side by side
 
-| | Static (baseline) | Dynamic |
-|---|---|---|
-| Behavior | Colors won't ever change based on user input or in-app content. Material provides a static baseline scheme including default color assignments and mappings. | Automatically creates an accessible color scheme based on a specific source color. |
-| **What you get** | ✓ Accessible colors · ✓ Pre-made baseline color scheme · ✓ Colors that won't break an M2 app · ✓ Ability to easily update to dynamic color in the future | ✓ Accessible colors · ✓ Personalized colors that change based on a user's wallpaper or in-app content · ✓ Ability to use advanced customizations like chroma fidelity to alter the dynamic color output · ✓ User-controlled contrast settings |
-| **What you don't get** | ✗ Personalized colors · ✗ Colors that change based on user's wallpaper or in-app content · ✗ User-controlled contrast settings | ✗ Exact same UI colors across all devices |
+|                        | Static (baseline)                                                                                                                                            | Dynamic                                                                                                                                                                                                                                       |
+|------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Behavior               | Colors won't ever change based on user input or in-app content. Material provides a static baseline scheme including default color assignments and mappings. | Automatically creates an accessible color scheme based on a specific source color.                                                                                                                                                            |
+| **What you get**       | ✓ Accessible colors · ✓ Pre-made baseline color scheme · ✓ Colors that won't break an M2 app · ✓ Ability to easily update to dynamic color in the future     | ✓ Accessible colors · ✓ Personalized colors that change based on a user's wallpaper or in-app content · ✓ Ability to use advanced customizations like chroma fidelity to alter the dynamic color output · ✓ User-controlled contrast settings |
+| **What you don't get** | ✗ Personalized colors · ✗ Colors that change based on user's wallpaper or in-app content · ✗ User-controlled contrast settings                               | ✗ Exact same UI colors across all devices                                                                                                                                                                                                     |
 
 **Use static (baseline) color if:**
 - You're not ready to implement dynamic color (though it'll be easy to switch when you are)
@@ -444,11 +444,11 @@ Baseline scheme colors are documented as swatch sets for **light theme** and **d
 
 **Apply, define, or adjust colors to create a fine-tuned, unique color experience.** From changing a component's default color mapping to creating additional color roles, advanced customizations fall within one of three general actions: **applying, defining, or adjusting** colors.
 
-| Action | Techniques |
-|---|---|
-| **Apply colors** (in places or ways not provided by default) | Combine multiple color schemes; Map or remap colors onto UI elements |
+| Action                                                                        | Techniques                                                                                                                            |
+|-------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| **Apply colors** (in places or ways not provided by default)                  | Combine multiple color schemes; Map or remap colors onto UI elements                                                                  |
 | **Define new colors** (add to your scheme, extending the default color roles) | Define static colors (formerly known as custom colors); Define custom color roles (to use alongside the **26+ standard color roles**) |
-| **Adjust existing colors** (control the color algorithm's output) | Define your own baseline scheme; Define your own dynamic scheme; Use color fidelity; Harmonize colors |
+| **Adjust existing colors** (control the color algorithm's output)             | Define your own baseline scheme; Define your own dynamic scheme; Use color fidelity; Harmonize colors                                 |
 
 ### 3. Variants / configurations
 

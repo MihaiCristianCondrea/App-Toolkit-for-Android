@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.models
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 
 /**
  * What the appearance was before a holiday theme was put on, so it can be put back afterwards.
@@ -26,10 +27,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.
  * @property previousPaletteId The static palette selected before it.
  * @property previousDynamicColors Whether wallpaper colors were on before it. Applying a static
  * palette turns them off, so restoring only the palette would leave most people on the wrong theme.
+ * @property previousThemeMode The theme mode before a holiday that forces one, or `null` when the
+ * holiday left the theme mode alone.
  */
 data class HolidayThemeSnapshot(
     val season: HolidaySeason,
     val previousPaletteId: String,
     val previousDynamicColors: Boolean,
-    val previousThemeMode: String? = null,
+    val previousThemeMode: ThemeMode? = null,
 )

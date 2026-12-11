@@ -22,22 +22,17 @@ metadata:
 
 # Android WorkManager
 
-Use Jetpack WorkManager for persistent work that must run reliably even when
-the user leaves the screen, the application exits, or the device restarts.
+Use Jetpack WorkManager for persistent work that must run reliably even when the user leaves the screen, the application exits, or the device restarts.
 
-Read `references/workmanager.md` when implementation details, scheduling
-behavior, constraints, retries, expedited work, long-running work, chaining,
-or WorkManager APIs are needed.
+Read `references/workmanager.md` when implementation details, scheduling behavior, constraints, retries, expedited work, long-running work, chaining, or WorkManager APIs are needed.
 
-Follow the project's existing architecture and conventions when they do not
-conflict with WorkManager correctness requirements.
+Follow the project's existing architecture and conventions when they do not conflict with WorkManager correctness requirements.
 
 ## Decide whether WorkManager is appropriate
 
 Do not use WorkManager merely because work happens in the background.
 
-Use WorkManager when the work must be reliably scheduled and should continue
-independently of the screen that initiated it.
+Use WorkManager when the work must be reliably scheduled and should continue independently of the screen that initiated it.
 
 Typical examples include:
 
@@ -50,13 +45,11 @@ Typical examples include:
 - work that must survive app restarts;
 - work that should resume after device reboot.
 
-Prefer ordinary coroutines when work only matters while the application or
-screen is alive.
+Prefer ordinary coroutines when work only matters while the application or screen is alive.
 
 Prefer lifecycle-aware coroutine scopes for ordinary asynchronous UI work.
 
-Prefer AlarmManager when exact clock-time execution is genuinely required,
-such as an exact alarm or calendar notification.
+Prefer AlarmManager when exact clock-time execution is genuinely required, such as an exact alarm or calendar notification.
 
 Do not use WorkManager as a generic replacement for coroutines.
 
@@ -70,8 +63,7 @@ Before implementing a Worker, determine whether the operation is:
 4. expedited;
 5. long-running.
 
-Do not choose a WorkRequest type before understanding the required lifetime
-and timing semantics.
+Do not choose a WorkRequest type before understanding the required lifetime and timing semantics.
 
 ## One-time work
 
@@ -86,8 +78,7 @@ Examples:
 
 Do not assume one-time work executes immediately.
 
-WorkManager schedules work according to system conditions and configured
-constraints.
+WorkManager schedules work according to system conditions and configured constraints.
 
 ## Periodic work
 
@@ -106,8 +97,6 @@ while (true) {
 }
 ```
 
-Such a loop stops with the process and does not survive a restart or a reboot. Schedule the work as
-a `PeriodicWorkRequest`, as unique work so it is not enqueued twice.
+Such a loop stops with the process and does not survive a restart or a reboot. Schedule the work as a `PeriodicWorkRequest`, as unique work so it is not enqueued twice.
 
-For constraints, retries and backoff, expedited and long-running work, chaining, and the APIs
-WorkManager replaces, read `references/workmanager.md`.
+For constraints, retries and backoff, expedited and long-running work, chaining, and the APIs WorkManager replaces, read `references/workmanager.md`.

@@ -26,6 +26,7 @@ import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -33,43 +34,51 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Close
-import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-
-/** Height of the app bar's title slot, the search field's height, so the bar never resizes. */
-internal val SearchFieldHeight = 48.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
 
 @Composable
 internal fun TopBarSearchField(search: TopBarSearch) {
     val state = search.state
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     Surface(
         shape = CircleShape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         modifier = Modifier
             .fillMaxSize()
-            .padding(end = 8.dp),
+            .padding(end = MaterialTheme.spacing.extraSmall),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
-                Icons.Outlined.Search,
+                Icons.Rounded.Search,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier
-                    .padding(start = 14.dp, end = 10.dp)
-                    .size(20.dp),
+                    .padding(
+                        start = MaterialTheme.spacing.mediumIncreased,
+                        end = MaterialTheme.spacing.smallIncreased,
+                    )
+                    .size(size = MaterialTheme.size.small),
             )
             Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
                 if (state.query.isEmpty()) {
@@ -82,23 +91,44 @@ internal fun TopBarSearchField(search: TopBarSearch) {
                         )
                     }
                 }
-                BasicTextField(
-                    state = state.textFieldState,
-                    lineLimits = TextFieldLineLimits.SingleLine,
-                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
-                    cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                )
+                SearchEditor(state = state) {
+                    BasicTextField(
+                        state = state.textFieldState,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("shell_search_field"),
+                        lineLimits = TextFieldLineLimits.SingleLine,
+                        textStyle = MaterialTheme.typography.bodyLarge.copy(color = MaterialTheme.colorScheme.onSurface),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        onKeyboardAction = {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        },
+                    )
+                }
             }
             AnimatedVisibility(
                 visible = state.query.isNotEmpty(),
                 enter = fadeIn() + scaleIn(),
                 exit = fadeOut() + scaleOut(),
             ) {
-                IconButton(onClick = { state.query = "" }) {
-                    Icon(Icons.Outlined.Close, stringResource(R.string.clear_search))
+                IconButton(
+                    onClick = { state.query = "" },
+                    modifier = Modifier.testTag("shell_search_clear"),
+                ) {
+                    Icon(Icons.Rounded.Close, stringResource(R.string.clear_search))
                 }
             }
         }
     }
+}
+
+/**
+ * Retains the visual search slot across tabs, but not the editable node's focus or input session.
+ * The query and selection belong to [state] and remain available when its tab is revisited.
+ */
+@Composable
+private fun SearchEditor(state: ShellSearch, content: @Composable () -> Unit) {
+    key(state) { content() }
 }

@@ -22,6 +22,7 @@
     <string name="foreground_service">پیش منظر سروس [FOREGROUND_SERVICE]</string>
     <string name="internet">انٹرنیٹ [INTERNET]</string>
     <string name="normal">عام</string>
+    <string name="other_permissions">دیگر اجازتیں</string>
     <string name="permissions">اجازتیں</string>
     <string name="post_notifications">اطلاعات پوسٹ کریں [POST_NOTIFICATIONS]</string>
     <string name="runtime">رن ٹائم</string>

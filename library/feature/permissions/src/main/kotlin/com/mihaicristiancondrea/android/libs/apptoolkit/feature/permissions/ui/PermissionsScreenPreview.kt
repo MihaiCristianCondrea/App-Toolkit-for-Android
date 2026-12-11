@@ -21,14 +21,21 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import android.Manifest
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.mappers.toPermissionSettingsConfig
 
 @Preview(showBackground = true)
 @Composable
-private fun PermissionsContentPreview() {
+private fun PermissionsScreenContentPreview() {
     MaterialTheme {
-        PermissionsContent(
+        PermissionsScreenContent(
             paddingValues = PaddingValues(),
-            settingsConfig = permissionsConfig(),
+            settingsConfig = listOf(
+                Permission(name = Manifest.permission.INTERNET, protection = Permission.Protection.Normal),
+                Permission(name = Manifest.permission.POST_NOTIFICATIONS, protection = Permission.Protection.Runtime),
+                Permission(name = "example.app.permission.SYNC", protection = Permission.Protection.Other),
+            ).toPermissionSettingsConfig(),
         )
     }
 }

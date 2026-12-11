@@ -33,13 +33,13 @@ _Filled text field; Outlined text field_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
+| Type                   | Resource                    | Status    | URL                                                                                                         |
+|------------------------|-----------------------------|-----------|-------------------------------------------------------------------------------------------------------------|
 | ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/TextField.md |
-| LIT_IMPLEMENTATION | Web | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/text-field.md |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#textfield |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| LIT_IMPLEMENTATION     | Web                         | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/text-field.md                 |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#textfield         |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html                                        |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE | https://www.figma.com/community/file/1035203688168086460                                                    |
 
 ## Differences from M2
 

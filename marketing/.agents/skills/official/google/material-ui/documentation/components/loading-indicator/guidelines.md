@@ -54,11 +54,11 @@ Choose a loading or progress indicator that corresponds to the expected wait tim
 
 If the wait is very long, consider allowing users to navigate away from the page while the process finishes up.
 
-| Expected wait time | Recommendation |
-| --- | --- |
-| Instant (under 200ms) | No indicator |
-| Short (between 200ms and 5s) | Loading indicator |
-| Long (Over 5s) | Progress indicator |
+| Expected wait time           | Recommendation     |
+|------------------------------|--------------------|
+| Instant (under 200ms)        | No indicator       |
+| Short (between 200ms and 5s) | Loading indicator  |
+| Long (Over 5s)               | Progress indicator |
 
 <video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fd16y4-Loading_Indicator-C.mp4?alt=media&amp;token=8c647d41-5e0b-4bfb-8dc9-612bbb314b88" title="Content appearing on a screen quickly without a loading indicator."></video>
 

@@ -29,19 +29,14 @@ metadata:
   - persistence
 ---
 
-The Android Ink API (`androidx.ink`) is a modular Jetpack library for building
-high-performance, low-latency freehand drawing experiences on Android. It uses a
-**wet ink and dry ink** two-phase model:
+The Android Ink API (`androidx.ink`) is a modular Jetpack library for building high-performance, low-latency freehand drawing experiences on Android. It uses a **wet ink and dry ink** two-phase model:
 
 - **Wet ink** : Real-time, ultra-low-latency rendering while the user is drawing, handled by the `InProgressStrokes` composable.
 - **Dry ink** : Finalized, immutable `Stroke` objects rendered by the app using `CanvasStrokeRenderer`.
 
 ## Setup and dependencies
 
-The Ink API requires **`minSdk = 26`** , which corresponds to Android 8.0 (API
-level 26) and higher. All `androidx.ink` modules MUST share an identical version
-in `gradle/libs.versions.toml`. Ask user permission before modifying project
-build files.
+The Ink API requires **`minSdk = 26`** , which corresponds to Android 8.0 (API level 26) and higher. All `androidx.ink` modules MUST share an identical version in `gradle/libs.versions.toml`. Ask user permission before modifying project build files.
 
 ### Version selection (`1.0.0` stable versus `1.1.0-alpha03` and higher)
 
@@ -133,11 +128,7 @@ dependencies {
 
 ## Core drawing surface and default brush
 
-Create a standard pressure-sensitive pen `Brush` with
-`Brush.createWithComposeColor` (from `ink-brush-compose`). The `epsilon`
-parameter defines the minimum distance between two input points, in stroke-space
-units, to be considered visually distinct (`0.1f` for general drawing, `0.01f`
-for fine precision tools; `Brush` enforces `0f < epsilon <= size`):
+Create a standard pressure-sensitive pen `Brush` with `Brush.createWithComposeColor` (from `ink-brush-compose`). The `epsilon` parameter defines the minimum distance between two input points, in stroke-space units, to be considered visually distinct (`0.1f` for general drawing, `0.01f` for fine precision tools; `Brush` enforces `0f < epsilon <= size`):
 
 
 ```kotlin
@@ -160,13 +151,7 @@ fun createDefaultPenBrush(): Brush {
 
 <br />
 
-Stack two layers inside a `Box` for the drawing surface: a Compose `Canvas` that
-renders finalized dry `Stroke` objects inside `nativeCanvas.withSave` using
-`CanvasStrokeRenderer`, and an `InProgressStrokes` composable on top for
-low-latency wet ink capture. Encapsulate a synchronous `pendingStrokes` Compose
-Snapshot State buffer inside `DrawingSurface` so the dry `Canvas` invalidates in
-the exact same UI thread run loop when `onStrokesFinished` fires, preventing a
-1-frame wet-to-dry flicker:
+Stack two layers inside a `Box` for the drawing surface: a Compose `Canvas` that renders finalized dry `Stroke` objects inside `nativeCanvas.withSave` using `CanvasStrokeRenderer`, and an `InProgressStrokes` composable on top for low-latency wet ink capture. Encapsulate a synchronous `pendingStrokes` Compose Snapshot State buffer inside `DrawingSurface` so the dry `Canvas` invalidates in the exact same UI thread run loop when `onStrokesFinished` fires, preventing a 1-frame wet-to-dry flicker:
 
 
 ```kotlin
@@ -282,7 +267,6 @@ Follow these conditional instructions based on the requested task:
 - **NEVER use `View.OnTouchListener` or `MotionEvent` directly** ---the `InProgressStrokes` composable captures and processes touch and stylus input internally.
 - **NEVER draw strokes manually** with `Canvas.drawPath` or by iterating stroke points---always call `CanvasStrokeRenderer.draw(canvas, stroke, transform)`.
 - **NEVER call `CanvasStrokeRenderer.create(forcePathRendering = true)`** ---the 2-argument `forcePathRendering` overload is `@RestrictTo(LIBRARY_GROUP)`. Use the public `CanvasStrokeRenderer.create(textureStore)` factory, which automatically detects software `Bitmap` canvases and falls back to path rendering.
-- **NEVER rely solely on asynchronous `StateFlow` collection in
-  `onStrokesFinished`** ---`InProgressStrokes` removes completed wet strokes immediately after `onStrokesFinished` returns on the UI thread, while `collectAsStateWithLifecycle` updates on a later run loop, causing a 1-frame wet-to-dry flicker. Always mutate Compose Snapshot State synchronously in the same UI thread run loop using a `pendingStrokes` buffer as shown in `DrawingSurface`.
+- **NEVER rely solely on asynchronous `StateFlow` collection in `onStrokesFinished`** ---`InProgressStrokes` removes completed wet strokes immediately after `onStrokesFinished` returns on the UI thread, while `collectAsStateWithLifecycle` updates on a later run loop, causing a 1-frame wet-to-dry flicker. Always mutate Compose Snapshot State synchronously in the same UI thread run loop using a `pendingStrokes` buffer as shown in `DrawingSurface`.
 - **NEVER store strokes as bitmaps** for undo, redo, or database persistence---store `Stroke` objects in memory and serialize `StrokeInputBatch` bytes with brush metadata for disk storage.
 - **NEVER use `annotationProcessor` for Room in Kotlin** ---always apply the `com.google.devtools.ksp` plugin and use `ksp(libs.androidx.room.compiler)` to avoid `AppDatabase_Impl does not exist` crashes at launch.

@@ -57,11 +57,11 @@ _If there’s no leading icon, focus lands on the text field_
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| **Tab** or **Shift** + **Tab** | Navigate between interactive elements |
-| **Space** or **Enter** | Activate the search text field for input |
-| **Arrows** | Navigate between search result items |
+| **Keys**                       | **Actions**                              |
+|--------------------------------|------------------------------------------|
+| **Tab** or **Shift** + **Tab** | Navigate between interactive elements    |
+| **Space** or **Enter**         | Activate the search text field for input |
+| **Arrows**                     | Navigate between search result items     |
 
 ## Labeling elements
 

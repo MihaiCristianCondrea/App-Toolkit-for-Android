@@ -17,15 +17,16 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.InstalledAppUiInfo
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import kotlinx.coroutines.test.runTest
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppInstallInfo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.AppVersionMetadata
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.AppInstallInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.AppVersionMetadata
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 import kotlin.test.assertEquals
@@ -118,10 +119,14 @@ class MoreAppsViewModelTest {
         assertEquals(SECOND_APP, viewModel.state.value.selectedApp)
         assertIs<Loadable.Ready<*>>(viewModel.state.value.selectedAppDetails)
         assertFalse(viewModel.state.value.selectedAppInstallInfo?.isInstalled ?: true)
-        assertTrue(telemetryRepository.loggedEvents.any { it.name == "view_item" })
+        val selected = telemetryRepository.loggedEvents.single { it.name == "select_item" }
+        assertEquals("other.pkg", selected.items.single().itemId)
+        assertTrue(telemetryRepository.loggedEvents.none { it.name == "view_item" })
 
+        val reported: Int = telemetryRepository.loggedEvents.size
         viewModel.onEvent(MoreAppsEvent.AppDetailsDismissed)
         assertNull(viewModel.state.value.selectedApp)
+        assertEquals(reported, telemetryRepository.loggedEvents.size, "closing the details reports nothing")
         assertIs<Loadable.Empty>(viewModel.state.value.selectedAppDetails)
     }
 
@@ -163,7 +168,7 @@ class MoreAppsViewModelTest {
             model.onEvent(MoreAppsEvent.RefreshInstalled)
             advance()
             assertEquals(installed, FIRST_APP.packageName in model.state.value.installedPackages)
-            assertEquals(info, model.state.value.selectedAppInstallInfo)
+            assertEquals(InstalledAppUiInfo(installed, info.versionInfo?.versionName), model.state.value.selectedAppInstallInfo)
             assertEquals(FIRST_APP, model.state.value.selectedApp)
             assertEquals(1, catalogue.fetchCount)
         }

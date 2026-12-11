@@ -17,11 +17,18 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesFilter
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
+/**
+ * Filters [ToolkitTileCategory] entries to match [filter], keeping all categories when no category
+ * identifier is selected.
+ */
 internal fun ImmutableList<ToolkitTileCategory>.filterFor(
     filter: ToolkitTilesFilter,
 ): List<ToolkitTileCategory> {
@@ -31,7 +38,8 @@ internal fun ImmutableList<ToolkitTileCategory>.filterFor(
 
 /**
  * Narrows the catalog to what [query] names: a category whose title matches keeps all its tiles,
- * any other keeps only the tiles whose title or summary match. [text] resolves a string resource.
+ * and any other keeps only the tiles whose title or summary match. [text] resolves a string
+ * resource.
  */
 internal fun List<ToolkitTileCategory>.search(
     query: String,
@@ -41,10 +49,43 @@ internal fun List<ToolkitTileCategory>.search(
     if (needle.isEmpty()) return this
     return mapNotNull { category ->
         if (text(category.titleResId).contains(needle, ignoreCase = true)) return@mapNotNull category
-        val tiles = category.tiles.filter { tile ->
-            text(tile.titleResId).contains(needle, ignoreCase = true) ||
-                text(tile.summaryResId).contains(needle, ignoreCase = true)
-        }
+        val tiles = category.tiles.search(query = needle, text = text)
         if (tiles.isEmpty()) null else category.copy(tiles = tiles.toImmutableList())
     }
+}
+
+/**
+ * Filters a flat workspace tool list to entries whose localized title or summary matches [query].
+ * [text] resolves a string resource.
+ */
+@JvmName("searchTiles")
+internal fun List<ToolkitTile>.search(
+    query: String,
+    text: (Int) -> String,
+): List<ToolkitTile> {
+    val needle = query.trim()
+    if (needle.isEmpty()) return this
+    return filter { tile ->
+        text(tile.titleResId).contains(needle, ignoreCase = true) ||
+            text(tile.summaryResId).contains(needle, ignoreCase = true) ||
+            (tile.id == ToolkitTileIds.SOS && (
+                text(R.string.tile_morse_title).contains(needle, ignoreCase = true) ||
+                    text(R.string.tile_morse_summary).contains(needle, ignoreCase = true)
+                ))
+    }
+}
+
+/**
+ * Finds distinct tools in the available [ToolkitTileCategory] entries using localized [text].
+ * A Morse alias resolves to the shared SOS tool when that entry is available.
+ */
+internal fun List<ToolkitTileCategory>.searchTools(
+    query: String,
+    text: (Int) -> String,
+): List<ToolkitTile> {
+    val hasSharedSignalTool = any { category -> category.tiles.any { it.id == ToolkitTileIds.SOS } }
+    return search(query = query, text = text)
+        .flatMap { category -> category.tiles }
+        .filterNot { tile -> hasSharedSignalTool && tile.id == ToolkitTileIds.MORSE }
+        .distinctBy { tile -> tile.id }
 }

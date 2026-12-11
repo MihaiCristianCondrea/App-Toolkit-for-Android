@@ -25,9 +25,9 @@ Loading indicators show the progress for a short wait time
 
 _Loading indicator_
 
-| Variant | M3 | M3 Expressive |
-| --- | --- | --- |
-| Loading indicator | \-- | Available |
+| Variant           | M3  | M3 Expressive |
+|-------------------|-----|---------------|
+| Loading indicator | \-- | Available     |
 
 ## Configurations
 
@@ -35,10 +35,10 @@ _Loading indicator_
 
 _Default; Contained_
 
-| Category | Configuration | M3 | M3 Expressive |
-| --- | --- | --- | --- |
-| Containment | Default | \-- | Available |
-| Contained | \-- | Available |  |
+| Category    | Configuration | M3        | M3 Expressive |
+|-------------|---------------|-----------|---------------|
+| Containment | Default       | \--       | Available     |
+| Contained   | \--           | Available |               |
 
 ## Tokens & specs
 
@@ -52,24 +52,24 @@ Configured context tags: None, Medium contrast, Default, High contrast, 3P, Andr
 
 #### Token sets
 
-| Token set | Name | Type | Tokens | Description |
-| --- | --- | --- | --- | --- |
-| Loading indicator | md.comp.loading-indicator | COMPONENT | 8 | For loading indicators. |
+| Token set         | Name                      | Type      | Tokens | Description             |
+|-------------------|---------------------------|-----------|--------|-------------------------|
+| Loading indicator | md.comp.loading-indicator | COMPONENT | 8      | For loading indicators. |
 
 #### Loading indicator (md.comp.loading-indicator)
 
 For loading indicators.
 
-| Token | Type | Group | Value | Context values | Description |
-| --- | --- | --- | --- | --- | --- |
-| md.comp.loading-indicator.active-indicator.color | COLOR | Color | `md.sys.color.primary` |  |  |
-| md.comp.loading-indicator.container.color | COLOR | Color | `md.sys.color.secondary-container` |  | Deprecated in favor of a distinct variant which uses a different color mapping with, and without container. |
-| md.comp.loading-indicator.contained.container.color | COLOR | Color | `md.sys.color.primary-container` |  |  |
-| md.comp.loading-indicator.contained.active-indicator.color | COLOR | Color | `md.sys.color.on-primary-container` |  |  |
-| md.comp.loading-indicator.active-indicator.size | LENGTH | Size | 38dp |  |  |
-| md.comp.loading-indicator.container.height | LENGTH | Size | 48dp |  |  |
-| md.comp.loading-indicator.container.width | LENGTH | Size | 48dp |  |  |
-| md.comp.loading-indicator.container.shape | SHAPE | Shape | `md.sys.shape.corner.full` |  |  |
+| Token                                                      | Type   | Group | Value                               | Context values | Description                                                                                                 |
+|------------------------------------------------------------|--------|-------|-------------------------------------|----------------|-------------------------------------------------------------------------------------------------------------|
+| md.comp.loading-indicator.active-indicator.color           | COLOR  | Color | `md.sys.color.primary`              |                |                                                                                                             |
+| md.comp.loading-indicator.container.color                  | COLOR  | Color | `md.sys.color.secondary-container`  |                | Deprecated in favor of a distinct variant which uses a different color mapping with, and without container. |
+| md.comp.loading-indicator.contained.container.color        | COLOR  | Color | `md.sys.color.primary-container`    |                |                                                                                                             |
+| md.comp.loading-indicator.contained.active-indicator.color | COLOR  | Color | `md.sys.color.on-primary-container` |                |                                                                                                             |
+| md.comp.loading-indicator.active-indicator.size            | LENGTH | Size  | 38dp                                |                |                                                                                                             |
+| md.comp.loading-indicator.container.height                 | LENGTH | Size  | 48dp                                |                |                                                                                                             |
+| md.comp.loading-indicator.container.width                  | LENGTH | Size  | 48dp                                |                |                                                                                                             |
+| md.comp.loading-indicator.container.shape                  | SHAPE  | Shape | `md.sys.shape.corner.full`          |                |                                                                                                             |
 
 ## Anatomy
 

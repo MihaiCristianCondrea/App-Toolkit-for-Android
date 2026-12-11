@@ -62,4 +62,3 @@ Use [Motion Design](../../../official/lottiefiles/motion-design/SKILL.md) for tr
 - **A pile on a rope: solve it on the loaded curve.** Start the skyline as the rope's curve under the full load, then move every item with the rope as it sags; the rest poses are exact once the last item is in, and nothing floats or sinks while it loads.
 - **A masked line needs room for descenders.** When glyphs rise through a line's clip, pad the clip below the baseline (about a third of the size) or "g" and "p" lose their tails.
 - **A translucent kit part needs its surface.** Some parts  are translucent on purpose; over other objects, give the part the surface it sits on in the app.
-

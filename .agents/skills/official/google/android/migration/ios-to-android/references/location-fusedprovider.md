@@ -1,9 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill establishes structured patterns and workflows for migrating iOS
-location functionality to Android across core permission access abiding by
-principle of least privilege, UX best practices, and geofencing scenarios.
+This skill establishes structured patterns and workflows for migrating iOS location functionality to Android across core permission access abiding by principle of least privilege, UX best practices, and geofencing scenarios.
 
 **Official Reference Links:**
 
@@ -16,8 +14,7 @@ principle of least privilege, UX best practices, and geofencing scenarios.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS implementation is **Mandatory**.
 - **Knowledge Requirements:** Full understanding of the Android runtime permission model, Jetpack Compose, and Coroutines is **Mandatory**.
@@ -34,10 +31,7 @@ dependencies {
 }
 ```
 
-You **Must** declare every permission the migrated code actually uses in
-`AndroidManifest.xml` --- and **only** those. Declaring a permission the app never
-exercises (especially `ACCESS_BACKGROUND_LOCATION`) is a Play policy violation
-and a best-practice failure.
+You **Must** declare every permission the migrated code actually uses in `AndroidManifest.xml` --- and **only** those. Declaring a permission the app never exercises (especially `ACCESS_BACKGROUND_LOCATION`) is a Play policy violation and a best-practice failure.
 
 ```xml
 <!-- In AndroidManifest.xml -->
@@ -56,18 +50,15 @@ and a best-practice failure.
 
 ### Migrating iOS Background Location
 
-iOS signals continuous tracking with `UIBackgroundModes: location`,
-`allowsBackgroundLocationUpdates = true`, and/or `requestAlwaysAuthorization()`.
-Decide what the migrated app actually does and pick **one** path:
+iOS signals continuous tracking with `UIBackgroundModes: location`, `allowsBackgroundLocationUpdates = true`, and/or `requestAlwaysAuthorization()`. Decide what the migrated app actually does and pick **one** path:
 
-| Migrated behavior | Android implementation | Manifest |
-|---|---|---|
-| Location only while a screen is visible | Request updates in a lifecycle-aware scope and remove them on dispose/stop. | `ACCESS_FINE_LOCATION` + `ACCESS_COARSE_LOCATION` only. **No** `ACCESS_BACKGROUND_LOCATION`. |
+| Migrated behavior                                                                                                  | Android implementation                                                                                                                                                            | Manifest                                                                                                                                                                                                                                                     |
+|--------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Location only while a screen is visible                                                                            | Request updates in a lifecycle-aware scope and remove them on dispose/stop.                                                                                                       | `ACCESS_FINE_LOCATION` + `ACCESS_COARSE_LOCATION` only. **No** `ACCESS_BACKGROUND_LOCATION`.                                                                                                                                                                 |
 | User-initiated continuous tracking (e.g. a run or navigation session) that must survive the app leaving the screen | A `Service` started from the visible UI that calls `startForeground(...)` with an ongoing notification and owns the `requestLocationUpdates` / `removeLocationUpdates` lifecycle. | `<service android:foregroundServiceType="location" />`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_LOCATION` (API 34+), `POST_NOTIFICATIONS` (API 33+). A foreground service started while the app is visible does **not** need `ACCESS_BACKGROUND_LOCATION`. |
-| Location with no visible UI and no foreground service (geofencing, passive background updates) | Implement the feature, then request background access as a **separate second step** after foreground is granted (see `permissions-runtime.md` §5). | Add `ACCESS_BACKGROUND_LOCATION`. |
+| Location with no visible UI and no foreground service (geofencing, passive background updates)                     | Implement the feature, then request background access as a **separate second step** after foreground is granted (see `permissions-runtime.md` §5).                                | Add `ACCESS_BACKGROUND_LOCATION`.                                                                                                                                                                                                                            |
 
-Never declare `ACCESS_BACKGROUND_LOCATION` or a location foreground service "for
-parity" without also implementing the code path that uses it.
+Never declare `ACCESS_BACKGROUND_LOCATION` or a location foreground service "for parity" without also implementing the code path that uses it.
 
 *** ** * ** ***
 
@@ -83,12 +74,12 @@ This skill has the following limitations:
 
 ## Glossary
 
-| Term | Definition |
-|---|---|
-| `FusedLocationProviderClient` | The main entry point for interacting with the fused location provider in Google Play Services. |
-| `Principle of Least Privilege` | The security principle of only granting the minimum level of permission required for a feature to function. |
-| `LocationButton` | A specialized system UI/access pattern used to retrieve location at the exact point of use without requesting permanent fine location permissions. |
-| `GeofencingClient` | The client used to add and remove geofences in Android. |
+| Term                           | Definition                                                                                                                                         |
+|--------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------|
+| `FusedLocationProviderClient`  | The main entry point for interacting with the fused location provider in Google Play Services.                                                     |
+| `Principle of Least Privilege` | The security principle of only granting the minimum level of permission required for a feature to function.                                        |
+| `LocationButton`               | A specialized system UI/access pattern used to retrieve location at the exact point of use without requesting permanent fine location permissions. |
+| `GeofencingClient`             | The client used to add and remove geofences in Android.                                                                                            |
 
 *** ** * ** ***
 
@@ -98,8 +89,7 @@ This skill has the following limitations:
    - Translating iOS `CoreLocation` authorization workflows (`CLLocationManager` status checks, `requestWhenInUseAuthorization`) to Android runtime permission handling (`ContextCompat.checkSelfPermission` and `rememberLauncherForActivityResult`).
    - Understanding differences in permission granularity (iOS `When In Use` / `Always` vs Android Coarse (`ACCESS_COARSE_LOCATION`) / Fine (`ACCESS_FINE_LOCATION`) and Foreground / Background).
 2. **Android location button \& Point-of-Use Access**
-   - Implementing user-initiated location access via the Android [Location
-     button](https://developer.android.com/guide/topics/permissions/private-alternatives/location-button) pattern as a specific mechanism to access location at the point of use matching iOS user interaction patterns.
+   - Implementing user-initiated location access via the Android [Location button](https://developer.android.com/guide/topics/permissions/private-alternatives/location-button) pattern as a specific mechanism to access location at the point of use matching iOS user interaction patterns.
 3. **Progressive Permissions \& Principle of Least Privilege**
    - Accessing the lowest version of permission necessary to preserve user privacy.
    - Enforcing progressive permission disclosure: Requesting lowest sensitivity permissions first (Coarse before Fine, Foreground before Background).
@@ -112,39 +102,23 @@ This skill has the following limitations:
 
 ### Architectural Mapping \& Authorization Models
 
-| iOS (`CoreLocation`) | Android (`Fused Location Provider` \& Permissions) | Purpose |
-|---|---|---|
-| `CLLocationManager` | `FusedLocationProviderClient` | Main client entry point for location services. |
-| `CLLocationManager.authorizationStatus()` | `ContextCompat.checkSelfPermission(...)` | Verifies current authorization/permission state. |
-| `requestWhenInUseAuthorization()` | `rememberLauncherForActivityResult(...)` | Requests runtime permissions from the user. |
-| `NSLocationWhenInUseUsageDescription` | `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION` | Required manifest permission declarations. |
+| iOS (`CoreLocation`)                      | Android (`Fused Location Provider` \& Permissions) | Purpose                                          |
+|-------------------------------------------|----------------------------------------------------|--------------------------------------------------|
+| `CLLocationManager`                       | `FusedLocationProviderClient`                      | Main client entry point for location services.   |
+| `CLLocationManager.authorizationStatus()` | `ContextCompat.checkSelfPermission(...)`           | Verifies current authorization/permission state. |
+| `requestWhenInUseAuthorization()`         | `rememberLauncherForActivityResult(...)`           | Requests runtime permissions from the user.      |
+| `NSLocationWhenInUseUsageDescription`     | `ACCESS_COARSE_LOCATION` / `ACCESS_FINE_LOCATION`  | Required manifest permission declarations.       |
 
 ### Implementation Example: Checking Permissions
 
 - **Input:** Context and permission string (e.g., `Manifest.permission.ACCESS_COARSE_LOCATION`).
 - **Output:** Boolean indicating whether permission is granted (`PackageManager.PERMISSION_GRANTED`).
 
-**iOS (`CLLocationManager`)**
-`swift
-let status = CLLocationManager.authorizationStatus()
-if status == .authorizedWhenInUse {
-// Permission granted
-}`
+**iOS (`CLLocationManager`)** `swift let status = CLLocationManager.authorizationStatus() if status == .authorizedWhenInUse { // Permission granted }`
 
-**Android (`ContextCompat.checkSelfPermission`)**
-\`\`\`kotlin
-// Check coarse location permission
-val hasCoarsePermission = ContextCompat.checkSelfPermission(
-context,
-Manifest.permission.ACCESS_COARSE_LOCATION
-) == PackageManager.PERMISSION_GRANTED
+**Android (`ContextCompat.checkSelfPermission`)** \`\`\`kotlin // Check coarse location permission val hasCoarsePermission = ContextCompat.checkSelfPermission( context, Manifest.permission.ACCESS_COARSE_LOCATION ) == PackageManager.PERMISSION_GRANTED
 
-// Check fine location permission
-val hasFinePermission = ContextCompat.checkSelfPermission(
-context,
-Manifest.permission.ACCESS_FINE_LOCATION
-) == PackageManager.PERMISSION_GRANTED
-\`\`\`
+// Check fine location permission val hasFinePermission = ContextCompat.checkSelfPermission( context, Manifest.permission.ACCESS_FINE_LOCATION ) == PackageManager.PERMISSION_GRANTED \`\`\`
 
 *** ** * ** ***
 
@@ -276,11 +250,11 @@ fun ProgressivePermissionScreen(modifier: Modifier = Modifier) {
 
 ### Architectural Mapping
 
-| iOS (`CoreLocation`) | Android (`GeofencingClient`) | Purpose |
-|---|---|---|
-| `CLCircularRegion` | `Geofence.Builder` | Defines latitude, longitude, radius, and transition types. |
-| `CLLocationManager.startMonitoring(for:)` | `GeofencingClient.addGeofences()` | Registers geofences with Google Play Services. |
-| Delegate callbacks (`didEnterRegion`) | `BroadcastReceiver` / `IntentService` | Triggered when user enters or exits a geofence. |
+| iOS (`CoreLocation`)                      | Android (`GeofencingClient`)          | Purpose                                                    |
+|-------------------------------------------|---------------------------------------|------------------------------------------------------------|
+| `CLCircularRegion`                        | `Geofence.Builder`                    | Defines latitude, longitude, radius, and transition types. |
+| `CLLocationManager.startMonitoring(for:)` | `GeofencingClient.addGeofences()`     | Registers geofences with Google Play Services.             |
+| Delegate callbacks (`didEnterRegion`)     | `BroadcastReceiver` / `IntentService` | Triggered when user enters or exits a geofence.            |
 
 ### Implementation Example: Adding a Geofence
 

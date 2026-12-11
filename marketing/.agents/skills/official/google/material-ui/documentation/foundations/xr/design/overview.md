@@ -38,14 +38,14 @@ Resources and guidance for immersive extended reality (XR) devices
 
 ## Resources & availability
 
-| **Type** | **Resource** | **Status** |
-| --- | --- | --- |
-| Design | [M3 Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma) | Available |
-|  | [Android XR immersive design guidelines](https://developer.android.com/design/ui/xr/guides/get-started) | Available |
-|  | [Design for AI glasses](https://developer.android.com/design/ui/ai-glasses) | Available |
-| Implementation | [Build for Android XR](https://developer.android.com/develop/xr/get-started) | Available |
-|  | [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk) | Available |
-|  | [Material Design for XR API reference](https://developer.android.com/jetpack/androidx/releases/xr-compose-material3) | Available |
+| **Type**       | **Resource**                                                                                                         | **Status** |
+|----------------|----------------------------------------------------------------------------------------------------------------------|------------|
+| Design         | [M3 Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma)                                    | Available  |
+|                | [Android XR immersive design guidelines](https://developer.android.com/design/ui/xr/guides/get-started)              | Available  |
+|                | [Design for AI glasses](https://developer.android.com/design/ui/ai-glasses)                                          | Available  |
+| Implementation | [Build for Android XR](https://developer.android.com/develop/xr/get-started)                                         | Available  |
+|                | [Jetpack XR SDK](https://developer.android.com/develop/xr/jetpack-xr-sdk)                                            | Available  |
+|                | [Material Design for XR API reference](https://developer.android.com/jetpack/androidx/releases/xr-compose-material3) | Available  |
 
 ## Principles
 

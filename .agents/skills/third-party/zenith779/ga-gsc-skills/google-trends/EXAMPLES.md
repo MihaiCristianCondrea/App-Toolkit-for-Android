@@ -2,8 +2,7 @@
 
 These examples reflect what this repository actually supports today.
 
-The primary examples are data-collection examples.
-Radar examples are included only as advanced workflows.
+The primary examples are data-collection examples. Radar examples are included only as advanced workflows.
 
 ## Example 1: Fetch The Latest US Trending List
 

@@ -17,13 +17,18 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.navigation
 
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.ThemeSettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.WeatherEffectAction
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraphBuilder
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.ThemeSettingsViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.contracts.ThemeSettingsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.views.WeatherEffectAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraphBuilder
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.ThemeSettingsScreen
+import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Registers the theme settings page for [ThemeSettingsScreen], unless the app registered its own.
@@ -34,9 +39,19 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.keys.ThemeSet
 fun ShellGraphBuilder.themeSettingsScreen() {
     pageIfAbsent<ThemeSettingsScreen>(
         paneRole = PaneRole.None,
-        title = { stringResource(R.string.dark_theme) },
-        // The weather effect, for those who found the About screen's easter egg.
-        actions = { WeatherEffectAction() },
+        title = { stringResource(id = R.string.dark_theme) },
+        actions = {
+            val viewModel: ThemeSettingsViewModel = koinViewModel()
+            val state by viewModel.state.collectAsStateWithLifecycle()
+            if (state.seasonalThemesUnlocked) {
+                WeatherEffectAction(
+                    effect = state.weatherEffect,
+                    onEffectSelected = { effect ->
+                        viewModel.onEvent(event = ThemeSettingsEvent.SetWeatherEffect(effect = effect))
+                    },
+                )
+            }
+        },
     ) {
         ThemeSettingsScreen()
     }

@@ -34,13 +34,13 @@ Carousels show a collection of items that can be scrolled on and off the screen
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Carousel.md |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/CarouselView-class.html |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/carousel |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
+| Type                   | Resource                    | Status      | URL                                                                                                        |
+|------------------------|-----------------------------|-------------|------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/Carousel.md |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE   | https://api.flutter.dev/flutter/material/CarouselView-class.html                                           |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                   |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/carousel                                       |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                                                            |
 
 ## Updates
 

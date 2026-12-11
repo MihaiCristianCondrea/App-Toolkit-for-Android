@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 
 /** Whether this layout keeps the navigation on screen beside the content: a rail or a permanent drawer. */
 internal val ShellLayoutMode.keepsNavigationBeside: Boolean

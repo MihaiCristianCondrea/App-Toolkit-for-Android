@@ -23,14 +23,11 @@ metadata:
 
 Use Google's Android definition of the optional domain layer.
 
-The domain layer sits between the UI layer and data layer when it provides
-meaningful value.
+The domain layer sits between the UI layer and data layer when it provides meaningful value.
 
-Read `references/domain-layer.md` when detailed guidance about use cases,
-dependencies, threading, lifecycle, data-layer access, or testing is needed.
+Read `references/domain-layer.md` when detailed guidance about use cases, dependencies, threading, lifecycle, data-layer access, or testing is needed.
 
-Do not substitute generic Clean Architecture rules for Google's Android
-domain-layer guidance.
+Do not substitute generic Clean Architecture rules for Google's Android domain-layer guidance.
 
 ## The domain layer is optional
 
@@ -46,8 +43,7 @@ Typical reasons include:
 - reducing meaningful complexity in a ViewModel;
 - reusable application operations needed by multiple consumers.
 
-A ViewModel may access a repository directly when a use case would provide
-little or no additional value.
+A ViewModel may access a repository directly when a use case would provide little or no additional value.
 
 Both are valid:
 
@@ -61,11 +57,9 @@ Choose according to the application's requirements.
 
 ## Do not confuse this with Clean Architecture
 
-Google's Android domain layer is not necessarily equivalent to the domain
-layer described by Clean Architecture, DDD, or other architectural systems.
+Google's Android domain layer is not necessarily equivalent to the domain layer described by Clean Architecture, DDD, or other architectural systems.
 
-Do not introduce rules from those architectures unless the project explicitly
-uses them.
+Do not introduce rules from those architectures unless the project explicitly uses them.
 
 In particular, do not assume that Google's Android architecture requires:
 
@@ -106,14 +100,10 @@ class GetUserUseCase(
 }
 ```
 
-adds a class, a binding and a test without adding behavior; the ViewModel can call the repository.
-Keep such a use case only when the project's conventions require every call to go through one.
+adds a class, a binding and a test without adding behavior; the ViewModel can call the repository. Keep such a use case only when the project's conventions require every call to go through one.
 
-For naming, dependencies, threading, lifecycle, combining repositories, and testing use cases, read
-`references/domain-layer.md`.
+For naming, dependencies, threading, lifecycle, combining repositories, and testing use cases, read `references/domain-layer.md`.
 
 ## Errors
 
-A use case lets the repository's exceptions pass through, and throws its own only when a business
-rule is what failed. Mapping a failure to text is not a reason to add a use case: the UI layer does
-that. For Toolkit screens, see the `app-toolkit` skill's screen contracts.
+A use case lets the repository's exceptions pass through, and throws its own only when a business rule is what failed. Mapping a failure to text is not a reason to add a use case: the UI layer does that. For Toolkit screens, see the `app-toolkit` skill's screen contracts.

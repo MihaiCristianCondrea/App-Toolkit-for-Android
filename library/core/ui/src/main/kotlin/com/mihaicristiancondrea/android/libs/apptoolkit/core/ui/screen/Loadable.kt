@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.compose.runtime.Immutable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 
 /**
  * The status of one piece of content that loads: the Toolkit's default, used as a field of a
@@ -28,8 +28,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
  * there from the start needs no `Loadable` at all, and a screen whose cases differ from these
  * declares a sealed type of its own.
  *
- * The `screen_state` labels are the ones the Toolkit has always reported: `loading`, `success`,
- * `no_data` and `error`.
+ * The tracking labels are the ones the Toolkit has always used: `loading`, `success`, `no_data` and
+ * `error`. Only `no_data` and `error` are sent as `screen_state`.
  */
 @Immutable
 sealed interface Loadable<out T> : TrackedStatus {

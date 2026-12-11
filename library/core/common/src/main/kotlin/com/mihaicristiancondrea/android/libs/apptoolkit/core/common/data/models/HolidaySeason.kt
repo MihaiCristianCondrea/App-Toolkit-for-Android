@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 
 /**
  * A holiday with its own theme.
@@ -29,11 +29,4 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.consta
 enum class HolidaySeason(val paletteId: String) {
     CHRISTMAS(StaticPaletteIds.CHRISTMAS),
     HALLOWEEN(StaticPaletteIds.HALLOWEEN),
-    ;
-
-    companion object {
-        /** The holiday whose palette is [paletteId], or null for an everyday palette. */
-        fun fromPaletteId(paletteId: String): HolidaySeason? =
-            entries.firstOrNull { it.paletteId == paletteId }
-    }
 }

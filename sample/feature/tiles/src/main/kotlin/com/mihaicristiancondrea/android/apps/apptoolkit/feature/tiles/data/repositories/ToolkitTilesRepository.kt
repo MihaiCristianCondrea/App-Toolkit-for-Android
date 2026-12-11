@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.flow.Flow
@@ -24,11 +25,8 @@ import kotlinx.coroutines.flow.Flow
 /**
  * Owns the Toolkit Tiles catalogue and the Quick Settings state each tile is shown with.
  *
- * The catalogue used to live in `GetToolkitTilesUseCase` and the status pass in
- * `SyncToolkitTileStatusesUseCase`. Neither was a use case: one was a hardcoded data set in the
- * domain layer, the other read this repositories and mapped over the result. Both are data-layer
- * work, and keeping them apart meant a caller could load the catalogue and forget to apply
- * statuses, which is what [tileCategories] now does for them.
+ * [tileCategories] returns the catalogue with each tile's status already applied, so a caller
+ * cannot load the catalogue and forget the statuses.
  */
 interface ToolkitTilesRepository {
 
@@ -46,10 +44,16 @@ interface ToolkitTilesRepository {
     /** Records system-confirmed membership and refreshes the catalogue. */
     fun recordTileMembership(componentName: String, added: Boolean)
 
+    /**
+     * Asks Android to add the tile identified by [requestKey] to Quick Settings and records
+     * membership when System UI confirms the tile is added.
+     */
+    suspend fun requestAddTile(requestKey: String): TileRequestResult
+
     /** Category IDs the user last left expanded, or catalogue defaults on first use. */
     val expandedCategoryIds: Flow<Set<String>>
 
-    /** Persists the complete set of expanded category IDs. */
+    /** Persists the complete set of expanded category IDs; a failed write throws `StorageException`. */
     suspend fun saveExpandedCategoryIds(categoryIds: Set<String>)
 
     /** Re-reads Quick Settings and returns the catalogue with refreshed statuses. */

@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Nunca será ativado automaticamente</string>
     <string name="will_turn_on_automatically_by_system">Será ativado automaticamente pelo sistema</string>
     <string name="display">Tela</string>
+    <string name="dialog_info_language">Personalize sua experiência com o idioma de sua preferência. As mudanças de idioma entram em vigor imediatamente.</string>
+    <string name="dialog_info_startup">Configura a tela inicial apresentada aos usuários ao abrir o aplicativo. Esta configuração afeta a primeira interação do usuário com o aplicativo.</string>
+    <string name="dialog_language_subtitle">Selecione seu idioma preferido</string>
+    <string name="dialog_startup_subtitle">Escolha sua página inicial preferida</string>
+    <string name="select_language_title">Selecionar idioma</string>
+    <string name="startup_page">Página inicial</string>
 </resources>

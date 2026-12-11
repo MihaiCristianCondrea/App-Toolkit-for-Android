@@ -144,5 +144,4 @@ As the Material.io design team, our goal is to represent the incredible work tha
 
 [Click here](https://material.io/) to check out the new Material.io
 
-To more systemagic,
-David Allin, on behalf of the Material.io team
+To more systemagic, David Allin, on behalf of the Material.io team

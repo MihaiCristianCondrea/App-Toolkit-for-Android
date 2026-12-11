@@ -33,6 +33,7 @@ private fun AdsSettingsScreenContentPreview() {
                 preferences = Loadable.Ready(
                     value = AdsPreferences(adsEnabled = true, reduceAds = false),
                 ),
+                showPrivacyOptions = true,
             ),
             onEvent = {},
             showDisplayAdsSwitch = false,

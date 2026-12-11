@@ -1,0 +1,16 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/data/repositories/AboutRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/di/AboutModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/AboutViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/AboutNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/ComposableSingletons$AboutNavigationKt;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/data/local/AboutSettingsSearchDataSource;-><clinit>()V
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/data/local/AboutSettingsSearchDataSource;-><init>()V
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/di/AboutModuleKt;->aboutModule$lambda$0$0(Lorg/koin/core/scope/Scope;Lorg/koin/core/parameter/ParametersHolder;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/data/local/SettingsSearchDataSource;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/di/AboutModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/di/AboutModuleKt;->aboutModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/di/AboutModuleKt;->getAboutModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/AboutNavigationKt;->aboutScreen$default(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;Lkotlin/jvm/functions/Function2;ILjava/lang/Object;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/AboutNavigationKt;->aboutScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;Lkotlin/jvm/functions/Function2;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/ComposableSingletons$AboutNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/ComposableSingletons$AboutNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/about/ui/navigation/ComposableSingletons$AboutNavigationKt;->getLambda$-841292134$about()Lkotlin/jvm/functions/Function2;

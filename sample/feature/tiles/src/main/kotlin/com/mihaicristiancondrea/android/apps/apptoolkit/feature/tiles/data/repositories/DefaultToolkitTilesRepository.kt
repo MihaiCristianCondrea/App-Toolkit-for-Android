@@ -19,13 +19,14 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.ToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitQuickTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.transformers.filterUnavailableTorchTools
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.flow.Flow
@@ -59,21 +60,38 @@ class DefaultToolkitTilesRepository(
         refreshTileCategories()
     }
 
-    override val expandedCategoryIds: Flow<Set<String>> =
-        preferencesDataSource.expandedCategoryIds.map { persistedIds ->
-            persistedIds ?: catalogue
-                .filter(ToolkitTileCategoryData::initiallyExpanded)
-                .mapTo(mutableSetOf(), ToolkitTileCategoryData::id)
+    override suspend fun requestAddTile(requestKey: String): TileRequestResult {
+        val result = quickSettingsDataSource.requestAddTile(requestKey)
+        when (result) {
+            is TileRequestResult.Added -> recordTileMembership(result.componentName, added = true)
+            is TileRequestResult.AlreadyAdded ->
+                recordTileMembership(result.componentName, added = true)
+
+            TileRequestResult.Declined,
+            TileRequestResult.Failed,
+            TileRequestResult.Unsupported,
+            TileRequestResult.Unavailable -> Unit
         }
+        return result
+    }
+
+    override val expandedCategoryIds: Flow<Set<String>> =
+        preferencesDataSource.expandedCategoryIds
+            .asStorageFlow()
+            .map { persistedIds ->
+                persistedIds ?: ToolkitTileCatalogue.CATEGORIES
+                    .filter(ToolkitTileCategoryData::initiallyExpanded)
+                    .mapTo(mutableSetOf(), ToolkitTileCategoryData::id)
+            }
 
     override suspend fun saveExpandedCategoryIds(categoryIds: Set<String>) {
-        preferencesDataSource.saveExpandedCategoryIds(categoryIds)
+        storageCall { preferencesDataSource.saveExpandedCategoryIds(categoryIds) }
     }
 
     override suspend fun currentTileCategories(): ImmutableList<ToolkitTileCategoryData> {
         val activeTiles = quickSettingsDataSource.activeTileComponents()
         return filterUnavailableTorchTools(
-            categories = catalogue,
+            categories = ToolkitTileCatalogue.CATEGORIES,
             isTorchAvailable = torchRepository.state.value.capabilities.isAvailable,
         ).map { category ->
             category.copy(
@@ -88,54 +106,4 @@ class DefaultToolkitTilesRepository(
             )
         }.toImmutableList()
     }
-
-    private val catalogue: ImmutableList<ToolkitTileCategoryData> = persistentListOf(
-        ToolkitTileCategoryData(id = "sensors", tiles = persistentListOf(
-            tile(ToolkitTileIds.COMPASS), tile(ToolkitTileIds.BUBBLE_LEVEL),
-        )),
-        ToolkitTileCategoryData(id = "system", tiles = persistentListOf(
-            tile(ToolkitTileIds.FLASH_DIMMER, requestKey = ToolkitTileIds.FLASH_DIMMER), tile(ToolkitTileIds.SOS),
-        )),
-        ToolkitTileCategoryData(id = "sound", tiles = persistentListOf(tile(ToolkitTileIds.WATER_EJECT))),
-        ToolkitTileCategoryData(id = "wellbeing", tiles = persistentListOf(tile(ToolkitTileIds.BREATHING))),
-        // The last Quick Tools section: Material Colors opens its full-height palette page.
-        ToolkitTileCategoryData(id = "colors", tiles = persistentListOf(
-            tile(ToolkitTileIds.MATERIAL_COLORS, quickTool = ToolkitQuickTool.MaterialColors),
-        )),
-        ToolkitTileCategoryData(id = "chance", tiles = persistentListOf(
-            tile(ToolkitTileIds.DECISION_WHEEL), tile(ToolkitTileIds.RANDOM_NUMBER),
-            tile(ToolkitTileIds.COIN_FLIP, requestKey = ToolkitTileIds.COIN_FLIP),
-            tile(ToolkitTileIds.DICE_ROLL, requestKey = ToolkitTileIds.DICE_ROLL),
-        )),
-        ToolkitTileCategoryData(id = "toys", tiles = persistentListOf(tile(ToolkitTileIds.BELL))),
-        ToolkitTileCategoryData(id = "measure", tiles = persistentListOf(
-            tile(ToolkitTileIds.RULER), tile(ToolkitTileIds.PROTRACTOR), tile(ToolkitTileIds.UNIT_CONVERTER),
-            tile(ToolkitTileIds.BILL_SPLITTER), tile(ToolkitTileIds.COUNTER, requestKey = ToolkitTileIds.COUNTER),
-            tile(ToolkitTileIds.REACTION_TEST),
-        )),
-    )
 }
-
-private fun tile(
-    id: String,
-    status: ToolkitTileStatus = ToolkitTileStatus.Available,
-    quickTool: ToolkitQuickTool? = null,
-    requestKey: String? = null,
-) = ToolkitTileData(id = id, status = status, quickTool = quickTool, requestKey = requestKey)
-
-internal fun filterUnavailableTorchTools(
-    categories: List<ToolkitTileCategoryData>,
-    isTorchAvailable: Boolean,
-): List<ToolkitTileCategoryData> {
-    if (isTorchAvailable) return categories
-    return categories.mapNotNull { category ->
-        val visibleTiles = category.tiles.filterNot { it.id in TORCH_TOOL_IDS }.toImmutableList()
-        category.copy(tiles = visibleTiles).takeIf { visibleTiles.isNotEmpty() }
-    }
-}
-
-private val TORCH_TOOL_IDS = setOf(
-    ToolkitTileIds.FLASH_DIMMER,
-    ToolkitTileIds.MORSE,
-    ToolkitTileIds.SOS,
-)

@@ -1,14 +1,8 @@
 ## 1. Phase deferral for animations (skip Composition to Draw and Layout)
 
-When animating visual properties (such as alpha, scale, rotation, color, or
-translation), never read the animated state directly in the Composable body
-during the Composition phase. Reading state during composition causes the
-reading recompose scope (and any non-skippable children) to recompose on every
-animation tick (60 to 120 times per second).
+When animating visual properties (such as alpha, scale, rotation, color, or translation), never read the animated state directly in the Composable body during the Composition phase. Reading state during composition causes the reading recompose scope (and any non-skippable children) to recompose on every animation tick (60 to 120 times per second).
 
-Wrap animated state reads in lambdas so evaluation is deferred to the **Draw**
-or
-**Layout** phase.
+Wrap animated state reads in lambdas so evaluation is deferred to the **Draw** or **Layout** phase.
 
 ### A. Alpha, rotation, and scale: defer to Draw with `graphicsLayer`
 
@@ -72,9 +66,7 @@ or
 
 ### C. Animated size: defer to Layout with `Modifier.layout` or `animateBounds`
 
-Animating container dimensions using `animateDpAsState` and `Modifier.size(...)`
-directly in the Composable body triggers recomposition of the composable and its
-children on every animation tick.
+Animating container dimensions using `animateDpAsState` and `Modifier.size(...)` directly in the Composable body triggers recomposition of the composable and its children on every animation tick.
 
 Use layout-phase constraint animation or Lookahead bounds animation instead:
 
@@ -91,8 +83,7 @@ Use layout-phase constraint animation or Lookahead bounds animation instead:
 
   <br />
 
-- **Optimized (Phase Deferral with `Modifier.layout`)**: Animate constraints
-  in the layout pass without re-triggering composition:
+- **Optimized (Phase Deferral with `Modifier.layout`)**: Animate constraints in the layout pass without re-triggering composition:
 
 
   ```kotlin
@@ -117,8 +108,7 @@ Use layout-phase constraint animation or Lookahead bounds animation instead:
 
   <br />
 
-- **Optimized (Lookahead Scope with `animateBounds`)** : Inside a
-  `LookaheadScope`, animate size changes smoothly using `animateBounds`:
+- **Optimized (Lookahead Scope with `animateBounds`)** : Inside a `LookaheadScope`, animate size changes smoothly using `animateBounds`:
 
 
   ```kotlin
@@ -131,11 +121,7 @@ Use layout-phase constraint animation or Lookahead bounds animation instead:
 
 ### D. Custom composable parameters (lambda providers)
 
-When creating custom composables that animate properties internally, pass a
-lambda provider (`alphaProvider: () -> Float` or `offsetProvider: () ->
-IntOffset`) instead of the raw animated value. This allows the caller to avoid
-reading the state in Composition and allows the child to defer the read to
-`graphicsLayer` or `offset`.
+When creating custom composables that animate properties internally, pass a lambda provider (`alphaProvider: () -> Float` or `offsetProvider: () -> IntOffset`) instead of the raw animated value. This allows the caller to avoid reading the state in Composition and allows the child to defer the read to `graphicsLayer` or `offset`.
 
 - **Bad (Caller must read state in Composition to pass Float)**:
 
@@ -149,8 +135,7 @@ reading the state in Composition and allows the child to defer the read to
 
   <br />
 
-- **Optimized (Caller passes lambda; read is deferred until child's Draw
-  phase)**:
+- **Optimized (Caller passes lambda; read is deferred until child's Draw phase)**:
 
 
   ```kotlin
@@ -164,29 +149,16 @@ reading the state in Composition and allows the child to defer the read to
 
 ## 2. Shared transitions and shared elements (`SharedTransitionScope`)
 
-`SharedTransitionScope` enables coordinated bounds and element transitions
-across layouts and navigation destinations.
+`SharedTransitionScope` enables coordinated bounds and element transitions across layouts and navigation destinations.
 
 ### 1. Defer `sharedBounds` and `sharedElement` in fast-scrolling lists
 
-**Recommendation:** For long or fast-scrolling lists (`LazyColumn`, `LazyRow`,
-`LazyVerticalGrid`, `HorizontalPager`), consider attaching
-`Modifier.sharedBounds` or `Modifier.sharedElement` only when items enter the
-visible viewport using `Modifier.onVisibilityChanged`.
+**Recommendation:** For long or fast-scrolling lists (`LazyColumn`, `LazyRow`, `LazyVerticalGrid`, `HorizontalPager`), consider attaching `Modifier.sharedBounds` or `Modifier.sharedElement` only when items enter the visible viewport using `Modifier.onVisibilityChanged`.
 
-While spatial coordinate tracking is only enabled when a match is found,
-unconditionally attaching shared transition modifiers introduces modifier
-instantiation and state observation overhead for **pre-fetched items that may
-never end up on screen** during fast scroll flings. Deferring attachment until
-visible avoids this instantiation cost for offscreen items.
-> **Note:**
-> This recommendation applies to current versions of Compose. Upstream platform
-> performance optimizations to make `Modifier.sharedBounds` and
-> `Modifier.sharedElement` lighter-weight and avoid prefetch overhead are in
-> active development.
+While spatial coordinate tracking is only enabled when a match is found, unconditionally attaching shared transition modifiers introduces modifier instantiation and state observation overhead for **pre-fetched items that may never end up on screen** during fast scroll flings. Deferring attachment until visible avoids this instantiation cost for offscreen items.
+> **Note:** This recommendation applies to current versions of Compose. Upstream platform performance optimizations to make `Modifier.sharedBounds` and `Modifier.sharedElement` lighter-weight and avoid prefetch overhead are in active development.
 
-- **Before (Instantiation runs on all pre-fetched items even if never
-  displayed)**:
+- **Before (Instantiation runs on all pre-fetched items even if never displayed)**:
 
 
   ```kotlin
@@ -211,8 +183,7 @@ visible avoids this instantiation cost for offscreen items.
 
   <br />
 
-- **Optimized (Shared transition modifier deferred until item enters
-  viewport)**:
+- **Optimized (Shared transition modifier deferred until item enters viewport)**:
 
 
   ```kotlin
@@ -252,11 +223,9 @@ visible avoids this instantiation cost for offscreen items.
 
 ## 3. Persistent `Animatable` in custom modifiers (`Modifier.Node`)
 
-When building custom animated modifiers, do not use `composed { ... }` with
-`remember { Animatable(...) }` and `LaunchedEffect`.
+When building custom animated modifiers, do not use `composed { ... }` with `remember { Animatable(...) }` and `LaunchedEffect`.
 
-Store `Animatable` directly as a member property on the `Modifier.Node` and
-launch the animation in `onAttach()` using the node's built-in `coroutineScope`:
+Store `Animatable` directly as a member property on the `Modifier.Node` and launch the animation in `onAttach()` using the node's built-in `coroutineScope`:
 
 
 ```kotlin

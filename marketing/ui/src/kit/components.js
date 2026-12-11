@@ -9,15 +9,13 @@ import { extraToolBody } from "./tool-bodies.js";
 import { materialColorsSheet } from "./material-colors.js";
 
 /**
- * MaterialShapes polygon badge matching `TileIconBadge` in `TileBadges.kt` and
- * `ToolkitTileVisuals.kt` (`SoftBurst`, `Cookie9Sided`, `Flower`, `Gem`, `Cookie12Sided`,
+ * MaterialShapes polygon badge matching `TileIconBadge` in `ui/views/TileIconBadge.kt`, in one of the
+ * shapes of `ToolkitTileIconMappers.kt` (`SoftBurst`, `Cookie9Sided`, `Flower`, `Gem`, `Cookie12Sided`,
  * `Sunny`, `Clover4Leaf`, `Arch`, `Pill`, `Pentagon`, `Boom`, `Burst`, etc.).
  *
- * In Compose:
- * - `large = true` -> `56dp` (`LauncherIconSize 48dp + SmallSize 8dp`)
- * - `large = false` -> `44dp` (`LauncherIconSize 48dp - ExtraSmallSize 4dp`)
- * - Background is `colors.container.copy(alpha = 0.15f)`
- * - Icon is `24dp` tinted with `colors.content`
+ * In Compose the badge reads the tool's `ToolCardColors`: the background is `visualContainer`
+ * (`--tk-<palette>-card-visual-container`) and the icon is tinted with `accent`
+ * (`--tk-<palette>-content`). A palette with no tool card, such as amber, keeps a tint of its container.
  */
 export function shapeBadge({
   shape = "cookie_9sided",
@@ -32,7 +30,7 @@ export function shapeBadge({
     bg ||
     (palette === "primary"
       ? "color-mix(in srgb, var(--md-sys-color-primary-container) 45%, transparent)"
-      : `color-mix(in srgb, var(--tk-${palette}-container) 26%, var(--md-sys-color-surface-container-highest))`);
+      : `var(--tk-${palette}-card-visual-container, color-mix(in srgb, var(--tk-${palette}-container) 26%, var(--md-sys-color-surface-container-highest)))`);
   const resolvedFg =
     fg ||
     (palette === "primary"
@@ -116,7 +114,7 @@ export function toolOverlay({ tool, state, onState, onClose, showQuickSettingsAc
   }
   const isAdded = Boolean(state.addedTiles?.[tool.id]);
   const showQsCard = showQuickSettingsAction && tool.supportsTile !== false;
-  const accent = tool.palette && tool.palette !== "gold" && tool.id !== "compass" ? tool.palette : nothing;
+  const accent = tool.palette && tool.palette !== "gold" ? tool.palette : nothing;
   const content = html`
     <div class="tk-sheet-content ${tool.id === "bell" ? "tk-bell-sheet" : ""}" data-accent=${accent}>
       <div class="tk-sheet-title-row">

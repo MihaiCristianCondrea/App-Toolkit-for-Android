@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
@@ -42,20 +43,17 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.SoftwareKeyboardController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.StateContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.ISSUE_REPORTER_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterFormatDescriptionEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterToggleDeviceInfoEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueSubmissionState
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.IssueReporterPresence
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterPresence
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.views.IssueReportEditor
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.views.IssueSubmittedContent
 import kotlinx.collections.immutable.ImmutableList
@@ -63,7 +61,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * Shared report sheet for Compose hosts and
- * [IssueReporterLauncher][com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.utils.IssueReporterLauncher].
+ * [IssueReporterLauncher][com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.launchers.IssueReporterLauncher].
  * It opens fully expanded so the editor remains usable above the keyboard.
  *
  * Presence is registered for the composition lifetime to prevent duplicate sheets across entry
@@ -83,7 +81,6 @@ fun IssueReporterBottomSheet(
     val viewModel: IssueReporterViewModel = koinViewModel()
     val state: IssueReporterUiState by viewModel.state.collectAsStateWithLifecycle()
     val messages: ImmutableList<UiMessage> by viewModel.messages.collectAsStateWithLifecycle()
-    val telemetry = LocalTelemetry.current
 
     val sheetState = rememberBottomSheetState(
         initialValue = SheetValue.Hidden,
@@ -113,13 +110,8 @@ fun IssueReporterBottomSheet(
                 onSend = { viewModel.onEvent(event = IssueReporterEvent.Send) },
                 onDeviceInfoExpandedChange = { expanded ->
                     if (expanded) viewModel.onEvent(event = IssueReporterEvent.RequestDeviceInfo)
-                    telemetry.logEvent(event = issueReporterToggleDeviceInfoEvent(expanded = expanded))
                 },
-                onMarkdownFormat = { action ->
-                    telemetry.logEvent(
-                        event = issueReporterFormatDescriptionEvent(format = action.analyticsName),
-                    )
-                },
+                onMarkdownFormat = {},
                 onDone = dismiss,
             )
         }
@@ -153,8 +145,19 @@ internal fun IssueReporterBottomSheetContent(
     modifier: Modifier = Modifier,
 ) {
     val submissionState: IssueSubmissionState = state.submissionState
+    val submitted: Boolean = submissionState is IssueSubmissionState.Submitted
+    val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
+    val focusManager: FocusManager = LocalFocusManager.current
+    val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
 
-    SubmissionSucceeded(submissionState = submissionState)
+    // The moment the report lands, the editing session closes: the keyboard goes down, focus
+    // clears, and a confirm haptic marks a change that is easy to miss on a glance away.
+    LaunchedEffect(submitted) {
+        if (!submitted) return@LaunchedEffect
+        keyboardController?.hide()
+        focusManager.clearFocus(force = true)
+        hapticFeedback.performHapticFeedback(hapticFeedbackType = HapticFeedbackType.Confirm)
+    }
 
     Column(
         modifier = modifier
@@ -162,13 +165,13 @@ internal fun IssueReporterBottomSheetContent(
             .navigationBarsPadding()
             .imePadding()
             .padding(
-                start = SizeConstants.LargeSize,
-                end = SizeConstants.LargeSize,
-                bottom = SizeConstants.LargeSize,
+                start = MaterialTheme.spacing.large,
+                end = MaterialTheme.spacing.large,
+                bottom = MaterialTheme.spacing.large,
             ),
     ) {
         StateContent(
-            state = submissionState is IssueSubmissionState.Submitted,
+            state = submitted,
             transition = fadeIn() togetherWith fadeOut(),
             label = "IssueReporterSubmission",
         ) { submitted: Boolean ->
@@ -184,24 +187,5 @@ internal fun IssueReporterBottomSheetContent(
                 )
             }
         }
-    }
-}
-
-/**
- * Closes the editing session the moment the report lands: the keyboard goes down, focus clears,
- * and a confirm haptic marks a change that is easy to miss on a glance away.
- */
-@Composable
-private fun SubmissionSucceeded(submissionState: IssueSubmissionState) {
-    val keyboardController: SoftwareKeyboardController? = LocalSoftwareKeyboardController.current
-    val focusManager: FocusManager = LocalFocusManager.current
-    val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
-    val submitted: Boolean = submissionState is IssueSubmissionState.Submitted
-
-    LaunchedEffect(submitted) {
-        if (!submitted) return@LaunchedEffect
-        keyboardController?.hide()
-        focusManager.clearFocus(force = true)
-        hapticFeedback.performHapticFeedback(hapticFeedbackType = HapticFeedbackType.Confirm)
     }
 }

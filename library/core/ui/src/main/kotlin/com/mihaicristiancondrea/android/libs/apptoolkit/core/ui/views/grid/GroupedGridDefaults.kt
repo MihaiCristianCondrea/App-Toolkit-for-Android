@@ -25,7 +25,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 
 /** Values a [GroupedGrid] falls back to when a caller does not choose its own. */
 object GroupedGridDefaults {
@@ -38,22 +39,14 @@ object GroupedGridDefaults {
      */
     const val Columns: Int = 2
 
-    /**
-     * Items a grid needs before it will place an ad row.
-     *
-     * A single cell is the whole group, so an ad under it would be the group's other half rather
-     * than a row inside it; from two cells up the ad reads as one more row of the same block.
-     */
-    const val MinItemsForAd: Int = 2
-
     /** Radius of the four corners at the outside of the group. */
-    val OuterRadius: Dp = SizeConstants.LargeIncreasedSize
+    val OuterRadius: Dp = 20.dp
 
     /** Radius of every corner inside the group, where two cells meet. */
-    val InnerRadius: Dp = SizeConstants.ExtraTinySize
+    val InnerRadius: Dp = 2.dp
 
     /** Gap between neighbouring cells, horizontally and vertically. */
-    val ItemSpacing: Dp = SizeConstants.ExtraTinySize
+    val ItemSpacing: Dp = DimensionConstants.Level2
 
     val Measurements: GroupedGridMeasurements = GroupedGridMeasurements.Medium
 

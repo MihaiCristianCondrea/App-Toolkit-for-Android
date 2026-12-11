@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 
 internal object OnboardingParams {
     const val SCREEN: String = SettingsAnalytics.Params.SCREEN
@@ -25,5 +25,4 @@ internal object OnboardingParams {
     const val PAGE_KEY: String = "page_key"
     const val DIRECTION: String = "direction"
     const val METHOD: String = "method"
-    const val SETTING: String = "setting"
 }

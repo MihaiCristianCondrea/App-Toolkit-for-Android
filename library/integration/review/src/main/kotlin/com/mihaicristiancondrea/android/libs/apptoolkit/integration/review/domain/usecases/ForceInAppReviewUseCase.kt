@@ -17,9 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.DefaultReviewRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 
 /**
  * Forces the in-app review flow to launch if it is available on the device.
@@ -29,16 +30,26 @@ class ForceInAppReviewUseCase(
 ) {
     /**
      * Bypasses session throttling but still checks availability. [ReviewOutcome.Launched] means
-     * Play accepted the flow; it does not guarantee a dialog was displayed.
+     * Play accepted the flow; it does not guarantee a dialog was displayed. Concurrent automatic
+     * and forced requests sharing a [DefaultReviewRepository] are serialized so they do not
+     * overlap or share prepared review tokens.
      */
     suspend operator fun invoke(host: ReviewHost): ReviewOutcome {
-        val isAvailable = reviewRepository.isReviewAvailable(activity = host.activity)
-        if (!isAvailable) return ReviewOutcome.Unavailable
+        val runRequest: suspend () -> ReviewOutcome = {
+            val isAvailable = reviewRepository.isReviewAvailable(activity = host.activity)
+            if (!isAvailable) {
+                ReviewOutcome.Unavailable
+            } else if (reviewRepository.launchReview(activity = host.activity)) {
+                ReviewOutcome.Launched
+            } else {
+                ReviewOutcome.Failed
+            }
+        }
 
-        return if (reviewRepository.launchReview(activity = host.activity)) {
-            ReviewOutcome.Launched
+        return if (reviewRepository is DefaultReviewRepository) {
+            reviewRepository.withRequestLock(block = runRequest)
         } else {
-            ReviewOutcome.Failed
+            runRequest()
         }
     }
 }

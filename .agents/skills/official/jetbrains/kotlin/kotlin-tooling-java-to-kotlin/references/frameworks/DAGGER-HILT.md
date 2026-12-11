@@ -2,8 +2,7 @@
 
 ## When This Applies
 
-This guide applies when the Java source contains imports matching `dagger.*` or
-`dagger.hilt.*`. This covers Dagger 2, Hilt for Android, and Hilt Jetpack integrations.
+This guide applies when the Java source contains imports matching `dagger.*` or `dagger.hilt.*`. This covers Dagger 2, Hilt for Android, and Hilt Jetpack integrations.
 
 ## Key Rules
 
@@ -17,8 +16,7 @@ class Foo @Inject constructor(private val bar: Bar)
 
 ### 2. @Module classes with @Provides methods
 
-Keep `@Provides` methods `open`, or use `object` for modules that contain only
-`@JvmStatic` provides methods (companion object pattern):
+Keep `@Provides` methods `open`, or use `object` for modules that contain only `@JvmStatic` provides methods (companion object pattern):
 
 ```kotlin
 @Module
@@ -32,23 +30,19 @@ object NetworkModule {
 
 ### 3. @Binds abstract methods
 
-`@Binds` methods work in abstract classes exactly as in Java. Convert the abstract
-class directly — no special Kotlin considerations.
+`@Binds` methods work in abstract classes exactly as in Java. Convert the abstract class directly — no special Kotlin considerations.
 
 ### 4. Hilt Android annotations
 
-`@HiltAndroidApp`, `@AndroidEntryPoint`, `@HiltViewModel` — preserve these exactly
-on Application, Activity, Fragment, and ViewModel classes.
+`@HiltAndroidApp`, `@AndroidEntryPoint`, `@HiltViewModel` — preserve these exactly on Application, Activity, Fragment, and ViewModel classes.
 
 ### 5. Scoping annotations
 
-`@Singleton`, `@ActivityScoped`, `@ViewModelScoped`, `@FragmentScoped` — preserve
-exactly. No annotation site target is needed.
+`@Singleton`, `@ActivityScoped`, `@ViewModelScoped`, `@FragmentScoped` — preserve exactly. No annotation site target is needed.
 
 ### 6. @AssistedInject / @AssistedFactory
 
-`@AssistedInject` replaces `@Inject` on the constructor. `@Assisted` parameters
-appear alongside regular injected parameters in the primary constructor:
+`@AssistedInject` replaces `@Inject` on the constructor. `@Assisted` parameters appear alongside regular injected parameters in the primary constructor:
 
 ```kotlin
 class PlayerViewModel @AssistedInject constructor(
@@ -59,8 +53,7 @@ class PlayerViewModel @AssistedInject constructor(
 
 ### 7. @Component / @Subcomponent interfaces
 
-Convert directly to Kotlin interfaces. Dagger's annotation processing works
-identically with Kotlin interfaces via kapt or KSP.
+Convert directly to Kotlin interfaces. Dagger's annotation processing works identically with Kotlin interfaces via kapt or KSP.
 
 ---
 
@@ -156,5 +149,4 @@ Key changes:
 - Constructor parameters become `private val` in the primary constructor.
 - The module class becomes an `object` since it contains only static-like provides methods.
 - `SingletonComponent.class` becomes `SingletonComponent::class` (Kotlin class reference).
-- Java getter method `getUser` becomes a regular function `getUser` (no `get` prefix
-  convention change needed here since it takes a parameter).
+- Java getter method `getUser` becomes a regular function `getUser` (no `get` prefix convention change needed here since it takes a parameter).

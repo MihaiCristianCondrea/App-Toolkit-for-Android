@@ -1,5 +1,4 @@
-When creating a Glimmer List component, refer to the following source code in
-`GlimmerLazyListState.kt` for creating a state for the list:
+When creating a Glimmer List component, refer to the following source code in `GlimmerLazyListState.kt` for creating a state for the list:
 
 
 ```kotlin

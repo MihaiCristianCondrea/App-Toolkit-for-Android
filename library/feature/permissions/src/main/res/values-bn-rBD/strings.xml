@@ -22,6 +22,7 @@
     <string name="foreground_service">ফোরগ্রাউন্ড পরিষেবা [FOREGROUND_SERVICE]</string>
     <string name="internet">ইন্টারনেট [INTERNET]</string>
     <string name="normal">সাধারণ</string>
+    <string name="other_permissions">অন্যান্য অনুমতি</string>
     <string name="permissions">অনুমতিসমূহ</string>
     <string name="post_notifications">পোস্ট নোটিফিকেশন [POST_NOTIFICATIONS]</string>
     <string name="runtime">রানটাইম</string>

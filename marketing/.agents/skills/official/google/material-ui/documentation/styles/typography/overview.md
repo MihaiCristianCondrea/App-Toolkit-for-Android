@@ -28,17 +28,17 @@ Use typography to make content readable and beautiful
 
 This shows where the type scale is available and implemented into Material components.
 
-| Type | Link | Status |
-| --- | --- | --- |
-| Design | [Design Kit](http://goo.gle/m3-design-kit) | Available |
-| [Google Fonts](https://fonts.google.com/) | Available |  |
-| Implementation | [Flutter](https://api.flutter.dev/flutter/material/Typography/Typography.material2021.html) | Available |
-| [Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/material3#typography) | Available |  |
-| [Jetpack Compose: Expressive](https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography) | Available |  |
-| [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Typography.md) | Available |  |
-| [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/theming/Typography.md) | Available |  |
-| [Web](https://github.com/material-components/material-web/blob/main/docs/theming/typography.md) | Available |  |
-| Web: Expressive | Unavailable |  |
+| Type                                                                                                                                                 | Link                                                                                        | Status    |
+|------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------|-----------|
+| Design                                                                                                                                               | [Design Kit](http://goo.gle/m3-design-kit)                                                  | Available |
+| [Google Fonts](https://fonts.google.com/)                                                                                                            | Available                                                                                   |           |
+| Implementation                                                                                                                                       | [Flutter](https://api.flutter.dev/flutter/material/Typography/Typography.material2021.html) | Available |
+| [Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/material3#typography)                                               | Available                                                                                   |           |
+| [Jetpack Compose: Expressive](https://developer.android.com/reference/kotlin/androidx/compose/material3/Typography)                                  | Available                                                                                   |           |
+| [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Typography.md)             | Available                                                                                   |           |
+| [Android Views (MDC-Android): Expressive](https://github.com/material-components/material-components-android/blob/master/docs/theming/Typography.md) | Available                                                                                   |           |
+| [Web](https://github.com/material-components/material-web/blob/main/docs/theming/typography.md)                                                      | Available                                                                                   |           |
+| Web: Expressive                                                                                                                                      | Unavailable                                                                                 |           |
 
 ## M3 Expressive update
 

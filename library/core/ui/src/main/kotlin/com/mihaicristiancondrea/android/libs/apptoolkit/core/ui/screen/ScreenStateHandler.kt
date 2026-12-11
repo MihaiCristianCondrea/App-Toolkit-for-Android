@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
@@ -25,10 +26,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.isSystemAnimationDisabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.EntranceStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 
 /**
  * Draws [state], animating between its cases with the app's [ScreenStates].
@@ -56,9 +59,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
  * @param onRetry What the failure content's retry button does; without it there is none.
  * @param retryWhenEmpty Whether the empty content offers [onRetry] too, for a result that may
  * change, such as a catalog that may have been updated.
- * @param icon The icon of the empty and failure content: any [ToolkitIcon], such as a drawable or
+ * @param icon The icon of the empty and failure content: any [IconSource], such as a drawable or
  * an animated icon. An overload takes an [ImageVector].
- * @param showAd Whether the empty and failure content show their native ad.
+ * @param showAd Whether the empty and failure content show their ad.
+ * @param adContent The screen's own ad for the empty and failure content, in place of the default
+ * one and under the same rules. Null keeps the default ad.
  * @param onLoading Replaces the loading content for this section only, such as with a skeleton of
  * its layout.
  * @param onEmpty Replaces the empty content for this section only.
@@ -73,14 +78,15 @@ fun <T> ScreenStateHandler(
     contentPadding: PaddingValues = PaddingValues(),
     onRetry: (() -> Unit)? = null,
     retryWhenEmpty: Boolean = false,
-    icon: ToolkitIcon = ToolkitIcon.Vector(Icons.Default.Info),
+    icon: IconSource = IconSource.Vector(Icons.Default.Info),
     showAd: Boolean = true,
-    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, icon, showAd) },
+    adContent: (@Composable () -> Unit)? = null,
+    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, icon, showAd, adContent) },
     onEmpty: @Composable (Loadable.Empty) -> Unit = { empty ->
-        DefaultEmpty(empty, contentPadding, icon, onRetry.takeIf { retryWhenEmpty }, showAd)
+        DefaultEmpty(empty, contentPadding, icon, onRetry.takeIf { retryWhenEmpty }, showAd, adContent)
     },
     onError: @Composable (Loadable.Failed) -> Unit = { failed ->
-        DefaultFailed(failed, contentPadding, icon, onRetry.takeIf { failed.retryable }, showAd)
+        DefaultFailed(failed, contentPadding, icon, onRetry.takeIf { failed.retryable }, showAd, adContent)
     },
     onSuccess: @Composable (Loadable.Ready<T>) -> Unit,
 ) {
@@ -104,12 +110,29 @@ fun <T> ScreenStateHandler(
     onRetry: (() -> Unit)? = null,
     retryWhenEmpty: Boolean = false,
     showAd: Boolean = true,
-    onLoading: @Composable () -> Unit = { DefaultLoading(contentPadding, ToolkitIcon.Vector(icon), showAd) },
+    adContent: (@Composable () -> Unit)? = null,
+    onLoading: @Composable () -> Unit = {
+        DefaultLoading(contentPadding, IconSource.Vector(icon), showAd, adContent)
+    },
     onEmpty: @Composable (Loadable.Empty) -> Unit = { empty ->
-        DefaultEmpty(empty, contentPadding, ToolkitIcon.Vector(icon), onRetry.takeIf { retryWhenEmpty }, showAd)
+        DefaultEmpty(
+            empty,
+            contentPadding,
+            IconSource.Vector(icon),
+            onRetry.takeIf { retryWhenEmpty },
+            showAd,
+            adContent,
+        )
     },
     onError: @Composable (Loadable.Failed) -> Unit = { failed ->
-        DefaultFailed(failed, contentPadding, ToolkitIcon.Vector(icon), onRetry.takeIf { failed.retryable }, showAd)
+        DefaultFailed(
+            failed,
+            contentPadding,
+            IconSource.Vector(icon),
+            onRetry.takeIf { failed.retryable },
+            showAd,
+            adContent,
+        )
     },
     onSuccess: @Composable (Loadable.Ready<T>) -> Unit,
 ) {
@@ -151,28 +174,35 @@ private class LoadingShown {
 }
 
 @Composable
-private fun DefaultLoading(contentPadding: PaddingValues, icon: ToolkitIcon, showAd: Boolean) {
-    LocalScreenStates.current.loading(StateSlot(contentPadding, icon, onRetry = null, showAd))
+private fun DefaultLoading(
+    contentPadding: PaddingValues,
+    icon: IconSource,
+    showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
+) {
+    LocalScreenStates.current.loading(StateSlot(contentPadding, icon, onRetry = null, showAd, adContent))
 }
 
 @Composable
 private fun DefaultEmpty(
     empty: Loadable.Empty,
     contentPadding: PaddingValues,
-    icon: ToolkitIcon,
+    icon: IconSource,
     onRetry: (() -> Unit)?,
     showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
 ) {
-    LocalScreenStates.current.empty(StateSlot(contentPadding, icon, onRetry, showAd), empty)
+    LocalScreenStates.current.empty(StateSlot(contentPadding, icon, onRetry, showAd, adContent), empty)
 }
 
 @Composable
 private fun DefaultFailed(
     failed: Loadable.Failed,
     contentPadding: PaddingValues,
-    icon: ToolkitIcon,
+    icon: IconSource,
     onRetry: (() -> Unit)?,
     showAd: Boolean,
+    adContent: (@Composable () -> Unit)?,
 ) {
-    LocalScreenStates.current.failed(StateSlot(contentPadding, icon, onRetry, showAd), failed)
+    LocalScreenStates.current.failed(StateSlot(contentPadding, icon, onRetry, showAd, adContent), failed)
 }

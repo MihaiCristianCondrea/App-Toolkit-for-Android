@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Tắt</string>
     <string name="weather_effect_rain">Mưa</string>
     <string name="weather_effect_info">Chế độ Tự động cho tuyết rơi khi đang dùng bảng màu Giáng sinh. Tuyết và mưa rơi với mọi bảng màu.</string>
+    <string name="color_palette">Bảng màu</string>
+    <string name="screen_and_display_settings">màn hình và cài đặt hiển thị.</string>
+    <string name="summary_dark_theme">Chủ đề tối tận dụng một nền sâu để mở rộng đáng kể thời lượng pin của bạn. Để kích hoạt nó, chỉ cần điều hướng đến Trình quản lý hệ thống Android của bạn và chọn chủ đề ưa thích của bạn trong</string>
+    <string name="theme_mode">Chế độ chủ đề</string>
 </resources>

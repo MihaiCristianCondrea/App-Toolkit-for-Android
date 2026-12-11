@@ -46,35 +46,37 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.LegalLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalPageSnackbarHostState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.rememberPageSnackbarHostState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeIncreasedVerticalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraExtraLargeCompactVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraLargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.data.models.UsageAndDiagnosticsSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.UsageAndDiagnosticsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.contracts.UsageAndDiagnosticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.features.onboarding.views.UsageAndDiagnosticsToggleCard
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.features.onboarding.views.PrivacyPolicySection
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.UsageAndDiagnosticsToggleCard
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.PrivacyPolicySection
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.states.UsageAndDiagnosticsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.views.dialogs.FirebaseConsentDialog
+import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
 /**
  * The usage and diagnostics page of onboarding: the reporting toggle, the privacy choices dialog
- * and the privacy policy link. An app adds it as an `OnboardingPage.CustomPage` from its
- * `OnboardingProvider`; it lives here, with the settings it edits, so onboarding does not depend
- * on this feature.
+ * and the privacy policy link. An app lists an `OnboardingPage.Custom` page for it and draws it
+ * from the `OnboardingPageContent` it binds for that key. It lives here, with the settings it edits,
+ * so onboarding does not depend on this feature.
  *
  * A failed write shows as a snackbar at the bottom of the page, or through the page frame's host
  * when there is one.
@@ -85,6 +87,7 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun TelemetryOnboardingPage(isSelected: Boolean) {
     val viewModel: UsageAndDiagnosticsViewModel = koinViewModel()
+    val privacyPolicyUrl = koinInject<LegalLinks>().privacyPolicyUrl
     val state: UsageAndDiagnosticsUiState by viewModel.state.collectAsStateWithLifecycle()
     val snackbarHostState: SnackbarHostState = rememberPageSnackbarHostState()
     val drawsOwnHost: Boolean = snackbarHostState !== LocalPageSnackbarHostState.current
@@ -92,6 +95,7 @@ fun TelemetryOnboardingPage(isSelected: Boolean) {
     Box(modifier = Modifier.fillMaxSize()) {
         TelemetryOnboardingPageContent(
             state = state,
+            privacyPolicyUrl = privacyPolicyUrl,
             isSelected = isSelected,
             onEvent = viewModel::onEvent,
         )
@@ -122,6 +126,7 @@ fun TelemetryOnboardingPage(isSelected: Boolean) {
 @Composable
 internal fun TelemetryOnboardingPageContent(
     state: UsageAndDiagnosticsUiState,
+    privacyPolicyUrl: String,
     isSelected: Boolean,
     onEvent: (UsageAndDiagnosticsEvent) -> Unit,
     modifier: Modifier = Modifier,
@@ -133,7 +138,7 @@ internal fun TelemetryOnboardingPageContent(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .padding(horizontal = SizeConstants.LargeSize)
+            .padding(horizontal = MaterialTheme.spacing.large)
             .verticalScroll(state = rememberScrollState()),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.SpaceBetween,
@@ -142,7 +147,7 @@ internal fun TelemetryOnboardingPageContent(
             Icon(
                 imageVector = Icons.Outlined.Analytics,
                 contentDescription = null,
-                modifier = Modifier.size(size = SizeConstants.LauncherIconSize + SizeConstants.LargeSize),
+                modifier = Modifier.size(size = MaterialTheme.size.huge),
                 tint = MaterialTheme.colorScheme.primary,
             )
 
@@ -165,11 +170,10 @@ internal fun TelemetryOnboardingPageContent(
                 style = MaterialTheme.typography.bodyLarge,
                 textAlign = TextAlign.Center,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = SizeConstants.LargeSize),
+                modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
             )
 
-            ExtraLargeIncreasedVerticalSpacer()
-            SmallVerticalSpacer()
+            ExtraExtraLargeCompactVerticalSpacer()
 
             if (failedState != null) {
                 Text(
@@ -177,7 +181,7 @@ internal fun TelemetryOnboardingPageContent(
                     style = MaterialTheme.typography.bodyMedium,
                     textAlign = TextAlign.Center,
                     color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(horizontal = SizeConstants.LargeSize),
+                    modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
                 )
 
                 if (failedState.retryable) {
@@ -186,7 +190,7 @@ internal fun TelemetryOnboardingPageContent(
                         style = GeneralButtonStyle.Outlined,
                         onClick = { onEvent(UsageAndDiagnosticsEvent.Load) },
                         modifier = Modifier.fillMaxWidth(),
-                        icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Refresh),
+                        icon = IconSource.Vector(imageVector = Icons.Outlined.Refresh),
                         label = stringResource(id = CoreUiR.string.try_again),
                     )
                 }
@@ -204,7 +208,7 @@ internal fun TelemetryOnboardingPageContent(
                     style = GeneralButtonStyle.Outlined,
                     onClick = { isDetailsDialogVisible = true },
                     modifier = Modifier.fillMaxWidth(),
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.PrivacyTip),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.PrivacyTip),
                     contentDescription = stringResource(id = R.string.onboarding_crashlytics_show_details_button_cd),
                     label = stringResource(id = R.string.onboarding_crashlytics_show_details_button),
                 )
@@ -212,7 +216,7 @@ internal fun TelemetryOnboardingPageContent(
 
             LargeVerticalSpacer()
 
-            PrivacyPolicySection()
+            PrivacyPolicySection(privacyPolicyUrl = privacyPolicyUrl)
         }
     }
 

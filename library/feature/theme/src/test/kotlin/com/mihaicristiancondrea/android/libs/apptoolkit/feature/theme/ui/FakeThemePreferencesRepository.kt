@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,11 +53,11 @@ class FakeThemePreferencesRepository(
         emitAll(stored.filterNotNull())
     }
 
-    override val themeMode: Flow<String> = preferencesState.map { it.themeMode }
+    override val themeMode: Flow<ThemeMode> = preferencesState.map { it.themeMode }
 
     override val dynamicColors: Flow<Boolean> = preferencesState.map { it.dynamicColors }
 
-    override suspend fun selectThemeMode(mode: String) = write { copy(themeMode = mode) }
+    override suspend fun selectThemeMode(mode: ThemeMode) = write { copy(themeMode = mode) }
 
     override suspend fun setAmoledMode(enabled: Boolean) = write { copy(amoledMode = enabled) }
 
@@ -78,7 +78,7 @@ class FakeThemePreferencesRepository(
 
     companion object {
         val DefaultPreferences: ThemePreferencesState = ThemePreferencesState(
-            themeMode = DataStoreNamesConstants.THEME_MODE_DARK,
+            themeMode = ThemeMode.DARK,
             dynamicColors = true,
             amoledMode = false,
             dynamicPaletteVariant = 2,

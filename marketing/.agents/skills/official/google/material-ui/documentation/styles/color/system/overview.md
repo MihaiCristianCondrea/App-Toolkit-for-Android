@@ -69,13 +69,13 @@ This provides:
 
 ## Resources
 
-| Type | Link | Status |
-| --- | --- | --- |
-| Design | [Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma) | Available |
-| Implementation | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md) | Available |
-| [Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/material3#dynamic_color_schemes) | Available |  |
-| [Flutter](https://pub.dev/packages/dynamic_color) | Available |  |
-| Tools | [Material Theme Builder](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder) | Available |
+| Type                                                                                                              | Link                                                                                                                                | Status    |
+|-------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------|-----------|
+| Design                                                                                                            | [Design Kit](https://www.figma.com/community/file/1035203688168086460) (Figma)                                                      | Available |
+| Implementation                                                                                                    | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Color.md) | Available |
+| [Jetpack Compose](https://developer.android.com/develop/ui/compose/designsystems/material3#dynamic_color_schemes) | Available                                                                                                                           |           |
+| [Flutter](https://pub.dev/packages/dynamic_color)                                                                 | Available                                                                                                                           |           |
+| Tools                                                                                                             | [Material Theme Builder](https://www.figma.com/community/plugin/1034969338659738588/material-theme-builder)                         | Available |
 
 ## What's new
 

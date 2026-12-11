@@ -17,14 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.ONBOARDING_SCREEN_NAME
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingThemeSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingThemeCustomizedEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.onboardingThemeSettingEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.constants.OnboardingOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.contracts.OnboardingThemeEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.states.OnboardingThemeUiState
@@ -59,24 +61,34 @@ class OnboardingThemeViewModel(
         when (event) {
             is OnboardingThemeEvent.SelectThemeMode -> persist(
                 setting = OnboardingThemeSettings.THEME_MODE,
+                change = onboardingThemeSettingEvent(
+                    setting = SettingsAnalytics.Settings.THEME_MODE,
+                    value = SettingsAnalytics.themeModeValue(mode = event.mode),
+                ),
             ) {
                 preferences.selectThemeMode(mode = event.mode)
             }
 
             is OnboardingThemeEvent.SetAmoledMode -> persist(
                 setting = OnboardingThemeSettings.AMOLED_MODE,
+                change = onboardingThemeSettingEvent(setting = SettingsAnalytics.Settings.AMOLED_MODE, value = event.enabled.toString()),
             ) {
                 preferences.setAmoledMode(enabled = event.enabled)
             }
 
             is OnboardingThemeEvent.SelectDynamicPalette -> persist(
                 setting = OnboardingThemeSettings.DYNAMIC_PALETTE,
+                change = onboardingThemeSettingEvent(
+                    setting = SettingsAnalytics.Settings.PALETTE,
+                    value = SettingsAnalytics.dynamicPaletteValue(variant = event.variant),
+                ),
             ) {
                 preferences.selectDynamicPalette(variant = event.variant)
             }
 
             is OnboardingThemeEvent.SelectStaticPalette -> persist(
                 setting = OnboardingThemeSettings.STATIC_PALETTE,
+                change = onboardingThemeSettingEvent(setting = SettingsAnalytics.Settings.PALETTE, value = event.id),
             ) {
                 preferences.selectStaticPalette(id = event.id)
             }
@@ -96,17 +108,17 @@ class OnboardingThemeViewModel(
 
     /**
      * Saves one theme setting as the [OnboardingOperationNames.PERSIST_ONBOARDING_THEME] operation
-     * and logs `theme_customized` only after the write completes. Every write runs to completion,
-     * so a quick second tap never cancels the first.
+     * and reports [change], a `settings_change` event, only after the write completes. Every write
+     * runs to completion, so a quick second tap never cancels the first.
      */
-    private fun persist(setting: String, write: suspend () -> Unit) {
+    private fun persist(setting: String, change: AnalyticsEvent, write: suspend () -> Unit) {
         launchReport(
             action = OnboardingOperationNames.PERSIST_ONBOARDING_THEME,
             extra = mapOf(OnboardingOperationNames.ExtraKeys.SETTING to setting),
             onError = { error -> showMessage(message = error.toErrorMessage()) },
         ) {
             write()
-            telemetryRepository.logEvent(event = onboardingThemeCustomizedEvent(setting = setting))
+            telemetryRepository.logEvent(event = change)
         }
     }
 }

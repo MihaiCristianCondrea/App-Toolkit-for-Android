@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">التطبيق غير مثبت</string>
     <string name="welcome">مرحباً</string>
+    <string name="share_chooser_title">مشاركة</string>
 </resources>

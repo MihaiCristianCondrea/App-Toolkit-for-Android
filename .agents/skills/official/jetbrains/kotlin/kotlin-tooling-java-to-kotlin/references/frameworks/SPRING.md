@@ -2,8 +2,7 @@
 
 ## When This Applies
 
-This guide applies when the Java source contains imports matching `org.springframework.*`.
-This covers Spring Boot, Spring MVC, Spring Data, and Spring Security.
+This guide applies when the Java source contains imports matching `org.springframework.*`. This covers Spring Boot, Spring MVC, Spring Data, and Spring Security.
 
 ## Key Rules
 
@@ -16,18 +15,15 @@ In Kotlin, `String[]` varargs must be spread with the `*` operator.
 
 ### 2. Constructor injection over @Autowired
 
-Kotlin's primary constructor makes constructor injection natural. When a class has a
-single constructor, Spring auto-discovers it — remove `@Autowired`.
+Kotlin's primary constructor makes constructor injection natural. When a class has a single constructor, Spring auto-discovers it — remove `@Autowired`.
 
 ### 3. Stereotype annotations
 
-`@Component`, `@Service`, `@RestController`, and `@Repository` target the class.
-Preserve these annotations exactly. No annotation site target is needed.
+`@Component`, `@Service`, `@RestController`, and `@Repository` target the class. Preserve these annotations exactly. No annotation site target is needed.
 
 ### 4. @Value annotation
 
-Use `@Value` on constructor parameters. Escape `$` in SpEL expressions to prevent
-Kotlin string template interpretation:
+Use `@Value` on constructor parameters. Escape `$` in SpEL expressions to prevent Kotlin string template interpretation:
 
 ```kotlin
 @Value("\${app.name}") val appName: String
@@ -35,29 +31,23 @@ Kotlin string template interpretation:
 
 ### 5. @ConfigurationProperties
 
-Convert to a `data class` only if the properties are immutable. For mutable
-configuration, use a regular class with `lateinit var`.
+Convert to a `data class` only if the properties are immutable. For mutable configuration, use a regular class with `lateinit var`.
 
 ### 6. Spring Data repositories
 
-Interface declarations convert directly. Replace `Optional<T>` return types with
-nullable `T?` in Kotlin for idiomatic usage.
+Interface declarations convert directly. Replace `Optional<T>` return types with nullable `T?` in Kotlin for idiomatic usage.
 
 ### 7. @RequestMapping / @GetMapping / @PostMapping etc.
 
-Preserve exactly. Where Java uses array initializer syntax for annotation parameters,
-use `arrayOf()` in Kotlin.
+Preserve exactly. Where Java uses array initializer syntax for annotation parameters, use `arrayOf()` in Kotlin.
 
 ### 8. @Transactional
 
-Preserve exactly. The class must remain `open` because Spring creates proxies via
-subclassing. Do not make `@Transactional` classes `final`.
+Preserve exactly. The class must remain `open` because Spring creates proxies via subclassing. Do not make `@Transactional` classes `final`.
 
 ### 9. @Bean methods in @Configuration classes
 
-`@Bean` methods must be `open` so that Spring can override them in CGLIB proxies.
-Alternatively, apply the `allopen` compiler plugin with a Spring preset, which makes
-annotated classes and their members open automatically.
+`@Bean` methods must be `open` so that Spring can override them in CGLIB proxies. Alternatively, apply the `allopen` compiler plugin with a Spring preset, which makes annotated classes and their members open automatically.
 
 ---
 
@@ -100,8 +90,7 @@ fun main(args: Array<String>) {
 
 Key changes:
 - `main` becomes a top-level function (no companion object needed).
-- `runApplication<T>` is a Spring Boot Kotlin extension that replaces
-  `SpringApplication.run(T::class.java, *args)`.
+- `runApplication<T>` is a Spring Boot Kotlin extension that replaces `SpringApplication.run(T::class.java, *args)`.
 - The `*args` spread operator is required for the varargs parameter.
 
 ---
@@ -231,8 +220,6 @@ open class MailProperties {
 
 Key changes:
 - Getters and setters are replaced by Kotlin properties.
-- `lateinit var` is used for required `String` properties that Spring populates
-  after construction.
-- `port` keeps its default value and uses a regular `var` (`lateinit` does not
-  support primitive types).
+- `lateinit var` is used for required `String` properties that Spring populates after construction.
+- `port` keeps its default value and uses a regular `var` (`lateinit` does not support primitive types).
 - The class is `open` so that Spring can create a CGLIB proxy for it.

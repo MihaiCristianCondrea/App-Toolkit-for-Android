@@ -33,13 +33,13 @@ _Small badge on a navigation item; Large badge on a navigation item; Large badge
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/BadgeDrawable.md |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/badges |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/Badge-class.html |
+| Type                   | Resource                    | Status      | URL                                                                                                             |
+|------------------------|-----------------------------|-------------|-----------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/BadgeDrawable.md |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                        |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                                                                 |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE   | https://developer.android.com/develop/ui/compose/components/badges                                              |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE   | https://api.flutter.dev/flutter/material/Badge-class.html                                                       |
 
 ## Differences from M2
 

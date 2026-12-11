@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.networkCall
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownResponse
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownResponseDto
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.header
@@ -33,7 +33,7 @@ class ChangelogRemoteDataSource(
     private val diagnostics: DiagnosticsReporter,
 ) {
     /** The response to [url], whatever its status; a failure to get one is a [NetworkException]. */
-    suspend fun fetchMarkdown(url: String): MarkdownResponse {
+    suspend fun fetchMarkdown(url: String): MarkdownResponseDto {
         diagnostics.logBreadcrumb(
             message = "Changelog fetch",
             attributes = emptyMap(),
@@ -42,7 +42,7 @@ class ChangelogRemoteDataSource(
             val response = client.get(urlString = url) {
                 header(key = HttpHeaders.Accept, value = "text/markdown, text/plain;q=0.9, */*;q=0.1")
             }
-            MarkdownResponse(status = response.status, body = response.bodyAsText())
+            MarkdownResponseDto(status = response.status, body = response.bodyAsText())
         }
     }
 }

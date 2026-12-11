@@ -17,8 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.repositories.StartupPermissionsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.analytics.STARTUP_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.constants.StartupOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts.StartupEvent
@@ -26,6 +27,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.state
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.StartupUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withTimeoutOrNull
 import kotlin.time.Duration
@@ -33,13 +36,15 @@ import kotlin.time.Duration.Companion.seconds
 
 /**
  * ViewModel for the startup screen: the consent request that has to settle before the person can
- * continue.
+ * continue, and the host's startup permissions, checked once.
  *
- * [ConsentRepository] is main-safe, so it needs no dispatcher. Consent settles whatever the
- * outcome, so the screen never waits on a form that failed.
+ * [ConsentRepository] and [StartupPermissionsRepository] are main-safe, so they need no
+ * dispatcher. Consent settles whatever the outcome, so the screen never waits on a form that
+ * failed. A failed permission check requests nothing.
  */
 class StartupViewModel(
     private val consentRepository: ConsentRepository,
+    private val startupPermissionsRepository: StartupPermissionsRepository,
     telemetryRepository: TelemetryRepository,
 ) : LoggedScreenViewModel<StartupUiState, StartupEvent>(
     initialState = StartupUiState(),
@@ -48,10 +53,13 @@ class StartupViewModel(
     viewModelName = "StartupViewModel",
 ) {
     private var consentJob: Job? = null
+    private var permissionsJob: Job? = null
 
     override fun handleEvent(event: StartupEvent) {
         when (event) {
             is StartupEvent.RequestConsent -> requestConsent(host = event.host)
+            StartupEvent.CheckPermissions -> checkPermissions()
+            StartupEvent.PermissionsRequested -> setState { copy(permissionRequest = persistentListOf()) }
         }
     }
 
@@ -74,6 +82,13 @@ class StartupViewModel(
                 }
                 settleConsent()
             }
+        }
+    }
+
+    private fun checkPermissions() {
+        permissionsJob = permissionsJob ?: launchReport(action = StartupOperationNames.CHECK_PERMISSIONS) {
+            val permissions = startupPermissionsRepository.requestablePermissions()
+            setState { copy(permissionRequest = permissions.toImmutableList()) }
         }
     }
 

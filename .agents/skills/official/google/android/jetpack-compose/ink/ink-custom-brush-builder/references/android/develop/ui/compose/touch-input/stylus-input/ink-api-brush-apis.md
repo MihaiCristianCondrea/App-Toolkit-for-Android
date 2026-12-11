@@ -1,6 +1,4 @@
-The [`Brush`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush) APIs provide you with the tools to
-define the visual style of your strokes. You can create brushes with different
-colors, sizes, and families to achieve a variety of looks.
+The [`Brush`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush) APIs provide you with the tools to define the visual style of your strokes. You can create brushes with different colors, sizes, and families to achieve a variety of looks.
 
 
 ## Android skills
@@ -17,10 +15,7 @@ Use the `ink-custom-brush-builder` [Android skill](https://developer.android.com
 
 ## Create a brush
 
-To create a brush, use the Compose [`Brush`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush)
-companion methods with named arguments such as
-[`Brush.Companion.createWithComposeColor`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush.Companion#(androidx.ink.brush.Brush.Companion).createWithComposeColor(androidx.ink.brush.BrushFamily,androidx.compose.ui.graphics.Color,kotlin.Float,kotlin.Float)).
-This class lets you set the following properties:
+To create a brush, use the Compose [`Brush`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush) companion methods with named arguments such as [`Brush.Companion.createWithComposeColor`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush.Companion#(androidx.ink.brush.Brush.Companion).createWithComposeColor(androidx.ink.brush.BrushFamily,androidx.compose.ui.graphics.Color,kotlin.Float,kotlin.Float)). This class lets you set the following properties:
 
 - `family`: The style of the brush, analogous to a typeface or font in text. See [`StockBrushes`](https://developer.android.com/reference/kotlin/androidx/ink/brush/StockBrushes) for available [`BrushFamily`](https://developer.android.com/reference/kotlin/androidx/ink/brush/BrushFamily) values.
 - `color`: The color of the brush. You can set the color using a [`ColorLong`](https://developer.android.com/reference/kotlin/androidx/annotation/ColorLong).
@@ -41,9 +36,7 @@ val brush = Brush.createWithComposeColor(
 
 ## Modify brush properties
 
-You can create a copy of an existing brush using the
-[`copyWithComposeColor()`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush#(androidx.ink.brush.Brush).copyWithComposeColor(androidx.compose.ui.graphics.Color,androidx.ink.brush.BrushFamily,kotlin.Float,kotlin.Float)) method, which lets you
-change any of the brush's properties.
+You can create a copy of an existing brush using the [`copyWithComposeColor()`](https://developer.android.com/reference/kotlin/androidx/ink/brush/Brush#(androidx.ink.brush.Brush).copyWithComposeColor(androidx.compose.ui.graphics.Color,androidx.ink.brush.BrushFamily,kotlin.Float,kotlin.Float)) method, which lets you change any of the brush's properties.
 
 
 ```kotlin
@@ -61,17 +54,9 @@ val blueBrush = redBrush.copyWithComposeColor(color = Color.Blue)
 
 ## Custom Brushes
 
-While [`StockBrushes`](https://developer.android.com/reference/kotlin/androidx/ink/brush/StockBrushes) provides a versatile set of
-common brushes, Ink API also offers an advanced path for creating entirely new
-brush behaviors for unique artistic effects or to replicate specific existing
-brushes for backward compatibility.
+While [`StockBrushes`](https://developer.android.com/reference/kotlin/androidx/ink/brush/StockBrushes) provides a versatile set of common brushes, Ink API also offers an advanced path for creating entirely new brush behaviors for unique artistic effects or to replicate specific existing brushes for backward compatibility.
 
-A custom `BrushFamily` is loaded from its serialized format. The required format
-is the gzipped binary encoding of the
-[BrushFamily protocol buffer](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:ink/ink-storage/src/commonMain/proto/brush_family.proto;l=1?q=brush_family.pr&sq). This lets you load and use
-custom brush files today. Once deserialized, the custom `BrushFamily` can be
-used to create a new `Brush` with a specific color and size, just like any of
-the `StockBrushes` families.
+A custom `BrushFamily` is loaded from its serialized format. The required format is the gzipped binary encoding of the [BrushFamily protocol buffer](https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:ink/ink-storage/src/commonMain/proto/brush_family.proto;l=1?q=brush_family.pr&sq). This lets you load and use custom brush files today. Once deserialized, the custom `BrushFamily` can be used to create a new `Brush` with a specific color and size, just like any of the `StockBrushes` families.
 
 > [!NOTE]
 > **Note:** This interface is experimental and is subject to change.

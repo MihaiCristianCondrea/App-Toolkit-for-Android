@@ -61,10 +61,10 @@ _Parent element; Inline link; Text button_
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| **Tab** | Focus lands on button, if available |
-| **Space** or **Enter** | Activates the focused element |
+| **Keys**               | **Actions**                         |
+|------------------------|-------------------------------------|
+| **Tab**                | Focus lands on button, if available |
+| **Space** or **Enter** | Activates the focused element       |
 
 ## Labeling elements
 

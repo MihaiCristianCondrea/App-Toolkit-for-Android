@@ -17,22 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 
 /** Reported as `unlock_achievement` the first time the version-tap easter egg is found. */
 internal const val SEASONAL_THEMES_ACHIEVEMENT: String = "seasonal_themes"
 
-internal fun aboutPreferenceTapEvent(preferenceKey: String): Ga4EventData {
-    return Ga4EventData(
-        name = SettingsAnalytics.Events.PREFERENCE_VIEW,
-        params = mapOf(
-            SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ABOUT_SCREEN.name),
-            SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = preferenceKey),
-        ),
-    )
-}
-
+/**
+ * About. Its rows open Licenses, whose own screen view counts the visit, or copy build details,
+ * which says nothing about the app's use, so neither is reported.
+ */
 internal val ABOUT_SCREEN = TrackedScreen(name = "About", className = "AboutScreen")

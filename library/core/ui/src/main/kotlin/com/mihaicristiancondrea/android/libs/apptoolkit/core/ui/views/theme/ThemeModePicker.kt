@@ -30,51 +30,44 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.cards.ThemeChoicePreviewCard
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.DarkModePreview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.LightModePreview
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.previews.SystemModePreview
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.DarkModeThumbnail
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.LightModeThumbnail
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.SystemModeThumbnail
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
-private val ThemeModes: ImmutableList<String> = persistentListOf(
-    DataStoreNamesConstants.THEME_MODE_LIGHT,
-    DataStoreNamesConstants.THEME_MODE_DARK,
-    DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM,
+private val ThemeModes: ImmutableList<ThemeMode> = persistentListOf(
+    ThemeMode.LIGHT,
+    ThemeMode.DARK,
+    ThemeMode.FOLLOW_SYSTEM,
 )
 
 /**
  * The theme mode choice: light, dark and follow system, each a card with a preview of the mode.
- * The theme settings page and the onboarding theme page both show it. A stored mode that is
- * neither light nor dark, including a blank one, selects follow system.
+ * The theme settings page and the onboarding theme page both show it.
  *
- * @param selectedMode The stored `DataStoreNamesConstants.THEME_MODE_*` key.
- * @param onSelected Called with the key of the card the user picked.
+ * @param selectedMode The selected [ThemeMode].
+ * @param onSelected Called with the mode the user picked.
  */
 @Composable
 fun ThemeModePicker(
-    selectedMode: String,
-    onSelected: (mode: String) -> Unit,
+    selectedMode: ThemeMode,
+    onSelected: (mode: ThemeMode) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val selected: String = when (selectedMode) {
-        DataStoreNamesConstants.THEME_MODE_LIGHT, DataStoreNamesConstants.THEME_MODE_DARK -> selectedMode
-        else -> DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM
-    }
     Row(
         modifier = modifier
             .fillMaxWidth()
             .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(SizeConstants.MediumSize),
+        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
         ThemeModes.forEach { mode ->
             ThemeModeCard(
                 mode = mode,
-                selected = selected == mode,
+                selected = selectedMode == mode,
                 onClick = { onSelected(mode) },
                 modifier = Modifier.weight(1f),
             )
@@ -84,7 +77,7 @@ fun ThemeModePicker(
 
 @Composable
 private fun ThemeModeCard(
-    mode: String,
+    mode: ThemeMode,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -93,19 +86,19 @@ private fun ThemeModeCard(
     val description: Int
     val icon: ImageVector
     when (mode) {
-        DataStoreNamesConstants.THEME_MODE_LIGHT -> {
+        ThemeMode.LIGHT -> {
             title = R.string.light_mode
             description = R.string.onboarding_theme_light_desc
             icon = Icons.Filled.LightMode
         }
 
-        DataStoreNamesConstants.THEME_MODE_DARK -> {
+        ThemeMode.DARK -> {
             title = R.string.dark_mode
             description = R.string.onboarding_theme_dark_desc
             icon = Icons.Filled.DarkMode
         }
 
-        else -> {
+        ThemeMode.FOLLOW_SYSTEM -> {
             title = R.string.follow_system
             description = R.string.onboarding_theme_system_desc
             icon = Icons.Filled.BrightnessAuto
@@ -120,21 +113,10 @@ private fun ThemeModeCard(
         modifier = modifier,
         preview = {
             when (mode) {
-                DataStoreNamesConstants.THEME_MODE_LIGHT -> LightModePreview(Modifier.fillMaxWidth())
-                DataStoreNamesConstants.THEME_MODE_DARK -> DarkModePreview(Modifier.fillMaxWidth())
-                else -> SystemModePreview(Modifier.fillMaxWidth())
+                ThemeMode.LIGHT -> LightModeThumbnail(Modifier.fillMaxWidth())
+                ThemeMode.DARK -> DarkModeThumbnail(Modifier.fillMaxWidth())
+                ThemeMode.FOLLOW_SYSTEM -> SystemModeThumbnail(Modifier.fillMaxWidth())
             }
         },
     )
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun ThemeModePickerPreview() {
-    MaterialTheme {
-        ThemeModePicker(
-            selectedMode = DataStoreNamesConstants.THEME_MODE_DARK,
-            onSelected = {},
-        )
-    }
 }

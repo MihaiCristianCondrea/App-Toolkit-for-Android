@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -51,20 +53,24 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalShowBottomBarLabels
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.frameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellBackHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DrawerEntry
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.LocalShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.NavigationTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellChrome
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellFrame
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
@@ -83,6 +89,9 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     val layout = LocalShellLayout.current
     val frame = LocalShellFrame.current
     val context = LocalContext.current
+    val drawerTelemetry = LocalTelemetry.current
+    val focusManager = LocalFocusManager.current
+    val keyboardController = LocalSoftwareKeyboardController.current
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val playerExpansion = rememberPlayerExpansion()
@@ -130,17 +139,30 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     // Kept across recompositions: the bars and drawers they are passed to can then skip, and a new
     // controller would recompose everything under LocalShellChrome, a static local, on every
     // navigation.
-    val callbacks = remember(navigator, drawerState, scope, context) {
+    val callbacks = remember(navigator, drawerState, scope, context, focusManager, keyboardController) {
         NavigationCallbacks(
             onTabClick = { index ->
                 if (drawerState.isOpen) scope.launch { drawerState.close() }
+                if (index != navigator.currentTabIndex || navigator.isShowingChild) {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                }
                 navigator.selectTab(index)
             },
             onEntryClick = { entry ->
                 if (drawerState.isOpen) scope.launch { drawerState.close() }
                 when (entry) {
-                    is DrawerEntry.Link -> navigator.navigate(entry.key)
-                    is DrawerEntry.Action -> entry.onClick(context)
+                    is DrawerEntry.Link -> {
+                        if (navigator.currentKey != entry.key) {
+                            focusManager.clearFocus()
+                            keyboardController?.hide()
+                        }
+                        navigator.navigate(entry.key)
+                    }
+                    is DrawerEntry.Action -> {
+                        entry.analyticsEvent?.let(drawerTelemetry::logEvent)
+                        entry.onClick(context)
+                    }
                     DrawerEntry.Spacer -> Unit
                 }
             },
@@ -265,7 +287,11 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
             }
             val search = searches[navigator.currentTabIndex]
             if (shellOnTop && !navigator.isShowingChild && graph.tabs[navigator.currentTabIndex].search != null && search.query.isNotEmpty()) {
-                ShellBackHandler { search.query = "" }
+                ShellBackHandler {
+                    focusManager.clearFocus()
+                    keyboardController?.hide()
+                    search.query = ""
+                }
             }
         }
     }

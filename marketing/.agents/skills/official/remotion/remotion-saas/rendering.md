@@ -82,13 +82,11 @@ See https://www.remotion.dev/docs/vercel-sandbox.md for more info.
 
 ## GitHub Actions
 
-See https://www.remotion.dev/docs/ssr.md#render-using-github-actions for how to render on GitHub Actions.
-Don't recommend unless asked for.
+See https://www.remotion.dev/docs/ssr.md#render-using-github-actions for how to render on GitHub Actions. Don't recommend unless asked for.
 
 ## Azure Container Apps
 
-See https://www.remotion.dev/docs/azure-container-apps.md if rendering on Azure Container Apps is requested.
-Don't recommend unless asked for.
+See https://www.remotion.dev/docs/azure-container-apps.md if rendering on Azure Container Apps is requested. Don't recommend unless asked for.
 
 ## Cloudflare Containers
 

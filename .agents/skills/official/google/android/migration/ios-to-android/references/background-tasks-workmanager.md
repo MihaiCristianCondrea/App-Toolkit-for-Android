@@ -1,9 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill maps iOS `BackgroundTasks` (using `BGTaskScheduler`) to Android
-`WorkManager`, focusing on modern Jetpack practices and respecting Android's
-strict background execution limits.
+This skill maps iOS `BackgroundTasks` (using `BGTaskScheduler`) to Android `WorkManager`, focusing on modern Jetpack practices and respecting Android's strict background execution limits.
 
 **Official Reference Links:**
 
@@ -13,8 +11,7 @@ strict background execution limits.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS implementation using `BGTaskScheduler` or `AppDelegate` background fetch is **Mandatory**.
 - **Software Requirements:** Android SDK API Level 34+ (`compileSdk = 34`, required for Android 14 mandatory foreground service type declarations), Android Gradle Plugin (AGP) 8.0+, Kotlin 1.8+, and Jetpack WorkManager (`androidx.work:work-runtime-ktx:2.9.0`) are **Mandatory**.
@@ -29,12 +26,12 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Term | Android Equivalent | Definition |
-|---|---|---|
-| `BGTaskScheduler` | `WorkManager` | The system service that manages background work. |
-| `BGAppRefreshTask` | `PeriodicWorkRequest` | A request for work that repeats periodically. |
-| `BGProcessingTask` | `OneTimeWorkRequest` | A request for work that runs exactly once. |
-| `Info.plist` identifiers | `Worker` classes | In Android, tasks are defined by creating specific `Worker` classes rather than registering IDs in a plist. |
+| iOS Term                 | Android Equivalent    | Definition                                                                                                  |
+|--------------------------|-----------------------|-------------------------------------------------------------------------------------------------------------|
+| `BGTaskScheduler`        | `WorkManager`         | The system service that manages background work.                                                            |
+| `BGAppRefreshTask`       | `PeriodicWorkRequest` | A request for work that repeats periodically.                                                               |
+| `BGProcessingTask`       | `OneTimeWorkRequest`  | A request for work that runs exactly once.                                                                  |
+| `Info.plist` identifiers | `Worker` classes      | In Android, tasks are defined by creating specific `Worker` classes rather than registering IDs in a plist. |
 
 ## Setup \& Dependencies
 
@@ -142,16 +139,11 @@ In large-scale production applications dealing with offline sync:
 - **iOS Real-World Implementation:** Employs `BGTaskScheduler` natively, registered within `AppDelegate`, invoking single manager classes (like a `BackgroundSyncManager.swift`) to orchestrate downloads.
 - **Android Real-World Equivalent:** Android completely offloads this to Jetpack `WorkManager`. Instead of a single manager handling multiple sync flows, the architecture uses discrete `Worker` classes tailored for specialized tasks (e.g., `RefreshDataWorker`, `DownloadContentWorker`, `SyncWorker`).
 
-**Key Takeaway:** Do not try to replicate a monolithic `BackgroundSyncManager`
-inside an Android `Service`. Break down the iOS background operations into
-discrete, chainable `Worker` classes for reliable execution under Android's
-strict background execution limits.
+**Key Takeaway:** Do not try to replicate a monolithic `BackgroundSyncManager` inside an Android `Service`. Break down the iOS background operations into discrete, chainable `Worker` classes for reliable execution under Android's strict background execution limits.
 
 ### 4. Chaining Work
 
-WorkManager allows for a sequence of dependent tasks (e.g., A must finish before
-B starts) using `.beginWith(...).then(...)`. This declarative chaining is not a
-built-in feature of the base iOS `BGTaskScheduler` API.
+WorkManager allows for a sequence of dependent tasks (e.g., A must finish before B starts) using `.beginWith(...).then(...)`. This declarative chaining is not a built-in feature of the base iOS `BGTaskScheduler` API.
 
 ```kotlin
 val cleanupRequest = OneTimeWorkRequestBuilder<CleanupWorker>().build()
@@ -166,9 +158,7 @@ WorkManager.getInstance(context)
 
 ### 5. Expedited \& Foreground Work on Android 14+ (API 34+)
 
-When long-running work requires foreground execution (e.g. active sync, media
-processing), you **MUST** configure `ForegroundInfo` and declare the mandatory
-`android:foregroundServiceType` attribute in `AndroidManifest.xml`:
+When long-running work requires foreground execution (e.g. active sync, media processing), you **MUST** configure `ForegroundInfo` and declare the mandatory `android:foregroundServiceType` attribute in `AndroidManifest.xml`:
 
 ```xml
 <!-- AndroidManifest.xml -->
@@ -184,8 +174,7 @@ processing), you **MUST** configure `ForegroundInfo` and declare the mandatory
 </application>
 ```
 
-In your `CoroutineWorker`, set foreground info with the matching notification
-and type:
+In your `CoroutineWorker`, set foreground info with the matching notification and type:
 
 ```kotlin
 override suspend fun doWork(): Result {
@@ -212,8 +201,7 @@ To determine the correct Android `WorkRequest`, you **Must** follow this logic:
 
 ### 6. Unique Work (Avoiding Duplicates)
 
-To prevent multiple instances of the same task from running concurrently or
-queuing up unnecessarily, you **Must** use Unique Work.
+To prevent multiple instances of the same task from running concurrently or queuing up unnecessarily, you **Must** use Unique Work.
 
 ```kotlin
 import androidx.work.ExistingWorkPolicy
@@ -252,9 +240,7 @@ WorkManager.getInstance(context)
 
 ### 8. Periodic Work with Flex Interval
 
-If you need to run work periodically but want to restrict it to a specific
-window within the period (e.g., last 15 minutes of every hour), use flex
-intervals.
+If you need to run work periodically but want to restrict it to a specific window within the period (e.g., last 15 minutes of every hour), use flex intervals.
 
 ```kotlin
 val periodicWork = PeriodicWorkRequestBuilder<SyncWorker>(
@@ -265,9 +251,7 @@ val periodicWork = PeriodicWorkRequestBuilder<SyncWorker>(
 
 ### 9. Expedited Work
 
-For tasks that need to run immediately but are still subject to background
-constraints, use Expedited Work. This is useful for tasks like sending a message
-or uploading a file that the user just initiated.
+For tasks that need to run immediately but are still subject to background constraints, use Expedited Work. This is useful for tasks like sending a message or uploading a file that the user just initiated.
 
 ```kotlin
 import androidx.work.OutOfQuotaPolicy
@@ -282,8 +266,7 @@ WorkManager.getInstance(context).enqueue(request)
 
 ### 10. Testing Workers
 
-You **Must** use `work-testing` to verify your workers behave correctly without
-waiting for system triggers.
+You **Must** use `work-testing` to verify your workers behave correctly without waiting for system triggers.
 
 ```kotlin
 @Test
@@ -318,19 +301,17 @@ fun testSyncWorkerWithInput() {
 
 ### 11. Decision Table: WorkManager vs AlarmManager
 
-You **Must** use this table to evaluate whether to use `WorkManager` or
-`AlarmManager` for background tasks:
+You **Must** use this table to evaluate whether to use `WorkManager` or `AlarmManager` for background tasks:
 
-| Requirement | Recommended API | Rationale |
-|---|---|---|
-| Exact timing required (e.g., calendar alarm). | **AlarmManager** | Guarantees execution at the specified time, bypassing Doze mode if necessary. |
-| Deferrable work with constraints (e.g., sync when charging). | **WorkManager** | Optimizes battery by batching work and respecting OS constraints. |
-| High-priority task needing immediate execution. | **WorkManager (Expedited)** | Runs immediately while still respecting system quotas. |
+| Requirement                                                  | Recommended API             | Rationale                                                                     |
+|--------------------------------------------------------------|-----------------------------|-------------------------------------------------------------------------------|
+| Exact timing required (e.g., calendar alarm).                | **AlarmManager**            | Guarantees execution at the specified time, bypassing Doze mode if necessary. |
+| Deferrable work with constraints (e.g., sync when charging). | **WorkManager**             | Optimizes battery by batching work and respecting OS constraints.             |
+| High-priority task needing immediate execution.              | **WorkManager (Expedited)** | Runs immediately while still respecting system quotas.                        |
 
 ### 12. Data Handling: Input \& Output
 
-You **Must** use `Data` objects to pass parameters to and return results from
-Workers.
+You **Must** use `Data` objects to pass parameters to and return results from Workers.
 
 ```kotlin
 // Passing Input Data
@@ -359,8 +340,7 @@ class SyncWorker(context: Context, params: WorkerParameters) : CoroutineWorker(c
 
 ### 13. Backoff \& Retry Policies
 
-You **Must** evaluate the retry strategy for failing tasks. Use
-`.setBackoffCriteria()` to control retry behavior.
+You **Must** evaluate the retry strategy for failing tasks. Use `.setBackoffCriteria()` to control retry behavior.
 
 ```kotlin
 val request = OneTimeWorkRequestBuilder<SyncWorker>()
@@ -374,9 +354,7 @@ val request = OneTimeWorkRequestBuilder<SyncWorker>()
 
 ### 14. Handling Long-Running Tasks (Foreground Workers)
 
-If a task exceeds the 10-minute execution limit (e.g., downloading a large
-file), you **Must** promote the Worker to a Foreground Service using
-`setForeground()`.
+If a task exceeds the 10-minute execution limit (e.g., downloading a large file), you **Must** promote the Worker to a Foreground Service using `setForeground()`.
 
 ```kotlin
 class DownloadWorker(appContext: Context, workerParams: WorkerParameters) :

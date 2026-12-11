@@ -3,7 +3,7 @@ I've checked the `develop` branch of [App-Toolkit-for-Android](https://github.co
 You currently have two separate indicator implementations:
 
 | Component              | Current behavior                                                     |
-| ---------------------- | -------------------------------------------------------------------- |
+|------------------------|----------------------------------------------------------------------|
 | `DotsIndicator.kt`     | Animates each dot's size using `updateTransition` and a 300 ms tween |
 | `PageIndicatorDots.kt` | Used by `OnboardingFooter` to show onboarding progress               |
 
@@ -605,7 +605,7 @@ This interactive illustration represents the Compose Canvas geometry. It does no
 There are some subtle differences between the original Android 10 behavior and what works better for App Toolkit:
 
 | Detail                | Android 10 AOSP                 | Proposed App Toolkit                              |
-| --------------------- | ------------------------------- | ------------------------------------------------- |
+|-----------------------|---------------------------------|---------------------------------------------------|
 | Movement              | Discrete animated vector states | Continuous with finger movement                   |
 | Shape                 | Animated vector path morphs     | Rounded capsule stretch                           |
 | Inactive opacity      | 42%                             | 42%                                               |

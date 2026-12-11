@@ -17,26 +17,26 @@ All Firebase products come from a single repository: `https://github.com/firebas
 
 ### Firebase SPM Products Reference
 
-| CocoaPods Pod | SPM Product | Platform | KMP Notes |
-|---------------|-------------|----------|-----------|
-| FirebaseAnalytics | FirebaseAnalytics | All | ObjC classes: `FIRAnalytics`, `FIRApp` |
-| FirebaseAuth | FirebaseAuth | All (partial on macOS/tvOS/watchOS) | ObjC classes: `FIRAuth`, `FIRUser` |
-| FirebaseCore | FirebaseCore | All | ObjC class: `FIRApp` |
-| FirebaseCrashlytics | FirebaseCrashlytics | All | ObjC class: `FIRCrashlytics` |
-| FirebaseDatabase | FirebaseDatabase | All | **importedClangModules: `FirebaseDatabaseInternal`** — ObjC classes: `FIRDatabase`, `FIRDatabaseReference` |
-| FirebaseFirestore | FirebaseFirestore | All | **Special case** — see below |
-| FirebaseFunctions | FirebaseFunctions | All | Swift-only — no `importedClangModules` entry needed |
-| FirebaseMessaging | FirebaseMessaging | All | ObjC classes: `FIRMessaging` |
-| FirebaseRemoteConfig | FirebaseRemoteConfig | All | **importedClangModules: `FirebaseRemoteConfigInternal`** — ObjC class: `FIRRemoteConfig` |
-| FirebaseStorage | FirebaseStorage | All | ObjC class: `FIRStorage` |
-| FirebaseAppCheck | FirebaseAppCheck | All (watchOS 9+) | ObjC class: `FIRAppCheck` |
-| FirebasePerformance | FirebasePerformance | iOS/tvOS only | ObjC class: `FIRPerformance` |
-| FirebaseInAppMessaging | FirebaseInAppMessaging-Beta | iOS/tvOS only | `-Beta` suffix in SPM, **importedClangModules: `FirebaseInAppMessagingInternal`** |
-| FirebaseAppDistribution | FirebaseAppDistribution-Beta | iOS only | Note `-Beta` suffix in SPM |
-| FirebaseInstallations | FirebaseInstallations | All | ObjC class: `FIRInstallations` |
-| FirebaseABTesting | *(no SPM product)* | All | **Module-only**: pulled transitively by RemoteConfig. List in `importedClangModules` only |
-| FirebaseAILogic | FirebaseAI | All | **Renamed in SPM**. Swift-only — no `importedClangModules` entry needed |
-| FirebaseMLModelDownloader | FirebaseMLModelDownloader | All | Swift-only — no `importedClangModules` entry needed |
+| CocoaPods Pod             | SPM Product                  | Platform                            | KMP Notes                                                                                                  |
+|---------------------------|------------------------------|-------------------------------------|------------------------------------------------------------------------------------------------------------|
+| FirebaseAnalytics         | FirebaseAnalytics            | All                                 | ObjC classes: `FIRAnalytics`, `FIRApp`                                                                     |
+| FirebaseAuth              | FirebaseAuth                 | All (partial on macOS/tvOS/watchOS) | ObjC classes: `FIRAuth`, `FIRUser`                                                                         |
+| FirebaseCore              | FirebaseCore                 | All                                 | ObjC class: `FIRApp`                                                                                       |
+| FirebaseCrashlytics       | FirebaseCrashlytics          | All                                 | ObjC class: `FIRCrashlytics`                                                                               |
+| FirebaseDatabase          | FirebaseDatabase             | All                                 | **importedClangModules: `FirebaseDatabaseInternal`** — ObjC classes: `FIRDatabase`, `FIRDatabaseReference` |
+| FirebaseFirestore         | FirebaseFirestore            | All                                 | **Special case** — see below                                                                               |
+| FirebaseFunctions         | FirebaseFunctions            | All                                 | Swift-only — no `importedClangModules` entry needed                                                        |
+| FirebaseMessaging         | FirebaseMessaging            | All                                 | ObjC classes: `FIRMessaging`                                                                               |
+| FirebaseRemoteConfig      | FirebaseRemoteConfig         | All                                 | **importedClangModules: `FirebaseRemoteConfigInternal`** — ObjC class: `FIRRemoteConfig`                   |
+| FirebaseStorage           | FirebaseStorage              | All                                 | ObjC class: `FIRStorage`                                                                                   |
+| FirebaseAppCheck          | FirebaseAppCheck             | All (watchOS 9+)                    | ObjC class: `FIRAppCheck`                                                                                  |
+| FirebasePerformance       | FirebasePerformance          | iOS/tvOS only                       | ObjC class: `FIRPerformance`                                                                               |
+| FirebaseInAppMessaging    | FirebaseInAppMessaging-Beta  | iOS/tvOS only                       | `-Beta` suffix in SPM, **importedClangModules: `FirebaseInAppMessagingInternal`**                          |
+| FirebaseAppDistribution   | FirebaseAppDistribution-Beta | iOS only                            | Note `-Beta` suffix in SPM                                                                                 |
+| FirebaseInstallations     | FirebaseInstallations        | All                                 | ObjC class: `FIRInstallations`                                                                             |
+| FirebaseABTesting         | *(no SPM product)*           | All                                 | **Module-only**: pulled transitively by RemoteConfig. List in `importedClangModules` only                  |
+| FirebaseAILogic           | FirebaseAI                   | All                                 | **Renamed in SPM**. Swift-only — no `importedClangModules` entry needed                                    |
+| FirebaseMLModelDownloader | FirebaseMLModelDownloader    | All                                 | Swift-only — no `importedClangModules` entry needed                                                        |
 
 ### FirebaseAnalytics
 
@@ -200,26 +200,26 @@ swiftPMDependencies {
 
 Several Firebase products expose ObjC headers through Clang modules whose names differ from the SPM product name:
 
-| SPM Product | Clang Module (importedClangModules) | Notes |
-|---|---|---|
-| FirebaseAnalytics | FirebaseAnalytics | Same name |
-| FirebaseAuth | FirebaseAuth | Same name |
-| FirebaseCore | FirebaseCore | Same name |
-| FirebaseCrashlytics | FirebaseCrashlytics | Same name |
-| FirebaseDatabase | **FirebaseDatabaseInternal** | Different |
-| FirebaseFirestore | **FirebaseFirestoreInternal** | Different |
-| FirebaseInAppMessaging-Beta | **FirebaseInAppMessagingInternal** | Different |
-| FirebaseRemoteConfig | **FirebaseRemoteConfigInternal** | Different |
-| FirebaseInstallations | FirebaseInstallations | Same name |
-| FirebaseMessaging | FirebaseMessaging | Same name |
-| FirebasePerformance | FirebasePerformance | Same name |
-| FirebaseStorage | FirebaseStorage | Same name |
-| FirebaseAppCheck | FirebaseAppCheck | Same name |
-| FirebaseAppDistribution-Beta | FirebaseAppDistribution | Same name (no `-Beta`) |
-| *(transitive)* | **FirebaseABTesting** | Module-only, no product |
-| FirebaseAI | *(none)* | Swift-only, no cinterop |
-| FirebaseFunctions | *(none)* | Swift-only, no cinterop |
-| FirebaseMLModelDownloader | *(none)* | Swift-only, no cinterop |
+| SPM Product                  | Clang Module (importedClangModules) | Notes                   |
+|------------------------------|-------------------------------------|-------------------------|
+| FirebaseAnalytics            | FirebaseAnalytics                   | Same name               |
+| FirebaseAuth                 | FirebaseAuth                        | Same name               |
+| FirebaseCore                 | FirebaseCore                        | Same name               |
+| FirebaseCrashlytics          | FirebaseCrashlytics                 | Same name               |
+| FirebaseDatabase             | **FirebaseDatabaseInternal**        | Different               |
+| FirebaseFirestore            | **FirebaseFirestoreInternal**       | Different               |
+| FirebaseInAppMessaging-Beta  | **FirebaseInAppMessagingInternal**  | Different               |
+| FirebaseRemoteConfig         | **FirebaseRemoteConfigInternal**    | Different               |
+| FirebaseInstallations        | FirebaseInstallations               | Same name               |
+| FirebaseMessaging            | FirebaseMessaging                   | Same name               |
+| FirebasePerformance          | FirebasePerformance                 | Same name               |
+| FirebaseStorage              | FirebaseStorage                     | Same name               |
+| FirebaseAppCheck             | FirebaseAppCheck                    | Same name               |
+| FirebaseAppDistribution-Beta | FirebaseAppDistribution             | Same name (no `-Beta`)  |
+| *(transitive)*               | **FirebaseABTesting**               | Module-only, no product |
+| FirebaseAI                   | *(none)*                            | Swift-only, no cinterop |
+| FirebaseFunctions            | *(none)*                            | Swift-only, no cinterop |
+| FirebaseMLModelDownloader    | *(none)*                            | Swift-only, no cinterop |
 
 **Note:** When `discoverClangModulesImplicitly = false` (recommended for Firebase), you must list every Clang module you import in `importedClangModules`. When `true` (default), `importedClangModules` is ignored — but this will fail for Firebase due to C++ transitive dependencies.
 
@@ -333,27 +333,27 @@ import swiftPMImport.<group>.<module>.LoremIpsum
 
 ## Quick Reference Table
 
-| Pod Name | SPM Product | SPM Repository | Version Type | Platform | Notes |
-|----------|-------------|----------------|--------------|----------|-------|
-| FirebaseAnalytics | FirebaseAnalytics | firebase/firebase-ios-sdk.git | from() | All | |
-| FirebaseAuth | FirebaseAuth | firebase/firebase-ios-sdk.git | from() | All | |
-| FirebaseCore | FirebaseCore | firebase/firebase-ios-sdk.git | from() | All | |
-| FirebaseCrashlytics | FirebaseCrashlytics | firebase/firebase-ios-sdk.git | from() | All | Needs dSYM upload script |
-| FirebaseDatabase | FirebaseDatabase | firebase/firebase-ios-sdk.git | from() | All | importedClangModules: FirebaseDatabaseInternal |
-| FirebaseFirestore | FirebaseFirestore | firebase/firebase-ios-sdk.git | from() | All | importedClangModules: FirebaseFirestoreInternal |
-| FirebaseFunctions | FirebaseFunctions | firebase/firebase-ios-sdk.git | from() | All | Swift-only, no cinterop |
-| FirebaseMessaging | FirebaseMessaging | firebase/firebase-ios-sdk.git | from() | All | |
-| FirebaseRemoteConfig | FirebaseRemoteConfig | firebase/firebase-ios-sdk.git | from() | All | importedClangModules: FirebaseRemoteConfigInternal |
-| FirebaseStorage | FirebaseStorage | firebase/firebase-ios-sdk.git | from() | All | |
-| FirebasePerformance | FirebasePerformance | firebase/firebase-ios-sdk.git | from() | iOS/tvOS | |
-| FirebaseInAppMessaging | FirebaseInAppMessaging-Beta | firebase/firebase-ios-sdk.git | from() | iOS/tvOS | `-Beta` suffix, importedClangModules: FirebaseInAppMessagingInternal |
-| FirebaseAppDistribution | FirebaseAppDistribution-Beta | firebase/firebase-ios-sdk.git | from() | iOS only | `-Beta` suffix |
-| FirebaseABTesting | *(none)* | firebase/firebase-ios-sdk.git | — | All | Module-only, importedClangModules only |
-| FirebaseAILogic | FirebaseAI | firebase/firebase-ios-sdk.git | from() | All | Renamed, Swift-only |
-| GoogleMaps | GoogleMaps | googlemaps/ios-maps-sdk.git | exact() | iOS 16+ only | |
-| GoogleSignIn | GoogleSignIn | google/GoogleSignIn-iOS.git | from() | iOS 12+, macOS 10.15+ | |
-| GoogleSignInSwiftSupport | GoogleSignInSwift | google/GoogleSignIn-iOS.git | from() | iOS 12+, macOS 10.15+ | SwiftUI support |
-| LoremIpsum | LoremIpsum | lukaskubanek/LoremIpsum.git | from() | All | |
+| Pod Name                 | SPM Product                  | SPM Repository                | Version Type | Platform              | Notes                                                                |
+|--------------------------|------------------------------|-------------------------------|--------------|-----------------------|----------------------------------------------------------------------|
+| FirebaseAnalytics        | FirebaseAnalytics            | firebase/firebase-ios-sdk.git | from()       | All                   |                                                                      |
+| FirebaseAuth             | FirebaseAuth                 | firebase/firebase-ios-sdk.git | from()       | All                   |                                                                      |
+| FirebaseCore             | FirebaseCore                 | firebase/firebase-ios-sdk.git | from()       | All                   |                                                                      |
+| FirebaseCrashlytics      | FirebaseCrashlytics          | firebase/firebase-ios-sdk.git | from()       | All                   | Needs dSYM upload script                                             |
+| FirebaseDatabase         | FirebaseDatabase             | firebase/firebase-ios-sdk.git | from()       | All                   | importedClangModules: FirebaseDatabaseInternal                       |
+| FirebaseFirestore        | FirebaseFirestore            | firebase/firebase-ios-sdk.git | from()       | All                   | importedClangModules: FirebaseFirestoreInternal                      |
+| FirebaseFunctions        | FirebaseFunctions            | firebase/firebase-ios-sdk.git | from()       | All                   | Swift-only, no cinterop                                              |
+| FirebaseMessaging        | FirebaseMessaging            | firebase/firebase-ios-sdk.git | from()       | All                   |                                                                      |
+| FirebaseRemoteConfig     | FirebaseRemoteConfig         | firebase/firebase-ios-sdk.git | from()       | All                   | importedClangModules: FirebaseRemoteConfigInternal                   |
+| FirebaseStorage          | FirebaseStorage              | firebase/firebase-ios-sdk.git | from()       | All                   |                                                                      |
+| FirebasePerformance      | FirebasePerformance          | firebase/firebase-ios-sdk.git | from()       | iOS/tvOS              |                                                                      |
+| FirebaseInAppMessaging   | FirebaseInAppMessaging-Beta  | firebase/firebase-ios-sdk.git | from()       | iOS/tvOS              | `-Beta` suffix, importedClangModules: FirebaseInAppMessagingInternal |
+| FirebaseAppDistribution  | FirebaseAppDistribution-Beta | firebase/firebase-ios-sdk.git | from()       | iOS only              | `-Beta` suffix                                                       |
+| FirebaseABTesting        | *(none)*                     | firebase/firebase-ios-sdk.git | —            | All                   | Module-only, importedClangModules only                               |
+| FirebaseAILogic          | FirebaseAI                   | firebase/firebase-ios-sdk.git | from()       | All                   | Renamed, Swift-only                                                  |
+| GoogleMaps               | GoogleMaps                   | googlemaps/ios-maps-sdk.git   | exact()      | iOS 16+ only          |                                                                      |
+| GoogleSignIn             | GoogleSignIn                 | google/GoogleSignIn-iOS.git   | from()       | iOS 12+, macOS 10.15+ |                                                                      |
+| GoogleSignInSwiftSupport | GoogleSignInSwift            | google/GoogleSignIn-iOS.git   | from()       | iOS 12+, macOS 10.15+ | SwiftUI support                                                      |
+| LoremIpsum               | LoremIpsum                   | lukaskubanek/LoremIpsum.git   | from()       | All                   |                                                                      |
 
 ---
 
@@ -363,8 +363,7 @@ Some KMP libraries that wrap iOS SDKs ship pre-built cinterop klibs using the `c
 
 ### KMPNotifier
 
-Repository: [https://github.com/mirzemehdi/KMPNotifier](https://github.com/mirzemehdi/KMPNotifier)
-Maven: `io.github.mirzemehdi:kmpnotifier`
+Repository: [https://github.com/mirzemehdi/KMPNotifier](https://github.com/mirzemehdi/KMPNotifier) Maven: `io.github.mirzemehdi:kmpnotifier`
 
 **What it provides:** A KMP push notification library that wraps Firebase Cloud Messaging on iOS. The library bundles its own cinterop klib with namespace `cocoapods.FirebaseMessaging`, providing Kotlin bindings for `FIRMessaging`, `FIRMessagingAPNSTokenType`, and related classes.
 
@@ -391,8 +390,7 @@ import swiftPMImport.com.example.app.GIDSignIn            // REPLACE — direct 
 
 ### dev.gitlive/firebase-kotlin-sdk
 
-Repository: [https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk)
-Maven: `dev.gitlive:firebase-auth`, `dev.gitlive:firebase-firestore`, `dev.gitlive:firebase-storage`, etc.
+Repository: [https://github.com/GitLiveApp/firebase-kotlin-sdk](https://github.com/GitLiveApp/firebase-kotlin-sdk) Maven: `dev.gitlive:firebase-auth`, `dev.gitlive:firebase-firestore`, `dev.gitlive:firebase-storage`, etc.
 
 **What it provides:** Kotlin-first Firebase APIs for KMP. Unlike KMPNotifier, dev.gitlive libraries provide **high-level Kotlin APIs** — you typically don't use `cocoapods.*` imports directly. Instead, the Firebase pods were declared with `linkOnly = true` in CocoaPods to provide native linking only.
 

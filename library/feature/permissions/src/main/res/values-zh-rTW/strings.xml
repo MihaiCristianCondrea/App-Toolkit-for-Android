@@ -22,6 +22,7 @@
     <string name="foreground_service">前景服務 [FOREGROUND_SERVICE]</string>
     <string name="internet">網際網路 [INTERNET]</string>
     <string name="normal">一般</string>
+    <string name="other_permissions">其他權限</string>
     <string name="permissions">權限</string>
     <string name="post_notifications">張貼通知 [POST_NOTIFICATIONS]</string>
     <string name="runtime">執行時</string>

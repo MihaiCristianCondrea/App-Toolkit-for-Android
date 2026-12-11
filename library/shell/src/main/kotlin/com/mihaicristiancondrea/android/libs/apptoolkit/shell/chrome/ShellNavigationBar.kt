@@ -28,9 +28,11 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellTab
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellTab
 
 /**
  * The bottom navigation: Material 3's standard 80dp bar, or, with [short], the 64dp bar of
@@ -73,6 +75,7 @@ internal fun ShellNavigationBar(
                     },
                     icon = { TabIcon(tab, selected, clicks) },
                     label = if (alwaysShowLabels || selected) label(tab) else null,
+                    modifier = Modifier.testTag("shell_tab_$index"),
                 )
             }
         }
@@ -94,6 +97,7 @@ internal fun ShellNavigationBar(
                     // for the selected-only case.
                     label = label(tab),
                     alwaysShowLabel = alwaysShowLabels,
+                    modifier = Modifier.testTag("shell_tab_$index"),
                 )
             }
         }

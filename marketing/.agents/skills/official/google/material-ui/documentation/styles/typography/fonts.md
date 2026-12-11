@@ -73,11 +73,11 @@ Each Noto Sans family is compatible with Roboto and Noto Sans supports more than
 
 _Several Noto Sans fonts for different writing systems_
 
-| Variable font | Available axes |
-| --- | --- |
-| Roboto Flex | Slant, Width, Weight, Grade, Optical Size. **Advanced axes****:** Thick stroke (XOPQ), thin stroke (YOPQ), counter width (XTRA), uppercase height (YTUC), lowercase height (YTLC), ascender height (YTAS), descender depth (YTDE), figure height (YTFI) |
-| Roboto Mono | Weight, Italic |
-| Noto Sans | Width, Weight, Italic |
+| Variable font | Available axes                                                                                                                                                                                                                                          |
+|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Roboto Flex   | Slant, Width, Weight, Grade, Optical Size. **Advanced axes****:** Thick stroke (XOPQ), thin stroke (YOPQ), counter width (XTRA), uppercase height (YTUC), lowercase height (YTLC), ascender height (YTAS), descender depth (YTDE), figure height (YTFI) |
+| Roboto Mono   | Weight, Italic                                                                                                                                                                                                                                          |
+| Noto Sans     | Width, Weight, Italic                                                                                                                                                                                                                                   |
 
 ## Fallback protection with variable fonts
 

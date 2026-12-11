@@ -22,6 +22,8 @@ import android.content.pm.ApplicationInfo
 import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeAdMobAppId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineStart
@@ -131,10 +133,10 @@ class AdMobAppIdDataSourceTest {
         val dataSource = dataSourceFor(metaDataValue = null)
 
         assertNull(dataSource.adMobAppId())
-        assertNull(AdMobAppIdDataSource.sanitize(rawValue = null))
+        assertNull(sanitizeAdMobAppId(rawValue = null))
         assertEquals(
             LIBRARY_DEMO_APP_ID,
-            AdMobAppIdDataSource.sanitize(rawValue = LIBRARY_DEMO_APP_ID),
+            sanitizeAdMobAppId(rawValue = LIBRARY_DEMO_APP_ID),
             "The demo id is a well-formed id; it may only be resolved from a host manifest that " +
                     "actually declares it.",
         )
@@ -144,7 +146,7 @@ class AdMobAppIdDataSourceTest {
     @Test
     fun `manifest lookup uses the injected IO dispatcher and caches its result`() = runTest {
         val bundle: Bundle = mockk()
-        every { bundle.getString(AdMobAppIdDataSource.MANIFEST_METADATA_KEY) } returns HOST_APP_ID
+        every { bundle.getString(AdMobAppIdConstants.MANIFEST_METADATA_KEY) } returns HOST_APP_ID
         val applicationInfo: ApplicationInfo = mockk()
         ApplicationInfo::class.java.getField("metaData").set(applicationInfo, bundle)
         val packageManager: PackageManager = mockk()
@@ -169,7 +171,7 @@ class AdMobAppIdDataSourceTest {
     private fun dataSourceFor(metaDataValue: String?): ManifestAdMobAppIdDataSource {
         val bundle: Bundle = mockk()
         every {
-            bundle.getString(AdMobAppIdDataSource.MANIFEST_METADATA_KEY)
+            bundle.getString(AdMobAppIdConstants.MANIFEST_METADATA_KEY)
         } returns metaDataValue
         return dataSourceFor(metaData = bundle)
     }

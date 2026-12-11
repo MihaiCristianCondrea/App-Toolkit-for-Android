@@ -7,10 +7,11 @@
   "scripts": {
     "assets": "node scripts/sync-assets.mjs",
     "palettes": "node scripts/extract-palettes.mjs",
-    "dev": "npm run assets && vite",
-    "build": "npm run assets && vite build",
+    "tool-cards": "node scripts/sync-tool-cards.mjs",
+    "dev": "npm run assets && npm run tool-cards && vite",
+    "build": "npm run assets && npm run tool-cards && vite build",
     "preview": "vite preview",
-    "qa": "npm run assets && node scripts/check-ui.mjs"
+    "qa": "npm run assets && node scripts/sync-tool-cards.mjs --check && node scripts/check-ui.mjs"
   },
   "dependencies": {
     "@material/web": "^2.5.0",

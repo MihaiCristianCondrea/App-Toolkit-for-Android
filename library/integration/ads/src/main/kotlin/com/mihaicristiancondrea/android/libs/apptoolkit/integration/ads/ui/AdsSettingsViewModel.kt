@@ -17,16 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toErrorMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.adsToggleEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsSettingsOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
@@ -38,7 +38,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.combine
 
 /**
- * Shows and stores the ad preferences, and opens the UMP privacy form. The switches follow the
+ * Shows and stores the ad preferences, and opens UMP's privacy options form, offered only while
+ * UMP requires it ([ConsentRepository.isPrivacyOptionsRequired]). The switches follow the
  * store, so a failed write leaves them where they were, shows an error message, and reports no
  * toggle event. A failed read replaces them with a retryable failure.
  */
@@ -46,6 +47,8 @@ class AdsSettingsViewModel(
     private val repository: AdsSettingsRepository,
     private val consentRepository: ConsentRepository,
     telemetryRepository: TelemetryRepository,
+    /** Whether the debug-only display ads switch is visible. */
+    val showDisplayAdsSwitch: Boolean = false,
 ) : LoggedScreenViewModel<AdsSettingsUiState, AdsSettingsEvent>(
     initialState = AdsSettingsUiState(),
     telemetryRepository = telemetryRepository,
@@ -60,6 +63,11 @@ class AdsSettingsViewModel(
 
     init {
         onEvent(event = AdsSettingsEvent.Load)
+        consentRepository.isPrivacyOptionsRequired.collectReport(
+            action = AdsSettingsOperationNames.OBSERVE_PRIVACY_OPTIONS,
+        ) { required ->
+            setState { copy(showPrivacyOptions = required) }
+        }
     }
 
     override fun handleEvent(event: AdsSettingsEvent) {
@@ -70,7 +78,7 @@ class AdsSettingsViewModel(
                 persistAdsEnabledJob = persistPreference(
                     job = persistAdsEnabledJob,
                     action = AdsSettingsOperationNames.PERSIST_ADS_ENABLED,
-                    preferenceKey = AdsPreferenceKeys.DISPLAY_ADS,
+                    preferenceKey = AdsSettingsPreferenceKeys.DISPLAY_ADS,
                     enabled = event.enabled,
                 ) { repository.setAdsEnabled(enabled = event.enabled) }
 
@@ -78,7 +86,7 @@ class AdsSettingsViewModel(
                 persistReduceAdsJob = persistPreference(
                     job = persistReduceAdsJob,
                     action = AdsSettingsOperationNames.PERSIST_REDUCE_ADS,
-                    preferenceKey = AdsPreferenceKeys.REDUCE_ADS,
+                    preferenceKey = AdsSettingsPreferenceKeys.REDUCE_ADS,
                     enabled = event.enabled,
                 ) { repository.setReduceAds(enabled = event.enabled) }
 

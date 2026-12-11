@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
 import androidx.compose.runtime.Immutable
-import androidx.compose.runtime.staticCompositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellChrome
 
 /**
  * What a screen inside the shell can ask of the chrome around it: whether the navigation hides in
@@ -37,11 +37,3 @@ class ShellChromeController internal constructor(
     val showsMenuButton: Boolean,
     val openNavigation: () -> Unit,
 )
-
-/**
- * The [ShellChromeController] of the shell the screen is in. Outside `ShellHost`, such as in a
- * preview, it shows no menu button and its [ShellChromeController.openNavigation] does nothing.
- */
-val LocalShellChrome = staticCompositionLocalOf {
-    ShellChromeController(showsMenuButton = false, openNavigation = {})
-}

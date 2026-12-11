@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Kapalı</string>
     <string name="weather_effect_rain">Yağmur</string>
     <string name="weather_effect_info">Otomatik seçiliyken Noel paleti kullanıldığı sürece kar yağar. Kar ve yağmur her paletle yağar.</string>
+    <string name="color_palette">Renk paleti</string>
+    <string name="screen_and_display_settings">Ekran ve görüntüleme ayarları.</string>
+    <string name="summary_dark_theme">Karanlık tema, pil ömrünüzü önemli ölçüde uzatmak için derin bir arka plandan yararlanır. Etkinleştirmek için, Android\'in sistem yöneticisine gidin ve tercih ettiğiniz temayı seçin</string>
+    <string name="theme_mode">Tema modu</string>
 </resources>

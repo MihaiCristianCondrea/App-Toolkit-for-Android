@@ -20,15 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.staticCompositionLocalOf
-
-/**
- * The snackbar host of the page frame a screen is drawn in, or null outside one.
- *
- * `PageScaffold` draws this host in its snackbar slot, above the system bars and any floating
- * action button, so a screen shows its messages there rather than drawing a host of its own.
- */
-val LocalPageSnackbarHostState = staticCompositionLocalOf<SnackbarHostState?> { null }
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
 
 /** The page frame's snackbar host, or a new one remembered here for a screen outside a page. */
 @Composable

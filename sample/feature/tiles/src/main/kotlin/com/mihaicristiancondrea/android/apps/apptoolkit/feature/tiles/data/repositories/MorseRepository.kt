@@ -18,105 +18,37 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
-import kotlinx.coroutines.currentCoroutineContext
-import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.isActive
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 import java.util.Locale
-import kotlin.time.Duration.Companion.milliseconds
 
-/** Owns custom and SOS Morse playback so only one patterned torch job can run at a time. */
-class MorseRepository(
-    private val torchRepository: TorchRepository,
-    private val dispatchers: DispatcherProvider,
-) {
-    private val scope = CoroutineScope(SupervisorJob() + dispatchers.default)
-    private val mutableState = MutableStateFlow(
-        MorsePlaybackState(isAvailable = torchRepository.state.value.capabilities.isAvailable)
-    )
-    val state: StateFlow<MorsePlaybackState> = mutableState.asStateFlow()
+/**
+ * Plays Morse messages on the torch, one at a time. SOS is one of those messages: any spelling of it
+ * (see [isSos]) plays as [SOS_MESSAGE].
+ */
+interface MorseRepository {
+    val state: StateFlow<MorsePlaybackState>
 
-    private var playbackJob: Job? = null
-    private val playbackMutex = Mutex()
+    /**
+     * Plays [message], read through [normalize], on a loop until [stop]. Returns false, and plays
+     * nothing, when the torch is unavailable or the normalized message is not [isSupportedMessage].
+     */
+    suspend fun start(message: String): Boolean
 
-    suspend fun start(message: String): Boolean = playbackMutex.withLock {
-        val normalizedMessage = message.trim().uppercase(Locale.ROOT)
-        if (!state.value.isAvailable || !isSupportedMessage(normalizedMessage)) return@withLock false
-
-        stopPlayback()
-        mutableState.value = MorsePlaybackState(
-            isAvailable = true,
-            isActive = true,
-            message = normalizedMessage,
-        )
-        playbackJob = scope.launch {
-            try {
-                while (currentCoroutineContext().isActive) {
-                    flashOnce(normalizedMessage)
-                    delay(wordGap)
-                }
-            } finally {
-                withContext(NonCancellable) {
-                    torchRepository.turnOff()
-                    mutableState.value = MorsePlaybackState(isAvailable = state.value.isAvailable)
-                }
-            }
-        }
-        true
-    }
-
-    fun previewCode(message: String): String = message.uppercase(Locale.ROOT).mapNotNull { MORSE_ALPHABET[it] }.joinToString(" ")
+    /**
+     * The code [start] would play for [message]: each character's dots (`.`) and dashes (`-`), one
+     * space between characters and [WORD_SEPARATOR] between words. Characters outside
+     * [MORSE_ALPHABET] are left out.
+     */
+    fun previewCode(message: String): String
 
     /** Waits for an in-flight torch call to finish before completing shutdown. */
-    suspend fun stop() = playbackMutex.withLock { stopPlayback() }
+    suspend fun stop()
 
-    // Only a running message owns the torch. With nothing playing, stopping leaves the torch as it is:
-    // the Flash Dimmer and its tile stop Morse before setting a level, and turning the torch off there
-    // made the tile restart from its first level on every tap and the slider flicker.
-    private suspend fun stopPlayback() = withContext(NonCancellable + dispatchers.default) {
-        val previous = playbackJob ?: return@withContext
-        playbackJob = null
-        previous.cancelAndJoin()
-        torchRepository.turnOff()
-        mutableState.value = MorsePlaybackState(isAvailable = state.value.isAvailable)
-    }
-
-    private suspend fun flashOnce(message: String) {
-        val words = message.split(Regex(" +"))
-        words.forEachIndexed { wordIndex, word ->
-            word.forEachIndexed { characterIndex, character ->
-                val code = MORSE_ALPHABET.getValue(character)
-                mutableState.value = mutableState.value.copy(
-                    currentCharacter = character,
-                    currentCode = code,
-                )
-                code.forEachIndexed { symbolIndex, symbol ->
-                    torchRepository.applyPreset(TorchPreset.Maximum)
-                    delay(if (symbol == '.') dotDuration else dashDuration)
-                    torchRepository.turnOff()
-                    if (symbolIndex < code.lastIndex) delay(symbolGap)
-                }
-                if (characterIndex < word.lastIndex) delay(characterGap)
-            }
-            if (wordIndex < words.lastIndex) delay(wordGap)
-        }
-    }
-
-    internal companion object {
+    companion object {
+        /** The longest message [start] plays, in characters. */
         const val MAXIMUM_MESSAGE_LENGTH: Int = 200
+
+        /** International Morse code for the letters and digits a message can hold. */
         val MORSE_ALPHABET: Map<Char, String> = mapOf(
             'A' to ".-", 'B' to "-...", 'C' to "-.-.", 'D' to "-..", 'E' to ".",
             'F' to "..-.", 'G' to "--.", 'H' to "....", 'I' to "..", 'J' to ".---",
@@ -128,14 +60,32 @@ class MorseRepository(
             '8' to "---..", '9' to "----.", '0' to "-----",
         )
 
+        /** The message every spelling of SOS plays: the letters S, O and S. */
+        const val SOS_MESSAGE: String = "SOS"
+
+        /** What [previewCode] puts between two words, where the playback pauses for a word gap. */
+        const val WORD_SEPARATOR: String = " / "
+
+        private val WHITESPACE = Regex("\\s+")
+
+        /** Whether [message] is not empty and every character is a space or in [MORSE_ALPHABET]. */
         fun isSupportedMessage(message: String): Boolean =
             message.isNotEmpty() && message.all { it == ' ' || it in MORSE_ALPHABET }
 
-        private val unitDuration = 200.milliseconds
-        private val dotDuration = unitDuration
-        private val dashDuration = unitDuration * 3
-        private val symbolGap = unitDuration
-        private val characterGap = unitDuration * 3
-        private val wordGap = unitDuration * 7
+        /**
+         * Whether all of [input] spells SOS once its case, whitespace and full stops are ignored, as in
+         * `sos`, `S.O.S.` or `S O S`. A message that only contains SOS, such as `Send SOS`, is not SOS.
+         */
+        fun isSos(input: String): Boolean =
+            input.filterNot { it.isWhitespace() || it == '.' }.equals(SOS_MESSAGE, ignoreCase = true)
+
+        /**
+         * The message [start] plays for [input]: [SOS_MESSAGE] when [isSos], otherwise [input]
+         * upper-cased, with its outer whitespace removed and each inner run of whitespace read as one
+         * word gap. The tool's preview and validation read the input through this too, so they agree
+         * with what the torch flashes.
+         */
+        fun normalize(input: String): String =
+            if (isSos(input)) SOS_MESSAGE else input.trim().uppercase(Locale.ROOT).replace(WHITESPACE, " ")
     }
 }

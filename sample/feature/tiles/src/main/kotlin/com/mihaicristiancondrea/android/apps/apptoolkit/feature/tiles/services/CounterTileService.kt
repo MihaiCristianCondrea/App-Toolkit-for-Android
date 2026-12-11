@@ -22,16 +22,19 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
 import org.koin.core.component.inject
-import org.koin.core.component.KoinComponent
 
 /** Quick Settings tile that increments the count shared with the in-app Counter tool. */
-class CounterTileService : TrackedTileService(), KoinComponent {
+class CounterTileService : TrackedTileService() {
 
     private val counterRepository: CounterRepository by inject()
 
     override fun onStartListening() {
         super.onStartListening()
-        renderWhileListening(counterRepository.count, ::renderCount)
+        renderWhileListening(
+            flow = counterRepository.count,
+            action = "renderCounter",
+            render = ::renderCount,
+        )
     }
 
     override fun onClick() {

@@ -18,9 +18,10 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /** Only catalogue identifiers may enter product analytics, never tool inputs or results. */
 internal fun toolWorkspace(toolId: String): String = when (toolId) {
@@ -34,9 +35,32 @@ internal fun toolWorkspace(toolId: String): String = when (toolId) {
     else -> error("Unknown catalogue tool")
 }
 
-internal fun toolOpenedEvent(toolId: String): AnalyticsEvent = AnalyticsEvent(
-    name = ToolGa4Contract.EventName.TOOL_OPENED,
-    params = toolJourneyParams(toolId),
+/** Records [toolId] opening from [source] in the workspace where the user tapped. */
+internal fun toolOpenedEvent(
+    toolId: String,
+    source: String,
+    workspace: String = toolWorkspace(toolId = toolId),
+): AnalyticsEvent {
+    require(source in ToolGa4Contract.ToolOpenSource.all)
+    require(workspace == "quick_tools" || workspace == "measure" || workspace == "play")
+    return AnalyticsEvent(
+        name = ToolGa4Contract.EventName.TOOL_OPENED,
+        params = toolJourneyParams(toolId) + mapOf(
+            ToolGa4Contract.Param.SOURCE to AnalyticsValue.Str(source),
+            ToolGa4Contract.Param.WORKSPACE to AnalyticsValue.Str(workspace),
+        ),
+    )
+}
+
+/**
+ * [toolId] as an item of its workspace's list, for the exposure of its card: GA4's item ID and name
+ * are the tool ID, its category the workspace and its second category the section it sits in.
+ */
+internal fun toolItem(toolId: String, sectionId: String?, index: Int?): AnalyticsItem = AnalyticsItem(
+    itemId = toolId,
+    itemCategory = toolWorkspace(toolId),
+    itemCategory2 = sectionId,
+    index = index,
 )
 
 internal fun toolCycleFinishedEvent(toolId: String, outcome: String): AnalyticsEvent {

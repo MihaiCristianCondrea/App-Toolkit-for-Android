@@ -33,13 +33,13 @@ _Basic dialog; Full-screen dialog_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
+| Type                   | Resource                    | Status    | URL                                                                                                      |
+|------------------------|-----------------------------|-----------|----------------------------------------------------------------------------------------------------------|
 | ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Dialog.md |
-| LIT_IMPLEMENTATION | Web | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/dialog.md |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | AVAILABLE | https://developer.android.com/develop/ui/compose/components/dialog |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
-| FLUTTER_IMPLEMENTATION | Flutter | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html |
+| LIT_IMPLEMENTATION     | Web                         | AVAILABLE | https://github.com/material-components/material-web/blob/main/docs/components/dialog.md                  |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | AVAILABLE | https://developer.android.com/develop/ui/compose/components/dialog                                       |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE | https://www.figma.com/community/file/1035203688168086460                                                 |
+| FLUTTER_IMPLEMENTATION | Flutter                     | AVAILABLE | https://api.flutter.dev/flutter/material/ThemeData/useMaterial3.html                                     |
 
 ## Differences from M2
 

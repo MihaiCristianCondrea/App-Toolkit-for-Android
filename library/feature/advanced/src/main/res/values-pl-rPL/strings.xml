@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Raport o błędzie</string>
-    <string name="cache_cleared_success">Pamięć podręczna została pomyślnie wyczyszczona</string>
-    <string name="cache_management">Zarządzanie pamięcią podręczną</string>
-    <string name="clear_cache">Wyczyść pamięć podręczną</string>
+    <string name="storage_management">Pamięć</string>
+    <string name="storage_and_cache">Pamięć i pamięć podręczna</string>
     <string name="error_reporting">Zgłaszanie błędów</string>
     <string name="summary_preference_settings_bug_report">Prześlij raporty o błędach i żądania funkcji na stronę zgłoszeń problemów w repozytorium GitHub aplikacji</string>
-    <string name="summary_preference_settings_clear_cache">Wyczyść tymczasowe dane aplikacji.</string>
+    <string name="summary_preference_settings_storage">Zarządzaj pamięcią aplikacji i pamięcią podręczną w ustawieniach Androida.</string>
     <string name="advanced">Zaawansowane</string>
     <string name="developer_options">Opcje programisty</string>
     <string name="summary_preference_settings_developer_options">Testuj stronę startową, układ nawigacji i animacje</string>

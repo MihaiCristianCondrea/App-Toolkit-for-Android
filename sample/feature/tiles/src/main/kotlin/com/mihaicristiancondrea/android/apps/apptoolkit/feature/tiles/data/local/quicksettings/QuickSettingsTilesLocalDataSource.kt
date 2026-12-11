@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
+
 interface QuickSettingsTilesLocalDataSource {
     val supportsAddTileRequest: Boolean
 
@@ -25,4 +27,6 @@ interface QuickSettingsTilesLocalDataSource {
     fun componentName(requestKey: String): String?
 
     fun recordTileAdded(componentName: String, added: Boolean)
+
+    suspend fun requestAddTile(requestKey: String): TileRequestResult
 }

@@ -20,8 +20,7 @@ When running application version `26.10.31` on Android 15 (Samsung SM-A055F), a 
 
 ## Affected Area
 
-* **Component:** Unconfirmed validation helper (`InlineClassHelperKt`); the exported frame does
-  not establish Kotlin runtime ownership.
+* **Component:** Unconfirmed validation helper (`InlineClassHelperKt`); the exported frame does not establish Kotlin runtime ownership.
 
 ## Guidance & Open Questions
 
@@ -31,16 +30,11 @@ When running application version `26.10.31` on Android 15 (Samsung SM-A055F), a 
 
 ## Investigation: October 17, 2026
 
-The supplied stack contains only the exception type and helper frame, with no message or caller.
-It does not identify which inline value or precondition failed. No session export accompanies this
-report. Keep open until the full retraced stack, matching release mapping and triggering screen or
-inputs are available. Adding clamps, catches or changing value classes would be speculative.
+The supplied stack contains only the exception type and helper frame, with no message or caller. It does not identify which inline value or precondition failed. No session export accompanies this report. Keep open until the full retraced stack, matching release mapping and triggering screen or inputs are available. Adding clamps, catches or changing value classes would be speculative.
 
 ## References
 
-* [Resolved AAR audit, October 17](../../aar-audit-2026-10-17.md): the resolved Kotlin stdlib has
-  no such class; Compose UI has a helper with this name in a different package. This is a lead,
-  not proof that this report duplicates the Compose layout crash.
+* Resolved AAR audit, October 17 (removed in `fb5dd507a`): the resolved Kotlin stdlib has no such class; Compose UI has a helper with this name in a different package. This is a lead, not proof that this report duplicates the Compose layout crash.
 * [`docs/crashes/README.md`](../../README.md)
 
 ## Artifacts

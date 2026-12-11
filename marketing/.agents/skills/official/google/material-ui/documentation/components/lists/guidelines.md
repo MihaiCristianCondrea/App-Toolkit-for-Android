@@ -82,11 +82,9 @@ _Sample list; Content placement in a row; Supporting visuals are aligned for eas
 
 List items can adapt to different lengths of text:
 
-**Label text only
-**A list item can contain a single line of label text. If the text doesn’t fit on one line, it can wrap or be truncated.
+**Label text only **A list item can contain a single line of label text. If the text doesn’t fit on one line, it can wrap or be truncated.
 
-**Label text with supporting text
-**A list item can include supporting text below the label text. Both the label and supporting text can wrap or be truncated.
+**Label text with supporting text **A list item can include supporting text below the label text. Both the label and supporting text can wrap or be truncated.
 
 ![3 lists show items with label text only, label text with 1-line of supporting text, and label text with 2-lines of supporting text.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmiewpdzm-05.png?alt=media&token=83cc77fe-12ec-4e3f-a81a-3ca656b25f1a>)
 
@@ -127,14 +125,11 @@ _Limit supporting text to one to three lines_
 
 ### Icons
 
-**Leading icon**
-A leading icon should provide a quick visual cue that relates to the item's label text, helping people scan the list.
+**Leading icon** A leading icon should provide a quick visual cue that relates to the item's label text, helping people scan the list.
 
-**Trailing icon**
-A trailing icon is often used to communicate status or indicate an action, like **Show more**.
+**Trailing icon** A trailing icon is often used to communicate status or indicate an action, like **Show more**.
 
-![Leading icons should relate to the label text
-A list of items with leading and trailing icons on a mobile device.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmiexc5t2-9.png?alt=media&token=a485fa4a-9174-4c45-812c-23f19092eff9>)
+![Leading icons should relate to the label text A list of items with leading and trailing icons on a mobile device.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmiexc5t2-9.png?alt=media&token=a485fa4a-9174-4c45-812c-23f19092eff9>)
 
 _Leading icons should relate to the label text; Trailing icons can communicate an action_
 
@@ -152,8 +147,7 @@ _Place supporting visuals, like thumbnails, at the leading edge of a row to impr
 
 _Avoid placing visuals in the center of a row because it makes the list difficult to scan_
 
-**Avatars**
-List items can include images in circular or expressive shapes to represent a person or entity.
+**Avatars** List items can include images in circular or expressive shapes to represent a person or entity.
 
 Use square or rectangular images for other content, such as products or videos.
 

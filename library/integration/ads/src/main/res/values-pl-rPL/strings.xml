@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Wybierz sposób personalizacji reklam na podstawie swoich zainteresowań</string>
     <string name="error_ads_settings_storage">Błąd pamięci.</string>
     <string name="error_ads_consent_failed">Nie udało się załadować informacji o zgodzie</string>
+    <string name="sponsored_ad_label_plain">Reklama sponsorowana</string>
 </resources>

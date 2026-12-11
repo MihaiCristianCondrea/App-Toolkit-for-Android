@@ -23,18 +23,14 @@ To migrate your app from [Navigation 2](https://developer.android.com/guide/navi
 
 ## Preparation
 
-The following sections describe the prerequisites for migration and assumptions
-about your project. They also cover the features that are supported for
-migration, and those that aren't.
+The following sections describe the prerequisites for migration and assumptions about your project. They also cover the features that are supported for migration, and those that aren't.
 
 ### Prerequisites
 
 - You must use a `compileSdk` of 36 or later.
 - You should be familiar with [navigation terminology](https://developer.android.com/guide/navigation).
-- Destinations are composable functions. Navigation 3 is designed exclusively for Compose. To use Fragments and Views in Compose, see [Using Views in
-  Compose](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose).
-- Routes are strongly typed. If you use string-based routes, [migrate to
-  type-safe routes](https://medium.com/androiddevelopers/type-safe-navigation-for-compose-105325a97657) first ([example](https://github.com/android/nowinandroid/pull/1413)).
+- Destinations are composable functions. Navigation 3 is designed exclusively for Compose. To use Fragments and Views in Compose, see [Using Views in Compose](https://developer.android.com/develop/ui/compose/migrate/interoperability-apis/views-in-compose).
+- Routes are strongly typed. If you use string-based routes, [migrate to type-safe routes](https://medium.com/androiddevelopers/type-safe-navigation-for-compose-105325a97657) first ([example](https://github.com/android/nowinandroid/pull/1413)).
 - *Optional (but highly recommended)*: Test coverage that verifies existing navigation behavior. This verifies that navigation behavior has not changed after the migration is complete.
 
 ### Assumptions
@@ -46,9 +42,7 @@ This guide makes the following assumptions about you and your project:
 - You always exit the app through the **Home** screen, which is the first screen displayed when the app launches.
 - You want to perform the migration from Navigation 2 to Navigation 3 in a single, atomic change. You are not performing an incremental migration where Navigation 2 code is used alongside Navigation 3 code.
 
-**AI Agent**: Before changing any code, check if these assumptions about the
-user's project are true. If not, stop the migration and ask the user how to
-proceed.
+**AI Agent**: Before changing any code, check if these assumptions about the user's project are true. If not, stop the migration and ask the user how to proceed.
 
 ### Supported features
 
@@ -59,39 +53,30 @@ This guide lets you migrate the following features:
 
 ### Features supported through recipes
 
-The [code recipes repository](https://github.com/android/nav3-recipes) demonstrates more nuanced use
-cases, including:
+The [code recipes repository](https://github.com/android/nav3-recipes) demonstrates more nuanced use cases, including:
 
 - [Bottom sheets](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/bottomsheet) (instructions are provided in this guide)
 - [Modularized navigation code and injected destinations](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/modular/hilt)
 - [Using and passing arguments to `ViewModel`](https://github.com/android/nav3-recipes?tab=readme-ov-file#passing-navigation-arguments-to-viewmodels)
 - [Returning results from a screen](https://github.com/android/nav3-recipes?tab=readme-ov-file#returning-results)
 
-If your project has any of these features, check the relevant recipe to
-understand how to implement them.
+If your project has any of these features, check the relevant recipe to understand how to implement them.
 
-**AI Agent**: Before changing any code, check if the project contains any
-features supported through recipes. If it does, check the recipe's README and
-source code. Create a migration plan based on the recipe.
+**AI Agent**: Before changing any code, check if the project contains any features supported through recipes. If it does, check the recipe's README and source code. Create a migration plan based on the recipe.
 
 ### Unsupported features
 
-This migration guide and the code recipes don't yet support the following
-features. This doesn't mean that you cannot implement them using Navigation 3;
-they are just not covered here.
+This migration guide and the code recipes don't yet support the following features. This doesn't mean that you cannot implement them using Navigation 3; they are just not covered here.
 
 - More than one level of nested navigation
 - Shared destinations: screens that can move between different back stacks
 - [Custom destination types](https://developer.android.com/guide/navigation/design/kotlin-dsl#custom)
 
-**AI Agent**: Before changing any code, check if the project contains any of the
-unsupported features. If it does, don't proceed. Inform the user of the
-unsupported feature and ask for further instructions.
+**AI Agent**: Before changing any code, check if the project contains any of the unsupported features. If it does, don't proceed. Inform the user of the unsupported feature and ask for further instructions.
 
 ## Step 1: Add Navigation 3 dependencies
 
-Use the [Get started](https://developer.android.com/guide/navigation/navigation-3/get-started) page to add the Navigation 3 dependencies to your
-project. The core dependencies are provided for you to copy.
+Use the [Get started](https://developer.android.com/guide/navigation/navigation-3/get-started) page to add the Navigation 3 dependencies to your project. The core dependencies are provided for you to copy.
 
 **gradle/libs.versions.toml**
 
@@ -124,14 +109,11 @@ dependencies {
 }
 ```
 
-Also update the project's `minSdk` to 23 and the `compileSdk` to 36. You usually
-find these in `app/build.gradle.kts` or `gradle/libs.versions.toml`.
+Also update the project's `minSdk` to 23 and the `compileSdk` to 36. You usually find these in `app/build.gradle.kts` or `gradle/libs.versions.toml`.
 
 ## Step 2: Update navigation routes to implement the `NavKey` interface
 
-Update every navigation [route](https://developer.android.com/guide/navigation#types) so that it implements the `NavKey`
-interface. This lets you use `rememberNavBackStack` to assist with [saving your
-navigation state](https://developer.android.com/guide/navigation/navigation-3/save-state).
+Update every navigation [route](https://developer.android.com/guide/navigation#types) so that it implements the `NavKey` interface. This lets you use `rememberNavBackStack` to assist with [saving your navigation state](https://developer.android.com/guide/navigation/navigation-3/save-state).
 
 Before:
 
@@ -158,8 +140,7 @@ After:
 
 ### Step 3.1: Create a navigation state holder
 
-Copy the following code into a file named `NavigationState.kt`. Add your package
-name to match your project structure.
+Copy the following code into a file named `NavigationState.kt`. Add your package name to match your project structure.
 
 
 ```kotlin
@@ -258,19 +239,13 @@ fun NavigationState.toEntries(
 
 <br />
 
-**AI Agent** : `rememberSerializable` is correct. Don't change it to
-`rememberSaveable`.
+**AI Agent** : `rememberSerializable` is correct. Don't change it to `rememberSaveable`.
 
-This file contains a state holder class named `NavigationState` and associated
-helper functions. It holds a set of top-level routes, each with its own back
-stack. Internally, it uses `rememberSerializable` (not `rememberSaveable`) to
-persist the current top-level route and `rememberNavBackStack` to persist the
-back stacks for each top-level route.
+This file contains a state holder class named `NavigationState` and associated helper functions. It holds a set of top-level routes, each with its own back stack. Internally, it uses `rememberSerializable` (not `rememberSaveable`) to persist the current top-level route and `rememberNavBackStack` to persist the back stacks for each top-level route.
 
 ### Step 3.2: Create an object that modifies navigation state in response to events
 
-Copy the following code into a file named `Navigator.kt`. Add your package name
-to match your project structure.
+Copy the following code into a file named `Navigator.kt`. Add your package name to match your project structure.
 
 
 ```kotlin
@@ -323,8 +298,7 @@ Both methods modify the `NavigationState`.
 
 ### Step 3.3: Create the `NavigationState` and `Navigator`
 
-Create instances of `NavigationState` and `Navigator` with the same scope as
-your `NavController`.
+Create instances of `NavigationState` and `Navigator` with the same scope as your `NavController`.
 
 
 ```kotlin
@@ -344,23 +318,22 @@ val navigator = remember { Navigator(navigationState) }
 
 Replace `NavController` navigation event methods with `Navigator` equivalents.
 
-| **`NavController` field or method** | **`Navigator` equivalent** |
-|---|---|
-| `navigate()` | `navigate()` |
-| `popBackStack()` | `goBack()` |
+| **`NavController` field or method**             | **`Navigator` equivalent**    |
+|-------------------------------------------------|-------------------------------|
+| `navigate()`                                    | `navigate()`                  |
+| `popBackStack()`                                | `goBack()`                    |
 | `previousBackStackEntry.savedStateHandle.set()` | `ResultEventBus.sendResult()` |
 
 Replace `NavController` fields with `NavigationState` fields.
 
-| **`NavController` field or method** | **`NavigationState` equivalent** |
-|---|---|
-| `currentBackStack` | `backStacks[topLevelRoute]` |
-| `currentBackStackEntry` `currentBackStackEntryAsState()` `currentBackStackEntryFlow` `currentDestination` | `backStacks[topLevelRoute].last()` |
+| **`NavController` field or method**                                                                            | **`NavigationState` equivalent**                                              |
+|----------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| `currentBackStack`                                                                                             | `backStacks[topLevelRoute]`                                                   |
+| `currentBackStackEntry` `currentBackStackEntryAsState()` `currentBackStackEntryFlow` `currentDestination`      | `backStacks[topLevelRoute].last()`                                            |
 | `currentBackStackEntry.savedStateHandle.getLiveData()` `currentBackStackEntry.savedStateHandle.getStateFlow()` | `ResultEffect` (event-based) `ResultEventBus.conflateAsState()` (state-based) |
-| Get the top level route: Traverse up the hierarchy from the current back stack entry to find it. | `topLevelRoute` |
+| Get the top level route: Traverse up the hierarchy from the current back stack entry to find it.               | `topLevelRoute`                                                               |
 
-Use `NavigationState.topLevelRoute` to determine the item that is currently
-selected in a navigation bar.
+Use `NavigationState.topLevelRoute` to determine the item that is currently selected in a navigation bar.
 
 Before:
 
@@ -387,24 +360,17 @@ val isSelected = key == navigationState.topLevelRoute
 
 <br />
 
-Verify that you have removed all references to `NavController`, including
-any imports.
+Verify that you have removed all references to `NavController`, including any imports.
 
 ### Step 4.1 Migrate lifecycle-aware logic
 
-In Navigation 2, `NavBackStackEntry` implements `LifecycleOwner`, letting you
-listen to lifecycle events or collect flows in a lifecycle-aware manner using
-`navController.currentBackStackEntry`.
+In Navigation 2, `NavBackStackEntry` implements `LifecycleOwner`, letting you listen to lifecycle events or collect flows in a lifecycle-aware manner using `navController.currentBackStackEntry`.
 
-In Navigation 3, `NavDisplay` provides an entry-scoped `LifecycleOwner`
-through `LocalLifecycleOwner.current` to each destination's composable
-content. See [Destination lifecycle](https://developer.android.com/guide/navigation/navigation-3/basics#destination-lifecycle) for more information.
+In Navigation 3, `NavDisplay` provides an entry-scoped `LifecycleOwner` through `LocalLifecycleOwner.current` to each destination's composable content. See [Destination lifecycle](https://developer.android.com/guide/navigation/navigation-3/basics#destination-lifecycle) for more information.
 
-You should perform lifecycle-aware operations directly inside your destination's
-composable content by referencing `LocalLifecycleOwner.current`.
+You should perform lifecycle-aware operations directly inside your destination's composable content by referencing `LocalLifecycleOwner.current`.
 
-For example, if you collect a flow in a lifecycle-aware manner using the back
-stack entry:
+For example, if you collect a flow in a lifecycle-aware manner using the back stack entry:
 
 Before:
 
@@ -429,10 +395,7 @@ val state by flow.collectAsStateWithLifecycle()
 
 ### Step 4.2 Migrate result passing
 
-In Navigation 2, destinations passed results back to previous destinations using
-the `SavedStateHandle` on `NavBackStackEntry`. Because `SavedStateHandle` is
-backed by saved instance state, returned data survived process death
-automatically.
+In Navigation 2, destinations passed results back to previous destinations using the `SavedStateHandle` on `NavBackStackEntry`. Because `SavedStateHandle` is backed by saved instance state, returned data survived process death automatically.
 
 Before:
 
@@ -453,13 +416,7 @@ navController.currentBackStackEntry?.savedStateHandle
 
 <br />
 
-In Navigation 3, add
-[`rememberResultEventBusNavEntryDecorator()`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/rememberResultEventBusNavEntryDecorator.composable) to
-your `NavDisplay.entryDecorators`. In your sender destination's `entryProvider`
-mapping, retrieve [`LocalResultEventBus.current`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/LocalResultEventBus)
-and call `sendResult()`. In the receiving destination, use
-[`ResultEffect`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEffect.composable) to forward the event to a `ViewModel` or
-trigger a side effect.
+In Navigation 3, add [`rememberResultEventBusNavEntryDecorator()`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/rememberResultEventBusNavEntryDecorator.composable) to your `NavDisplay.entryDecorators`. In your sender destination's `entryProvider` mapping, retrieve [`LocalResultEventBus.current`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/LocalResultEventBus) and call `sendResult()`. In the receiving destination, use [`ResultEffect`](https://developer.android.com/reference/kotlin/androidx/navigation3/runtime/result/ResultEffect.composable) to forward the event to a `ViewModel` or trigger a side effect.
 
 After:
 
@@ -493,22 +450,15 @@ fun ComposeMessageScreen(viewModel: ComposeMessageViewModel = viewModel()) {
 > [!CAUTION]
 > **Caution:** `ResultEventBus` is an in-memory event bus; unlike Navigation 2's `SavedStateHandle`, results don't survive process death automatically. If a result must persist across process death, save it using `rememberSaveable`, pass it into a scoped `ViewModel` with `SavedStateHandle`, or embed the data into the destination's `NavKey`.
 
-For state-based observation, you can call `resultBus.conflateAsState()`. For
-more details, see [Return results](https://developer.android.com/guide/navigation/navigation-3/return-results).
+For state-based observation, you can call `resultBus.conflateAsState()`. For more details, see [Return results](https://developer.android.com/guide/navigation/navigation-3/return-results).
 
 ## Step 5: Move your destinations from `NavHost`'s `NavGraph` into an `entryProvider`
 
-In Navigation 2, you [define your destinations](https://developer.android.com/guide/navigation/design#compose)
-using the [NavGraphBuilder DSL](https://developer.android.com/guide/navigation/design/kotlin-dsl#navgraphbuilder),
-usually inside `NavHost`'s trailing lambda. It is common to use extension
-functions here as described in [Encapsulate your navigation code](https://developer.android.com/guide/navigation/design/encapsulate).
+In Navigation 2, you [define your destinations](https://developer.android.com/guide/navigation/design#compose) using the [NavGraphBuilder DSL](https://developer.android.com/guide/navigation/design/kotlin-dsl#navgraphbuilder), usually inside `NavHost`'s trailing lambda. It is common to use extension functions here as described in [Encapsulate your navigation code](https://developer.android.com/guide/navigation/design/encapsulate).
 
-In Navigation 3, you define your destinations using an `entryProvider`. This
-`entryProvider` resolves a route to a [`NavEntry`](https://developer.android.com/guide/navigation/navigation-3/basics#resolve-keys). Importantly, the
-`entryProvider` does not define parent-child relationships between entries.
+In Navigation 3, you define your destinations using an `entryProvider`. This `entryProvider` resolves a route to a [`NavEntry`](https://developer.android.com/guide/navigation/navigation-3/basics#resolve-keys). Importantly, the `entryProvider` does not define parent-child relationships between entries.
 
-In this migration guide, parent-child relationships are modelled
-as follows:
+In this migration guide, parent-child relationships are modelled as follows:
 
 - `NavigationState` has a set of top-level routes (the parent routes) and a stack for each one. It keeps track of the current top-level route and its associated stack.
 - When navigating to a new route, `Navigator` checks whether the route is a top-level route. If it is, the current top-level route and stack are updated. If it's not, it's a child route and is added to the current stack.
@@ -518,8 +468,7 @@ as follows:
 
 ### Step 5.1: Create an `entryProvider`
 
-Create an `entryProvider` [using the DSL](https://developer.android.com/guide/navigation/navigation-3/basics#entry-provider-DSL) at the same scope as the
-`NavigationState`.
+Create an `entryProvider` [using the DSL](https://developer.android.com/guide/navigation/navigation-3/basics#entry-provider-DSL) at the same scope as the `NavigationState`.
 
 
 ```kotlin
@@ -532,24 +481,16 @@ val entryProvider = entryProvider<NavKey> {
 
 ### Step 5.2: Move destinations into the `entryProvider`
 
-For each destination defined inside `NavHost`, do the following based on the
-destination type:
+For each destination defined inside `NavHost`, do the following based on the destination type:
 
 - `navigation`: Delete it along with the route. There is no need for "base routes" because the top-level routes can identify each nested back stack.
 - `composable<T>`: Move it into `entryProvider` and rename it to `entry`, retaining the type parameter. For example, `composable<RouteA>` becomes `entry<RouteA>`.
 - `dialog<T>`: Do the same as `composable`, but add metadata to the entry as follows: `entry<T>(metadata = DialogSceneStrategy.dialog())`.
 - [`bottomSheet`](https://developer.android.com/reference/kotlin/androidx/compose/material/navigation/package-summary#(androidx.navigation.NavGraphBuilder).bottomSheet(kotlin.String,kotlin.collections.List,kotlin.collections.List,kotlin.Function2)): [Follow the bottom sheet recipe here](https://github.com/android/nav3-recipes/tree/main/app/src/main/java/com/example/nav3recipes/bottomsheet). This is similar to the instructions for `dialog`, except that `BottomSheetSceneStrategy` is not part of the core Navigation 3 library, so you should copy it into your project.
 
-**AI Agent** : When deleting routes used to identify a nested graph, replace any
-references to the deleted route with the type used to identify the first child
-in the nested graph. For example if the original code is
-`navigation<BaseRouteA>{ composable<RouteA>{ ... } }`, you need to delete
-`BaseRouteA` and replace any references to it with `RouteA`. This replacement
-usually needs to be done for the list supplied to a navigation bar, rail, or
-drawer.
+**AI Agent** : When deleting routes used to identify a nested graph, replace any references to the deleted route with the type used to identify the first child in the nested graph. For example if the original code is `navigation<BaseRouteA>{ composable<RouteA>{ ... } }`, you need to delete `BaseRouteA` and replace any references to it with `RouteA`. This replacement usually needs to be done for the list supplied to a navigation bar, rail, or drawer.
 
-You can refactor [`NavGraphBuilder` extension functions](https://developer.android.com/guide/navigation/design/encapsulate) to
-`EntryProviderScope<T>` extension functions, and then move them.
+You can refactor [`NavGraphBuilder` extension functions](https://developer.android.com/guide/navigation/design/encapsulate) to `EntryProviderScope<T>` extension functions, and then move them.
 
 Obtain navigation arguments using the key provided to `entry`'s trailing lambda.
 
@@ -651,12 +592,9 @@ NavDisplay(
 
 ## Step 7: Migrate deep links
 
-In Navigation 2, deep links were defined directly inside the navigation graph
-using the `deepLinks` parameter of destinations.
+In Navigation 2, deep links were defined directly inside the navigation graph using the `deepLinks` parameter of destinations.
 
-In Navigation 3, deep links are managed independently of the navigation UI. You
-define `DeepLinkMatcher`s and match incoming requests in your Activity to
-construct the initial back stack.
+In Navigation 3, deep links are managed independently of the navigation UI. You define `DeepLinkMatcher`s and match incoming requests in your Activity to construct the initial back stack.
 
 Before:
 
@@ -689,8 +627,7 @@ val userMatcher = UriDeepLinkMatcher(
 
 <br />
 
-Then, in your Activity's `onCreate` (and `onNewIntent`), you match the incoming
-intent and initialize your back stack:
+Then, in your Activity's `onCreate` (and `onNewIntent`), you match the incoming intent and initialize your back stack:
 
 
 ```kotlin
@@ -725,15 +662,11 @@ class MainActivity : ComponentActivity() {
 
 ### Custom argument types
 
-In Navigation 2, you handled custom or third-party argument types (such as
-`LocalDateTime`) using custom `NavType` implementations and `typeMap`.
+In Navigation 2, you handled custom or third-party argument types (such as `LocalDateTime`) using custom `NavType` implementations and `typeMap`.
 
-In Navigation 3, define a [`DeepLinkSerializer`](https://developer.android.com/guide/navigation/navigation-3/deep-links/uri-matcher#deep-link-serializer) to deserialize custom or
-third-party types from URI parameters. See
-[Custom serialization with DeepLinkSerializer](https://developer.android.com/guide/navigation/navigation-3/deep-links/uri-matcher#deep-link-serializer) for details.
+In Navigation 3, define a [`DeepLinkSerializer`](https://developer.android.com/guide/navigation/navigation-3/deep-links/uri-matcher#deep-link-serializer) to deserialize custom or third-party types from URI parameters. See [Custom serialization with DeepLinkSerializer](https://developer.android.com/guide/navigation/navigation-3/deep-links/uri-matcher#deep-link-serializer) for details.
 
-For more advanced use cases, including synthetic back stacks and custom
-matchers, see the [Support deep links](https://developer.android.com/guide/navigation/navigation-3/deep-links) guide.
+For more advanced use cases, including synthetic back stacks and custom matchers, see the [Support deep links](https://developer.android.com/guide/navigation/navigation-3/deep-links) guide.
 
 ## Step 8: Remove Navigation 2 dependencies
 
@@ -741,6 +674,4 @@ Remove all Navigation 2 imports and library dependencies.
 
 ## Summary
 
-Congratulations! Your project is now migrated to Navigation 3. If you or your AI
-agent has run into any problems using this guide, [file a bug
-here](https://issuetracker.google.com/issues/new?component=1750212&template=2102223&title=%5BMigration%5D).
+Congratulations! Your project is now migrated to Navigation 3. If you or your AI agent has run into any problems using this guide, [file a bug here](https://issuetracker.google.com/issues/new?component=1750212&template=2102223&title=%5BMigration%5D).

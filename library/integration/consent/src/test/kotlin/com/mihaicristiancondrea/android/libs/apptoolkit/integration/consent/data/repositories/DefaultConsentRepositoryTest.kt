@@ -18,8 +18,8 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.ConsentPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -68,7 +68,7 @@ class DefaultConsentRepositoryTest {
     ): DefaultConsentRepository = DefaultConsentRepository(
         remote = remote,
         local = local,
-        buildInfoRepository = FakeBuildInfoRepository(isDebugBuild = isDebugBuild),
+        buildInfo = buildInfo(isDebugBuild = isDebugBuild),
         diagnostics = telemetryRepository,
         collection = telemetryRepository,
         requestScope = requestScope,
@@ -222,6 +222,105 @@ class DefaultConsentRepositoryTest {
             first.await()
         }
 
+    /**
+     * The destroyed activity's round trip ends when UMP answers its form, here with an error; the
+     * recreated activity's request, waiting meanwhile, then starts its own instead of failing.
+     */
+    @Test
+    fun `a round trip ended by activity recreation lets the recreated activity start afresh`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val oldActivity = FakeConsentHost()
+            val first = requestAsync(repository, host = oldActivity)
+            runCurrent()
+
+            oldActivity.destroyed = true
+            val recreated = requestAsync(repository)
+            runCurrent()
+            remote.fail(ConsentException(ConsentException.Reason.HOST_UNAVAILABLE, "destroyed"))
+            runCurrent()
+
+            val failure = assertIs<ConsentException>(first.await().exceptionOrNull())
+            assertEquals(ConsentException.Reason.HOST_UNAVAILABLE, failure.reason)
+            assertEquals(2, remote.requestCount)
+            remote.complete()
+            assertTrue(recreated.await().isSuccess)
+        }
+
+    /**
+     * Cancelling a coroutine does not cancel UMP. The round trip lives in the repository's scope,
+     * so it stays tracked after its only caller is cancelled, and the next request joins it instead
+     * of starting a second, overlapping UMP request.
+     */
+    @Test
+    fun `a cancelled caller leaves the round trip tracked, so the next request joins it`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val host = FakeConsentHost()
+
+            val cancelled = requestAsync(repository, host = host)
+            runCurrent()
+            cancelled.cancel()
+            runCurrent()
+            val next = requestAsync(repository, host = host)
+            runCurrent()
+
+            assertEquals(1, remote.requestCount)
+            remote.complete()
+            assertTrue(next.await().isSuccess)
+            assertEquals(1, remote.requestCount)
+        }
+
+    @Test
+    fun `a caller that stops waiting does not cancel the round trip for the others`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            val host = FakeConsentHost()
+            val impatient = requestAsync(repository, host = host)
+            val patient = requestAsync(repository, host = host)
+            runCurrent()
+
+            impatient.cancel()
+            runCurrent()
+            remote.complete()
+
+            assertTrue(patient.await().isSuccess)
+            assertEquals(1, remote.requestCount)
+        }
+
+    @Test
+    fun `a failed or timed out round trip changes no consent`() = runTest(dispatcherExtension.testDispatcher) {
+        val remote = CountingConsentRemoteDataSource()
+        val telemetry: TelemetryRepository = mockk(relaxed = true)
+        val repository = createRepository(remote = remote, telemetryRepository = telemetry, requestScope = backgroundScope)
+
+        val request = requestAsync(repository)
+        runCurrent()
+        remote.fail(ConsentException(ConsentException.Reason.REQUEST_FAILED, "UMP did not answer"))
+
+        assertIs<ConsentException>(request.await().exceptionOrNull())
+        verify(exactly = 0) { telemetry.updateConsent(any(), any(), any(), any()) }
+        verify(exactly = 0) { telemetry.setAnalyticsEnabled(any()) }
+    }
+
+    @Test
+    fun `whether ads may be requested and privacy options offered comes from UMP`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val remote = CountingConsentRemoteDataSource()
+            val repository = createRepository(remote = remote, requestScope = backgroundScope)
+            assertEquals(false, repository.canRequestAds.value)
+            assertEquals(false, repository.isPrivacyOptionsRequired.value)
+
+            remote.canRequestAds.value = true
+            remote.isPrivacyOptionsRequired.value = true
+
+            assertEquals(true, repository.canRequestAds.value)
+            assertEquals(true, repository.isPrivacyOptionsRequired.value)
+        }
+
     @Test
     fun `requests from a finishing host never reach UMP`() = runTest(dispatcherExtension.testDispatcher) {
         val remote = CountingConsentRemoteDataSource()
@@ -275,7 +374,7 @@ class DefaultConsentRepositoryTest {
             val ownedRepository = DefaultConsentRepository(
                 remote = remote,
                 local = FakeConsentPreferencesDataSource(),
-                buildInfoRepository = FakeBuildInfoRepository(isDebugBuild = false),
+                buildInfo = buildInfo(isDebugBuild = false),
                 diagnostics = FakeTelemetryRepository(),
                 collection = FakeTelemetryRepository(),
                 dispatchers = com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers(
@@ -411,7 +510,7 @@ class DefaultConsentRepositoryTest {
             val repository = DefaultConsentRepository(
                 remote = CountingConsentRemoteDataSource(),
                 local = FakeConsentPreferencesDataSource(),
-                buildInfoRepository = FakeBuildInfoRepository(isDebugBuild = true),
+                buildInfo = buildInfo(isDebugBuild = true),
                 diagnostics = diagnostics,
                 collection = collection,
                 requestScope = backgroundScope,
@@ -486,6 +585,9 @@ class DefaultConsentRepositoryTest {
 private class CountingConsentRemoteDataSource : ConsentRemoteDataSource {
     private val answers: MutableList<CompletableDeferred<Unit>> = mutableListOf()
 
+    override val canRequestAds = kotlinx.coroutines.flow.MutableStateFlow(false)
+    override val isPrivacyOptionsRequired = kotlinx.coroutines.flow.MutableStateFlow(false)
+
     val requestCount: Int
         get() = answers.size
 
@@ -557,10 +659,9 @@ private class FakeConsentPreferencesDataSource(
         readFailure?.let { failure -> flow { throw failure } } ?: flowOf(value)
 }
 
-private class FakeBuildInfoRepository(
-    override val isDebugBuild: Boolean,
-) : BuildInfoRepository {
-    override val appVersion: String = "1.0.0-test"
-    override val appVersionCode: Int = 1
-    override val packageName: String = "com.mihaicristiancondrea.android.libs.apptoolkit.test"
-}
+private fun buildInfo(isDebugBuild: Boolean): BuildInfo = BuildInfo(
+    applicationId = "com.mihaicristiancondrea.android.libs.apptoolkit.test",
+    versionName = "1.0.0-test",
+    versionCode = 1L,
+    isDebugBuild = isDebugBuild,
+)

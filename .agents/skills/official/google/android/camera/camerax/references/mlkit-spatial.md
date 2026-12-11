@@ -1,14 +1,12 @@
-When you use ML Kit for features such as face mesh, object detection, or pose
-detection, the most common failure point is the coordinate disparity between the
-analysis image and the viewfinder UI.
+When you use ML Kit for features such as face mesh, object detection, or pose detection, the most common failure point is the coordinate disparity between the analysis image and the viewfinder UI.
 
 ## The mapping mindset
 
-| Dimension | Analysis frame | Viewfinder UI on the screen |
-|---|---|---|
-| Resolution | Fixed, such as 640x480 | Dynamic, such as 1080x2400 |
-| Rotation | 0° for the raw buffer | 90° or 270° in portrait or landscape mode |
-| Origin | Top-left of buffer at (0,0) | Top-left of screen at (0,0) |
+| Dimension  | Analysis frame              | Viewfinder UI on the screen               |
+|------------|-----------------------------|-------------------------------------------|
+| Resolution | Fixed, such as 640x480      | Dynamic, such as 1080x2400                |
+| Rotation   | 0° for the raw buffer       | 90° or 270° in portrait or landscape mode |
+| Origin     | Top-left of buffer at (0,0) | Top-left of screen at (0,0)               |
 
 *** ** * ** ***
 
@@ -16,9 +14,7 @@ analysis image and the viewfinder UI.
 
 ### Coordinate transformation matrix
 
-Android provides the `Viewport` and `UseCaseGroup` APIs to calculate the
-transformation matrix automatically. **Don't** calculate aspect ratio scaling
-manually.
+Android provides the `Viewport` and `UseCaseGroup` APIs to calculate the transformation matrix automatically. **Don't** calculate aspect ratio scaling manually.
 
 
 ```kotlin
@@ -53,9 +49,7 @@ fun startBarcodeScanning(
 
 ### Handling the "double rotation" bug
 
-ML Kit results, bounding boxes, are relative to the **rotated buffer**. If the
-device is in portrait, the buffer is often 480x640, landscape, but the screen
-is 1080x1920.
+ML Kit results, bounding boxes, are relative to the **rotated buffer**. If the device is in portrait, the buffer is often 480x640, landscape, but the screen is 1080x1920.
 
 To map the coordinates, use the following workflow:
 
@@ -65,8 +59,7 @@ To map the coordinates, use the following workflow:
 
 ### Face mesh and pose normalization
 
-For high-precision spatial analysis, for example, "Is the user's hand at a
-specific screen button?", use **normalized coordinates from 0.0 to 1.0**.
+For high-precision spatial analysis, for example, "Is the user's hand at a specific screen button?", use **normalized coordinates from 0.0 to 1.0**.
 
 
 ```kotlin
@@ -88,8 +81,7 @@ fun toScreenPoint(
 
 <br />
 
-**Warning** : Always account for **mirrored lenses** . If the `LENS_FACING_FRONT`
-is used, you must flip the X-coordinate: `actualX = screenWidth - screenX`.
+**Warning** : Always account for **mirrored lenses** . If the `LENS_FACING_FRONT` is used, you must flip the X-coordinate: `actualX = screenWidth - screenX`.
 
 ### Overlays and canvas clipping
 

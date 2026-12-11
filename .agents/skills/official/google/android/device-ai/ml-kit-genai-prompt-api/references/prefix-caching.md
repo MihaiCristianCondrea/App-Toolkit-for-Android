@@ -1,13 +1,9 @@
 > [!NOTE]
 > **Note:** Prefix caching is experimental and may change in the future. This feature is only available on a subset of the supported devices for Prompt API, with support for more devices coming soon. We encourage you to experiment with this API on a Pixel device to understand how it can improve inference latency speeds for your specific use case.
 
-*Prefix caching* is a feature that reduces inference time by storing and reusing
-the intermediate LLM state of processing a shared and recurring prompt prefix
-part. To enable prefix caching, you only have to separate the static prefix from
-the dynamic suffix in your API request.
+*Prefix caching* is a feature that reduces inference time by storing and reusing the intermediate LLM state of processing a shared and recurring prompt prefix part. To enable prefix caching, you only have to separate the static prefix from the dynamic suffix in your API request.
 
-Prefix caching currently only supports text-only input, so you shouldn't use
-this feature if you're providing an image in your prompt.
+Prefix caching currently only supports text-only input, so you shouldn't use this feature if you're providing an image in your prompt.
 
 There are two approaches to implement prefix caching: implicit or explicit:
 
@@ -16,8 +12,7 @@ There are two approaches to implement prefix caching: implicit or explicit:
 
 ## Use prefix caching implicitly
 
-To enable prefix caching, add the shared portion of the prompt to the
-`promptPrefix` field, as shown in the following code snippets:
+To enable prefix caching, add the shared portion of the prompt to the `promptPrefix` field, as shown in the following code snippets:
 
 ### Kotlin
 
@@ -45,8 +40,7 @@ GenerateContentResponse response = generativeModelFutures.generateContent(
     .get();
 ```
 
-In the preceding snippet, the `dynamicSuffix` is passed as the main content, and
-the `promptPrefix` is provided separately.
+In the preceding snippet, the `dynamicSuffix` is passed as the main content, and the `promptPrefix` is provided separately.
 
 ### Estimated performance gains
 
@@ -57,28 +51,20 @@ the `promptPrefix` is provided separately.
 
 ### Storage considerations
 
-With implicit prefix caching, cache files are saved on the client application's
-private storage, which increases your app's storage usage. Encrypted cache files
-and their associated metadata, including original prefix text, are stored. Keep
-the following storage considerations in mind:
+With implicit prefix caching, cache files are saved on the client application's private storage, which increases your app's storage usage. Encrypted cache files and their associated metadata, including original prefix text, are stored. Keep the following storage considerations in mind:
 
 - The number of caches is managed by an LRU (Least Recently Used) mechanism. Least used caches are deleted automatically when exceeding the max total cache amount.
 - Prompt cache sizes are dependent on the length of the prefix.
-- To clear all caches created from prefix caching, use the
-  [`generativeMode.clearImplicitCaches()`](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/GenerativeModel#clearCaches%28%29) method.
+- To clear all caches created from prefix caching, use the [`generativeMode.clearImplicitCaches()`](https://developer.android.com/android/reference/kotlin/com/google/mlkit/genai/prompt/GenerativeModel#clearCaches%28%29) method.
 
   > [!NOTE]
   > **Note:** The `clearImplicitCaches()` method is experimental and may change in the future.
 
 ## Use explicit cache management
 
-The Prompt API includes explicit cache management methods to give developers
-more precise control over how caches are created, searched, used, and removed.
-These manual operations run independently of the system's automated cache
-handling.
+The Prompt API includes explicit cache management methods to give developers more precise control over how caches are created, searched, used, and removed. These manual operations run independently of the system's automated cache handling.
 
-This example illustrates how to initialize explicit cache management and
-perform inference:
+This example illustrates how to initialize explicit cache management and perform inference:
 
 ### Kotlin
 
@@ -120,8 +106,7 @@ GenerateContentResponse response = generativeModelFutures.generateContent(
   .get();
 ```
 
-This example demonstrates how to query, retrieve, and delete explicitly managed
-caches using `generativeModel.caches`:
+This example demonstrates how to query, retrieve, and delete explicitly managed caches using `generativeModel.caches`:
 
 ### Kotlin
 

@@ -29,8 +29,8 @@ Gestures are all the ways people interact with UI elements using touch
 
 ## Resources
 
-| Type | Link | Status |
-| --- | --- | --- |
+| Type   | Link                                               | Status    |
+|--------|----------------------------------------------------|-----------|
 | Design | [Design Kit (Figma)](http://goo.gle/m3-design-kit) | Available |
 
 ## Types of gestures

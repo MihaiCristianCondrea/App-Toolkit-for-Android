@@ -2,67 +2,57 @@
 
 ## When This Applies
 
-Detected when imports match `io.reactivex.*` or `rx.*`. This is a significant paradigm
-shift — RxJava reactive types map to Kotlin coroutines and Flow.
+Detected when imports match `io.reactivex.*` or `rx.*`. This is a significant paradigm shift — RxJava reactive types map to Kotlin coroutines and Flow.
 
 ## Key Rules
 
 ### 1. Dependency setup
 
-Add `kotlinx-coroutines-core` and `kotlinx-coroutines-rx3` (or `kotlinx-coroutines-rx2`)
-as dependencies if performing a gradual migration. The bridge library provides extension
-functions like `asFlow()` and `asObservable()` for interop at module boundaries.
+Add `kotlinx-coroutines-core` and `kotlinx-coroutines-rx3` (or `kotlinx-coroutines-rx2`) as dependencies if performing a gradual migration. The bridge library provides extension functions like `asFlow()` and `asObservable()` for interop at module boundaries.
 
 ### 2. Type mapping
 
-| RxJava | Kotlin |
-|---|---|
-| `Observable<T>` | `Flow<T>` |
-| `Flowable<T>` | `Flow<T>` (backpressure is built-in) |
-| `Single<T>` | `suspend fun`: T |
-| `Maybe<T>` | `suspend fun`: T? |
-| `Completable` | `suspend fun` returning `Unit` |
-| `Disposable` | `Job` (from coroutines) |
+| RxJava                | Kotlin                                    |
+|-----------------------|-------------------------------------------|
+| `Observable<T>`       | `Flow<T>`                                 |
+| `Flowable<T>`         | `Flow<T>` (backpressure is built-in)      |
+| `Single<T>`           | `suspend fun`: T                          |
+| `Maybe<T>`            | `suspend fun`: T?                         |
+| `Completable`         | `suspend fun` returning `Unit`            |
+| `Disposable`          | `Job` (from coroutines)                   |
 | `CompositeDisposable` | `CoroutineScope` (structured concurrency) |
 
 ### 3. Operator mapping
 
-| RxJava | Kotlin Flow |
-|---|---|
-| `subscribeOn(Schedulers.io())` | `flowOn(Dispatchers.IO)` |
+| RxJava                                      | Kotlin Flow                                   |
+|---------------------------------------------|-----------------------------------------------|
+| `subscribeOn(Schedulers.io())`              | `flowOn(Dispatchers.IO)`                      |
 | `observeOn(AndroidSchedulers.mainThread())` | `flowOn(Dispatchers.Main)` or collect on Main |
-| `flatMap` | `flatMapMerge` or `flatMapConcat` |
-| `map` | `map` (same) |
-| `filter` | `filter` (same) |
-| `zip` | `combine` or `zip` |
-| `merge` | `merge` |
-| `concat` | `flatMapConcat` |
-| `onErrorReturn` | `catch { emit(default) }` |
-| `doOnNext` | `onEach` |
-| `subscribe()` | `collect {}` in a coroutine scope |
+| `flatMap`                                   | `flatMapMerge` or `flatMapConcat`             |
+| `map`                                       | `map` (same)                                  |
+| `filter`                                    | `filter` (same)                               |
+| `zip`                                       | `combine` or `zip`                            |
+| `merge`                                     | `merge`                                       |
+| `concat`                                    | `flatMapConcat`                               |
+| `onErrorReturn`                             | `catch { emit(default) }`                     |
+| `doOnNext`                                  | `onEach`                                      |
+| `subscribe()`                               | `collect {}` in a coroutine scope             |
 
 ### 4. Error handling
 
-RxJava's `onError` callback maps to Flow's `catch` operator or a try-catch block
-wrapping the `collect` call. In suspend functions (replacing `Single`/`Completable`),
-use standard try-catch.
+RxJava's `onError` callback maps to Flow's `catch` operator or a try-catch block wrapping the `collect` call. In suspend functions (replacing `Single`/`Completable`), use standard try-catch.
 
 ### 5. Backpressure
 
-Flow has built-in backpressure via suspension. There is no need for a separate
-`Flowable` type — all `Flow` instances support backpressure by default.
+Flow has built-in backpressure via suspension. There is no need for a separate `Flowable` type — all `Flow` instances support backpressure by default.
 
 ### 6. Threading
 
-`flowOn` changes the upstream dispatcher (analogous to `subscribeOn`). Collection
-always happens on the caller's dispatcher. To collect on a specific dispatcher,
-launch the collecting coroutine in the desired scope.
+`flowOn` changes the upstream dispatcher (analogous to `subscribeOn`). Collection always happens on the caller's dispatcher. To collect on a specific dispatcher, launch the collecting coroutine in the desired scope.
 
 ### 7. Lifecycle and cancellation
 
-RxJava's `Disposable` / `CompositeDisposable` pattern is replaced by structured
-concurrency. Cancelling a `CoroutineScope` cancels all child coroutines and flow
-collections automatically.
+RxJava's `Disposable` / `CompositeDisposable` pattern is replaced by structured concurrency. Cancelling a `CoroutineScope` cancels all child coroutines and flow collections automatically.
 
 ---
 
@@ -170,12 +160,9 @@ class UserRepository(
 
 **Key points:**
 - `Observable<List<User>>` becomes `Flow<List<User>>`.
-- `subscribeOn(Schedulers.io())` becomes `flowOn(Dispatchers.IO)` at the end of the
-  chain (it affects all upstream operators).
-- `CompositeDisposable` is replaced by a `CoroutineScope` with `SupervisorJob`.
-  Calling `scope.cancel()` cancels all active collections.
+- `subscribeOn(Schedulers.io())` becomes `flowOn(Dispatchers.IO)` at the end of the chain (it affects all upstream operators).
+- `CompositeDisposable` is replaced by a `CoroutineScope` with `SupervisorJob`. Calling `scope.cancel()` cancels all active collections.
 - `doOnNext` becomes `onEach`.
 - `onErrorReturn` becomes `catch { emit(emptyList()) }`.
-- `observeOn(AndroidSchedulers.mainThread())` is unnecessary because `scope` already
-  uses `Dispatchers.Main`, and `collect` runs on the collector's dispatcher.
+- `observeOn(AndroidSchedulers.mainThread())` is unnecessary because `scope` already uses `Dispatchers.Main`, and `collect` runs on the collector's dispatcher.
 - Java streams (`filter` + `collect`) become Kotlin's `filter` directly on the list.

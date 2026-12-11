@@ -1,9 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill maps iOS architectural constructs and lifecycle management to their
-Android equivalents, focusing on Jetpack libraries and modern development
-practices.
+This skill maps iOS architectural constructs and lifecycle management to their Android equivalents, focusing on Jetpack libraries and modern development practices.
 
 **Official Reference Links:**
 
@@ -13,8 +11,7 @@ practices.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS implementation using MVVM or MVC is **Mandatory**.
 - **Software Requirements:** Android Gradle Plugin (AGP) 8.0+, Kotlin 1.8+, Jetpack Compose BOM 2023.08.00+, and Jetpack Compose Lifecycle/ViewModel (`androidx.lifecycle:lifecycle-viewmodel-compose:2.6+`) are **Mandatory**.
@@ -29,18 +26,17 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Term (`StoreKit` / `AVFoundation` equivalent) | Android Equivalent (`Jetpack`) | Definition |
-|---|---|---|
-| `ObservableObject` | `ViewModel` | A class that stores and manages UI-related data in a lifecycle-aware way. |
-| `@Published` | `StateFlow` | A state-holder observable flow that emits the current and new state updates. |
-| `AppDelegate` | `Application` | The base class for maintaining global application state. |
-| `UIViewController` | `Activity` / `Fragment` | The UI component that manages a screen or a portion of a screen. |
-| `.onAppear` | `LaunchedEffect` | A side-effect that runs when a Composable enters the composition. |
+| iOS Term (`StoreKit` / `AVFoundation` equivalent) | Android Equivalent (`Jetpack`) | Definition                                                                   |
+|---------------------------------------------------|--------------------------------|------------------------------------------------------------------------------|
+| `ObservableObject`                                | `ViewModel`                    | A class that stores and manages UI-related data in a lifecycle-aware way.    |
+| `@Published`                                      | `StateFlow`                    | A state-holder observable flow that emits the current and new state updates. |
+| `AppDelegate`                                     | `Application`                  | The base class for maintaining global application state.                     |
+| `UIViewController`                                | `Activity` / `Fragment`        | The UI component that manages a screen or a portion of a screen.             |
+| `.onAppear`                                       | `LaunchedEffect`               | A side-effect that runs when a Composable enters the composition.            |
 
 ## Setup \& Dependencies
 
-You **Must** add the following dependencies to your `build.gradle.kts` file to
-enable modern architecture components:
+You **Must** add the following dependencies to your `build.gradle.kts` file to enable modern architecture components:
 
 ```kotlin
 dependencies {
@@ -57,65 +53,35 @@ dependencies {
 
 ### 1. ViewModels
 
-Map iOS `ObservableObject` classes paired with `@StateObject` to Android
-`ViewModel` subclasses combined with `StateFlow`.
+Map iOS `ObservableObject` classes paired with `@StateObject` to Android `ViewModel` subclasses combined with `StateFlow`.
 
 - **Input:** iOS ViewModel with `@Published` properties.
 - **Output:** Android `ViewModel` with `StateFlow`.
 
-**iOS**
-\`\`\`swift
-class ProfileViewModel: ObservableObject {
-@Published var name: String = ""
+**iOS** \`\`\`swift class ProfileViewModel: ObservableObject { @Published var name: String = ""
 
-func fetch() { name = "John" }
-}
+func fetch() { name = "John" } }
 
-struct ProfileView: View {
-@StateObject var vm = ProfileViewModel()
-// ...
-}
-\`\`\`
+struct ProfileView: View { @StateObject var vm = ProfileViewModel() // ... } \`\`\`
 
-**Android**
-\`\`\`kotlin
-import androidx.lifecycle.ViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+**Android** \`\`\`kotlin import androidx.lifecycle.ViewModel import kotlinx.coroutines.flow.MutableStateFlow import kotlinx.coroutines.flow.StateFlow import kotlinx.coroutines.flow.asStateFlow
 
-class ProfileViewModel : ViewModel() {
-private val _name = MutableStateFlow("")
-val name: StateFlow = _name.asStateFlow()
+class ProfileViewModel : ViewModel() { private val _name = MutableStateFlow("") val name: StateFlow = _name.asStateFlow()
 
-fun fetch() {
-_name.value = "John"
-}
-}
+fun fetch() { _name.value = "John" } }
 
-@Composable
-fun ProfileView(viewModel: ProfileViewModel = viewModel()) {
-// collectAsStateWithLifecycle is Mandatory for lifecycle awareness
-val name by viewModel.name.collectAsStateWithLifecycle()
-// Display UI
-}
-\`\`\`
+@Composable fun ProfileView(viewModel: ProfileViewModel = viewModel()) { // collectAsStateWithLifecycle is Mandatory for lifecycle awareness val name by viewModel.name.collectAsStateWithLifecycle() // Display UI } \`\`\`
 
 ### 2. App Lifecycle
 
-Map iOS `AppDelegate` / `SceneDelegate` events to Android
-`LifecycleEventObserver` or Activity callbacks.
+Map iOS `AppDelegate` / `SceneDelegate` events to Android `LifecycleEventObserver` or Activity callbacks.
 
 - **Input:** iOS lifecycle event (e.g., `sceneDidBecomeActive`).
 - **Output:** Android lifecycle callback or observer.
 
-**iOS**
-`swift
-func sceneDidBecomeActive(_ scene: UIScene) { ... }`
+**iOS** `swift func sceneDidBecomeActive(_ scene: UIScene) { ... }`
 
-**Android**
-You **Must** implement a `LifecycleEventObserver` or use the specific callback
-in the `Activity`.
+**Android** You **Must** implement a `LifecycleEventObserver` or use the specific callback in the `Activity`.
 
 ```kotlin
 override fun onResume() {
@@ -131,20 +97,11 @@ Map SwiftUI `.onAppear` / `.task` to Android Compose `LaunchedEffect`.
 - **Input:** SwiftUI side-effect.
 - **Output:** Compose side-effect.
 
-**iOS**
-`swift
-.task {
-await viewModel.loadData()
-}`
+**iOS** `swift .task { await viewModel.loadData() }`
 
-**Android**
-`kotlin
-LaunchedEffect(Unit) { // Unit means it runs exactly once when the Composable enters the hierarchy
-viewModel.loadData()
-}`
+**Android** `kotlin LaunchedEffect(Unit) { // Unit means it runs exactly once when the Composable enters the hierarchy viewModel.loadData() }`
 
-To run code every time a specific variable changes, pass the variable into the
-`LaunchedEffect` key:
+To run code every time a specific variable changes, pass the variable into the `LaunchedEffect` key:
 
 ```kotlin
 LaunchedEffect(userId) {
@@ -154,11 +111,11 @@ LaunchedEffect(userId) {
 
 ### 4. Architectural Value Mapping
 
-| iOS Architecture | Android Target Architecture | Migration Effort |
-|---|---|---|
-| **MVC** (older apps) | **MVVM** or **Clean Architecture** | High (Requires full refactoring of business logic from UI controllers into separate ViewModel/UseCase classes, affecting \>50% of code). |
-| **MVVM** (modern SwiftUI) | **MVVM** | Low (Primarily consists of syntax and dependency mapping with \<10% change in logic). |
-| **VIPER** | **Clean Architecture** with MVI or MVVM | Medium (Requires mapping VIPER modules to Android Features and UseCases, affecting \~30% of code). |
+| iOS Architecture          | Android Target Architecture             | Migration Effort                                                                                                                         |
+|---------------------------|-----------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------|
+| **MVC** (older apps)      | **MVVM** or **Clean Architecture**      | High (Requires full refactoring of business logic from UI controllers into separate ViewModel/UseCase classes, affecting \>50% of code). |
+| **MVVM** (modern SwiftUI) | **MVVM**                                | Low (Primarily consists of syntax and dependency mapping with \<10% change in logic).                                                    |
+| **VIPER**                 | **Clean Architecture** with MVI or MVVM | Medium (Requires mapping VIPER modules to Android Features and UseCases, affecting \~30% of code).                                       |
 
 ### 5. Layer-by-Layer Translation
 
@@ -181,8 +138,7 @@ LaunchedEffect(userId) {
 
 #### Data Layer (Repositories/Datasources)
 
-- **iOS Network Client** (Alamofire) -\> **Android Repository +
-  Ktor/Retrofit**.
+- **iOS Network Client** (Alamofire) -\> **Android Repository + Ktor/Retrofit**.
 - **iOS Database** (CoreData) -\> **Android Room**.
 
 ### 6. Dependency Injection (DI)
@@ -194,97 +150,51 @@ Map iOS DI solutions to Android DI frameworks.
 
 **Decision Table:**
 
-| iOS DI | Recommended Android DI | Rationale |
-|---|---|---|
-| Swinject | **Dagger-Hilt** | Google-recommended standard; provides compile-time dependency validation, reducing runtime errors. |
-| Custom Service Locator | **Koin** | Uses runtime resolution, requires no annotation processing, and has minimal boilerplate setup. |
+| iOS DI                 | Recommended Android DI | Rationale                                                                                          |
+|------------------------|------------------------|----------------------------------------------------------------------------------------------------|
+| Swinject               | **Dagger-Hilt**        | Google-recommended standard; provides compile-time dependency validation, reducing runtime errors. |
+| Custom Service Locator | **Koin**               | Uses runtime resolution, requires no annotation processing, and has minimal boilerplate setup.     |
 
-**Hilt Example:**
-`kotlin
-@Module
-@InstallIn(SingletonComponent::class)
-object NetworkModule {
-@Provides
-@Singleton
-fun provideRetrofit(): Retrofit {
-return Retrofit.Builder()
-.baseUrl("https://api.example.com/")
-.build()
-}
-}`
+**Hilt Example:** `kotlin @Module @InstallIn(SingletonComponent::class) object NetworkModule { @Provides @Singleton fun provideRetrofit(): Retrofit { return Retrofit.Builder() .baseUrl("https://api.example.com/") .build() } }`
 
 ### 7. Persisting State across Process Death (SavedStateHandle)
 
-Unlike iOS, where background apps are frozen or terminated but state is often
-restored via state restoration APIs, Android apps can be killed by the system to
-reclaim memory. You **Must** handle this to ensure a good user experience.
+Unlike iOS, where background apps are frozen or terminated but state is often restored via state restoration APIs, Android apps can be killed by the system to reclaim memory. You **Must** handle this to ensure a good user experience.
 
 - **Input:** State that must survive process death.
 - **Output:** `SavedStateHandle` integration in ViewModel.
 
-**Android Code Example:**
-\`\`\`kotlin
-class SavedStateViewModel(
-private val savedStateHandle: SavedStateHandle
-) : ViewModel() {
+**Android Code Example:** \`\`\`kotlin class SavedStateViewModel( private val savedStateHandle: SavedStateHandle ) : ViewModel() {
 
-// Expose state that survives process death
-val userId: StateFlow = savedStateHandle.getStateFlow("userId", null)
+// Expose state that survives process death val userId: StateFlow = savedStateHandle.getStateFlow("userId", null)
 
-fun setUserId(id: String) {
-savedStateHandle\["userId"\] = id
-}
-}
-\`\`\`
+fun setUserId(id: String) { savedStateHandle\["userId"\] = id } } \`\`\`
 
 ### 8. Model-View-Intent (MVI) Architecture
 
-For complex screens in Jetpack Compose, MVI is often preferred over pure MVVM to
-manage state unidirectionally.
+For complex screens in Jetpack Compose, MVI is often preferred over pure MVVM to manage state unidirectionally.
 
 - **Input:** User actions and UI state.
 - **Output:** Unidirectional data flow.
 
 **Decision Table for Architecture Choice:**
 
-| Screen Complexity | Recommended Architecture | Key Benefit |
-|---|---|---|
-| Simple (1-2 states) | **MVVM** | Less boilerplate, quick setup. |
-| Complex (Many states, side effects) | **MVI** | Predictable state transitions, single source of truth. |
+| Screen Complexity                   | Recommended Architecture | Key Benefit                                            |
+|-------------------------------------|--------------------------|--------------------------------------------------------|
+| Simple (1-2 states)                 | **MVVM**                 | Less boilerplate, quick setup.                         |
+| Complex (Many states, side effects) | **MVI**                  | Predictable state transitions, single source of truth. |
 
-**Android MVI Example:**
-\`\`\`kotlin
-data class UserState(
-val name: String = "",
-val isLoading: Boolean = false,
-val error: String? = null
-)
+**Android MVI Example:** \`\`\`kotlin data class UserState( val name: String = "", val isLoading: Boolean = false, val error: String? = null )
 
-sealed class UserIntent {
-object LoadUser : UserIntent()
-data class UpdateName(val name: String) : UserIntent()
-}
+sealed class UserIntent { object LoadUser : UserIntent() data class UpdateName(val name: String) : UserIntent() }
 
-class UserViewModel : ViewModel() {
-private val _state = MutableStateFlow(UserState())
-val state: StateFlow = _state.asStateFlow()
+class UserViewModel : ViewModel() { private val _state = MutableStateFlow(UserState()) val state: StateFlow = _state.asStateFlow()
 
-fun processIntent(onIntent: UserIntent) {
-when (onIntent) {
-is UserIntent.LoadUser -\> loadUser()
-is UserIntent.UpdateName -\> updateName(onIntent.name)
-}
-}
+fun processIntent(onIntent: UserIntent) { when (onIntent) { is UserIntent.LoadUser -\> loadUser() is UserIntent.UpdateName -\> updateName(onIntent.name) } }
 
-private fun loadUser() {
-// Implementation
-}
+private fun loadUser() { // Implementation }
 
-private fun updateName(name: String) {
-// Implementation
-}
-}
-\`\`\`
+private fun updateName(name: String) { // Implementation } } \`\`\`
 
 ### 9. Navigation Mapping
 
@@ -293,45 +203,24 @@ Map iOS Navigation controllers to Jetpack Navigation.
 - **Input:** iOS Navigation action (push/pop).
 - **Output:** Jetpack Navigation call.
 
-**iOS**
-`swift
-navigationController?.pushViewController(detailVC, animated: true)`
+**iOS** `swift navigationController?.pushViewController(detailVC, animated: true)`
 
-**Android**
-\`\`\`kotlin
-val navController = rememberNavController()
-NavHost(navController = navController, startDestination = "profile") {
-composable("profile") { ProfileScreen(navController) }
-composable("detail") { DetailScreen() }
-}
+**Android** \`\`\`kotlin val navController = rememberNavController() NavHost(navController = navController, startDestination = "profile") { composable("profile") { ProfileScreen(navController) } composable("detail") { DetailScreen() } }
 
-// To navigate:
-navController.navigate("detail")
-\`\`\`
+// To navigate: navController.navigate("detail") \`\`\`
 
 ### 10. Testing Strategy Mapping
 
-You **Must** map iOS testing strategies to Android equivalents to ensure
-quality.
+You **Must** map iOS testing strategies to Android equivalents to ensure quality.
 
-| iOS (`XCTest`) | Android (`JUnit`, `Compose Test`) | Notes |
-|---|---|---|
-| `XCTestCase` | `JUnit4` / `JUnit5` | For unit testing ViewModels and UseCases. **Must** use `mockk` for mocking. |
-| `XCUIApplication` | `ComposeTestRule` | For UI testing Compose screens. |
+| iOS (`XCTest`)    | Android (`JUnit`, `Compose Test`) | Notes                                                                       |
+|-------------------|-----------------------------------|-----------------------------------------------------------------------------|
+| `XCTestCase`      | `JUnit4` / `JUnit5`               | For unit testing ViewModels and UseCases. **Must** use `mockk` for mocking. |
+| `XCUIApplication` | `ComposeTestRule`                 | For UI testing Compose screens.                                             |
 
-**Android Code Example:**
-\`\`\`kotlin
-@get:Rule
-val composeTestRule = createComposeRule()
+**Android Code Example:** \`\`\`kotlin @get:Rule val composeTestRule = createComposeRule()
 
-@Test
-fun myTest() {
-composeTestRule.setContent {
-MyScreen()
-}
-composeTestRule.onNodeWithText("Submit").performClick()
-}
-\`\`\`
+@Test fun myTest() { composeTestRule.setContent { MyScreen() } composeTestRule.onNodeWithText("Submit").performClick() } \`\`\`
 
 ## Antipatterns
 

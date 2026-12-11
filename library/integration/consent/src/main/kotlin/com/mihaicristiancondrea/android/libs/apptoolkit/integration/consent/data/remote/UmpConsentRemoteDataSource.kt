@@ -14,33 +14,56 @@
  * You should have received a copy of the GNU General Public License
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.remote
 
 import android.util.Log
-import com.google.android.ump.ConsentForm
+import androidx.lifecycle.Lifecycle
+import com.google.android.ump.ConsentInformation
 import com.google.android.ump.ConsentRequestParameters
 import com.google.android.ump.FormError
 import com.google.android.ump.UserMessagingPlatform
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.local.AdMobAppIdDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.logging.CONSENT_LOG_TAG
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.constants.ConsentLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.canShowConsentForm
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.extensions.isAlive
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import java.util.concurrent.atomic.AtomicBoolean
-import kotlinx.coroutines.suspendCancellableCoroutine
-import kotlinx.coroutines.withContext
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.suspendCancellableCoroutine
+import kotlinx.coroutines.withContext
 
 /**
  * UMP-backed implementation of [ConsentRemoteDataSource].
  *
- * Every UMP callback ends the round trip once: with success, or with a [ConsentException] whose
- * reason says which step failed. A form dismissed with a [FormError] is a failure, not a success.
+ * A round trip runs UMP's two steps in order on the main thread: it updates the consent
+ * information, then shows the consent form through `loadAndShowConsentFormIfRequired`, which
+ * shows it only when UMP requires consent, or the privacy options form through
+ * `showPrivacyOptionsForm`, Google's form for changing choices later. UMP answers each step
+ * through one callback, including when no form is needed or a form fails to load or show.
+ *
+ * The steps run in one coroutine, so cancelling it stops the round trip at its current step: a UMP
+ * answer that arrives afterwards is ignored and shows no form. UMP itself cannot be cancelled. No
+ * step is time-limited; a caller that cannot wait sets its own timeout, and its cancellation
+ * reaches it unchanged.
+ *
+ * [canRequestAds] and [isPrivacyOptionsRequired] follow UMP, as Google recommends: read right after
+ * the update is asked for, when UMP already answers from consent obtained in an earlier session,
+ * and again once the update and the form have ended, failures included, since UMP then keeps that
+ * earlier consent. Both are false until this process asks UMP for an update.
+ *
+ * Callers go through
+ * [ConsentRepository][com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository],
+ * which never runs two round trips at once: overlapping UMP requests lead to the SDK crash that
+ * [ConsentSdkCrashGuard][com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.startup.ConsentSdkCrashGuard]
+ * contains.
  *
  * @param adMobAppIdDataSource resolves the *host* app's AdMob application id. Passing a foreign id to
  * UMP produces consent requests against a publisher account that does not own the running app,
@@ -52,152 +75,140 @@ class UmpConsentRemoteDataSource(
     private val dispatchers: DispatcherProvider = StandardDispatchers(),
 ) : ConsentRemoteDataSource {
 
+    private val canRequestAdsState = MutableStateFlow(value = false)
+    override val canRequestAds: StateFlow<Boolean> = canRequestAdsState.asStateFlow()
+
+    private val privacyOptionsRequiredState = MutableStateFlow(value = false)
+    override val isPrivacyOptionsRequired: StateFlow<Boolean> = privacyOptionsRequiredState.asStateFlow()
+
     override suspend fun requestConsent(
         host: ConsentHost,
         showIfRequired: Boolean,
     ) {
-        val parameters = buildRequestParameters()
+        val parameters: ConsentRequestParameters = buildRequestParameters()
         withContext(dispatchers.main) {
-            if (!host.isAlive) {
+            if (!host.activity.isAvailable) {
                 throw consentFailure(
                     reason = ConsentException.Reason.HOST_UNAVAILABLE,
                     message = "Consent host is finishing, destroyed, or changing configurations.",
                 )
             }
-            suspendCancellableCoroutine { continuation ->
-                val completed = AtomicBoolean(false)
-                val finish: (ConsentException?) -> Unit = { failure ->
-                    if (completed.compareAndSet(false, true) && continuation.isActive) {
-                        if (failure == null) {
-                            continuation.resume(Unit)
-                        } else {
-                            continuation.resumeWithException(failure)
-                        }
-                    }
-                }
 
-                try {
-                    val consentInfo = UserMessagingPlatform.getConsentInformation(host.activity)
+            val consentInfo: ConsentInformation = try {
+                UserMessagingPlatform.getConsentInformation(host.activity)
+            } catch (exception: Exception) {
+                throw consentFailure(
+                    reason = ConsentException.Reason.REQUEST_FAILED,
+                    message = "Failed to request consent info.",
+                    cause = exception,
+                )
+            }
+            try {
+                val updateError: FormError? = awaitUmp(
+                    reason = ConsentException.Reason.REQUEST_FAILED,
+                    step = "request consent info",
+                ) { answer ->
                     consentInfo.requestConsentInfoUpdate(
                         host.activity,
                         parameters,
-                        { showForm(host = host, showIfRequired = showIfRequired, finish = finish) },
-                    ) { requestError: FormError ->
-                        finish(
-                            consentFailure(
-                                reason = ConsentException.Reason.REQUEST_FAILED,
-                                message = "Failed to request consent info: ${requestError.message}",
-                            ),
-                        )
-                    }
-                } catch (exception: Exception) {
-                    finish(
-                        consentFailure(
-                            reason = ConsentException.Reason.REQUEST_FAILED,
-                            message = "Failed to request consent info.",
-                            cause = exception,
-                        ),
+                        { answer(null) },
+                    ) { error: FormError -> answer(error) }
+                    publishConsentState(consentInfo = consentInfo)
+                }
+                if (updateError != null) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.REQUEST_FAILED,
+                        message = "Failed to request consent info: ${updateError.message}",
                     )
                 }
+
+                if (!host.activity.isAvailableAt(minimumState = Lifecycle.State.STARTED)) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.HOST_UNAVAILABLE,
+                        message = "Consent host is no longer able to show a form.",
+                    )
+                }
+                val formError: FormError? = awaitUmp(
+                    reason = ConsentException.Reason.FORM_FAILED,
+                    step = "show the consent form",
+                ) { answer ->
+                    if (showIfRequired) {
+                        UserMessagingPlatform.loadAndShowConsentFormIfRequired(host.activity) { error -> answer(error) }
+                    } else {
+                        UserMessagingPlatform.showPrivacyOptionsForm(host.activity) { error -> answer(error) }
+                    }
+                }
+                if (formError != null) {
+                    throw consentFailure(
+                        reason = ConsentException.Reason.FORM_FAILED,
+                        message = "Consent form error: ${formError.message}",
+                    )
+                }
+            } finally {
+                publishConsentState(consentInfo = consentInfo)
             }
         }
     }
 
     /**
-     * Shows the form once the consent information is up to date. The host is checked again first,
-     * because it can go away while the update is in flight, and showing a form on a finishing
-     * activity throws from the window manager.
+     * Publishes what UMP says now into [canRequestAds] and [isPrivacyOptionsRequired]. A value UMP
+     * cannot give keeps the last one, so reading never fails a round trip.
      */
-    private fun showForm(
-        host: ConsentHost,
-        showIfRequired: Boolean,
-        finish: (ConsentException?) -> Unit,
-    ) {
-        if (!host.canShowConsentForm) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.HOST_UNAVAILABLE,
-                    message = "Consent host is no longer able to show a form.",
-                ),
-            )
-            return
-        }
+    private fun publishConsentState(consentInfo: ConsentInformation) {
+        runCatching { consentInfo.canRequestAds() }.onSuccess { canRequestAdsState.value = it }
+        runCatching {
+            consentInfo.privacyOptionsRequirementStatus ==
+                ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED
+        }.onSuccess { privacyOptionsRequiredState.value = it }
+    }
+
+    /**
+     * Runs one UMP [call] and suspends until UMP answers through the callback [call] receives.
+     *
+     * Only the first answer counts: UMP has delivered duplicate callbacks, and resuming twice
+     * throws. An answer after the caller was cancelled is ignored.
+     *
+     * @param reason the failure reason when [call] throws instead of answering.
+     * @param step what [call] does, for the failure message.
+     * @return the [FormError] UMP answered with, or null when the step succeeded.
+     * @throws ConsentException when [call] throws.
+     */
+    private suspend fun awaitUmp(
+        reason: ConsentException.Reason,
+        step: String,
+        call: (answer: (FormError?) -> Unit) -> Unit,
+    ): FormError? = suspendCancellableCoroutine { continuation ->
+        val answered = AtomicBoolean(false)
         try {
-            if (showIfRequired) {
-                UserMessagingPlatform.loadAndShowConsentFormIfRequired(host.activity) { formError: FormError? ->
-                    finish(formError?.toFormFailure())
+            call { error ->
+                if (answered.compareAndSet(false, true) && continuation.isActive) {
+                    continuation.resume(error)
                 }
-            } else {
-                UserMessagingPlatform.loadConsentForm(
-                    host.activity,
-                    { consentForm: ConsentForm ->
-                        showLoadedForm(host = host, consentForm = consentForm, finish = finish)
-                    },
-                    { formError: FormError ->
-                        finish(
-                            consentFailure(
-                                reason = ConsentException.Reason.FORM_FAILED,
-                                message = "Failed to load consent form: ${formError.message}",
-                            ),
-                        )
-                    },
-                )
             }
         } catch (exception: Exception) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.FORM_FAILED,
-                    message = "Failed to launch consent form.",
-                    cause = exception,
-                ),
-            )
+            if (answered.compareAndSet(false, true)) {
+                continuation.resumeWithException(
+                    consentFailure(reason = reason, message = "Failed to $step.", cause = exception),
+                )
+            }
         }
     }
 
-    /** Shows a form loaded on request, unless the host stopped while it was loading. */
-    private fun showLoadedForm(
-        host: ConsentHost,
-        consentForm: ConsentForm,
-        finish: (ConsentException?) -> Unit,
-    ) {
-        if (!host.canShowConsentForm) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.HOST_UNAVAILABLE,
-                    message = "Consent form loaded after the host stopped; not showing.",
-                ),
-            )
-            return
-        }
-        try {
-            consentForm.show(host.activity) { formError: FormError? -> finish(formError?.toFormFailure()) }
-        } catch (exception: Exception) {
-            finish(
-                consentFailure(
-                    reason = ConsentException.Reason.FORM_FAILED,
-                    message = "Failed to show consent form.",
-                    cause = exception,
-                ),
-            )
-        }
-    }
-
-    private fun FormError.toFormFailure(): ConsentException =
-        consentFailure(
-            reason = ConsentException.Reason.FORM_FAILED,
-            message = "Consent form error: $message",
-        )
-
-    /** Logs [message] and returns it as a [ConsentException]. */
+    /**
+     * Logs [message], as a warning for [ConsentException.Reason.HOST_UNAVAILABLE], which a later
+     * resume recovers from, and as an error otherwise.
+     *
+     * @return the [ConsentException] to throw.
+     */
     private fun consentFailure(
         reason: ConsentException.Reason,
         message: String,
         cause: Throwable? = null,
     ): ConsentException {
         if (reason == ConsentException.Reason.HOST_UNAVAILABLE) {
-            Log.w(CONSENT_LOG_TAG, message, cause)
+            Log.w(ConsentLogTags.CONSENT, message, cause)
         } else {
-            Log.e(CONSENT_LOG_TAG, message, cause)
+            Log.e(ConsentLogTags.CONSENT, message, cause)
         }
         return ConsentException(reason = reason, message = message, cause = cause)
     }
@@ -216,9 +227,9 @@ class UmpConsentRemoteDataSource(
             builder.setAdMobAppId(appId)
         } else {
             Log.w(
-                CONSENT_LOG_TAG,
+                ConsentLogTags.CONSENT,
                 "Requesting consent without an AdMob app id: the host app declares no valid " +
-                        "${AdMobAppIdDataSource.MANIFEST_METADATA_KEY} meta-data."
+                    "${AdMobAppIdConstants.MANIFEST_METADATA_KEY} meta-data."
             )
         }
 

@@ -1,12 +1,8 @@
-If you need to parse the responses from the Prompt API into certain formats,
-such as JSON, for further processing, use the Structured Output API.
+If you need to parse the responses from the Prompt API into certain formats, such as JSON, for further processing, use the Structured Output API.
 
-With the Structured Output API, you define the target output structure using
-Kotlin classes and annotations. The Prompt API then returns a response in the
-form of your Kotlin object.
+With the Structured Output API, you define the target output structure using Kotlin classes and annotations. The Prompt API then returns a response in the form of your Kotlin object.
 
-Generating structured output is particularly useful for tasks like the
-following:
+Generating structured output is particularly useful for tasks like the following:
 
 - **Entity extraction**: Extracting structured fields (for example, event name, date, location) from unstructured text.
 - **Classification**: Categorizing input text into predefined categories.
@@ -14,9 +10,7 @@ following:
 
 ## Prerequisites
 
-To verify that the Structured Output API is available on the device, use the
-`isStructuredOutputFeatureAvailable()` API. The API returns `true` if the
-Structured Output API is available on the device, and `false` otherwise.
+To verify that the Structured Output API is available on the device, use the `isStructuredOutputFeatureAvailable()` API. The API returns `true` if the Structured Output API is available on the device, and `false` otherwise.
 
 ```kotlin
 suspend fun isStructuredOutputFeatureAvailable(): Boolean
@@ -41,13 +35,9 @@ The Structured Output API has the following limitations:
 
 To get started with the Structured Output API, follow these steps:
 
-1. [Add the ML Kit Prompt API as a dependency](https://developer.android.com/agents/skills/device-ai/prompt-api/references/get-started#configure-project) in your
-   app-level `build.gradle.kts` (or `build.gradle`) file, if you haven't
-   already.
+1. [Add the ML Kit Prompt API as a dependency](https://developer.android.com/agents/skills/device-ai/prompt-api/references/get-started#configure-project) in your app-level `build.gradle.kts` (or `build.gradle`) file, if you haven't already.
 
-2. Add the KSP plugin to your project-level `build.gradle.kts` file. Use a
-   KSP plugin version that is compatible with your Kotlin version; we
-   recommend KSP version 2.3.6 or higher.
+2. Add the KSP plugin to your project-level `build.gradle.kts` file. Use a KSP plugin version that is compatible with your Kotlin version; we recommend KSP version 2.3.6 or higher.
 
    ```kotlin
    dependencies {
@@ -55,8 +45,7 @@ To get started with the Structured Output API, follow these steps:
        classpath "com.google.devtools.ksp:com.google.devtools.ksp.gradle.plugin:2.3.6"
    }
    ```
-3. Add the structured compiler dependencies to your app-level
-   `build.gradle.kts` file:
+3. Add the structured compiler dependencies to your app-level `build.gradle.kts` file:
 
    ```kotlin
    dependencies {
@@ -67,9 +56,7 @@ To get started with the Structured Output API, follow these steps:
 
 ## Define the output structure
 
-Define the structure of the data you want the model to return using Kotlin
-data classes. There are two main annotations for defining the output
-structure:
+Define the structure of the data you want the model to return using Kotlin data classes. There are two main annotations for defining the output structure:
 
 - Use the `@Generable` annotation to define the class as a target for structured output.
 - Use the `@Guide` annotations on the class properties to provide descriptions and constraints that guide the model's output.
@@ -114,26 +101,24 @@ data class Plant(
 
 ### Supported types and constraints
 
-The following types are supported within a `@Generable` annotated class,
-along with their respective `@Guide` constraints:
+The following types are supported within a `@Generable` annotated class, along with their respective `@Guide` constraints:
 
-| Type | Description | Supported `@Guide` constraints |
-|---|---|---|
-| `String` | For text. | `description`, `enumValues` |
-| `Double` / `Float` | For floating-point numbers. | `description`, `minimum`, `maximum` |
-| `Int` / `Long` | For whole numbers. | `description`, `minimum`, `maximum` |
-| `Boolean` | For true/false values. | `description` |
-| `List<T>` | For lists of supported types or nested `@Generable` classes. | `description`, `minItems`, `maxItems` |
-| `List<String>` | For lists of `String` values. | `description`, `enumValues`, `minItems`, `maxItems` > [!NOTE] > **Note:** Setting the `enumValues` parameter defines the values allowed for the individual list items. |
-| `@Generable` class | For nested structured objects. | `description` |
+| Type               | Description                                                  | Supported `@Guide` constraints                                                                                                                                         |
+|--------------------|--------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `String`           | For text.                                                    | `description`, `enumValues`                                                                                                                                            |
+| `Double` / `Float` | For floating-point numbers.                                  | `description`, `minimum`, `maximum`                                                                                                                                    |
+| `Int` / `Long`     | For whole numbers.                                           | `description`, `minimum`, `maximum`                                                                                                                                    |
+| `Boolean`          | For true/false values.                                       | `description`                                                                                                                                                          |
+| `List<T>`          | For lists of supported types or nested `@Generable` classes. | `description`, `minItems`, `maxItems`                                                                                                                                  |
+| `List<String>`     | For lists of `String` values.                                | `description`, `enumValues`, `minItems`, `maxItems` > [!NOTE] > **Note:** Setting the `enumValues` parameter defines the values allowed for the individual list items. |
+| `@Generable` class | For nested structured objects.                               | `description`                                                                                                                                                          |
 
 > [!NOTE]
 > **Note:** Circular dependencies between nested `@Generable` classes are not supported (for example, a class referencing itself, or Class A referencing Class B which in turn references Class A).
 
 ## Generate structured content
 
-To request structured output, use the `generateTypedContentRequest` helper
-function to wrap your standard prompt and specify the target output class.
+To request structured output, use the `generateTypedContentRequest` helper function to wrap your standard prompt and specify the target output class.
 
 ```kotlin
 // 1. Initialize your GenerativeModel as usual
@@ -187,9 +172,7 @@ try {
 
 ## Handle finish reasons and errors
 
-When using the Structured Output API, you should handle potential exceptions
-thrown by the API and inspect the `finishReason` property in the response
-candidates if the parsed response is null.
+When using the Structured Output API, you should handle potential exceptions thrown by the API and inspect the `finishReason` property in the response candidates if the parsed response is null.
 
 ### finishReason values
 
@@ -204,8 +187,7 @@ The `finishReason` property can take one of the following values:
 
 ### Exceptions
 
-The Structured Output API might throw `GenAiException` with the following
-error codes:
+The Structured Output API might throw `GenAiException` with the following error codes:
 
 - `GenAiException.STRUCTURED_OUTPUT_INVALID_CLASS` (-104): The structure of the annotated class is invalid or contains unsupported types. This is typically a development-time configuration error. Review your `@Generable` data class definition to check that all property types are supported and that there aren't any circular dependencies.
 - `GenAiException.STRUCTURED_OUTPUT_INVALID_VALUE` (-105): The values generated by the model are invalid or fail constraints verification. This is a runtime error. If you encounter this error frequently, consider the following solutions:
@@ -215,15 +197,9 @@ error codes:
 
 ## Count tokens
 
-To check if your structured prompt is within the input token limit, calculate
-the token count using the [`countTokens()`](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/GenerativeModel#countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest)) method.
+To check if your structured prompt is within the input token limit, calculate the token count using the [`countTokens()`](https://developer.android.com/android/reference/com/google/mlkit/genai/prompt/GenerativeModel#countTokens(com.google.mlkit.genai.prompt.GenerateContentRequest)) method.
 
-Because structured output requests need to instruct the model on the schema
-structure, counting tokens on just the raw prompt text (using a
-`GenerateContentRequest` instance) isn't accurate. To get an accurate token
-count, you must pass the complete `GenerateTypedContentRequest` instance, which
-includes your target class and schema configurations, to the `countTokens()`
-method:
+Because structured output requests need to instruct the model on the schema structure, counting tokens on just the raw prompt text (using a `GenerateContentRequest` instance) isn't accurate. To get an accurate token count, you must pass the complete `GenerateTypedContentRequest` instance, which includes your target class and schema configurations, to the `countTokens()` method:
 
 ```kotlin
 suspend fun <T : Any> countTokens(request: GenerateTypedContentRequest<T>): CountTokensResponse

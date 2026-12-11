@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.licenses.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
@@ -56,14 +55,14 @@ class LicensesViewModelTest {
             viewModel.onEvent(event = LicensesEvent.LibrariesLoaded(libraryCount = 42))
 
             assertEquals(Loadable.Ready(value = 42), viewModel.state.value.libraryCount)
-            val start = telemetryRepository.loggedEvents.single { it.name == "vm_op_start" }
+            val start = telemetryRepository.startedOperations().single()
             assertEquals(
-                AnalyticsValue.Str(value = LicensesOperationNames.LOAD_LIBRARIES),
-                start.params["action"],
+                LicensesOperationNames.LOAD_LIBRARIES,
+                start.action,
             )
             assertEquals(
-                AnalyticsValue.Str(value = "42"),
-                start.params[LicensesOperationNames.ExtraKeys.LIBRARY_COUNT],
+                "42",
+                start.attributes[LicensesOperationNames.ExtraKeys.LIBRARY_COUNT],
             )
         }
 
@@ -75,14 +74,14 @@ class LicensesViewModelTest {
             viewModel.onEvent(event = LicensesEvent.LibrariesLoaded(libraryCount = 0))
 
             assertEquals(Loadable.Empty(), viewModel.state.value.libraryCount)
-            val start = telemetryRepository.loggedEvents.single { it.name == "vm_op_start" }
+            val start = telemetryRepository.startedOperations().single()
             assertEquals(
-                AnalyticsValue.Str(value = LicensesOperationNames.LOAD_LIBRARIES),
-                start.params["action"],
+                LicensesOperationNames.LOAD_LIBRARIES,
+                start.action,
             )
             assertEquals(
-                AnalyticsValue.Str(value = "0"),
-                start.params[LicensesOperationNames.ExtraKeys.LIBRARY_COUNT],
+                "0",
+                start.attributes[LicensesOperationNames.ExtraKeys.LIBRARY_COUNT],
             )
         }
 
@@ -97,7 +96,7 @@ class LicensesViewModelTest {
             assertEquals(Loadable.Ready(value = 42), viewModel.state.value.libraryCount)
             assertEquals(
                 1,
-                telemetryRepository.loggedEvents.count { it.name == "vm_op_start" },
+                telemetryRepository.startedOperations().size,
             )
         }
 }

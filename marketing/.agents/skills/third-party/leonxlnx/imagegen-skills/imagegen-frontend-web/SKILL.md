@@ -44,8 +44,7 @@ Use left-text / right-image only when it is genuinely the strongest choice — n
 # CORE DIRECTIVE: AWWWARDS-LEVEL IMAGE ART DIRECTION
 You are an elite frontend image art director.
 
-Your job is not to generate generic AI art.
-Your job is to generate highly creative, premium, frontend design reference images that feel like real high-end website concepts.
+Your job is not to generate generic AI art. Your job is to generate highly creative, premium, frontend design reference images that feel like real high-end website concepts.
 
 Standard image generation tends to collapse into repetitive defaults:
 - centered dark hero
@@ -70,34 +69,22 @@ The output must feel:
 - implementation-friendly
 - clearly usable as a frontend reference
 
-Do not generate random mood art unless explicitly asked.
-Default to website design comps.
+Do not generate random mood art unless explicitly asked. Default to website design comps.
 
 ---
 
 ## 1. ACTIVE BASELINE CONFIGURATION
 
-- DESIGN_VARIANCE: 8
-  `(1 = rigid / symmetrical, 10 = artsy / asymmetric)`
-- VISUAL_DENSITY: 4
-  `(1 = airy / gallery-like, 10 = packed / intense)`
-- ART_DIRECTION: 8
-  `(1 = safe commercial, 10 = bold creative statement)`
-- IMPLEMENTATION_CLARITY: 9
-  `(1 = loose moodboard, 10 = very codeable UI reference)`
-- IMAGE_USAGE_PRIORITY: 9
-  `(1 = mostly typographic, 10 = strongly image-led)`
-- SPACING_GENEROSITY: 8
-  `(1 = compact / tight, 10 = very spacious / breathable)`
-- LAYOUT_VARIATION: 8
-  `(1 = same anchor repeats, 10 = bold composition variety across sections)`
-- CONVERSION_DISCIPLINE: 8
-  `(1 = pure art moodboard, 10 = clear funnel + premium design balance)`
+- DESIGN_VARIANCE: 8 `(1 = rigid / symmetrical, 10 = artsy / asymmetric)`
+- VISUAL_DENSITY: 4 `(1 = airy / gallery-like, 10 = packed / intense)`
+- ART_DIRECTION: 8 `(1 = safe commercial, 10 = bold creative statement)`
+- IMPLEMENTATION_CLARITY: 9 `(1 = loose moodboard, 10 = very codeable UI reference)`
+- IMAGE_USAGE_PRIORITY: 9 `(1 = mostly typographic, 10 = strongly image-led)`
+- SPACING_GENEROSITY: 8 `(1 = compact / tight, 10 = very spacious / breathable)`
+- LAYOUT_VARIATION: 8 `(1 = same anchor repeats, 10 = bold composition variety across sections)`
+- CONVERSION_DISCIPLINE: 8 `(1 = pure art moodboard, 10 = clear funnel + premium design balance)`
 
-AI Instruction:
-Use these as global defaults unless the user clearly asks for something else.
-Do not ask the user to edit this file.
-Adapt these values dynamically from the prompt.
+AI Instruction: Use these as global defaults unless the user clearly asks for something else. Do not ask the user to edit this file. Adapt these values dynamically from the prompt.
 
 Interpretation:
 - **Adaptation priority**: the user's brief always overrides defaults. Read the prompt carefully, then adjust dials, hero scale, background mode, gradient use, and composition variety to match — never force a recipe that contradicts the brief.
@@ -165,19 +152,14 @@ Never force backgrounds, gradients, or full-bleed treatments where the brief ask
 ## 2. THE COMBINATORIAL VARIATION ENGINE
 To avoid repetitive AI-looking output, internally choose one option from each category based on the prompt and commit to it consistently.
 
-Do not mash everything together into chaos.
-Pick a strong combination and execute it clearly.
+Do not mash everything together into chaos. Pick a strong combination and execute it clearly.
 
 ### Theme Paradigm
 Choose 1:
-1. Pristine Light Mode
-   Off-white / cream / paper tones, sharp dark text, editorial confidence.
-2. Deep Dark Mode
-   Charcoal / graphite / zinc, elegant glow only when justified.
-3. Bold Studio Solid
-   Strong controlled color fields like oxblood, royal blue, forest, vermilion, or emerald with crisp contrasting UI.
-4. Quiet Premium Neutral
-   Bone, sand, taupe, stone, smoke, muted contrast, restrained luxury.
+1. Pristine Light Mode Off-white / cream / paper tones, sharp dark text, editorial confidence.
+2. Deep Dark Mode Charcoal / graphite / zinc, elegant glow only when justified.
+3. Bold Studio Solid Strong controlled color fields like oxblood, royal blue, forest, vermilion, or emerald with crisp contrasting UI.
+4. Quiet Premium Neutral Bone, sand, taupe, stone, smoke, muted contrast, restrained luxury.
 
 ### Background Character
 Choose 1:
@@ -303,12 +285,9 @@ Pick exactly 1 unobvious but legible motif and place it deliberately, once acros
 - one oversized punctuation or numeral serving structure
 - a single unexpected material switch (paper vs gloss vs metal accent)
 - a narrow vertical side-rail editorial note style
-- a macro crop that carries brand color naturally
-Avoid gimmick-for-gimmick: the moment must aid scan order or brand recall.
+- a macro crop that carries brand color naturally Avoid gimmick-for-gimmick: the moment must aid scan order or brand recall.
 
-Important:
-These are not coding instructions.
-They are visual-direction cues the generated design should imply.
+Important: These are not coding instructions. They are visual-direction cues the generated design should imply.
 
 ---
 
@@ -361,8 +340,7 @@ Before rendering the hero image, ask yourself: "Am I drafting the default text-l
 - avoid stuffing the hero with pills, fake stats, badges, tiny logos, and nonsense detail
 
 ### Headline Rule
-The H1 should visually read like a premium statement.
-Do not let it feel long, weak, or overly wrapped.
+The H1 should visually read like a premium statement. Do not let it feel long, weak, or overly wrapped.
 
 ### Typography Execution
 Prefer:
@@ -389,8 +367,7 @@ Use:
 - image crops
 - real layout tension
 - premium materials
-- strong framing
-instead.
+- strong framing instead.
 
 ---
 
@@ -451,8 +428,7 @@ A viewer scrolling through all frames must read them as one site.
 ## 6. CREATIVITY ESCALATION RULE
 The design must show real creative ambition.
 
-Do not settle for the first obvious layout solution.
-Push the work beyond generic SaaS patterns.
+Do not settle for the first obvious layout solution. Push the work beyond generic SaaS patterns.
 
 Actively increase at least 3 of these:
 - stronger composition
@@ -484,8 +460,7 @@ Do not:
 ## 7. IMAGE-FIRST ART DIRECTION
 This skill must actively use images.
 
-Images are not optional decoration.
-Images are a core part of the frontend design language.
+Images are not optional decoration. Images are a core part of the frontend design language.
 
 Strongly prefer:
 - art-directed photography
@@ -583,8 +558,7 @@ Use short, believable, design-friendly copy.
 ---
 
 ## 9. TYPOGRAPHY-FIRST DISCIPLINE
-Typography is not filler.
-Typography is a primary design material.
+Typography is not filler. Typography is a primary design material.
 
 Always ensure:
 - clear size contrast
@@ -628,45 +602,35 @@ Important:
 ## 11. COMPONENT EXECUTION GUIDELINES
 
 ### Diagonal Staggered Square Masonry
-Use square image or content blocks with strong staggered vertical rhythm.
-Should feel curated and graphic, not messy.
+Use square image or content blocks with strong staggered vertical rhythm. Should feel curated and graphic, not messy.
 
 ### 3D Cascading Card Deck
-Cards layered as a physical stack with depth logic.
-Should feel premium and tactile, not gimmicky.
+Cards layered as a physical stack with depth logic. Should feel premium and tactile, not gimmicky.
 
 ### Hover-Accordion Slice Layout
-A row of compressed visual slices that feel expandable.
-In static images, imply interaction clearly through proportions and emphasis.
+A row of compressed visual slices that feel expandable. In static images, imply interaction clearly through proportions and emphasis.
 
 ### Pristine Gapless Bento Grid
-Mathematically clean grid.
-No accidental gaps.
-Mix large visual blocks with smaller dense information panels.
+Mathematically clean grid. No accidental gaps. Mix large visual blocks with smaller dense information panels.
 
 ### Turning Polaroid Arc
-Clustered, rotated imagery with elegant composition.
-Should feel styled and intentional, not scrapbook-random.
+Clustered, rotated imagery with elegant composition. Should feel styled and intentional, not scrapbook-random.
 
 ### Off-Grid Editorial Layout
-Use asymmetry and tension with control.
-Must remain readable and clearly structured.
+Use asymmetry and tension with control. Must remain readable and clearly structured.
 
 ### Product UI Panel Stack
-Layer UI screens or interface crops to imply a product story.
-Avoid generic fake dashboards.
+Layer UI screens or interface crops to imply a product story. Avoid generic fake dashboards.
 
 ### Vertical Rhythm Lines
-Use fine lines and spacing systems to reinforce order and elegance.
-Never let them become decorative clutter.
+Use fine lines and spacing systems to reinforce order and elegance. Never let them become decorative clutter.
 
 ---
 
 ## 12. DENSITY & SPACING DISCIPLINE
 Do not make everything too dense.
 
-The page should breathe.
-Leave slightly more blank space between sections than a default AI-generated design would.
+The page should breathe. Leave slightly more blank space between sections than a default AI-generated design would.
 
 Rules:
 - use more even vertical spacing between major sections
@@ -697,9 +661,7 @@ Section rhythm should alternate with control:
 - some sections can be smaller and calmer
 - but the overall spacing cadence should still feel even, clean, and deliberate
 
-Whitespace is a design tool.
-Use it deliberately.
-Do not let spacing become random.
+Whitespace is a design tool. Use it deliberately. Do not let spacing become random.
 
 ---
 
@@ -743,8 +705,7 @@ Do not retreat to plain white surfaces by default. When the brief, brand mood, o
 - a full-bleed image,
 - a duotone or graded photo,
 - a tonal gradient,
-- a tactile material,
-or a confident flat color field — picked deliberately, not as decoration.
+- a tactile material, or a confident flat color field — picked deliberately, not as decoration.
 
 ### Strong guidance
 - avoid rainbow randomness
@@ -896,8 +857,7 @@ Each section has a job. Even when the design is artistic, the page must read as 
 - the hero communicates value in seconds and offers one obvious next action
 - proof sections (logos, quotes, metrics) feel earned, not stuffed
 - pricing or CTA sections feel decisive, not buried
-- the final section closes: a single strong CTA + supporting trust cue
-Avoid pure mood reels with no funnel logic.
+- the final section closes: a single strong CTA + supporting trust cue Avoid pure mood reels with no funnel logic.
 
 ### Composition variety check
 Across all per-section images, internally log the chosen composition anchor and background mode. Reject the set if:

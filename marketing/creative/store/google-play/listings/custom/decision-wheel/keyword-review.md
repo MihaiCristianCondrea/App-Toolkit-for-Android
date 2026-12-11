@@ -8,12 +8,12 @@ Play Console's acquisition reports disclose only aggregate search-term categorie
 
 ## Counts
 
-| Step | Terms |
-| --- | --- |
-| Before (commit fb55ddb6) | 157 |
-| Candidates added | 77 |
-| Rejected | 5 |
-| In keywords.txt | 229 |
+| Step                     | Terms |
+|--------------------------|-------|
+| Before (commit fb55ddb6) | 157   |
+| Candidates added         | 77    |
+| Rejected                 | 5     |
+| In keywords.txt          | 229   |
 
 Every term is unique ignoring case and at most 80 characters (the longest is 33); Play allows 500.
 
@@ -29,13 +29,13 @@ Every term is unique ignoring case and at most 80 characters (the longest is 33)
 
 Rejected because they would bring people expecting something the app does not do, or name another product.
 
-| Term | Reason |
-| --- | --- |
-| picker wheel | also the name of a well-known wheel web app |
-| classroom names picker | classrooms usually exceed the wheel's 12-choice limit |
-| classroom names wheel | classrooms usually exceed the wheel's 12-choice limit |
+| Term                          | Reason                                                |
+|-------------------------------|-------------------------------------------------------|
+| picker wheel                  | also the name of a well-known wheel web app           |
+| classroom names picker        | classrooms usually exceed the wheel's 12-choice limit |
+| classroom names wheel         | classrooms usually exceed the wheel's 12-choice limit |
 | choose a student from my list | classrooms usually exceed the wheel's 12-choice limit |
-| classroom random picker | classrooms usually exceed the wheel's 12-choice limit |
+| classroom random picker       | classrooms usually exceed the wheel's 12-choice limit |
 
 Never add: raffle, lottery, giveaway or prize-draw terms (the description says the tools are not for prize drawings), gambling or roulette, team generators, list shufflers, "fair" or verified-random claims, large-group or classroom pickers beyond 12 choices, iPhone or iOS-only targeting, or other apps' and websites' names.
 

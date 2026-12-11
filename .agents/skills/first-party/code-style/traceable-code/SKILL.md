@@ -3,19 +3,19 @@ name: traceable-code
 description: Write, refactor, and review application code in a direct, easy-to-follow style. Use for Kotlin/Android and other programming tasks when choosing control flow, simplifying code, or improving readability. Prefer visible cause-and-effect, idiomatic language constructs, and minimal mental indirection over clever brevity. Use this skill for Kotlin named arguments and call-site readability.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-21'
+  last-updated: '2026-11-30'
   keywords:
-    - kotlin
-    - named arguments
-    - readability
-    - control flow
+  - kotlin
+  - named arguments
+  - readability
+  - control flow
 ---
 
 # Traceable Code
 
 ## Goal
 
-Write code a developer can understand by reading from top to bottom and following what happens to each value. Optimize for **low mental effort**, not minimum lines of code. Keep the implementation idiomatic, concise, and faithful to the project's conventions.
+Write code a developer can follow from top to bottom. Keep each value's source and use easy to find, and follow the project's conventions.
 
 ## Rules
 
@@ -35,9 +35,7 @@ Text(text = title)
 single { CatalogRepository(client = get()) }
 ```
 
-Keep a short, single-use interaction in its callback when extracting a helper adds only a call.
-Keep single-use values at their use site when their purpose is clear. In Compose, use `remember`
-there if recreating a value on recomposition would change its lifetime or repeat work.
+Keep a short, single-use interaction in its callback when extracting a helper adds only a call. Apply the [single-use value rule](../../layered-tree-review/references/android-tree-rules.md#single-use-values) to dimensions and configuration, including file-private aliases. In Compose, use local `remember` when recreation would change a value's lifetime or repeat work.
 
 ## Example: Kotlin nested menu search
 

@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Hibajelentés</string>
-    <string name="cache_cleared_success">A gyorsítótár sikeresen törölve</string>
-    <string name="cache_management">Gyorsítótár-kezelés</string>
-    <string name="clear_cache">Gyorsítótár törlése</string>
+    <string name="storage_management">Tárhely</string>
+    <string name="storage_and_cache">Tárhely és gyorsítótár</string>
     <string name="error_reporting">Hibajelentés</string>
     <string name="summary_preference_settings_bug_report">Küldj hibajelentéseket és funkciókéréseket az alkalmazás GitHub-archívumának hibajelentő oldalára</string>
-    <string name="summary_preference_settings_clear_cache">Törölje az ideiglenes alkalmazásadatokat.</string>
+    <string name="summary_preference_settings_storage">Az alkalmazás tárhelyének és gyorsítótárának kezelése az Android beállításaiban.</string>
     <string name="advanced">Haladó</string>
     <string name="developer_options">Fejlesztői beállítások</string>
     <string name="summary_preference_settings_developer_options">A kezdőlap, a navigáció elrendezése és az animációk tesztelése</string>

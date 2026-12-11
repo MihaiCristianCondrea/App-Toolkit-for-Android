@@ -46,6 +46,29 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+
+            <!-- A Paint Chips widget chip: opens the Material Colors sheet on the chip's colour. -->
+            <intent-filter>
+                <action android:name="com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_SYSTEM_COLOR" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="system-color"
+                    android:scheme="apptoolkit" />
+            </intent-filter>
+
+            <!-- The App Icons widget header: opens the More Apps bottom sheet inside App Toolkit. -->
+            <intent-filter>
+                <action android:name="com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_MORE_APPS" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data
+                    android:host="more-apps"
+                    android:scheme="apptoolkit" />
+            </intent-filter>
+
             <meta-data
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />

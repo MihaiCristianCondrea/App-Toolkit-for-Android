@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">বাগ রিপোর্ট</string>
-    <string name="cache_cleared_success">ক্যাশে সফলভাবে পরিষ্কার করা হয়েছে</string>
-    <string name="cache_management">ক্যাশে ব্যবস্থাপনা</string>
-    <string name="clear_cache">ক্যাশে পরিষ্কার করুন</string>
+    <string name="storage_management">স্টোরেজ</string>
+    <string name="storage_and_cache">স্টোরেজ ও ক্যাশ</string>
     <string name="error_reporting">ত্রুটি প্রতিবেদন</string>
     <string name="summary_preference_settings_bug_report">অ্যাপের GitHub রিপোজিটরি ইস্যু পৃষ্ঠায় বাগ রিপোর্ট এবং বৈশিষ্ট্যের অনুরোধ পাঠান</string>
-    <string name="summary_preference_settings_clear_cache">অস্থায়ী অ্যাপ্লিকেশন ডেটা পরিষ্কার করুন।</string>
+    <string name="summary_preference_settings_storage">Android সেটিংসে অ্যাপের স্টোরেজ ও ক্যাশ পরিচালনা করুন।</string>
     <string name="advanced">অ্যাডভান্সড</string>
     <string name="developer_options">ডেভেলপার বিকল্প</string>
     <string name="summary_preference_settings_developer_options">শুরুর পৃষ্ঠা, নেভিগেশন লেআউট ও অ্যানিমেশন পরীক্ষা করুন</string>

@@ -15,11 +15,7 @@ Sales copy, marketing emails, and promotional content transformations.
 >
 > Here's the thing: we've been listening to your feedback. And we've built something special.
 >
-> What's new?
-> ✅ Real-time collaboration (yes, finally!)
-> ✅ AI-powered task suggestions
-> ✅ 50% faster load times
-> ✅ Brand new mobile app
+> What's new? ✅ Real-time collaboration (yes, finally!) ✅ AI-powered task suggestions ✅ 50% faster load times ✅ Brand new mobile app
 >
 > But here's what really matters: these features will save your team an average of 5 hours per week. Let that sink in. That's 260 hours per year. Per person.
 >
@@ -31,8 +27,7 @@ Sales copy, marketing emails, and promotional content transformations.
 >
 > We can't wait to see what you build with ProjectFlow 3.0!
 >
-> Onwards and upwards,
-> The ProjectFlow Team
+> Onwards and upwards, The ProjectFlow Team
 
 ### After (Humanized)
 > Subject: ProjectFlow 3.0: Real-time collaboration + 50% faster
@@ -78,10 +73,7 @@ Sales copy, marketing emails, and promotional content transformations.
 >
 > That's where we come in.
 >
-> DataSync helps companies like yours:
-> ✅ Reduce data integration time by 70%
-> ✅ Eliminate manual data entry errors
-> ✅ Scale operations without scaling headcount
+> DataSync helps companies like yours: ✅ Reduce data integration time by 70% ✅ Eliminate manual data entry errors ✅ Scale operations without scaling headcount
 >
 > I'd love to share how we helped [Similar Company] save $2M in their first year.
 >
@@ -89,8 +81,7 @@ Sales copy, marketing emails, and promotional content transformations.
 >
 > Looking forward to connecting!
 >
-> Best,
-> [Name]
+> Best, [Name]
 
 ### After (Humanized)
 > Subject: Data integration after Series B
@@ -180,10 +171,7 @@ Sales copy, marketing emails, and promotional content transformations.
 >
 > That's where our Customer Intelligence Platform came in.
 >
-> In just 90 days, we helped TechCorp:
-> ✅ Identify their top 5 churn predictors
-> ✅ Reduce churn by 60%
-> ✅ Save $4.2M in annual recurring revenue
+> In just 90 days, we helped TechCorp: ✅ Identify their top 5 churn predictors ✅ Reduce churn by 60% ✅ Save $4.2M in annual recurring revenue
 >
 > And here's the best part: they didn't need to hire a single data scientist.
 >

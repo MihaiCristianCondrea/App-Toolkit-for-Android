@@ -23,6 +23,7 @@ internal object AdsSettingsOperationNames {
     const val PERSIST_ADS_ENABLED: String = "persistAdsEnabled"
     const val PERSIST_REDUCE_ADS: String = "persistReduceAds"
     const val REQUEST_CONSENT: String = "requestConsent"
+    const val OBSERVE_PRIVACY_OPTIONS: String = "observePrivacyOptions"
 
     object ExtraKeys {
         const val ENABLED: String = "enabled"

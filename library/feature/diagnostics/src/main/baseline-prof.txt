@@ -1,0 +1,12 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/data/repositories/UsageAndDiagnosticsRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/di/DiagnosticsSettingsModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/UsageAndDiagnosticsViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/ComposableSingletons$DiagnosticsSettingsNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/DiagnosticsSettingsNavigationKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/di/DiagnosticsSettingsModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/di/DiagnosticsSettingsModuleKt;->diagnosticsSettingsModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/di/DiagnosticsSettingsModuleKt;->getDiagnosticsSettingsModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/ComposableSingletons$DiagnosticsSettingsNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/ComposableSingletons$DiagnosticsSettingsNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/ComposableSingletons$DiagnosticsSettingsNavigationKt;->getLambda$-1049158698$diagnostics()Lkotlin/jvm/functions/Function3;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/diagnostics/ui/navigation/DiagnosticsSettingsNavigationKt;->diagnosticsSettingsScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;)V

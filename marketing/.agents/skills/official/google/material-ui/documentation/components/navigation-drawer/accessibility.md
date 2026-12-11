@@ -99,11 +99,11 @@ _When selected, the icon fills, darkens in light theme (or lightens in dark them
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| Tab | Focus lands on the first navigation destination |
+| **Keys**       | **Actions**                                                                                             |
+|----------------|---------------------------------------------------------------------------------------------------------|
+| Tab            | Focus lands on the first navigation destination                                                         |
 | Space or Enter | Selects the focused navigation destination, and focus moves to the newly opened section (if applicable) |
-| Arrow | Navigate between destinations within the navigation drawer |
+| Arrow          | Navigate between destinations within the navigation drawer                                              |
 
 ## Labeling elements
 

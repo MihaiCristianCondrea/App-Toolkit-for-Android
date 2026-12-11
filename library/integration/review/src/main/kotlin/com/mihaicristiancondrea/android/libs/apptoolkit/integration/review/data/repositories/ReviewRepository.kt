@@ -22,6 +22,8 @@ import kotlinx.coroutines.flow.Flow
 
 /**
  * Repository that encapsulates the in-app review flow and its persisted state.
+ *
+ * Persisted preference reads and writes report storage failures as `StorageException`.
  */
 interface ReviewRepository {
     fun sessionCount(): Flow<Int>

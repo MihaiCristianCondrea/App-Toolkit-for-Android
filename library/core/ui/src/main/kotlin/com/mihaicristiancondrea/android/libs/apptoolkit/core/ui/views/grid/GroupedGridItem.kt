@@ -20,7 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 import androidx.compose.runtime.Immutable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 
 /**
  * One cell of a [GroupedGrid]: what it shows, how its badge is cut, and what tapping it does.
@@ -31,7 +31,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
  * category badge cut from a different `MaterialShapes` silhouette than its neighbours.
  *
  * @property title Primary line, such as "Installed apps".
- * @property icon Glyph drawn inside the badge. Any [ToolkitIcon] source is accepted, animated
+ * @property icon Glyph drawn inside the badge. Any [IconSource] source is accepted, animated
  *   vectors and bundled Lottie included.
  * @property subtitle Supporting line under [title], such as a formatted size. `null` renders a
  *   single-line cell, which is what an action grid without a measurement wants.
@@ -45,7 +45,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ico
 @Immutable
 data class GroupedGridItem(
     val title: String,
-    val icon: ToolkitIcon,
+    val icon: IconSource,
     val subtitle: String? = null,
     val iconShape: Shape? = null,
     val iconContainerColor: Color = Color.Unspecified,

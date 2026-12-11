@@ -70,13 +70,13 @@ A list-detail layout uses two panes. Depending on the breakpoint, the two panes 
 
 List-detail layouts use the same pane guidance as all single and two-pane layouts, including special behavior for foldables.
 
-| **Breakpoint (dp)** | **Visible panes** |
-| --- | --- |
-| Compact (0-599) | 1 pane |
-| Medium (600-839) | 1 (recommended) or 2 panes |
-| Expanded (840+) | 2 panes |
-| Large (1200-1599) | 2 panes |
-| Extra-large (1600+) | 2 panes |
+| **Breakpoint (dp)** | **Visible panes**          |
+|---------------------|----------------------------|
+| Compact (0-599)     | 1 pane                     |
+| Medium (600-839)    | 1 (recommended) or 2 panes |
+| Expanded (840+)     | 2 panes                    |
+| Large (1200-1599)   | 2 panes                    |
+| Extra-large (1600+) | 2 panes                    |
 
 ## Across breakpoints
 

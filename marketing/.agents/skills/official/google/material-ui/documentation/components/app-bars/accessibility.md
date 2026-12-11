@@ -93,10 +93,10 @@ _Avoid using custom color roles for the search bar container and search label te
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Move focus to the next interactive element |
-| Space or Enter | Activate the focused element |
+| Keys           | Actions                                    |
+|----------------|--------------------------------------------|
+| Tab            | Move focus to the next interactive element |
+| Space or Enter | Activate the focused element               |
 
 ## Labeling elements
 

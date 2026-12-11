@@ -17,40 +17,37 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog
 
-import androidx.compose.foundation.layout.navigationBarsPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
-
+import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInParent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /**
  * A tab's scrolling body. The viewport extends edge-to-edge so cards scroll behind the bottom bar,
@@ -61,82 +58,109 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
  * is hidden [padding] no longer covers the gesture or button bar. The shell consumes what its
  * padding covers, so `navigationBarsPadding` adds only the part of the system bar left uncovered:
  * nothing while the bottom bar shows, the whole bar once it has gone.
+ *
+ * @param footer Host content after the sections, such as Quick Tools' More apps section.
+ * @param revealFooterRequest Non-zero request token that scrolls the footer section into view once
+ * its content is available and laid out, then passes the handled token to [onFooterRevealed].
+ * @param footerAvailable Whether [footer] can render content: `null` while still loading, `true`
+ * when ready to lay out, and `false` when unavailable so the request clears without scrolling.
  */
 @Composable
 internal fun ToolWorkspace(
     padding: PaddingValues,
-    footer: @Composable () -> Unit = {},
+    modifier: Modifier = Modifier,
+    footer: (@Composable () -> Unit)? = null,
+    revealFooterRequest: Int = 0,
+    footerAvailable: Boolean? = footer != null,
+    onFooterRevealed: (Int) -> Unit = {},
     content: @Composable ColumnScope.() -> Unit,
 ) {
+    val scrollState = rememberScrollState()
+    val currentOnFooterRevealed: (Int) -> Unit by rememberUpdatedState(newValue = onFooterRevealed)
+    val currentFooterAvailable: Boolean? by rememberUpdatedState(newValue = footerAvailable)
+    var footerTop by remember { mutableIntStateOf(value = 0) }
+    var footerHeight by remember { mutableIntStateOf(value = 0) }
+    var footerAnchorToken by remember { mutableIntStateOf(value = 0) }
+
+    LaunchedEffect(revealFooterRequest, footer != null) {
+        if (revealFooterRequest <= 0 || footer == null) return@LaunchedEffect
+        val shouldReveal = snapshotFlow {
+            when (currentFooterAvailable) {
+                null -> null
+                false -> false
+                true -> if (scrollState.maxValue != Int.MAX_VALUE && footerHeight > 0) true else null
+            }
+        }.first { it != null }
+        if (shouldReveal == true) {
+            withFrameNanos { }
+            val target = minOf(scrollState.maxValue, footerTop)
+            try {
+                scrollState.animateScrollTo(value = target)
+                footerAnchorToken += 1
+            } catch (cancellation: CancellationException) {
+                if (!currentCoroutineContext().isActive) throw cancellation
+            }
+        }
+        currentOnFooterRevealed(revealFooterRequest)
+    }
+
+    // Keep the revealed footer in view if async content above it (such as a native ad) expands
+    // after the reveal finishes, stopping as soon as the user drags or scrolls away.
+    LaunchedEffect(footerAnchorToken, footer != null) {
+        if (footerAnchorToken == 0 || footer == null) return@LaunchedEffect
+        var anchoredScroll = scrollState.value
+        var anchoredMaxValue = scrollState.maxValue
+        launch {
+            scrollState.interactionSource.interactions.collect { interaction ->
+                if (interaction is DragInteraction.Start) {
+                    footerAnchorToken = 0
+                }
+            }
+        }
+        snapshotFlow { Triple(first = scrollState.value, second = scrollState.maxValue, third = footerTop) }
+            .collect { (currentScroll, maxValue, currentFooterTop) ->
+                val expectedScroll = anchoredScroll.coerceAtMost(maximumValue = maxValue)
+                if (currentScroll != expectedScroll) {
+                    footerAnchorToken = 0
+                    return@collect
+                }
+                if (maxValue > anchoredMaxValue && currentFooterAvailable == true && footerHeight > 0) {
+                    val target = minOf(maxValue, currentFooterTop)
+                    if (target > currentScroll) {
+                        scrollState.scrollTo(value = target)
+                    }
+                    anchoredScroll = scrollState.value
+                    anchoredMaxValue = scrollState.maxValue
+                } else {
+                    anchoredScroll = currentScroll
+                    anchoredMaxValue = maxValue
+                }
+            }
+    }
+
     Column(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxSize()
-            .verticalScroll(rememberScrollState())
-            .padding(padding)
+            .verticalScroll(state = scrollState)
+            .padding(paddingValues = padding)
             .navigationBarsPadding()
-            .padding(top = 8.dp, bottom = 16.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp),
+            .padding(top = MaterialTheme.spacing.small, bottom = MaterialTheme.spacing.large),
+        verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraLargeCompact),
     ) {
         Column(
-            modifier = Modifier.padding(horizontal = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(24.dp),
+            modifier = Modifier.padding(horizontal = MaterialTheme.spacing.large),
+            verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraLargeCompact),
             content = content,
         )
-        footer()
-    }
-}
-
-@Composable
-internal fun ToolSection(title: String, icon: ImageVector, modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Row(Modifier.animateVisibility().padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Icon(icon, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
-            Text(title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-        }
-        content()
-    }
-}
-
-internal fun toolCorners(index: Int, size: Int, top: Boolean = true, bottom: Boolean = true): Shape = RoundedCornerShape(
-    topStart = if (top && index == 0) 28.dp else 8.dp,
-    topEnd = if (top && index == size - 1) 28.dp else 8.dp,
-    bottomStart = if (bottom && index == 0) 28.dp else 8.dp,
-    bottomEnd = if (bottom && index == size - 1) 28.dp else 8.dp,
-)
-
-/**
- * A Measure card (the marketing kit's `.mw-widget`): the tool's name, then its own [content].
- * [headerAction] sits at the end of the name's row, as the counter's Reset does.
- */
-@Composable
-internal fun ToolWidget(tile: ToolkitTile, onOpen: () -> Unit, modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(28.dp), color: Color = MaterialTheme.colorScheme.surfaceContainerHigh,
-    headerAction: @Composable (() -> Unit)? = null,
-    padding: PaddingValues = PaddingValues(horizontal = 16.dp, vertical = 20.dp),
-    spacing: Dp = 12.dp,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Surface(onClick = onOpen, modifier = modifier.animateVisibility(), shape = shape, color = color) {
-        Column(Modifier.padding(padding), verticalArrangement = Arrangement.spacedBy(spacing)) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Text(
-                    text = stringResource(tile.titleResId),
-                    modifier = Modifier.weight(1f).padding(start = if (headerAction != null) 4.dp else 0.dp),
-                    style = MaterialTheme.typography.titleMedium.copy(lineHeight = 22.sp),
-                    fontWeight = FontWeight.SemiBold,
-                )
-                headerAction?.invoke()
+        if (footer != null) {
+            Box(
+                modifier = Modifier.onPlaced { coordinates ->
+                    footerTop = coordinates.positionInParent().y.roundToInt()
+                    footerHeight = coordinates.size.height
+                },
+            ) {
+                footer()
             }
-            content()
         }
-    }
-}
-
-@Composable
-internal fun ToolPair(tools: List<ToolkitTile>, top: Boolean = true, bottom: Boolean = true,
-    content: @Composable RowScope.(ToolkitTile, Shape) -> Unit) {
-    Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        tools.forEachIndexed { index, tile -> content(tile, toolCorners(index, tools.size, top, bottom)) }
     }
 }

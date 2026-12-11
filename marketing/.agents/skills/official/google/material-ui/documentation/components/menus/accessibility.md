@@ -76,14 +76,14 @@ _Keyboard navigation on Android and web: Tab to select a menu item; Space or Ent
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| **Tab** | Focus lands on menu |
-| **Space** or **Enter** | For closed menus: Opens menu or submenu For open menus: Selects a menu item |
-| **Up** and **Down** arrows | For closed menus: Opens menu For open menus: Moves focus to the next item |
-| **Left** and **Right** arrows | Opens or closes a submenu |
-| **Letters** | Focus moves to the next menu item starting with letter |
-| **Escape** | Closes menu |
+| **Keys**                      | **Actions**                                                                 |
+|-------------------------------|-----------------------------------------------------------------------------|
+| **Tab**                       | Focus lands on menu                                                         |
+| **Space** or **Enter**        | For closed menus: Opens menu or submenu For open menus: Selects a menu item |
+| **Up** and **Down** arrows    | For closed menus: Opens menu For open menus: Moves focus to the next item   |
+| **Left** and **Right** arrows | Opens or closes a submenu                                                   |
+| **Letters**                   | Focus moves to the next menu item starting with letter                      |
+| **Escape**                    | Closes menu                                                                 |
 
 ## Interactability
 
@@ -111,9 +111,9 @@ The role is [dependent on platform](accessibility.md#9c562e2c-da3a-4212-a2e3-ac9
 
 _The menu item’s accessibility label aligns with the UI text_
 
-| **Element** | **A11y label** | **Role (Web)** | **Role (Android Views) ** | **Role (Jetpack Compose)** |
-| --- | --- | --- | --- | --- |
-| Menu item text | Preview | Menu item | Generic actionable element | Generic actionable element |
+| **Element**    | **A11y label** | **Role (Web)** | **Role (Android Views) **  | **Role (Jetpack Compose)** |
+|----------------|----------------|----------------|----------------------------|----------------------------|
+| Menu item text | Preview        | Menu item      | Generic actionable element | Generic actionable element |
 
 For menu items with text and an icon, the icon’s accessibility label should be marked as **decorative** to avoid redundant verbalizations.
 

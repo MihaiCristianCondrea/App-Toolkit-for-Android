@@ -148,16 +148,14 @@ Dynamic color is powered by the [Material Color Utilities](https://github.com/ma
 
 There are many color algorithms, but the most common ones are:
 
--   **User-generated color algorithm
-    **Uses personal wallpaper to identify source color. Maps colors of specific tones (lighter or darker) into the scheme according to a combination of system design choices and user preferences.
+-   **User-generated color algorithm **Uses personal wallpaper to identify source color. Maps colors of specific tones (lighter or darker) into the scheme according to a combination of system design choices and user preferences.
 
 
 -   **Content-based color algorithm**
     Uses image for source color. Tones are adjusted to match the appearance of the source image, while maintaining accessible contrast. 
 
 
--   **Custom colors** 
-    Colors closely match the chosen input colors, such as those representing brand or semantic meaning.
+-   **Custom colors**  Colors closely match the chosen input colors, such as those representing brand or semantic meaning.
 
 ![Color palette made by the user-generated algorithm](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgm3sandbox%2Fimages%2Fln9v56si-content-vs-user-left-user.png?alt=media&token=e6855edb-f3f7-4c8b-96c5-53a54ae48ca6>)
 

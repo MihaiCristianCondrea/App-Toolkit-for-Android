@@ -37,13 +37,11 @@ Dialogs are purposefully interruptive. This means they appear in front of app co
 
 As such, dialogs should be used sparingly and only to provide critical information. Less critical information should be presented in a non-blocking way within the flow of app content.
 
-![An inline tooltip doesn’t block a photo app’s content on a mobile screen.
-A modal dialog blocks the content of a photo app on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8sgve0z-01_do.png?alt=media&token=15a731c6-5d4e-4b65-afb3-23b6275d0935>)
+![An inline tooltip doesn’t block a photo app’s content on a mobile screen. A modal dialog blocks the content of a photo app on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8sgve0z-01_do.png?alt=media&token=15a731c6-5d4e-4b65-afb3-23b6275d0935>)
 
 _Present non-critical information using other UI within the flow of app content_
 
-![A modal dialog blocks the content of a photo app on a mobile screen.
-A modal dialog blocks the content of a photo app on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8sgvt7t-02_don't.png?alt=media&token=f88b6702-ef51-4b3b-97fc-c338539dc884>)
+![A modal dialog blocks the content of a photo app on a mobile screen. A modal dialog blocks the content of a photo app on a mobile screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm8sgvt7t-02_don't.png?alt=media&token=f88b6702-ef51-4b3b-97fc-c338539dc884>)
 
 _Avoid putting non-critical information in a dialog_
 
@@ -85,12 +83,12 @@ _The shift and tab keys together move focus in the opposite direction. The space
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Focus lands on the next interactive element contained in the dialog, or the first element if focus is currently on the last element |
-| Shift + Tab | Focus lands on the previous interactive element contained in the dialog, or the last element if focus is currently on the first element |
-| Space or Enter | Triggers or commits the action of the focused element |
-| Escape | Closes the dialog |
+| Keys           | Actions                                                                                                                                 |
+|----------------|-----------------------------------------------------------------------------------------------------------------------------------------|
+| Tab            | Focus lands on the next interactive element contained in the dialog, or the first element if focus is currently on the last element     |
+| Shift + Tab    | Focus lands on the previous interactive element contained in the dialog, or the last element if focus is currently on the first element |
+| Space or Enter | Triggers or commits the action of the focused element                                                                                   |
+| Escape         | Closes the dialog                                                                                                                       |
 
 ## Labeling elements
 

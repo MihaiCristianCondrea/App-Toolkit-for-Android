@@ -17,12 +17,17 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.di
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.providers.AppOnboardingProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.providers.OnboardingProvider
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.local.AppOnboardingPagesDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.views.pages.appOnboardingPageContents
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-/** Koin bindings for the sample app's onboarding page provider. */
+/**
+ * Koin bindings for the sample app's onboarding: its page list as the [OnboardingPagesDataSource]
+ * and the renderers of its custom pages as the `OnboardingPageContents`.
+ */
 val onboardingModule: Module = module {
-    single<OnboardingProvider> { AppOnboardingProvider() }
+    single<OnboardingPagesDataSource> { AppOnboardingPagesDataSource() }
+    single { appOnboardingPageContents }
 }

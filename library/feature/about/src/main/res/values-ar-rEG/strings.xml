@@ -25,19 +25,14 @@
     <string name="device_info">معلومات الجهاز</string>
     <string name="device_model">طراز الجهاز</string>
     <string name="google_play_services_version">إصدار خدمات Google Play</string>
-    <string name="help_and_feedback">المساعدة والملاحظات</string>
     <string name="manufacturer">الشركة المصنعة</string>
     <string name="oss_license_title">تراخيص المصادر المفتوحة</string>
     <string name="release">إصدار</string>
-    <string name="settings">الإعدادات</string>
     <string name="settings_placeholder_description">لم يتم تحديد أي إعدادات. اختر خيارًا لعرض تفاصيله هنا.</string>
-    <string name="share">مشاركة</string>
     <string name="snack_copied_to_clipboard">تم النسخ إلى الحافظة</string>
     <string name="snack_copy_failed">تعذر النسخ إلى الحافظة</string>
     <string name="snack_device_info_copied">تم نسخ معلومات الجهاز إلى الحافظة</string>
     <string name="snack_device_info_failed">تعذر تحميل معلومات الجهاز</string>
     <string name="summary_preference_settings_oss">تفاصيل الترخيص للبرامج مفتوحة المصدر</string>
-    <string name="summary_share_message">اطلع على هذا التطبيق الرائع الذي أستخدمه. يحتوي على بعض الميزات الرائعة التي قد تجدها مثيرة للاهتمام. يمكنك تنزيله من متجر Play على: %1$s</string>
-    <string name="updates">التحديثات</string>
     <string name="snack_seasonal_themes_unlocked">تم فتح السمات الموسمية وخيارات المطوّر</string>
 </resources>

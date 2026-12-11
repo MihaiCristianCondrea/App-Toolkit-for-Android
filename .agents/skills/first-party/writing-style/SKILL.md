@@ -1,12 +1,12 @@
 ---
 name: writing-style
 description: >
-  Enforces strict human developer writing guidelines across code, comments, Markdown
-  documentation, social captions, and commit messages. Bans em dashes, en dashes,
-  emojis, and generic AI copywriting cliches. Defines Kotlin API documentation and module README standards.
+   Enforces strict human developer writing guidelines across code, comments, Markdown
+   documentation, social captions, and commit messages. Bans em dashes, en dashes,
+   emojis, and generic AI copywriting cliches. Defines Kotlin API documentation and module README standards.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-22'
+  last-updated: '2026-12-08'
   keywords:
   - writing-style
   - punctuation
@@ -21,15 +21,9 @@ metadata:
   - code comments
 ---
 
-# Human Writing Style and Copywriting Guidelines
+# Writing style
 
-A core workspace writing standard for all code comments, Markdown documentation, campaign copy, social captions, commit messages, and PR descriptions.
-
-This skill ensures all generated text reads naturally, professionally, and cleanly, eliminating AI-like punctuation and buzzword cliches.
-
-This is the only place these rules are written. Every other marketing skill applies them by linking here; when a rule changes, change it here.
-
----
+Use these rules for project text, including code comments, Markdown, campaign and social copy, commit messages, and PR descriptions. Use [Humanizer](../../third-party/blader/humanizer/SKILL.md) to improve the wording while keeping the project's punctuation and documentation conventions.
 
 ## Core Writing Rules
 
@@ -64,54 +58,37 @@ This is the only place these rules are written. Every other marketing skill appl
    - Keep bullet points concise.
    - Use code blocks for commands, paths, APIs or examples when that makes them easier to read.
    - Use backticks for code symbols, module names, file names, Gradle tasks, resource names and paths.
+   - Write each Markdown paragraph and list item on one line; never wrap prose to a column width. [`markdown-formatting`](../code-style/markdown-formatting/SKILL.md) owns line layout and table alignment, and [`markdown-validation`](../code-style/markdown-validation/SKILL.md) checks it.
 
 ## Technical documentation ownership
 
-| Documentation | Responsibility |
-| --- | --- |
-| KDoc | Declaration purpose, usage requirements, parameters, results, side effects and invariants |
-| Module README | Module architecture, dependencies, integration, behavioral policies and rationale |
-| Mermaid | Relationships, ownership and important control or data flows |
-| Inline comments | Exceptional technical constraints that need a local explanation |
-| Tests | Observable guarantees and regression coverage |
+| Documentation   | Responsibility                                                                            |
+|-----------------|-------------------------------------------------------------------------------------------|
+| KDoc            | Declaration purpose, usage requirements, parameters, results, side effects and invariants |
+| Module README   | Module architecture, dependencies, integration, behavioral policies and rationale         |
+| Mermaid         | Relationships, ownership and important control or data flows                              |
+| Inline comments | Exceptional technical constraints that need a local explanation                           |
+| Tests           | Observable guarantees and regression coverage                                             |
 
 ### Kotlin declarations
 
-Document public types, including objects, sealed interfaces, UI state and events, and public
-functions, including composables and extensions. Document public properties and constants when
-their meaning, value or use forms part of the contract. Preserve or improve useful public KDoc
-during refactoring, including when the module README discusses related behavior. Rewrite verbose
-or informal KDoc into a direct description of what callers can rely on.
+Document public types, including objects, sealed interfaces, UI state and events, and public functions, including composables and extensions. Document public properties and constants when their meaning, value or use forms part of the contract. Preserve or improve useful public KDoc during refactoring, including when the module README discusses related behavior. Rewrite verbose or informal KDoc into a direct description of what callers can rely on.
 
-Prefer short KDoc for distinct internal and private operations when purpose, effects or boundaries
-need explanation. Trivial overrides, generated declarations, simple accessors and self-explanatory
-implementation details need no added prose. Put a shared contract on its owning interface. Document
-an implementation separately when it adds a meaningful guarantee or requirement.
+Prefer short KDoc for distinct internal and private operations when purpose, effects or boundaries need explanation. Trivial overrides, generated declarations, simple accessors and self-explanatory implementation details need no added prose. Put a shared contract on its owning interface. Document an implementation separately when it adds a meaningful guarantee or requirement.
 
-Start with a concise summary. Use resolvable declaration links and tags where they add information:
-`@param` or `@property` for inputs and exposed state, `@return` for result semantics,
-`@throws` for failures callers should handle, `@see` for related APIs and `@sample` for an
-existing sample in a Dokka source set. Avoid restating names or signatures.
+Start with a concise summary. Use resolvable declaration links and tags where they add information: `@param` or `@property` for inputs and exposed state, `@return` for result semantics, `@throws` for failures callers should handle, `@see` for related APIs and `@sample` for an existing sample in a Dokka source set. Avoid restating names or signatures.
 
-Review inherited KDoc and comments in changed code. Remove stray inline commentary and narration.
-Preserve explanations of exceptional constraints. Use KDoc for declaration contracts and the
-module README for architectural rationale. Add a local comment only where the constraint needs it.
+Review inherited KDoc and comments in changed code. Remove stray inline commentary and narration. Preserve explanations of exceptional constraints. Use KDoc for declaration contracts and the module README for architectural rationale. Add a local comment only where the constraint needs it.
+
+An explanation of how a declaration behaves belongs in that declaration's KDoc, even when it explains one argument inside its initializer. For example, a comment on `initialValue = false` that says when a configured default applies moves into the property's KDoc. State lifecycle, concurrency, storage and initialization guarantees there: when collection starts and stops, which thread or dispatcher runs it, what the value is before the first read and after a failure, and what runs once per process. Keep an inline comment only for a statement-level constraint, such as why two calls must run in a given order or why a workaround exists. Refer to declarations in scope with resolvable links (`[adsEnabled]`, `[AppOpenAdConstants.APP_OPEN_AD_LIFETIME]`) rather than backticks, so Dokka checks them.
 
 ### Module README
 
-Inspect the module's current README and nearby modules first. Preserve the established logic-graph
-structure. Cover the applicable sections: Purpose, Owns, Does not own, Host requirements, Depends on,
-Used by, Flow chart, Architectural decisions, Public contracts, Internal implementations and Current
-risks. Add relevant sections when needed and omit sections with no useful content.
+Inspect the module's current README and nearby modules first. Preserve the established logic-graph structure. Cover the applicable sections: Purpose, Owns, Does not own, Host requirements, Depends on, Used by, Flow chart, Architectural decisions, Public contracts, Internal implementations and Current risks. Add relevant sections when needed and omit sections with no useful content.
 
-Treat Mermaid as part of the technical documentation. Review the diagram whenever ownership,
-dependencies, class names, navigation keys or operation flows change. Use the actual entry points,
-screens, state and event owners, repositories, sources, use cases and integrations that participate.
-Show the relationships that explain the flow and verify identifiers against the implementation.
+Treat Mermaid as part of the technical documentation. Review the diagram whenever ownership, dependencies, class names, navigation keys or operation flows change. Use the actual entry points, screens, state and event owners, repositories, sources, use cases and integrations that participate. Show the relationships that explain the flow and verify identifiers against the implementation.
 
-Check Markdown links, paths and KDoc references in the affected module. Run the project's Dokka
-generation and warning checks when available. Review coverage directly when undocumented
-declarations are excluded from warnings.
+Check Markdown links and anchors with [`markdown-validation`](../code-style/markdown-validation/SKILL.md), and paths and KDoc references in the affected module. Run the project's Dokka generation and warning checks when available. Review coverage directly when undocumented declarations are excluded from warnings.
 
 ## Checking a file
 

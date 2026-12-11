@@ -15,8 +15,14 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">A háttérkép dinamikus színei feliratozott színminták rácsában.</string>
     <string name="widget_apps_description">Nyisd meg gyorsan Mihai-Cristian Condrea kiemelt alkalmazásait.</string>
+    <string name="widget_apps_empty_message">Még nincs telepített alkalmazás.</string>
     <string name="widget_apps_error_message">Az alkalmazások jelenleg nem tölthetők be.</string>
     <string name="widget_apps_error_retry">Próbáld újra</string>
+    <string name="widget_apps_header_title">További alkalmazások</string>
+    <string name="widget_apps_loading_message">Betöltés…</string>
+    <string name="widget_apps_open_more_apps">További alkalmazások megnyitása az App Toolkit appban</string>
+    <string name="widget_apps_refresh">Frissítés</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea alkalmazásai</string>
 </resources>

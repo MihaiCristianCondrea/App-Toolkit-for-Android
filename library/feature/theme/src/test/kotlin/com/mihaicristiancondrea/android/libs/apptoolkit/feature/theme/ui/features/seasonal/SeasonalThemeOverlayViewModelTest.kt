@@ -17,12 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.FakeSeasonalThemeRepository
@@ -37,6 +38,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.HolidayGreetingPresence
 
 class SeasonalThemeOverlayViewModelTest {
 
@@ -185,10 +187,10 @@ class SeasonalThemeOverlayViewModelTest {
     fun `the overlay follows the stored theme mode`() = runTest(dispatcherExtension.testDispatcher) {
         val viewModel = viewModel(today = july)
 
-        theme.stored.value = themeWith(StaticPaletteIds.CHRISTMAS, dynamic = false).copy(themeMode = "dark_mode")
+        theme.stored.value = themeWith(StaticPaletteIds.CHRISTMAS, dynamic = false).copy(themeMode = ThemeMode.DARK)
         advance()
 
-        assertEquals("dark_mode", viewModel.state.value.themeMode)
+        assertEquals(ThemeMode.DARK, viewModel.state.value.themeMode)
     }
 
     @Test
@@ -214,11 +216,9 @@ class SeasonalThemeOverlayViewModelTest {
                 seasonal.calls,
             )
             assertNull(viewModel.state.value.greeting)
-            val failedActions = telemetryRepository.loggedEvents
-                .filter { it.name == "vm_op_error" }
-                .map { it.params["action"] }
+            val failedActions = telemetryRepository.failedOperations().map { it.action }
             assertEquals(
-                listOf(AnalyticsValue.Str("restoreThemeAfterHoliday"), AnalyticsValue.Str("pendingHolidayGreeting")),
+                listOf("restoreThemeAfterHoliday", "pendingHolidayGreeting"),
                 failedActions,
             )
         }
@@ -266,12 +266,11 @@ class SeasonalThemeOverlayViewModelTest {
 
         assertNull(viewModel.state.value.greeting)
         assertTrue(HolidayGreetingPresence.claim(), "a failed save frees the slot")
-        val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
-        assertEquals(AnalyticsValue.Str("answerHolidayGreeting"), error.params["action"])
+        assertEquals("answerHolidayGreeting", telemetryRepository.failedOperations().single().action)
     }
 
     private fun themeWith(paletteId: String, dynamic: Boolean) = ThemePreferencesState(
-        themeMode = "follow_system",
+        themeMode = ThemeMode.FOLLOW_SYSTEM,
         dynamicColors = dynamic,
         amoledMode = false,
         dynamicPaletteVariant = 0,

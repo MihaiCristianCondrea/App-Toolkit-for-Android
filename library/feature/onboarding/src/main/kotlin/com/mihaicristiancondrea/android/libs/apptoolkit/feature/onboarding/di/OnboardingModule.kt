@@ -17,11 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.DefaultOnboardingPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.DefaultOnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.DefaultOnboardingPagesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.OnboardingViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.OnboardingThemeViewModel
 import org.koin.core.module.Module
@@ -30,8 +33,11 @@ import org.koin.core.qualifier.named
 import org.koin.dsl.module
 
 /**
- * Registers the onboarding preference source, repository, [OnboardingViewModel], and
- * [OnboardingThemeViewModel].
+ * Registers the onboarding preference source, the completion and pages repositories,
+ * [OnboardingViewModel], and [OnboardingThemeViewModel].
+ *
+ * The host binds an [OnboardingPagesDataSource] in a module loaded after this one and, for its
+ * custom pages, [OnboardingPageContents][com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContents].
  */
 val onboardingModule: Module = module {
     single<OnboardingPreferencesDataSource> {
@@ -42,10 +48,14 @@ val onboardingModule: Module = module {
     single<OnboardingRepository> {
         DefaultOnboardingRepository(preferences = get())
     }
+    single<OnboardingPagesRepository> {
+        DefaultOnboardingPagesRepository(dataSource = get())
+    }
     viewModel {
         OnboardingViewModel(
             onboardingRepository = get(),
             consentRepository = get(),
+            pagesRepository = get(),
             telemetryRepository = get(),
         )
     }

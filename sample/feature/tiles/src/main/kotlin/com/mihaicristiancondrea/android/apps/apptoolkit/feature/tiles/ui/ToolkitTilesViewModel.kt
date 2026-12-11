@@ -17,23 +17,29 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
+
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logQuickSettingsTileRequest
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolkitTilesOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toAnalyticsOutcome
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesFilter
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logSelectContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logViewItemList
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logSelectContent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import kotlinx.collections.immutable.mutate
 import kotlinx.collections.immutable.toPersistentSet
 import kotlinx.coroutines.Job
@@ -51,12 +57,13 @@ class ToolkitTilesViewModel(
 ) : LoggedScreenViewModel<ToolkitTilesUiState, ToolkitTilesEvent>(
     initialState = ToolkitTilesUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = AppScreenTracking.Screens.TOOLKIT_TILES.name,
+    screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
     viewModelName = "ToolkitTilesViewModel",
 ) {
     private var loadJob: Job? = null
     private var saveExpandedJob: Job? = null
-    private var hasLoggedCatalogueView: Boolean = false
+    /** The `qs_tiles_added` user property last reported, so a re-emission does not set it again. */
+    private var reportedTilesAdded: Int? = null
 
     init {
         onEvent(ToolkitTilesEvent.Load)
@@ -71,23 +78,14 @@ class ToolkitTilesViewModel(
             is ToolkitTilesEvent.AddTileClicked -> handleAddTile(event.requestKey)
             ToolkitTilesEvent.TileRequestLaunched -> setState { copy(pendingTileRequest = null) }
             is ToolkitTilesEvent.TileRequestFinished ->
-                handleTileRequestFinished(event.requestKey, event.outcome)
-            is ToolkitTilesEvent.TileAdded ->
-                toolkitTilesRepository.recordTileMembership(event.componentName, added = true)
+                handleTileRequestFinished(event.requestKey, event.result)
             is ToolkitTilesEvent.TileSetupClicked -> handleTileSetup(event.tileId)
-            is ToolkitTilesEvent.AdStatusChanged -> updateAdStatus(event.adId, event.isLoaded)
-        }
-    }
-
-    private fun updateAdStatus(adId: String, isLoaded: Boolean) {
-        setState {
-            copy(loadedAdIds = loadedAdIds.mutate { if (isLoaded) it.add(adId) else it.remove(adId) })
         }
     }
 
     /**
-     * Follows the catalogue and the expanded categories. The catalogue re-emits on every refresh
-     * and on every expand or collapse, so the list view is reported once rather than per emission.
+     * Follows the catalogue and the expanded categories, and reports the Quick Settings tiles in the
+     * panel whenever their number changes.
      */
     private fun loadTiles() {
         loadJob = loadJob.restart {
@@ -101,21 +99,27 @@ class ToolkitTilesViewModel(
                 }
             }
                 .collectReport(
-                    action = Actions.LOAD_TILES,
+                    action = ToolkitTilesOperationNames.LOAD_TILES,
                     onError = { error -> setState { copy(categories = error.toFailed(fallback = LoadFailedText)) } },
                 ) { (categories, expandedCategoryIds) ->
-                    if (!hasLoggedCatalogueView) {
-                        hasLoggedCatalogueView = true
-                        telemetryRepository.logViewItemList(
-                            itemListId = "all",
-                            itemListName = "quick_tools_catalog",
-                        )
-                    }
+                    reportQuickSettingsTiles(categories = categories)
                     setState {
                         copy(categories = Loadable.Ready(categories), expandedCategoryIds = expandedCategoryIds)
                     }
                 }
         }
+    }
+
+    /**
+     * Reports how many of the app's Quick Settings tiles are in the panel, as the `qs_tiles_added`
+     * user property, whenever that number changes. Membership is what the tile services record
+     * when System UI adds, starts or removes them, so it is known rather than guessed.
+     */
+    private fun reportQuickSettingsTiles(categories: List<ToolkitTileCategory>) {
+        val added: Int = categories.sumOf { category -> category.tiles.count { tile -> tile.status == ToolkitTileStatus.Added } }
+        if (added == reportedTilesAdded) return
+        reportedTilesAdded = added
+        telemetryRepository.setUserProperty(name = ToolGa4Contract.UserProperty.QS_TILES_ADDED, value = added.toString())
     }
 
     /**
@@ -127,37 +131,26 @@ class ToolkitTilesViewModel(
     }
 
     /**
-     * One event per filter tap: the list it shows already names the filter, so a separate
-     * `select_content` for the chip would count the same tap twice.
+     * The workspaces no longer offer filters or collapsible sections, so nothing sends these two
+     * events and they report nothing; the cards' exposure says what people see.
      */
     private fun selectFilter(filter: ToolkitTilesFilter) {
-        telemetryRepository.logViewItemList(
-            itemListId = filter.name.lowercase(),
-            itemListName = "quick_tools_${filter.name.lowercase()}",
-        )
         setState { copy(selectedFilter = filter) }
     }
 
-    /** Opening a category is the interest worth counting; closing it again is not a second one. */
     private fun toggleCategory(categoryId: String) {
         val expandedIds = state.value.expandedCategoryIds
-        if (categoryId !in expandedIds) {
-            telemetryRepository.logSelectContent(
-                contentType = "tile_category",
-                itemId = categoryId,
-            )
-        }
         val updated = expandedIds.mutate { if (categoryId in it) it.remove(categoryId) else it.add(categoryId) }
         setState { copy(expandedCategoryIds = updated) }
         saveExpandedJob = saveExpandedJob.restart {
-            launchReport(action = Actions.SAVE_EXPANDED_CATEGORIES) {
+            launchReport(action = ToolkitTilesOperationNames.SAVE_EXPANDED_CATEGORIES) {
                 toolkitTilesRepository.saveExpandedCategoryIds(updated)
             }
         }
     }
 
     private fun handleAddTile(requestKey: String?) {
-        startOperation(action = Actions.ADD_TILE)
+        startOperation(action = ToolkitTilesOperationNames.ADD_TILE)
         if (requestKey == null) {
             showNoTileMessage()
         } else {
@@ -171,8 +164,11 @@ class ToolkitTilesViewModel(
      * The tap itself is not reported: every tap ends here with an outcome, so the outcome event
      * already counts the requests and says what became of each.
      */
-    private fun handleTileRequestFinished(requestKey: String, outcome: String) {
-        telemetryRepository.logQuickSettingsTileRequest(tileId = requestKey, outcome = outcome)
+    private fun handleTileRequestFinished(requestKey: String, result: TileRequestResult) {
+        telemetryRepository.logQuickSettingsTileRequest(
+            tileId = requestKey,
+            outcome = result.toAnalyticsOutcome(),
+        )
         refreshStatuses()
     }
 
@@ -182,7 +178,7 @@ class ToolkitTilesViewModel(
             itemId = tileId,
         )
         startOperation(
-            action = Actions.OPEN_TILE_SETUP,
+            action = ToolkitTilesOperationNames.OPEN_TILE_SETUP,
             extra = mapOf(ExtraKeys.TILE_ID to tileId),
         )
         showNoTileMessage()
@@ -190,13 +186,6 @@ class ToolkitTilesViewModel(
 
     private fun showNoTileMessage() {
         showMessage(UiMessage(NoTileText))
-    }
-
-    private object Actions {
-        const val LOAD_TILES: String = "loadTiles"
-        const val ADD_TILE: String = "addTile"
-        const val OPEN_TILE_SETUP: String = "openTileSetup"
-        const val SAVE_EXPANDED_CATEGORIES: String = "saveExpandedCategories"
     }
 
     private object ExtraKeys {

@@ -20,16 +20,37 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.dat
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 
 /**
- * Requests consent through UMP and applies consent choices to Firebase. Every function is safe to
- * call from the main thread.
+ * Requests consent through UMP and applies consent choices through
+ * [com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.TelemetryCollection], so the
+ * bound telemetry implementation enables or disables its SDKs. Every function is safe to call from
+ * the main thread.
  */
 interface ConsentRepository {
 
     /**
-     * Updates the consent information and shows the consent form: only when UMP requires it when
-     * [showIfRequired] is true, always otherwise. Returns once the round trip has ended. A caller
+     * Whether UMP lets the app request ads, personalized or not: UMP's `canRequestAds()`, set from
+     * this session's consent update, which already reflects consent from an earlier session. The
+     * Mobile Ads SDK is initialized, and so ads requested, only once it is true. The default allows
+     * ads, so a host's own repository keeps its behaviour.
+     */
+    val canRequestAds: StateFlow<Boolean>
+        get() = MutableStateFlow(value = true)
+
+    /**
+     * Whether UMP requires the app to offer its privacy options form, so the ads settings show
+     * their privacy options row only then. The default shows it.
+     */
+    val isPrivacyOptionsRequired: StateFlow<Boolean>
+        get() = MutableStateFlow(value = true)
+
+    /**
+     * Updates the consent information and shows the consent form when UMP requires it when
+     * [showIfRequired] is true, or UMP's privacy options form, where a person changes their choices
+     * later, when it is false. Returns once the round trip has ended. A caller
      * that asks while a matching round trip is running waits for that one instead of starting
      * another.
      *
@@ -42,8 +63,8 @@ interface ConsentRepository {
     )
 
     /**
-     * Reads the stored consent choices and applies them to Firebase services. Unset choices are
-     * granted in release builds and refused in debug builds.
+     * Reads the stored consent choices and applies them through `TelemetryCollection`. Unset choices
+     * are granted in release builds and refused in debug builds.
      *
      * @throws com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
      * when the stored choices cannot be read.
@@ -51,7 +72,7 @@ interface ConsentRepository {
     suspend fun applyInitialConsent()
 
     /**
-     * Applies the provided consent settings to Firebase services.
+     * Applies the provided consent settings through `TelemetryCollection`.
      */
     suspend fun applyConsentSettings(settings: ConsentSettings)
 }

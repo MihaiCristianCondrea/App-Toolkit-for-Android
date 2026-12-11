@@ -17,41 +17,60 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /**
- * Logs app-card interactions from app list style screens in a consistent GA4 format.
+ * Reports an [interaction] with [appInfo] from [source] as `app_card_interaction`, identifying the
+ * app by its package name only: its name and category label change with the person's language.
+ * Opening an app's details is reported as `select_item` instead, and closing them is not reported.
  */
 fun TelemetryRepository.logAppInteraction(
     source: String,
     appInfo: AppSummary,
     interaction: AppInteractionType,
-    interactionContext: String? = null,
 ) {
     logEvent(
         event = AnalyticsEvent(
             name = AppInteractionGa4Contract.EVENT,
             params = buildMap {
                 put(AppInteractionGa4Contract.SOURCE, AnalyticsValue.Str(source))
-                put(
-                    AppInteractionGa4Contract.INTERACTION,
-                    AnalyticsValue.Str(interaction.name.lowercase())
-                )
+                put(AppInteractionGa4Contract.INTERACTION, AnalyticsValue.Str(interaction.trackingLabel))
                 put(AppInteractionGa4Contract.PACKAGE_NAME, AnalyticsValue.Str(appInfo.packageName))
-                put(AppInteractionGa4Contract.APP_NAME, AnalyticsValue.Str(appInfo.name))
-                appInfo.category?.id?.let {
-                    put(AppInteractionGa4Contract.APP_CATEGORY_ID, AnalyticsValue.Str(it))
-                }
-                appInfo.category?.label?.let {
-                    put(AppInteractionGa4Contract.APP_CATEGORY_LABEL, AnalyticsValue.Str(it))
-                }
-                interactionContext?.let {
-                    put(AppInteractionGa4Contract.INTERACTION_CONTEXT, AnalyticsValue.Str(it))
-                }
-            }
-        )
+                appInfo.category?.id?.let { put(AppInteractionGa4Contract.APP_CATEGORY_ID, AnalyticsValue.Str(it)) }
+            },
+        ),
     )
 }
+
+/**
+ * This app as an item of the More apps list: its package name as the item ID, its name, which is
+ * the same in every language, and its category ID.
+ */
+internal fun AppSummary.toAnalyticsItem(index: Int?): AnalyticsItem = AnalyticsItem(
+    itemId = packageName,
+    itemName = name,
+    itemCategory = category?.id,
+    index = index,
+)
+
+/** The recommended `select_item` event for opening [app]'s details from the list [itemListId]. */
+internal fun selectAppEvent(app: AppSummary, index: Int, itemListId: String, itemListName: String): AnalyticsEvent =
+    AnalyticsEvent(
+        name = SELECT_ITEM_EVENT,
+        params = mapOf(
+            ITEM_LIST_ID_PARAM to AnalyticsValue.Str(itemListId),
+            ITEM_LIST_NAME_PARAM to AnalyticsValue.Str(itemListName),
+        ),
+        items = listOf(
+            app.toAnalyticsItem(index = index.takeIf { it >= 0 })
+                .copy(itemListId = itemListId, itemListName = itemListName),
+        ),
+    )
+
+private const val SELECT_ITEM_EVENT: String = "select_item"
+private const val ITEM_LIST_ID_PARAM: String = "item_list_id"
+private const val ITEM_LIST_NAME_PARAM: String = "item_list_name"

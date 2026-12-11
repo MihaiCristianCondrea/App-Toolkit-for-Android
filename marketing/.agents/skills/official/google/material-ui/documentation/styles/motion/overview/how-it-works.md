@@ -45,12 +45,12 @@ The physics system is replacing the previous system based on [easing and duratio
 
 ## Availability & resources
 
-| **Type** | **Link** | **Status** |
-| --- | --- | --- |
-| Implementation | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) | Available. Not added to components. [See specs](specs.md) |
-| Flutter | Unavailable |  |
-| [Jetpack Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme) | Available |  |
-| Web | Compatible with Compose springs. [See specs](specs.md) |  |
+| **Type**                                                                                                  | **Link**                                                                                                                             | **Status**                                                |
+|-----------------------------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------|
+| Implementation                                                                                            | [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) | Available. Not added to components. [See specs](specs.md) |
+| Flutter                                                                                                   | Unavailable                                                                                                                          |                                                           |
+| [Jetpack Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/MotionScheme) | Available                                                                                                                            |                                                           |
+| Web                                                                                                       | Compatible with Compose springs. [See specs](specs.md)                                                                               |                                                           |
 
 ## The basics: Motion schemes
 
@@ -122,11 +122,11 @@ _Each scheme (expressive, standard) has three speeds (fast, default, slow) for t
 
 Spatial and effect spring tokens come in three speeds: **default**, **fast**, and **slow**. Most motion should use the default speed, while smaller elements may use fast and larger elements may use slow.
 
-| Speed | Spatial example | Effects example |
-| --- | --- | --- |
+| Speed   | Spatial example                                                                               | Effects example                                 |
+|---------|-----------------------------------------------------------------------------------------------|-------------------------------------------------|
 | Default | Animations that partially cover the screen, such as bottom sheet and expanded navigation rail | Opacity of the content within a navigation rail |
-| Fast | Small components, such as switches and buttons | Color change of the switch handle |
-| Slow | Full-screen animations | Full-screen content refresh |
+| Fast    | Small components, such as switches and buttons                                                | Color change of the switch handle               |
+| Slow    | Full-screen animations                                                                        | Full-screen content refresh                     |
 
 <video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0g8v98f-00_AllSpeeds_Expressive%20Export.mp4?alt=media&amp;token=e2706336-378f-4bd8-a5bb-5e0708fd9338" title="Effects motion in fast, default, and slow speeds"></video>
 

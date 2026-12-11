@@ -6,11 +6,11 @@ Source: m3.material.io page exports (badges, progress-indicators, loading-indica
 
 ## Cross-component wait-time rule (progress-indicators + loading-indicator, stated identically on both pages)
 
-| Expected wait time | Recommendation |
-|---|---|
-| Instant (under 200ms) | No indicator |
-| Short (between 200ms and 5s) | Loading indicator |
-| Long (Over 5s) | Progress indicator |
+| Expected wait time           | Recommendation     |
+|------------------------------|--------------------|
+| Instant (under 200ms)        | No indicator       |
+| Short (between 200ms and 5s) | Loading indicator  |
+| Long (Over 5s)               | Progress indicator |
 
 - Choose a loading or progress indicator that corresponds to the expected wait time and kind of process.
 - If the wait is very long, consider allowing people to navigate away from the page while the process finishes up.
@@ -33,16 +33,16 @@ Small badge · Large badge container · Large badge label. (Nav bar / nav rail s
 - As count increases, large badge **width expands** but height and placement stay the same.
 
 ### 3. Sizes / variants / measurements
-| Attribute | Value |
-|---|---|
-| Small badge shape | 3dp corner radius |
-| Small badge size (HxW) | 6dp |
-| Large badge shape | 8dp corner radius |
-| Large badge one digit size (HxW) | 16dp |
-| Large badge max character count size (HxW) | 16x34dp |
-| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp |
-| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp |
-| Large badge padding between badge and text container | 4dp |
+| Attribute                                                                                | Value             |
+|------------------------------------------------------------------------------------------|-------------------|
+| Small badge shape                                                                        | 3dp corner radius |
+| Small badge size (HxW)                                                                   | 6dp               |
+| Large badge shape                                                                        | 8dp corner radius |
+| Large badge one digit size (HxW)                                                         | 16dp              |
+| Large badge max character count size (HxW)                                               | 16x34dp           |
+| Small badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 6x6dp             |
+| Large badge: distance from top trailing icon corner to bottom leading badge corner (HxW) | 14x12dp           |
+| Large badge padding between badge and text container                                     | 4dp               |
 
 - Max label content = **four characters, including a `+`** (the `+` indicates "more"). Label large badges with **counts or a status**. Use the recommended maximum character count so labels don't extend beyond the badge container.
 
@@ -96,18 +96,18 @@ Small badge · Large badge container · Large badge label. (Nav bar / nav rail s
 - **Stop indicator**: a **4dp circle** marking the end of a **linear determinate** indicator, to meet Material's accessibility standards. Not used for indeterminate or circular indicators. Required if the track has contrast **below 3:1** with its container or the surface behind the container.
 
 ### 3. Variants & configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Linear progress indicator | Available | Available |
-| Circular progress indicator | Available | Available |
+| Variant                     | M3        | M3 Expressive |
+|-----------------------------|-----------|---------------|
+| Linear progress indicator   | Available | Available     |
+| Circular progress indicator | Available | Available     |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Behavior | Determinate (default), Indeterminate | Available | Available |
-| Track thickness | Fixed (4dp) | Available | Available |
-| Track thickness | Configurable | -- | Available |
-| Shape | Flat (default) | Available | Available |
-| Shape | Wavy | -- | Available |
+| Category        | Configuration                        | M3        | M3 Expressive |
+|-----------------|--------------------------------------|-----------|---------------|
+| Behavior        | Determinate (default), Indeterminate | Available | Available     |
+| Track thickness | Fixed (4dp)                          | Available | Available     |
+| Track thickness | Configurable                         | --        | Available     |
+| Shape           | Flat (default)                       | Available | Available     |
+| Shape           | Wavy                                 | --        | Available     |
 
 Sizes/measurements stated in text:
 - Default track thickness **4dp**; thicker variants shown as sample measurements for makers to adjust the default.
@@ -187,14 +187,14 @@ Sizes/measurements stated in text:
 - **Container (optional)**: a **circle** providing extra contrast from body content. Show it when the loading indicator is placed **over other content**; not needed when placed directly on a surface. **Use the container with pull-to-refresh behavior.** When the container is visible, the active indicator changes color from **primary** to **on-primary-container**.
 
 ### 3. Variants & configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Loading indicator | -- | Available |
+| Variant           | M3 | M3 Expressive |
+|-------------------|----|---------------|
+| Loading indicator | -- | Available     |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Containment | Default | -- | Available |
-| Containment | Contained | -- | Available |
+| Category    | Configuration | M3 | M3 Expressive |
+|-------------|---------------|----|---------------|
+| Containment | Default       | -- | Available     |
+| Containment | Contained     | -- | Available     |
 
 Measurements: "To ensure sufficient margins, the size is **48dp** while the shape container is **38dp**." Loading indicators have a **single token set**.
 
@@ -221,8 +221,7 @@ Measurements: "To ensure sufficient margins, the size is **48dp** while the shap
 - **Contained**: active indicator → **On primary container**; container → **Primary container**.
 
 ### 8. M3 Expressive update (verbatim content)
-**May 2025** — "The loading indicator is designed to show progress that loads in under five seconds. It should replace most uses of the indeterminate circular progress indicator." **New component added to catalog.**
-Loading indicators:
+**May 2025** — "The loading indicator is designed to show progress that loads in under five seconds. It should replace most uses of the indeterminate circular progress indicator." **New component added to catalog.** Loading indicators:
 - Are used in pull-to-refresh functionality
 - Can be contained or uncontained
 - Use shape and motion to capture attention
@@ -250,10 +249,10 @@ Loading indicators:
 - Informs users of a process an app **has performed or will perform**; appears temporarily toward the bottom of the screen; must not interrupt the user's experience — people can browse page content without interacting with it.
 - Discriminator vs Dialog:
 
-| Component | Priority | User action |
-|---|---|---|
-| Snackbar | Low priority | Optional: Snackbars disappear automatically |
-| Dialog | High priority | Required: Dialogs block app usage until the user takes a dialog action or exits the dialog (if available) |
+| Component | Priority      | User action                                                                                               |
+|-----------|---------------|-----------------------------------------------------------------------------------------------------------|
+| Snackbar  | Low priority  | Optional: Snackbars disappear automatically                                                               |
+| Dialog    | High priority | Required: Dialogs block app usage until the user takes a dialog action or exits the dialog (if available) |
 
 - Use snackbars for messages that are **minimally interruptive and don't require user action**. Use a dialog for important messages requiring immediate action. **Choose the component based on the importance of the message** — this messaging strategy helps **avoid overusing snackbars**.
 - **Frequency: only one snackbar may be displayed at a time.**
@@ -332,17 +331,17 @@ Container → **Inverse surface**; Icon (optional close affordance) → **Invers
 
 ### 3. Sizes / measurements
 Plain tooltip:
-| Attribute | Value |
-|---|---|
-| Container height | 24dp |
-| Padding | 8dp |
+| Attribute        | Value |
+|------------------|-------|
+| Container height | 24dp  |
+| Padding          | 8dp   |
 
 Rich tooltip:
-| Attribute | Value |
-|---|---|
-| Top padding | 12dp |
-| Bottom padding | 8dp |
-| Left and right padding | 16dp |
+| Attribute              | Value |
+|------------------------|-------|
+| Top padding            | 12dp  |
+| Bottom padding         | 8dp   |
+| Left and right padding | 16dp  |
 
 Rich tooltip configurations (5 common): Subhead + supporting text + two buttons · Subhead + supporting text + one button · Subhead + supporting text · Supporting text + one button · Supporting text + two buttons. Headline and number of buttons are configurable.
 
@@ -400,40 +399,39 @@ Rich tooltip configurations (5 common): Subhead + supporting text + two buttons 
 - Variant discriminator: **vertical menus** = recommended for new designs (rounded corners, standard + vibrant color styles, more selection states, submenu motion); **baseline menu** = still available, works in existing products, but lacks the latest shapes, color styles, selection states, and motion.
 
 ### 2. Anatomy
-**Vertical menu (11 elements):** Menu item · Leading icon (optional) · Menu item text · Trailing icon (optional) · Badge (optional) · Trailing text (optional) · Container · Supporting text (optional) · Label text (optional) · Gap (optional) · Divider (optional).
-**Baseline menu (6 elements):** List item · List item leading icon · List item trailing icon · Container · List item trailing text · Divider.
+**Vertical menu (11 elements):** Menu item · Leading icon (optional) · Menu item text · Trailing icon (optional) · Badge (optional) · Trailing text (optional) · Container · Supporting text (optional) · Label text (optional) · Gap (optional) · Divider (optional). **Baseline menu (6 elements):** List item · List item leading icon · List item trailing icon · Container · List item trailing text · Divider.
 - **Menu items** can include label text, leading icons, trailing icons, and keyboard commands. When an item can only be used under specific conditions, it should appear **disabled rather than be removed**.
 - **Gaps (optional)**: visually divide items into distinct groups; more expressive than dividers and make the relationship between items clear. Rules: avoid changing the size of the gap; limit to **one or two** gaps per menu; **don't use gaps in scrollable menus**. Gaps are **not currently available on web**.
 - **Dividers (optional)**: more subtle separation. Use for **scrollable menus** and **text fields with a dropdown menu** where a grouped treatment isn't appropriate. **On web, use a divider** to separate menu items.
 
 ### 3. Variants & configurations
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Vertical menus | -- | Available |
-| Menu (baseline) | Available | Available |
+| Variant         | M3        | M3 Expressive |
+|-----------------|-----------|---------------|
+| Vertical menus  | --        | Available     |
+| Menu (baseline) | Available | Available     |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Color | Standard | Available | Available |
-| Color | Vibrant | -- | Available |
-| Layout | Standard | Available | Available |
-| Layout | Grouped | -- | Available |
+| Category | Configuration | M3        | M3 Expressive |
+|----------|---------------|-----------|---------------|
+| Color    | Standard      | Available | Available     |
+| Color    | Vibrant       | --        | Available     |
+| Layout   | Standard      | Available | Available     |
+| Layout   | Grouped       | --        | Available     |
 
 **Baseline menu measurements:**
-| Attribute | Value |
-|---|---|
-| Container width | 112dp min, 280dp max |
-| Corner radius | 4dp |
-| Vertical label text alignment | Center-aligned |
-| Horizontal label text alignment | Start-aligned |
-| Left/right padding | 12dp |
-| Left/right padding with-icon | 12dp |
-| List item height | 48dp |
-| Padding between elements within a list item | 12dp |
-| Divider top/bottom padding | 8dp |
-| Divider height | 1dp |
-| Divider width | Dynamic |
-| Leading/trailing icon size | 24dp |
+| Attribute                                   | Value                |
+|---------------------------------------------|----------------------|
+| Container width                             | 112dp min, 280dp max |
+| Corner radius                               | 4dp                  |
+| Vertical label text alignment               | Center-aligned       |
+| Horizontal label text alignment             | Start-aligned        |
+| Left/right padding                          | 12dp                 |
+| Left/right padding with-icon                | 12dp                 |
+| List item height                            | 48dp                 |
+| Padding between elements within a list item | 12dp                 |
+| Divider top/bottom padding                  | 8dp                  |
+| Divider height                              | 1dp                  |
+| Divider width                               | Dynamic              |
+| Leading/trailing icon size                  | 24dp                 |
 
 Baseline menus have **square corners**; vertical menus have **round corners** and expressive styling.
 
@@ -471,14 +469,11 @@ Two color mappings: **Standard** = Surface-based, lower visual emphasis; **Vibra
 - **Baseline menu** roles (9, as listed): On surface variant · On surface · **On surface — opacity: 0.08** (state layer) · Surface container · On surface variant · On surface variant · On surface variant · Surface container highest · Outline variant.
 
 ### 8. M3 Expressive update (verbatim content)
-**November 2025** — "**Vertical menus** were introduced with new shapes, color styles, selection states, and refined submenu motion. Gaps can be used for a more flexible layout on Android."
-Variants:
+**November 2025** — "**Vertical menus** were introduced with new shapes, color styles, selection states, and refined submenu motion. Gaps can be used for a more flexible layout on Android." Variants:
 - Added **vertical menus**, recommended for new designs
-- Baseline **menu** is still available
-Color styles:
+- Baseline **menu** is still available Color styles:
 - Standard
-- Vibrant
-Framing: "Vibrant colors help selected menu items stand out." A menu in the **vibrant** color style is more expressive; one with **standard** colors is more utilitarian.
+- Vibrant Framing: "Vibrant colors help selected menu items stand out." A menu in the **vibrant** color style is more expressive; one with **standard** colors is more utilitarian.
 
 **Differences from M2**
 - Color: New color mappings and compatibility with dynamic color.
@@ -503,14 +498,14 @@ Framing: "Vibrant colors help selected menu items stand out." A menu in the **vi
 - Slot targets must be **48x48dp or larger**.
 - **Keyboard navigation**:
 
-| Keys | Actions |
-|---|---|
-| Tab | Focus lands on menu |
-| Space or Enter | Closed menus: opens menu or submenu. Open menus: selects a menu item |
-| Up / Down arrows | Closed menus: opens menu. Open menus: moves focus to the next item |
-| Left / Right arrows | Opens or closes a submenu |
-| Letters | Focus moves to the next menu item starting with letter |
-| Escape | Closes menu |
+| Keys                | Actions                                                              |
+|---------------------|----------------------------------------------------------------------|
+| Tab                 | Focus lands on menu                                                  |
+| Space or Enter      | Closed menus: opens menu or submenu. Open menus: selects a menu item |
+| Up / Down arrows    | Closed menus: opens menu. Open menus: moves focus to the next item   |
+| Left / Right arrows | Opens or closes a submenu                                            |
+| Letters             | Focus moves to the next menu item starting with letter               |
+| Escape              | Closes menu                                                          |
 
 - **Labeling**: the accessibility label should be **the same as the menu item text**. Roles: Menu item text → a11y label "Preview"; **Role (Web): Menu item**; **Role (Android Views): Generic actionable element**; **Role (Jetpack Compose): Generic actionable element**. For menu items with text and an icon, mark the icon's accessibility label as **decorative** to avoid redundant verbalizations.
 
@@ -563,8 +558,7 @@ Role palettes as listed per view (ordered lists; see gaps for per-element pairin
 - **Modal date picker — day selection (12):** On surface · On surface variant · Surface container high · On surface variant · On surface variant · On surface · Primary · On surface · Primary · Primary · On surface variant · Outline variant.
 - **Modal date picker — year selection (9):** On surface · On surface variant · Surface container high · On surface variant · On surface variant · Primary · Primary · Outline variant · On surface variant.
 - **Modal date picker — range selector (14):** On surface · On surface variant · On surface variant · Surface container high · Primary · On surface variant · On surface · Primary · On surface · **Secondary container** · **On secondary container** · Outline variant · On surface variant · Primary.
-- **Modal date input (7):** On surface · On surface variant · Surface container high · On surface variant · Primary · Primary · Outline variant.
-*Inferred* (not stated per-element in the source; the ordered role lists do not align one-to-one with the anatomy order): container surface is **Surface container high** across variants; selected date uses **Primary / On primary**; in-range dates use **Secondary container / On secondary container**; dividers use **Outline variant**. Treat these as likely rather than confirmed pairings.
+- **Modal date input (7):** On surface · On surface variant · Surface container high · On surface variant · Primary · Primary · Outline variant. *Inferred* (not stated per-element in the source; the ordered role lists do not align one-to-one with the anatomy order): container surface is **Surface container high** across variants; selected date uses **Primary / On primary**; in-range dates use **Secondary container / On secondary container**; dividers use **Outline variant**. Treat these as likely rather than confirmed pairings.
 
 ### 7. Typography
 M3 vs M2: "Titles and labels are **larger** and have **increased spacing to accommodate 48dp target size**." (No type-scale role names in the text — see gaps.)
@@ -595,24 +589,24 @@ M3 vs M2: "Titles and labels are **larger** and have **increased spacing to acco
 - **Contrast**: dates should have at least **4.5:1** between the link text colors and the background.
 - **Keyboard navigation**:
 
-| Keys | Actions |
-|---|---|
-| Enter/return | Enter/return |
-| Enter/return | Closes the calendar and saves the selected date |
-| Page up/down | Move to the same date on next/previous month |
-| Home/End | Move to the first day of the month |
+| Keys                 | Actions                                          |
+|----------------------|--------------------------------------------------|
+| Enter/return         | Enter/return                                     |
+| Enter/return         | Closes the calendar and saves the selected date  |
+| Page up/down         | Move to the same date on next/previous month     |
+| Home/End             | Move to the first day of the month               |
 | Shift + Page up/down | Moves to the same date in the next/previous year |
-| Shift + M | Moves to the month list dropdown |
-| Shift + Y | Moves to the year list dropdown |
+| Shift + M            | Moves to the month list dropdown                 |
+| Shift + Y            | Moves to the year list dropdown                  |
 
 - **Labeling**: the text field's accessibility label should state the purpose of the input (e.g. event date, reservation date) and match the placeholder text when empty. Helper text below the field specifies the format (e.g. MM/DD/YYYY or YYYY/MM/DD) and acts as the field description; **default helper text is "MM/DD/YYYY"** and is customizable.
 
-| Element | A11y label | Role |
-|---|---|---|
-| Previous / next month and year | "{label}" | Button |
-| Month and year dropdowns | "{label}" | Button |
-| Days of the week | Column header | |
-| Month grid | Grid | |
+| Element                        | A11y label    | Role   |
+|--------------------------------|---------------|--------|
+| Previous / next month and year | "{label}"     | Button |
+| Month and year dropdowns       | "{label}"     | Button |
+| Days of the week               | Column header |        |
+| Month grid                     | Grid          |        |
 
 - **Screen reader verbalizations**: labels enumerate the complete date so users hear "Monday, August 17" instead of just "17" — full day, month, date, and year.
 
@@ -641,37 +635,37 @@ M3 vs M2: "Titles and labels are **larger** and have **increased spacing to acco
 ### 3. Sizes / measurements
 
 **Time picker dial — vertical** (identical values listed for **horizontal**):
-| Element | Attribute | Value |
-|---|---|---|
-| Container | Width | Dynamic |
-| Container | Height | Dynamic |
-| Container | Headline alignment | Left |
-| Container | Top/bottom padding | 24dp |
-| Container | Left/right padding | 24dp |
-| Time selector container | Width | 96dp |
-| Time selector container | Width (24h vertical) | 114dp |
-| Time selector container | Height | 80dp |
-| Period selector container | Width (vertical layout) | 52dp |
-| Period selector container | Height (vertical layout) | 80dp |
-| Period selector container | Width (horizontal layout) | 216dp |
-| Period selector container | Height (horizontal layout) | 38dp |
-| Clock dial container | Size | 256dp |
-| Clock dial selector handle | Size | 48dp |
-| Clock dial selector center | Size | 8dp |
-| Clock dial selector track | Width | 2dp |
+| Element                    | Attribute                  | Value   |
+|----------------------------|----------------------------|---------|
+| Container                  | Width                      | Dynamic |
+| Container                  | Height                     | Dynamic |
+| Container                  | Headline alignment         | Left    |
+| Container                  | Top/bottom padding         | 24dp    |
+| Container                  | Left/right padding         | 24dp    |
+| Time selector container    | Width                      | 96dp    |
+| Time selector container    | Width (24h vertical)       | 114dp   |
+| Time selector container    | Height                     | 80dp    |
+| Period selector container  | Width (vertical layout)    | 52dp    |
+| Period selector container  | Height (vertical layout)   | 80dp    |
+| Period selector container  | Width (horizontal layout)  | 216dp   |
+| Period selector container  | Height (horizontal layout) | 38dp    |
+| Clock dial container       | Size                       | 256dp   |
+| Clock dial selector handle | Size                       | 48dp    |
+| Clock dial selector center | Size                       | 8dp     |
+| Clock dial selector track  | Width                      | 2dp     |
 
 **Time picker input:**
-| Element | Attribute | Value |
-|---|---|---|
-| Container | Width | Dynamic |
-| Container | Height | Dynamic |
-| Container | Headline alignment | Left |
-| Container | Top/bottom padding | 24dp |
-| Container | Left/right padding | 24dp |
-| Time input field container | Width | 96dp |
-| Time input field container | Height | 72dp |
-| Period selector container | Width | 52dp |
-| Period selector container | Height | 72dp |
+| Element                    | Attribute          | Value   |
+|----------------------------|--------------------|---------|
+| Container                  | Width              | Dynamic |
+| Container                  | Height             | Dynamic |
+| Container                  | Headline alignment | Left    |
+| Container                  | Top/bottom padding | 24dp    |
+| Container                  | Left/right padding | 24dp    |
+| Time input field container | Width              | 96dp    |
+| Time input field container | Height             | 72dp    |
+| Period selector container  | Width              | 52dp    |
+| Period selector container  | Height             | 72dp    |
 
 Configurations: **Vertical layout (default on mobile)** and **Horizontal layout**; **24-hour dial** in vertical and horizontal layouts; **12-hour and 24-hour time picker inputs**. 24-hour selection is set **outside the time picker component, typically through system settings**.
 
@@ -691,42 +685,42 @@ Configurations: **Vertical layout (default on mobile)** and **Horizontal layout*
 
 ### 6. Color
 **Time picker dial (17 elements → 17 roles, in listed order):**
-| Element | Role |
-|---|---|
-| Label (headline) | On surface variant |
-| Time selector separator | On surface |
-| Input field | Surface container highest |
-| Input text | On surface |
-| Period selector (selected) | Tertiary container |
-| Period selector text (selected) | On tertiary container |
-| Container | Surface container high |
-| Period selector outline | Outline |
-| Period selector text | On surface |
-| Dial selector track | Primary |
-| Dial label (selected) | On primary |
-| Text buttons | Primary |
-| Icon button | On surface variant |
-| Dial label (unselected) | On surface |
-| Clock dial | Surface container highest |
-| Input text (selected) | On primary container |
-| Input field (selected) | Primary container |
+| Element                         | Role                      |
+|---------------------------------|---------------------------|
+| Label (headline)                | On surface variant        |
+| Time selector separator         | On surface                |
+| Input field                     | Surface container highest |
+| Input text                      | On surface                |
+| Period selector (selected)      | Tertiary container        |
+| Period selector text (selected) | On tertiary container     |
+| Container                       | Surface container high    |
+| Period selector outline         | Outline                   |
+| Period selector text            | On surface                |
+| Dial selector track             | Primary                   |
+| Dial label (selected)           | On primary                |
+| Text buttons                    | Primary                   |
+| Icon button                     | On surface variant        |
+| Dial label (unselected)         | On surface                |
+| Clock dial                      | Surface container highest |
+| Input text (selected)           | On primary container      |
+| Input field (selected)          | Primary container         |
 
 **Time picker input (13 elements → 13 roles, in listed order):**
-| Element | Role |
-|---|---|
-| Label (headline) | On surface variant |
-| Time selector separator | On surface |
-| Input field | Surface container highest |
-| Input text | On surface |
-| Period selector (selected) | Tertiary container |
-| Period selector text (selected) | On tertiary container |
-| Container | Surface container high |
-| Period selector outline | Outline |
-| Period selector text (unselected) | On surface |
-| Text buttons | Primary |
-| Icon button | On surface variant |
-| Input text (selected) | On primary container |
-| Input field (selected) | Primary container |
+| Element                           | Role                      |
+|-----------------------------------|---------------------------|
+| Label (headline)                  | On surface variant        |
+| Time selector separator           | On surface                |
+| Input field                       | Surface container highest |
+| Input text                        | On surface                |
+| Period selector (selected)        | Tertiary container        |
+| Period selector text (selected)   | On tertiary container     |
+| Container                         | Surface container high    |
+| Period selector outline           | Outline                   |
+| Period selector text (unselected) | On surface                |
+| Text buttons                      | Primary                   |
+| Icon button                       | On surface variant        |
+| Input text (selected)             | On primary container      |
+| Input field (selected)            | Primary container         |
 
 ### 8. Differences from M2
 - Color: New color mappings and compatibility with dynamic color (M2 selected hour and AM text were purple on a purple background; M3 selected hour and AM text are black with different background colors).
@@ -749,34 +743,30 @@ Configurations: **Vertical layout (default on mobile)** and **Horizontal layout*
 - If the input text is correctly linked, screen readers read the **component's role first, then the UI text**. The dial selector reads a selection of total hours, e.g. **"Hour 7 of 12"**.
 
 **Dial selector labels/roles:**
-| Element | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
-|---|---|---|---|
-| Hour input (input picker) | Hour | Text input | - |
-| Minutes input | Minute | Text input | - |
-| AM/PM selection | AM or PM | Radio button (in list) | Checkbox (in list) |
-| Keyboard button | Toggle input picker | Button | Button |
-| Cancel button | Cancel | Button | Button |
-| OK button | OK | Button | Button |
-| Clock dial time selection (dial selector) | {Value} Hours or minutes of {Total} | Button | - |
+| Element                                   | Accessibility label                 | Role (Wiz and Jetpack Compose) | Role (Android Views) |
+|-------------------------------------------|-------------------------------------|--------------------------------|----------------------|
+| Hour input (input picker)                 | Hour                                | Text input                     | -                    |
+| Minutes input                             | Minute                              | Text input                     | -                    |
+| AM/PM selection                           | AM or PM                            | Radio button (in list)         | Checkbox (in list)   |
+| Keyboard button                           | Toggle input picker                 | Button                         | Button               |
+| Cancel button                             | Cancel                              | Button                         | Button               |
+| OK button                                 | OK                                  | Button                         | Button               |
+| Clock dial time selection (dial selector) | {Value} Hours or minutes of {Total} | Button                         | -                    |
 
 **Input selector labels/roles:**
-| Element | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
-|---|---|---|---|
-| Hour input (input picker) | Hour | Text input | - |
-| Minutes input | Minute | Text input | - |
-| Clock button | Toggle dial picker | Button | Button |
-| Cancel button | Cancel | Button | Button |
-| OK button | OK | Button | Button |
+| Element                   | Accessibility label | Role (Wiz and Jetpack Compose) | Role (Android Views) |
+|---------------------------|---------------------|--------------------------------|----------------------|
+| Hour input (input picker) | Hour                | Text input                     | -                    |
+| Minutes input             | Minute              | Text input                     | -                    |
+| Clock button              | Toggle dial picker  | Button                         | Button               |
+| Cancel button             | Cancel              | Button                         | Button               |
+| OK button                 | OK                  | Button                         | Button               |
 
 ---
 
 ## Gaps: what is not recoverable from these source exports
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 
 - **No `md.sys.*` / `md.comp.*` token names anywhere.** All eight pages replace the token tables with a stub ("Browse the component elements, attributes, tokens, and their values"). Every color role above is the human-readable role name.

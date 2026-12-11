@@ -26,9 +26,7 @@ Published: 2020-08-26T13:00:00
 
 In previous blog posts, Nick Rout went through the basis of Material Theming and the pillars of color, typography and shape.
 
-[Building a Material Theme on Android: Color](https://material.io/blog/android-material-theme-color)
-[Building a Material Theme on Android: Typography](https://material.io/blog/android-material-theme-type)
-[Building a Material Theme on Android: Shape](https://material.io/blog/android-material-theme-shape)
+[Building a Material Theme on Android: Color](https://material.io/blog/android-material-theme-color) [Building a Material Theme on Android: Typography](https://material.io/blog/android-material-theme-type) [Building a Material Theme on Android: Shape](https://material.io/blog/android-material-theme-shape)
 
 This post is going to build upon that to see how we can adapt our apps to support dark themes.
 

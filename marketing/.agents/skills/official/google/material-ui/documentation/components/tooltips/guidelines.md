@@ -39,11 +39,9 @@ _Plain and rich tooltips serve different purposes_
 
 A tooltip provides additional context for a UI element. 
 
-**Plain tooltips**
-Plain tooltips briefly describe a UI element. They're best used for labelling UI elements with no text, like icon-only buttons and fields.
+**Plain tooltips** Plain tooltips briefly describe a UI element. They're best used for labelling UI elements with no text, like icon-only buttons and fields.
 
-**Rich tooltips**
-Rich tooltips provide additional context about a UI element. They can optionally contain a subhead, buttons, and hyperlinks.
+**Rich tooltips** Rich tooltips provide additional context about a UI element. They can optionally contain a subhead, buttons, and hyperlinks.
 
 Rich tooltips are best used for longer text like definitions or explanations.
 
@@ -134,11 +132,9 @@ _Plain tooltip with a 4dp distance between the target and tooltip_
 
 By default, rich tooltips are positioned to the bottom right of the parent element. They adjust position to avoid going off screen.  Tooltips shouldn't cover the parent element. 
 
-**Dynamic positioning**
-The position of the tooltip adjusts in increments of 8dp to avoid going off-screen.
+**Dynamic positioning** The position of the tooltip adjusts in increments of 8dp to avoid going off-screen.
 
-**Desktop placement**
-On desktop, tooltips may appear centered below the parent element and remain visible while moving within the target region.
+**Desktop placement** On desktop, tooltips may appear centered below the parent element and remain visible while moving within the target region.
 
 ![A rich tooltip in 4 different corners. It   changes position to remain fully on screen.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fme6riq0z-15.png?alt=media&token=0b5c26d7-7287-4e8e-a53b-26450413f75a>)
 

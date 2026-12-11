@@ -2,8 +2,7 @@
 
 ## When This Applies
 
-This guide applies when the Java source contains imports matching `com.google.inject.*`.
-This covers Google Guice core, Guice multibindings, and Guice servlet.
+This guide applies when the Java source contains imports matching `com.google.inject.*`. This covers Google Guice core, Guice multibindings, and Guice servlet.
 
 ## Key Rules
 
@@ -17,8 +16,7 @@ class Foo @Inject constructor(private val bar: Bar)
 
 ### 2. @Provides methods in Modules
 
-Keep `@Provides` methods as regular functions. Guice modules extend `AbstractModule`,
-so override `configure()` as usual.
+Keep `@Provides` methods as regular functions. Guice modules extend `AbstractModule`, so override `configure()` as usual.
 
 ### 3. Module.configure() override
 
@@ -30,8 +28,7 @@ bind(Foo::class.java).to(FooImpl::class.java)
 
 ### 4. @Named qualifier — annotation site targets
 
-In Kotlin, `@Named` on constructor parameters needs a site target to reach the
-parameter (not the field or property). Use `@param:Named` for constructor injection:
+In Kotlin, `@Named` on constructor parameters needs a site target to reach the parameter (not the field or property). Use `@param:Named` for constructor injection:
 
 ```kotlin
 class Foo @Inject constructor(
@@ -39,19 +36,15 @@ class Foo @Inject constructor(
 )
 ```
 
-When used on function parameters (e.g., in `@Provides` methods), no site target
-is needed.
+When used on function parameters (e.g., in `@Provides` methods), no site target is needed.
 
 ### 5. @Singleton scope
 
-Preserve `@Singleton` exactly. It can be placed on the class declaration or in
-module bindings via `.in(Singleton::class.java)`.
+Preserve `@Singleton` exactly. It can be placed on the class declaration or in module bindings via `.in(Singleton::class.java)`.
 
 ### 6. Provider<T>
 
-`Provider<T>` can stay as-is for lazy or scoped injection. Where the only purpose
-is deferred initialization, Kotlin's `lazy` delegation can be used as an alternative
-outside of Guice-managed contexts.
+`Provider<T>` can stay as-is for lazy or scoped injection. Where the only purpose is deferred initialization, Kotlin's `lazy` delegation can be used as an alternative outside of Guice-managed contexts.
 
 ---
 
@@ -156,10 +149,7 @@ class OrderService @Inject constructor(
 Key changes:
 - `@Inject` moves before the `constructor` keyword in the primary constructor.
 - Constructor parameters become `private val` in the primary constructor.
-- `@Named("region")` uses `@param:Named` site target so the annotation reaches the
-  constructor parameter rather than the Kotlin property.
-- `.in(Singleton.class)` becomes `` .`in`(Singleton::class.java) `` — `in` is a
-  reserved keyword in Kotlin and must be escaped with backticks.
-- The lambda in `getOrFetch` uses Kotlin's trailing lambda syntax instead of an
-  anonymous inner class.
+- `@Named("region")` uses `@param:Named` site target so the annotation reaches the constructor parameter rather than the Kotlin property.
+- `.in(Singleton.class)` becomes `` .`in`(Singleton::class.java) `` — `in` is a reserved keyword in Kotlin and must be escaped with backticks.
+- The lambda in `getOrFetch` uses Kotlin's trailing lambda syntax instead of an anonymous inner class.
 - String concatenation `"/orders/" + id` becomes a string template `"/orders/$id"`.

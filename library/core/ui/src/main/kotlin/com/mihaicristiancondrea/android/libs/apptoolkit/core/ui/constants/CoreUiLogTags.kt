@@ -19,7 +19,5 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
 /** Logcat tags for UI components in `:library:core:ui`. */
 internal object CoreUiLogTags {
-    const val AD_BANNER: String = "AdBanner"
-    const val AD_SLOT: String = "AdSlot"
     const val INFO_MESSAGE_SECTION: String = "InfoMessageSection"
 }

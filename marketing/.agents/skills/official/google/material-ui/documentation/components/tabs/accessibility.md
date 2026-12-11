@@ -89,11 +89,11 @@ On arrow/tab in a tab menu, the active indicator appears on the first interactiv
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Arrow | Focus lands on the next available navigation destination |
-| Space / Enter | Activates the focused navigation destination |
-| Arrow | Allows navigation through menu items |
+| Keys          | Actions                                                  |
+|---------------|----------------------------------------------------------|
+| Arrow         | Focus lands on the next available navigation destination |
+| Space / Enter | Activates the focused navigation destination             |
+| Arrow         | Allows navigation through menu items                     |
 
 ## Labeling elements
 

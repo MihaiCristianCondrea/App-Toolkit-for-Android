@@ -4,19 +4,13 @@
 
 Screen tracking should describe meaningful user-visible destinations.
 
-Modern Android apps often use a single Activity with Compose navigation, so explicit screen tracking
-is frequently necessary.
+Modern Android apps often use a single Activity with Compose navigation, so explicit screen tracking is frequently necessary.
 
 ## App Toolkit
 
-For App Toolkit hosts, wrap every meaningful destination in `ScreenHost(screen = ...)`, with the
-screen's stable `TrackedScreen`. It is the one screen-tracking call.
+For App Toolkit hosts, wrap every meaningful destination in `ScreenHost(screen = ...)`, with the screen's stable `TrackedScreen`. It is the one screen-tracking call.
 
-It reports a screen view per visit: when the destination becomes visible and active (its
-lifecycle reaches `RESUMED`), not when it enters composition. A screen that only animates, is
-kept for a back gesture, or sits under an overlay is not reported; rotating keeps the visit;
-returning from another tab, a page or the background starts a new one; each pane of a list-detail
-layout reports its own visits.
+It reports a screen view per visit: when the destination becomes visible and active (its lifecycle reaches `RESUMED`), not when it enters composition. A screen that only animates, is kept for a back gesture, or sits under an overlay is not reported; rotating keeps the visit; returning from another tab, a page or the background starts a new one; each pane of a list-detail layout reports its own visits.
 
 ## Track destinations, not recompositions
 
@@ -64,8 +58,7 @@ Dynamic screen names create high cardinality and can expose private information.
 
 ## Bottom sheets and dialogs
 
-Track a bottom sheet as a screen only when it behaves like a meaningful destination with enough
-interaction or content to justify separate analysis.
+Track a bottom sheet as a screen only when it behaves like a meaningful destination with enough interaction or content to justify separate analysis.
 
 Examples that may deserve screen tracking:
 
@@ -96,16 +89,15 @@ Look for:
 
 ## Screen state
 
-App Toolkit's `ScreenHost(status = ...)` reports bounded states, at the start of each visit and
-when the label changes, such as:
+App Toolkit's `ScreenHost(status = ...)` sends `screen_state` (`screen`, `state`) only for the states worth counting:
 
 ```text
-loading
-success
-no_data
 error
+no_data
 ```
 
-Use it when state transitions are useful for product or reliability analysis.
+`loading` and `success` are never sent: every visit loads, and a visit with content is the `screen_view` itself. Each state is sent once per visit, and again only after it changed in between. A feature's own `TrackedStatus` opts a label in by overriding `isReported`.
+
+Use it when errors and empty results are useful for product or reliability analysis.
 
 Do not treat screen state events as a substitute for product outcome events.

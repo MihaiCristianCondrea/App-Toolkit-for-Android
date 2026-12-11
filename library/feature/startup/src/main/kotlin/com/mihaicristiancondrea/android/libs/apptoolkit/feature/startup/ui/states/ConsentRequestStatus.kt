@@ -21,8 +21,8 @@ import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.TrackedStatus
 
 /**
- * Where the startup screen's consent request stands, reported as its `screen_state`: `loading`
- * until consent settles, then `success`.
+ * Where the startup screen's consent request stands, the screen's tracked status: `loading` until
+ * consent settles, then `success`. Neither is sent as `screen_state`.
  */
 @Immutable
 sealed interface ConsentRequestStatus : TrackedStatus {

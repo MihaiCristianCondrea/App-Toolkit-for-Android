@@ -59,9 +59,7 @@ You can think of Material Theming as a design system for creating design systems
 
 Nick Rout goes in depth into each of the three sub-systems in the following posts:
 
-[Building a Material Theme on Android: Color](https://material.io/blog/android-material-theme-color)
-[Building a Material Theme on Android: Typography](https://material.io/blog/android-material-theme-type)
-[Building a Material Theme on Android: Shape](https://material.io/blog/android-material-theme-shape)
+[Building a Material Theme on Android: Color](https://material.io/blog/android-material-theme-color) [Building a Material Theme on Android: Typography](https://material.io/blog/android-material-theme-type) [Building a Material Theme on Android: Shape](https://material.io/blog/android-material-theme-shape)
 
 ## Dark Theme
 

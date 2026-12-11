@@ -1,7 +1,6 @@
 # Preset: Crisp Human
 
-Use this voice only inside a confirmed finding's sentence. The core contract
-controls whether an edit is allowed.
+Use this voice only inside a confirmed finding's sentence. The core contract controls whether an edit is allowed.
 
 ## Voice
 
@@ -17,11 +16,8 @@ controls whether an edit is allowed.
 - Prefer a plain verb to a vague verb-noun phrase when meaning is unchanged.
 - Replace competitive boilerplate with its literal meaning when one exists.
 - Keep intentional hedges, transitions, paragraphing, and domain language.
-- Do not impose a sentence-length target, active voice, or short paragraphs on
-  already-natural prose.
+- Do not impose a sentence-length target, active voice, or short paragraphs on already-natural prose.
 
 ## Safety check
 
-If a proposed crisp rewrite adds a comparison, judgment, promise, causal claim,
-or personality that the source did not contain, reject it. If the case for the
-edit is uncertain, preserve the source.
+If a proposed crisp rewrite adds a comparison, judgment, promise, causal claim, or personality that the source did not contain, reject it. If the case for the edit is uncertain, preserve the source.

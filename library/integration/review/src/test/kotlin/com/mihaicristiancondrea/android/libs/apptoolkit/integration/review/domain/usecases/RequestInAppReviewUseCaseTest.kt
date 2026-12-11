@@ -25,7 +25,11 @@ import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -114,6 +118,55 @@ class RequestInAppReviewUseCaseTest {
         coVerify(exactly = 1) { reviewRepository.launchReview(host.activity) }
         coVerify(exactly = 0) { reviewRepository.setHasPromptedReview(any()) }
         coVerify(exactly = 1) { reviewRepository.incrementSessionCount() }
+    }
+
+    @Test
+    fun `cancellation after launch still persists prompted flag and session count`() = runTest {
+        every { reviewRepository.sessionCount() } returns flowOf(3)
+        every { reviewRepository.hasPromptedReview() } returns flowOf(false)
+        coEvery { reviewRepository.isReviewAvailable(host.activity) } returns true
+
+        val launched = CompletableDeferred<Unit>()
+        var callerJob: Job? = null
+        coEvery { reviewRepository.launchReview(host.activity) } coAnswers {
+            launched.complete(Unit)
+            callerJob?.cancel()
+            true
+        }
+
+        var outcome: ReviewOutcome? = null
+        callerJob = launch {
+            outcome = useCase(host = host)
+        }
+        launched.await()
+        callerJob.join()
+
+        assertEquals(ReviewOutcome.Launched, outcome)
+        coVerify(exactly = 1) { reviewRepository.setHasPromptedReview(value = true) }
+        coVerify(exactly = 1) { reviewRepository.incrementSessionCount() }
+    }
+
+    @Test
+    fun `cancellation before launch does not increment session count or mark prompted`() = runTest {
+        every { reviewRepository.sessionCount() } returns flowOf(3)
+        every { reviewRepository.hasPromptedReview() } returns flowOf(false)
+
+        val checking = CompletableDeferred<Unit>()
+        coEvery { reviewRepository.isReviewAvailable(host.activity) } coAnswers {
+            checking.complete(Unit)
+            awaitCancellation()
+        }
+
+        val job = launch {
+            useCase(host = host)
+        }
+        checking.await()
+        job.cancel()
+        job.join()
+
+        coVerify(exactly = 0) { reviewRepository.launchReview(any()) }
+        coVerify(exactly = 0) { reviewRepository.setHasPromptedReview(any()) }
+        coVerify(exactly = 0) { reviewRepository.incrementSessionCount() }
     }
 }
 

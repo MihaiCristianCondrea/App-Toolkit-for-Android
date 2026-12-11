@@ -18,19 +18,19 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.developerOptionsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.ShellPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.AccessoryMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.ShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AccessoryMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.flow
@@ -43,7 +43,6 @@ import org.koin.dsl.module
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 class DeveloperOptionsViewModelTest {
     companion object {
@@ -63,7 +62,7 @@ class DeveloperOptionsViewModelTest {
     private fun advance() = dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
 
     private fun savedEvents(): List<AnalyticsEvent> =
-        telemetry.loggedEvents.filter { event -> event.name == SettingsAnalytics.Events.ACTION }
+        telemetry.loggedEvents.filter { event -> event.name == SettingsAnalytics.Events.SETTING_CHANGE }
 
     @Test
     fun `Koin uses the repository passed by the host screen`() = runTest(context = dispatcherExtension.testDispatcher) {
@@ -100,7 +99,7 @@ class DeveloperOptionsViewModelTest {
                     AnalyticsValue.Str(value = "bottom_accessory"),
                     AnalyticsValue.Str(value = "start_override"),
                 ),
-                savedEvents().map { it.params[SettingsAnalytics.Params.PREFERENCE_KEY] },
+                savedEvents().map { it.params[SettingsAnalytics.Params.SETTING] },
             )
             assertTrue(viewModel.messages.value.isEmpty())
         }
@@ -119,11 +118,10 @@ class DeveloperOptionsViewModelTest {
             assertTrue(viewModel.messages.value.single().isError)
             assertTrue(savedEvents().isEmpty())
             assertEquals(1, telemetry.viewModelErrors.size)
-            val error = telemetry.loggedEvents.single { it.name == "vm_op_error" }
-            assertEquals(
-                AnalyticsValue.Str(value = "layout"),
-                error.params[SettingsAnalytics.Params.PREFERENCE_KEY],
-            )
+            // The failure is a crash-report breadcrumb, never an analytics event.
+            assertTrue(telemetry.loggedEvents.none { it.name == "vm_op_error" })
+            val error = telemetry.failedOperations().single()
+            assertEquals("layout", error.attributes[SettingsAnalytics.Params.SETTING])
 
             repository.failure = null
             viewModel.onEvent(event = event)
@@ -179,7 +177,7 @@ class DeveloperOptionsViewModelTest {
             assertEquals(ShellLayoutMode.Rail, viewModel.state.value.settings.layoutMode)
             val message = viewModel.messages.value.single()
             assertTrue(message.isError)
-            assertEquals(UiText.StringResource(resourceId = CoreUiR.string.try_again), message.actionLabel)
+            assertTrue(message.isRetry)
             assertEquals(1, telemetry.viewModelErrors.size)
 
             viewModel.onEvent(event = DeveloperOptionsEvent.Load)

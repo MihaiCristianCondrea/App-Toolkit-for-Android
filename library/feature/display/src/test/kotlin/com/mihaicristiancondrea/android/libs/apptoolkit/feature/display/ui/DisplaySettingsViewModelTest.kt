@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -71,7 +71,7 @@ class DisplaySettingsViewModelTest {
 
         assertEquals(
             DisplaySettings(
-                themeMode = "dark",
+                themeMode = ThemeMode.DARK,
                 dynamicColors = true,
                 bouncyButtons = false,
                 showBottomBarLabels = true,
@@ -90,9 +90,7 @@ class DisplaySettingsViewModelTest {
 
         assertTrue(assertIs<Loadable.Failed>(viewModel.state.value.settings).retryable)
         assertTrue(
-            telemetryRepository.loggedEvents.any { event ->
-                event.name == "vm_op_error" && event.params["action"] == AnalyticsValue.Str("observePreferences")
-            }
+            telemetryRepository.failedOperations().any { operation -> operation.action == "observePreferences" }
         )
     }
 
@@ -115,7 +113,7 @@ class DisplaySettingsViewModelTest {
         viewModel.onEvent(DisplaySettingsEvent.Load)
         advance()
 
-        assertEquals("dark", viewModel.readySettings().themeMode)
+        assertEquals(ThemeMode.DARK, viewModel.readySettings().themeMode)
     }
 
     @Test
@@ -123,7 +121,7 @@ class DisplaySettingsViewModelTest {
         val viewModel = createViewModel()
         advance()
 
-        viewModel.onEvent(DisplaySettingsEvent.ThemeModeChanged("light"))
+        viewModel.onEvent(DisplaySettingsEvent.ThemeModeChanged(ThemeMode.LIGHT))
         viewModel.onEvent(DisplaySettingsEvent.DynamicColorsChanged(false))
         viewModel.onEvent(DisplaySettingsEvent.BouncyButtonsChanged(true))
         viewModel.onEvent(DisplaySettingsEvent.BottomBarLabelsChanged(false))
@@ -133,7 +131,7 @@ class DisplaySettingsViewModelTest {
 
         assertEquals(
             DisplaySettings(
-                themeMode = "light",
+                themeMode = ThemeMode.LIGHT,
                 dynamicColors = false,
                 bouncyButtons = true,
                 showBottomBarLabels = false,
@@ -159,9 +157,7 @@ class DisplaySettingsViewModelTest {
         assertTrue(message.isError)
         assertEquals(CoreUiR.string.screen_error_generic, (message.text as UiText.StringResource).resourceId)
         assertTrue(
-            telemetryRepository.loggedEvents.any { event ->
-                event.name == "vm_op_error" && event.params["action"] == AnalyticsValue.Str("setBouncyButtons")
-            }
+            telemetryRepository.failedOperations().any { operation -> operation.action == "setBouncyButtons" }
         )
     }
 
@@ -171,7 +167,7 @@ class DisplaySettingsViewModelTest {
         val viewModel = createViewModel()
         advance()
 
-        viewModel.onEvent(DisplaySettingsEvent.ThemeModeChanged("light"))
+        viewModel.onEvent(DisplaySettingsEvent.ThemeModeChanged(ThemeMode.LIGHT))
         advance()
 
         val message = viewModel.messages.value.single()
@@ -208,12 +204,12 @@ class DisplaySettingsViewModelTest {
     private class FakeThemePreferencesRepository : ThemePreferencesRepository {
         var readFailure: Throwable? = null
         var writeFailure: Throwable? = null
-        private val mode = MutableStateFlow("dark")
+        private val mode = MutableStateFlow(ThemeMode.DARK)
         private val dynamic = MutableStateFlow(true)
 
         override val preferencesState: Flow<ThemePreferencesState> = emptyFlow()
 
-        override val themeMode: Flow<String>
+        override val themeMode: Flow<ThemeMode>
             get() {
                 val failure = readFailure ?: return mode
                 return flow { throw failure }
@@ -221,7 +217,7 @@ class DisplaySettingsViewModelTest {
 
         override val dynamicColors: Flow<Boolean> = dynamic
 
-        override suspend fun selectThemeMode(mode: String) = write { this.mode.value = mode }
+        override suspend fun selectThemeMode(mode: ThemeMode) = write { this.mode.value = mode }
 
         override suspend fun setAmoledMode(enabled: Boolean) = Unit
 

@@ -1,13 +1,9 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill guides the setup of Dagger-Hilt for Dependency Injection in an
-Android project, specifically using **Gradle Kotlin DSL (`gradle.kts`)** ,
-**Version Catalogs (`libs.versions.toml`)** , and **KSP (Kotlin Symbol
-Processing)**.
+This skill guides the setup of Dagger-Hilt for Dependency Injection in an Android project, specifically using **Gradle Kotlin DSL (`gradle.kts`)** , **Version Catalogs (`libs.versions.toml`)** , and **KSP (Kotlin Symbol Processing)**.
 
-Setting up Hilt in `gradle.kts` can be error-prone. Using KSP is the modern best
-practice as it is faster than KAPT.
+Setting up Hilt in `gradle.kts` can be error-prone. Using KSP is the modern best practice as it is faster than KAPT.
 
 > [!IMPORTANT]
 > **Important:** **Knowledge Base Lookup** : Before applying this skill, you **MUST** check the Knowledge Base (KB) for repository-specific dependency management patterns and Hilt usage guidelines. KIs may contain updated versions or specific conventions for the target project.
@@ -19,8 +15,7 @@ practice as it is faster than KAPT.
 
 ## Step 1: Update `libs.versions.toml`
 
-Add the Hilt and KSP versions, libraries, and plugins to your
-`gradle/libs.versions.toml` file.
+Add the Hilt and KSP versions, libraries, and plugins to your `gradle/libs.versions.toml` file.
 
 > [!NOTE]
 > **Note:** **Check Existing KSP**: Before adding KSP, check if the project already uses it. If it does, use the existing version and ensure it matches the project's Kotlin version.
@@ -62,8 +57,7 @@ plugins {
 
 ## Step 3: Update App-level `build.gradle.kts`
 
-Apply the plugins and add the dependencies in your app module's
-`build.gradle.kts` (usually `app/build.gradle.kts`).
+Apply the plugins and add the dependencies in your app module's `build.gradle.kts` (usually `app/build.gradle.kts`).
 
 ```kotlin
 // app/build.gradle.kts
@@ -82,8 +76,7 @@ dependencies {
 
 ## Step 3.5: Multi-module Setup (Optional)
 
-If your project has multiple modules (e.g., `feature`, `data`, `core`), follow
-these rules:
+If your project has multiple modules (e.g., `feature`, `data`, `core`), follow these rules:
 
 - **Root** : Ensure plugins are declared with `apply false` in the root `build.gradle.kts` (Step 2).
 - **Feature/Library Modules** : In each module that uses Hilt annotations (like `@Inject` or `@Provides`):
@@ -94,8 +87,7 @@ these rules:
 
 ## Step 4: Perform Gradle Sync
 
-After modifying the build files, you **MUST** perform a Gradle sync to enable
-Hilt dependencies.
+After modifying the build files, you **MUST** perform a Gradle sync to enable Hilt dependencies.
 
 ## Step 5: Create Application Class
 
@@ -124,8 +116,7 @@ Register your custom `Application` class in the `AndroidManifest.xml`.
 
 ## Step 7: Annotate Hosting Activity
 
-Any Activity that hosts Hilt-injected Composables or Fragments must be annotated
-with `@AndroidEntryPoint`.
+Any Activity that hosts Hilt-injected Composables or Fragments must be annotated with `@AndroidEntryPoint`.
 
 ```kotlin
 import dagger.hilt.android.AndroidEntryPoint
@@ -139,8 +130,7 @@ class MainActivity : ComponentActivity() {
 
 ## Step 8: Basic Usage (iOS Analogy)
 
-After setup, use these annotations to inject dependencies. In iOS, you might
-have used Resolver or Swinject; in Android, Hilt automates this.
+After setup, use these annotations to inject dependencies. In iOS, you might have used Resolver or Swinject; in Android, Hilt automates this.
 
 ### ViewModel Injection
 

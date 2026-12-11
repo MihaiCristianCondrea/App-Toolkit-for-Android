@@ -26,12 +26,12 @@ Split buttons open a menu to give people more options related to an action
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#split-button |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
-| LIT_IMPLEMENTATION | Web: Expressive | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SplitButtonLayout(kotlin.Function0,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.unit.Dp) |
+| Type                   | Resource                                | Status      | URL                                                                                                                                                                                                     |
+|------------------------|-----------------------------------------|-------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#split-button                                                                                   |
+| FIGMA                  | Design Kit (Figma)                      | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                                                                                                                |
+| LIT_IMPLEMENTATION     | Web: Expressive                         | UNAVAILABLE |                                                                                                                                                                                                         |
+| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive             | AVAILABLE   | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#SplitButtonLayout(kotlin.Function0,kotlin.Function0,androidx.compose.ui.Modifier,androidx.compose.ui.unit.Dp) |
 
 ## M3 Expressive update
 

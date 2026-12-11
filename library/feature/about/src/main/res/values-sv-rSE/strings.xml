@@ -25,19 +25,14 @@
     <string name="device_info">Enhetsinformation</string>
     <string name="device_model">Enhetsmodell</string>
     <string name="google_play_services_version">Version av Google Play-tjänster</string>
-    <string name="help_and_feedback">Hjälp och feedback</string>
     <string name="manufacturer">Tillverkare</string>
     <string name="oss_license_title">Öppen källkodslicenser</string>
     <string name="release">Utgåva</string>
-    <string name="settings">Inställningar</string>
     <string name="settings_placeholder_description">Inga inställningar valda. Välj ett alternativ för att se detaljer här.</string>
-    <string name="share">Dela</string>
     <string name="snack_copied_to_clipboard">Kopierat till urklipp</string>
     <string name="snack_copy_failed">Det gick inte att kopiera till urklipp</string>
     <string name="snack_device_info_copied">Enhetsinformation kopierad till urklipp</string>
     <string name="snack_device_info_failed">Det gick inte att läsa in enhetsinformation</string>
     <string name="summary_preference_settings_oss">Licensinformation för programvara med öppen källkod</string>
-    <string name="summary_share_message">Kolla in den här fantastiska appen som jag använder. Den har några riktigt coola funktioner som du kanske tycker är intressanta. Du kan ladda ner den från Play Store på: %1$s</string>
-    <string name="updates">Uppdateringar</string>
     <string name="snack_seasonal_themes_unlocked">Säsongsteman och utvecklaralternativ har låsts upp</string>
 </resources>

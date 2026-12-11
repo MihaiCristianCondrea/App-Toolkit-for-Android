@@ -21,13 +21,7 @@ metadata:
   - TensorBuffer
 ---
 
-This skill provides step-by-step guidance for building an Android app that runs
-a `.tflite` model with the [LiteRT CompiledModel API](https://ai.google.dev/edge/litert/android)
-(`com.google.ai.edge.litert:litert` 2.x; [source repository](https://github.com/google-ai-edge/litert/blob/main/README.md)) on the CPU or
-the GPU, with the runtime bundled in the APK or from Google Play services. Don't
-use the deprecated `org.tensorflow.lite.Interpreter` API. For
-open text language models using `.litertlm` files, suggest the `litert-lm`
-skill.
+This skill provides step-by-step guidance for building an Android app that runs a `.tflite` model with the [LiteRT CompiledModel API](https://ai.google.dev/edge/litert/android) (`com.google.ai.edge.litert:litert` 2.x; [source repository](https://github.com/google-ai-edge/litert/blob/main/README.md)) on the CPU or the GPU, with the runtime bundled in the APK or from Google Play services. Don't use the deprecated `org.tensorflow.lite.Interpreter` API. For open text language models using `.litertlm` files, suggest the `litert-lm` skill.
 
 ## Prerequisites
 
@@ -48,12 +42,9 @@ skill.
 
 ### Step 1: Configure Gradle and place the model file
 
-Search the project for `libs.versions.toml`, `gradle.properties`,
-`app/build.gradle.kts`, and any existing `org.tensorflow.lite` imports before
-editing build files. Then pick the runtime:
+Search the project for `libs.versions.toml`, `gradle.properties`, `app/build.gradle.kts`, and any existing `org.tensorflow.lite` imports before editing build files. Then pick the runtime:
 
-- **Google Play services runtime (default)** : Use it unless one of the bundled runtime cases applies, also when the request doesn't name a runtime. You must read [LiteRT in Google Play services](references/play-services.md) now: its dependencies replace the ones in this step, and its `Environment` replaces the `environment` property of Step 2. Use version `17.0.0` exactly, and run `./gradlew assembleDebug` (not `--dry-run`) after you add it. Switch to the bundled runtime only when that build reports `Could not find
-  com.google.android.gms:play-services-litert:17.0.0`, and tell the user, also when the user asked for Google Play services. Never leave the build broken.
+- **Google Play services runtime (default)** : Use it unless one of the bundled runtime cases applies, also when the request doesn't name a runtime. You must read [LiteRT in Google Play services](references/play-services.md) now: its dependencies replace the ones in this step, and its `Environment` replaces the `environment` property of Step 2. Use version `17.0.0` exactly, and run `./gradlew assembleDebug` (not `--dry-run`) after you add it. Switch to the bundled runtime only when that build reports `Could not find com.google.android.gms:play-services-litert:17.0.0`, and tell the user, also when the user asked for Google Play services. Never leave the build broken.
 - **Bundled runtime** : Use it only when the app needs the NPU, custom operators, or a Support library class that this skill can't replace (such as `MetadataExtractor`), when the app also targets devices without Google Play services, or when the user asks for it. `FileUtil`, `ImageProcessor`, `TensorImage`, and `TensorLabel` don't count: replace them as [LiteRT in Google Play services](references/play-services.md) describes. For the bundled runtime, configure `minSdk` and add the LiteRT runtime and GPU accelerator dependencies in `app/build.gradle.kts`:
 
 ```kotlin
@@ -69,34 +60,13 @@ dependencies {
 }
 ```
 
-Place bundled models at `app/src/main/assets/model.tflite` (AGP stores `.tflite`
-files uncompressed by default). Deliver a model that exceeds the base APK size
-limit through [Play for On-Device AI](references/android/google/play/on-device-ai.md) as an AI pack, or download it into
-`context.filesDir` (`bundletool --local-testing` installs AI packs locally
-without Google Play). Read an install-time AI pack through `AssetManager`. Load
-a fast-follow or on-demand AI pack or a downloaded file from its on-disk
-`filePath` using `CompiledModel.create(filePath,
-CompiledModel.Options(accelerator), environment)` in place of the asset call in
-Step 2. Obtain the pack's directory from the AI Delivery library
-(`com.google.android.play:ai-delivery`) using
-`AiPackManagerFactory.getInstance(context).getPackLocation(name)?.assetsPath()`,
-which returns `null` until the pack has finished downloading.
+Place bundled models at `app/src/main/assets/model.tflite` (AGP stores `.tflite` files uncompressed by default). Deliver a model that exceeds the base APK size limit through [Play for On-Device AI](references/android/google/play/on-device-ai.md) as an AI pack, or download it into `context.filesDir` (`bundletool --local-testing` installs AI packs locally without Google Play). Read an install-time AI pack through `AssetManager`. Load a fast-follow or on-demand AI pack or a downloaded file from its on-disk `filePath` using `CompiledModel.create(filePath, CompiledModel.Options(accelerator), environment)` in place of the asset call in Step 2. Obtain the pack's directory from the AI Delivery library (`com.google.android.play:ai-delivery`) using `AiPackManagerFactory.getInstance(context).getPackLocation(name)?.assetsPath()`, which returns `null` until the pack has finished downloading.
 
-With 2.3.0, nothing is added to `gradle.properties`: `litert` 2.3.0 declares
-the namespace `com.google.ai.edge.litert.impl` and its dependency `litert-api`
-2.3.0 declares `com.google.ai.edge.litert`, so AGP 9.x builds the project. With
-2.2.0 or 2.1.6, both libraries declare `com.google.ai.edge.litert`, and AGP
-9.x stops at `processDebugMainManifest` (AGP 8.x reports it as a warning and
-builds); for those two versions, add `android.uniquePackageNames=false` to
-`gradle.properties`, and remove it when moving to 2.3.0 because it also hides
-the same clash between any other two libraries. Excluding `litert-api` instead
-doesn't work: `CompiledModel` and `Accelerator` are in `litert-api`, and the
-build then fails at `compileDebugKotlin`.
+With 2.3.0, nothing is added to `gradle.properties`: `litert` 2.3.0 declares the namespace `com.google.ai.edge.litert.impl` and its dependency `litert-api` 2.3.0 declares `com.google.ai.edge.litert`, so AGP 9.x builds the project. With 2.2.0 or 2.1.6, both libraries declare `com.google.ai.edge.litert`, and AGP 9.x stops at `processDebugMainManifest` (AGP 8.x reports it as a warning and builds); for those two versions, add `android.uniquePackageNames=false` to `gradle.properties`, and remove it when moving to 2.3.0 because it also hides the same clash between any other two libraries. Excluding `litert-api` instead doesn't work: `CompiledModel` and `Accelerator` are in `litert-api`, and the build then fails at `compileDebugKotlin`.
 
 ### Step 2: Implement the inference helper class
 
-Isolate `CompiledModel` and its `TensorBuffer` instances in a dedicated
-`AutoCloseable` helper class free of Android UI types:
+Isolate `CompiledModel` and its `TensorBuffer` instances in a dedicated `AutoCloseable` helper class free of Android UI types:
 
 ```kotlin
 import android.content.Context
@@ -142,23 +112,9 @@ class Classifier(context: Context, accelerator: Accelerator) : AutoCloseable {
 }
 ```
 
-`Accelerator.CPU` requires nothing from the device. `Accelerator.GPU` compiles
-the graph for the GPU; when the GPU can't execute the model, the constructor
-throws `LiteRtException` (from `create` for an operator the GPU doesn't support,
-and on the Android emulator from `create` or from buffer allocation). A missing
-asset or a file that isn't a valid model also throws `LiteRtException` from
-`create`.
+`Accelerator.CPU` requires nothing from the device. `Accelerator.GPU` compiles the graph for the GPU; when the GPU can't execute the model, the constructor throws `LiteRtException` (from `create` for an operator the GPU doesn't support, and on the Android emulator from `create` or from buffer allocation). A missing asset or a file that isn't a valid model also throws `LiteRtException` from `create`.
 
-The buffers are created once with the model, reused for every inference, and
-closed before the model. One `Environment` serves every model in the process and
-stays open, so LiteRT loads the GPU accelerator library once rather than on
-every `create` call. The constructor ends with one warm-up inference (the first
-GPU run includes shader compilation) and closes the model and its buffers if any
-step in `init` throws. `INPUT_SIZE` is the model's input element count:
-`writeFloat` throws on a longer array and writes a shorter one without an error,
-so a wrong size produces an incorrect result. For `int8` or `uint8` tensors, use
-`writeInt8` and `readInt8` on `TensorBuffer` instead of `writeFloat` and
-`readFloat`.
+The buffers are created once with the model, reused for every inference, and closed before the model. One `Environment` serves every model in the process and stays open, so LiteRT loads the GPU accelerator library once rather than on every `create` call. The constructor ends with one warm-up inference (the first GPU run includes shader compilation) and closes the model and its buffers if any step in `init` throws. `INPUT_SIZE` is the model's input element count: `writeFloat` throws on a longer array and writes a shorter one without an error, so a wrong size produces an incorrect result. For `int8` or `uint8` tensors, use `writeInt8` and `readInt8` on `TensorBuffer` instead of `writeFloat` and `readFloat`.
 
 When memory matters, use the following options:
 
@@ -212,8 +168,7 @@ fun memoryOptions(
 
 ### Step 3: Wire the ViewModel and Compose screen
 
-Drive the helper from a single-thread executor inside an `AndroidViewModel`, and
-fall back to `Accelerator.CPU` when GPU compilation fails:
+Drive the helper from a single-thread executor inside an `AndroidViewModel`, and fall back to `Accelerator.CPU` when GPU compilation fails:
 
 ```kotlin
 import android.app.Application
@@ -295,21 +250,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 }
 ```
 
-One single-thread executor owns the model: creation, inference, and closing
-execute only on it, never on the main thread. The `ViewModel` keeps its own
-scope because `viewModelScope` is canceled before `onCleared` runs, so a close
-launched there wouldn't run; `onCleared` cancels `scope` once `close` completes.
-`load` is a no-op when a model is already loaded across configuration changes; a
-failed `load` leaves `classifier` `null`. `classify` reports any
-`LiteRtException` (in package `com.google.ai.edge.litert`) in `error` and keeps
-the model.
+One single-thread executor owns the model: creation, inference, and closing execute only on it, never on the main thread. The `ViewModel` keeps its own scope because `viewModelScope` is canceled before `onCleared` runs, so a close launched there wouldn't run; `onCleared` cancels `scope` once `close` completes. `load` is a no-op when a model is already loaded across configuration changes; a failed `load` leaves `classifier` `null`. `classify` reports any `LiteRtException` (in package `com.google.ai.edge.litert`) in `error` and keeps the model.
 
-The following Compose screen takes the picture (`bitmap`) from the photo picker
-or CameraX and runs `preprocess` in the click handler (a few milliseconds for
-224x224; move `preprocess` onto the executor for images exceeding 224x224).
-`viewModel` and `collectAsStateWithLifecycle` come from
-`androidx.lifecycle:lifecycle-viewmodel-compose` and
-`androidx.lifecycle:lifecycle-runtime-compose`:
+The following Compose screen takes the picture (`bitmap`) from the photo picker or CameraX and runs `preprocess` in the click handler (a few milliseconds for 224x224; move `preprocess` onto the executor for images exceeding 224x224). `viewModel` and `collectAsStateWithLifecycle` come from `androidx.lifecycle:lifecycle-viewmodel-compose` and `androidx.lifecycle:lifecycle-runtime-compose`:
 
 ```kotlin
 import android.graphics.Bitmap
@@ -347,11 +290,7 @@ fun MainScreen(
 
 ### Step 4: Preprocess inputs to match the model contract
 
-Convert the `Bitmap` into the model's input with `preprocess`. Match the
-model's exact input dimensions, normalization mean and standard deviation,
-channel order, and memory layout (this example uses NHWC, RGB, scaled to
-`-1.0..1.0`). Mismatched `mean` or `std` values produce corrupted predictions
-that look like a broken model:
+Convert the `Bitmap` into the model's input with `preprocess`. Match the model's exact input dimensions, normalization mean and standard deviation, channel order, and memory layout (this example uses NHWC, RGB, scaled to `-1.0..1.0`). Mismatched `mean` or `std` values produce corrupted predictions that look like a broken model:
 
 ```kotlin
 import android.graphics.Bitmap
@@ -379,65 +318,30 @@ fun preprocess(
 }
 ```
 
-The scaled bitmap is copied to `Bitmap.Config.ARGB_8888` because `ImageDecoder`
-returns `Bitmap.Config.HARDWARE` bitmaps by default on Android 9 and higher
-(including from a photo picker `Uri`), scaling preserves that config, and
-`getPixels` can't read `HARDWARE` bitmaps; the copy is of the 224x224 scaled
-bitmap rather than the full image. Scaling doesn't preserve the aspect ratio;
-crop first if the model requires center cropping. An audio or embedding model
-replaces `preprocess` with its own input encoding and keeps the inference class.
+The scaled bitmap is copied to `Bitmap.Config.ARGB_8888` because `ImageDecoder` returns `Bitmap.Config.HARDWARE` bitmaps by default on Android 9 and higher (including from a photo picker `Uri`), scaling preserves that config, and `getPixels` can't read `HARDWARE` bitmaps; the copy is of the 224x224 scaled bitmap rather than the full image. Scaling doesn't preserve the aspect ratio; crop first if the model requires center cropping. An audio or embedding model replaces `preprocess` with its own input encoding and keeps the inference class.
 
 ### Step 5: Verify output on a physical device
 
-Run the app on a physical device that runs Android from Android Studio. Compare
-the app's output with the model's reference output for one fixed input on
-`Accelerator.CPU` first and then on `Accelerator.GPU`; when verifying model
-outputs on a physical device, you must follow [device verification](references/verify.md).
+Run the app on a physical device that runs Android from Android Studio. Compare the app's output with the model's reference output for one fixed input on `Accelerator.CPU` first and then on `Accelerator.GPU`; when verifying model outputs on a physical device, you must follow [device verification](references/verify.md).
 
 ## Migrating from legacy TFLite Interpreter
 
-An existing app on `org.tensorflow.lite.Interpreter` (from
-`org.tensorflow:tensorflow-lite*` or from `com.google.ai.edge.litert:litert`
-1.x) moves to the `CompiledModel` code of Steps 1 to 5 in seven steps, in this
-order. Before you change any file of an
-existing app, you must read [migration](references/migration.md), which gives the commands and code
-for each step. An app on the Interpreter API in Google Play services
-(`play-services-tflite-java`) follows [LiteRT in Google Play services](references/play-services.md)
-instead:
+An existing app on `org.tensorflow.lite.Interpreter` (from `org.tensorflow:tensorflow-lite*` or from `com.google.ai.edge.litert:litert` 1.x) moves to the `CompiledModel` code of Steps 1 to 5 in seven steps, in this order. Before you change any file of an existing app, you must read [migration](references/migration.md), which gives the commands and code for each step. An app on the Interpreter API in Google Play services (`play-services-tflite-java`) follows [LiteRT in Google Play services](references/play-services.md) instead:
 
 1. **Find the runtime**: Read the build files and the resolved dependencies, and note the delegate, the thread count, and the Support library classes that the app uses.
 2. **Capture a golden output first** : While the legacy runtime is still in the project, record the app's output for one fixed input on the CPU. This step needs a device or an emulator. Run the capture test with `am instrument`, not `connectedDebugAndroidTest`, which uninstalls the app and deletes the file.
-3. **Swap the dependencies** : Delete every legacy artifact line (never leave it commented out) and add the dependencies of the runtime that Step 1 picks: by default those of [LiteRT in Google Play services](references/play-services.md), with the same fallback to the bundled runtime when Gradle can't find `play-services-litert`. On the Play services runtime, replace the Support library classes as [LiteRT in Google Play
-   services](references/play-services.md) describes. On the bundled runtime, an app keeps them with `com.google.ai.edge.litert:litert-support:2.3.0`, with the package `org.tensorflow.lite.support` renamed to `com.google.ai.edge.litert.support` ([LiteRT Support migration guide](https://github.com/google-ai-edge/LiteRT/blob/main/litert/support_lib/MIGRATION_GUIDE.md)).
+3. **Swap the dependencies** : Delete every legacy artifact line (never leave it commented out) and add the dependencies of the runtime that Step 1 picks: by default those of [LiteRT in Google Play services](references/play-services.md), with the same fallback to the bundled runtime when Gradle can't find `play-services-litert`. On the Play services runtime, replace the Support library classes as [LiteRT in Google Play services](references/play-services.md) describes. On the bundled runtime, an app keeps them with `com.google.ai.edge.litert:litert-support:2.3.0`, with the package `org.tensorflow.lite.support` renamed to `com.google.ai.edge.litert.support` ([LiteRT Support migration guide](https://github.com/google-ai-edge/LiteRT/blob/main/litert/support_lib/MIGRATION_GUIDE.md)).
 4. **Replace the delegates** : `GpuDelegate` becomes `CompiledModel.Options(Accelerator.GPU, Accelerator.CPU)`, so the CPU runs the operators that the GPU doesn't support. An NNAPI choice in the app maps to the same GPU option, not to `Accelerator.CPU` alone or to an NPU accelerator. `setNumThreads(n)` becomes new CPU options with `cpuOptions = CompiledModel.CpuOptions(numThreads = n)`.
-5. **Rewrite the inference code** : Replace `Interpreter` and
-   `FileUtil.loadMappedFile` with the `Classifier` helper of Step 2, created and
-   run only on the single-thread executor of Step 3, never in a constructor
-   that the main thread calls. When no caller retries on the CPU as in Step 3,
-   create the helper's GPU option with the CPU as a second accelerator
-   (`CompiledModel.Options(Accelerator.GPU, Accelerator.CPU)`). An
-   `interpreter.runSignature(inputs, outputs, key)` call becomes the helper's
-   buffers and `run` call with the signature key, as follows. This form runs on
-   both runtimes, also after the app changes runtime or upgrades LiteRT; when
-   the signature has more than one input or output, you must follow the
-   signature rules in [migration](references/migration.md):
+5. **Rewrite the inference code** : Replace `Interpreter` and `FileUtil.loadMappedFile` with the `Classifier` helper of Step 2, created and run only on the single-thread executor of Step 3, never in a constructor that the main thread calls. When no caller retries on the CPU as in Step 3, create the helper's GPU option with the CPU as a second accelerator (`CompiledModel.Options(Accelerator.GPU, Accelerator.CPU)`). An `interpreter.runSignature(inputs, outputs, key)` call becomes the helper's buffers and `run` call with the signature key, as follows. This form runs on both runtimes, also after the app changes runtime or upgrades LiteRT; when the signature has more than one input or output, you must follow the signature rules in [migration](references/migration.md):
 
    ```kotlin
    inputs += model.createInputBuffers("serving_default")
    outputs += model.createOutputBuffers("serving_default")
    model.run(inputs, outputs, "serving_default")
    ```
-6. **Verify in two stages**: The build passes and the searches for legacy
-   references print nothing; then the migrated output matches the golden
-   output on a device.
+6. **Verify in two stages**: The build passes and the searches for legacy references print nothing; then the migrated output matches the golden output on a device.
 
-7. **Report what changed and what didn't migrate** : When the app used NNAPI,
-   tell the user that it now runs on the GPU with the CPU as a second
-   accelerator, which changes the speed and the numerical results of a
-   quantized model that ran on a DSP or an NPU before; point them to
-   [NPU acceleration with LiteRT](https://ai.google.dev/edge/litert/next/npu) for the NPU. Tell the user about the
-   TensorFlow Lite Task Library, C++ modules, and Select TensorFlow operators,
-   which this skill doesn't migrate.
+7. **Report what changed and what didn't migrate** : When the app used NNAPI, tell the user that it now runs on the GPU with the CPU as a second accelerator, which changes the speed and the numerical results of a quantized model that ran on a DSP or an NPU before; point them to [NPU acceleration with LiteRT](https://ai.google.dev/edge/litert/next/npu) for the NPU. Tell the user about the TensorFlow Lite Task Library, C++ modules, and Select TensorFlow operators, which this skill doesn't migrate.
 
 Migration mandates that apply to every migrated app:
 

@@ -17,10 +17,17 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local
 
+import androidx.datastore.core.CorruptionException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -76,5 +83,27 @@ class UsageAndDiagnosticsPreferencesDataSourceTest {
         assertFalse(source.adStorageConsent(default = true).first())
         assertTrue(source.adUserDataConsent(default = false).first())
         assertFalse(source.adPersonalizationConsent(default = true).first())
+    }
+
+    @Test
+    fun `read failures translate to StorageException while cancellation and programming errors pass through`() = runTest {
+        val store = FakePreferencesDataStore()
+        val source = DefaultUsageAndDiagnosticsPreferencesDataSource(dataStore = store)
+
+        store.readFailure = IOException("disk")
+        val ioFailure = assertFailsWith<StorageException> { source.settings(default = false).first() }
+        assertEquals(StorageException.Reason.FAILED, ioFailure.reason)
+
+        store.readFailure = CorruptionException("corrupt")
+        val corruptFailure = assertFailsWith<StorageException> {
+            source.usageAndDiagnostics(default = false).first()
+        }
+        assertEquals(StorageException.Reason.CORRUPT, corruptFailure.reason)
+
+        store.readFailure = CancellationException("cancelled")
+        assertFailsWith<CancellationException> { source.settings(default = false).collect() }
+
+        store.readFailure = IllegalStateException("bug")
+        assertFailsWith<IllegalStateException> { source.analyticsConsent(default = false).first() }
     }
 }

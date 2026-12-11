@@ -82,8 +82,7 @@ Unless the user specifies otherwise:
 - Use minimal text
 - Make every panel feel connected
 
-Canvas size and aspect ratio describe the whole output image, not the panel grid.
-Honor requested dimensions (width × height), aspect ratio, or orientation over the defaults. Include them in the internal prompt and use the generator's supported size or aspect-ratio controls accordingly.
+Canvas size and aspect ratio describe the whole output image, not the panel grid. Honor requested dimensions (width × height), aspect ratio, or orientation over the defaults. Include them in the internal prompt and use the generator's supported size or aspect-ratio controls accordingly.
 
 If the generator cannot produce the exact requested dimensions or ratio, explain the limit and available alternatives. Use a supported size that preserves the requested ratio where possible. Ask the user to choose only when cropping, resizing, or changing the composition would materially affect the result. Report the actual output size; do not promise unsupported pixel dimensions.
 
@@ -149,17 +148,17 @@ The visual system must be based on meaning.
 
 Examples:
 
-| Category | Core Ideas | Possible Symbol Logic |
-|---|---|---|
-| Developer tool | building, speed, precision, control | cursor, frame, bolt, scaffold, grid |
-| AI assistant | delegation, intelligence, clarity | spark, orbit, signal, path, node |
-| Security | protection, vigilance, boundary | shield, eye, seal, protected core |
-| Gaming / betting | chance, reward, tension, speed | dice, gem, card, signal, trophy |
-| Voice AI | sound, rhythm, command, flow | waveform, mic, orb, speech path |
-| Compliance | trust, order, rules, protection | seal, dog, badge, document, shield |
-| Drone / robotics | flight, control, vision, mission | wing, owl, crosshair, path, zone |
-| Luxury / editorial | taste, material, ritual, restraint | monogram, seal, paper, emboss, mark |
-| Productivity | focus, momentum, clarity | path, check, block, calendar, light |
+| Category           | Core Ideas                          | Possible Symbol Logic               |
+|--------------------|-------------------------------------|-------------------------------------|
+| Developer tool     | building, speed, precision, control | cursor, frame, bolt, scaffold, grid |
+| AI assistant       | delegation, intelligence, clarity   | spark, orbit, signal, path, node    |
+| Security           | protection, vigilance, boundary     | shield, eye, seal, protected core   |
+| Gaming / betting   | chance, reward, tension, speed      | dice, gem, card, signal, trophy     |
+| Voice AI           | sound, rhythm, command, flow        | waveform, mic, orb, speech path     |
+| Compliance         | trust, order, rules, protection     | seal, dog, badge, document, shield  |
+| Drone / robotics   | flight, control, vision, mission    | wing, owl, crosshair, path, zone    |
+| Luxury / editorial | taste, material, ritual, restraint  | monogram, seal, paper, emboss, mark |
+| Productivity       | focus, momentum, clarity            | path, check, block, calendar, light |
 
 Do not pick symbols randomly.
 
@@ -317,8 +316,7 @@ Strong negative space.
 
 ## 2. Logo Construction
 Symbol breakdown, grid, geometry, or negative-space logic.  
-Show why the mark exists.
-For an existing logo without documented construction, show supplied variants or usage instead.
+Show why the mark exists. For an existing logo without documented construction, show supplied variants or usage instead.
 
 ## 3. Digital Application
 Browser chrome, app header, terminal, dashboard fragment, or app icon.
@@ -380,8 +378,7 @@ Choose based on the brand.
 
 ## Dark Developer / Builder
 
-Use for:
-developer tools, coding agents, infra, automation, AI builders.
+Use for: developer tools, coding agents, infra, automation, AI builders.
 
 Visual cues:
 - near-black panels
@@ -400,15 +397,13 @@ Logo logic:
 - terminal glyph + symbol
 - modular construction mark
 
-Mood:
-precise, sharp, confident, builder-native.
+Mood: precise, sharp, confident, builder-native.
 
 ---
 
 ## Dark Product / Operator
 
-Use for:
-business tools, growth tools, sales agents, automation, productivity.
+Use for: business tools, growth tools, sales agents, automation, productivity.
 
 Visual cues:
 - black / dark red / amber
@@ -422,15 +417,13 @@ Visual cues:
 Logo logic:
 - signal, gift, path, operator mark, switch, loop, command system
 
-Mood:
-fast, operational, tactical, premium.
+Mood: fast, operational, tactical, premium.
 
 ---
 
 ## Dark Nature / Calm System
 
-Use for:
-strategy, travel, wellness, climate, quiet premium SaaS.
+Use for: strategy, travel, wellness, climate, quiet premium SaaS.
 
 Visual cues:
 - deep green
@@ -444,15 +437,13 @@ Visual cues:
 Logo logic:
 - path, leaf, moon, horizon, compass, portal, folded mark
 
-Mood:
-calm, trustworthy, focused.
+Mood: calm, trustworthy, focused.
 
 ---
 
 ## Dark Security / Threat Intelligence
 
-Use for:
-security, compliance, monitoring, network products.
+Use for: security, compliance, monitoring, network products.
 
 Visual cues:
 - black/navy
@@ -466,15 +457,13 @@ Visual cues:
 Logo logic:
 - shield, raptor, eye, watch, boundary, protected core
 
-Mood:
-serious, vigilant, precise.
+Mood: serious, vigilant, precise.
 
 ---
 
 ## Light Editorial / Compliance
 
-Use for:
-legal, privacy, compliance, documents, trust brands.
+Use for: legal, privacy, compliance, documents, trust brands.
 
 Visual cues:
 - warm ivory
@@ -488,15 +477,13 @@ Visual cues:
 Logo logic:
 - seal, dog, shield, document, stamp, monogram
 
-Mood:
-trustworthy, refined, institutional but modern.
+Mood: trustworthy, refined, institutional but modern.
 
 ---
 
 ## Luxury / Beauty / Fashion
 
-Use for:
-beauty, fashion, hospitality, premium services.
+Use for: beauty, fashion, hospitality, premium services.
 
 Visual cues:
 - ivory / stone / espresso
@@ -511,15 +498,13 @@ Visual cues:
 Logo logic:
 - monogram, seal, petal, vessel, ritual object, refined typographic mark
 
-Mood:
-tasteful, adult, expensive.
+Mood: tasteful, adult, expensive.
 
 ---
 
 ## Voice / Communication
 
-Use for:
-voice AI, chat, assistants, speech, audio.
+Use for: voice AI, chat, assistants, speech, audio.
 
 Visual cues:
 - dark indigo
@@ -537,15 +522,13 @@ Logo logic:
 - microphone abstraction
 - pulse ring
 
-Mood:
-fluid, intelligent, intimate.
+Mood: fluid, intelligent, intimate.
 
 ---
 
 ## Cultural / Experimental
 
-Use for:
-music, creative tools, events, gaming-adjacent, cultural products.
+Use for: music, creative tools, events, gaming-adjacent, cultural products.
 
 Visual cues:
 - halftone
@@ -562,8 +545,7 @@ Logo logic:
 - symbolic mascot
 - print-inspired mark
 
-Mood:
-memorable, creative, still controlled.
+Mood: memorable, creative, still controlled.
 
 ---
 
@@ -788,11 +770,9 @@ Brand strategy:
 - core metaphor: [metaphor]
 - logo: [supplied logo to reuse, or new logo idea when needed or requested]
 
-Canvas:
-[requested width × height, aspect ratio, or orientation; otherwise 4:3 or 16:10]
+Canvas: [requested width × height, aspect ratio, or orientation; otherwise 4:3 or 16:10]
 
-Layout:
-[3×3 / 2×3 / custom] grid on a dark or light presentation canvas with strong gutters, clean alignment, and refined negative space.
+Layout: [3×3 / 2×3 / custom] grid on a dark or light presentation canvas with strong gutters, clean alignment, and refined negative space.
 
 Panels:
 - logo cover
@@ -805,20 +785,15 @@ Panels:
 - image direction
 - system detail
 
-Visual mode:
-[mode]
+Visual mode: [mode]
 
-Palette:
-[disciplined palette]
+Palette: [disciplined palette]
 
-Style:
-premium, sparse, cinematic, intentional, polished, brand-guidelines deck, no clutter, no copied inspiration logos; reuse supplied brand assets.
+Style: premium, sparse, cinematic, intentional, polished, brand-guidelines deck, no clutter, no copied inspiration logos; reuse supplied brand assets.
 
-Typography:
-readable, minimal, high hierarchy, no tiny fake text.
+Typography: readable, minimal, high hierarchy, no tiny fake text.
 
-Logo:
-[reuse the supplied logo without redesign, or create a professional, symbolic, simple, ownable mark based on the brand's purpose when needed or requested]; repeat consistently across panels.
+Logo: [reuse the supplied logo without redesign, or create a professional, symbolic, simple, ownable mark based on the brand's purpose when needed or requested]; repeat consistently across panels.
 
 ---
 

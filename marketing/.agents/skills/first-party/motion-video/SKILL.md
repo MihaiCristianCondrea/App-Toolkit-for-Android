@@ -7,7 +7,7 @@ description: >
   or revised marketing video, including the beat sheet, animatic and delivery render.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-10-28'
+  last-updated: '2026-11-22'
   keywords:
   - remotion
   - video-promo
@@ -25,21 +25,21 @@ Build the picture in Remotion. Keep picture and sound in sync through one timeli
 
 The [marketing routing table](../../../../AGENTS.md) covers setup, visual direction and publishing. Reuse approved fonts, SVGs and frames from the [shared marketing assets](../../../../assets/README.md).
 
-| Read | When |
-| --- | --- |
-| [`references/pixel-style.md`](references/pixel-style.md) | Choosing the look: shape play, kinetic type, layouts, palettes, transitions |
-| [`references/index.md`](references/index.md) | Finding a reference moment: films, stills and storyboards by timestamp |
+| Read                                                             | When                                                                                          |
+|------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| [`references/pixel-style.md`](references/pixel-style.md)         | Choosing the look: shape play, kinetic type, layouts, palettes, transitions                   |
+| [`references/index.md`](references/index.md)                     | Finding a reference moment: films, stills and storyboards by timestamp                        |
 | [`references/technical-rules.md`](references/technical-rules.md) | Before building scenes and before the master: fidelity gate, choreography and rendering rules |
-| [`references/sound.md`](references/sound.md) | Writing the soundtrack and SFX |
-| [`references/review.md`](references/review.md) | Reviewing cuts and rendering the delivery |
+| [`references/sound.md`](references/sound.md)                     | Writing the soundtrack and SFX                                                                |
+| [`references/review.md`](references/review.md)                   | Reviewing cuts and rendering the delivery                                                     |
 
 ## 1. Install once
 
-| Tool | Why | Check |
-| --- | --- | --- |
-| **Node.js 20+** (22 recommended) | Remotion and the Studio | `node -v` |
-| **Python 3.10+** with `numpy scipy pillow` | Soundtrack synthesis and review helpers | `pip install numpy scipy pillow` |
-| **ffmpeg** (optional) | Storyboards of reference films, loudness checks | `ffmpeg -version` |
+| Tool                                       | Why                                             | Check                            |
+|--------------------------------------------|-------------------------------------------------|----------------------------------|
+| **Node.js 20+** (22 recommended)           | Remotion and the Studio                         | `node -v`                        |
+| **Python 3.10+** with `numpy scipy pillow` | Soundtrack synthesis and review helpers         | `pip install numpy scipy pillow` |
+| **ffmpeg** (optional)                      | Storyboards of reference films, loudness checks | `ffmpeg -version`                |
 
 Remotion downloads its own headless browser and ships its own ffmpeg (`npx remotion ffmpeg ...`).
 

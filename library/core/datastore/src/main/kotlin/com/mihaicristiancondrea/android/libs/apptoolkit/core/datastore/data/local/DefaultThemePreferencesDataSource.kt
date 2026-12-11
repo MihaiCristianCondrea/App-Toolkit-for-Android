@@ -20,18 +20,17 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.loc
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.intPreferencesKey
-import androidx.datastore.preferences.core.stringPreferencesKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.ThemePreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.DynamicPaletteVariant
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.colorscheme.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.clampDynamicPaletteVariant
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeStaticPaletteId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toPreferenceValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toThemeMode
 import kotlinx.coroutines.flow.Flow
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -43,20 +42,9 @@ class DefaultThemePreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ThemePreferencesDataSource {
 
-    private val preferencesFlow: Flow<Preferences> = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
-    private val themeModeKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_THEME_MODE)
-    private val amoledModeKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_AMOLED_MODE)
-    private val dynamicColorsKey = ThemePreferenceKeys.dynamicColors
-    private val dynamicPaletteVariantKey =
-        intPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_DYNAMIC_PALETTE_VARIANT)
-    private val staticPaletteIdKey = ThemePreferenceKeys.staticPaletteId
-
-    override val themeMode: Flow<String> =
+    override val themeMode: Flow<ThemeMode> =
         preferencesFlow.map { preferences: Preferences -> preferences.themeMode() }.distinctUntilChanged()
 
     override val amoledMode: Flow<Boolean> =
@@ -84,47 +72,46 @@ class DefaultThemePreferencesDataSource(
             )
         }.distinctUntilChanged()
 
-    private fun Preferences.themeMode(): String =
-        this[themeModeKey] ?: DataStoreNamesConstants.THEME_MODE_FOLLOW_SYSTEM
+    private fun Preferences.themeMode(): ThemeMode = this[ThemePreferenceKeys.themeMode].toThemeMode()
 
-    private fun Preferences.amoledMode(): Boolean = this[amoledModeKey] == true
+    private fun Preferences.amoledMode(): Boolean = this[ThemePreferenceKeys.amoledMode] == true
 
-    private fun Preferences.dynamicColors(): Boolean = this[dynamicColorsKey] != false
+    private fun Preferences.dynamicColors(): Boolean = this[ThemePreferenceKeys.dynamicColors] != false
 
     private fun Preferences.dynamicPaletteVariant(): Int =
-        DynamicPaletteVariant.clamp(this[dynamicPaletteVariantKey] ?: 0)
+        clampDynamicPaletteVariant(variant = this[ThemePreferenceKeys.dynamicPaletteVariant] ?: 0)
 
     private fun Preferences.staticPaletteId(): String =
-        StaticPaletteIds.sanitize(this[staticPaletteIdKey] ?: StaticPaletteIds.DEFAULT)
+        sanitizeStaticPaletteId(id = this[ThemePreferenceKeys.staticPaletteId] ?: StaticPaletteIds.DEFAULT)
 
-    override suspend fun saveThemeMode(mode: String) {
+    override suspend fun saveThemeMode(mode: ThemeMode) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[themeModeKey] = mode
+            preferences[ThemePreferenceKeys.themeMode] = mode.toPreferenceValue()
         }
     }
 
     override suspend fun saveAmoledMode(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[amoledModeKey] = isChecked
+            preferences[ThemePreferenceKeys.amoledMode] = isChecked
         }
     }
 
     override suspend fun saveDynamicColors(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[dynamicColorsKey] = isChecked
+            preferences[ThemePreferenceKeys.dynamicColors] = isChecked
         }
     }
 
     override suspend fun saveDynamicPaletteVariant(variant: Int) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[dynamicPaletteVariantKey] = DynamicPaletteVariant.clamp(variant)
+            preferences[ThemePreferenceKeys.dynamicPaletteVariant] = clampDynamicPaletteVariant(variant = variant)
         }
     }
 
     override suspend fun saveStaticPaletteId(id: String) {
-        val safe = StaticPaletteIds.sanitize(id)
+        val safe = sanitizeStaticPaletteId(id = id)
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[staticPaletteIdKey] = safe
+            preferences[ThemePreferenceKeys.staticPaletteId] = safe
         }
     }
 
@@ -133,13 +120,13 @@ class DefaultThemePreferencesDataSource(
         dynamicPaletteVariant: Int?,
         staticPaletteId: String?,
     ) {
-        val safePaletteId: String? = staticPaletteId?.let(StaticPaletteIds::sanitize)
+        val safePaletteId: String? = staticPaletteId?.let(::sanitizeStaticPaletteId)
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[dynamicColorsKey] = dynamicColors
+            preferences[ThemePreferenceKeys.dynamicColors] = dynamicColors
             dynamicPaletteVariant?.let { variant ->
-                preferences[dynamicPaletteVariantKey] = DynamicPaletteVariant.clamp(variant)
+                preferences[ThemePreferenceKeys.dynamicPaletteVariant] = clampDynamicPaletteVariant(variant = variant)
             }
-            safePaletteId?.let { id -> preferences[staticPaletteIdKey] = id }
+            safePaletteId?.let { id -> preferences[ThemePreferenceKeys.staticPaletteId] = id }
         }
     }
 }

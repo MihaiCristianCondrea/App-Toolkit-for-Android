@@ -40,11 +40,11 @@ _Spacing should adapt to component size, layout, form factor, and other contexts
 
 ## Availability & resources
 
-| Type | Resource | Status |
-| --- | --- | --- |
-| Implementation | Android Views (MDC-Android) | Unavailable |
-| Jetpack Compose | Available |  |
-| Web | Unavailable |  |
+| Type            | Resource                    | Status      |
+|-----------------|-----------------------------|-------------|
+| Implementation  | Android Views (MDC-Android) | Unavailable |
+| Jetpack Compose | Available                   |             |
+| Web             | Unavailable                 |             |
 
 ## Spacing units
 

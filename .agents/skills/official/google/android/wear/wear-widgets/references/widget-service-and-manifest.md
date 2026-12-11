@@ -42,12 +42,7 @@ class MyWidget : GlanceWearWidget() {
 
 ## 2. AndroidManifest.xml registration
 
-Register the `GlanceWearWidgetService` subclass in
-`app/src/main/AndroidManifest.xml`. The `<service>` tag **MUST** declare the
-`com.google.android.wearable.permission.BIND_TILE_PROVIDER` permission and the
-`androidx.glance.wear.action.BIND_WIDGET_PROVIDER` intent filter. Include the
-`androidx.glance.wear.widget.provider` `<meta-data>` pointing to the `@xml/`
-provider configuration file:
+Register the `GlanceWearWidgetService` subclass in `app/src/main/AndroidManifest.xml`. The `<service>` tag **MUST** declare the `com.google.android.wearable.permission.BIND_TILE_PROVIDER` permission and the `androidx.glance.wear.action.BIND_WIDGET_PROVIDER` intent filter. Include the `androidx.glance.wear.widget.provider` `<meta-data>` pointing to the `@xml/` provider configuration file:
 
 ```xml
 <service
@@ -65,9 +60,7 @@ provider configuration file:
 
 ## 3. Provider XML (`res/xml/<widget_name>_info.xml`)
 
-Create the `<wearwidget-provider>` XML resource in `app/src/main/res/xml/`
-declaring `SMALL` and `LARGE` `<container>` elements with `@drawable/` picker
-preview images:
+Create the `<wearwidget-provider>` XML resource in `app/src/main/res/xml/` declaring `SMALL` and `LARGE` `<container>` elements with `@drawable/` picker preview images:
 
 ```xml
 <wearwidget-provider
@@ -86,8 +79,7 @@ preview images:
 
 ## 4. Migrating a legacy ProtoLayout TileService
 
-When migrating a legacy `androidx.wear.tiles.TileService` (or
-`Material3TileService`) to a Glance Wear widget:
+When migrating a legacy `androidx.wear.tiles.TileService` (or `Material3TileService`) to a Glance Wear widget:
 
 1. **Replace the service and manifest registration** : For a full replacement migration, remove the legacy `TileService` class. Replace the legacy `<service>` registration (`BIND_TILE_PROVIDER` and `androidx.wear.tiles.PREVIEW`) in `app/src/main/AndroidManifest.xml` with the `GlanceWearWidgetService` declaration. Don't delete existing `res/drawable*/` image assets such as legacy tile preview PNGs. Add new `448x168` and `464x288` `res/drawable-nodpi/` widget picker PNGs alongside existing drawables. Depict the migrated widget's actual UI layout, such as contact avatar badges with initials and a bottom action button. **NEVER** render generic `"Small"` or `"Large"` text labels as preview images. For backward-compatible coexistence with a legacy tile, set `group="<FullyQualifiedLegacyTileService>"` on `<wearwidget-provider>` and add `androidx.wear.tiles.GROUP` `<meta-data>`.
 2. **Remove legacy tile dependencies** : After migrating the legacy `TileService` and ProtoLayout code, remove unused `androidx.wear.tiles` and `androidx.wear.protolayout.*` dependencies from `app/build.gradle.kts`. Keep existing Android and Kotlin Gradle plugin configurations intact. If other tiles, previews, or source sets still depend on ProtoLayout, retain or scope those dependencies. Verify that `./gradlew :app:assembleDebug` compiles without errors and without deleting unrelated app features.

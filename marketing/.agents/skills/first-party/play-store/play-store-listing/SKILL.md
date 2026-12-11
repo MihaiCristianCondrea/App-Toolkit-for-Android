@@ -9,7 +9,7 @@ description: >
   a custom listing, or moving an existing listing (app/src/main/play) in.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-21'
+  last-updated: '2026-11-25'
   keywords:
   - google-play
   - store-listing
@@ -20,7 +20,7 @@ metadata:
 
 # Store listing
 
-Every store listing lives in one place, and every listing has the same two parts: the source that makes it and the files that are uploaded. Text follows [`writing-style`](../../../../../../.agents/skills/first-party/writing-style/SKILL.md); visuals are made with [`play-store-media`](../play-store-media/SKILL.md).
+Keep each listing's render source and upload files together. Use [Writing Style](../../../../../../.agents/skills/first-party/writing-style/SKILL.md) for text and [Play Store Media](../play-store-media/SKILL.md) for visuals.
 
 ## Layout
 
@@ -47,19 +47,19 @@ marketing/creative/store/google-play/
 
 ## Play's limits (the validator checks them)
 
-| Item | Limit |
-| --- | --- |
-| Title | 30 characters |
-| Short description | 80 characters |
-| Full description | 4,000 characters |
-| Icon | 512 x 512, 32-bit PNG, at most 1,024 KB |
-| Feature graphic | 1024 x 500, 24-bit PNG or JPEG, no alpha |
-| Phone screenshots | 2 to 8 images; sides 320 to 3,840 px; long side at most twice the short side; no alpha |
-| Foldable screenshots (apps) | Optional dedicated set of 3 to 8; PNG/JPEG up to 8 MB, sides 960 to 3,840 px. Require at least one each: unfolded 1:1, unfolded landscape 4:3, folded portrait 10:16. Other supported foldable ratios: 3:4, 16:10, 16:9, 9:16. Validator checks the foldable set independently. |
-| Tablet/Chromebook screenshots | Use the target device's large-screen layout and dedicated graphics folder; see `play-store-media` and live Play guidance for dimensions and composition. |
-| Alt text | 140 characters per screenshot (`alt-text.txt`: `<kind>-screenshots/<file><TAB><text>` per line) |
-| Custom listing keywords | up to 500, each up to 80 characters |
-| Custom listings | up to 50 per app |
+| Item                          | Limit                                                                                                                                                                                                                                                                           |
+|-------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Title                         | 30 characters                                                                                                                                                                                                                                                                   |
+| Short description             | 80 characters                                                                                                                                                                                                                                                                   |
+| Full description              | 4,000 characters                                                                                                                                                                                                                                                                |
+| Icon                          | 512 x 512, 32-bit PNG, at most 1,024 KB                                                                                                                                                                                                                                         |
+| Feature graphic               | 1024 x 500, 24-bit PNG or JPEG, no alpha                                                                                                                                                                                                                                        |
+| Phone screenshots             | 2 to 8 images; sides 320 to 3,840 px; long side at most twice the short side; no alpha                                                                                                                                                                                          |
+| Foldable screenshots (apps)   | Optional dedicated set of 3 to 8; PNG/JPEG up to 8 MB, sides 960 to 3,840 px. Require at least one each: unfolded 1:1, unfolded landscape 4:3, folded portrait 10:16. Other supported foldable ratios: 3:4, 16:10, 16:9, 9:16. Validator checks the foldable set independently. |
+| Tablet/Chromebook screenshots | Use the target device's large-screen layout and dedicated graphics folder; see `play-store-media` and live Play guidance for dimensions and composition.                                                                                                                        |
+| Alt text                      | 140 characters per screenshot (`alt-text.txt`: `<kind>-screenshots/<file><TAB><text>` per line)                                                                                                                                                                                 |
+| Custom listing keywords       | up to 500, each up to 80 characters                                                                                                                                                                                                                                             |
+| Custom listings               | up to 50 per app                                                                                                                                                                                                                                                                |
 
 ## Change a listing
 
@@ -101,10 +101,7 @@ Most apps keep the listing in `app/src/main/play/` or nowhere.
 2. The contact files and `default-language.txt` go to `google-play/`.
 3. Those images have no source: when new visuals replace them, the listing becomes a retired listing, `listings/<name>-legacy/`, with its README (or its files move into a custom listing that keeps using them, such as a compatibility listing). Extras that were never uploaded (framed screenshots) go with them.
 4. Fix every link to the old paths (the app's README often shows the feature graphic and screenshots) and validate.
-5. Fix what the validator finds without guessing. A PNG with an alpha channel whose pixels are all opaque can be saved
-   without the channel: it looks the same and Play accepts it. Two feature graphics, or one at a size Play rejects
-   (1025 x 500), mean only one was uploaded: keep the one Play accepts in `feature-graphic/` and put the other in
-   `source/unused/`, named with its size, until the retired listing takes it.
+5. Fix what the validator finds without guessing. A PNG with an alpha channel whose pixels are all opaque can be saved without the channel: it looks the same and Play accepts it. Two feature graphics, or one at a size Play rejects (1025 x 500), mean only one was uploaded: keep the one Play accepts in `feature-graphic/` and put the other in `source/unused/`, named with its size, until the retired listing takes it.
 
 ## Copy for the listing
 

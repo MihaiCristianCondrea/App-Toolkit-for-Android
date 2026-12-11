@@ -49,8 +49,7 @@ On mobile, the focus order may start with the app bar, move to the navigation ba
 
 When using an extended FAB, both the visible label and icon should be treated as one focusable element. The extended FAB doesn’t need a tooltip because it already has a visible label.
 
-![A focused extended FAB in the lower right region of a mobile screen.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dmis8z-04.png?alt=media&token=bf33f207-5a42-437b-a1d6-df3b1f8c34c6>)
+![A focused extended FAB in the lower right region of a mobile screen. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0dmis8z-04.png?alt=media&token=bf33f207-5a42-437b-a1d6-df3b1f8c34c6>)
 
 _Ensure extended FABs get focus when navigating with assistive technology_
 
@@ -60,10 +59,10 @@ _Tooltips aren’t required since the extended FAB has label text_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Moves focus to the extended FAB |
-| **Space** or **Enter** | Activates the extended FAB |
+| Keys                   | Actions                         |
+|------------------------|---------------------------------|
+| **Tab**                | Moves focus to the extended FAB |
+| **Space** or **Enter** | Activates the extended FAB      |
 
 ## Labeling elements
 

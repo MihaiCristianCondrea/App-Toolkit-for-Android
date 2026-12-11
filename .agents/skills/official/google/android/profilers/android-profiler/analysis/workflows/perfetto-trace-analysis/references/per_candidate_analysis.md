@@ -1,46 +1,32 @@
-Execute the protocol below using the candidate details (Trace Paths, Symptom
-Window, UTID, System Vitals) provided in your initial prompt.
+Execute the protocol below using the candidate details (Trace Paths, Symptom Window, UTID, System Vitals) provided in your initial prompt.
 
 ## Guiding Principles for Trace Analysis
 
-Follow these principles to identify root causes, ensure data-driven analysis,
-and avoid pitfalls while discovering the real bottleneck.
+Follow these principles to identify root causes, ensure data-driven analysis, and avoid pitfalls while discovering the real bottleneck.
 
-1. **Schema Validation via Intrinsic Discovery:** Read
-   `$SKILL_ROOT/references/perfetto/sql.md` and query table schemas using
-   `LIMIT 0` before drafting queries.
+1. **Schema Validation via Intrinsic Discovery:** Read `$SKILL_ROOT/references/perfetto/sql.md` and query table schemas using `LIMIT 0` before drafting queries.
 
    - **Why:** Trace processor schemas evolve across versions; discovering schema directly prevents invalid assumptions and syntax failures.
-2. **Empirical Data Grounding:** Support every claim with queried timestamps,
-   slice durations or counter values (`[SQL]`).
+2. **Empirical Data Grounding:** Support every claim with queried timestamps, slice durations or counter values (`[SQL]`).
 
    - **Why:** General Android heuristics cannot substitute for ground-truth trace metrics. When queries return empty results, broaden search constraints using fuzzy matching or wider time windows.
-3. **Causation vs. Correlation:** Verify that the blocker's active execution
-   overlaps with the victim's wait interval.
+3. **Causation vs. Correlation:** Verify that the blocker's active execution overlaps with the victim's wait interval.
 
    - **Why:** Concurrent anomalies are only causally linked if their execution lifetimes intersect. For example, just because thread A was busy while thread B was waiting does not necessarily mean thread A caused the wait.
-4. **Follow Evidence:** Follow dependency chains across thread, process and
-   kernel boundaries as long as **each hop meaningfully explains the symptom**.
+4. **Follow Evidence:** Follow dependency chains across thread, process and kernel boundaries as long as **each hop meaningfully explains the symptom**.
 
    - **Why:** Halting blocker traversal prematurely reports intermediate symptoms rather than the true origin.
-5. **Explicit Uncertainty Reporting:** Categorize unverified execution paths as
-   `[GAP]` or partial suspects.
+5. **Explicit Uncertainty Reporting:** Categorize unverified execution paths as `[GAP]` or partial suspects.
 
    - **Why:** Transparent reporting of missing data enables engineers to evaluate probabilities without false certainty.
-6. **Evidence-First Explanation:** Cite concrete retrieved metrics and slice
-   timestamps before asserting platform behavioral context.
+6. **Evidence-First Explanation:** Cite concrete retrieved metrics and slice timestamps before asserting platform behavioral context.
 
    - **Why:** Contextual explanations are only reliable when anchored in empirical trace observations.
-7. **Systemic Confound Sweeps:** Before attributing a bottleneck to application
-   software, verify that thermal throttling, CPU capping (`cpufreq`),
-   scheduling (`sched_slice`), or LMKD pressure isn't uniformly degrading the
-   system. Report such confounds as root cause modifiers.
+7. **Systemic Confound Sweeps:** Before attributing a bottleneck to application software, verify that thermal throttling, CPU capping (`cpufreq`), scheduling (`sched_slice`), or LMKD pressure isn't uniformly degrading the system. Report such confounds as root cause modifiers.
 
    - **Why:** Software execution duration is not an absolute constant; it is modulated by the platform and hardware state. Hardware throttling can artificially inflate wall-clock time without increasing the instruction overhead, which can make healthy code look like an inefficient bottleneck.
 
-   > To uncover short-lived anomalies that get mathematically missed by simple
-   > averages or aggregate queries, isolate and look around the symptom window
-   > and query for individual event spikes or percentiles.
+   > To uncover short-lived anomalies that get mathematically missed by simple averages or aggregate queries, isolate and look around the symptom window and query for individual event spikes or percentiles.
 
 ## Investigation Steps
 
@@ -70,39 +56,27 @@ and avoid pitfalls while discovering the real bottleneck.
 
 ### Step 4: Exhaustive Root Cause Traversal
 
-1. **Follow the dependency chain to the leaf:** If the victim thread was
-   blocked or waiting on another thread or process, follow the waker and server
-   chain across process boundaries until reaching a leaf. Do not stop at
-   intermediate wakers (see Guiding Principle 4).
+1. **Follow the dependency chain to the leaf:** If the victim thread was blocked or waiting on another thread or process, follow the waker and server chain across process boundaries until reaching a leaf. Do not stop at intermediate wakers (see Guiding Principle 4).
 
    - **Dynamic hint injection:** If traversal leads to a new subsystem or process, perform a targeted frontmatter search in `$SKILL_ROOT/analysis/workflows/perfetto-trace-analysis/references/hints/` for any new hints that may apply.
-   - **State bucket exit states:** Every state bucket investigation should
-     conclude in one of three states: *Terminal Root Cause* , *Blocked by
-     Another Thread* or *Partial Suspect*.
+   - **State bucket exit states:** Every state bucket investigation should conclude in one of three states: *Terminal Root Cause* , *Blocked by Another Thread* or *Partial Suspect*.
 
      **Decision Matrix per State Bucket:**
 
-     | Outcome / Finding | Action | Criteria \& Examples |
-     |---|---|---|
-     | **Blocked by Another Thread** | **Continue Traversal** | Follow waker/dependency chain across thread and process boundaries to find what the blocker was waiting for. |
-     | **Terminal: Physical Bottleneck** | **Stop and Classify** | Thermal throttle, GPU saturation, storage or I/O bottleneck. |
-     | **Terminal: Software Inefficiency** | **Stop and Classify** | Code doing disproportionate work (for example, synchronous disk I/O on main thread, allocation churn). |
-     | **Terminal: Scheduling / Platform** | **Stop and Classify** | Background CPU quota, cgroup caps, foreground service restriction. |
-     | **Terminal: External Service Stall** | **Stop and Classify** | Platform contention with no further hops (for example, `system_server` lock, `SurfaceFlinger` throttling). |
-     | **Partial Suspect** | **Stop and Tag `[GAP]`** | Path unverified due to data gaps. |
+     | Outcome / Finding                    | Action                   | Criteria \& Examples                                                                                         |
+     |--------------------------------------|--------------------------|--------------------------------------------------------------------------------------------------------------|
+     | **Blocked by Another Thread**        | **Continue Traversal**   | Follow waker/dependency chain across thread and process boundaries to find what the blocker was waiting for. |
+     | **Terminal: Physical Bottleneck**    | **Stop and Classify**    | Thermal throttle, GPU saturation, storage or I/O bottleneck.                                                 |
+     | **Terminal: Software Inefficiency**  | **Stop and Classify**    | Code doing disproportionate work (for example, synchronous disk I/O on main thread, allocation churn).       |
+     | **Terminal: Scheduling / Platform**  | **Stop and Classify**    | Background CPU quota, cgroup caps, foreground service restriction.                                           |
+     | **Terminal: External Service Stall** | **Stop and Classify**    | Platform contention with no further hops (for example, `system_server` lock, `SurfaceFlinger` throttling).   |
+     | **Partial Suspect**                  | **Stop and Tag `[GAP]`** | Path unverified due to data gaps.                                                                            |
 
-2. **Perform a systemic sweep before concluding:** Discovering an application-
-   layer code inefficiency does not terminate the investigation. Apply Guiding
-   Principle 7 to verify whether platform-level confounds simultaneously
-   degraded performance *around* the expanded symptom window. Report discovered
-   confounds as co-root causes or duration modifiers.
+2. **Perform a systemic sweep before concluding:** Discovering an application- layer code inefficiency does not terminate the investigation. Apply Guiding Principle 7 to verify whether platform-level confounds simultaneously degraded performance *around* the expanded symptom window. Report discovered confounds as co-root causes or duration modifiers.
 
 ### Step 5: Contextualize the Workload
 
-Once the mechanical bottleneck is identified, query the trace to identify the
-high-level user feature, UI operation, or exact workload that triggered it.
-Explain the *why* , not just the *what*, to ensure recommendations are clear and
-actionable for engineers.
+Once the mechanical bottleneck is identified, query the trace to identify the high-level user feature, UI operation, or exact workload that triggered it. Explain the *why* , not just the *what*, to ensure recommendations are clear and actionable for engineers.
 
 ### Step 6: Output Format
 

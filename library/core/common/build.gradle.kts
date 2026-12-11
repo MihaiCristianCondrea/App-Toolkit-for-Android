@@ -41,9 +41,22 @@ android {
     buildFeatures {
         compose = true
     }
+
+    testOptions {
+        unitTests.all { test ->
+            // Robolectric reaches into these JDK internals; newer JDKs close them by default.
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
+    api(project(":library:core:telemetry"))
     testImplementation(project(":library:core:testing"))
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.bundles.instrumentationTest)
@@ -52,18 +65,8 @@ dependencies {
     api(libs.androidx.compose.material3)
 
     api(libs.kotlinx.coroutines.android)
-    api(libs.kotlinx.coroutines.play.services)
     api(libs.koin.android)
     api(libs.androidx.multidex)
     api(libs.androidx.lifecycle.runtime.ktx)
     api(libs.androidx.lifecycle.process)
-
-    api(platform(libs.firebase.bom))
-    api(libs.firebase.analytics)
-    api(libs.firebase.appcheck.playintegrity)
-    api(libs.firebase.crashlytics)
-    api(libs.firebase.perf)
-
-    api(libs.google.ads.mobile.sdk)
-
 }

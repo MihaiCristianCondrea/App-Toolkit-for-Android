@@ -2,39 +2,28 @@ Follow these steps in order:
 
 ## 1. Verify Data Integrity
 
-Query the `stats` table for CPU and data loss indicators. If dropped events
-exist, warn the user that findings may be incomplete and proceed with `[GAP]`
-awareness.
+Query the `stats` table for CPU and data loss indicators. If dropped events exist, warn the user that findings may be incomplete and proceed with `[GAP]` awareness.
 
 ## 2. Run High-Level System Metrics
 
-Run metrics to detect systemic issues (thermal throttling, LMKs, binder
-contention) affecting system health.
-> **Prerequisite:** Verify `trace_processor` is available (see
-> `$SKILL_ROOT/references/perfetto/setup.md`) and start a warm background
-> session per `$SKILL_ROOT/references/perfetto/sql.md`
-> (`trace_processor server unix --name <session> --daemonize [trace_file]`) so
-> all triage and candidate queries share one in-memory parse.
+Run metrics to detect systemic issues (thermal throttling, LMKs, binder contention) affecting system health.
+> **Prerequisite:** Verify `trace_processor` is available (see `$SKILL_ROOT/references/perfetto/setup.md`) and start a warm background session per `$SKILL_ROOT/references/perfetto/sql.md` (`trace_processor server unix --name <session> --daemonize [trace_file]`) so all triage and candidate queries share one in-memory parse.
 
-Query the standard library views below against `--remote <session>` (or run a
-single metrics pass via
-`trace_processor [trace_file] --run-metrics [comma_separated_metrics]`):
+Query the standard library views below against `--remote <session>` (or run a single metrics pass via `trace_processor [trace_file] --run-metrics [comma_separated_metrics]`):
 
 ### Quick Reference for Triaging
 
-Key available metrics for `--run-metrics`: `android_startup`, `android_cpu`,
-`android_mem`, `android_lmk`, `android_binder`, `android_surfaceflinger`,
-`android_gpu`.
+Key available metrics for `--run-metrics`: `android_startup`, `android_cpu`, `android_mem`, `android_lmk`, `android_binder`, `android_surfaceflinger`, `android_gpu`.
 
-| Symptom / Issue | What to check | Useful Perfetto tables |
-|---|---|---|
-| **App Startup** | Main thread, class loading, bindApplication | `android.startup.startups` (`android_startups`), `slice` |
-| **App Jank** | Main thread, RenderThread | `actual_frame_timeline_slice`, `slice`, `thread_state` |
-| **System Jank** | SurfaceFlinger, HWC composition | `actual_frame_timeline_slice`, `slice` |
-| **App / System Crash** | `Process crashed` or `tombstoned` | `slice`, `process` |
-| **ANR** | Main thread, `system_server` watchdog | `thread_state`, `slice` |
-| **Frame Timing Issues** | `DrawFrame` or `doFrame` slices | `slice`, `actual_frame_timeline_slice` |
-| **Memory Pressure / LMK** | LMKD kills, RSS growth, kswapd | `counter`, `sched_slice` |
+| Symptom / Issue           | What to check                               | Useful Perfetto tables                                   |
+|---------------------------|---------------------------------------------|----------------------------------------------------------|
+| **App Startup**           | Main thread, class loading, bindApplication | `android.startup.startups` (`android_startups`), `slice` |
+| **App Jank**              | Main thread, RenderThread                   | `actual_frame_timeline_slice`, `slice`, `thread_state`   |
+| **System Jank**           | SurfaceFlinger, HWC composition             | `actual_frame_timeline_slice`, `slice`                   |
+| **App / System Crash**    | `Process crashed` or `tombstoned`           | `slice`, `process`                                       |
+| **ANR**                   | Main thread, `system_server` watchdog       | `thread_state`, `slice`                                  |
+| **Frame Timing Issues**   | `DrawFrame` or `doFrame` slices             | `slice`, `actual_frame_timeline_slice`                   |
+| **Memory Pressure / LMK** | LMKD kills, RSS growth, kswapd              | `counter`, `sched_slice`                                 |
 
 ## 3. Define Target and Symptom Window
 

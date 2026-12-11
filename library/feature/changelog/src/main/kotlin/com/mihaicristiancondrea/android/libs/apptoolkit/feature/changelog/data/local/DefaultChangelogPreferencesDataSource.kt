@@ -21,12 +21,10 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import androidx.datastore.preferences.core.stringPreferencesKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.mappers.toStorageException
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.constants.ChangelogPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.asStorageFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -35,34 +33,27 @@ class DefaultChangelogPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
 ) : ChangelogPreferencesDataSource {
 
-    private val preferencesFlow = dataStore.data.catch { error ->
-        throw error.toStorageException() ?: error
-    }
-
-    private val lastSeenVersionKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_LAST_SEEN_VERSION)
-    private val cachedChangelogKey =
-        stringPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_CACHED_CHANGELOG)
+    private val preferencesFlow: Flow<Preferences> = dataStore.data.asStorageFlow()
 
     override fun lastSeenVersion(default: String): Flow<String> =
         preferencesFlow.map { preferences: Preferences ->
-            preferences[lastSeenVersionKey] ?: default
+            preferences[ChangelogPreferenceKeys.lastSeenVersion] ?: default
         }.distinctUntilChanged()
 
     override fun cachedChangelog(default: String): Flow<String> =
         preferencesFlow.map { preferences: Preferences ->
-            preferences[cachedChangelogKey] ?: default
+            preferences[ChangelogPreferenceKeys.cachedChangelog] ?: default
         }.distinctUntilChanged()
 
     override suspend fun saveLastSeenVersion(version: String): Unit = storageCall {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[lastSeenVersionKey] = version
+            preferences[ChangelogPreferenceKeys.lastSeenVersion] = version
         }
     }
 
     override suspend fun saveCachedChangelog(changelog: String): Unit = storageCall {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[cachedChangelogKey] = changelog
+            preferences[ChangelogPreferenceKeys.cachedChangelog] = changelog
         }
     }
 }

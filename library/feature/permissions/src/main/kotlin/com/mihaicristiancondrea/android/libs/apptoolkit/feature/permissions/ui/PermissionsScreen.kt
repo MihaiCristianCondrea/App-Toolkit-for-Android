@@ -20,100 +20,49 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsCategory
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsPreference
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animatedItemsIndexed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItemsIndexed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedItemPosition
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.groupedPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.constants.PermissionKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.analytics.PERMISSIONS_SCREEN
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.contracts.PermissionsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.mappers.toPermissionSettingsConfig
+import org.koin.compose.viewmodel.koinViewModel
 
-/** Describes permissions. Text resolves against the current UI locale on every configuration change. */
+/** Describes the permissions in the host application's installed manifest. */
 @Composable
 fun PermissionsScreen() {
-    // A fixed catalogue: nothing loads, so the screen reports its visits and no status.
+    val viewModel: PermissionsViewModel = koinViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
     ScreenHost(screen = PERMISSIONS_SCREEN) {
-        PermissionsContent(
-            paddingValues = contentPadding(),
-            settingsConfig = permissionsConfig(),
-        )
+        val padding = contentPadding()
+        ScreenStateHandler(
+            state = state.permissions,
+            contentPadding = padding,
+            onRetry = { viewModel.onEvent(event = PermissionsEvent.Load) },
+            showAd = false,
+        ) { ready ->
+            PermissionsScreenContent(
+                paddingValues = padding,
+                settingsConfig = ready.value.toPermissionSettingsConfig(),
+            )
+        }
     }
-}
-
-private val PERMISSIONS_SCREEN: TrackedScreen = TrackedScreen(
-    name = "Permissions",
-    className = "PermissionsScreen",
-)
-
-@Composable
-internal fun permissionsConfig(): SettingsConfig {
-    return SettingsConfig(
-        title = stringResource(id = R.string.permissions),
-        categories = listOf(
-            SettingsCategory(
-                title = stringResource(id = R.string.normal),
-                preferences = listOf(
-                    SettingsPreference(
-                        key = PermissionKeys.ACCESS_NETWORK_STATE,
-                        title = stringResource(id = R.string.access_network_state),
-                        summary = stringResource(id = R.string.summary_preference_permissions_access_network_state),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.AD_ID,
-                        title = stringResource(id = R.string.ad_id),
-                        summary = stringResource(id = R.string.summary_preference_permissions_ad_id),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.BILLING,
-                        title = stringResource(id = R.string.billing),
-                        summary = stringResource(id = R.string.summary_preference_permissions_billing),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.CHECK_LICENSE,
-                        title = stringResource(id = R.string.check_license),
-                        summary = stringResource(id = R.string.summary_preference_permissions_check_license),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.FOREGROUND_SERVICE,
-                        title = stringResource(id = R.string.foreground_service),
-                        summary = stringResource(id = R.string.summary_preference_permissions_foreground_service),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.INTERNET,
-                        title = stringResource(id = R.string.internet),
-                        summary = stringResource(id = R.string.summary_preference_permissions_internet),
-                    ),
-                    SettingsPreference(
-                        key = PermissionKeys.WAKE_LOCK,
-                        title = stringResource(id = R.string.wake_lock),
-                        summary = stringResource(id = R.string.summary_preference_permissions_wake_lock),
-                    ),
-                ),
-            ),
-            SettingsCategory(
-                title = stringResource(id = R.string.runtime),
-                preferences = listOf(
-                    SettingsPreference(
-                        key = PermissionKeys.POST_NOTIFICATIONS,
-                        title = stringResource(id = R.string.post_notifications),
-                        summary = stringResource(id = R.string.summary_preference_permissions_post_notifications),
-                    ),
-                ),
-            ),
-        ),
-    )
 }
 
 /**
@@ -126,7 +75,7 @@ internal fun permissionsConfig(): SettingsConfig {
  * @param modifier Optional modifier applied to the root list.
  */
 @Composable
-fun PermissionsContent(
+fun PermissionsScreenContent(
     paddingValues: PaddingValues,
     settingsConfig: SettingsConfig,
     modifier: Modifier = Modifier,
@@ -134,7 +83,7 @@ fun PermissionsContent(
     LazyColumn(
         contentPadding = paddingValues,
         modifier = modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(space = SizeConstants.ExtraTinySize),
+        verticalArrangement = Arrangement.spacedBy(space = ListItemDefaults.SegmentedGap),
     ) {
         settingsConfig.categories.forEachIndexed { categoryIndex, category ->
             category.title?.let { title ->
@@ -161,13 +110,14 @@ fun PermissionsContent(
                     iconContainerColor = preference.iconContainerColor,
                     title = preference.title,
                     summary = preference.summary,
+                    shapes = PreferenceItemDefaults.segmentedShapes(
+                        index = index,
+                        count = category.preferences.size,
+                    ),
                     onClick = preference.action?.let { action -> { action() } },
-                    modifier = Modifier.groupedPreferenceItem(
-                        position = groupedItemPosition(
-                            index = index,
-                            size = category.preferences.size,
-                        ),
-                        outerRadius = SizeConstants.LargeMediumSize,
+                    modifier = Modifier.padding(
+                        horizontal = MaterialTheme.spacing.large,
+                        vertical = if (category.preferences.size == 1) MaterialTheme.spacing.extraTiny else MaterialTheme.spacing.none,
                     ),
                 )
             }

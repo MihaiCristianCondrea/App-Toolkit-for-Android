@@ -1,0 +1,3 @@
+# The formatter's parser, which the validator imports, and a YAML parser for skill front matter.
+-r ../../markdown-formatting/scripts/requirements.txt
+PyYAML>=6.0,<7

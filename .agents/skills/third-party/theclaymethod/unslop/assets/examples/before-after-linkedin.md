@@ -13,9 +13,7 @@ Professional social media post transformations.
 >
 > The uncomfortable truth? The people giving advice succeeded for reasons they don't fully understand. Timing. Luck. Being in the right place.
 >
-> Not because they followed a playbook.
-> Not because they "hustled harder."
-> Not because they had a secret framework.
+> Not because they followed a playbook. Not because they "hustled harder." Not because they had a secret framework.
 >
 > Because circumstances aligned.
 >
@@ -62,8 +60,7 @@ Professional social media post transformations.
 >
 > Here's what I learned after managing teams for 10 years:
 >
-> The best managers don't solve problems.
-> They create conditions for others to solve problems.
+> The best managers don't solve problems. They create conditions for others to solve problems.
 >
 > Think about it:
 > - When you solve everything, you become a bottleneck
@@ -112,21 +109,15 @@ Professional social media post transformations.
 >
 > Here's the uncomfortable truth about technical interviews:
 >
-> They test performance under artificial pressure.
-> Not actual job skills.
+> They test performance under artificial pressure. Not actual job skills.
 >
-> Whiteboard coding? Tests anxiety management.
-> Take-home projects? Tests who has free time.
-> Algorithm puzzles? Tests memorization.
+> Whiteboard coding? Tests anxiety management. Take-home projects? Tests who has free time. Algorithm puzzles? Tests memorization.
 >
 > None of these predict on-the-job success.
 >
 > What actually works?
 >
-> ✅ Work sample tests on real problems
-> ✅ Paid trial days
-> ✅ Collaborative debugging sessions
-> ✅ Reference checks (yes, really)
+> ✅ Work sample tests on real problems ✅ Paid trial days ✅ Collaborative debugging sessions ✅ Reference checks (yes, really)
 >
 > The best hire I ever made bombed the algorithm round.
 >
@@ -185,10 +176,7 @@ Professional social media post transformations.
 >
 > Getting fired forced me to be honest with myself.
 >
-> Three months later, I landed a role that:
-> ✨ Paid 40% more
-> ✨ Aligned with my values
-> ✨ Actually challenged me
+> Three months later, I landed a role that: ✨ Paid 40% more ✨ Aligned with my values ✨ Actually challenged me
 >
 > The point isn't that getting fired is good.
 >

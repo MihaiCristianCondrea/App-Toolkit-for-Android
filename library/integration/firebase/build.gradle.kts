@@ -39,11 +39,13 @@ android {
 
 dependencies {
     api(project(":library:core:common"))
+    api(project(":library:core:telemetry"))
     api(platform(libs.firebase.bom))
     api(libs.firebase.analytics)
     api(libs.firebase.crashlytics)
     api(libs.firebase.perf)
     api(libs.firebase.messaging)
+    implementation(libs.firebase.appcheck.playintegrity)
 
     testImplementation(project(":library:core:testing"))
 }

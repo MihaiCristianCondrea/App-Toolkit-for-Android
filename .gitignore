@@ -22,6 +22,10 @@ out/
 # Java/Kotlin class files
 *.class
 
+# Python bytecode caches, written when the skill scripts run
+__pycache__/
+*.pyc
+
 # Release artifacts (uncomment or adjust as needed)
 /sample/app/release/*
 release/
@@ -120,6 +124,7 @@ lint/tmp/
 .artifacts
 .claude/
 .codex/
+.unlazy/
 resources/
 
 # Skill bundles under .agents/ ship their own resources/ and bin/ folders as part of the skill.

@@ -92,16 +92,13 @@ The four variants of app bars are:
     Use on home pages when search is key to the product. 
 
 
-2.  **Small**
-    Use in dense layouts or when a page is scrolled.
+2.  **Small** Use in dense layouts or when a page is scrolled.
 
 
-3.  **Medium flexible**
-    Use to display a larger headline. It can collapse into a small app bar on scroll.
+3.  **Medium flexible** Use to display a larger headline. It can collapse into a small app bar on scroll.
 
 
-4.  **Large flexible**
-    Use to emphasize the headline of the page.
+4.  **Large flexible** Use to emphasize the headline of the page.
 
 ![The 4 app bar variants.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlntmieq-06.png?alt=media&token=c19118e7-becf-4020-9834-4808d65dff6e>)
 
@@ -111,12 +108,10 @@ _Search app bar; Small; Medium flexible; Large flexible_
 
 There are two baseline app bars that are no longer recommended:
 
-1.  **Medium**
-    Replace with medium flexible.
+1.  **Medium** Replace with medium flexible.
 
 
-2.  **Large**
-    Replace with large flexible.
+2.  **Large** Replace with large flexible.
 
 ![2 baseline app bars.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlntnwot-07.png?alt=media&token=dda26bc8-d2d7-4573-a638-b392ab477962>)
 
@@ -134,11 +129,9 @@ Search bars should always include the word **Search**. They can use various capi
 
 1.  **Search**
 
-2.  Searching a specific area
-    Example: **Search inbox**
+2.  Searching a specific area Example: **Search inbox**
 
-3.  Search \[Product\] 
-    Example: **Search Photos**
+3.  Search \[Product\]  Example: **Search Photos**
 
 ![3 examples of search text in an app bar.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmlntrvt2-09.png?alt=media&token=1cbbdac4-2b41-433c-a6f0-f9eaefdb7f86>)
 

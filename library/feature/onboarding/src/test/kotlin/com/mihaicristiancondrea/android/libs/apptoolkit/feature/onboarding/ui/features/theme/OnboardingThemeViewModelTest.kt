@@ -19,16 +19,16 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.f
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.HolidaySeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.SeasonalThemeState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.WeatherEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingThemeSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.constants.OnboardingOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.contracts.OnboardingThemeEvent
@@ -56,7 +56,7 @@ class OnboardingThemeViewModelTest {
     private val telemetryRepository = FakeTelemetryRepository()
 
     private val stored = ThemePreferencesState(
-        themeMode = "dark",
+        themeMode = ThemeMode.DARK,
         dynamicColors = false,
         amoledMode = true,
         dynamicPaletteVariant = 2,
@@ -101,10 +101,10 @@ class OnboardingThemeViewModelTest {
         val viewModel = createViewModel(preferences)
         advance()
 
-        preferences.state.value = stored.copy(themeMode = "light")
+        preferences.state.value = stored.copy(themeMode = ThemeMode.LIGHT)
         advance()
 
-        assertEquals("light", viewModel.state.value.preferences.themeMode)
+        assertEquals(ThemeMode.LIGHT, viewModel.state.value.preferences.themeMode)
     }
 
     @Test
@@ -115,7 +115,7 @@ class OnboardingThemeViewModelTest {
 
             assertEquals(OnboardingThemeUiState(), viewModel.state.value)
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -124,21 +124,26 @@ class OnboardingThemeViewModelTest {
         val viewModel = createViewModel(preferences)
         advance()
 
-        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = "light"))
+        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = ThemeMode.LIGHT))
         viewModel.onEvent(OnboardingThemeEvent.SetAmoledMode(enabled = false))
         viewModel.onEvent(OnboardingThemeEvent.SelectDynamicPalette(variant = 1))
         viewModel.onEvent(OnboardingThemeEvent.SelectStaticPalette(id = "green"))
         advance()
 
         assertEquals(
-            listOf("themeMode=light", "amoled=false", "dynamicPalette=1", "staticPalette=green"),
+            listOf("themeMode=LIGHT", "amoled=false", "dynamicPalette=1", "staticPalette=green"),
             preferences.writes,
         )
-        val themeActions = telemetryRepository.loggedEvents.filter {
-            it.name == "settings_action" &&
-                it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.THEME_CUSTOMIZED)
+        val themeChanges = telemetryRepository.loggedEvents.filter {
+            it.name == "settings_change" && it.params["screen"] == AnalyticsValue.Str("Onboarding")
         }
-        assertEquals(4, themeActions.size)
+        assertEquals(
+            listOf("theme_mode" to "light", "amoled_mode" to "false", "palette" to "dynamic_1", "palette" to "green"),
+            themeChanges.map { event ->
+                (event.params.getValue("setting") as AnalyticsValue.Str).value to
+                    (event.params.getValue("setting_value") as AnalyticsValue.Str).value
+            },
+        )
         assertTrue(viewModel.messages.value.isEmpty())
     }
 
@@ -158,19 +163,16 @@ class OnboardingThemeViewModelTest {
                 (message.text as UiText.StringResource).resourceId,
             )
             assertTrue(message.isError)
-            assertTrue(
-                telemetryRepository.loggedEvents.none {
-                    it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.THEME_CUSTOMIZED)
-                }
-            )
-            val error = telemetryRepository.loggedEvents.single { it.name == "vm_op_error" }
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_change" })
+            // The failure is a crash-report breadcrumb, never an analytics event.
+            val error = telemetryRepository.breadcrumbs.single { (message, _) -> message == "vm_op_error" }
             assertEquals(
-                AnalyticsValue.Str(OnboardingOperationNames.PERSIST_ONBOARDING_THEME),
-                error.params["action"],
+                OnboardingOperationNames.PERSIST_ONBOARDING_THEME,
+                error.second["action"],
             )
             assertEquals(
-                AnalyticsValue.Str(OnboardingThemeSettings.AMOLED_MODE),
-                error.params[OnboardingOperationNames.ExtraKeys.SETTING],
+                OnboardingThemeSettings.AMOLED_MODE,
+                error.second[OnboardingOperationNames.ExtraKeys.SETTING],
             )
         }
 
@@ -179,15 +181,15 @@ class OnboardingThemeViewModelTest {
         val preferences = FakeThemePreferencesRepository(initial = stored, writeFails = true)
         val viewModel = createViewModel(preferences)
         advance()
-        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = "light"))
+        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = ThemeMode.LIGHT))
         advance()
         viewModel.messageShown(viewModel.messages.value.single().id)
 
         preferences.writeFails = false
-        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = "light"))
+        viewModel.onEvent(OnboardingThemeEvent.SelectThemeMode(mode = ThemeMode.LIGHT))
         advance()
 
-        assertEquals(listOf("themeMode=light"), preferences.writes)
+        assertEquals(listOf("themeMode=LIGHT"), preferences.writes)
         assertTrue(viewModel.messages.value.isEmpty())
     }
 
@@ -202,11 +204,11 @@ class OnboardingThemeViewModelTest {
         override val preferencesState: Flow<ThemePreferencesState> =
             if (readFails) flow { throw IllegalStateException("read") } else state
 
-        override val themeMode: Flow<String> = state.map { it.themeMode }
+        override val themeMode: Flow<ThemeMode> = state.map { it.themeMode }
 
         override val dynamicColors: Flow<Boolean> = state.map { it.dynamicColors }
 
-        override suspend fun selectThemeMode(mode: String) = write("themeMode=$mode")
+        override suspend fun selectThemeMode(mode: ThemeMode) = write("themeMode=$mode")
 
         override suspend fun setAmoledMode(enabled: Boolean) = write("amoled=$enabled")
 

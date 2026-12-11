@@ -43,10 +43,10 @@ _Left to right; Right to left_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| Tab | Navigate between buttons |
-| Space or enter | Activate focused button |
+| Keys           | Actions                  |
+|----------------|--------------------------|
+| Tab            | Navigate between buttons |
+| Space or enter | Activate focused button  |
 
 ## Labeling elements
 

@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome
 
 import androidx.compose.runtime.Composable
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellTab
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellTab
 
 /** The tab's badge now: its [ShellTab.badgeText] read in composition, or its fixed [ShellTab.badge]. */
 @Composable

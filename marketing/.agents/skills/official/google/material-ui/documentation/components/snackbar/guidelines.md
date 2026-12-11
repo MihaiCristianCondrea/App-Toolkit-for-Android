@@ -60,11 +60,9 @@ Snackbars inform users of a process that an app has performed or will perform. T
 
 They shouldn't interrupt the user experience. People can browse the page content without being required to interact with the snackbar.
 
-**Frequency**
-Only one snackbar may be displayed at a time.
+**Frequency** Only one snackbar may be displayed at a time.
 
-**Actions**
-A snackbar can contain a single action. "Dismiss" or "cancel" actions are optional.
+**Actions** A snackbar can contain a single action. "Dismiss" or "cancel" actions are optional.
 
 ![Snackbar showing 'Email archived' text with an 'Undo' text button.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm6a9y0k8-2.png?alt=media&token=e904bf19-99d6-4d22-9a44-1f986f1574c8>)
 
@@ -78,13 +76,12 @@ Choose the right component based on the importance of the message. This componen
 
 _Dialogs require immediate action_
 
-**When to use snackbars**
-Snackbars communicate messages that are minimally interruptive and don’t require user action.
+**When to use snackbars** Snackbars communicate messages that are minimally interruptive and don’t require user action.
 
-| Component | Priority | User action |
-| --- | --- | --- |
-| Snackbar | Low priority | Optional: Snackbars disappear automatically |
-| Dialog | High priority | Required: Dialogs block app usage until the user takes a dialog action or exits the dialog (if available) |
+| Component | Priority      | User action                                                                                               |
+|-----------|---------------|-----------------------------------------------------------------------------------------------------------|
+| Snackbar  | Low priority  | Optional: Snackbars disappear automatically                                                               |
+| Dialog    | High priority | Required: Dialogs block app usage until the user takes a dialog action or exits the dialog (if available) |
 
 ### Accessibility requirements for web
 
@@ -258,8 +255,7 @@ _Left-aligned snackbar_
 
 _Center-aligned snackbar_
 
-![Snackbar displayed at the left edge of the screen, near the bottom, on a medium-sized device.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkvpdu5k-34.png?alt=media&token=39738286-872d-49de-93fb-bb20a4086903>)
+![Snackbar displayed at the left edge of the screen, near the bottom, on a medium-sized device. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmkvpdu5k-34.png?alt=media&token=39738286-872d-49de-93fb-bb20a4086903>)
 
 _Don’t place snackbars flush to one edge of the layout_
 

@@ -17,25 +17,25 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.DeviceInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 
 /**
  * Shares field labels and ordering between the Markdown and plain-text renderings.
  */
-internal fun DeviceInfo.toDeviceInfoFields(): List<Pair<String, String>> = listOf(
+internal fun IssueReportDeviceInfo.toDeviceInfoFields(): List<Pair<String, String>> = listOf(
     "App version" to appVersionName.toString(),
     "App version code" to appVersionCode.toString(),
-    "Android build version" to buildVersion,
-    "Android release version" to releaseVersion,
-    "Android SDK version" to sdkVersion.toString(),
-    "Android build ID" to buildId,
-    "Device brand" to brand,
-    "Device manufacturer" to manufacturer,
-    "Device name" to device,
-    "Device model" to model,
-    "Device product name" to product,
-    "Device hardware name" to hardware,
-    "ABIs" to abis.toString(),
-    "ABIs (32bit)" to abis32Bit.toString(),
-    "ABIs (64bit)" to abis64Bit.toString(),
+    "Android build version" to deviceInfo.buildVersion,
+    "Android release version" to deviceInfo.releaseVersion,
+    "Android SDK version" to deviceInfo.sdkVersion.toString(),
+    "Android build ID" to deviceInfo.buildId,
+    "Device brand" to deviceInfo.brand,
+    "Device manufacturer" to deviceInfo.manufacturer,
+    "Device name" to deviceInfo.device,
+    "Device model" to deviceInfo.model,
+    "Device product name" to deviceInfo.product,
+    "Device hardware name" to deviceInfo.hardware,
+    "ABIs" to deviceInfo.abis.toString(),
+    "ABIs (32bit)" to deviceInfo.abis32Bit.toString(),
+    "ABIs (64bit)" to deviceInfo.abis64Bit.toString(),
 )

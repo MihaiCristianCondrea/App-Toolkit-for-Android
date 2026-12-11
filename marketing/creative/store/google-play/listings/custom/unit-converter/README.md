@@ -4,15 +4,15 @@ Status: live. Approved by Google Play review and published on November 8, 2026. 
 
 ## Audience and positioning
 
-People converting everyday lengths, weights, temperatures, volumes and decimal storage sizes. The proposition is a readable pair of values, editable in either direction, with a swap control. Five categories and 25 units are verified in ConversionCategory, ConversionUnit and UnitConversionRepository under sample/feature/tiles. This is not a currency, scientific-calculator or camera-measurement campaign.
+People converting everyday lengths, weights, temperatures, volumes and decimal storage sizes. The proposition is a readable pair of values, editable in either direction, with a swap control. Five categories and 25 units are verified in ConversionCategory, ConversionUnit and ConvertUnitUseCase under sample/feature/tiles. This is not a currency, scientific-calculator or camera-measurement campaign.
 
 ## Listing text
 
-| File | Text | Length |
-| --- | --- | --- |
-| title.txt | Unit Converter: App Toolkit | 27 / 30 |
-| short-description.txt | Convert length, mass, temperature, volume and data units both ways. | 67 / 80 |
-| full-description.txt | Introduction, five categories, How it works and More everyday tools | 1,538 / 4,000 |
+| File                  | Text                                                                | Length        |
+|-----------------------|---------------------------------------------------------------------|---------------|
+| title.txt             | Unit Converter: App Toolkit                                         | 27 / 30       |
+| short-description.txt | Convert length, mass, temperature, volume and data units both ways. | 67 / 80       |
+| full-description.txt  | Introduction, five categories, How it works and More everyday tools | 1,538 / 4,000 |
 
 Lengths use LF newlines, matching the Play validator. There are 213 keyword candidates, with priority and exclusions in [keyword-review.md](keyword-review.md). They represent relevant intent, not measured search demand or guaranteed placements.
 
@@ -20,12 +20,12 @@ Lengths use LF newlines, matching the Play validator. There are 213 keyword cand
 
 Public Google Play listings and their screenshot examples were reviewed on November 8, 2026.
 
-| App | Positioning and screenshot approach | Implication for this listing |
-| --- | --- | --- |
-| [Unit Converter, Smart Tools co.](https://play.google.com/store/apps/details?id=kr.sira.unit) | Four broad groups, including living and science categories. The reviewed currency screenshot uses tabs, a result list and a numeric keypad. | Present a bounded set of everyday categories and a clear From/To pair. No exchange-rate claims. |
-| [Unit Converter, DIGIT GROVE](https://play.google.com/store/apps/details?id=com.androidapps.unitconverter) | Advertises 87 categories and currency features. Its opening screenshot foregrounds a category grid and favourites. | Show actual conversion examples immediately, rather than competing on category count. |
-| [Unit Converter, Umit YILMAZ](https://play.google.com/store/apps/details?id=com.umitapp.unitconverter) | Advertises 80+ categories, 1,000+ units and multiple results. The reviewed length hero uses a large headline and a long table of equivalents. | Prioritise two readable values, familiar pairs and restrained claims. |
-| [Easy Convert Pad](https://play.google.com/store/apps/details?id=app.of9soft.easyconvertpad) | Calculator-first, five categories including area. Its screenshot leads with an expression, equivalent results and a keypad. | Explain editable values and swapping; do not imply expression evaluation or area conversion. |
+| App                                                                                                        | Positioning and screenshot approach                                                                                                           | Implication for this listing                                                                    |
+|------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|
+| [Unit Converter, Smart Tools co.](https://play.google.com/store/apps/details?id=kr.sira.unit)              | Four broad groups, including living and science categories. The reviewed currency screenshot uses tabs, a result list and a numeric keypad.   | Present a bounded set of everyday categories and a clear From/To pair. No exchange-rate claims. |
+| [Unit Converter, DIGIT GROVE](https://play.google.com/store/apps/details?id=com.androidapps.unitconverter) | Advertises 87 categories and currency features. Its opening screenshot foregrounds a category grid and favourites.                            | Show actual conversion examples immediately, rather than competing on category count.           |
+| [Unit Converter, Umit YILMAZ](https://play.google.com/store/apps/details?id=com.umitapp.unitconverter)     | Advertises 80+ categories, 1,000+ units and multiple results. The reviewed length hero uses a large headline and a long table of equivalents. | Prioritise two readable values, familiar pairs and restrained claims.                           |
+| [Easy Convert Pad](https://play.google.com/store/apps/details?id=app.of9soft.easyconvertpad)               | Calculator-first, five categories including area. Its screenshot leads with an expression, equivalent results and a keypad.                   | Explain editable values and swapping; do not imply expression evaluation or area conversion.    |
 
 Common length, kg/lb and temperature scenarios are positioning hypotheses, not verified keyword volumes. No competitor art or copy is reused.
 

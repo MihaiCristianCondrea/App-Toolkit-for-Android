@@ -30,21 +30,25 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalFabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenStates
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.LocalFabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.screens.NoDataScreen
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.koin.compose.KoinIsolatedContext
+import org.koin.dsl.koinApplication
 import org.robolectric.annotation.Config
 
-/** Without an ad, none of these start Koin: the default state content needs it only for the ad. */
+/** Without an ad, these do not start Koin: the default state content needs it only for the ad. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])
 class ScreenStateHandlerTest {
@@ -116,6 +120,47 @@ class ScreenStateHandlerTest {
     }
 
     @Test
+    fun `a screen's own ad reaches the app's screen states with the slot`() {
+        var state: Loadable<String> by mutableStateOf(Loadable.Empty())
+        val states = ScreenStates(
+            empty = { slot, _ ->
+                Text("Empty, ad ${slot.showAd}")
+                slot.adContent?.invoke()
+            },
+            failed = { slot, _ ->
+                Text("Failed, ad ${slot.showAd}")
+                slot.adContent?.invoke()
+            },
+        )
+        compose.setContent {
+            CompositionLocalProvider(LocalScreenStates provides states) {
+                Column {
+                    ScreenStateHandler(state = state, adContent = { Text("House ad") }) {}
+                    ScreenStateHandler(state = Loadable.Empty(), showAd = false) {}
+                }
+            }
+        }
+        compose.onNodeWithText("Empty, ad true").assertExists()
+        compose.onNodeWithText("Empty, ad false").assertExists()
+        compose.onNodeWithText("House ad").assertExists()
+
+        state = Loadable.Failed(text("Offline"))
+        compose.onNodeWithText("Failed, ad true").assertExists()
+        compose.onNodeWithText("House ad").assertExists()
+    }
+
+    @Test
+    fun `without the ads integration no ad shows, not even a screen's own`() {
+        compose.setContent {
+            KoinIsolatedContext(context = koinApplication {}) {
+                NoDataScreen(message = "Nothing here", adContent = { Text("House ad") })
+            }
+        }
+        compose.onNodeWithText("Nothing here").assertExists()
+        compose.onNodeWithText("House ad").assertDoesNotExist()
+    }
+
+    @Test
     fun `a section's own content wins over the app's`() {
         compose.setContent {
             CompositionLocalProvider(LocalScreenStates provides ScreenStates(loading = { Text("App loading") })) {
@@ -150,7 +195,7 @@ class ScreenStateHandlerTest {
                 if (shown) {
                     ScreenHost(
                         screen = TrackedScreen(name = "Cleaner"),
-                        fabs = listOf(ToolkitFab(ToolkitIcon.Vector(Icons.Outlined.Add), onClick = {}, label = if (cleaning) "Stop" else "Clean")),
+                        fabs = listOf(ToolkitFab(IconSource.Vector(Icons.Outlined.Add), onClick = {}, label = if (cleaning) "Stop" else "Clean")),
                     ) {}
                 }
             }
@@ -188,7 +233,7 @@ class ScreenStateHandlerTest {
             Column {
                 ScreenStateHandler(
                     state = Loadable.Failed(text("Resource failed")),
-                    icon = ToolkitIcon.Resource(android.R.drawable.ic_dialog_info),
+                    icon = IconSource.Resource(android.R.drawable.ic_dialog_info),
                     showAd = false,
                 ) {}
                 ScreenStateHandler(

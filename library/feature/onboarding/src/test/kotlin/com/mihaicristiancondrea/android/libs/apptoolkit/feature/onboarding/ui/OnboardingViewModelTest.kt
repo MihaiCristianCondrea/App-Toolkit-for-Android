@@ -19,15 +19,17 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.UiMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.OnboardingRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingActionNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPages
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingEvent
@@ -65,9 +67,11 @@ class OnboardingViewModelTest {
     private fun createViewModel(
         repository: OnboardingRepository = FakeOnboardingRepository(),
         consentRepository: ConsentRepository = FakeConsentRepository(),
+        pagesRepository: OnboardingPagesRepository = FakeOnboardingPagesRepository(),
     ): OnboardingViewModel = OnboardingViewModel(
         onboardingRepository = repository,
         consentRepository = consentRepository,
+        pagesRepository = pagesRepository,
         telemetryRepository = telemetryRepository,
     )
 
@@ -93,6 +97,23 @@ class OnboardingViewModelTest {
         }
 
     @Test
+    fun `the state starts with the pages of the pages repository`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val pages = listOf(
+                OnboardingPage.Info(
+                    key = "welcome",
+                    title = R.string.onboarding_theme_title,
+                    description = R.string.onboarding_theme_subtitle,
+                    icon = android.R.drawable.ic_dialog_info,
+                ),
+                OnboardingPage.Custom(key = "theme"),
+            )
+            val viewModel = createViewModel(pagesRepository = FakeOnboardingPagesRepository(pages = pages))
+
+            assertEquals(pages, viewModel.state.value.pages)
+        }
+
+    @Test
     fun `the stored completion flag reaches the state`() = runTest(dispatcherExtension.testDispatcher) {
         val repository = FakeOnboardingRepository()
         val viewModel = createViewModel(repository = repository)
@@ -112,7 +133,7 @@ class OnboardingViewModelTest {
             advance()
 
             assertFalse(viewModel.state.value.isOnboardingCompleted)
-            assertTrue("vm_op_error" in loggedEventNames)
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -150,10 +171,10 @@ class OnboardingViewModelTest {
                 )
             )
 
-            val stepBack = telemetryRepository.loggedEvents.single {
-                it.name == "settings_action" && it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.STEP_BACK)
-            }
-            assertEquals(AnalyticsValue.LongVal(1L), stepBack.params[OnboardingParams.STEP_INDEX])
+            // Going back is the step view's `direction`; no separate action is reported.
+            val back = telemetryRepository.loggedEvents.last { it.name == "onboarding_step_view" }
+            assertEquals(AnalyticsValue.Str("backward"), back.params[OnboardingParams.DIRECTION])
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 
     @Test
@@ -174,11 +195,8 @@ class OnboardingViewModelTest {
             assertEquals(AnalyticsValue.LongVal(1L), completeEvent.params[OnboardingParams.STEP_INDEX])
             assertEquals(AnalyticsValue.Str("theme"), completeEvent.params[OnboardingParams.PAGE_KEY])
 
-            val skipAction = telemetryRepository.loggedEvents.single {
-                it.name == "settings_action" && it.params["action_name"] == AnalyticsValue.Str(OnboardingActionNames.SKIP)
-            }
-            assertEquals(AnalyticsValue.LongVal(1L), skipAction.params[OnboardingParams.STEP_INDEX])
-            assertEquals(AnalyticsValue.Str("theme"), skipAction.params[OnboardingParams.PAGE_KEY])
+            // The skip is tutorial_complete's method; no separate action is reported.
+            assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 
     @Test
@@ -255,7 +273,7 @@ class OnboardingViewModelTest {
         assertEquals(OnboardingCompletion.Failed, viewModel.state.value.completion)
         assertFalse(repository.completion.value)
         assertFalse("tutorial_complete" in loggedEventNames)
-        assertTrue("vm_op_error" in loggedEventNames)
+        assertTrue(telemetryRepository.failedOperations().isNotEmpty())
     }
 
     @Test
@@ -313,7 +331,7 @@ class OnboardingViewModelTest {
 
             assertEquals(before, viewModel.state.value)
             assertTrue(viewModel.messages.value.isEmpty())
-            assertTrue("vm_op_error" in loggedEventNames)
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     private class FakeOnboardingRepository(
@@ -358,4 +376,12 @@ class OnboardingViewModelTest {
 
         override suspend fun applyConsentSettings(settings: ConsentSettings) = Unit
     }
+}
+
+private class FakeOnboardingPagesRepository(
+    pages: List<OnboardingPage> = emptyList(),
+) : OnboardingPagesRepository {
+    private val snapshot = OnboardingPages(pages = pages)
+
+    override fun pages(): OnboardingPages = snapshot
 }

@@ -68,11 +68,11 @@ Before creating any animation:
 
 Every animation must satisfy three pillars before any technical decisions:
 
-| Pillar | Question | Drives |
-|--------|----------|--------|
-| **Emotional Intent** | What should the viewer FEEL? | Easing, timing, amplitude |
-| **Visual Narrative** | What's the micro-story? | Setup → Action → Resolution |
-| **Motion Craft** | How do we make it believable? | Physics, secondary motion, paths |
+| Pillar               | Question                      | Drives                           |
+|----------------------|-------------------------------|----------------------------------|
+| **Emotional Intent** | What should the viewer FEEL?  | Easing, timing, amplitude        |
+| **Visual Narrative** | What's the micro-story?       | Setup → Action → Resolution      |
+| **Motion Craft**     | How do we make it believable? | Physics, secondary motion, paths |
 
 **Three motion layers** (flat animation = missing layers):
 - **Primary**: Main action the viewer follows
@@ -87,12 +87,12 @@ Every animation must satisfy three pillars before any technical decisions:
 
 Select ONE archetype per project. Apply consistently.
 
-| Archetype | Duration | Easing | Overshoot | Keywords |
-|-----------|----------|--------|-----------|----------|
-| **Playful** | 150-300ms | ease-out-back | 10-20% | fun, whimsical, bouncy, cute |
-| **Premium** | 350-600ms | cubic-bezier(0.4,0,0.2,1) | 0% | elegant, minimal, luxury, sophisticated |
-| **Corporate** | 200-400ms | cubic-bezier(0.2,0,0,1) | 0-3% | clean, professional, business, dashboard |
-| **Energetic** | 100-250ms | ease-out-expo | 15-30% | dynamic, energetic, bold, exciting |
+| Archetype     | Duration  | Easing                    | Overshoot | Keywords                                 |
+|---------------|-----------|---------------------------|-----------|------------------------------------------|
+| **Playful**   | 150-300ms | ease-out-back             | 10-20%    | fun, whimsical, bouncy, cute             |
+| **Premium**   | 350-600ms | cubic-bezier(0.4,0,0.2,1) | 0%        | elegant, minimal, luxury, sophisticated  |
+| **Corporate** | 200-400ms | cubic-bezier(0.2,0,0,1)   | 0-3%      | clean, professional, business, dashboard |
+| **Energetic** | 100-250ms | ease-out-expo             | 15-30%    | dynamic, energetic, bold, exciting       |
 
 **Default**: Corporate for UI, Playful for illustrations.
 
@@ -107,16 +107,16 @@ Select ONE archetype per project. Apply consistently.
 
 ## Property Selection
 
-| Effect Goal | Primary Property | Secondary Properties |
-|-------------|------------------|---------------------|
-| Entrance/Exit | position | opacity, scale |
-| Emphasis/Attention | scale | rotation (subtle), opacity pulse |
-| State Change | opacity, color | scale (press feedback) |
-| Direction/Flow | position | rotation (follow path) |
-| Depth/3D Feel | scale + shadow | position (parallax) |
-| Loading/Progress | rotation (spinner) | scale, opacity pulse |
-| Success | scale (pop) | color, rotation (checkmark draw) |
-| Error/Alert | position (shake) | color, rotation (wobble) |
+| Effect Goal        | Primary Property   | Secondary Properties             |
+|--------------------|--------------------|----------------------------------|
+| Entrance/Exit      | position           | opacity, scale                   |
+| Emphasis/Attention | scale              | rotation (subtle), opacity pulse |
+| State Change       | opacity, color     | scale (press feedback)           |
+| Direction/Flow     | position           | rotation (follow path)           |
+| Depth/3D Feel      | scale + shadow     | position (parallax)              |
+| Loading/Progress   | rotation (spinner) | scale, opacity pulse             |
+| Success            | scale (pop)        | color, rotation (checkmark draw) |
+| Error/Alert        | position (shake)   | color, rotation (wobble)         |
 
 **Simplicity threshold**: Use the minimum properties needed. One = direct. Two = polished. Three+ = potentially overwhelming.
 
@@ -126,15 +126,15 @@ Select ONE archetype per project. Apply consistently.
 
 ## Duration Table
 
-| Element Type | Duration | Rationale |
-|-------------|----------|-----------|
-| Tooltip / micro-feedback | 80-120ms | Must feel instant |
-| Button press / toggle | 120-180ms | Responsive feedback |
-| Icon transition | 150-250ms | Clear state change |
-| Card enter / exit | 200-350ms | Spatial awareness |
-| Modal / dialog | 300-400ms | Focus shift |
-| Page transition | 400-600ms | Context switch |
-| Dramatic reveal | 600-1200ms | Theatrical build |
+| Element Type             | Duration   | Rationale           |
+|--------------------------|------------|---------------------|
+| Tooltip / micro-feedback | 80-120ms   | Must feel instant   |
+| Button press / toggle    | 120-180ms  | Responsive feedback |
+| Icon transition          | 150-250ms  | Clear state change  |
+| Card enter / exit        | 200-350ms  | Spatial awareness   |
+| Modal / dialog           | 300-400ms  | Focus shift         |
+| Page transition          | 400-600ms  | Context switch      |
+| Dramatic reveal          | 600-1200ms | Theatrical build    |
 
 **Distance scales duration**: 100px = base. 200px = 1.3x. 400px = 1.6x.
 
@@ -160,26 +160,26 @@ Select ONE archetype per project. Apply consistently.
 
 **Industry standards**:
 
-| Standard | Cubic Bezier | Use For |
-|----------|-------------|---------|
-| Material Design 3 | (0.2, 0, 0, 1) | Default on-screen |
-| MD3 Emphasized | (0.05, 0.7, 0.1, 1) | Entrances, attention |
-| MD3 Accelerate | (0.3, 0, 1, 1) | Exits, dismissals |
-| Apple HIG | (0.25, 0.1, 0.25, 1) | Standard iOS |
-| Snappy UI | (0.2, 0, 0, 1) | Fast, decisive |
-| Gentle float | (0.4, 0, 0.2, 1) | Ambient, background |
-| Bounce settle | (0.175, 0.885, 0.32, 1.275) | Overshoot, playful |
+| Standard          | Cubic Bezier                | Use For              |
+|-------------------|-----------------------------|----------------------|
+| Material Design 3 | (0.2, 0, 0, 1)              | Default on-screen    |
+| MD3 Emphasized    | (0.05, 0.7, 0.1, 1)         | Entrances, attention |
+| MD3 Accelerate    | (0.3, 0, 1, 1)              | Exits, dismissals    |
+| Apple HIG         | (0.25, 0.1, 0.25, 1)        | Standard iOS         |
+| Snappy UI         | (0.2, 0, 0, 1)              | Fast, decisive       |
+| Gentle float      | (0.4, 0, 0.2, 1)            | Ambient, background  |
+| Bounce settle     | (0.175, 0.885, 0.32, 1.275) | Overshoot, playful   |
 
 **Material-based easing**:
 
-| Material | Duration Scale | Overshoot |
-|----------|---------------|-----------|
-| Rigid (metal, stone) | 1.2x | 0% |
-| Elastic (rubber, gel) | 0.8x | 15-25% |
-| Fluid (water, paint) | 1.5x | 5% |
-| Paper (cards, sheets) | 1.0x | 3-5% |
-| Gas (smoke, fog) | 2.0x | 0% |
-| Glass (brittle) | 0.9x | 0% |
+| Material              | Duration Scale | Overshoot |
+|-----------------------|----------------|-----------|
+| Rigid (metal, stone)  | 1.2x           | 0%        |
+| Elastic (rubber, gel) | 0.8x           | 15-25%    |
+| Fluid (water, paint)  | 1.5x           | 5%        |
+| Paper (cards, sheets) | 1.0x           | 3-5%      |
+| Gas (smoke, fog)      | 2.0x           | 0%        |
+| Glass (brittle)       | 0.9x           | 0%        |
 
 > Deep dive: [reference/timing-easing-tables.md](reference/timing-easing-tables.md)
 
@@ -233,12 +233,12 @@ Select ONE archetype per project. Apply consistently.
 
 **Stagger budgets**:
 
-| Pattern | Delay | Total Budget | Use Case |
-|---------|-------|-------------|----------|
-| Micro cascade | 20-40ms | <200ms | List items, grid cells |
-| Standard | 50-100ms | <400ms | Cards, panels, nav |
-| Dramatic | 100-200ms | <600ms | Hero sections |
-| Wave | 30-60ms | <500ms | Data visualizations |
+| Pattern       | Delay     | Total Budget | Use Case               |
+|---------------|-----------|--------------|------------------------|
+| Micro cascade | 20-40ms   | <200ms       | List items, grid cells |
+| Standard      | 50-100ms  | <400ms       | Cards, panels, nav     |
+| Dramatic      | 100-200ms | <600ms       | Hero sections          |
+| Wave          | 30-60ms   | <500ms       | Data visualizations    |
 
 **Critical**: Total stagger must stay under 500ms.
 
@@ -248,15 +248,15 @@ Select ONE archetype per project. Apply consistently.
 
 ## Emotion-to-Motion Map
 
-| Emotion | Character | Path | Easing | Duration |
-|---------|-----------|------|--------|----------|
-| Joy | Bouncy, arcs | Curved, upward | ease-out-back | 200-400ms |
-| Calm | Smooth, flowing | Gentle curves | sine ease-in-out | 500-1000ms |
-| Urgency | Sharp, fast | Straight lines | ease-out | 100-200ms |
-| Sadness | Slow, downward | Drooping curves | cubic ease-in-out | 600-1200ms |
-| Surprise | Sudden, expanding | Radial outward | ease-out-expo | 150-300ms |
-| Elegance | Slow, controlled | Long arcs | (0.4,0,0.2,1) | 400-700ms |
-| Playfulness | Bouncy, irregular | Arcs, squiggly | ease-out-back | 200-350ms |
+| Emotion     | Character         | Path            | Easing            | Duration   |
+|-------------|-------------------|-----------------|-------------------|------------|
+| Joy         | Bouncy, arcs      | Curved, upward  | ease-out-back     | 200-400ms  |
+| Calm        | Smooth, flowing   | Gentle curves   | sine ease-in-out  | 500-1000ms |
+| Urgency     | Sharp, fast       | Straight lines  | ease-out          | 100-200ms  |
+| Sadness     | Slow, downward    | Drooping curves | cubic ease-in-out | 600-1200ms |
+| Surprise    | Sudden, expanding | Radial outward  | ease-out-expo     | 150-300ms  |
+| Elegance    | Slow, controlled  | Long arcs       | (0.4,0,0.2,1)     | 400-700ms  |
+| Playfulness | Bouncy, irregular | Arcs, squiggly  | ease-out-back     | 200-350ms  |
 
 **Path as language**: Angular = tense. Curved = friendly. Spiral = whimsical. Diagonal = purposeful. Vertical = growth/weight. Horizontal = progress.
 
@@ -266,11 +266,11 @@ Select ONE archetype per project. Apply consistently.
 
 ## Weight Classification
 
-| Weight | Examples | Duration | Overshoot | Easing |
-|--------|----------|----------|-----------|--------|
-| Heavy | Modals, overlays | 300-500ms | 0% | Gentle, high damping |
-| Medium | Cards, panels | 200-350ms | 3-5% | Moderate |
-| Light | Tooltips, badges, icons | 80-200ms | 5-15% | Responsive |
+| Weight | Examples                | Duration  | Overshoot | Easing               |
+|--------|-------------------------|-----------|-----------|----------------------|
+| Heavy  | Modals, overlays        | 300-500ms | 0%        | Gentle, high damping |
+| Medium | Cards, panels           | 200-350ms | 3-5%      | Moderate             |
+| Light  | Tooltips, badges, icons | 80-200ms  | 5-15%     | Responsive           |
 
 ---
 
@@ -294,13 +294,13 @@ Select ONE archetype per project. Apply consistently.
 
 ## Troubleshooting Quick Reference
 
-| Problem | Likely Cause | Fix |
-|---------|-------------|-----|
-| Looks robotic | Linear easing or no arcs | Add easing curves + arc paths |
-| Feels too slow | Duration too long for element type | Check duration table, use ease-out |
-| Feels cheap/flat | Missing secondary + ambient | Add shadow motion + background life |
-| Too distracting | Too many elements moving | Apply 1/3 rule, reduce amplitude |
-| No personality | Generic easing everywhere | Apply personality archetype consistently |
+| Problem          | Likely Cause                       | Fix                                      |
+|------------------|------------------------------------|------------------------------------------|
+| Looks robotic    | Linear easing or no arcs           | Add easing curves + arc paths            |
+| Feels too slow   | Duration too long for element type | Check duration table, use ease-out       |
+| Feels cheap/flat | Missing secondary + ambient        | Add shadow motion + background life      |
+| Too distracting  | Too many elements moving           | Apply 1/3 rule, reduce amplitude         |
+| No personality   | Generic easing everywhere          | Apply personality archetype consistently |
 
 > Deep dive: [reference/troubleshooting.md](reference/troubleshooting.md)
 

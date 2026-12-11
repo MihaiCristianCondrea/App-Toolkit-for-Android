@@ -1,5 +1,4 @@
-Reference for structuring an Ink Compose app with MVVM and Hilt, implementing a
-linear undo and redo history stack, and adding a geometry-based stroke eraser.
+Reference for structuring an Ink Compose app with MVVM and Hilt, implementing a linear undo and redo history stack, and adding a geometry-based stroke eraser.
 
 ## MVVM architecture overview
 
@@ -14,8 +13,7 @@ linear undo and redo history stack, and adding a geometry-based stroke eraser.
       ▼
     Data Layer (Room AppDatabase + DocumentDao)
 
-Define a single immutable UI state class and a `ViewModel` that owns the stroke
-history, active brush, and eraser state:
+Define a single immutable UI state class and a `ViewModel` that owns the stroke history, active brush, and eraser state:
 
 
 ```kotlin
@@ -29,18 +27,11 @@ data class DrawingUiState(
 
 ## Linear undo and redo history stack
 
-Maintain a snapshot history list (`MutableList<List<Stroke>>`) and a
-`historyIndex` pointer inside the `ViewModel`. Because `Stroke` instances are
-immutable, each snapshot only allocates a lightweight list reference without
-duplicating stroke geometry.
+Maintain a snapshot history list (`MutableList<List<Stroke>>`) and a `historyIndex` pointer inside the `ViewModel`. Because `Stroke` instances are immutable, each snapshot only allocates a lightweight list reference without duplicating stroke geometry.
 
 ### `DrawingViewModel` with undo, redo, and eraser
 
-When the user adds, erases, or clears strokes after an `undo`, truncate all
-entries after `historyIndex` before appending the new snapshot. Cap history
-growth with `maxHistorySize` (such as `50`) for long sessions, and persist
-strokes on `Dispatchers.IO` after every mutation (`onStrokesFinished`,
-`endErase`, `undo`, `redo`, and `clearStrokes`):
+When the user adds, erases, or clears strokes after an `undo`, truncate all entries after `historyIndex` before appending the new snapshot. Cap history growth with `maxHistorySize` (such as `50`) for long sessions, and persist strokes on `Dispatchers.IO` after every mutation (`onStrokesFinished`, `endErase`, `undo`, `redo`, and `clearStrokes`):
 
 
 ```kotlin
@@ -200,18 +191,14 @@ class DrawingViewModel(
 
 ## Geometry-based stroke eraser details
 
-The eraser tests whether each stroke's `PartitionedMesh` (`stroke.shape`)
-intersects a padded `MutableParallelogram` swept between consecutive drag
-points (`MutableSegment`).
+The eraser tests whether each stroke's `PartitionedMesh` (`stroke.shape`) intersects a padded `MutableParallelogram` swept between consecutive drag points (`MutableSegment`).
 
 - **Eraser padding (`eraserPadding`)** : Use `10f` to `30f` for precise erasing, `40f` to `60f` (with `50f` by default) for finger or stylus erasing, or `80f` and higher for wide-area erasing.
 - **Lifecycle** : Reset `previousPoint = null` in both `startErase` and `endErase` so a new drag doesn't connect to the final point of the preceding drag.
 
 ### Geometry conversions and pan or zoom erasing
 
-Use `ink-geometry-compose` and `ink-geometry` extensions to convert between
-Compose or Android types and Ink geometry types, or to transform eraser hit
-tests when the canvas is panned or zoomed:
+Use `ink-geometry-compose` and `ink-geometry` extensions to convert between Compose or Android types and Ink geometry types, or to transform eraser hit tests when the canvas is panned or zoomed:
 
 
 ```kotlin
@@ -248,10 +235,7 @@ fun getStrokeBounds(stroke: Stroke): Pair<Rect?, RectF?> {
 
 ## Composable screen wiring and repository interface
 
-Observe `ViewModel` flows with `collectAsStateWithLifecycle` so collection
-pauses when the app goes into the background, and recreate
-`CanvasStrokeRenderer` in the composable layer when `textureStore.generation`
-changes:
+Observe `ViewModel` flows with `collectAsStateWithLifecycle` so collection pauses when the app goes into the background, and recreate `CanvasStrokeRenderer` in the composable layer when `textureStore.generation` changes:
 
 
 ```kotlin

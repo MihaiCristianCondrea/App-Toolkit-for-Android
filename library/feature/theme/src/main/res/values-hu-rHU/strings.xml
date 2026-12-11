@@ -29,4 +29,8 @@
     <string name="weather_effect_off">Ki</string>
     <string name="weather_effect_rain">Eső</string>
     <string name="weather_effect_info">Automatikus módban havazik, amíg a karácsonyi paletta van használatban. A hó és az eső bármelyik palettával esik.</string>
+    <string name="color_palette">Színpaletta</string>
+    <string name="screen_and_display_settings">képernyő és megjelenítés a beállítások.</string>
+    <string name="summary_dark_theme">A sötét téma mély hátteret használ ki, hogy jelentősen meghosszabbítsa az akkumulátor élettartamát. Az aktiváláshoz egyszerűen keresse meg az Android Rendszerkezelőjét, és válassza ki a kívánt témát</string>
+    <string name="theme_mode">Téma mód</string>
 </resources>

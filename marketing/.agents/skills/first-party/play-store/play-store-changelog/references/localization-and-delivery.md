@@ -6,13 +6,13 @@ Use only requested locales or the app's known locale set. `en-US` and `ro` are u
 
 Keep each language independently below the skill's 500-character boundary (default maximum 499). Localize headings naturally:
 
-| English | Romanian |
-|---|---|
-| What's new | Noutăți |
-| Added | Adăugate |
-| Changed | Modificate |
-| Improved | Îmbunătățiri |
-| Fixed | Corectate |
+| English          | Romanian                 |
+|------------------|--------------------------|
+| What's new       | Noutăți                  |
+| Added            | Adăugate                 |
+| Changed          | Modificate               |
+| Improved         | Îmbunătățiri             |
+| Fixed            | Corectate                |
 | Improved & Fixed | Îmbunătățiri și corecții |
 
 These are suggestions, not mandatory headings. In Romanian, `Remedieri` or `Probleme remediate` can be more natural than `Corectate`, depending on context. Use correct diacritics: `ă`, `â`, `î`, `ș`, `ț`.

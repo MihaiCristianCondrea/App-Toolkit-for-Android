@@ -22,6 +22,7 @@
     <string name="foreground_service">Előtérben futó szolgáltatás [FOREGROUND_SERVICE]</string>
     <string name="internet">Internet [INTERNET]</string>
     <string name="normal">Normál</string>
+    <string name="other_permissions">Egyéb engedélyek</string>
     <string name="permissions">Engedélyek</string>
     <string name="post_notifications">Értesítések közzététele [POST_NOTIFICATIONS]</string>
     <string name="runtime">Futásidő</string>

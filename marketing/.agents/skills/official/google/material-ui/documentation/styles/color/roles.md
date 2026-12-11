@@ -56,12 +56,9 @@ There are 26 standard color roles organized into six groups: primary, secondary,
 
 Color roles are like the "numbers" in a paint-by-number canvas. They're the connective tissue between elements of the UI and what color goes where.
 
--   **Color roles are mapped to Material Components**
-    You'll use these color roles whether you're using the static baseline scheme or dynamic color. If your product contains custom components, they'll need to be properly mapped to this set of color roles.
--   **Color roles ensure accessibility**
-    The color system is built on accessible color pairings. These color pairs provide an accessible minimum 3:1 contrast.
--   **Color roles are tokenized**
-    Roles are implemented in design and code through tokens. A design token represents a small, reusable design decision that’s part of a design system's visual style.
+-   **Color roles are mapped to Material Components** You'll use these color roles whether you're using the static baseline scheme or dynamic color. If your product contains custom components, they'll need to be properly mapped to this set of color roles.
+-   **Color roles ensure accessibility** The color system is built on accessible color pairings. These color pairs provide an accessible minimum 3:1 contrast.
+-   **Color roles are tokenized** Roles are implemented in design and code through tokens. A design token represents a small, reusable design decision that’s part of a design system's visual style.
 
 ![Example color swatches for all 45 color roles including Primary, Secondary, Tertiary, Error, Surfaces, Inverse roles, Scrim and Shadow roles.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fly2ms4t2-1.png?alt=media&token=722d8f55-45a4-4340-98ad-9ae1aa71b7ae>)
 

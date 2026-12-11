@@ -21,8 +21,8 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.AnimatedToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import android.view.View
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.scaleIn
@@ -35,7 +35,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.bounceClick
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 
 /**
  * Small FAB shown only when both [isVisible] and [isExtended] are `true`. The caller owns
@@ -54,7 +54,7 @@ fun SmallFloatingActionButton(
     feedback: ButtonFeedback = ButtonFeedback(),
     onLogClick: (() -> Unit)? = null,
 ) = SmallFloatingActionButton(
-    modifier, isVisible, isExtended, ToolkitIcon.Vector(icon), contentDescription, onClick,
+    modifier, isVisible, isExtended, IconSource.Vector(icon), contentDescription, onClick,
     feedback, onLogClick,
 )
 
@@ -64,7 +64,7 @@ fun SmallFloatingActionButton(
     modifier: Modifier = Modifier,
     isVisible: Boolean,
     isExtended: Boolean,
-    icon: ToolkitIcon,
+    icon: IconSource,
     contentDescription: String? = null,
     onClick: () -> Unit,
     feedback: ButtonFeedback = ButtonFeedback(),
@@ -86,7 +86,7 @@ fun SmallFloatingActionButton(
             onLogClick?.invoke()
             onClick()
         }, modifier = modifier.bounceClick()) {
-            AnimatedToolkitIcon(icon = icon, clickCount = clickCount, contentDescription = contentDescription)
+            AnimatedIcon(icon = icon, clickCount = clickCount, contentDescription = contentDescription)
         }
     }
 }

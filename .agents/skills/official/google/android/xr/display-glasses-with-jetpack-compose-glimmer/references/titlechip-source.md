@@ -1,5 +1,4 @@
-When creating a Glimmer Title Chip component, refer to the following source code
-in `TitleChip.kt`:
+When creating a Glimmer Title Chip component, refer to the following source code in `TitleChip.kt`:
 
 
 ```kotlin

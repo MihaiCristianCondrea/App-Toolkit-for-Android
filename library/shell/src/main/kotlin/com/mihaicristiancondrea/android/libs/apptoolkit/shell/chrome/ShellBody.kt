@@ -36,7 +36,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
@@ -44,9 +43,10 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.outlined.Menu
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Menu
 import androidx.compose.material3.BottomAppBarDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHostState
@@ -69,52 +69,58 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ToolkitFabColumn
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.rememberFabScrollBehavior
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalContentPadding
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarStyleOverride
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.HideOnScrollTopBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalContentPadding
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalPageSnackbarHostState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalTopBarStyleOverride
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.LocalTopBarTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.ShellTopAppBar
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.TopBarSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.forArticle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.frameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.rememberTopBarHideState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.rememberTopBarScrollBehavior
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.resetTo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.topBarInsets
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.withoutBottom
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ShellSearch
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.DestinationKind
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.LocalShellCapabilities
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.graph.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ContentCardShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FollowScrollWithFrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.FrameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.ShellLayoutMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.layout.besideNavigationTitle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellCapabilities
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.DestinationKind
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.settings.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSnackbarHost
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.coroutines.launch
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MINI_PLAYER_RESERVE
 
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 internal fun ShellBody(
     graph: ShellGraph,
@@ -189,7 +195,7 @@ internal fun ShellBody(
     }
 
     // Content and the floating action button keep clear of the docked player.
-    val playerReserve by animateDpAsState(if (playerActive) MiniPlayerReserve else 0.dp, label = "PlayerReserve")
+    val playerReserve by animateDpAsState(if (playerActive) MINI_PLAYER_RESERVE else 0.dp, label = "PlayerReserve")
 
     // The tabs' snackbars, drawn by this scaffold above the bars, the player and the buttons. The
     // host is the shell's, so the app can show its own messages here too.
@@ -219,15 +225,28 @@ internal fun ShellBody(
                     style = style,
                     title = title,
                     navigationIcon = {
-                        // One button for both roles, so the menu becoming a back arrow crossfades in
-                        // place; it slides out only where there is neither, beside a rail or drawer.
+                        // One button for both drawer (standard icon) and back (tonal) roles so
+                        // switching between them crossfades in place without shifting the title.
+                        val navigationStyle = if (isChild) GeneralButtonStyle.Tonal else GeneralButtonStyle.Text
                         AnimatedIconButtonDirection(
+                            modifier = Modifier
+                                .padding(
+                                    start = MaterialTheme.spacing.small,
+                                    end = MaterialTheme.spacing.extraSmall,
+                                )
+                                .testTag(if (isChild) "shell_nav_back" else "shell_nav_menu"),
                             visible = isChild || showMenuButton,
-                            icon = ToolkitIcon.Vector(if (isChild) Icons.AutoMirrored.Filled.ArrowBack else Icons.Outlined.Menu),
+                            icon = IconSource.Vector(if (isChild) Icons.AutoMirrored.Rounded.ArrowBack else Icons.Rounded.Menu),
                             contentDescription = stringResource(
                                 if (isChild) CoreUiR.string.go_back else R.string.shell_open_navigation,
                             ),
                             onClick = if (isChild) navigator::goBack else onMenuClick,
+                            style = navigationStyle,
+                            containerColor = if (navigationStyle == GeneralButtonStyle.Tonal) {
+                                MaterialTheme.colorScheme.surfaceContainerHighest
+                            } else {
+                                null
+                            },
                             // Opening the drawer or going back already moves the screen, so the
                             // Toolkit's main app bar plays only the click sound here.
                             feedback = ButtonFeedback(hapticFeedbackType = null),
@@ -320,7 +339,7 @@ internal fun ShellBody(
                             .offset { IntOffset(0, -(bottomInsets.getBottom(this) - bottomBarHeight).coerceAtLeast(0)) }
                             .graphicsLayer { alpha = 1f - playerExpansion() },
                         horizontalAlignment = Alignment.End,
-                        verticalArrangement = Arrangement.spacedBy(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large),
                     ) {
                         ToolkitFabColumn(described, expanded = fabScroll.expanded)
                         fab?.invoke(key)

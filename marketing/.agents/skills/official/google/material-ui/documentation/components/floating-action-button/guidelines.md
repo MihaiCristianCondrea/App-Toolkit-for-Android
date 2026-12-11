@@ -186,11 +186,9 @@ When a FAB animates on screen, it expands outward from a central point. The icon
 
 While FABs should be relevant to screen content, they aren't attached to the surface on which content appears. FABs move separately from other UI elements because of their relative importance.
 
-**Screen transitions
-**FABs can morph to launch related actions. When a screen changes its layout, the FAB should disappear and reappear during the transition.
+**Screen transitions **FABs can morph to launch related actions. When a screen changes its layout, the FAB should disappear and reappear during the transition.
 
-**Reappearance
-**The FAB should only reappear if it's relevant to the new screen. It should reappear in the same position, if possible.
+**Reappearance **The FAB should only reappear if it's relevant to the new screen. It should reappear in the same position, if possible.
 
 <video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0e6834q-FAB-A.mp4?alt=media&amp;token=3303d91a-c26c-400a-a37a-305bc593a712" title="FAB appearing from the bottom of the screen, moving to a position above the  navigation bar."></video>
 

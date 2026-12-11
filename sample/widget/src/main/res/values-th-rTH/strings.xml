@@ -15,8 +15,14 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">สีไดนามิกของวอลเปเปอร์ในรูปแบบตารางชิปที่มีป้ายกำกับ</string>
     <string name="widget_apps_description">เปิดแอปเด่นจาก Mihai-Cristian Condrea ได้อย่างรวดเร็ว</string>
+    <string name="widget_apps_empty_message">ยังไม่ได้ติดตั้งแอป</string>
     <string name="widget_apps_error_message">ไม่สามารถโหลดแอปได้ในขณะนี้</string>
     <string name="widget_apps_error_retry">ลองอีกครั้ง</string>
+    <string name="widget_apps_header_title">แอปอื่นๆ</string>
+    <string name="widget_apps_loading_message">กำลังโหลด…</string>
+    <string name="widget_apps_open_more_apps">เปิดแอปอื่นๆ ใน App Toolkit</string>
+    <string name="widget_apps_refresh">รีเฟรช</string>
     <string name="widget_apps_title">แอปโดย Mihai-Cristian Condrea</string>
 </resources>

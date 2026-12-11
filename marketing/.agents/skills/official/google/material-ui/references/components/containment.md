@@ -28,12 +28,12 @@ Required: **container** only. All other elements optional. Common configuration 
 ### 3. Sizes / variants / configurations
 Three official variants: **Elevated**, **Filled**, **Outlined** — "three official card variants" is itself listed as a difference from M2. Vs. M2, cards have **lower elevation and no shadow by default** (this M2 difference is stated for cards generally, not for the elevated variant specifically); among M3 variants, it is the elevated card that carries a drop shadow.
 
-| Attribute | Value |
-|---|---|
-| Shape | 12dp corner radius |
-| Left/right padding | 16dp |
-| Padding between cards | 8dp max |
-| Label text alignment | Start-aligned |
+| Attribute             | Value              |
+|-----------------------|--------------------|
+| Shape                 | 12dp corner radius |
+| Left/right padding    | 16dp               |
+| Padding between cards | 8dp max            |
+| Label text alignment  | Start-aligned      |
 
 ### 4. Placement
 - Cards may be shown singly or grouped in collections: **grid**, **vertical list**, or **carousel / horizontal row**. Default grid can be customized in code into **staggered** or **mosaic** grids.
@@ -58,12 +58,12 @@ Three official variants: **Elevated**, **Filled**, **Outlined** — "three offic
 - **Scrolling**: content taller than the max card height is **truncated and does not scroll**; reveal it by expanding the card's height. A card can expand beyond the max screen height, in which case **the card scrolls within the screen**, not internally. On **desktop**, card content can expand and scroll **within** the card.
 
 ### 6. Color role mapping
-| Variant | Part | Role |
-|---|---|---|
-| Elevated card | Container | Surface container low |
-| Filled card | Container | Surface container highest |
-| Outlined card | Container | Surface |
-| Outlined card | Outline | Outline variant |
+| Variant       | Part      | Role                      |
+|---------------|-----------|---------------------------|
+| Elevated card | Container | Surface container low     |
+| Filled card   | Container | Surface container highest |
+| Outlined card | Container | Surface                   |
+| Outlined card | Outline   | Outline variant           |
 
 Also: new color mappings and compatibility with **dynamic color** (vs. M2).
 
@@ -96,13 +96,13 @@ Also: new color mappings and compatibility with **dynamic color** (vs. M2).
 - New in Material 3 (no M2 equivalent).
 - Overview states **six layouts**: Multi-browse, uncontained, uncontained multi-aspect ratio, hero, center-aligned hero, full-screen. The Usage section lists **four** layouts (Multi-browse, Uncontained, Hero, Full-screen) and notes all of them can be centered, "though center-aligned hero is the most common centered carousel."
 
-| Layout | Best used for |
-|---|---|
-| Multi-browse | Browsing many visual items at once (like photos), dynamic designs |
-| Uncontained | Highly-customized or text-heavy carousels, stacked imaged and text, traditional carousel behavior |
-| Hero | Spotlighting very large visual items (like a movie or featured app) |
-| Center-aligned hero | Centered, large visual items |
-| Full-screen | Vertically-scrolling video or image feeds, immersive experiences |
+| Layout              | Best used for                                                                                     |
+|---------------------|---------------------------------------------------------------------------------------------------|
+| Multi-browse        | Browsing many visual items at once (like photos), dynamic designs                                 |
+| Uncontained         | Highly-customized or text-heavy carousels, stacked imaged and text, traditional carousel behavior |
+| Hero                | Spotlighting very large visual items (like a movie or featured app)                               |
+| Center-aligned hero | Centered, large visual items                                                                      |
+| Full-screen         | Vertically-scrolling video or image feeds, immersive experiences                                  |
 
 - If items require a lot of text: use the **uncontained** layout or **cards** instead.
 - Only use **uncontained multi-aspect ratio** if items have various widths.
@@ -127,69 +127,69 @@ Carousel item dynamic widths: all items adapt to container width. Large items ha
 
 **Multi-browse** — shows at least one large, one medium, one small item.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Vertically centered |
-| Leading/trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic, or user-set |
-| Medium item width | Dynamic |
-| Small item width | 40–56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value                |
+|--------------------------|----------------------|
+| Alignment                | Vertically centered  |
+| Leading/trailing padding | 16dp                 |
+| Top/bottom padding       | 8dp                  |
+| Padding between elements | 8dp                  |
+| Large item width         | Dynamic, or user-set |
+| Medium item width        | Dynamic              |
+| Small item width         | 40–56dp, dynamic     |
+| Item corner radius       | 28dp                 |
 
 **Uncontained** — items scroll to the edge of the container.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Vertically centered |
-| Leading padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading padding          | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Item corner radius       | 28dp                |
 
 **Uncontained multi-aspect ratio** — items of various widths; leading padding only, 8dp between items.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Vertically centered |
-| Leading padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading padding          | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Item corner radius       | 28dp                |
 
 **Hero** — at least one large item and one small item.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Vertically centered |
-| Leading/Trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic |
-| Small item width | 40-56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading/Trailing padding | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Large item width         | Dynamic             |
+| Small item width         | 40-56dp, dynamic    |
+| Item corner radius       | 28dp                |
 
 **Center-aligned hero** — at least one large item and **two** small items; adds an additional previewed item on the leading edge so the large item is centered.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Vertically centered |
-| Leading/Trailing padding | 16dp |
-| Top/bottom padding | 8dp |
-| Padding between elements | 8dp |
-| Large item width | Dynamic |
-| Small item width | 40-56dp, dynamic |
-| Item corner radius | 28dp |
+| Attribute                | Value               |
+|--------------------------|---------------------|
+| Alignment                | Vertically centered |
+| Leading/Trailing padding | 16dp                |
+| Top/bottom padding       | 8dp                 |
+| Padding between elements | 8dp                 |
+| Large item width         | Dynamic             |
+| Small item width         | 40-56dp, dynamic    |
+| Item corner radius       | 28dp                |
 
 **Full-screen** — one edge-to-edge large item; fills the window edge-to-edge.
 
-| Attribute | Value |
-|---|---|
-| Alignment | Centered |
-| Leading/Trailing padding | 0dp |
-| Top/bottom padding | 0dp |
-| Padding between elements | 16dp |
+| Attribute                | Value    |
+|--------------------------|----------|
+| Alignment                | Centered |
+| Leading/Trailing padding | 0dp      |
+| Top/bottom padding       | 0dp      |
+| Padding between elements | 16dp     |
 
 ### 4. Placement / responsive
 - Layouts can be **start-aligned or center-aligned**.
@@ -263,17 +263,17 @@ Required: **container** and **label text**. All others optional. 10 elements: Co
 ### 3. Sizes / variants / configurations
 Variants: **List (expressive)** and **List (baseline)**.
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| List (expressive) | -- | Available |
-| List (baseline) | Available | Available |
+| Variant           | M3        | M3 Expressive |
+|-------------------|-----------|---------------|
+| List (expressive) | --        | Available     |
+| List (baseline)   | Available | Available     |
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Styles | Standard | Available | Available |
-| Styles | Segmented | -- | Available |
-| Selection modes | Single-action, multi-action, single-select, multi-select | Available | Available |
-| Interactions | Expand | Available | Available |
+| Category        | Configuration                                            | M3        | M3 Expressive |
+|-----------------|----------------------------------------------------------|-----------|---------------|
+| Styles          | Standard                                                 | Available | Available     |
+| Styles          | Segmented                                                | --        | Available     |
+| Selection modes | Single-action, multi-action, single-select, multi-select | Available | Available     |
+| Interactions    | Expand                                                   | Available | Available     |
 
 - **Expressive list**: segmented style and **round corners**; more flexible styling, highlighted selection states, customizable slots.
 - **Baseline list items**: square corners and standard colors; still work in existing products but lack the latest visual style, selection treatment, and slot functionality.
@@ -283,26 +283,26 @@ Variants: **List (expressive)** and **List (baseline)**.
 
 **Baseline list layout measurements** (one-, two-, three-line layouts documented):
 
-| Attribute | Value |
-|---|---|
-| Label alignment | Center |
-| Label alignment when height is 88dp or taller | Top |
-| Label left padding | 16dp |
-| Leading element alignment (vertical) | Center |
-| Leading element alignment (vertical) when height is 88dp or taller | Top |
-| Leading element left padding | 16dp |
-| Leading icon alignment (vertical) | Top |
-| Leading icon top padding | 8dp |
-| Leading icon top padding when height is 88dp or taller | 12dp |
-| Trailing element alignment (vertical) | Center |
-| Trailing element alignment (vertical) when height is 88dp or taller | Top |
-| Trailing element left padding | 16dp |
-| Trailing element right padding | 24dp |
-| Padding above/below divider | 0dp |
-| Targets | 48dp |
-| Divider full-width | 100% |
-| Divider inset left padding | 16dp |
-| Divider inset right padding | 24dp |
+| Attribute                                                           | Value  |
+|---------------------------------------------------------------------|--------|
+| Label alignment                                                     | Center |
+| Label alignment when height is 88dp or taller                       | Top    |
+| Label left padding                                                  | 16dp   |
+| Leading element alignment (vertical)                                | Center |
+| Leading element alignment (vertical) when height is 88dp or taller  | Top    |
+| Leading element left padding                                        | 16dp   |
+| Leading icon alignment (vertical)                                   | Top    |
+| Leading icon top padding                                            | 8dp    |
+| Leading icon top padding when height is 88dp or taller              | 12dp   |
+| Trailing element alignment (vertical)                               | Center |
+| Trailing element alignment (vertical) when height is 88dp or taller | Top    |
+| Trailing element left padding                                       | 16dp   |
+| Trailing element right padding                                      | 24dp   |
+| Padding above/below divider                                         | 0dp    |
+| Targets                                                             | 48dp   |
+| Divider full-width                                                  | 100%   |
+| Divider inset left padding                                          | 16dp   |
+| Divider inset right padding                                         | 24dp   |
 
 Baseline configurations documented at 1-, 2-, and 3-line each: leading avatar (± trailing checkbox); leading image or thumbnail (± trailing checkbox); leading video (± trailing checkbox); leading icon (± trailing checkbox); text-only (± trailing checkbox); leading checkbox (± trailing text); leading radio button (± trailing text); trailing switch (and leading icon + trailing switch).
 
@@ -331,17 +331,10 @@ Icon button height in a list item is **dynamic and automatically adjusts to fill
 - Touch: tapping a list item produces a **touch ripple**. Cursor: hover state signals interactivity; selected state shows colored fill.
 
 ### 6. Color role mapping
-Expressive list roles (10, light and dark themes, in diagram order): **Surface, On surface variant, On surface, On surface variant, On surface variant, On surface variant, Outline variant, Primary container, On primary container, On surface variant**.
-Baseline list roles (9, light and dark themes, in diagram order): **Surface, On surface, On surface variant, On surface variant, On surface variant, Outline variant, Primary container, On primary container, On surface variant**.
-New color mappings and dynamic-color compatibility vs. M2.
+Expressive list roles (10, light and dark themes, in diagram order): **Surface, On surface variant, On surface, On surface variant, On surface variant, On surface variant, Outline variant, Primary container, On primary container, On surface variant**. Baseline list roles (9, light and dark themes, in diagram order): **Surface, On surface, On surface variant, On surface variant, On surface variant, Outline variant, Primary container, On primary container, On surface variant**. New color mappings and dynamic-color compatibility vs. M2.
 
 ### 8. M3 Expressive update (verbatim-faithful)
-> "Lists have a new segmented visual style, improved selection treatment, and support for slots."
-> **December 2025**
-> Variants: Added **expressive** list — Recommended for new designs. List (baseline) is still available.
-> New visual styles: Standard or segmented; Highlighted selection states; Flexible slots.
-> Supported platforms: Android Views (MDC-Android); Jetpack Compose.
-> "Expressive lists feature improved selection states."
+> "Lists have a new segmented visual style, improved selection treatment, and support for slots." **December 2025** Variants: Added **expressive** list — Recommended for new designs. List (baseline) is still available. New visual styles: Standard or segmented; Highlighted selection states; Flexible slots. Supported platforms: Android Views (MDC-Android); Jetpack Compose. "Expressive lists feature improved selection states."
 
 Also: "In M3 Expressive, baseline lists are still available to use, but don't have the latest visual style, selection treatment, and slot functionality." "The baseline list variant is available and continues to work in existing products. However, the expressive list variant is recommended for new designs."
 
@@ -367,14 +360,14 @@ Also: "In M3 Expressive, baseline lists are still available to use, but don't ha
 - Keyboard navigation table: **Tab** → move focus to the first list item, last list item, or outside the list component. **Down/right arrows** → next element; wraps back to the top from the last. **Up/left arrows** → previous element; wraps back to the bottom from the first. **Space** or **Enter** → select a list item not yet selected.
 - Labeling: the accessibility label for a list item is typically the same as its **label text** and **supporting text**.
 
-| Trait | Web | Android Views (MDC-Android) | Jetpack Compose |
-|---|---|---|---|
+| Trait                      | Web                                                                                             | Android Views (MDC-Android)                    | Jetpack Compose                                |
+|----------------------------|-------------------------------------------------------------------------------------------------|------------------------------------------------|------------------------------------------------|
 | Aria label (single-select) | Container label: should describe selection type. List item: should match the visible label text | List item: should match the visible label text | List item: should match the visible label text |
-| Role (single-select) | Container: List box; List item: Option | List item: Radio button | List item: Radio button |
-| State (single-select) | Selected or Not-selected | Checked or Not-checked | Checked or Not-checked |
-| Aria label (multi-select) | Container label: should describe selection type. List item: should match the visible label text | List item: should match the visible label text | List item: should match the visible label text |
-| Role (multi-select) | Container: List box; List item: Option | List item: Checkbox | List item: Checkbox |
-| State (multi-select) | Selected or Not-selected | Checked or Not-checked | Checked or Not-checked |
+| Role (single-select)       | Container: List box; List item: Option                                                          | List item: Radio button                        | List item: Radio button                        |
+| State (single-select)      | Selected or Not-selected                                                                        | Checked or Not-checked                         | Checked or Not-checked                         |
+| Aria label (multi-select)  | Container label: should describe selection type. List item: should match the visible label text | List item: should match the visible label text | List item: should match the visible label text |
+| Role (multi-select)        | Container: List box; List item: Option                                                          | List item: Checkbox                            | List item: Checkbox                            |
+| State (multi-select)       | Selected or Not-selected                                                                        | Checked or Not-checked                         | Checked or Not-checked                         |
 
 - On web, the list container's accessibility label describes the type of selection possible; role is **List box**. On Jetpack Compose the role applies to the **list item as a whole**; if a list isn't selectable, the label text is read out with no role. On Android Views (MDC-Android), contained components (checkbox, radio button) are labeled per their own component guidelines — label and role are applied to the interactive component by default.
 
@@ -393,16 +386,16 @@ One element: **Divider** (a simple line).
 
 ### 3. Sizes / variants / configurations
 
-| Attribute | Value |
-|---|---|
-| Divider full-width | 100% |
-| Divider inset left margin | 16dp |
-| Divider inset right margin | 0dp |
-| Divider middle-inset left margin | 16dp |
-| Divider middle-inset right margin | 16dp |
-| Space between divider & supporting-text | 4dp |
-| Divider right margin | 8dp |
-| Divider bottom margin | 8dp |
+| Attribute                               | Value |
+|-----------------------------------------|-------|
+| Divider full-width                      | 100%  |
+| Divider inset left margin               | 16dp  |
+| Divider inset right margin              | 0dp   |
+| Divider middle-inset left margin        | 16dp  |
+| Divider middle-inset right margin       | 16dp  |
+| Space between divider & supporting-text | 4dp   |
+| Divider right margin                    | 8dp   |
+| Divider bottom margin                   | 8dp   |
 
 (Dialogs page: divider height **1dp** in both basic and full-screen dialogs. Lists page: divider full-width 100%; divider inset left padding 16dp; inset right padding 24dp; padding above/below divider 0dp.)
 
@@ -451,15 +444,15 @@ Dividers are **decorative elements, which have no contrast minimums**.
 ### 3. Sizes / measurements
 Shape: **28dp top corner radius**. Max-width **640dp** (new vs. M2), plus an optional drag handle with an accessible **48dp** hit target.
 
-| Attribute | Value |
-|---|---|
-| Drag handle alignment (horizontal) | Center |
-| Drag handle padding top/bottom | 22dp |
-| Top margin | 72dp |
-| Top margin (window width > 640dp) | 56dp |
-| Start/end margin (window width > 640dp) | 56dp |
-| Width | Full width, up to max-width 640dp |
-| Height | Variable |
+| Attribute                               | Value                             |
+|-----------------------------------------|-----------------------------------|
+| Drag handle alignment (horizontal)      | Center                            |
+| Drag handle padding top/bottom          | 22dp                              |
+| Top margin                              | 72dp                              |
+| Top margin (window width > 640dp)       | 56dp                              |
+| Start/end margin (window width > 640dp) | 56dp                              |
+| Width                                   | Full width, up to max-width 640dp |
+| Height                                  | Variable                          |
 
 "Bottom sheets span the full window width up to 640dp. When the window width exceeds 640dp, bottom sheets adjust to have a top margin of 56dp and side margins of 56dp."
 
@@ -524,30 +517,30 @@ Shape: **modal side sheets have a 16dp corner radius**.
 
 Standard side sheet:
 
-| Attribute | Value |
-|---|---|
-| Start/end padding | 24dp |
-| Padding between top elements | 12dp |
-| Bottom actions height | 72dp |
-| Bottom actions top padding | 16dp |
-| Bottom actions bottom padding | 24dp |
-| Bottom actions alignment (horizontal) | Left |
-| Max-width | 400dp |
-| Margins (when detached) | 16dp |
+| Attribute                             | Value |
+|---------------------------------------|-------|
+| Start/end padding                     | 24dp  |
+| Padding between top elements          | 12dp  |
+| Bottom actions height                 | 72dp  |
+| Bottom actions top padding            | 16dp  |
+| Bottom actions bottom padding         | 24dp  |
+| Bottom actions alignment (horizontal) | Left  |
+| Max-width                             | 400dp |
+| Margins (when detached)               | 16dp  |
 
 Modal side sheet:
 
-| Attribute | Value |
-|---|---|
-| Start/end padding | 24dp |
-| Start padding with icon | 16dp |
-| Padding between top elements | 12dp |
-| Bottom actions height | 72dp |
-| Bottom actions top padding | 16dp |
-| Bottom actions bottom padding | 24dp |
-| Bottom actions alignment (horizontal) | Left |
-| Max-width | 400dp |
-| Margins (when detached) | 16dp |
+| Attribute                             | Value |
+|---------------------------------------|-------|
+| Start/end padding                     | 24dp  |
+| Start padding with icon               | 16dp  |
+| Padding between top elements          | 12dp  |
+| Bottom actions height                 | 72dp  |
+| Bottom actions top padding            | 16dp  |
+| Bottom actions bottom padding         | 24dp  |
+| Bottom actions alignment (horizontal) | Left  |
+| Max-width                             | 400dp |
+| Margins (when detached)               | 16dp  |
 
 ### 4. Placement
 - **Place side sheets along the edge of the screen, usually on the right side, to avoid interference with any navigational components on the left edge.** They can be **slightly inset by 16dp**.
@@ -560,9 +553,7 @@ Modal side sheet:
 - **Predictive back (Android)**: swipe left or right on the side sheet — the sheet **detaches from the top and bottom edges** of the screen to signal it will close; the previous screen is revealed in a preview; the sheet and its content **always scale in the direction of the gesture**. Gesture outcomes: release to commit, fling to commit, cancel.
 
 ### 6. Color role mapping
-Standard side sheet (light and dark themes, in diagram order): **Outline variant** (divider), **On surface variant**, **Surface** (container), **On surface variant**.
-Modal side sheet (light and dark themes, in diagram order): **On surface variant**, **On surface variant**, **Surface container low** (container), **On surface variant**.
-New color mappings to support dynamic color vs. M2.
+Standard side sheet (light and dark themes, in diagram order): **Outline variant** (divider), **On surface variant**, **Surface** (container), **On surface variant**. Modal side sheet (light and dark themes, in diagram order): **On surface variant**, **On surface variant**, **Surface container low** (container), **On surface variant**. New color mappings to support dynamic color vs. M2.
 
 ### 9. Do / Don't
 - Do place side sheets along the screen edge, usually on the right; inset at most the recommended **16dp**.
@@ -589,10 +580,10 @@ New color mappings to support dynamic color vs. M2.
   - **Basic** — interrupts with urgent information, details, or actions. Common cases: alerts, quick selection, confirmation. Most often alerts or lists, but supports varied layouts and component combinations including lists, date pickers, and time pickers.
   - **Full-screen** — fills the entire screen; contains actions requiring **a series of tasks** (e.g. creating a calendar entry with title, date, location, time). Use when: the dialog includes components requiring keyboard input such as form fields; changes aren't saved instantly; components within the dialog open additional dialogs. **Full-screen dialogs are for compact breakpoints only** (mobile) — for medium and expanded breakpoints use a basic dialog. Full-screen dialogs are **the only dialogs over which other dialogs can appear**.
 
-| Component | Importance | Action needed |
-|---|---|---|
-| Snackbar | Low importance | Optional: Snackbars may not have a button, and can disappear automatically |
-| Dialog | High importance | Required: Dialogs block the main content until an action is confirmed |
+| Component | Importance      | Action needed                                                              |
+|-----------|-----------------|----------------------------------------------------------------------------|
+| Snackbar  | Low importance  | Optional: Snackbars may not have a button, and can disappear automatically |
+| Dialog    | High importance | Required: Dialogs block the main content until an action is confirmed      |
 
 - Choose between them **based on the importance of the message**; this component messaging strategy "helps avoid overusing dialogs."
 - Basic dialogs **require a person to take action before they close**, and can let people confirm a choice before committing to it.
@@ -609,39 +600,39 @@ Vs. M2: greater padding to account for increased corner-radius and title size; o
 
 **Basic dialog:**
 
-| Attribute | Value |
-|---|---|
-| Container shape | 28dp corner radius |
-| Container height | Dynamic |
-| Container width | Min 280dp; Max 560dp |
-| Divider height | 1dp |
-| Icon size | 24dp |
-| Minimum width | 280dp |
-| Maximum width | 560dp |
-| Alignment with icon | Center-aligned |
-| Alignment without icon | Start-aligned |
-| Top/Left/right/bottom padding | 24dp |
-| Padding between buttons | 8dp |
-| Padding between title and body | 16dp |
-| Padding between icon and title | 16dp |
-| Padding between body and actions | 24dp |
+| Attribute                        | Value                |
+|----------------------------------|----------------------|
+| Container shape                  | 28dp corner radius   |
+| Container height                 | Dynamic              |
+| Container width                  | Min 280dp; Max 560dp |
+| Divider height                   | 1dp                  |
+| Icon size                        | 24dp                 |
+| Minimum width                    | 280dp                |
+| Maximum width                    | 560dp                |
+| Alignment with icon              | Center-aligned       |
+| Alignment without icon           | Start-aligned        |
+| Top/Left/right/bottom padding    | 24dp                 |
+| Padding between buttons          | 8dp                  |
+| Padding between title and body   | 16dp                 |
+| Padding between icon and title   | 16dp                 |
+| Padding between body and actions | 24dp                 |
 
 **Full-screen dialog:**
 
-| Attribute | Value |
-|---|---|
-| Container shape | 0dp corner radius |
-| Container height | Dynamic |
-| Container width | Container width; Max 560dp |
-| Header height | 56dp |
-| Header width | Container width |
-| Headline text alignment | Start-aligned |
-| Divider height | 1dp |
-| Icon (close affordance) size | 24dp |
-| Bottom action bar height | 56dp |
-| Bottom action bar width | Container width |
-| Top/left/right padding | 24dp |
-| Padding between elements | 8dp |
+| Attribute                    | Value                      |
+|------------------------------|----------------------------|
+| Container shape              | 0dp corner radius          |
+| Container height             | Dynamic                    |
+| Container width              | Container width; Max 560dp |
+| Header height                | 56dp                       |
+| Header width                 | Container width            |
+| Headline text alignment      | Start-aligned              |
+| Divider height               | 1dp                        |
+| Icon (close affordance) size | 24dp                       |
+| Bottom action bar height     | 56dp                       |
+| Bottom action bar width      | Container width            |
+| Top/left/right padding       | 24dp                       |
+| Padding between elements     | 8dp                        |
 
 ### 4. Placement / adaptive design
 - Dialogs can **swap variants as the breakpoint changes** — a full-screen dialog can become a basic dialog at larger breakpoints.
@@ -663,10 +654,7 @@ Vs. M2: greater padding to account for increased corner-radius and title size; o
 - **XR / spatial dialogs** (full space only; home space follows general dialog guidance): dialogs can be elevated spatially via overrides. Effect — the spatial dialog **scales uniformly**, fades in on appear and fades out on disappear; the **scrim only fades** in and out. Movement — on activation the dialog **rises from the app to the highest resting level on the Z-axis** and returns to a normal resting level when the action completes; the **scrim stays at the app content level at all times**. To prevent motion sickness use **standard easing** and **long duration** motion tokens. Placement — weigh **field of view, viewing distance, and possible interactions** when deciding where to place dialogs in XR; for effective visual hierarchy **the dialog should be the most prominent element**. Display spatial dialogs at the **highest resting level**, at a comfortable viewing distance; **center them in the person's field of view** — if the dialog can't track head movements, position it in the center of the app's content; if it can, configure **lazy follow** behavior so it stays anchored to the center of the field of view until an action is taken. Note: this is a rapidly changing space, guidelines primarily intended for designers; color and elevation for spatial dialogs can be customized by makers and are **not available in Jetpack Compose yet**.
 
 ### 6. Color role mapping
-**Basic dialog** (light and dark themes, in diagram order, 6 roles): **Surface container high** (container), **Secondary** (icon), **On surface** (headline), **On surface variant** (supporting text), **Primary** (button label text), **Scrim**.
-**Full-screen dialog** (light and dark themes, in diagram order, 5 roles): **Surface container high** (container), **On surface**, **On surface**, **Primary**, **On surface variant**.
-**XR**: dialogs can use **surface container high** or **surface container highest**. The dialog should have the **highest elevation in the product** — e.g. if a dialog is **surface container high**, don't use **surface container highest** for any other element. Add a **scrim** behind a dialog to improve visibility; scrims prevent other content from being selected until the dialog action is complete.
-New color mappings and dynamic-color compatibility vs. M2.
+**Basic dialog** (light and dark themes, in diagram order, 6 roles): **Surface container high** (container), **Secondary** (icon), **On surface** (headline), **On surface variant** (supporting text), **Primary** (button label text), **Scrim**. **Full-screen dialog** (light and dark themes, in diagram order, 5 roles): **Surface container high** (container), **On surface**, **On surface**, **Primary**, **On surface variant**. **XR**: dialogs can use **surface container high** or **surface container highest**. The dialog should have the **highest elevation in the product** — e.g. if a dialog is **surface container high**, don't use **surface container highest** for any other element. Add a **scrim** behind a dialog to improve visibility; scrims prevent other content from being selected until the dialog action is complete. New color mappings and dynamic-color compatibility vs. M2.
 
 ### 9. Do / Don't
 - Use dialogs for prompts that block an app's normal operation and for critical information requiring a specific task, decision, or acknowledgement.
@@ -695,11 +683,7 @@ New color mappings and dynamic-color compatibility vs. M2.
 
 ## Gaps: specs referenced but not present in the source text
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 
 - **All seven pages**: no `md.sys.*` / `md.comp.*` token identifiers appear in the converted text. Every page has a "Tokens & specs" / "Tokens and specs" block that is an interactive table which did not convert ("Browse the component elements, attributes, tokens, and their values"; Cards and Dialogs: "Select a component variant below…"; Lists: "Use the table's menu to select a token set. The **common** set… The **expand** set…").

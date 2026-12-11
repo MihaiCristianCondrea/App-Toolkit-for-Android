@@ -36,14 +36,14 @@ In the expressive update, components and motion now use the [motion physics syst
 
 Choosing the right combination of easing and duration can be complicated. As a simple starting point, these are sensible defaults that will work for most transitions.
 
-| **Easing** | **Duration** | **Transition type** |
-| --- | --- | --- |
-| Emphasized | 500ms | Begin and end on screen |
-| Emphasized decelerate | 400ms | Enter the screen |
-| Emphasized accelerate | 200ms | Exit the screen |
-| Standard | 300ms | Begin and end on screen |
-| Standard decelerate | 250ms | Enter the screen |
-| Standard accelerate | 200ms | Exit the screen |
+| **Easing**            | **Duration** | **Transition type**     |
+|-----------------------|--------------|-------------------------|
+| Emphasized            | 500ms        | Begin and end on screen |
+| Emphasized decelerate | 400ms        | Enter the screen        |
+| Emphasized accelerate | 200ms        | Exit the screen         |
+| Standard              | 300ms        | Begin and end on screen |
+| Standard decelerate   | 250ms        | Enter the screen        |
+| Standard accelerate   | 200ms        | Exit the screen         |
 
 ## Easing
 

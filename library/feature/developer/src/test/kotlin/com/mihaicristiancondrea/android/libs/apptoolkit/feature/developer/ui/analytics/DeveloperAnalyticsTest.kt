@@ -17,44 +17,53 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.models.DeveloperOption
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class DeveloperAnalyticsTest {
+
+    private fun valueOf(option: DeveloperOption, value: Any): AnalyticsValue? =
+        developerOptionSavedEvent(option = option, value = value).params[SettingsAnalytics.Params.SETTING_VALUE]
+
     @Test
-    fun `saved option uses bounded settings vocabulary without values or host details`() {
-        val event = developerOptionSavedEvent(option = DeveloperOption.Layout)
-        assertEquals(SettingsAnalytics.Events.ACTION, event.name)
+    fun `a saved option is a settings_change with its key and value`() {
+        val event = developerOptionSavedEvent(option = DeveloperOption.Layout, value = Thread.State.RUNNABLE)
+
+        assertEquals(SettingsAnalytics.Events.SETTING_CHANGE, event.name)
         assertEquals(
             mapOf(
                 SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DEVELOPER_OPTIONS_SCREEN.name),
-                SettingsAnalytics.Params.ACTION_NAME to AnalyticsValue.Str(value = "save_developer_option"),
-                SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = "layout"),
+                SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = "layout"),
+                SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "runnable"),
             ),
             event.params,
         )
     }
 
     @Test
-    fun `reset uses the developer screen and shared settings action`() {
+    fun `switches and numbers report themselves, anything else reports custom`() {
+        assertEquals(AnalyticsValue.Str("true"), valueOf(DeveloperOption.ContentWidth, true))
+        assertEquals(AnalyticsValue.Str("2"), valueOf(DeveloperOption.StartOverride, 2))
+        assertEquals(AnalyticsValue.Str("custom"), valueOf(DeveloperOption.Layout, "typed text"))
+    }
+
+    @Test
+    fun `reset is a settings_change of every option to reset`() {
         val event = developerOptionsResetEvent()
-        assertEquals(SettingsAnalytics.Events.ACTION, event.name)
-        assertEquals(
-            mapOf(
-                SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = DEVELOPER_OPTIONS_SCREEN.name),
-                SettingsAnalytics.Params.ACTION_NAME to AnalyticsValue.Str(value = "reset_developer_options"),
-            ),
-            event.params,
-        )
+
+        assertEquals(SettingsAnalytics.Events.SETTING_CHANGE, event.name)
+        assertEquals(AnalyticsValue.Str("developer_options"), event.params[SettingsAnalytics.Params.SETTING])
+        assertEquals(AnalyticsValue.Str("reset"), event.params[SettingsAnalytics.Params.SETTING_VALUE])
     }
 
     @Test
     fun `every developer option maps to a unique non-blank preference key`() {
         val keys = DeveloperOption.entries.map { option -> developerOptionKey(option = option) }
+
         assertTrue(keys.all { it.isNotBlank() })
         assertEquals(DeveloperOption.entries.size, keys.toSet().size)
     }

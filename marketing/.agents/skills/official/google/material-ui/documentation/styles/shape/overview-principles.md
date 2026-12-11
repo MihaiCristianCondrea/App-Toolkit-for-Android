@@ -35,11 +35,11 @@ _Abstract shapes can help people express themselves_
 
 ## Availability & resources
 
-| Type | Resource | Status |
-| --- | --- | --- |
-| Design | [Shape library](http://figma.com/community/file/1035203688168086460/material-3-design-kit) (Figma Design Kit) | Available |
-| Implementation | [Jetpack Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialShapes) (Shape Library) | Available |
-| [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Shape.md) | Available |  |
+| Type                                                                                                                                | Resource                                                                                                                    | Status    |
+|-------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------|-----------|
+| Design                                                                                                                              | [Shape library](http://figma.com/community/file/1035203688168086460/material-3-design-kit) (Figma Design Kit)               | Available |
+| Implementation                                                                                                                      | [Jetpack Compose](https://developer.android.com/reference/kotlin/androidx/compose/material3/MaterialShapes) (Shape Library) | Available |
+| [Android Views (MDC-Android)](https://github.com/material-components/material-components-android/blob/master/docs/theming/Shape.md) | Available                                                                                                                   |           |
 
 ## M3 Expressive update
 

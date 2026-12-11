@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WavyDividerConstants
 import kotlin.math.max
 import kotlin.math.roundToInt
 
@@ -125,7 +126,7 @@ private fun Modifier.drawWavyLine(vertical: Boolean, thickness: Dp, color: Color
 internal fun wavyLineGeometry(length: Float, breadth: Float, strokeWidth: Float): WavyLineGeometry {
     val halfStroke: Float = strokeWidth / 2f
     val drawnLength: Float = max(length - strokeWidth, 0f)
-    val naturalHalfWaveLength: Float = breadth * HALF_WAVE_LENGTH_PER_BREADTH
+    val naturalHalfWaveLength: Float = breadth * WavyDividerConstants.HALF_WAVE_LENGTH_PER_BREADTH
     val halfWaveCount: Int = if (naturalHalfWaveLength > 0f) {
         max((drawnLength / naturalHalfWaveLength).roundToInt(), 1)
     } else {
@@ -138,7 +139,7 @@ internal fun wavyLineGeometry(length: Float, breadth: Float, strokeWidth: Float)
         centre = breadth / 2f,
         halfWaveCount = halfWaveCount,
         halfWaveLength = drawnLength / halfWaveCount,
-        controlOffset = crest / CUBIC_PEAK_PER_CONTROL_OFFSET,
+        controlOffset = crest / WavyDividerConstants.CUBIC_PEAK_PER_CONTROL_OFFSET,
     )
 }
 
@@ -163,9 +164,3 @@ private fun WavyLineGeometry.toPath(vertical: Boolean): Path {
     }
     return path
 }
-
-/** `il_wavy_line`: a 15.2-unit half-wave in an 8-unit tall band. */
-private const val HALF_WAVE_LENGTH_PER_BREADTH: Float = 15.2f / 8f
-
-/** A cubic curve with both control points at the same offset peaks at three quarters of it. */
-private const val CUBIC_PEAK_PER_CONTROL_OFFSET: Float = 0.75f

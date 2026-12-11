@@ -7,8 +7,7 @@
 
 ## Initialize `ProcessCameraProvider`
 
-Request the `ProcessCameraProvider` and bind use cases to the Activity or
-Fragment lifecycle.
+Request the `ProcessCameraProvider` and bind use cases to the Activity or Fragment lifecycle.
 
 
 ```kotlin
@@ -136,8 +135,7 @@ Use `androidx.camera.compose.CameraXViewfinder`.
 
 ## Capture a photo
 
-Use the `ImageCapture` use case to take the picture. The `ImageProxy` handles
-rotation directly.
+Use the `ImageCapture` use case to take the picture. The `ImageProxy` handles rotation directly.
 
 
 ```kotlin
@@ -176,8 +174,7 @@ imageCapture.takePicture(
 
 ## Switch cameras
 
-To flip between front and rear cameras, change the `CameraSelector` and
-retrigger the `ProcessCameraProvider` logic.
+To flip between front and rear cameras, change the `CameraSelector` and retrigger the `ProcessCameraProvider` logic.
 
 
 ```kotlin

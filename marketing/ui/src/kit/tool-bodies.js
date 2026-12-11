@@ -83,7 +83,14 @@ export const levelDial = (x = 0.4, y = -0.2, size = 96, { ring = true, edge = fa
 const stat = (label, value) => html`<div class="tk-stat"><span class="tk-stat__label">${label}</span><span class="tk-stat__value">${value}</span></div>`;
 
 const MORSE = { S: "...", O: "---", E: ".", T: "-", A: ".-", N: "-.", I: "..", M: "--", H: "....", R: ".-.", L: ".-..", D: "-..", U: "..-", W: ".--", K: "-.-", G: "--.", C: "-.-.", B: "-...", F: "..-.", P: ".--.", J: ".---", Q: "--.-", V: "...-", X: "-..-", Y: "-.--", Z: "--..", " ": "/", 0:"-----", 1:".----", 2:"..---", 3:"...--", 4:"....-", 5:".....", 6:"-....", 7:"--...", 8:"---..", 9:"----." };
-const toMorse = (text) => [...text.toUpperCase()].map((c) => MORSE[c] ?? "").filter(Boolean).join(" ");
+/** Mirrors `MorseRepository.isSos`: the whole message spells SOS once case, whitespace and full stops are ignored. */
+const isSos = (text) => text.replace(/[\s.]/g, "").toUpperCase() === "SOS";
+/** Mirrors `MorseRepository.normalize`: what the torch would flash for `text`. */
+const normalizeMorse = (text) => (isSos(text) ? "SOS" : text.trim().toUpperCase().replace(/\s+/g, " "));
+/** Mirrors `MorseRepository.previewCode`: a space between characters and " / " between words. */
+const toMorse = (text) => normalizeMorse(text).split(" ").map((word) => [...word].map((c) => MORSE[c] ?? "").filter(Boolean).join(" ")).filter(Boolean).join(" / ");
+/** Mirrors `formatMorseCode`: middle dots and minus signs, held together within a character by a word joiner. */
+const formatMorse = (code) => code.split(" ").map((group) => [...group].map((s) => (s === "." ? "\u00B7" : s === "-" ? "\u2212" : s)).join("\u2060")).join(" ");
 
 const roundShare = (value, mode) => (mode === "up" ? Math.ceil(value) : mode === "five" ? Math.ceil(value / 5) * 5 : value);
 
@@ -227,17 +234,21 @@ export function extraToolBody(tool, state, onState) {
     }
 
     case "morse_sos": {
-      const messageMode=state.morseMode==='message',text=messageMode?(state.morseText??'SOS'):'SOS',sending=Boolean(state.sosActive),code=toMorse(text),valid=/[a-z0-9]/i.test(text);
+      // One message field that starts as SOS; any spelling of SOS plays the SOS signal (SignalPanel.kt, MorseTool.kt).
+      const text=state.morseText??'SOS',sending=Boolean(state.sosActive),sos=isSos(text),message=normalizeMorse(text);
+      const error=!message?'empty':/^[A-Z0-9 ]+$/.test(message)?null:'chars',code=error?'':toMorse(text);
+      const supporting=error==='empty'?'Enter a message':"Keep flashing light out of anyone's eyes.";
       return html`<div class="sos-body">
-        <md-outlined-segmented-button-set aria-label="Signal mode" @segmented-button-set-selection=${e=>{if(e.detail.selected&&!sending)onState?.({morseMode:e.detail.index?'message':'sos'});}}>
-          <md-outlined-segmented-button label="SOS" .selected=${!messageMode} ?disabled=${sending}></md-outlined-segmented-button>
-          <md-outlined-segmented-button label="Morse message" .selected=${messageMode} ?disabled=${sending}></md-outlined-segmented-button>
-        </md-outlined-segmented-button-set>
-        <div class="sos-signal" data-active=${sending}><div class="sos-signal-mark" aria-hidden="true"><md-icon>${messageMode?'sms':'emergency'}</md-icon></div><span class="sos-signal-label">${messageMode?'YOUR MESSAGE':'DISTRESS SIGNAL'}</span><strong>${messageMode?'Morse code':'SOS'}</strong><span class="sos-status" role="status">${sending?'Preview running':'Ready'}</span></div>
-        ${messageMode?html`<md-outlined-text-field label="Message" supporting-text="Letters A–Z and numbers 0–9" maxlength="120" style="width:100%" .value=${state.morseText??'SOS'} ?disabled=${sending} @input=${e=>onState?.({morseText:e.target.value})}></md-outlined-text-field>`:nothing}
-        <div class="sos-code-panel"><span>${messageMode?'MORSE CODE':'THREE SHORT · THREE LONG · THREE SHORT'}</span><div class="tk-morse" aria-label="Signal code">${code||'Type a message'}</div></div>
-        <md-filled-button class="sos-primary" ?disabled=${!valid&&!sending} @click=${()=>onState?.({sosActive:!sending})}><md-icon slot="icon">${sending?'stop':'play_arrow'}</md-icon>${sending?'Stop preview':messageMode?'Preview message':'Start SOS preview'}</md-filled-button>
-        <p class="sos-guidance"><md-icon aria-hidden="true">visibility</md-icon>Keep flashing light out of anyone's eyes.</p>
+        <div class="sos-card">
+          <div class="sos-signal" data-active=${sending}><md-icon aria-hidden="true">emergency</md-icon><strong>${sos?'SOS':'Morse message'}</strong><span class="sos-status" role="status">${sending?'Flashing':'Ready'}</span></div>
+          <div class="sos-code-panel"><div class="tk-morse" aria-label="Signal code">${formatMorse(code)}</div></div>
+        </div>
+        <md-outlined-text-field label="Message" maxlength="200" style="width:100%" .value=${text} ?disabled=${sending}
+          supporting-text=${supporting} ?error=${error==='chars'} error-text="Use letters A–Z, numbers, and spaces only"
+          @input=${e=>onState?.({morseText:e.target.value})}>
+          ${text&&!sending?html`<md-icon-button slot="trailing-icon" aria-label="Clear message" @click=${()=>onState?.({morseText:''})}><md-icon>close</md-icon></md-icon-button>`:nothing}
+        </md-outlined-text-field>
+        <md-filled-button class="sos-primary" ?disabled=${Boolean(error)&&!sending} @click=${()=>onState?.({sosActive:!sending})}>${sending?'Stop':'Start flashing'}</md-filled-button>
       </div>`;
     }
 

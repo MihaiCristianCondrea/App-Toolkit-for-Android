@@ -1,0 +1,8 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/data/local/ChangelogPreferencesDataSource;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/data/remote/ChangelogRemoteDataSource;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/data/repositories/ChangelogRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/di/ChangelogModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/ui/ChangelogViewModel;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/di/ChangelogModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/di/ChangelogModuleKt;->changelogModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/changelog/di/ChangelogModuleKt;->getChangelogModule()Lorg/koin/core/module/Module;

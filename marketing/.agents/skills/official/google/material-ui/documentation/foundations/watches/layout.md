@@ -25,13 +25,13 @@ Watches have special design considerations and interaction patterns
 
 ## Resources
 
-| Type | Resource |
-| --- | --- |
-| Design | [Wear OS common design layouts](https://developer.android.com/design/ui/wear/guides/foundations/common-layouts) |
-| [Adaptive layout for Wear OS](https://developer.android.com/design/ui/wear/guides/foundations/adaptive-design) |  |
-| [Figma Design Kit for Wear OS Apps](https://www.figma.com/community/file/1506418396052412186) |  |
-| [Figma Design Kit for Wear OS Tiles](https://www.figma.com/community/file/1507852095734722321/m3-wear-os-tiles-design-kit?fuid=1348995927136540612) |  |
-| Implementation | [Android Developers: Wear OS](https://developer.android.com/training/wearables) |
+| Type                                                                                                                                                | Resource                                                                                                        |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------|
+| Design                                                                                                                                              | [Wear OS common design layouts](https://developer.android.com/design/ui/wear/guides/foundations/common-layouts) |
+| [Adaptive layout for Wear OS](https://developer.android.com/design/ui/wear/guides/foundations/adaptive-design)                                      |                                                                                                                 |
+| [Figma Design Kit for Wear OS Apps](https://www.figma.com/community/file/1506418396052412186)                                                       |                                                                                                                 |
+| [Figma Design Kit for Wear OS Tiles](https://www.figma.com/community/file/1507852095734722321/m3-wear-os-tiles-design-kit?fuid=1348995927136540612) |                                                                                                                 |
+| Implementation                                                                                                                                      | [Android Developers: Wear OS](https://developer.android.com/training/wearables)                                 |
 
 ## Layout principles
 

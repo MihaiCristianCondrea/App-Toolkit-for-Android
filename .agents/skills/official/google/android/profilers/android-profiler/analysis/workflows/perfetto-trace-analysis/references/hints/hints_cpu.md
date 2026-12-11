@@ -1,6 +1,4 @@
-Expert hints for CPU scheduling, thread states, CPU contention, and
-frequency scaling.
-keywords:
+Expert hints for CPU scheduling, thread states, CPU contention, and frequency scaling. keywords:
 - cpu
 - scheduling
 - latency

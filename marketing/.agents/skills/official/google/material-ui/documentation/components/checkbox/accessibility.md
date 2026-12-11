@@ -52,12 +52,12 @@ To ensure that this density setting can be easily reverted when it's active, kee
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** | Moves focus to enabled chip or chip group |
-| **Space** or **Enter** | Activates, selects, or deselects the focused chip |
-| **Backspace** or **Delete** | Removes currently focused input chip |
-| **Arrows** | Moves focus between chips |
+| Keys                        | Actions                                           |
+|-----------------------------|---------------------------------------------------|
+| **Tab**                     | Moves focus to enabled chip or chip group         |
+| **Space** or **Enter**      | Activates, selects, or deselects the focused chip |
+| **Backspace** or **Delete** | Removes currently focused input chip              |
+| **Arrows**                  | Moves focus between chips                         |
 
 ## Labeling elements
 

@@ -15,8 +15,14 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">আপনার ওয়ালপেপারের ডায়নামিক রং, লেবেলযুক্ত চিপের গ্রিডে।</string>
     <string name="widget_apps_description">Mihai-Cristian Condrea-এর নির্বাচিত অ্যাপ দ্রুত খুলুন।</string>
+    <string name="widget_apps_empty_message">এখনও কোনো অ্যাপ ইনস্টল করা হয়নি।</string>
     <string name="widget_apps_error_message">এই মুহূর্তে অ্যাপ লোড করা যাচ্ছে না।</string>
     <string name="widget_apps_error_retry">আবার চেষ্টা করুন</string>
+    <string name="widget_apps_header_title">আরও অ্যাপ</string>
+    <string name="widget_apps_loading_message">লোড হচ্ছে…</string>
+    <string name="widget_apps_open_more_apps">App Toolkit-এ আরও অ্যাপ খুলুন</string>
+    <string name="widget_apps_refresh">রিফ্রেশ করুন</string>
     <string name="widget_apps_title">Mihai-Cristian Condrea-এর অ্যাপসমূহ</string>
 </resources>

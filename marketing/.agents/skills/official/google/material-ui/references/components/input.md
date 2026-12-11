@@ -6,11 +6,11 @@ Source pages: checkbox, radio-button, switch, sliders, chips, text-fields, searc
 
 Checkboxes, radio buttons, and switches are the three main selection controls. They all help people make choices, like selecting options or turning settings on and off. (The radio-button page states the same idea more loosely: radio buttons are one of several selection controls, and switches and checkboxes are alternatives that can change settings or preferences — it does not print the three-way table.)
 
-| Use | When |
-|---|---|
-| Checkbox | Select multiple related options in a list |
-| Radio button | Select a single option in a list |
-| Switch | Select standalone or more verbose options in a list, like settings |
+| Use          | When                                                               |
+|--------------|--------------------------------------------------------------------|
+| Checkbox     | Select multiple related options in a list                          |
+| Radio button | Select a single option in a list                                   |
+| Switch       | Select standalone or more verbose options in a list, like settings |
 
 - Use checkboxes instead of switches if multiple, related options can be selected from a list — checkboxes visually group similar items effectively and take up less space than switches.
 - Use radio buttons (not switches) when only one item can be selected from a list.
@@ -41,14 +41,14 @@ Discriminators: multi-select → checkbox; single select → radio button; stand
 - Adjacent text label sits outside the component and is selectable.
 
 ### 3. Sizes / variants / configurations
-| Attribute | Value |
-|---|---|
-| Container size | 18dp |
-| Container corner shape | 2dp |
-| Icon size | 18dp |
-| Icon alignment | Center-aligned |
-| Target size | 48dp |
-| State-layer size | 40dp |
+| Attribute              | Value          |
+|------------------------|----------------|
+| Container size         | 18dp           |
+| Container corner shape | 2dp            |
+| Icon size              | 18dp           |
+| Icon alignment         | Center-aligned |
+| Target size            | 48dp           |
+| State-layer size       | 40dp           |
 
 ### 4. Placement / responsive layout
 (The checkbox page has no "Placement" section; this is its "Responsive layout" section plus caption text.)
@@ -56,8 +56,7 @@ Discriminators: multi-select → checkbox; single select → radio button; stand
 - In expanded breakpoints, placing checkboxes within a contained region such as a side sheet helps group related controls and available actions.
 
 ### 5. States and interaction behavior
-States: Enabled, Disabled, Hovered, Focused, Pressed.
-Selection states: selected, unselected, indeterminate (three states for a parent checkbox).
+States: Enabled, Disabled, Hovered, Focused, Pressed. Selection states: selected, unselected, indeterminate (three states for a parent checkbox).
 - Multiple checkboxes in a list can be selected; each can be selected/unselected regardless of the state of others in the group.
 - Parent–child relationship: parent checked → all children checked; parent unchecked → all children unchecked; some-but-not-all children checked → parent becomes indeterminate. Checking an indeterminate checkbox checks all child items.
 - When selected, a checkbox clearly and instantly communicates its selected state.
@@ -105,11 +104,11 @@ Use radio buttons when there are five or fewer options. Consider a drop-down men
 - Always pair a radio button with an adjacent label describing what it selects. Because only one can be selected at a time, each choice must have its own label.
 
 ### 3. Sizes / variants / configurations
-| Attribute | Value |
-|---|---|
-| Icon size | 20dp |
-| State layer size | 40dp |
-| Target size | 48dp |
+| Attribute        | Value |
+|------------------|-------|
+| Icon size        | 20dp  |
+| State layer size | 40dp  |
+| Target size      | 48dp  |
 
 ### 4. Placement
 - Often arranged in stacked layouts; should be vertically listed.
@@ -143,12 +142,12 @@ States: Enabled, Hover, Focus, Pressed, Disabled.
 - People must be able to select either the text label or the radio button.
 - Initial focus: from outside the group, **Tab** moves focus directly to the selected radio button, or the first one if none are selected; **Shift+Tab** focuses the last radio if none are selected. Arrows navigate between options.
 
-| Keys | Actions |
-|---|---|
-| **Tab** | Moves focus into the group to the selected radio button, or the first if none are selected |
-| **Shift** + **Tab** | Moves focus into the group to the selected radio button, or the last if none are selected |
-| **Arrows** | Moves focus and selects the previous or next radio button. Wraps focus and selection between the first and last radio buttons. |
-| **Space** | Selects a focused radio button. If already selected, does nothing. |
+| Keys                | Actions                                                                                                                        |
+|---------------------|--------------------------------------------------------------------------------------------------------------------------------|
+| **Tab**             | Moves focus into the group to the selected radio button, or the first if none are selected                                     |
+| **Shift** + **Tab** | Moves focus into the group to the selected radio button, or the last if none are selected                                      |
+| **Arrows**          | Moves focus and selects the previous or next radio button. Wraps focus and selection between the first and last radio buttons. |
+| **Space**           | Selects a focused radio button. If already selected, does nothing.                                                             |
 
 - Labeling: accessibility label for a group is typically the same as its title; role is **Radio group**. Accessibility label for an individual radio button is typically the same as its adjacent text label. Screen reader reads UI text followed by the component's role.
 
@@ -177,26 +176,26 @@ Switches control **binary** options, not **opposing** ones. Opposing options (on
 ### 3. Sizes / variants / configurations
 Configurations: Without icons; Icon on selected switch; Icon on selected and unselected switch.
 
-| Element | Attribute | Value |
-|---|---|---|
-| Track | Height | 32dp |
-| Track | Width | 52dp |
-| Track | Outline width | 2dp |
-| Track | Shape | md.sys.shape.corner.full |
-| Handle | Height (unselected) | 16dp |
-| Handle | Height — with icon | 24dp |
-| Handle | Height (selected) | 24dp |
-| Handle | Height (pressed) | 28dp |
-| Handle | Width (unselected) | 16dp |
-| Handle | Width — with icon | 24dp |
-| Handle | Width (selected) | 24dp |
-| Handle | Width (pressed) | 28dp |
-| Handle | Shape | md.sys.shape.corner.full |
-| State layer | Size | 40dp |
-| State layer | Shape | md.sys.shape.corner.full |
-| Target | Size | 48dp |
-| Icon | Size (selected) | 16dp |
-| Icon | Size (unselected) | 16dp |
+| Element     | Attribute           | Value                    |
+|-------------|---------------------|--------------------------|
+| Track       | Height              | 32dp                     |
+| Track       | Width               | 52dp                     |
+| Track       | Outline width       | 2dp                      |
+| Track       | Shape               | md.sys.shape.corner.full |
+| Handle      | Height (unselected) | 16dp                     |
+| Handle      | Height — with icon  | 24dp                     |
+| Handle      | Height (selected)   | 24dp                     |
+| Handle      | Height (pressed)    | 28dp                     |
+| Handle      | Width (unselected)  | 16dp                     |
+| Handle      | Width — with icon   | 24dp                     |
+| Handle      | Width (selected)    | 24dp                     |
+| Handle      | Width (pressed)     | 28dp                     |
+| Handle      | Shape               | md.sys.shape.corner.full |
+| State layer | Size                | 40dp                     |
+| State layer | Shape               | md.sys.shape.corner.full |
+| Target      | Size                | 48dp                     |
+| Icon        | Size (selected)     | 16dp                     |
+| Icon        | Size (unselected)   | 16dp                     |
 
 ### 4. Placement
 - Often arranged in stacked layouts; settings screens are common places to use switches.
@@ -232,10 +231,10 @@ Switch color roles (light and dark themes), 6 roles: **surface container highest
 - Assistive tech must be able to: navigate to a switch with a keyboard or switch input; toggle it on and off; get appropriate feedback based on input type.
 - Initial focus lands directly on the switch's handle, the primary interactive element.
 
-| Keys | Actions |
-|---|---|
-| **Tab** | Focus lands on the switch handle |
-| **Space** or **Enter** | Toggles the handle on and off |
+| Keys                   | Actions                          |
+|------------------------|----------------------------------|
+| **Tab**                | Focus lands on the switch handle |
+| **Space** or **Enter** | Toggles the handle on and off    |
 
 - Labeling: the accessibility label uses the adjacent label text if implemented correctly; screen reader reads UI text followed by the role. When visible UI text is ambiguous, make the accessibility label more descriptive (visible **Photo album** → label **Photo album access**). Prefer making the adjacent label text more descriptive to reduce the need for different accessibility text.
 
@@ -268,34 +267,34 @@ Variant discriminators:
 ### 3. Sizes / variants / configurations
 
 Variant availability:
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Standard | Available as "continuous" slider | Available |
-| Centered | Available (web only) | Available |
-| Range | Available | Available |
-| Discrete | Available | Available as "stops" configuration |
+| Variant  | M3                               | M3 Expressive                      |
+|----------|----------------------------------|------------------------------------|
+| Standard | Available as "continuous" slider | Available                          |
+| Centered | Available (web only)             | Available                          |
+| Range    | Available                        | Available                          |
+| Discrete | Available                        | Available as "stops" configuration |
 
 Configuration availability:
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Inset icon | No (default) | Available | Available |
-| Inset icon | Yes | -- | Available |
-| Orientation | Horizontal (default) | Available | Available |
-| Orientation | Vertical | -- | Available |
-| Size | XS (default) | Available | Available |
-| Size | S, M, L, XL | -- | Available on Android Views (MDC-Android). Available as tokens on other platforms.* |
-| Stop indicators | No (default), Yes | Available as "discrete" slider | Available |
-| Value Indicator | No (default), Yes | Available | Available |
+| Category        | Configuration        | M3                             | M3 Expressive                                                                      |
+|-----------------|----------------------|--------------------------------|------------------------------------------------------------------------------------|
+| Inset icon      | No (default)         | Available                      | Available                                                                          |
+| Inset icon      | Yes                  | --                             | Available                                                                          |
+| Orientation     | Horizontal (default) | Available                      | Available                                                                          |
+| Orientation     | Vertical             | --                             | Available                                                                          |
+| Size            | XS (default)         | Available                      | Available                                                                          |
+| Size            | S, M, L, XL          | --                             | Available on Android Views (MDC-Android). Available as tokens on other platforms.* |
+| Stop indicators | No (default), Yes    | Available as "discrete" slider | Available                                                                          |
+| Value Indicator | No (default), Yes    | Available                      | Available                                                                          |
 
 *Configurations only available using tokens don't have implemented presets in code. To change the size, swap the default size tokens `md.comp.slider.xsmall.[...]` with those of the desired size.
 
 Measurements:
-| Attribute | XS | S | M | L | XL |
-|---|---|---|---|---|---|
-| Track height | 16dp | 24dp | 40dp | 56dp | 96dp |
-| Handle height | 44dp | 44dp | 52dp | 68dp | 108dp |
-| Track shape | 8dp | 8dp | 12dp | 16dp | 28dp |
-| Inset icon size | -- | -- | 24dp | 24dp | 32dp |
+| Attribute       | XS   | S    | M    | L    | XL    |
+|-----------------|------|------|------|------|-------|
+| Track height    | 16dp | 24dp | 40dp | 56dp | 96dp  |
+| Handle height   | 44dp | 44dp | 52dp | 68dp | 108dp |
+| Track shape     | 8dp  | 8dp  | 12dp | 16dp | 28dp  |
+| Inset icon size | --   | --   | 24dp | 24dp | 32dp  |
 
 Common (all sizes): Label container height 44dp; Label container width 48dp; Handle width 4dp.
 
@@ -360,12 +359,12 @@ Differences from M2: Color — new color mappings and compatibility with dynamic
 - Initial focus lands directly on the handle, the primary interactive element; value then adjusted with arrow keys or other keyboard navigation.
 - Color contrast: use visual anchors so the end of the slider's inactive track has at least **3:1** contrast with the background. All sliders have stops at the end of the inactive track to ensure at least 3:1 contrast with the background; if the inactive track already has this contrast, the end stops can be removed. Alternatively use icons or other elements with 3:1 contrast to indicate the ends.
 
-| Keys | Actions |
-|---|---|
-| Tab | Moves focus to the slider handle |
-| Arrows | Increase and decrease the value by one value or one stop indicator |
+| Keys           | Actions                                                               |
+|----------------|-----------------------------------------------------------------------|
+| Tab            | Moves focus to the slider handle                                      |
+| Arrows         | Increase and decrease the value by one value or one stop indicator    |
 | Space & Arrows | Increase and decrease the value by one interval or one stop indicator |
-| Home or End | Set the slider to the first and last values on the slider |
+| Home or End    | Set the slider to the first and last values on the slider             |
 
 - Labeling: accessibility label is typically the same as the slider's adjacent text label; role **slider**. Icon buttons placed outside the slider should have the **button** role.
 
@@ -380,12 +379,12 @@ Chips vs. buttons: chips and buttons are similar — both provide visual cues pr
 
 Variant selection — does the chip represent an action (assist) or filter results (filter)? Is its content generated by the product (suggestion) or by the person (input)?
 
-| Purpose | Chip variant | Rationale | Example |
-|---|---|---|---|
-| Action | Assist chip | Represent smart or automated actions that can span multiple apps | **Add to calendar** action |
-| Filter | Filter chip | Represent filters for a collection | Platform selector on material.io/components |
-| Information, user-authored | Input chip | Represent discrete pieces of information entered by a person | Gmail contact in the **To** field |
-| Information, product-authored | Suggestion chip | Help narrow a person's intent by presenting dynamically-generated suggestions | Suggested chat response |
+| Purpose                       | Chip variant    | Rationale                                                                     | Example                                     |
+|-------------------------------|-----------------|-------------------------------------------------------------------------------|---------------------------------------------|
+| Action                        | Assist chip     | Represent smart or automated actions that can span multiple apps              | **Add to calendar** action                  |
+| Filter                        | Filter chip     | Represent filters for a collection                                            | Platform selector on material.io/components |
+| Information, user-authored    | Input chip      | Represent discrete pieces of information entered by a person                  | Gmail contact in the **To** field           |
+| Information, product-authored | Suggestion chip | Help narrow a person's intent by presenting dynamically-generated suggestions | Suggested chat response                     |
 
 ### 2. Anatomy
 Overall: Container; Label text; Leading icon or image (optional); Trailing icon (required for input chips, optional for filter chips).
@@ -405,56 +404,56 @@ Overall: Container; Label text; Leading icon or image (optional); Trailing icon 
 ### 3. Sizes / variants / configurations
 
 Assist chip:
-| Attribute | Value |
-|---|---|
-| Height | 32dp |
-| Shape | 8dp corner radius |
-| Icon size | 18dp |
-| Vertical label text alignment | Center-aligned |
-| Horizontal label text alignment | Start-aligned |
-| Left/right padding | 16dp |
-| Left/right padding with icon | 8dp |
-| Padding between elements | 8dp |
+| Attribute                       | Value             |
+|---------------------------------|-------------------|
+| Height                          | 32dp              |
+| Shape                           | 8dp corner radius |
+| Icon size                       | 18dp              |
+| Vertical label text alignment   | Center-aligned    |
+| Horizontal label text alignment | Start-aligned     |
+| Left/right padding              | 16dp              |
+| Left/right padding with icon    | 8dp               |
+| Padding between elements        | 8dp               |
 
 Filter chip:
-| Attribute | Value |
-|---|---|
-| Container height | 32dp |
-| Container shape | 8dp corner radius |
-| Icon size | 18dp |
-| Vertical label text alignment | Center-aligned |
-| Horizontal label text alignment | Start-aligned |
-| Left/right padding | 16dp |
-| Left/right padding with icon | 8dp |
-| Padding between elements | 8dp |
+| Attribute                       | Value             |
+|---------------------------------|-------------------|
+| Container height                | 32dp              |
+| Container shape                 | 8dp corner radius |
+| Icon size                       | 18dp              |
+| Vertical label text alignment   | Center-aligned    |
+| Horizontal label text alignment | Start-aligned     |
+| Left/right padding              | 16dp              |
+| Left/right padding with icon    | 8dp               |
+| Padding between elements        | 8dp               |
 
 Input chip:
-| Attribute | Value |
-|---|---|
-| Container height | 32dp |
-| Container shape | 8dp corner radius |
-| Icon size | 18dp |
-| Avatar shape | 12dp corner radius |
-| Avatar size | 24dp |
-| Vertical label text alignment | Center-aligned |
-| Horizontal label text alignment | Start-aligned |
-| Left padding for avatar | 4dp |
-| Right padding for avatar | 8dp |
-| Left/right padding for icon | 8dp |
-| Padding between elements | 8dp |
-| Target size for close icon | Min 48dp |
+| Attribute                       | Value              |
+|---------------------------------|--------------------|
+| Container height                | 32dp               |
+| Container shape                 | 8dp corner radius  |
+| Icon size                       | 18dp               |
+| Avatar shape                    | 12dp corner radius |
+| Avatar size                     | 24dp               |
+| Vertical label text alignment   | Center-aligned     |
+| Horizontal label text alignment | Start-aligned      |
+| Left padding for avatar         | 4dp                |
+| Right padding for avatar        | 8dp                |
+| Left/right padding for icon     | 8dp                |
+| Padding between elements        | 8dp                |
+| Target size for close icon      | Min 48dp           |
 
 Suggestion chip:
-| Attribute | Value |
-|---|---|
-| Container height | 32dp |
-| Container shape | 8dp corner radius |
-| Icon size | 18dp |
-| Vertical label text alignment | Center-aligned |
-| Horizontal label text alignment | Start-aligned |
-| Left/right padding without icon | 16dp |
-| Left/right padding with icon | 8dp |
-| Padding between elements | 8dp |
+| Attribute                       | Value             |
+|---------------------------------|-------------------|
+| Container height                | 32dp              |
+| Container shape                 | 8dp corner radius |
+| Icon size                       | 18dp              |
+| Vertical label text alignment   | Center-aligned    |
+| Horizontal label text alignment | Start-aligned     |
+| Left/right padding without icon | 16dp              |
+| Left/right padding with icon    | 8dp               |
+| Padding between elements        | 8dp               |
 
 Secondary-action sizing rule: secondary actions (e.g. a trailing icon button for **Remove**) must have a 48x48dp interaction target that doesn't interfere with the chip's primary action (e.g. **Edit** or **Drag**). Achieve this by applying a minimum width of **88dp** to the chip, or **42dp** to the label text.
 
@@ -522,21 +521,21 @@ Chip label text has the same typography style as buttons.
 - Multi-select: **Space** or **Enter** selects the focused chip and allows selecting all chips; it also deselects a focused selected chip. Multiple chips can be selected but only one can be in focus.
 - Drop-down list: accessibility label should align with each list item's text label. For list items with text and an icon, mark the icon as decorative to avoid redundant verbalizations.
 
-| Keys | Actions |
-|---|---|
-| **Tab** | Moves focus to enabled chip or chip group |
-| **Space** or **Enter** | Activates, selects, or deselects the focused chip |
-| **Backspace** or **Delete** | Removes currently focused input chip |
-| **Arrows** | Moves focus between chips |
+| Keys                        | Actions                                           |
+|-----------------------------|---------------------------------------------------|
+| **Tab**                     | Moves focus to enabled chip or chip group         |
+| **Space** or **Enter**      | Activates, selects, or deselects the focused chip |
+| **Backspace** or **Delete** | Removes currently focused input chip              |
+| **Arrows**                  | Moves focus between chips                         |
 
 Labeling elements:
-| Element | A11y label | Role (Web) | Role (Android Views / MDC-Android) | Role (Jetpack Compose) |
-|---|---|---|---|---|
-| Image / Icon within chip | Hide image | - | - | - |
-| Basic chip (one action) | "{chip content}" | gridcell | button | button |
-| Selectable chip | "{chip content}" | gridcell | radio button | checkbox |
-| Remove icon (no other action) | "Remove {chip content}" | - | - | - |
-| Two actions (e.g. select + remove) | "{chip content}." Then "Remove {chip content}". | button or checkbox | button or checkbox | button or checkbox |
+| Element                            | A11y label                                      | Role (Web)         | Role (Android Views / MDC-Android) | Role (Jetpack Compose) |
+|------------------------------------|-------------------------------------------------|--------------------|------------------------------------|------------------------|
+| Image / Icon within chip           | Hide image                                      | -                  | -                                  | -                      |
+| Basic chip (one action)            | "{chip content}"                                | gridcell           | button                             | button                 |
+| Selectable chip                    | "{chip content}"                                | gridcell           | radio button                       | checkbox               |
+| Remove icon (no other action)      | "Remove {chip content}"                         | -                  | -                                  | -                      |
+| Two actions (e.g. select + remove) | "{chip content}." Then "Remove {chip content}". | button or checkbox | button or checkbox                 | button or checkbox     |
 
 The accessibility label for a chip is the chip's label text; additional actions, like remove, are labeled separately.
 
@@ -574,32 +573,32 @@ Outlined text field — 9 parts: Enabled container outline; Leading icon (option
 ### 3. Sizes / variants / configurations
 
 Filled text field measurements:
-| Attribute | Value |
-|---|---|
-| Default container height | 56dp |
-| Label alignment (unpopulated) | Vertically centered |
-| Top/bottom padding | 8dp |
-| Left/right padding without icons | 16dp |
-| Left/right padding with icons | 12dp |
-| Icon alignment | Vertically centered |
-| Padding between icons and text | 16dp |
-| Supporting text and character counter top padding | 4dp |
-| Padding between supporting text and character counter | 16dp |
-| Target size | 56dp |
+| Attribute                                             | Value               |
+|-------------------------------------------------------|---------------------|
+| Default container height                              | 56dp                |
+| Label alignment (unpopulated)                         | Vertically centered |
+| Top/bottom padding                                    | 8dp                 |
+| Left/right padding without icons                      | 16dp                |
+| Left/right padding with icons                         | 12dp                |
+| Icon alignment                                        | Vertically centered |
+| Padding between icons and text                        | 16dp                |
+| Supporting text and character counter top padding     | 4dp                 |
+| Padding between supporting text and character counter | 16dp                |
+| Target size                                           | 56dp                |
 
 Outlined text field measurements:
-| Attribute | Value |
-|---|---|
-| Container height | 56dp |
-| Left/right padding without icons | 16dp |
-| Left/right padding with icons | 12dp |
-| Padding between icons and text | 16dp |
-| Icon alignment | Vertically centered |
-| Supporting text and character counter top padding | 4dp |
-| Padding between supporting text and character counter | 16dp |
-| Label alignment | Vertically centered |
-| Left/right padding populated label text | 4dp |
-| Target size | 56dp |
+| Attribute                                             | Value               |
+|-------------------------------------------------------|---------------------|
+| Container height                                      | 56dp                |
+| Left/right padding without icons                      | 16dp                |
+| Left/right padding with icons                         | 12dp                |
+| Padding between icons and text                        | 16dp                |
+| Icon alignment                                        | Vertically centered |
+| Supporting text and character counter top padding     | 4dp                 |
+| Padding between supporting text and character counter | 16dp                |
+| Label alignment                                       | Vertically centered |
+| Left/right padding populated label text               | 4dp                 |
+| Target size                                           | 56dp                |
 
 Configurations (both variants, empty and populated): Supporting text; Trailing icon; Leading icon; Leading and trailing icons; Prefix; Suffix; Multi-line text field.
 
@@ -626,8 +625,7 @@ Read-only fields display pre-filled text people cannot edit; styled the same as 
 - Dense text fields enable people to scan and take action on large amounts of information (e.g. an event creation form on tablet).
 
 ### 5. States and interaction behavior
-States (both variants): Enabled (empty), Focused (empty), Hovered (empty), Disabled (empty), Enabled (populated), Focused (populated), Hovered (populated), Disabled (populated).
-Error states (both variants): Enabled (empty), Focused (empty), Hovered (empty), Enabled (populated), Focused (populated), Hovered (populated).
+States (both variants): Enabled (empty), Focused (empty), Hovered (empty), Disabled (empty), Enabled (populated), Focused (populated), Hovered (populated), Disabled (populated). Error states (both variants): Enabled (empty), Focused (empty), Hovered (empty), Enabled (populated), Focused (populated), Hovered (populated).
 - Error messages are displayed below the text field as supporting text until fixed.
 - Label motion: when the field is selected, the label text moves from the middle of the text field to the top.
 - Changes to color and thickness of stroke provide clear visual cues for interaction; the active text field has a thicker border.
@@ -657,9 +655,9 @@ Error states (both variants): Enabled (empty), Focused (empty), Hovered (empty),
 - Outlined text fields can improve perception of the field with a **3:1 or greater** contrast ratio between the container outline and the background; make sure the container outline has a minimum contrast of 3:1 to the background.
 - Users must be able to: navigate to and activate a text field with assistive technology; input information; receive and understand supporting text and error messages; navigate to and select interactive icons.
 
-| Keys | Actions |
-|---|---|
-| Tab | Focus lands on (non-disabled) text field |
+| Keys | Actions                                  |
+|------|------------------------------------------|
+| Tab  | Focus lands on (non-disabled) text field |
 
 Labeling elements:
 - The accessibility label for a text field is the same as the text field label; role **textbox**. Screen reader reads UI text followed by the role.
@@ -697,44 +695,44 @@ Entry-point discriminators (entry point depends on a product's needs and should 
 
 ### 3. Sizes / variants / configurations
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Search | Available | Available |
+| Variant | M3        | M3 Expressive |
+|---------|-----------|---------------|
+| Search  | Available | Available     |
 
 Styles:
 - **Contained** — has an expressive look and feel; uses a filled container to separate the search bar from a list of suggestions or results; persistent filled container, expressive motion, rounded shape. Recommended.
 - **Divided (baseline)** — uses a divider to separate the search bar from suggestions and results; doesn't have the latest visual style, motion, or flexibility.
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Style | Contained | -- | Available |
-| Style | Divided | Available | Not recommended. Use contained. |
-| Layout | Docked, full-screen | Available | Available |
+| Category | Configuration       | M3        | M3 Expressive                   |
+|----------|---------------------|-----------|---------------------------------|
+| Style    | Contained           | --        | Available                       |
+| Style    | Divided             | Available | Not recommended. Use contained. |
+| Layout   | Docked, full-screen | Available | Available                       |
 
 Search bar measurements:
-| Element | Attribute | Value |
-|---|---|---|
-| Container | Width | Min: 360dp, max: 720dp |
-| Container | Height | 56dp |
-| Container | Label alignment | Start-aligned |
-| Container | Leading padding | Unfocused: 24dp, focused: 12dp |
-| Container | Trailing padding | Unfocused: 24dp, focused: 12dp |
-| Container | Leading icon and label padding (from tap target) | 4dp |
-| Container | Label and trailing icon padding (from tap target) | 4dp |
-| Avatar | Size | 30dp |
+| Element   | Attribute                                         | Value                          |
+|-----------|---------------------------------------------------|--------------------------------|
+| Container | Width                                             | Min: 360dp, max: 720dp         |
+| Container | Height                                            | 56dp                           |
+| Container | Label alignment                                   | Start-aligned                  |
+| Container | Leading padding                                   | Unfocused: 24dp, focused: 12dp |
+| Container | Trailing padding                                  | Unfocused: 24dp, focused: 12dp |
+| Container | Leading icon and label padding (from tap target)  | 4dp                            |
+| Container | Label and trailing icon padding (from tap target) | 4dp                            |
+| Avatar    | Size                                              | 30dp                           |
 
 Focused search — contained style:
-| Element | Attribute | Value |
-|---|---|---|
-| Full-screen container | Width | Full width |
-| Full-screen container | Height | Full height |
-| Docked container | Width | Min: 360dp, max: 720dp |
-| Docked container | Height | Min: 240dp, max: 2/3 of screen height |
-| Search bar container | Height | 56dp |
-| Search bar container | Label alignment | Start-aligned |
-| Search bar container | Leading padding | 16dp |
-| Search bar container | Trailing padding | 16dp |
-| Search bar container | Leading icon and label padding (from tap target) | 4dp |
+| Element               | Attribute                                        | Value                                 |
+|-----------------------|--------------------------------------------------|---------------------------------------|
+| Full-screen container | Width                                            | Full width                            |
+| Full-screen container | Height                                           | Full height                           |
+| Docked container      | Width                                            | Min: 360dp, max: 720dp                |
+| Docked container      | Height                                           | Min: 240dp, max: 2/3 of screen height |
+| Search bar container  | Height                                           | 56dp                                  |
+| Search bar container  | Label alignment                                  | Start-aligned                         |
+| Search bar container  | Leading padding                                  | 16dp                                  |
+| Search bar container  | Trailing padding                                 | 16dp                                  |
+| Search bar container  | Leading icon and label padding (from tap target) | 4dp                                   |
 
 Token sets: the **search bar** set only contains tokens for the unfocused search bar. The **search view** set contains all other tokens when interacting with search, including all styles and layouts.
 
@@ -750,8 +748,7 @@ Token sets: the **search bar** set only contains tokens for the unfocused search
 - Use **gaps** to separate a list of suggestions or results into groups.
 
 ### 5. States and interaction behavior
-Search bar states: Enabled, Hovered, Focused, Pressed (ripple).
-Search suggestions & results states: Enabled, Hovered, Focused, Pressed (ripple).
+Search bar states: Enabled, Hovered, Focused, Pressed (ripple). Search suggestions & results states: Enabled, Hovered, Focused, Pressed (ripple).
 - In focused search, individual elements maintain their own interaction states.
 - Focused search: when a search entry point is selected, it opens focused search. Search suggestions can appear before text is entered; search results can show as someone is typing or after a search is executed. Focused search can: show historical suggestions before typing; show suggestions or results as someone is typing; wait to show suggestions or results until a search is queried.
 - The **back** icon releases focus, dismisses any suggestions or results, and returns the search bar to its original state.
@@ -780,8 +777,7 @@ Motion
 Supported platforms:
 - Jetpack Compose
 
-The **contained** search style features a persistent, filled search container.
-In M3 Expressive, the search bar expands when focused; the margins change from 24dp to 12dp.
+The **contained** search style features a persistent, filled search container. In M3 Expressive, the search bar expands when focused; the margins change from 24dp to 12dp.
 
 ### 9. Do / Don't
 - Do place the search bar at the top of the content in most cases.
@@ -799,11 +795,11 @@ In M3 Expressive, the search bar expands when focused; the margins change from 2
 - Assistive tech must let people: navigate to and focus on a search bar; view the hinted search text or persistent label; input text and complete a search; interact with a list of search suggestions and results; clear the input text.
 - Initial focus lands on the first interactive element — often a leading icon button or text field. A leading icon button usually activates search directly or opens a navigation component. If there's no leading icon, focus lands on the text field.
 
-| Keys | Actions |
-|---|---|
-| **Tab** or **Shift** + **Tab** | Navigate between interactive elements |
-| **Space** or **Enter** | Activate the search text field for input |
-| **Arrows** | Navigate between search result items |
+| Keys                           | Actions                                  |
+|--------------------------------|------------------------------------------|
+| **Tab** or **Shift** + **Tab** | Navigate between interactive elements    |
+| **Space** or **Enter**         | Activate the search text field for input |
+| **Arrows**                     | Navigate between search result items     |
 
 - Labeling: the hinted search text should be used as the accessibility label describing the search bar. Role for the input field: Android **Text field**; iOS **Search field**. Leading and trailing icon buttons follow icon-button accessibility guidance. Search suggestions and results use the list component — screen readers automatically announce the results as a list; follow list accessibility guidelines for labels.
 

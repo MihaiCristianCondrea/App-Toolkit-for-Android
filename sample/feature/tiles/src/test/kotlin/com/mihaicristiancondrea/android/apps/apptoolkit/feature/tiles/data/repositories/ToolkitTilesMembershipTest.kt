@@ -19,24 +19,17 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repo
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.DefaultToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings.QuickSettingsTilesLocalDataSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import kotlinx.coroutines.test.runTest
-import kotlin.test.assertEquals
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
 
 class ToolkitTilesMembershipTest {
     @Test
     fun `confirmed membership updates flow through the repository`() = runTest {
-        val components = mutableSetOf<String>()
-        val source = object : QuickSettingsTilesLocalDataSource {
-            override val supportsAddTileRequest = true
-            override suspend fun activeTileComponents() = components.toSet()
-            override fun componentName(requestKey: String) = requestKey
-            override fun recordTileAdded(componentName: String, added: Boolean) {
-                if (added) components.add(componentName) else components.remove(componentName)
-            }
-        }
+        val source = FakeQuickSettingsTilesLocalDataSource()
         val repository = DefaultToolkitTilesRepository(
             FakeTorchRepository(),
             DefaultToolkitTilesPreferencesDataSource(FakePreferencesDataStore()),
@@ -48,5 +41,55 @@ class ToolkitTilesMembershipTest {
         repository.recordTileMembership("coin_flip", false)
         val removed = repository.currentTileCategories().flatMap { it.tiles }.single { it.requestKey == "coin_flip" }
         assertEquals(ToolkitTileStatus.NotAdded, removed.status)
+    }
+
+    @Test
+    fun `requestAddTile records membership only for Added and AlreadyAdded results`() = runTest {
+        val source = FakeQuickSettingsTilesLocalDataSource()
+        val repository = DefaultToolkitTilesRepository(
+            FakeTorchRepository(),
+            DefaultToolkitTilesPreferencesDataSource(FakePreferencesDataStore()),
+            source,
+        )
+
+        for (nonAdding in listOf(
+            TileRequestResult.Declined,
+            TileRequestResult.Failed,
+            TileRequestResult.Unsupported,
+            TileRequestResult.Unavailable,
+        )) {
+            source.nextRequestResult = nonAdding
+            assertEquals(nonAdding, repository.requestAddTile("coin_flip"))
+            val tile = repository.currentTileCategories().flatMap { it.tiles }.single { it.requestKey == "coin_flip" }
+            assertEquals(ToolkitTileStatus.NotAdded, tile.status)
+        }
+
+        source.nextRequestResult = TileRequestResult.Added("coin_flip")
+        assertEquals(TileRequestResult.Added("coin_flip"), repository.requestAddTile("coin_flip"))
+        assertEquals(
+            ToolkitTileStatus.Added,
+            repository.currentTileCategories().flatMap { it.tiles }.single { it.requestKey == "coin_flip" }.status,
+        )
+
+        source.nextRequestResult = TileRequestResult.AlreadyAdded("dice_roll")
+        assertEquals(TileRequestResult.AlreadyAdded("dice_roll"), repository.requestAddTile("dice_roll"))
+        assertEquals(
+            ToolkitTileStatus.Added,
+            repository.currentTileCategories().flatMap { it.tiles }.single { it.requestKey == "dice_roll" }.status,
+        )
+    }
+
+    private class FakeQuickSettingsTilesLocalDataSource : QuickSettingsTilesLocalDataSource {
+        private val components = mutableSetOf<String>()
+        var nextRequestResult: TileRequestResult = TileRequestResult.Declined
+
+        override val supportsAddTileRequest: Boolean = true
+        override suspend fun activeTileComponents(): Set<String> = components.toSet()
+        override fun componentName(requestKey: String): String = requestKey
+        override fun recordTileAdded(componentName: String, added: Boolean) {
+            if (added) components.add(componentName) else components.remove(componentName)
+        }
+
+        override suspend fun requestAddTile(requestKey: String): TileRequestResult = nextRequestResult
     }
 }

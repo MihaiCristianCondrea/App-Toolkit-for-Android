@@ -17,15 +17,23 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logShare
+
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -38,36 +46,35 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.AppActionLauncher
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.copyPackageName
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.shareAppListing
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.formatters.moreAppsLabels
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AnalyticsAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.AndroidAppActionLauncher
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.utils.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.ClipboardRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.InstalledAppsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.analytics.logSelectContent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppInfoSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppNotificationSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.MessageToastHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.utils.AppLauncher
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseLabels
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcaseState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.appShowcaseLabels
+import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
@@ -76,8 +83,14 @@ import org.koin.compose.viewmodel.koinViewModel
 /** Where the details sheet's own actions are reported from, as the former apps page reported them. */
 private const val APP_DETAILS_INTERACTION_SOURCE: String = "app_details"
 
+/** The `link` key of "View all", which opens the developer's page on Google Play. */
+private const val DEVELOPER_PAGE_LINK: String = "developer_page"
+
 /** The developer's page on Google Play, which "View all" opens. */
 internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
+
+/** Sentinel so the initial availability value is always reported on first composition. */
+private val UNSET_AVAILABILITY: Any = Any()
 
 /**
  * "More apps": the developer's other apps as a carousel at the end of Quick Tools, which the app
@@ -87,15 +100,41 @@ internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks
  * for an app that is not installed. The sheet provides the Play Store action, and
  * "View all" opens the developer's page on Google Play. The section and its details
  * sheet are ad-free.
+ *
+ * @param retryRequest Non-zero request token that retries a failed catalogue once so a host scroll
+ * request can recover after coming back online.
+ * @param onAvailabilityChanged Reports whether the section can render content: `null` while
+ * loading or retrying, `true` when apps are ready, and `false` when empty or failed without cache.
  */
 @Composable
-fun MoreAppsSection(modifier: Modifier = Modifier) {
+fun MoreAppsSection(
+    modifier: Modifier = Modifier,
+    retryRequest: Int = 0,
+    onAvailabilityChanged: (Boolean?) -> Unit = {},
+) {
     val viewModel: MoreAppsViewModel = koinViewModel()
     val state: MoreAppsUiState by viewModel.state.collectAsStateWithLifecycle()
     val messages by viewModel.messages.collectAsStateWithLifecycle()
     val lifecycleOwner = LocalLifecycleOwner.current
     val lifecycleState by lifecycleOwner.lifecycle.currentStateAsState()
     var cardsVisible by remember { mutableStateOf(false) }
+    var retriedRequest by remember { mutableIntStateOf(value = 0) }
+    val needsRetry = retryRequest > 0 && retriedRequest != retryRequest && state.apps is Loadable.Failed
+    LaunchedEffect(retryRequest, needsRetry) {
+        if (needsRetry) {
+            retriedRequest = retryRequest
+            viewModel.onEvent(MoreAppsEvent.Load)
+        }
+    }
+    val availability: Boolean? = moreAppsAvailability(apps = state.apps, retrying = needsRetry)
+    val currentOnAvailabilityChanged by rememberUpdatedState(newValue = onAvailabilityChanged)
+    var lastReportedAvailability by remember { mutableStateOf<Any?>(value = UNSET_AVAILABILITY) }
+    SideEffect {
+        if (lastReportedAvailability != availability) {
+            lastReportedAvailability = availability
+            currentOnAvailabilityChanged(availability)
+        }
+    }
     val hasApps = !(state.apps as? Loadable.Ready)?.value.isNullOrEmpty()
     LifecycleResumeEffect(viewModel) {
         viewModel.onEvent(MoreAppsEvent.RefreshInstalled)
@@ -112,23 +151,14 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
     val telemetry = LocalTelemetry.current
     val context = LocalContext.current
     val installedApps: InstalledAppsRepository = koinInject()
-    val dispatchers: DispatcherProvider = koinInject()
     val clipboard: ClipboardRepository = koinInject()
-    val launcher = remember(installedApps, dispatchers) { AppLauncher(installedApps, dispatchers) }
-    // Opens an installed app, and falls back to its store page when it cannot be launched.
-    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(launcher, installedApps::isInstalled)
-    val appActionLauncher = remember(context, clipboard, installedApps) { AndroidAppActionLauncher(context, clipboard, installedApps) }
-    val selectedApp = state.selectedApp
-    val detailsActionLauncher: AppActionLauncher = remember(appActionLauncher, telemetry, selectedApp) {
-        selectedApp?.let { app ->
-            AnalyticsAppActionLauncher(
-                delegate = appActionLauncher,
-                telemetryRepository = telemetry,
-                appInfo = app,
-                source = APP_DETAILS_INTERACTION_SOURCE,
-            )
-        } ?: appActionLauncher
-    }
+    // Opens an installed app from the carousel, falling back to Google Play.
+    val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
+    // Opens an installed app from the details sheet, falling back to App info.
+    val openDetailsApp: (AppSummary) -> Unit = rememberOpenAppAction(
+        installedApps = installedApps,
+        onFallback = { packageName -> openAppInfoSettings(packageName) },
+    )
 
     MessageToastHost(messages = messages, onShown = viewModel::messageShown, errorDuration = Toast.LENGTH_SHORT)
 
@@ -140,12 +170,10 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             openApp(app)
         },
         onViewAll = {
-            telemetry.logSelectContent(contentType = "developer_page", itemId = AppLinks.DEFAULT_DEVELOPER_ID)
+            telemetry.logExternalLink(screen = AppScreenTracking.Screens.QUICK_TOOLS.name, link = DEVELOPER_PAGE_LINK)
             context.openUrl(DeveloperPageUrl)
         },
-        onDetailsClosed = { app ->
-            telemetry.logAppInteraction(MoreAppsViewModel.INTERACTION_SOURCE, app, AppInteractionType.CloseDetailsBottomSheet)
-        },
+        onDetailsClosed = {},
         onFavoriteToggle = { app ->
             telemetry.logAppInteraction(
                 MoreAppsViewModel.INTERACTION_SOURCE,
@@ -154,10 +182,30 @@ fun MoreAppsSection(modifier: Modifier = Modifier) {
             )
             viewModel.onEvent(MoreAppsEvent.FavoriteToggled(app.packageName))
         },
-        detailsActionLauncher = detailsActionLauncher,
+        onDetailsOpenApp = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
+            openDetailsApp(app)
+        },
+        onDetailsPlayStore = { app ->
+            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInPlayStore)
+            if (app.packageName.isValidPackageName()) {
+                context.openPlayStoreForApp(app.packageName)
+            }
+        },
+        onDetailsShare = { app ->
+            telemetry.logShare(method = "share_sheet", contentType = "app", itemId = app.packageName)
+            context.shareAppListing(packageName = app.packageName, appName = app.name)
+        },
+        onDetailsOpenNotifications = { app ->
+            context.openAppNotificationSettings(packageName = app.packageName)
+        },
+        onDetailsOpenAppInfo = { app ->
+            context.openAppInfoSettings(packageName = app.packageName)
+        },
+        onDetailsCopyPackage = { app -> context.copyPackageName(clipboard = clipboard, packageName = app.packageName) },
         onCardsVisibilityChanged = { cardsVisible = it },
         modifier = modifier,
-        contentPadding = PaddingValues(horizontal = 16.dp),
+        contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
     )
 }
 
@@ -176,19 +224,30 @@ internal fun MoreAppsSectionContent(
     onViewAll: () -> Unit,
     onDetailsClosed: (AppSummary) -> Unit,
     onFavoriteToggle: (AppSummary) -> Unit,
-    detailsActionLauncher: AppActionLauncher,
+    onDetailsOpenApp: (AppSummary) -> Unit,
+    onDetailsPlayStore: (AppSummary) -> Unit,
+    onDetailsShare: (AppSummary) -> Unit,
+    onDetailsOpenNotifications: (AppSummary) -> Unit,
+    onDetailsOpenAppInfo: (AppSummary) -> Unit,
+    onDetailsCopyPackage: (AppSummary) -> Unit,
     modifier: Modifier = Modifier,
     onCardsVisibilityChanged: (Boolean) -> Unit = {},
-    contentPadding: PaddingValues = PaddingValues(0.dp),
+    contentPadding: PaddingValues = PaddingValues(MaterialTheme.spacing.none),
 ) {
     val apps = (state.apps as? Loadable.Ready)?.value.orEmpty()
     val summaries = remember(apps) { apps.associateBy { it.packageName } }
-    // This optional footer contributes no layout node until a catalogue is available.
-    if (apps.isNotEmpty()) {
+    // The section ends Quick Tools, so it shows only a catalogue with apps in it, and nothing while
+    // the catalogue loads, is empty or failed without a cached copy.
+    val showcaseState: AppShowcaseState? = (state.apps as? Loadable.Ready)?.value
+        ?.takeIf { it.isNotEmpty() }
+        ?.let { ready ->
+            AppShowcaseState.Ready(
+                ready.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
+            )
+        }
+    if (showcaseState != null) {
         AppShowcase(
-            state = AppShowcaseState.Ready(
-                apps.map { it.toShowcaseApp(installed = it.packageName in state.installedPackages) }.toImmutableList(),
-            ),
+            state = showcaseState,
             labels = moreAppsLabels(),
             icon = MoreAppsIcon,
             onAppClick = { app ->
@@ -229,8 +288,13 @@ internal fun MoreAppsSectionContent(
                 hasDetailsError = details is Loadable.Failed,
                 isFavorite = app.packageName in state.favorites,
                 isAppInstalled = state.selectedAppInstallInfo?.isInstalled,
-                installedVersionInfo = state.selectedAppInstallInfo?.versionInfo,
-                actionLauncher = detailsActionLauncher,
+                installedVersionName = state.selectedAppInstallInfo?.versionName,
+                onOpenAppClick = { onDetailsOpenApp(app) },
+                onPlayStoreClick = { onDetailsPlayStore(app) },
+                onShareClick = { onDetailsShare(app) },
+                onOpenNotificationsClick = { onDetailsOpenNotifications(app) },
+                onOpenAppInfoClick = { onDetailsOpenAppInfo(app) },
+                onCopyPackageClick = { onDetailsCopyPackage(app) },
                 onFavoriteClick = { onFavoriteToggle(app) },
                 onRetryDetails = { onEvent(MoreAppsEvent.RetryAppDetails) },
             )
@@ -238,19 +302,12 @@ internal fun MoreAppsSectionContent(
     }
 }
 
-@Composable
-private fun moreAppsLabels(): AppShowcaseLabels {
-    val storeDescription = stringResource(R.string.more_apps_details_action_description)
-    val openDescription = stringResource(R.string.more_apps_open_action_description)
-    return appShowcaseLabels(
-        title = stringResource(R.string.more_apps_title),
-        viewAll = stringResource(R.string.more_apps_view_all),
-        viewAllDescription = stringResource(R.string.more_apps_view_all_description),
-        store = stringResource(R.string.more_apps_open_details),
-        open = stringResource(R.string.more_apps_open),
-        empty = stringResource(R.string.more_apps_empty),
-        failed = stringResource(R.string.error_failed_to_load_apps),
-        storeActionDescription = { name -> storeDescription.format(name) },
-        openActionDescription = { name -> openDescription.format(name) },
-    )
+internal fun moreAppsAvailability(
+    apps: Loadable<ImmutableList<AppSummary>>,
+    retrying: Boolean = false,
+): Boolean? = when (apps) {
+    is Loadable.Loading -> null
+    is Loadable.Ready -> apps.value.isNotEmpty()
+    is Loadable.Empty -> false
+    is Loadable.Failed -> if (retrying) null else false
 }

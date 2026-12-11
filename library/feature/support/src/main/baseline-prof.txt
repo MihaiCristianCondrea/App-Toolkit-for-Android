@@ -1,0 +1,11 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/di/SupportModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/SupportViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/ComposableSingletons$SupportNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/SupportNavigationKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/di/SupportModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/di/SupportModuleKt;->getSupportModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/di/SupportModuleKt;->supportModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/ComposableSingletons$SupportNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/ComposableSingletons$SupportNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/ComposableSingletons$SupportNavigationKt;->getLambda$1465519833$support()Lkotlin/jvm/functions/Function3;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/support/ui/navigation/SupportNavigationKt;->supportScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;)V

@@ -20,6 +20,11 @@
 
 -keepclassmembers class **$$serializer { *; }
 
+# Jetpack Glance ActionCallback subclasses are instantiated reflectively by Glance.
+-keep class * implements androidx.glance.appwidget.action.ActionCallback {
+    public <init>();
+}
+
 # Optional noise suppression (safe)
 -dontwarn kotlinx.coroutines.**
 -dontwarn io.ktor.**

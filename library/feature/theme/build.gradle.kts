@@ -78,4 +78,5 @@ dependencies {
     api(project(":library:core:ui"))
     api(project(":library:core:designsystem"))
     api(project(":library:navigation"))
+    implementation(project(":library:feature:settings"))
 }

@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Изберете как да се персонализират рекламите въз основа на вашите интереси</string>
     <string name="error_ads_settings_storage">Грешка в хранилището.</string>
     <string name="error_ads_consent_failed">Неуспешно зареждане на информацията за съгласие</string>
+    <string name="sponsored_ad_label_plain">Спонсорирана реклама</string>
 </resources>

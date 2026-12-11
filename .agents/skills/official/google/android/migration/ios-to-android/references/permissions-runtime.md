@@ -1,9 +1,4 @@
-On iOS, declaring a purpose string in `Info.plist` is sufficient --- the system
-presents the prompt automatically on first API use. **On Android this is not
-true.** A `<uses-permission>` entry in `AndroidManifest.xml` only declares
-*intent* ; for any permission in the **dangerous** class the app must
-additionally request it at runtime and handle the user's answer. A manifest-only
-migration produces an app that silently fails on every hardware call.
+On iOS, declaring a purpose string in `Info.plist` is sufficient --- the system presents the prompt automatically on first API use. **On Android this is not true.** A `<uses-permission>` entry in `AndroidManifest.xml` only declares *intent* ; for any permission in the **dangerous** class the app must additionally request it at runtime and handle the user's answer. A manifest-only migration produces an app that silently fails on every hardware call.
 
 > [!CAUTION]
 > **Caution:** `@SuppressLint("MissingPermission")` **does not grant a permission** . It only silences the lint check. Using it as a substitute for a real request produces code that compiles, passes lint, and then throws `SecurityException` at runtime. It is permitted **only** on a call site already guarded by an explicit `ContextCompat.checkSelfPermission(...) == PackageManager.PERMISSION_GRANTED` check.
@@ -12,29 +7,25 @@ migration produces an app that silently fails on every hardware call.
 
 ## 1. Permission Mapping Table
 
-| iOS `Info.plist` key | Android permission(s) | Class | Notes |
-|---|---|---|---|
-| `NSCameraUsageDescription` | `CAMERA` | Dangerous | Runtime request required. |
-| `NSLocationWhenInUseUsageDescription` | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION` | Dangerous | Must request **both**; user may grant only coarse. |
-| `NSLocationAlwaysAndWhenInUseUsageDescription` | `ACCESS_BACKGROUND_LOCATION` **only if** the migrated app reads location with no visible UI and no foreground service | Dangerous | Continuous user-initiated tracking should instead use a `foregroundServiceType="location"` service (no background permission needed). If you do declare it, Android 11+ requires a **separate, second** request after foreground is granted. Never bundle it in the initial request, and never declare it without a code path that uses it. |
-| `NSBluetoothAlwaysUsageDescription` | `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT` | Dangerous (API 31+) | Replaces legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`. Add `android:usesPermissionFlags="neverForLocation"` to `BLUETOOTH_SCAN` if you do not derive location from beacons. |
-| `NSHealthShareUsageDescription` | Health Connect read permissions | Special | Not a standard runtime permission --- see §4. |
-| `NSHealthUpdateUsageDescription` | Health Connect write permissions | Special | See §4. |
-| `NSMotionUsageDescription` | `ACTIVITY_RECOGNITION` | Dangerous | API 29+. |
-| `NSPhotoLibraryUsageDescription` | `READ_MEDIA_IMAGES` (API 33+) | Dangerous | Prefer the Photo Picker, which needs no permission. |
-| *(none --- implicit on iOS)* | `POST_NOTIFICATIONS` | Dangerous (API 33+) | Android-only requirement with no iOS `Info.plist` counterpart. Easy to miss. |
+| iOS `Info.plist` key                           | Android permission(s)                                                                                                 | Class               | Notes                                                                                                                                                                                                                                                                                                                                       |
+|------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------|---------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `NSCameraUsageDescription`                     | `CAMERA`                                                                                                              | Dangerous           | Runtime request required.                                                                                                                                                                                                                                                                                                                   |
+| `NSLocationWhenInUseUsageDescription`          | `ACCESS_FINE_LOCATION`, `ACCESS_COARSE_LOCATION`                                                                      | Dangerous           | Must request **both**; user may grant only coarse.                                                                                                                                                                                                                                                                                          |
+| `NSLocationAlwaysAndWhenInUseUsageDescription` | `ACCESS_BACKGROUND_LOCATION` **only if** the migrated app reads location with no visible UI and no foreground service | Dangerous           | Continuous user-initiated tracking should instead use a `foregroundServiceType="location"` service (no background permission needed). If you do declare it, Android 11+ requires a **separate, second** request after foreground is granted. Never bundle it in the initial request, and never declare it without a code path that uses it. |
+| `NSBluetoothAlwaysUsageDescription`            | `BLUETOOTH_SCAN`, `BLUETOOTH_CONNECT`                                                                                 | Dangerous (API 31+) | Replaces legacy `BLUETOOTH`/`BLUETOOTH_ADMIN`. Add `android:usesPermissionFlags="neverForLocation"` to `BLUETOOTH_SCAN` if you do not derive location from beacons.                                                                                                                                                                         |
+| `NSHealthShareUsageDescription`                | Health Connect read permissions                                                                                       | Special             | Not a standard runtime permission --- see §4.                                                                                                                                                                                                                                                                                               |
+| `NSHealthUpdateUsageDescription`               | Health Connect write permissions                                                                                      | Special             | See §4.                                                                                                                                                                                                                                                                                                                                     |
+| `NSMotionUsageDescription`                     | `ACTIVITY_RECOGNITION`                                                                                                | Dangerous           | API 29+.                                                                                                                                                                                                                                                                                                                                    |
+| `NSPhotoLibraryUsageDescription`               | `READ_MEDIA_IMAGES` (API 33+)                                                                                         | Dangerous           | Prefer the Photo Picker, which needs no permission.                                                                                                                                                                                                                                                                                         |
+| *(none --- implicit on iOS)*                   | `POST_NOTIFICATIONS`                                                                                                  | Dangerous (API 33+) | Android-only requirement with no iOS `Info.plist` counterpart. Easy to miss.                                                                                                                                                                                                                                                                |
 
-Declare every mapped permission in `AndroidManifest.xml`, then wire a runtime
-request for each **Dangerous** row.
+Declare every mapped permission in `AndroidManifest.xml`, then wire a runtime request for each **Dangerous** row.
 
 *** ** * ** ***
 
 ## 2. The `rememberPermissionRequest` Hook Pattern
 
-Centralize requests in one reusable hook rather than scattering launchers across
-screens. The hook returns **state plus an action** --- it deliberately does not
-wrap or replace content, so a screen renders identically whether or not the
-permission has been granted.
+Centralize requests in one reusable hook rather than scattering launchers across screens. The hook returns **state plus an action** --- it deliberately does not wrap or replace content, so a screen renders identically whether or not the permission has been granted.
 
 ```kotlin
 class PermissionRequest(
@@ -64,8 +55,7 @@ fun rememberPermissionRequest(permissions: List<String>): PermissionRequest {
 }
 ```
 
-Usage at the screen level --- content is always composed, and the **system
-dialog** is raised by the action that needs the permission:
+Usage at the screen level --- content is always composed, and the **system dialog** is raised by the action that needs the permission:
 
 ```kotlin
 @Composable
@@ -88,18 +78,13 @@ fun TrackingScreen(viewModel: TrackingViewModel) {
 > [!WARNING]
 > **Warning:** Do not write `if (granted) Content() else PermissionScreen()`, and do not render a spinner while the decision is pending. Replacing the screen makes the feature unreachable whenever the permission is absent, including for every user who declines the prompt.
 
-If the source app has its own explanatory permission UI, port it as a
-**non-blocking** part of the real screen --- a banner, inline card, or empty state
-that calls `perms.request()` --- rendered *alongside* the content, never instead
-of it.
+If the source app has its own explanatory permission UI, port it as a **non-blocking** part of the real screen --- a banner, inline card, or empty state that calls `perms.request()` --- rendered *alongside* the content, never instead of it.
 
 *** ** * ** ***
 
 ## 3. Guarding the Call Site
 
-Even behind a gate, manager classes must verify before touching a protected API.
-This is the **only** context in which `@SuppressLint("MissingPermission")` is
-acceptable.
+Even behind a gate, manager classes must verify before touching a protected API. This is the **only** context in which `@SuppressLint("MissingPermission")` is acceptable.
 
 ```kotlin
 class DeviceScanner(private val context: Context) {
@@ -133,8 +118,7 @@ class DeviceScanner(private val context: Context) {
 
 ## 4. Health Connect (Special Permissions)
 
-Health Connect does **not** use
-`ActivityResultContracts.RequestMultiplePermissions()`. It has its own contract.
+Health Connect does **not** use `ActivityResultContracts.RequestMultiplePermissions()`. It has its own contract.
 
 ```kotlin
 val healthPermissions = setOf(
@@ -169,9 +153,7 @@ fun rememberHealthPermissionRequest(): PermissionRequest {
 }
 ```
 
-The health screen renders its own content regardless --- showing real records when
-`granted`, and an empty state offering `request()` when not. It must not be
-swapped out for a fallback screen.
+The health screen renders its own content regardless --- showing real records when `granted`, and an empty state offering `request()` when not. It must not be swapped out for a fallback screen.
 
 Also declare the permissions in `AndroidManifest.xml` and set `minSdk = 26`:
 
@@ -186,8 +168,7 @@ Also declare the permissions in `AndroidManifest.xml` and set `minSdk = 26`:
 
 ## 5. Background Location (Two-Step)
 
-Android 11+ rejects a combined foreground + background location request. Request
-foreground first, and only offer background after it is granted.
+Android 11+ rejects a combined foreground + background location request. Request foreground first, and only offer background after it is granted.
 
 ```kotlin
 // Step 1

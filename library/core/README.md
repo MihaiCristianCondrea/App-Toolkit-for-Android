@@ -2,8 +2,7 @@
 
 ## Purpose
 
-Acts as the implicit Gradle parent for the core modules. It is an organizational path, not a
-runtime artifact or dependency aggregator.
+Acts as the implicit Gradle parent for the core modules. It is an organizational path, not a runtime artifact or dependency aggregator.
 
 ## Owns
 
@@ -44,12 +43,9 @@ flowchart TD
 
 ## Architectural decisions
 
-- There is no umbrella `:library:core` artifact. This avoids another transitive API surface and
-  keeps production consumers explicit about the foundations they need.
-- `common` is the lowest production contract module. Stateful and SDK-backed implementations point
-  toward it, never the reverse.
-- Testing helpers remain in a separate module whose production source set is consumed only through
-  other modules' `testImplementation` configurations.
+- There is no umbrella `:library:core` artifact. This avoids another transitive API surface and keeps production consumers explicit about the foundations they need.
+- `common` is the lowest production contract module. Stateful and SDK-backed implementations point toward it, never the reverse.
+- Testing helpers remain in a separate module whose production source set is consumed only through other modules' `testImplementation` configurations.
 
 ## Public contracts
 
@@ -61,5 +57,4 @@ There is no production implementation in this module.
 
 ## Current risks
 
-The implicit parent appears in Gradle project paths and can be mistaken for an umbrella dependency
-even though it has no build file and exposes no child modules.
+The implicit parent appears in Gradle project paths and can be mistaken for an umbrella dependency even though it has no build file and exposes no child modules.

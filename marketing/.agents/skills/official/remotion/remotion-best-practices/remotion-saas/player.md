@@ -25,8 +25,7 @@ export const App: React.FC = () => {
 };
 ```
 
-If metadata is dynamic, sync the Player props manually or reuse the composition's `calculateMetadata()` logic.
-Link https://www.remotion.dev/docs/dynamic-metadata.md#with-the-player.
+If metadata is dynamic, sync the Player props manually or reuse the composition's `calculateMetadata()` logic. Link https://www.remotion.dev/docs/dynamic-metadata.md#with-the-player.
 
 Full API for the Player: https://www.remotion.dev/docs/player/player.md.
 

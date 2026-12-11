@@ -33,26 +33,24 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ads.AdsQualifiers
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.links.AppLinks
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openPlayStoreForApp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.sendEmailToDeveloper
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.extensions.sendEmailToDeveloper
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.constants.AdsQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.ads.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.ads.rememberAdsEnabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.data.models.FaqItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqActionNames
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FAQ_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqContentTypes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.FaqItemIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqActionEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqQuestionSelectEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.analytics.faqSelectContentEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.contracts.FaqEvent
@@ -86,38 +84,28 @@ fun FaqScreen() {
 
     LaunchedEffect(key1 = state.openStoreListing) {
         if (state.openStoreListing) {
-            telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.STORE_LISTING_OPENED))
             context.openPlayStoreForApp(packageName = context.packageName)
             viewModel.onEvent(event = FaqEvent.StoreListingOpened)
         }
     }
 
     ScreenHost(
-        screen = FaqAnalytics.SCREEN,
+        screen = FAQ_SCREEN,
         status = state.questions,
         viewModel = viewModel,
         fabs = listOf(
             element = ToolkitFab(
-                icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.RateReview),
+                icon = IconSource.Vector(imageVector = Icons.Outlined.RateReview),
                 label = stringResource(id = R.string.feedback),
-                onClick = {
-                    telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.FEEDBACK_SHEET_OPENED))
-                    showFeedbackSheet = true
-                },
+                onClick = { showFeedbackSheet = true },
             ),
         ),
     ) {
         FaqScreenContent(
             state = state,
             showFeedbackSheet = showFeedbackSheet,
-            onFeedbackSheetDismissed = {
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.FEEDBACK_SHEET_DISMISSED))
-                showFeedbackSheet = false
-            },
-            onRetry = {
-                telemetry.logEvent(event = faqActionEvent(actionName = FaqActionNames.RETRY_LOAD))
-                viewModel.onEvent(event = FaqEvent.Load)
-            },
+            onFeedbackSheetDismissed = { showFeedbackSheet = false },
+            onRetry = { viewModel.onEvent(event = FaqEvent.Load) },
             onRequestFeature = {
                 showFeedbackSheet = false
                 telemetry.logEvent(
@@ -139,19 +127,12 @@ fun FaqScreen() {
                 reviewHost?.let { host -> viewModel.onEvent(event = FaqEvent.RequestReview(host = host)) }
             },
             onQuestionToggled = { question, position, expanded ->
-                telemetry.logEvent(
-                    event = faqQuestionSelectEvent(
-                        faqId = question.id.value,
-                        position = position,
-                        expanded = expanded,
-                    ),
-                )
+                // Opening a question is the interest worth counting; closing it again is not another.
+                if (expanded) {
+                    telemetry.logEvent(event = faqQuestionSelectEvent(faqId = question.id.value, position = position))
+                }
             },
-            onShowMoreQuestions = {
-                telemetry.logEvent(
-                    event = faqActionEvent(actionName = FaqActionNames.SHOW_MORE_QUESTIONS),
-                )
-            },
+            onShowMoreQuestions = {},
             onContactUs = {
                 telemetry.logEvent(
                     event = faqSelectContentEvent(

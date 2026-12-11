@@ -54,7 +54,7 @@ Dynamic color derives from the user’s wallpaper. The colors can be applied to 
 Dynamic color is available on Android 12 (API level 31) and above. If dynamic color is available, you can set up a dynamic `ColorScheme`. If not, you should fall back to using a custom light or dark `ColorScheme`.
 
 | ![Image](<https://lh3.googleusercontent.com/isYinQaWjIX0jX1aZY4i0QWOaKF-EQur83BI6AezKaQVSZ2poPCQi2BPQPvSeSQxmu7Sr_k4iubDvoKARRLSAhY1O0c0jB7K-v2VgefJEyPYqucK1r0>) Reply Dynamic theming from wallpaper | ![Image](<https://lh3.googleusercontent.com/WxI5lRgubhlav9dG6WU6-yeSe3lAWuJQ0xuo7l2fMm1HWfcrGhzEbXlGngr99mWaLfvffiAIhhF45KkoopvokP9jOlP0ZVj809u6ZHwuigmlO4rd0i13>) Default Reply app theming |
-| --- | --- |
+|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 
 The `ColorScheme` class provides builder functions to create both dynamic and custom [light](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#dynamiclightcolorscheme) and [dark](https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#dynamicdarkcolorscheme) color schemes:
 
@@ -72,11 +72,11 @@ Material 3 Switch thumb interaction
 
 Navigation drawer components now provide wrapper sheets for content to change colors, shapes, and elevation independently.
 
-| **Navigation drawer component** | **Content** |
-| --- | --- |
-| ModalNavigationDrawer | ModalDrawerSheet |
-| PermanentNavigationDrawer | PermanentDrawerSheet |
-| DismissableNavigationDrawer | DismissableDrawerSheet |
+| **Navigation drawer component** | **Content**            |
+|---------------------------------|------------------------|
+| ModalNavigationDrawer           | ModalDrawerSheet       |
+| PermanentNavigationDrawer       | PermanentDrawerSheet   |
+| DismissableNavigationDrawer     | DismissableDrawerSheet |
 
 ![Image](<https://lh3.googleusercontent.com/7ZoGjkeViQgxDGkDzS0kzS5CofQ1RO1c0WL292JLfJE9Kk5Hqu_vCJ4tDGZ2W2opJj9CDJEqAV8kPVyfnlB_6n1l1NnIDnC3tQ0qx4jBmMUwu4QQw5A>)
 

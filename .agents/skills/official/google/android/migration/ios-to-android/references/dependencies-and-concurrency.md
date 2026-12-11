@@ -1,10 +1,7 @@
 > [!IMPORTANT]
 > **Important:** **ORCHESTRATION GATEWAY PREREQUISITE** : This document is a supplemental reference guide for [`../SKILL.md`](https://developer.android.com/agents/skills/migration/ios-to-android/skill). You **MUST** read and follow the primary orchestration protocol in `../SKILL.md` before applying any patterns from this guide. `SKILL.md` enforces mandatory incremental compilation gates (`./gradlew compileDebugKotlin`), vertical feature slicing, and strict anti-premature-exit execution discipline.
 
-This skill provides a comprehensive mapping for migrating common iOS third-party
-libraries and framework extensions to their Android counterparts. It covers
-dependency translation, async structures, data persistence, and testing
-patterns.
+This skill provides a comprehensive mapping for migrating common iOS third-party libraries and framework extensions to their Android counterparts. It covers dependency translation, async structures, data persistence, and testing patterns.
 
 **Official Reference Links:**
 
@@ -16,8 +13,7 @@ patterns.
 
 ## Prerequisites
 
-Before using this skill, you **Must** ensure the following prerequisites are
-met:
+Before using this skill, you **Must** ensure the following prerequisites are met:
 
 - **Source Context:** Access to the existing iOS codebase and its dependency configuration (e.g., `Podfile`, `Package.swift`) is **Mandatory**.
 - **Software Requirements:** Gradle 7.4+ (minimum required for stable Gradle Version Catalogs), Android Gradle Plugin (AGP) 8.0+, Kotlin 1.8+, and Gradle Version Catalogs (`gradle/libs.versions.toml`) are **Mandatory**.
@@ -32,21 +28,20 @@ This skill has the following limitations:
 
 ## Glossary
 
-| iOS Library/Framework | Android Equivalent | Definition |
-|---|---|---|
-| **Alamofire** | **Retrofit** | Type-safe HTTP client for networking. |
-| **URLSession** | **OkHttp** | The underlying engine for HTTP requests. |
-| **Realm / CoreData** | **Room** | Local database and ORM for persistence. |
-| **Swinject** | **Hilt** | Dependency Injection framework. |
-| **Combine / RxSwift** | **Kotlin Flow** | Reactive streams for asynchronous data. |
-| **Kingfisher** | **Coil** | Image loading and caching library. |
-| **XCTest** | **JUnit / MockK** | Testing frameworks for unit and instrumentation tests. |
-| **Lottie** | **Lottie-Compose** | Vector animation rendering library. |
+| iOS Library/Framework | Android Equivalent | Definition                                             |
+|-----------------------|--------------------|--------------------------------------------------------|
+| **Alamofire**         | **Retrofit**       | Type-safe HTTP client for networking.                  |
+| **URLSession**        | **OkHttp**         | The underlying engine for HTTP requests.               |
+| **Realm / CoreData**  | **Room**           | Local database and ORM for persistence.                |
+| **Swinject**          | **Hilt**           | Dependency Injection framework.                        |
+| **Combine / RxSwift** | **Kotlin Flow**    | Reactive streams for asynchronous data.                |
+| **Kingfisher**        | **Coil**           | Image loading and caching library.                     |
+| **XCTest**            | **JUnit / MockK**  | Testing frameworks for unit and instrumentation tests. |
+| **Lottie**            | **Lottie-Compose** | Vector animation rendering library.                    |
 
 ## Setup \& Dependencies
 
-You **Must** evaluate the project requirements and add the necessary
-dependencies to your `build.gradle.kts` file.
+You **Must** evaluate the project requirements and add the necessary dependencies to your `build.gradle.kts` file.
 
 ```kotlin
 dependencies {
@@ -79,8 +74,7 @@ dependencies {
 
 ### 1. Networking: Alamofire to Retrofit
 
-When migrating from Alamofire to Retrofit, you **Must** define a type-safe
-interface for your API endpoints.
+When migrating from Alamofire to Retrofit, you **Must** define a type-safe interface for your API endpoints.
 
 - **Input:** A target URL or endpoint and the expected response model.
 - **Output:** A type-safe Kotlin interface and a repository implementation that returns a `Result` containing the model.
@@ -127,8 +121,7 @@ class UserRepository @Inject constructor(private val apiService: ApiService) {
 
 #### Adding Interceptors (OkHttp)
 
-To handle authentication tokens or logging, you **Must** use an OkHttp
-Interceptor.
+To handle authentication tokens or logging, you **Must** use an OkHttp Interceptor.
 
 ```kotlin
 class AuthInterceptor(private val tokenProvider: TokenProvider) : Interceptor {
@@ -150,8 +143,7 @@ To determine the correct Retrofit return type, you **Must** follow this logic:
 
 ### 2. Data Persistence: CoreData/Realm to Room
 
-Android's recommended ORM is Room. You **Must** map iOS models to Room entities
-and use DAOs (Data Access Objects) for database operations.
+Android's recommended ORM is Room. You **Must** map iOS models to Room entities and use DAOs (Data Access Objects) for database operations.
 
 - **Input:** iOS CoreData or Realm models.
 - **Output:** Room entities, DAOs, and a Database class providing type-safe local persistence.
@@ -216,8 +208,7 @@ Room.databaseBuilder(context, AppDatabase::class.java, "database-name")
 
 ### 3. Dependency Injection: Swinject to Hilt
 
-Hilt is the standard DI framework for Android. You **Must** use constructor
-injection where possible.
+Hilt is the standard DI framework for Android. You **Must** use constructor injection where possible.
 
 #### iOS (Swinject Example)
 
@@ -261,8 +252,7 @@ class MainActivity : ComponentActivity() {
 
 #### Hilt Scopes
 
-You **Must** use the correct scope annotation to control the lifecycle of your
-dependencies from the following exhaustive list for common components:
+You **Must** use the correct scope annotation to control the lifecycle of your dependencies from the following exhaustive list for common components:
 
 - `@Singleton`: Single instance for the application's entire lifecycle.
 - `@ActivityRetainedScoped`: Lives across configuration changes; shared by all ViewModels of an Activity.
@@ -283,41 +273,21 @@ You **Must** map reactive operators from Combine/RxSwift to Kotlin Flow.
 
 #### Mapping Table: Operators
 
-| Combine Operator | Kotlin Flow Equivalent |
-|---|---|
-| `map` | `map` |
-| `filter` | `filter` |
-| `flatMap` | `flatMapMerge` / `flatMapConcat` |
-| `sink` | `collect` |
-| `@Published` | `StateFlow` / `MutableStateFlow` |
+| Combine Operator | Kotlin Flow Equivalent           |
+|------------------|----------------------------------|
+| `map`            | `map`                            |
+| `filter`         | `filter`                         |
+| `flatMap`        | `flatMapMerge` / `flatMapConcat` |
+| `sink`           | `collect`                        |
+| `@Published`     | `StateFlow` / `MutableStateFlow` |
 
 #### Example Mapping
 
-**iOS (Combine):**
-`swift
-@Published var userData: User?
-// ...
-userService.fetchUser()
-.receive(on: DispatchQueue.main)
-.sink { completion in ... } receiveValue: { user in
-self.userData = user
-}`
+**iOS (Combine):** `swift @Published var userData: User? // ... userService.fetchUser() .receive(on: DispatchQueue.main) .sink { completion in ... } receiveValue: { user in self.userData = user }`
 
-**Android (StateFlow \& Coroutines):**
-\`\`\`kotlin
-private val _userData = MutableStateFlow(null) val userData: StateFlow = _userData.asStateFlow()
+**Android (StateFlow \& Coroutines):** \`\`\`kotlin private val _userData = MutableStateFlow(null) val userData: StateFlow = _userData.asStateFlow()
 
-fun loadUser() {
-viewModelScope.launch {
-try {
-val user = userRepository.fetchUser("1").getOrThrow()
-_userData.value = user
-} catch (e: Exception) {
-// Handle error
-}
-}
-}
-\`\`\`
+fun loadUser() { viewModelScope.launch { try { val user = userRepository.fetchUser("1").getOrThrow() _userData.value = user } catch (e: Exception) { // Handle error } } } \`\`\`
 
 #### Combining Flows
 
@@ -335,14 +305,9 @@ val combinedFlow = userFlow.combine(settingsFlow) { user, settings ->
 
 #### Handling Events (PassthroughSubject to SharedFlow)
 
-For one-off events (like navigation or showing a snackbar), you **Must** use
-`SharedFlow` instead of `StateFlow`.
+For one-off events (like navigation or showing a snackbar), you **Must** use `SharedFlow` instead of `StateFlow`.
 
-**iOS (Combine):**
-`swift
-let eventSubject = PassthroughSubject<String, Never>()
-// ...
-eventSubject.send("NavigateToDetail")`
+**iOS (Combine):** `swift let eventSubject = PassthroughSubject<String, Never>() // ... eventSubject.send("NavigateToDetail")`
 
 #### Android (SharedFlow)
 
@@ -458,18 +423,14 @@ fun MyAnimation() {
 
 ## Tooling Integration Example
 
-If a future tool is built from this skill to automate dependency checking, it
-**Must** follow this structure to comply with benchmark standards:
+If a future tool is built from this skill to automate dependency checking, it **Must** follow this structure to comply with benchmark standards:
 
 ### Verification Command \& Agnostic Agent Instructions
 
 To verify that your Android dependencies are correctly configured:
 
-1. **CLI Verification Command:** `bash
-   ./gradlew dependencies --configuration releaseRuntimeClasspath`
-2. **Agent Audit Instruction:** *Read `build.gradle.kts` and `gradle/libs.versions.toml` to verify that each
-   mapped iOS library from `Podfile` / `Package.swift` has its corresponding
-   Android Jetpack or third-party dependency declared.*
+1. **CLI Verification Command:** `bash ./gradlew dependencies --configuration releaseRuntimeClasspath`
+2. **Agent Audit Instruction:** *Read `build.gradle.kts` and `gradle/libs.versions.toml` to verify that each mapped iOS library from `Podfile` / `Package.swift` has its corresponding Android Jetpack or third-party dependency declared.*
 
 ## Antipatterns
 

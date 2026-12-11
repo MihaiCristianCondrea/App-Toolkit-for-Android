@@ -17,8 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportFieldError
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
@@ -35,76 +34,11 @@ class IssueReporterAnalyticsTest {
     }
 
     @Test
-    fun `issueReporterToggleDeviceInfoEvent encodes action and expanded state`() {
-        val event = issueReporterToggleDeviceInfoEvent(expanded = true)
+    fun `a send reports only its bounded result`() {
+        val event = issueReportSendEvent(result = IssueReporterAnalytics.Results.SENT)
 
-        assertEquals(expected = SettingsAnalytics.Events.ACTION, actual = event.name)
-        assertEquals(
-            expected = AnalyticsValue.Str(value = ISSUE_REPORTER_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = IssueReporterActionNames.TOGGLE_DEVICE_INFO),
-            actual = event.params[SettingsAnalytics.Params.ACTION_NAME],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Bool(value = true),
-            actual = event.params[IssueReporterParams.EXPANDED],
-        )
-    }
-
-    @Test
-    fun `issueReporterFormatDescriptionEvent encodes action and format name`() {
-        val event = issueReporterFormatDescriptionEvent(format = "bold")
-
-        assertEquals(expected = SettingsAnalytics.Events.ACTION, actual = event.name)
-        assertEquals(
-            expected = AnalyticsValue.Str(value = ISSUE_REPORTER_SCREEN_NAME),
-            actual = event.params[SettingsAnalytics.Params.SCREEN],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = IssueReporterActionNames.FORMAT_DESCRIPTION),
-            actual = event.params[SettingsAnalytics.Params.ACTION_NAME],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = "bold"),
-            actual = event.params[IssueReporterParams.FORMAT],
-        )
-    }
-
-    @Test
-    fun `issueReporterSendAttemptEvent defaults null validation failure to none`() {
-        val passed = issueReporterSendAttemptEvent(
-            titleLength = 24,
-            descriptionLength = 120,
-            validationFailure = null,
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = IssueReporterActionNames.SEND_ISSUE),
-            actual = passed.params[SettingsAnalytics.Params.ACTION_NAME],
-        )
-        assertEquals(
-            expected = AnalyticsValue.LongVal(value = 24L),
-            actual = passed.params[IssueReporterParams.TITLE_LENGTH],
-        )
-        assertEquals(
-            expected = AnalyticsValue.LongVal(value = 120L),
-            actual = passed.params[IssueReporterParams.DESCRIPTION_LENGTH],
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = IssueReporterParams.VALIDATION_PASSED),
-            actual = passed.params[IssueReporterParams.VALIDATION_FAILURE],
-        )
-
-        val failed = issueReporterSendAttemptEvent(
-            titleLength = 3,
-            descriptionLength = 0,
-            validationFailure = "title_too_short",
-        )
-        assertEquals(
-            expected = AnalyticsValue.Str(value = "title_too_short"),
-            actual = failed.params[IssueReporterParams.VALIDATION_FAILURE],
-        )
+        assertEquals(expected = "issue_report_send", actual = event.name)
+        assertEquals(expected = mapOf("result" to AnalyticsValue.Str(value = "sent")), actual = event.params)
     }
 
     @Test

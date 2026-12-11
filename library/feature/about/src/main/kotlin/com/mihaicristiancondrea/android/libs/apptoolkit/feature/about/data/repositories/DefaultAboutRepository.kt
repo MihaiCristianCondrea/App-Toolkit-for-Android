@@ -17,24 +17,24 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.repositories
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.BuildInfoRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.BuildConfig
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.local.AboutDeviceInfoDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DeviceInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.models.AboutInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.gms.data.repositories.GooglePlayServicesRepository
 
 /**
- * Combines host build information, the host device report and the installed Play services version.
+ * Combines host build information, the Android device details and the installed Play services version.
  *
- * @param toolkitVersionProvider Supplies the published Toolkit version displayed by About.
+ * @param toolkitVersion The published Toolkit version displayed by About.
  */
 class DefaultAboutRepository(
-    private val deviceInfoDataSource: AboutDeviceInfoDataSource,
-    private val buildInfoRepository: BuildInfoRepository,
+    private val deviceInfoRepository: DeviceInfoRepository,
+    private val buildInfo: BuildInfo,
     private val diagnostics: DiagnosticsReporter,
     private val googlePlayServices: GooglePlayServicesRepository,
-    private val toolkitVersionProvider: () -> String = { BuildConfig.APP_TOOLKIT_VERSION },
+    private val toolkitVersion: String = BuildConfig.APP_TOOLKIT_VERSION,
 ) : AboutRepository {
 
     override suspend fun getAboutInfo(): AboutInfo {
@@ -43,11 +43,12 @@ class DefaultAboutRepository(
             attributes = mapOf("source" to "AboutRepository"),
         )
         return AboutInfo(
-            appVersion = buildInfoRepository.appVersion,
-            appVersionCode = buildInfoRepository.appVersionCode,
-            appToolkitVersion = toolkitVersionProvider(),
+            appVersion = buildInfo.versionName,
+            appVersionCode = buildInfo.versionCode.toInt(),
+            appToolkitVersion = toolkitVersion,
             googlePlayServicesVersion = googlePlayServices.getVersion(),
-            deviceInfo = deviceInfoDataSource.deviceInfo,
+            deviceInfo = deviceInfoRepository.capture(),
+            isDebugBuild = buildInfo.isDebugBuild,
         )
     }
 }

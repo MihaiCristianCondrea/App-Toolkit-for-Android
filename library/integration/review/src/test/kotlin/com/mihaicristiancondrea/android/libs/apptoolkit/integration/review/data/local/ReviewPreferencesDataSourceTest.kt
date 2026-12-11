@@ -17,13 +17,18 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.local
 
-import app.cash.turbine.test
+import androidx.datastore.core.CorruptionException
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
@@ -51,6 +56,38 @@ class ReviewPreferencesDataSourceTest {
         dataStore.setHasPromptedReview(true)
 
         assertTrue(dataStore.hasPromptedReview.first())
+    }
+
+    @Test
+    fun `read failures map to StorageException and recover once store succeeds`() = runTest {
+        val store = FakePreferencesDataStore()
+        val dataSource = DefaultReviewPreferencesDataSource(dataStore = store)
+
+        store.readFailure = IOException("disk")
+        val ioFailure = assertFailsWith<StorageException> { dataSource.sessionCount.first() }
+        assertEquals(StorageException.Reason.FAILED, ioFailure.reason)
+
+        store.readFailure = CorruptionException("corrupt")
+        val corruptFailure = assertFailsWith<StorageException> {
+            dataSource.hasPromptedReview.first()
+        }
+        assertEquals(StorageException.Reason.CORRUPT, corruptFailure.reason)
+
+        store.readFailure = null
+        assertEquals(0, dataSource.sessionCount.first())
+        assertFalse(dataSource.hasPromptedReview.first())
+    }
+
+    @Test
+    fun `read streams preserve cancellation and programming errors`() = runTest {
+        val store = FakePreferencesDataStore()
+        val dataSource = DefaultReviewPreferencesDataSource(dataStore = store)
+
+        store.readFailure = CancellationException("cancelled")
+        assertFailsWith<CancellationException> { dataSource.sessionCount.collect() }
+
+        store.readFailure = IllegalStateException("bug")
+        assertFailsWith<IllegalStateException> { dataSource.hasPromptedReview.first() }
     }
 
     private fun createDataStore(): DefaultReviewPreferencesDataSource =

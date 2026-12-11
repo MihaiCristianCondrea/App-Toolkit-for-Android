@@ -1,8 +1,6 @@
 # Plugin authoring patterns
 
-Snippets to adapt — rename packages and types to your domain. The running example is a release /
-version-stamping plugin, because it exercises every mechanism (settings, task actions, `@Input`/`@Output`,
-generated resources, env-var overrides) in one place.
+Snippets to adapt — rename packages and types to your domain. The running example is a release / version-stamping plugin, because it exercises every mechanism (settings, task actions, `@Input`/`@Output`, generated resources, env-var overrides) in one place.
 
 ## 1. `project.yaml`
 
@@ -99,8 +97,7 @@ fun currentVersion(
 
 ## 5. File-based publication — the `project.version` analog
 
-One task writes the value into its `@Output`; everything else reads it from there. Execution avoidance is
-disabled because the real input is Git state.
+One task writes the value into its `@Output`; everything else reads it from there. Execution avoidance is disabled because the real input is Git state.
 
 ```kotlin
 package com.example.release.tasks
@@ -150,8 +147,7 @@ tasks:
       versionFile: ${tasks.writeVersion.action.outputDir}/META-INF/release/version.txt
 ```
 
-Runtime consumer — the directory is registered under `generated.resources` (§6), so the file is on the
-classpath:
+Runtime consumer — the directory is registered under `generated.resources` (§6), so the file is on the classpath:
 
 ```kotlin
 fun version(): String? =
@@ -190,8 +186,7 @@ commands:
   - release
 ```
 
-`!com.example.release.tasks.currentVersion` is the YAML tag form addressing a `@TaskAction` by
-fully-qualified name.
+`!com.example.release.tasks.currentVersion` is the YAML tag form addressing a `@TaskAction` by fully-qualified name.
 
 ## 7. Environment-variable overrides
 

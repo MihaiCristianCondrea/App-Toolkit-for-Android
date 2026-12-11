@@ -17,9 +17,6 @@
 
 plugins {
     id("com.mihaicristiancondrea.android.apptoolkit.sample-module")
-    // The API DTOs and the route are @Serializable. Without this plugin they compile but have no
-    // generated serializer, and every decode fails at runtime with SerializationException.
-    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -40,6 +37,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     // MoreAppsSectionTest composes the real section and its details sheet under
     // Robolectric, which runs on JUnit 4 beside JUnit 5.
@@ -48,7 +46,7 @@ dependencies {
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     implementation(project(":sample:core:analytics"))
-    api(project(":sample:integration:ads"))
-    api(project(":library:core:datastore"))
+    testImplementation(testFixtures(project(":sample:core:analytics")))
+    api(project(":sample:core:catalog"))
     api(project(":library:apptoolkit"))
 }

@@ -22,12 +22,33 @@ plugins {
 android {
     namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.widget"
     testOptions.unitTests.isReturnDefaultValues = true
+
+    testOptions {
+        // Robolectric resolves the system palette resources and the widget's layouts and manifest.
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
+    implementation(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     testImplementation(libs.androidx.glance.testing)
     testImplementation(libs.androidx.glance.appwidget.testing)
-    api(project(":sample:feature:apps"))
+    // The Paint Chips tests run under Robolectric, which runs on JUnit 4.
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
+    implementation(project(":sample:core:catalog"))
+    // The system palettes and the Material Colors key its chips open.
+    implementation(project(":sample:core:navigation"))
     api(project(":library:apptoolkit"))
+    // The receiver and the widget extend Glance types.
+    api(libs.bundles.androidx.glance)
 }

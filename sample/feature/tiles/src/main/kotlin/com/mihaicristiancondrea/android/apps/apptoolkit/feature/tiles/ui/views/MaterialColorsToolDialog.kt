@@ -17,16 +17,16 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
 import android.os.Build
 import android.widget.Toast
-import androidx.annotation.ColorRes
 import androidx.annotation.RequiresApi
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -37,8 +37,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.layout.calculateEndPadding
+import androidx.compose.foundation.layout.calculateStartPadding
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -52,41 +54,143 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemColor
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemPalette
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.toolOpenedEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolSheetVisit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.toHexString
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toAppColorTable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.AndroidColorData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.AndroidColorTable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ColorTable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.TileIconBadge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.utils.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.copyTextToClipboard
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
 import java.util.Locale
+import org.koin.compose.koinInject
 
-/** Full-height expanded tool that previews the current app and Android Material You palettes. */
+/**
+ * Full-height expanded tool sheet that previews the current app and Android Material You palettes.
+ *
+ * When [selected] is given, as from a Paint Chips widget chip, the sheet scrolls to that system
+ * colour, outlines its swatch and reports the opening with `widget` as its analytics source. When
+ * [selected] is updated while the sheet is already open, the list scrolls to the new selection in
+ * place.
+ *
+ * @param onClose Called when the sheet is dismissed via the close button, scrim or system back.
+ * @param selected A system colour to scroll to and outline, or null when opened normally from
+ * Quick Tools or tool search.
+ * @param onAddWidget Asks the launcher to add the Paint Chips widget and returns whether it
+ * accepted; null hides the action, as on versions or launchers that cannot add it.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MaterialColorsToolDialog(
     onClose: () -> Unit,
+    selected: SystemColor? = null,
+    onAddWidget: (() -> Boolean)? = null,
 ) {
-    val telemetry = LocalTelemetry.current
-    LaunchedEffect(Unit) { telemetry.logEvent(toolOpenedEvent(ToolkitTileIds.MATERIAL_COLORS)) }
+    ToolSheetVisit(
+        toolId = ToolkitTileIds.MATERIAL_COLORS,
+        source = ToolGa4Contract.ToolOpenSource.WIDGET.takeIf { selected != null },
+    )
+
+    val sheetState = rememberBottomSheetState(
+        initialValue = SheetValue.Hidden,
+        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    )
+
+    ModalBottomSheet(
+        modifier = Modifier
+            .fillMaxHeight()
+            .semantics { testTagsAsResourceId = true },
+        sheetState = sheetState,
+        onDismissRequest = onClose,
+        dragHandle = null,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxHeight()
+                .testTag("material_colors_sheet")
+                .padding(horizontal = MaterialTheme.spacing.large)
+                .padding(top = MaterialTheme.spacing.large),
+            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                TileIconBadge(
+                    icon = ToolkitTileIcon.Palette,
+                    accent = toolAccentOf(toolId = ToolkitTileIds.MATERIAL_COLORS),
+                    large = true,
+                )
+                LargeHorizontalSpacer()
+                Text(
+                    text = stringResource(id = R.string.tool_material_colors_title),
+                    style = MaterialTheme.typography.headlineSmall,
+                    modifier = Modifier.weight(1f),
+                )
+                GeneralButton(
+                    style = GeneralButtonStyle.Text,
+                    onClick = onClose,
+                    icon = IconSource.Vector(ToolSymbols.Close),
+                    contentDescription = stringResource(id = R.string.tool_dialog_close_content_description),
+                    modifier = Modifier.testTag("tool_sheet_close"),
+                )
+            }
+            MaterialColorsToolContent(
+                selected = selected,
+                onAddWidget = onAddWidget,
+                modifier = Modifier.weight(1f),
+                contentPadding = WindowInsets.navigationBars.asPaddingValues(),
+            )
+        }
+    }
+}
+
+/**
+ * The Material Colors tool's body: the app's colour scheme, then Android's system palettes where
+ * the version has them. Tapping a swatch copies its hex value.
+ *
+ * @param selected A system colour to scroll to and mark, as when a Paint Chips chip opened the
+ * tool; null selects nothing.
+ * @param onAddWidget Asks the launcher to add the Paint Chips widget and returns whether it
+ * accepted; null hides the action.
+ * @param modifier Applied to the scrolling list.
+ * @param contentPadding Padding inside the list, such as the navigation bar's inset; a little
+ * more is added at the bottom.
+ */
+@Composable
+internal fun MaterialColorsToolContent(
+    selected: SystemColor?,
+    onAddWidget: (() -> Boolean)?,
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(),
+) {
+    val context = LocalContext.current
     val colorScheme = MaterialTheme.colorScheme
     val appColorTableTitle = stringResource(id = R.string.tool_material_colors_app_scheme)
     val appColorTable = remember(colorScheme, appColorTableTitle) {
@@ -97,77 +201,73 @@ fun MaterialColorsToolDialog(
     } else {
         emptyList()
     }
-
-    val sheetState = rememberBottomSheetState(
-        initialValue = SheetValue.Hidden,
-        enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded)
+    val addWidgetFailed = stringResource(id = R.string.tool_material_colors_add_widget_failed)
+    // The palettes follow the description, the optional widget action and the app's scheme.
+    val firstPaletteIndex = if (onAddWidget != null) 3 else 2
+    val selectedIndex = androidColorTables.indexOfFirst { table -> table.palette == selected?.palette }
+    val listState = rememberLazyListState(
+        initialFirstVisibleItemIndex = if (selectedIndex >= 0) firstPaletteIndex + selectedIndex else 0,
     )
+    LaunchedEffect(selected, firstPaletteIndex, selectedIndex) {
+        if (selected != null && selectedIndex >= 0) {
+            listState.scrollToItem(index = firstPaletteIndex + selectedIndex)
+        }
+    }
+    val layoutDirection = LocalLayoutDirection.current
 
-    ModalBottomSheet(
-        modifier = Modifier.fillMaxHeight(),
-        sheetState = sheetState,
-        onDismissRequest = onClose,
-        dragHandle = null,
+    LazyColumn(
+        state = listState,
+        modifier = modifier.testTag("material_colors_list"),
+        contentPadding = PaddingValues(
+            start = contentPadding.calculateStartPadding(layoutDirection),
+            top = contentPadding.calculateTopPadding(),
+            end = contentPadding.calculateEndPadding(layoutDirection),
+            bottom = contentPadding.calculateBottomPadding() + MaterialTheme.spacing.extraLargeCompact,
+        ),
+        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxHeight()
-                .padding(horizontal = SizeConstants.LargeSize)
-                .padding(top = 16.dp),
-            verticalArrangement = Arrangement.spacedBy(SizeConstants.MediumSize),
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                TileIconBadge(icon = ToolkitTileIcon.Palette, large = true)
-                Spacer(modifier = Modifier.width(16.dp))
-                Text(
-                    text = stringResource(id = R.string.tool_material_colors_title),
-                    style = MaterialTheme.typography.headlineSmall,
-                    modifier = Modifier.weight(1f),
-                )
+        item(contentType = "description") {
+            Text(
+                text = stringResource(id = R.string.tool_material_colors_description),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        if (onAddWidget != null) {
+            item(contentType = "add_widget") {
                 GeneralButton(
-                    style = GeneralButtonStyle.Text,
-                    onClick = onClose,
-                    icon = ToolkitIcon.Vector(ToolSymbols.Close),
-                    contentDescription = stringResource(id = R.string.tool_dialog_close_content_description),
+                    style = GeneralButtonStyle.Tonal,
+                    onClick = {
+                        if (!onAddWidget()) {
+                            Toast.makeText(context, addWidgetFailed, Toast.LENGTH_SHORT).show()
+                        }
+                    },
+                    label = stringResource(id = R.string.tool_material_colors_add_widget),
+                    icon = IconSource.Vector(ToolSymbols.Widgets),
                 )
             }
-            LazyColumn(
-                modifier = Modifier.weight(1f),
-                contentPadding = PaddingValues(
-                    bottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() + 24.dp,
-                ),
-                verticalArrangement = Arrangement.spacedBy(SizeConstants.MediumSize),
-            ) {
-                item(contentType = "description") {
-                    Text(
-                        text = stringResource(id = R.string.tool_material_colors_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-                item(contentType = "app_bento") {
-                    AppColorBento(table = appColorTable)
-                }
-                if (androidColorTables.isNotEmpty()) {
-                    items(
-                        items = androidColorTables,
-                        key = AndroidColorTable::title,
-                        contentType = { "tone_strip" },
-                    ) { table ->
-                        AndroidToneStrip(table = table)
-                    }
-                } else {
-                    item(contentType = "unavailable") {
-                        Text(
-                            text = stringResource(id = R.string.tool_material_colors_android_unavailable),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                }
+        }
+        item(contentType = "app_bento") {
+            AppColorBento(table = appColorTable)
+        }
+        if (androidColorTables.isNotEmpty()) {
+            items(
+                items = androidColorTables,
+                key = AndroidColorTable::title,
+                contentType = { "tone_strip" },
+            ) { table ->
+                AndroidToneStrip(
+                    table = table,
+                    selected = selected?.shade?.takeIf { selected.palette == table.palette },
+                )
+            }
+        } else {
+            item(contentType = "unavailable") {
+                Text(
+                    text = stringResource(id = R.string.tool_material_colors_android_unavailable),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
@@ -176,7 +276,7 @@ fun MaterialColorsToolDialog(
 /** Real scheme roles arranged as one connected bento, rather than nested cards. */
 @Composable
 private fun AppColorBento(table: ColorTable) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Text(table.title, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints {
             // Wider fonts use fewer columns instead of clipping role names or ARGB values.
@@ -186,28 +286,29 @@ private fun AppColorBento(table: ColorTable) {
                 maxWidth < 360.dp || fontScale > 1.2f -> 2
                 else -> 3
             }
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            val outer = MaterialTheme.shapes.extraLarge
+            val inner = MaterialTheme.shapes.small
+            Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                 table.colors.firstOrNull()?.let { color ->
                     ColorSwatch(
                         name = color.name,
                         color = color.color,
                         hero = true,
-                        shape = RoundedCornerShape(28.dp, 28.dp, 8.dp, 8.dp),
+                        shape = outer.copy(bottomStart = inner.bottomStart, bottomEnd = inner.bottomEnd),
                         modifier = Modifier.fillMaxWidth().animateVisibility(index = 0),
                     )
                 }
                 val rows = table.colors.drop(1).chunked(columns)
                 rows.forEachIndexed { rowIndex, row ->
-                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall)) {
                         row.forEachIndexed { columnIndex, color ->
                             val lastRow = rowIndex == rows.lastIndex
                             ColorSwatch(
                                 name = color.name,
                                 color = color.color,
-                                shape = RoundedCornerShape(
-                                    topStart = 8.dp, topEnd = 8.dp,
-                                    bottomEnd = if (lastRow && columnIndex == row.lastIndex) 28.dp else 8.dp,
-                                    bottomStart = if (lastRow && columnIndex == 0) 28.dp else 8.dp,
+                                shape = inner.copy(
+                                    bottomEnd = if (lastRow && columnIndex == row.lastIndex) outer.bottomEnd else inner.bottomEnd,
+                                    bottomStart = if (lastRow && columnIndex == 0) outer.bottomStart else inner.bottomStart,
                                 ),
                                 modifier = Modifier.weight(1f)
                                     .animateVisibility(index = 1 + rowIndex * columns + columnIndex),
@@ -220,21 +321,35 @@ private fun AppColorBento(table: ColorTable) {
     }
 }
 
+/** One system palette's tones in a row; [selected], when given, is scrolled to and marked. */
 @Composable
-private fun AndroidToneStrip(table: AndroidColorTable) {
-    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+private fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?) {
+    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Text(table.title, style = MaterialTheme.typography.titleMedium)
         val tileWidth = 116.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
-        LazyRow(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+        val outer = MaterialTheme.shapes.extraLarge
+        val inner = MaterialTheme.shapes.small
+        val selectedIndex = table.colors.indexOfFirst { color -> color.shade == selected }
+        val rowState = rememberLazyListState(initialFirstVisibleItemIndex = (selectedIndex - 1).coerceAtLeast(0))
+        LaunchedEffect(selected, selectedIndex) {
+            if (selected != null && selectedIndex >= 0) {
+                rowState.scrollToItem(index = (selectedIndex - 1).coerceAtLeast(0))
+            }
+        }
+        LazyRow(
+            state = rowState,
+            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
+        ) {
             items(table.colors, key = AndroidColorData::name, contentType = { "swatch" }) { color ->
                 ColorSwatch(
                     name = color.name,
                     color = colorResource(color.colorResId),
-                    shape = RoundedCornerShape(
-                        topStart = if (color == table.colors.first()) 28.dp else 8.dp,
-                        bottomStart = if (color == table.colors.first()) 28.dp else 8.dp,
-                        topEnd = if (color == table.colors.last()) 28.dp else 8.dp,
-                        bottomEnd = if (color == table.colors.last()) 28.dp else 8.dp,
+                    selected = color.shade == selected,
+                    shape = inner.copy(
+                        topStart = if (color == table.colors.first()) outer.topStart else inner.topStart,
+                        bottomStart = if (color == table.colors.first()) outer.bottomStart else inner.bottomStart,
+                        topEnd = if (color == table.colors.last()) outer.topEnd else inner.topEnd,
+                        bottomEnd = if (color == table.colors.last()) outer.bottomEnd else inner.bottomEnd,
                     ),
                     modifier = Modifier.width(tileWidth).animateVisibility(),
                 )
@@ -249,9 +364,11 @@ private fun ColorSwatch(
     color: Color,
     modifier: Modifier = Modifier,
     hero: Boolean = false,
-    shape: RoundedCornerShape = RoundedCornerShape(8.dp),
+    shape: Shape = MaterialTheme.shapes.small,
+    selected: Boolean = false,
 ) {
     val context = LocalContext.current
+    val clipboard: ClipboardRepository = koinInject()
     val hexString = color.toHexString()
     val copiedMessage = stringResource(R.string.tool_material_colors_copied, hexString)
     val visibleColor = color.compositeOver(MaterialTheme.colorScheme.surface)
@@ -259,17 +376,26 @@ private fun ColorSwatch(
     val contentColor = if (visibleColor.luminance() > 0.179f) Color.Black else Color.White
     Surface(
         onClick = {
-            context.copyTextToClipboard(label = name, text = hexString) {
+            // The system confirms copies itself on Android 13+; confirm in-app only where it does not.
+            val copied = try {
+                clipboard.copyText(label = name, text = hexString)
+                true
+            } catch (_: IllegalStateException) {
+                false
+            }
+            if (copied && !clipboard.confirmsCopies) {
                 Toast.makeText(context, copiedMessage, Toast.LENGTH_SHORT).show()
             }
         },
-        modifier = modifier,
+        modifier = modifier.semantics { this.selected = selected },
         shape = shape,
         color = color,
         contentColor = contentColor,
+        // The colour a Paint Chips chip opened, outlined in its own ink so it shows on any tone.
+        border = if (selected) BorderStroke(width = 3.dp, color = contentColor) else null,
     ) {
         Column(
-            modifier = Modifier.heightIn(min = if (hero) 140.dp else 104.dp).padding(16.dp),
+            modifier = Modifier.heightIn(min = if (hero) 140.dp else 104.dp).padding(MaterialTheme.spacing.large),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(name.uppercase(Locale.ENGLISH), style = MaterialTheme.typography.labelMedium)
@@ -281,138 +407,26 @@ private fun ColorSwatch(
     }
 }
 
+/** Android's system palettes in the tool's order, accents first, each titled in the person's language. */
 @RequiresApi(Build.VERSION_CODES.S)
 @Composable
 private fun androidMaterialYouTables(): List<AndroidColorTable> {
-    val accent1Title = stringResource(id = R.string.tool_material_colors_android_accent_1)
-    val accent2Title = stringResource(id = R.string.tool_material_colors_android_accent_2)
-    val accent3Title = stringResource(id = R.string.tool_material_colors_android_accent_3)
-    val neutral1Title = stringResource(id = R.string.tool_material_colors_android_neutral_1)
-    val neutral2Title = stringResource(id = R.string.tool_material_colors_android_neutral_2)
-
-    return remember(accent1Title, accent2Title, accent3Title, neutral1Title, neutral2Title) {
-        listOf(
+    val titles: List<Pair<SystemPalette, String>> = listOf(
+        SystemPalette.ACCENT1 to stringResource(id = R.string.tool_material_colors_android_accent_1),
+        SystemPalette.ACCENT2 to stringResource(id = R.string.tool_material_colors_android_accent_2),
+        SystemPalette.ACCENT3 to stringResource(id = R.string.tool_material_colors_android_accent_3),
+        SystemPalette.NEUTRAL1 to stringResource(id = R.string.tool_material_colors_android_neutral_1),
+        SystemPalette.NEUTRAL2 to stringResource(id = R.string.tool_material_colors_android_neutral_2),
+    )
+    return remember(titles) {
+        titles.map { (palette, title) ->
             AndroidColorTable(
-                title = accent1Title,
-                colors = androidColorRamp(
-                    android.R.color.system_accent1_0,
-                    android.R.color.system_accent1_10,
-                    android.R.color.system_accent1_50,
-                    android.R.color.system_accent1_100,
-                    android.R.color.system_accent1_200,
-                    android.R.color.system_accent1_300,
-                    android.R.color.system_accent1_400,
-                    android.R.color.system_accent1_500,
-                    android.R.color.system_accent1_600,
-                    android.R.color.system_accent1_700,
-                    android.R.color.system_accent1_800,
-                    android.R.color.system_accent1_900,
-                    android.R.color.system_accent1_1000,
-                ),
-            ),
-            AndroidColorTable(
-                title = accent2Title,
-                colors = androidColorRamp(
-                    android.R.color.system_accent2_0,
-                    android.R.color.system_accent2_10,
-                    android.R.color.system_accent2_50,
-                    android.R.color.system_accent2_100,
-                    android.R.color.system_accent2_200,
-                    android.R.color.system_accent2_300,
-                    android.R.color.system_accent2_400,
-                    android.R.color.system_accent2_500,
-                    android.R.color.system_accent2_600,
-                    android.R.color.system_accent2_700,
-                    android.R.color.system_accent2_800,
-                    android.R.color.system_accent2_900,
-                    android.R.color.system_accent2_1000,
-                ),
-            ),
-            AndroidColorTable(
-                title = accent3Title,
-                colors = androidColorRamp(
-                    android.R.color.system_accent3_0,
-                    android.R.color.system_accent3_10,
-                    android.R.color.system_accent3_50,
-                    android.R.color.system_accent3_100,
-                    android.R.color.system_accent3_200,
-                    android.R.color.system_accent3_300,
-                    android.R.color.system_accent3_400,
-                    android.R.color.system_accent3_500,
-                    android.R.color.system_accent3_600,
-                    android.R.color.system_accent3_700,
-                    android.R.color.system_accent3_800,
-                    android.R.color.system_accent3_900,
-                    android.R.color.system_accent3_1000,
-                ),
-            ),
-            AndroidColorTable(
-                title = neutral1Title,
-                colors = androidColorRamp(
-                    android.R.color.system_neutral1_0,
-                    android.R.color.system_neutral1_10,
-                    android.R.color.system_neutral1_50,
-                    android.R.color.system_neutral1_100,
-                    android.R.color.system_neutral1_200,
-                    android.R.color.system_neutral1_300,
-                    android.R.color.system_neutral1_400,
-                    android.R.color.system_neutral1_500,
-                    android.R.color.system_neutral1_600,
-                    android.R.color.system_neutral1_700,
-                    android.R.color.system_neutral1_800,
-                    android.R.color.system_neutral1_900,
-                    android.R.color.system_neutral1_1000,
-                ),
-            ),
-            AndroidColorTable(
-                title = neutral2Title,
-                colors = androidColorRamp(
-                    android.R.color.system_neutral2_0,
-                    android.R.color.system_neutral2_10,
-                    android.R.color.system_neutral2_50,
-                    android.R.color.system_neutral2_100,
-                    android.R.color.system_neutral2_200,
-                    android.R.color.system_neutral2_300,
-                    android.R.color.system_neutral2_400,
-                    android.R.color.system_neutral2_500,
-                    android.R.color.system_neutral2_600,
-                    android.R.color.system_neutral2_700,
-                    android.R.color.system_neutral2_800,
-                    android.R.color.system_neutral2_900,
-                    android.R.color.system_neutral2_1000,
-                ),
-            ),
-        )
+                palette = palette,
+                title = title,
+                colors = SystemShade.entries.map { shade ->
+                    AndroidColorData(shade = shade, colorResId = palette.colorRes(shade = shade))
+                },
+            )
+        }
     }
 }
-
-private fun androidColorRamp(
-    @ColorRes color0: Int,
-    @ColorRes color10: Int,
-    @ColorRes color50: Int,
-    @ColorRes color100: Int,
-    @ColorRes color200: Int,
-    @ColorRes color300: Int,
-    @ColorRes color400: Int,
-    @ColorRes color500: Int,
-    @ColorRes color600: Int,
-    @ColorRes color700: Int,
-    @ColorRes color800: Int,
-    @ColorRes color900: Int,
-    @ColorRes color1000: Int,
-): List<AndroidColorData> = listOf(
-    AndroidColorData("0", color0),
-    AndroidColorData("10", color10),
-    AndroidColorData("50", color50),
-    AndroidColorData("100", color100),
-    AndroidColorData("200", color200),
-    AndroidColorData("300", color300),
-    AndroidColorData("400", color400),
-    AndroidColorData("500", color500),
-    AndroidColorData("600", color600),
-    AndroidColorData("700", color700),
-    AndroidColorData("800", color800),
-    AndroidColorData("900", color900),
-    AndroidColorData("1000", color1000),
-)
-

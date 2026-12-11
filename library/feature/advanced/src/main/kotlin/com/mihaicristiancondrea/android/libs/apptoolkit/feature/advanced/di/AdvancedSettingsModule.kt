@@ -18,11 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.SeasonalThemeRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.settings.SettingsSearchProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.data.repositories.CacheRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.data.repositories.DefaultCacheRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.AdvancedSettingsViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.search.advancedSettingsSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.data.local.AdvancedSettingsSearchDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.transformers.toDeveloperOptionsUnlocked
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -34,19 +32,10 @@ import org.koin.dsl.module
  * which the About screen's version easter egg records.
  */
 val advancedSettingsModule: Module = module {
-    single<SettingsSearchProvider>(qualifier = named(name = "advanced")) { advancedSettingsSearch }
-    single<DefaultCacheRepository> {
-        DefaultCacheRepository(
-            context = get(),
-            diagnostics = get(),
-            dispatchers = get(),
-        )
-    }
-    single<CacheRepository> { get<DefaultCacheRepository>() }
+    single<SettingsSearchDataSource>(qualifier = named(name = "advanced")) { AdvancedSettingsSearchDataSource() }
 
     viewModel {
         AdvancedSettingsViewModel(
-            repository = get(),
             telemetryRepository = get(),
             developerOptionsUnlocked = get<SeasonalThemeRepository>().state.toDeveloperOptionsUnlocked(),
         )

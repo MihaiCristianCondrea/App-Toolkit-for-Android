@@ -51,8 +51,7 @@ Sliders let users make selections from a range of values
 
 ## Usage
 
-Sliders are used to select values along a track. They’re ideal for adjusting settings such as volume and brightness, or changing the intensity of image filters.
-Sliders can use icons or labels to represent a numeric or relative scale.
+Sliders are used to select values along a track. They’re ideal for adjusting settings such as volume and brightness, or changing the intensity of image filters. Sliders can use icons or labels to represent a numeric or relative scale.
 
 ![Sound settings screen with continuous sliders labeled call volume and alarm volume.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fmabg8tbj-02.png?alt=media&token=ada3febd-596c-46d4-ae20-0aa3b4228c1e>)
 
@@ -207,13 +206,11 @@ _Don’t use an inset icon with sliders that have track thicknesses under 40dp_
 
 Don’t use inset icons on centered or range sliders. It makes it unclear where the start of the slider is.
 
-![Centered slider with an inset icon on one end, and a stop indicator on the other.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7lnlfie-22%20-%20don't.png?alt=media&token=2deb8b76-5ccd-4412-81ba-a098a903d102>)
+![Centered slider with an inset icon on one end, and a stop indicator on the other. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7lnlfie-22%20-%20don't.png?alt=media&token=2deb8b76-5ccd-4412-81ba-a098a903d102>)
 
 _Don’t use an inset icon on a centered slider_
 
-![Range slider with an inset icon on one end, and a stop indicator on the other.
-](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7lnor7e-23%20-%20don't.png?alt=media&token=6de66860-09fe-425f-b6b9-c6aa960411cc>)
+![Range slider with an inset icon on one end, and a stop indicator on the other. ](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm7lnor7e-23%20-%20don't.png?alt=media&token=6de66860-09fe-425f-b6b9-c6aa960411cc>)
 
 _Don’t use an inset icon on a range slider_
 

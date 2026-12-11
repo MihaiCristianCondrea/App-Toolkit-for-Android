@@ -40,10 +40,10 @@ _Avoid using colors with contrast below 3:1_
 
 ## Keyboard navigation
 
-| **Keys** | **Actions** |
-| --- | --- |
-| Tab | Focus lands on (non-disabled) icon button |
-| Space or Enter | Activates the (non-disabled) icon button |
+| **Keys**       | **Actions**                               |
+|----------------|-------------------------------------------|
+| Tab            | Focus lands on (non-disabled) icon button |
+| Space or Enter | Activates the (non-disabled) icon button  |
 
 ## Labeling elements
 

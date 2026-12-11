@@ -19,9 +19,19 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models
 
 import androidx.annotation.ColorRes
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 
+/**
+ * One tone of an [AndroidColorTable].
+ *
+ * @property shade The tone; its number is the swatch's name.
+ * @property colorResId The `android.R.color` resource it resolves from.
+ */
 @Immutable
 internal data class AndroidColorData(
-    val name: String,
+    val shade: SystemShade,
     @ColorRes val colorResId: Int,
-)
+) {
+    /** The tone's number, such as `500`, the same in every language. */
+    val name: String get() = shade.value.toString()
+}

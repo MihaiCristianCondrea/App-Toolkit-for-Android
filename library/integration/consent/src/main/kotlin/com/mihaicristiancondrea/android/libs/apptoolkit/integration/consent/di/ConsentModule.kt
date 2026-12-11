@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.di
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.DataStoreQualifiers
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.ConsentPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.DefaultUsageAndDiagnosticsPreferencesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.local.UsageAndDiagnosticsPreferencesDataSource
@@ -38,24 +38,25 @@ import org.koin.dsl.onClose
  * One source holds the choices: the consent flow reads them through [ConsentPreferencesDataSource],
  * and the diagnostics settings write them through [UsageAndDiagnosticsPreferencesDataSource].
  */
-fun consentModule(): Module = module {
-    single { DefaultUsageAndDiagnosticsPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS))) }
-    single<ConsentPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
-    single<UsageAndDiagnosticsPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
-    single<ConsentRemoteDataSource> {
-        UmpConsentRemoteDataSource(
-            adMobAppIdDataSource = get(),
-            dispatchers = get(),
-        )
+val consentModule: Module
+    get() = module {
+        single { DefaultUsageAndDiagnosticsPreferencesDataSource(dataStore = get(qualifier = named(DataStoreQualifiers.SETTINGS))) }
+        single<ConsentPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
+        single<UsageAndDiagnosticsPreferencesDataSource> { get<DefaultUsageAndDiagnosticsPreferencesDataSource>() }
+        single<ConsentRemoteDataSource> {
+            UmpConsentRemoteDataSource(
+                adMobAppIdDataSource = get(),
+                dispatchers = get(),
+            )
+        }
+        single<ConsentRepository> {
+            DefaultConsentRepository(
+                remote = get(),
+                local = get(),
+                buildInfo = get(),
+                diagnostics = get(),
+                collection = get(),
+                dispatchers = get(),
+            )
+        } onClose { repository -> (repository as? Closeable)?.close() }
     }
-    single<ConsentRepository> {
-        DefaultConsentRepository(
-            remote = get(),
-            local = get(),
-            buildInfoRepository = get(),
-            diagnostics = get(),
-            collection = get(),
-            dispatchers = get(),
-        )
-    } onClose { repository -> (repository as? Closeable)?.close() }
-}

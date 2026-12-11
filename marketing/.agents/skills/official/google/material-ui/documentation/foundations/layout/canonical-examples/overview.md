@@ -28,11 +28,11 @@ _A layout scaffold can include bar, rail, and pane regions_
 
 ## Availability & resources
 
-| Type | Resource | Status |
-| --- | --- | --- |
-| Design | [M3 Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460) | Available |
-| Implementation | [Jetpack Compose: Canonical layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) | Available |
-| [Android Views (MDC-Android): Canonical layouts](https://github.com/android/user-interface-samples/tree/main/CanonicalLayouts) | Available |  |
+| Type                                                                                                                           | Resource                                                                                                                  | Status    |
+|--------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------------|-----------|
+| Design                                                                                                                         | [M3 Design Kit (Figma)](https://www.figma.com/community/file/1035203688168086460)                                         | Available |
+| Implementation                                                                                                                 | [Jetpack Compose: Canonical layouts](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) | Available |
+| [Android Views (MDC-Android): Canonical layouts](https://github.com/android/user-interface-samples/tree/main/CanonicalLayouts) | Available                                                                                                                 |           |
 
 ## Examples
 

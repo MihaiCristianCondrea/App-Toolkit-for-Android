@@ -29,8 +29,7 @@ metadata:
   - custom brush
 ---
 
-Custom brushes in the Android Ink API are built around the **`BrushFamily`**
-hierarchy:
+Custom brushes in the Android Ink API are built around the **`BrushFamily`** hierarchy:
 
     BrushFamily
     ├── InputModel (BrushFamily.InputModel.SlidingWindowModel or PASSTHROUGH_MODEL)
@@ -43,8 +42,7 @@ hierarchy:
             ├── TextureLayer[] (BrushPaint.TilingTexture or BrushPaint.StampingTexture)
             └── BrushPaint.ColorFunction[] (OpacityMultiplier or ReplaceColor)
 
-Create a `Brush` by combining a custom `BrushFamily` with a Compose `Color`,
-`size`, and `epsilon`:
+Create a `Brush` by combining a custom `BrushFamily` with a Compose `Color`, `size`, and `epsilon`:
 
 
 ```kotlin
@@ -59,22 +57,8 @@ val brush = Brush.createWithComposeColor(
 <br />
 
 > **Version and experimental API requirements** :
-> - **Requires `androidx.ink` `1.1.0-alpha03` and higher** : In `1.0.0` (Stable)
-> and `1.1.0-alpha01`-`alpha02`, `BrushFamily(...)`, `BrushCoat`, `BrushTip`,
-> `BrushPaint`, `BrushBehavior`, and `androidx.ink.brush.behavior.*` nodes
-> were `@RestrictTo(LIBRARY_GROUP)` (in `1.0.0` stable, custom brushes can
-> only be loaded from binary proto streams using `BrushFamily.decode`).
-> Starting in **`1.1.0-alpha03` and higher** , programmatic custom brush
-> constructors graduated to public API (`BrushPaint.TilingTexture`,
-> `BrushPaint.StampingTexture`, `BrushPaint.ColorFunction`,
-> `BrushFamily.InputModel.SlidingWindowModel`, and all behavior nodes).
-> - **No `@OptIn` required in `1.1.0-alpha03` and higher** : All public custom
-> brush classes and `ink-storage` `BrushFamily` serialization APIs
-> (`BrushFamily.encode` and `decode`, `AndroidBrushFamilySerialization`,
-> `BrushFamilyDecodeCallback`) are unannotated in `1.1.0-alpha03` and higher
-> (`ExperimentalInkCustomBrushApi` is `@RestrictTo(LIBRARY_GROUP)` in
-> `1.1.0-alpha05` and higher, and is only required on `BrushFamily`
-> serialization in `1.0.0` stable).
+> - **Requires `androidx.ink` `1.1.0-alpha03` and higher** : In `1.0.0` (Stable) and `1.1.0-alpha01`-`alpha02`, `BrushFamily(...)`, `BrushCoat`, `BrushTip`, `BrushPaint`, `BrushBehavior`, and `androidx.ink.brush.behavior.*` nodes were `@RestrictTo(LIBRARY_GROUP)` (in `1.0.0` stable, custom brushes can only be loaded from binary proto streams using `BrushFamily.decode`). Starting in **`1.1.0-alpha03` and higher** , programmatic custom brush constructors graduated to public API (`BrushPaint.TilingTexture`, `BrushPaint.StampingTexture`, `BrushPaint.ColorFunction`, `BrushFamily.InputModel.SlidingWindowModel`, and all behavior nodes).
+> - **No `@OptIn` required in `1.1.0-alpha03` and higher** : All public custom brush classes and `ink-storage` `BrushFamily` serialization APIs (`BrushFamily.encode` and `decode`, `AndroidBrushFamilySerialization`, `BrushFamilyDecodeCallback`) are unannotated in `1.1.0-alpha03` and higher (`ExperimentalInkCustomBrushApi` is `@RestrictTo(LIBRARY_GROUP)` in `1.1.0-alpha05` and higher, and is only required on `BrushFamily` serialization in `1.0.0` stable).
 
 ## Workflow and task routing
 

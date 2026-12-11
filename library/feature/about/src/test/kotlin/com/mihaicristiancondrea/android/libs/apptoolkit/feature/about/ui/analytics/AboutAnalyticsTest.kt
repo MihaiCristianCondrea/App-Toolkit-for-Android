@@ -17,24 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItemKey
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 class AboutAnalyticsTest {
-    @Test
-    fun `preference tap reports the About screen and selected row key`() {
-        val event = aboutPreferenceTapEvent(preferenceKey = AboutItemKey.DEVICE_INFO)
 
-        assertEquals(SettingsAnalytics.Events.PREFERENCE_VIEW, event.name)
-        assertEquals(
-            mapOf(
-                SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str("About"),
-                SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(AboutItemKey.DEVICE_INFO),
-            ),
-            event.params,
-        )
+    @Test
+    fun `About keeps its screen name and reports the easter egg as the seasonal themes achievement`() {
+        assertEquals("About", ABOUT_SCREEN.name)
+        assertEquals("AboutScreen", ABOUT_SCREEN.className)
+        assertEquals("seasonal_themes", SEASONAL_THEMES_ACHIEVEMENT)
     }
 }

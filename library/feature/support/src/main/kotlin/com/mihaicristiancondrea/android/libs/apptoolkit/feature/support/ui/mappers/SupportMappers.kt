@@ -18,11 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappers
 
 import com.android.billingclient.api.ProductDetails
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.GenericErrorText
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.hasOneTimePurchaseOffer
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.extensions.primaryFormattedPrice
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toPersistentMap
@@ -36,11 +34,11 @@ internal fun Map<String, ProductDetails>.toDonationOptions(
     productIds: List<String>,
 ): ImmutableMap<String, DonationOption> =
     productIds.associateWith { productId ->
-        val details: ProductDetails? = this[productId]
+        val offer: ProductDetails.OneTimePurchaseOfferDetails? = this[productId]?.primaryOneTimePurchaseOffer()
         DonationOption(
             productId = productId,
-            formattedPrice = details?.primaryFormattedPrice(),
-            isEligible = details?.hasOneTimePurchaseOffer() == true,
+            formattedPrice = offer?.formattedPrice,
+            isEligible = offer != null,
         )
     }.toPersistentMap()
 
@@ -51,5 +49,5 @@ internal fun PurchaseResult.Failed.Reason.toUiText(): UiText = when (this) {
     PurchaseResult.Failed.Reason.ITEM_UNAVAILABLE,
     PurchaseResult.Failed.Reason.LAUNCH_UNAVAILABLE,
     PurchaseResult.Failed.Reason.UNKNOWN,
-    -> GenericErrorText
+    -> UiText.StringResource(CoreUiR.string.screen_error_generic)
 }

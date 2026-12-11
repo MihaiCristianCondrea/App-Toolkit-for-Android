@@ -1,15 +1,7 @@
 ## 1. Lazy layout directives
 
-Implement strict item keying, content-type mapping, and index-lookup
-optimizations to prevent unnecessary item recompositions, layout passes, and
-dropped frames during scrolling.
-> **Scope Guard (Virtualized Containers Only)** : The directives in this section
-> apply **strictly** to lazy, virtualized layouts (`LazyColumn`, `LazyRow`,
-> `LazyVerticalGrid`, `LazyHorizontalGrid`, `HorizontalPager`, `VerticalPager`).
-> Standard non-virtualized containers (`Column`, `Row`, `Box`) iterating over
-> collections using standard Kotlin `for` or `forEach` loops are **not** lazy
-> layouts. Do **not** flag standard `Column`/`Row` loops for missing `key` or
-> `contentType` parameters.
+Implement strict item keying, content-type mapping, and index-lookup optimizations to prevent unnecessary item recompositions, layout passes, and dropped frames during scrolling.
+> **Scope Guard (Virtualized Containers Only)** : The directives in this section apply **strictly** to lazy, virtualized layouts (`LazyColumn`, `LazyRow`, `LazyVerticalGrid`, `LazyHorizontalGrid`, `HorizontalPager`, `VerticalPager`). Standard non-virtualized containers (`Column`, `Row`, `Box`) iterating over collections using standard Kotlin `for` or `forEach` loops are **not** lazy layouts. Do **not** flag standard `Column`/`Row` loops for missing `key` or `contentType` parameters.
 
 ### 1. Require keys and content types
 
@@ -35,20 +27,14 @@ LazyColumn {
 
 - **Ensure Keys are Bundle-Saveable** : Keys must be saveable in an Android `Bundle` because `LazyColumn` uses `rememberSaveable` internally to persist scroll states and item state across configuration changes and process death.
   - **Do NOT** use custom data classes as keys unless they implement `Parcelable` or `Serializable`.
-  - **Do** use unique primitive types (like `Int` or `Long`). If needed, combine fields into a unique string: `key = { "${it.id}_${it.timestamp}"
-    }`. Prefer `Int` and `Long` over `String` for minimal memory and hashing overhead.
+  - **Do** use unique primitive types (like `Int` or `Long`). If needed, combine fields into a unique string: `key = { "${it.id}_${it.timestamp}" }`. Prefer `Int` and `Long` over `String` for minimal memory and hashing overhead.
 - **Avoid Duplicate and Unstable Keys** : Ensure keys are globally unique and deterministic. Never use `hashCode()` or list indexes as keys, as they change when items are reordered, inserted, or filtered.
 
 ### 2. Avoid in-item collection searches and observable state queries
 
-Do not perform collection searches, linear index scans, or observable state
-queries inside item layout blocks or outer list item scopes:
+Do not perform collection searches, linear index scans, or observable state queries inside item layout blocks or outer list item scopes:
 
-- **Linear Index Scans (`indexOf`, `find`)** : Searching the list for an item's
-  index inside the layout block (for example, `list.indexOf(item)`) turns a
-  linear layout pass into an `O(N²)` operation and causes
-  `IndexOutOfBoundsException` during asynchronous mutations. Use
-  `itemsIndexed` instead.
+- **Linear Index Scans (`indexOf`, `find`)** : Searching the list for an item's index inside the layout block (for example, `list.indexOf(item)`) turns a linear layout pass into an `O(N²)` operation and causes `IndexOutOfBoundsException` during asynchronous mutations. Use `itemsIndexed` instead.
 
   - **Bad (`O(N²)` linear scan per item)**:
 
@@ -81,20 +67,9 @@ queries inside item layout blocks or outer list item scopes:
 
     <br />
 
-- **Observable Selection \& State Queries** : Never use `mutableStateListOf`
-  (`SnapshotStateList`) for tracking selected IDs where `.contains()` and
-  `.remove()` perform `O(N)` linear scans; use an immutable `Set` in
-  `MutableState` (`mutableStateOf(emptySet<String>())`) or
-  `mutableStateSetOf` (`SnapshotStateSet` in Compose 1.8+) for `O(1)`
-  lookups. Also, reading an observable collection state (like
-  `selectedIds.contains(item.id)`) inside the outer `items(...) { ... }`
-  block subscribes the entire list or section to changes in that collection.
-  Toggling a single item invalidates the parent scope and forces a full
-  recomposition of all visible items. Defer the state read to the leaf item
-  composable by passing a lambda provider (`isSelected: () -> Boolean`).
+- **Observable Selection \& State Queries** : Never use `mutableStateListOf` (`SnapshotStateList`) for tracking selected IDs where `.contains()` and `.remove()` perform `O(N)` linear scans; use an immutable `Set` in `MutableState` (`mutableStateOf(emptySet<String>())`) or `mutableStateSetOf` (`SnapshotStateSet` in Compose 1.8+) for `O(1)` lookups. Also, reading an observable collection state (like `selectedIds.contains(item.id)`) inside the outer `items(...) { ... }` block subscribes the entire list or section to changes in that collection. Toggling a single item invalidates the parent scope and forces a full recomposition of all visible items. Defer the state read to the leaf item composable by passing a lambda provider (`isSelected: () -> Boolean`).
 
-  - **Bad (`mutableStateListOf` `O(N)` lookups and reading state in outer
-    `items` scope triggers full list or grid recomposition on toggle)**:
+  - **Bad (`mutableStateListOf` `O(N)` lookups and reading state in outer `items` scope triggers full list or grid recomposition on toggle)**:
 
 
     ```kotlin
@@ -129,9 +104,7 @@ queries inside item layout blocks or outer list item scopes:
 
     <br />
 
-  - **Optimized (Use `Set<String>` (`mutableStateOf(emptySet())` or
-    `mutableStateSetOf()`) for `O(1)` lookup and pass lambda to leaf
-    composable to isolate recomposition to the clicked item)**:
+  - **Optimized (Use `Set<String>` (`mutableStateOf(emptySet())` or `mutableStateSetOf()`) for `O(1)` lookup and pass lambda to leaf composable to isolate recomposition to the clicked item)**:
 
 
     ```kotlin
@@ -190,21 +163,11 @@ queries inside item layout blocks or outer list item scopes:
 
 ### 3. Avoid `derivedStateOf` for direct collection sizes and counts
 
-Do not wrap direct collection property accesses (such as `list.size` or
-`list.isEmpty()`) in `derivedStateOf`. Accessing a property on an already
-available list or snapshot collection is an `O(1)` read. Wrapping it in
-`derivedStateOf` allocates a `DerivedState` wrapper object, snapshot record
-tracking structures, and observer subscriptions that cost far more than reading
-the integer property directly.
+Do not wrap direct collection property accesses (such as `list.size` or `list.isEmpty()`) in `derivedStateOf`. Accessing a property on an already available list or snapshot collection is an `O(1)` read. Wrapping it in `derivedStateOf` allocates a `DerivedState` wrapper object, snapshot record tracking structures, and observer subscriptions that cost far more than reading the integer property directly.
 
 ### 4. Avoid lazy layouts for small or bounded collections
 
-**Tip:** For small static or bounded dynamic collections (e.g. 1 to 10 items
-such as tags, buttons, form rows, or chips), prefer using a standard `Row` or
-`Column` with a `for` or `forEach` loop instead of `LazyRow` or `LazyColumn`.
-For small collections, composing all items eagerly reduces layout, prefetching,
-and measurement overhead compared to lazy list virtualization machinery.
-Benchmark this change before applying broad changes to code.
+**Tip:** For small static or bounded dynamic collections (e.g. 1 to 10 items such as tags, buttons, form rows, or chips), prefer using a standard `Row` or `Column` with a `for` or `forEach` loop instead of `LazyRow` or `LazyColumn`. For small collections, composing all items eagerly reduces layout, prefetching, and measurement overhead compared to lazy list virtualization machinery. Benchmark this change before applying broad changes to code.
 
 - **Bad (Lazy virtualization overhead for tiny static list)**:
 
@@ -234,22 +197,13 @@ Benchmark this change before applying broad changes to code.
 
 ### 5. Hoist shared `Flow` and state collections out of lazy items
 
-**Critical:** Never collect a shared `Flow`, `StateFlow`, or observable timer
-directly inside list item composables using `collectAsState()` or
-`collectAsStateWithLifecycle()`.
+**Critical:** Never collect a shared `Flow`, `StateFlow`, or observable timer directly inside list item composables using `collectAsState()` or `collectAsStateWithLifecycle()`.
 
-When a shared flow is collected inside item composables, every visible item in
-the `LazyColumn` or `LazyRow` creates an independent subscription to that same
-flow. When the flow emits an update (such as an idle timer tick or periodic
-sync), it invalidates and recomposes all visible items simultaneously, creating
-massive CPU spikes and dropped frames during scrolling.
+When a shared flow is collected inside item composables, every visible item in the `LazyColumn` or `LazyRow` creates an independent subscription to that same flow. When the flow emits an update (such as an idle timer tick or periodic sync), it invalidates and recomposes all visible items simultaneously, creating massive CPU spikes and dropped frames during scrolling.
 
-Instead, **hoist the flow collection once** to the parent container above the
-`LazyColumn`, derive the required state, and pass stable or primitive values
-down to the individual item composables.
+Instead, **hoist the flow collection once** to the parent container above the `LazyColumn`, derive the required state, and pass stable or primitive values down to the individual item composables.
 
-- **Bad (Each visible item creates an independent subscription to the shared
-  timer)**:
+- **Bad (Each visible item creates an independent subscription to the shared timer)**:
 
 
   ```kotlin
@@ -275,8 +229,7 @@ down to the individual item composables.
 
   <br />
 
-- **Optimized (Hoist subscription once above LazyColumn, pass stable value
-  down)**:
+- **Optimized (Hoist subscription once above LazyColumn, pass stable value down)**:
 
 
   ```kotlin
@@ -305,14 +258,9 @@ down to the individual item composables.
 
 ### 6. Propagate `CompositionLocal`s down instead of reading in lazy items
 
-Avoid querying `CompositionLocal`s (such as `LocalContext.current` or
-`LocalDensity.current`) directly inside individual lazy item composables.
+Avoid querying `CompositionLocal`s (such as `LocalContext.current` or `LocalDensity.current`) directly inside individual lazy item composables.
 
-Querying a `CompositionLocal` inside every item adds repetitive map lookup
-overhead during item composition and subscribes each individual item to the
-CompositionLocal's updates. Instead, read the CompositionLocal once in the
-parent screen or list container and pass the resolved values down as
-parameters.
+Querying a `CompositionLocal` inside every item adds repetitive map lookup overhead during item composition and subscribes each individual item to the CompositionLocal's updates. Instead, read the CompositionLocal once in the parent screen or list container and pass the resolved values down as parameters.
 
 - **Bad (Querying scopes and context per item)**:
 
@@ -355,12 +303,6 @@ parameters.
 
 ### 7. Defer shared transitions behind visibility indicators
 
-Attaching `Modifier.sharedBounds` or `Modifier.sharedElement` to every item in
-a lazy layout adds significant modifier allocation, shared state tracking, and
-snapshot record instantiation overhead---even for offscreen or pre-fetched items
-that are not visible.
+Attaching `Modifier.sharedBounds` or `Modifier.sharedElement` to every item in a lazy layout adds significant modifier allocation, shared state tracking, and snapshot record instantiation overhead---even for offscreen or pre-fetched items that are not visible.
 
-In fast-scrolling or large lazy lists, gate shared transitions behind
-visibility indicators (such as `Modifier.onVisibilityChanged` or viewport
-visibility checks) so only rendered, visible items instantiate transition
-scopes and coordinate tracking.
+In fast-scrolling or large lazy lists, gate shared transitions behind visibility indicators (such as `Modifier.onVisibilityChanged` or viewport visibility checks) so only rendered, visible items instantiate transition scopes and coordinate tracking.

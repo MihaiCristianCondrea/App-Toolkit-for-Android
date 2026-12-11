@@ -17,6 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
+
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisitTracker
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisits
 import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
@@ -37,10 +46,13 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.AnalyticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -76,8 +88,9 @@ import kotlinx.coroutines.flow.first
  *
  * **Status.** [status], when given, is reported as a `screen_state` event at the start of each
  * visit and whenever its [TrackedStatus.trackingLabel] changes, never twice in a row for the same
- * label. A screen with nothing that loads passes none, and a screen with several loading sections
- * passes the one that says how the screen is doing, or a status of its own.
+ * label, and only when [TrackedStatus.isReported]: by default an error or an empty result. A
+ * screen with nothing that loads passes none, and a screen with several loading sections passes
+ * the one that says how the screen is doing, or a status of its own.
  *
  * @param screen the stable name and class reported for this screen.
  * @param status what the screen shows now, such as its main `Loadable`, or null.
@@ -116,7 +129,7 @@ fun ScreenHost(
     if (fabs != null) {
         ScaffoldFabs(fabs)
     }
-    CompositionLocalProvider(LocalScreenEntrance provides entrance) {
+    CompositionLocalProvider(LocalScreenEntrance provides entrance, LocalScreenVisit provides tracker) {
         // Watches the screen's scrolling, so rows a scroll brings in appear rather than enter.
         Box(Modifier.nestedScroll(entrance.scrollWatcher), propagateMinConstraints = true) {
             content()
@@ -133,7 +146,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity: Activity? = LocalActivity.current
     val label: String? = status?.trackingLabel
-    val currentLabel by rememberUpdatedState(label)
+    val currentStatus by rememberUpdatedState(status)
     val currentTelemetry by rememberUpdatedState(telemetry)
 
     DisposableEffect(lifecycleOwner, tracker) {
@@ -141,7 +154,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
         val observer = LifecycleEventObserver { _, event ->
             when (event) {
                 Lifecycle.Event.ON_RESUME -> {
-                    tracker.onResumed(currentLabel, currentTelemetry)
+                    tracker.onResumed(currentStatus, currentTelemetry)
                     entrance.resumed = true
                     entrance.settled = true
                 }
@@ -159,7 +172,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
             tracker.onDisposed(changingConfigurations())
         }
     }
-    LaunchedEffect(tracker, label) { tracker.onStatus(label, currentTelemetry) }
+    LaunchedEffect(tracker, label) { tracker.onStatus(currentStatus, currentTelemetry) }
     val cue: EntranceCue? = LocalEntranceCue.current
     if (cue != null) {
         // The entrance may begin before the transition ends: once the screen is started and the
@@ -185,7 +198,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
 private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracker {
     val owner = LocalViewModelStoreOwner.current
     return if (owner != null) {
-        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = SCREEN_VISITS_KEY) {
+        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = ScreenVisits.VIEW_MODEL_KEY) {
             ScreenVisits()
         }
         remember(holder, screen) { holder.trackerFor(screen) }
@@ -193,6 +206,3 @@ private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracke
         remember(screen) { ScreenVisitTracker(screen) }
     }
 }
-
-private const val SCREEN_VISITS_KEY: String =
-    "com.mihaicristiancondrea.android.libs.apptoolkit.ScreenVisits"

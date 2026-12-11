@@ -1,5 +1,4 @@
-When implementing Glimmer styles, refer to the following source code in
-`GlimmerTheme.kt`:
+When implementing Glimmer styles, refer to the following source code in `GlimmerTheme.kt`:
 
 
 ```kotlin

@@ -176,12 +176,9 @@ _Use line-height, padding, and container measurements for setting typography on 
 
 Vertical alignment using padding and bounding boxes:
 
-1.  **Line height** 
-    Measure the height of the bounding box.
-2.  **Centering** 
-    Ensure equal top and bottom padding around the inner edge of the bounding box by using center align
-3.  **Spacing** 
-    Use the height of the bounding box, and top and bottom padding to determine spacing
+1.  **Line height**  Measure the height of the bounding box.
+2.  **Centering**  Ensure equal top and bottom padding around the inner edge of the bounding box by using center align
+3.  **Spacing**  Use the height of the bounding box, and top and bottom padding to determine spacing
 
 ![Diagram of using padding and bounding boxes to measure line height, alignment, and spacing,](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacl7cnr-19.png?alt=media&token=ac4b207c-53aa-4d2c-b106-2fefe2a5c2a6>)
 
@@ -207,12 +204,9 @@ _Android screens rely on distance to baselines for spacing_
 
 Vertical alignment using the baseline: 
 
-1.  **Line height** 
-    Measure distance from the text baseline of one line to the text baseline of the next line
-2.  **Centering** 
-    Specify center alignment as a reference instead of measuring the distance to the text baseline
-3.  **Spacing** 
-    Use the distance from a reference point to the text baseline
+1.  **Line height**  Measure distance from the text baseline of one line to the text baseline of the next line
+2.  **Centering**  Specify center alignment as a reference instead of measuring the distance to the text baseline
+3.  **Spacing**  Use the distance from a reference point to the text baseline
 
 ![Diagram of using distance to baseline to measure line height, alignment, and spacing.](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fm3%2Fimages%2Fmacln6jx-22.png?alt=media&token=05b53438-a7bb-4621-a8b2-108ae53206e2>)
 

@@ -4,9 +4,7 @@ Read this reference before building a moving 2D MapTiler scene or diagnosing a w
 
 ## Symptom and cause
 
-If basemap detail shimmers or jitters during a pan/zoom, the likely cause is per-frame `map.jumpTo()`.
-Headless MapTiler capture can resample both vector hillshade and satellite imagery differently frame to
-frame. Tile retries, easing changes, and label changes do not solve that renderer effect.
+If basemap detail shimmers or jitters during a pan/zoom, the likely cause is per-frame `map.jumpTo()`. Headless MapTiler capture can resample both vector hillshade and satellite imagery differently frame to frame. Tile retries, easing changes, and label changes do not solve that renderer effect.
 
 ## Required pattern: fixed map plate
 

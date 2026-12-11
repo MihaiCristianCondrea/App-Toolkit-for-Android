@@ -58,11 +58,11 @@ Choose a loading or progress indicator that corresponds to the expected wait tim
 
 If the wait is very long, consider allowing people to navigate away from the page while the process finishes up.
 
-| **Expected wait time** | **Recommendation** |
-| --- | --- |
-| Instant (under 200ms) | No indicator |
-| Short (between 200ms and 5s) | Loading indicator |
-| Long (Over 5s) | Progress indicator |
+| **Expected wait time**       | **Recommendation** |
+|------------------------------|--------------------|
+| Instant (under 200ms)        | No indicator       |
+| Short (between 200ms and 5s) | Loading indicator  |
+| Long (Over 5s)               | Progress indicator |
 
 <video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0h3nu79-Progress_Indicator-C.mp4?alt=media&amp;token=1ec2bfd0-5878-4530-8f1a-2ae5d8c21407" title="Screen without latency without progress indicator."></video>
 
@@ -166,8 +166,7 @@ Place a linear progress indicator along the edge of a container that’s loading
 
 Use a single progress indicator at the top of a page to show progress of the whole group. Don’t add one for every element unless they’re activated independently.
 
-<video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw57zf-Progress-Indicator-L.mp4?alt=media&amp;token=7c60ef03-e605-4c80-8259-ef607744c7f5" title="Progress indicator at top of screen, indicating page content is loading.
-"></video>
+<video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw57zf-Progress-Indicator-L.mp4?alt=media&amp;token=7c60ef03-e605-4c80-8259-ef607744c7f5" title="Progress indicator at top of screen, indicating page content is loading. "></video>
 
 [Open video](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0qw57zf-Progress-Indicator-L.mp4?alt=media&token=7c60ef03-e605-4c80-8259-ef607744c7f5>)
 

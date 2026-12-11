@@ -4,8 +4,7 @@ Sources checked: 2026-11-02. Recheck these pages when Google's requirements chan
 
 ## Official requirements
 
-Google Play Console Help, **Prepare and roll out a release**:
-https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
+Google Play Console Help, **Prepare and roll out a release**: https://support.google.com/googleplay/android-developer/answer/9859348?hl=en
 
 Google's documented requirements:
 
@@ -34,16 +33,13 @@ These are **skill recommendations, not extra Google policies**:
 
 ## Languages and tags
 
-Google Play Console Help, **Supported languages**:
-https://support.google.com/googleplay/android-developer/table/4419860?hl=en
+Google Play Console Help, **Supported languages**: https://support.google.com/googleplay/android-developer/table/4419860?hl=en
 
-This lists `en-US`, `en-GB`, and `ro` among its language identifiers. That page documents Console interface languages, not necessarily the complete set of per-app release-note locales. **The Play Console release editor is the authority for the tags configured for that particular app.** The Google Play Developer API uses BCP-47 language tags and gives `de-AT` as an example. See:
-https://developers.google.com/android-publisher/api-ref/rest/v3/edits.tracks
+This lists `en-US`, `en-GB`, and `ro` among its language identifiers. That page documents Console interface languages, not necessarily the complete set of per-app release-note locales. **The Play Console release editor is the authority for the tags configured for that particular app.** The Google Play Developer API uses BCP-47 language tags and gives `de-AT` as an example. See: https://developers.google.com/android-publisher/api-ref/rest/v3/edits.tracks
 
 ## Fastlane source
 
-Fastlane `supply` docs, **Changelogs (What's new)**:
-https://docs.fastlane.tools/actions/supply/
+Fastlane `supply` docs, **Changelogs (What's new)**: https://docs.fastlane.tools/actions/supply/
 
 - Changelog path: `fastlane/metadata/android/<locale>/changelogs/<versionCode>.txt`.
 - `default.txt` can supply a default when no version-code match exists.

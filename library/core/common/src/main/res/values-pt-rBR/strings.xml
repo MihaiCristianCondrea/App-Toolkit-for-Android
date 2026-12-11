@@ -17,4 +17,5 @@
 <resources>
     <string name="app_not_installed">Aplicativo não instalado</string>
     <string name="welcome">Bem-vindo</string>
+    <string name="share_chooser_title">Compartilhar</string>
 </resources>

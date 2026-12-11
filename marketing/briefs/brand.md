@@ -9,8 +9,7 @@
 
 ## Logo
 
-* **Mark**: a toolbox with a wrench and a screwdriver, in ambers and cream (`.idea/icon.svg`; generated resources in
-  `marketing/assets/logos/scripts`). The themed icon is the box with the tools cut out.
+* **Mark**: a toolbox with a wrench and a screwdriver, in ambers and cream (`.idea/icon.svg`; generated resources in `marketing/assets/logos/scripts`). The themed icon is the box with the tools cut out.
 
 ## Visual Direction
 

@@ -8,47 +8,42 @@ Detected when imports match `org.junit.*` or `org.testng.*`.
 
 ### 1. JUnit 4 to Kotlin (with JUnit 5)
 
-| JUnit 4 | Kotlin (JUnit 5 / kotlin.test) |
-|---|---|
-| `@Test` | `@Test` (from `kotlin.test` or `org.junit.jupiter.api`) |
-| `@Before` | `@BeforeEach` (JUnit 5) or `@BeforeTest` (kotlin.test) |
-| `@After` | `@AfterEach` (JUnit 5) or `@AfterTest` (kotlin.test) |
-| `@BeforeClass` | `@BeforeAll` in companion object with `@JvmStatic` |
-| `@AfterClass` | `@AfterAll` in companion object with `@JvmStatic` |
-| `@RunWith` | `@ExtendWith` (JUnit 5) |
-| `@Ignore` | `@Disabled` (JUnit 5) |
-| `@Rule` / `@ClassRule` | `@ExtendWith` or `@RegisterExtension` |
-| `Assert.assertEquals(expected, actual)` | `assertEquals(expected, actual)` (kotlin.test) |
-| `Assert.assertTrue(condition)` | `assertTrue(condition)` (kotlin.test) |
-| `@Test(expected = X.class)` | `assertFailsWith<X> { }` (kotlin.test) or `assertThrows<X> { }` (JUnit 5) |
+| JUnit 4                                 | Kotlin (JUnit 5 / kotlin.test)                                            |
+|-----------------------------------------|---------------------------------------------------------------------------|
+| `@Test`                                 | `@Test` (from `kotlin.test` or `org.junit.jupiter.api`)                   |
+| `@Before`                               | `@BeforeEach` (JUnit 5) or `@BeforeTest` (kotlin.test)                    |
+| `@After`                                | `@AfterEach` (JUnit 5) or `@AfterTest` (kotlin.test)                      |
+| `@BeforeClass`                          | `@BeforeAll` in companion object with `@JvmStatic`                        |
+| `@AfterClass`                           | `@AfterAll` in companion object with `@JvmStatic`                         |
+| `@RunWith`                              | `@ExtendWith` (JUnit 5)                                                   |
+| `@Ignore`                               | `@Disabled` (JUnit 5)                                                     |
+| `@Rule` / `@ClassRule`                  | `@ExtendWith` or `@RegisterExtension`                                     |
+| `Assert.assertEquals(expected, actual)` | `assertEquals(expected, actual)` (kotlin.test)                            |
+| `Assert.assertTrue(condition)`          | `assertTrue(condition)` (kotlin.test)                                     |
+| `@Test(expected = X.class)`             | `assertFailsWith<X> { }` (kotlin.test) or `assertThrows<X> { }` (JUnit 5) |
 
 ### 2. JUnit 5 stays mostly the same
 
-JUnit 5 annotations (`@Test`, `@BeforeEach`, `@AfterEach`, etc.) remain unchanged.
-Focus on Kotlin idioms in the test body:
+JUnit 5 annotations (`@Test`, `@BeforeEach`, `@AfterEach`, etc.) remain unchanged. Focus on Kotlin idioms in the test body:
 
 - `assertThrows<ExceptionType> { code }` — uses reified generics, no `.class` needed.
-- Test classes and methods do not need to be `public` — Kotlin's default visibility
-  is public, which satisfies JUnit's requirements.
-- Test methods do not need `open` unless using a framework that subclasses the test
-  (e.g., certain Spring test configurations).
+- Test classes and methods do not need to be `public` — Kotlin's default visibility is public, which satisfies JUnit's requirements.
+- Test methods do not need `open` unless using a framework that subclasses the test (e.g., certain Spring test configurations).
 
 ### 3. TestNG to Kotlin
 
-| TestNG | Kotlin (JUnit 5) |
-|---|---|
-| `@Test` | `@Test` |
-| `@BeforeMethod` | `@BeforeEach` |
-| `@AfterMethod` | `@AfterEach` |
-| `@BeforeClass` | `@BeforeAll` with `@JvmStatic` in companion object |
-| `@AfterClass` | `@AfterAll` with `@JvmStatic` in companion object |
-| `@DataProvider` | `@ParameterizedTest` + `@MethodSource` |
+| TestNG          | Kotlin (JUnit 5)                                   |
+|-----------------|----------------------------------------------------|
+| `@Test`         | `@Test`                                            |
+| `@BeforeMethod` | `@BeforeEach`                                      |
+| `@AfterMethod`  | `@AfterEach`                                       |
+| `@BeforeClass`  | `@BeforeAll` with `@JvmStatic` in companion object |
+| `@AfterClass`   | `@AfterAll` with `@JvmStatic` in companion object  |
+| `@DataProvider` | `@ParameterizedTest` + `@MethodSource`             |
 
 ### 4. Assertion style
 
-Prefer `kotlin.test` assertions (`assertEquals`, `assertTrue`, `assertFailsWith`)
-for portability across test frameworks. They delegate to the underlying framework
-at runtime.
+Prefer `kotlin.test` assertions (`assertEquals`, `assertTrue`, `assertFailsWith`) for portability across test frameworks. They delegate to the underlying framework at runtime.
 
 ### 5. Backtick method names
 

@@ -21,11 +21,13 @@ plugins {
 
 android {
     namespace = "com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics"
+    // The GA4 event contract and its validator are for the features' tests, not the app.
+    testFixtures.enable = true
 }
 
 dependencies {
     // The sample's screens are the library's TrackedScreen, from the UI-free telemetry models.
-    api(project(":library:core:common"))
+    api(project(":library:core:telemetry"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.runtime)
 

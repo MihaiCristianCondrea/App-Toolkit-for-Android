@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">永遠不會自動啟用</string>
     <string name="will_turn_on_automatically_by_system">將由系統自動啟用</string>
     <string name="display">顯示</string>
+    <string name="dialog_info_language">使用您偏好的語言個性化您的體驗。任何語言更改將立即生效。</string>
+    <string name="dialog_info_startup">設定應用程式啟動時呈現給使用者的初始畫面。</string>
+    <string name="dialog_language_subtitle">選擇您偏好的語言</string>
+    <string name="dialog_startup_subtitle">選擇您偏好的啟動頁面：</string>
+    <string name="select_language_title">選擇語言</string>
+    <string name="startup_page">啟動頁面</string>
 </resources>

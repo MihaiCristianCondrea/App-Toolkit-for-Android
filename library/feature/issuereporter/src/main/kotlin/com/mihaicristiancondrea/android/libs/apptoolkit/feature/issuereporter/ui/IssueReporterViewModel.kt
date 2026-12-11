@@ -17,10 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.models.DeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.GithubTarget
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.repositories.IssueReportHistoryRepository
@@ -29,13 +30,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.di
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.usecases.ValidateIssueReportUseCase
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.ISSUE_REPORTER_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.IssueReporterParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.analyticsName
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.failureName
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReporterSendAttemptEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.IssueReporterAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.analytics.issueReportSendEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.constants.IssueReporterOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.contracts.IssueReporterEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoText
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.formatters.toDeviceInfoUiModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.mappers.toSendFailedMessage
@@ -96,7 +97,7 @@ class IssueReporterViewModel(
      * runs again the next time the panel opens.
      */
     private fun loadDeviceInfo() {
-        val deviceInfo: Loadable<String> = currentState.deviceInfo
+        val deviceInfo: Loadable<DeviceInfoUiModel> = currentState.deviceInfo
         if ((deviceInfo is Loadable.Ready) || (deviceInfo is Loadable.Loading)) return
 
         deviceInfoJob = deviceInfoJob.restart {
@@ -105,8 +106,8 @@ class IssueReporterViewModel(
                 onError = { error -> setState { copy(deviceInfo = error.toFailed()) } },
             ) {
                 setState { copy(deviceInfo = Loadable.Loading) }
-                val text: String = repository.captureDeviceInfo().toDeviceInfoText()
-                setState { copy(deviceInfo = Loadable.Ready(value = text)) }
+                val details = repository.captureDeviceInfo().toDeviceInfoUiModel()
+                setState { copy(deviceInfo = Loadable.Ready(value = details)) }
             }
         }
     }
@@ -127,13 +128,14 @@ class IssueReporterViewModel(
             )
             setState { copy(fieldErrors = validation) }
             if (!validation.isValid) {
-                logSendAttempt(draft = draft, failure = validation.failureName())
+                logSend(result = validation.failureName() ?: IssueReporterAnalytics.Results.FAILED)
                 return
             }
 
             launchReport(
                 action = IssueReporterOperationNames.SEND_REPORT,
                 onError = { error ->
+                    logSend(result = IssueReporterAnalytics.Results.FAILED)
                     setState { copy(submissionState = IssueSubmissionState.Failed) }
                     showMessage(message = error.toSendFailedMessage())
                     applyPendingReset()
@@ -143,8 +145,8 @@ class IssueReporterViewModel(
                 val description: String = draft.description.trim()
                 val refusal: IssueReportRefusal? =
                     historyRepository.refusalFor(title = title, description = description)
-                logSendAttempt(draft = draft, failure = refusal?.analyticsName)
                 if (refusal != null) {
+                    logSend(result = refusal.analyticsName)
                     showMessage(message = refusal.toMessage())
                     applyPendingReset()
                     return@launchReport
@@ -157,6 +159,7 @@ class IssueReporterViewModel(
                     token = githubToken.takeIf { it.isNotBlank() },
                 )
                 historyRepository.recordSubmission(title = title, description = description)
+                logSend(result = IssueReporterAnalytics.Results.SENT)
                 setState { copy(submissionState = IssueSubmissionState.Submitted(issueUrl = issueUrl)) }
                 applyPendingReset()
             }
@@ -164,17 +167,11 @@ class IssueReporterViewModel(
     }
 
     /**
-     * Logs a tap on Send with the gate that stopped it, or [IssueReporterParams.VALIDATION_PASSED].
-     * Only lengths and the failure's name are sent, never the text or the email.
+     * Reports how a tap on Send ended, once it has: sent, failed, or the gate that stopped it. Only
+     * that bounded result is sent, never the report's text or the email.
      */
-    private fun logSendAttempt(draft: IssueReporterUiState, failure: String?) {
-        telemetryRepository.logEvent(
-            event = issueReporterSendAttemptEvent(
-                titleLength = draft.title.length,
-                descriptionLength = draft.description.length,
-                validationFailure = failure,
-            ),
-        )
+    private fun logSend(result: String) {
+        telemetryRepository.logEvent(event = issueReportSendEvent(result = result))
     }
 
     /**

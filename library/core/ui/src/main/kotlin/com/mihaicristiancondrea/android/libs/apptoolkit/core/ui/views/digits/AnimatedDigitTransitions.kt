@@ -24,13 +24,13 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.TransitionConstants
 import androidx.compose.ui.unit.IntOffset
 
 object AnimatedDigitTransitions {
 
-    private const val DURATION = 400
-    private val slideSpec = tween<IntOffset>(DURATION)
-    private val fadeSpec = tween<Float>(DURATION)
+    private val slideSpec = tween<IntOffset>(TransitionConstants.ANIMATED_DIGIT_DURATION_MILLIS)
+    private val fadeSpec = tween<Float>(TransitionConstants.ANIMATED_DIGIT_DURATION_MILLIS)
 
     val increase by lazy {
         (slideInVertically(slideSpec) { -it } + fadeIn(fadeSpec)).togetherWith(

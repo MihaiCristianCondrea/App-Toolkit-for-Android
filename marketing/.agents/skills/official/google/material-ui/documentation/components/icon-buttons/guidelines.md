@@ -209,8 +209,7 @@ When placed in a button group, icon buttons change shape to help the selected bu
 
 [More on button groups](../button-groups/overview.md)
 
-<video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mfwtu-icon-buttons-D-2.mp4?alt=media&amp;token=52f44936-4228-481d-ac0e-c8e195eb2286" title="A star-shaped toggle icon button to add or remove a song from favorites.
-"></video>
+<video controls src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mfwtu-icon-buttons-D-2.mp4?alt=media&amp;token=52f44936-4228-481d-ac0e-c8e195eb2286" title="A star-shaped toggle icon button to add or remove a song from favorites. "></video>
 
 [Open video](<https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm34mfwtu-icon-buttons-D-2.mp4?alt=media&token=52f44936-4228-481d-ac0e-c8e195eb2286>)
 

@@ -44,6 +44,7 @@ android {
 }
 
 dependencies {
+    api(project(":library:core:system"))
     testImplementation(project(":library:core:testing"))
     api(project(":library:core:common"))
     api(project(":library:core:datastore"))

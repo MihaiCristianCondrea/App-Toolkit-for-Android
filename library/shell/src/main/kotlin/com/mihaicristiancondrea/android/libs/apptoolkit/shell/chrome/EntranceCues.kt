@@ -23,8 +23,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.EntranceCue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LocalEntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
 
 /**
  * How far into the transition bringing a screen in its entrance begins: late enough that the

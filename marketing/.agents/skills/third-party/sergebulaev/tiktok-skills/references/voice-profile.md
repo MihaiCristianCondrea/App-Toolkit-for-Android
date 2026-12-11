@@ -1,11 +1,6 @@
 # Voice & Brand Profile
 
-Your voice, niche, and rules in one place. Fill this once (or let `tt-humanizer` build
-it from a few of your real posts), and every writing skill in this TikTok bundle
-reads it before drafting, so you stop re-explaining who you are on every request.
-This file is yours: edit it freely. Nothing here is sent anywhere; it just steers
-the drafts. Skills only load it when `filled: yes` below; an empty template is
-ignored.
+Your voice, niche, and rules in one place. Fill this once (or let `tt-humanizer` build it from a few of your real posts), and every writing skill in this TikTok bundle reads it before drafting, so you stop re-explaining who you are on every request. This file is yours: edit it freely. Nothing here is sent anywhere; it just steers the drafts. Skills only load it when `filled: yes` below; an empty template is ignored.
 
 ## Status
 
@@ -42,8 +37,7 @@ ignored.
 
 ## 5. Signature examples
 
-Paste 2-4 of your own real TikTok lines or posts that sound most like you. The
-writing skills mirror the rhythm and word choice of these, not a generic voice.
+Paste 2-4 of your own real TikTok lines or posts that sound most like you. The writing skills mirror the rhythm and word choice of these, not a generic voice.
 
 -
 -
@@ -51,8 +45,7 @@ writing skills mirror the rhythm and word choice of these, not a generic voice.
 
 ## 6. Brand assets (for illustrations)
 
-Used by the illustration step (`lib.illustrate`) to keep every generated image
-on-brand via a pixel-exact overlay. All optional; leave blank to skip the overlay.
+Used by the illustration step (`lib.illustrate`) to keep every generated image on-brand via a pixel-exact overlay. All optional; leave blank to skip the overlay.
 
 - Handle to stamp on images: (e.g. @yourname)
 - Brand color (hex): (e.g. #0A66C2)

@@ -31,16 +31,9 @@ When requesting ad units (native ad slots), AdMob fails to retrieve SDK core HTM
 
 ## Fix and Verification: October 17, 2026
 
-The SDK correctly delivered `NETWORK_ERROR`; `AdLoadReporter` converted every error except no-fill
-into a nonfatal exception. A refused ad-server connection is not an application defect. The reporter
-now retains Logcat and breadcrumb details for network failures, including a `network_error`
-attribute, without creating a nonfatal. Other SDK failures and requests that cannot start still
-report nonfatals. This does not repair device networking or guarantee ad availability.
+The SDK correctly delivered `NETWORK_ERROR`; `AdLoadReporter` converted every error except no-fill into a nonfatal exception. A refused ad-server connection is not an application defect. The reporter now retains Logcat and breadcrumb details for network failures, including a `network_error` attribute, without creating a nonfatal. Other SDK failures and requests that cannot start still report nonfatals. This does not repair device networking or guarantee ad availability.
 
-All 69 `:library:core:ui:testDebugUnitTest` tests pass, including the reporter's three cases for
-expected failures, unexpected SDK errors, and requests that cannot start. Consent tests (15), app
-tests (26), and `checkModuleBoundaries` also pass. Live ad-server failure injection was not performed.
-Consumer apps receive this behavior when using a library release containing the change.
+All 69 `:library:core:ui:testDebugUnitTest` tests pass, including the reporter's three cases for expected failures, unexpected SDK errors, and requests that cannot start. Consent tests (15), app tests (26), and `checkModuleBoundaries` also pass. Live ad-server failure injection was not performed. Consumer apps receive this behavior when using a library release containing the change.
 
 ## References
 

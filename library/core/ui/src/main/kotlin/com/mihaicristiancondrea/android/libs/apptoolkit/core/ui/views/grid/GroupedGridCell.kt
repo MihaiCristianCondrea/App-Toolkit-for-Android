@@ -24,6 +24,4 @@ import androidx.compose.runtime.Immutable
 internal data class GroupedGridCell(
     val itemIndex: Int,
     val corners: GroupedGridCorners,
-) {
-    val isAd: Boolean get() = itemIndex == GROUPED_GRID_AD_INDEX
-}
+)

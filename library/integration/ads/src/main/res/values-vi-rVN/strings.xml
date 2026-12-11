@@ -23,4 +23,5 @@
     <string name="summary_ads_personalized_ads">Chọn cách chúng tôi cá nhân hóa quảng cáo cho bạn dựa trên sở thích của bạn</string>
     <string name="error_ads_settings_storage">Lỗi lưu trữ.</string>
     <string name="error_ads_consent_failed">Không thể tải thông tin chấp thuận</string>
+    <string name="sponsored_ad_label_plain">Quảng cáo được tài trợ</string>
 </resources>

@@ -31,13 +31,13 @@ _Standard side sheet; Modal side sheet_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/SideSheet.md |
-| FIGMA | Design Kit (Figma) | AVAILABLE | http://goo.gle/m3-design-kit |
-| LIT_IMPLEMENTATION | Web | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose | UNAVAILABLE |  |
-| FLUTTER_IMPLEMENTATION | Flutter | UNAVAILABLE |  |
+| Type                   | Resource                    | Status      | URL                                                                                                         |
+|------------------------|-----------------------------|-------------|-------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android) | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/SideSheet.md |
+| FIGMA                  | Design Kit (Figma)          | AVAILABLE   | http://goo.gle/m3-design-kit                                                                                |
+| LIT_IMPLEMENTATION     | Web                         | UNAVAILABLE |                                                                                                             |
+| JETPACK_IMPLEMENTATION | Jetpack Compose             | UNAVAILABLE |                                                                                                             |
+| FLUTTER_IMPLEMENTATION | Flutter                     | UNAVAILABLE |                                                                                                             |
 
 ## Differences from M2
 

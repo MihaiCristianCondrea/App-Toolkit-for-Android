@@ -14,12 +14,12 @@ Sources: `components_app-bars.md` (slug `app-bars`, updated 2026-07-17), `compon
 - Renamed in M3 Expressive from **top app bar** to **app bar**.
 - Four variants and their discriminating rule:
 
-| Variant | Use when |
-|---|---|
-| **Search app bar** | Use on home pages when **search is key to the product**; provides an emphasized entry-point to open the search view |
-| **Small** | Use in **dense layouts** or **when a page is scrolled** |
-| **Medium flexible** | Use to display a **larger headline**; can collapse into a small app bar on scroll |
-| **Large flexible** | Use to **emphasize the headline** of the page |
+| Variant             | Use when                                                                                                            |
+|---------------------|---------------------------------------------------------------------------------------------------------------------|
+| **Search app bar**  | Use on home pages when **search is key to the product**; provides an emphasized entry-point to open the search view |
+| **Small**           | Use in **dense layouts** or **when a page is scrolled**                                                             |
+| **Medium flexible** | Use to display a **larger headline**; can collapse into a small app bar on scroll                                   |
+| **Large flexible**  | Use to **emphasize the headline** of the page                                                                       |
 
 - Baseline (no longer recommended): **Medium** → replace with medium flexible. **Large** → replace with large flexible. Flexible versions are similar visually but have multi-line support, a shorter height, and can contain a wide variety of elements like images.
 - **Center-aligned** app bar was merged into **small**; use the centered-text configuration.
@@ -27,16 +27,15 @@ Sources: `components_app-bars.md` (slug `app-bars`, updated 2026-07-17), `compon
 
 ### 2. Anatomy
 
-Standard app bar parts (5): **Container, Leading button, Trailing elements, Headline, Subtitle**.
-Guidelines-page ordering of the same five: Container, Headline, Trailing icons, Subtitle, Leading button.
+Standard app bar parts (5): **Container, Leading button, Trailing elements, Headline, Subtitle**. Guidelines-page ordering of the same five: Container, Headline, Trailing icons, Subtitle, Leading button.
 
-| Part | What it is / looks like |
-|---|---|
-| **Container** | Holds all information and actions at the top of a screen, including navigation icons, headlines, and buttons. Straight (square) corners. Spans full window width. Avoid changing its position or shape. |
-| **Leading button** | Used for navigating the product. Typically a **menu icon** (opens a modal expanded navigation rail) or a **back arrow** (returns to previous screen). Can instead be a product logo (search app bar). |
-| **Headline** | Describes the current page, the current section, or the product. **Headline text should be brief enough to easily fit in the app bar.** Wraps to a second line only in medium flexible / large flexible. Can be aligned to the leading edge or centered. |
-| **Subtitle** | Adds additional context to a page; leading- or center-aligned with the headline. |
-| **Trailing icon buttons** | Up to two icon buttons placed after the headline, aligned to the trailing edge. Can be replaced by a single filled icon button. |
+| Part                      | What it is / looks like                                                                                                                                                                                                                                  |
+|---------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Container**             | Holds all information and actions at the top of a screen, including navigation icons, headlines, and buttons. Straight (square) corners. Spans full window width. Avoid changing its position or shape.                                                  |
+| **Leading button**        | Used for navigating the product. Typically a **menu icon** (opens a modal expanded navigation rail) or a **back arrow** (returns to previous screen). Can instead be a product logo (search app bar).                                                    |
+| **Headline**              | Describes the current page, the current section, or the product. **Headline text should be brief enough to easily fit in the app bar.** Wraps to a second line only in medium flexible / large flexible. Can be aligned to the leading edge or centered. |
+| **Subtitle**              | Adds additional context to a page; leading- or center-aligned with the headline.                                                                                                                                                                         |
+| **Trailing icon buttons** | Up to two icon buttons placed after the headline, aligned to the trailing edge. Can be replaced by a single filled icon button.                                                                                                                          |
 
 Search app bar anatomy (5): **Container, Leading icon button, Hinted search text, Trailing icon or avatar, Search container**.
 
@@ -60,22 +59,22 @@ Optional element rules:
 
 Availability matrix:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Search app bar | -- | Available |
-| Small | Available | Available |
-| Center-aligned | Available | Merged into **small**; use centered-text configuration |
-| Medium (baseline) | Available | Not recommended. Use **medium flexible** |
-| Medium flexible | -- | Available |
-| Large (baseline) | Available | Not recommended. Use **large flexible** |
-| Large flexible | -- | Available |
+| Variant           | M3        | M3 Expressive                                          |
+|-------------------|-----------|--------------------------------------------------------|
+| Search app bar    | --        | Available                                              |
+| Small             | Available | Available                                              |
+| Center-aligned    | Available | Merged into **small**; use centered-text configuration |
+| Medium (baseline) | Available | Not recommended. Use **medium flexible**               |
+| Medium flexible   | --        | Available                                              |
+| Large (baseline)  | Available | Not recommended. Use **large flexible**                |
+| Large flexible    | --        | Available                                              |
 
 Text alignment configuration:
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Text alignment | Leading edge (default) | Available | Available |
-| Text alignment | Centered | -- | Available |
+| Category       | Configuration          | M3        | M3 Expressive |
+|----------------|------------------------|-----------|---------------|
+| Text alignment | Leading edge (default) | Available | Available     |
+| Text alignment | Centered               | --        | Available     |
 
 - Text labels, including supporting text, can be aligned to the leading edge or centered.
 - Search container width rule: fills **100%** of the space between leading and trailing app bar elements until it reaches **312dp**; beyond that it grows only to fill **50%** of that space.
@@ -121,11 +120,11 @@ XR (app bar orbiter):
 
 All app bars share the same color roles. **On scroll, the container changes color to `surface container`.**
 
-| Variant | Roles listed |
-|---|---|
-| App bar (leading edge) | **Surface**, **On surface**, **On surface variant**, **On surface**, **On surface variant**, **Surface container (on scroll)** |
-| Search app bar | **Surface**, **On surface variant**, **On surface variant**, **On surface variant**, **Surface container**, **Surface container**, **Surface container highest** |
-| Medium top app bar (baseline) | **Surface**, **On surface**, **On surface**, **On surface variant** |
+| Variant                       | Roles listed                                                                                                                                                     |
+|-------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| App bar (leading edge)        | **Surface**, **On surface**, **On surface variant**, **On surface**, **On surface variant**, **Surface container (on scroll)**                                   |
+| Search app bar                | **Surface**, **On surface variant**, **On surface variant**, **On surface variant**, **Surface container**, **Surface container**, **Surface container highest** |
+| Medium top app bar (baseline) | **Surface**, **On surface**, **On surface**, **On surface variant**                                                                                              |
 
 Search app bar specifics:
 - Search container: **surface container** (default; distinguishes it from the app background).
@@ -139,20 +138,20 @@ XR app bar orbiter elevation colors (any of): **Surface container**, **Surface c
 
 Headline type style by variant:
 
-| Variant | Headline style |
-|---|---|
-| Search | **Body large** |
-| Small | **Title large** |
+| Variant         | Headline style      |
+|-----------------|---------------------|
+| Search          | **Body large**      |
+| Small           | **Title large**     |
 | Medium flexible | **Headline medium** |
-| Large flexible | **Display small** |
+| Large flexible  | **Display small**   |
 
 Subtitle type style by variant:
 
-| Variant | Subtitle style |
-|---|---|
-| Small | **Label medium** |
-| Medium flexible | **Label large** |
-| Large flexible | **Title medium** |
+| Variant         | Subtitle style   |
+|-----------------|------------------|
+| Small           | **Label medium** |
+| Medium flexible | **Label large**  |
+| Large flexible  | **Title medium** |
 
 (No subtitle style listed for the search app bar.) Typography differences from M2: **larger default text**; layout: **smaller default height**.
 
@@ -218,10 +217,10 @@ Don't:
 - Initial focus lands on the **leading button**.
 - Keyboard navigation:
 
-| Keys | Action |
-|---|---|
-| **Tab** | Move focus to the next interactive element |
-| **Space or Enter** | Activate the focused element |
+| Keys               | Action                                     |
+|--------------------|--------------------------------------------|
+| **Tab**            | Move focus to the next interactive element |
+| **Space or Enter** | Activate the focused element               |
 
 - Interactive elements should have **focus rings**.
 - Labeling: the accessibility label for a title should be the **same as the content within the title**; add additional context if needed so users understand what page they're on or what content is shown. Screen readers read the UI text followed by the component's **role** (headline role = **"Title"**, icon button role = **"Button"**). Label icon buttons per icon-button accessibility guidelines (e.g. **View on map**).
@@ -236,9 +235,9 @@ Don't:
 - Use a toolbar to provide **actions related to the current page** (app bars are for labels/page navigation at the top). Toolbars can contain **many actions** and can scale to show more actions in larger windows.
 - Two expressive variants:
 
-| Variant | Discriminating rule |
-|---|---|
-| **Docked toolbar** | Spans the **full width of the window**. Best used for **global actions that remain the same across multiple pages**. |
+| Variant              | Discriminating rule                                                                                                        |
+|----------------------|----------------------------------------------------------------------------------------------------------------------------|
+| **Docked toolbar**   | Spans the **full width of the window**. Best used for **global actions that remain the same across multiple pages**.       |
 | **Floating toolbar** | **Floats above the body content**. Best used for **contextual actions relevant to the body content or the specific page**. |
 
 - The baseline **bottom app bar** is no longer recommended but is still supported; replace with the **docked toolbar**, which functions similarly but is **shorter** and has **more flexibility**.
@@ -251,9 +250,9 @@ Don't:
 
 Parts (2): **Container** and **Placed components** / **Elements**. Bottom app bar (baseline) anatomy: **Container** only.
 
-| Part | What it is |
-|---|---|
-| **Container** | Docked: spans full width of window, straight corners. Floating: fully-rounded shape, has elevation by default, must be fully visible on screen. |
+| Part                 | What it is                                                                                                                                                                                                                          |
+|----------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Container**        | Docked: spans full width of window, straight corners. Floating: fully-rounded shape, has elevation by default, must be fully visible on screen.                                                                                     |
 | **Slots / elements** | Think of the toolbar as a container with several **slots**; each slot can be a different element. Most common elements: **icon buttons, buttons, text fields**. Slots can also hold **images** or **any kind of custom component**. |
 
 - Icon buttons provide an **even hierarchy** of controls; mixing in a **filled icon button** adds emphasis to a single action.
@@ -263,21 +262,21 @@ Parts (2): **Container** and **Placed components** / **Elements**. Bottom app ba
 
 Availability matrix:
 
-| Variant | M3 | M3 Expressive |
-|---|---|---|
-| Docked toolbar | -- | Available |
-| Floating toolbar | -- | Available |
-| Bottom app bar | Available | Not recommended. Use **docked toolbar**. |
+| Variant          | M3        | M3 Expressive                            |
+|------------------|-----------|------------------------------------------|
+| Docked toolbar   | --        | Available                                |
+| Floating toolbar | --        | Available                                |
+| Bottom app bar   | Available | Not recommended. Use **docked toolbar**. |
 
 Configurations:
 
-| Category | Configuration | M3 | M3 Expressive |
-|---|---|---|---|
-| Color | **Standard** (default) | Available as bottom app bar | Available |
-| Color | **Vibrant** | -- | Available |
-| Floating toolbar layout | **Horizontal** (default) | -- | Available |
-| Floating toolbar layout | **Vertical** | -- | Available |
-| Other elements | **With FAB** | Available as bottom app bar | Available* |
+| Category                | Configuration            | M3                          | M3 Expressive |
+|-------------------------|--------------------------|-----------------------------|---------------|
+| Color                   | **Standard** (default)   | Available as bottom app bar | Available     |
+| Color                   | **Vibrant**              | --                          | Available     |
+| Floating toolbar layout | **Horizontal** (default) | --                          | Available     |
+| Floating toolbar layout | **Vertical**             | --                          | Available     |
+| Other elements          | **With FAB**             | Available as bottom app bar | Available*    |
 
 \*Implementation differs per platform. On Jetpack Compose, floating toolbar with FAB is fully supported (`HorizontalFloatingToolbar`); on other platforms each component must be added separately. Also on Jetpack Compose the **floating toolbar is a separate component** from the docked toolbar and bottom app bar.
 
@@ -302,11 +301,11 @@ Measurements (stated values):
 
 Per-window-size behavior:
 
-| Window size | Docked | Floating |
-|---|---|---|
-| **Compact** | Always span 100% of screen width; elements **evenly spaced** | Vertical toolbars **not recommended** (take significant screen area, may feel overwhelming, especially with complex layouts) — only use when the screen is simple or the toolbar has few controls. **Don't use multiple toolbars**; use one toolbar for all actions. |
-| **Medium and larger** | Adjust padding between controls for a comfortable layout, by **centering all elements**, or **centering a key action and aligning other elements to the edges** (edge alignment makes controls easier to reach on tablets and better highlights a primary action in the middle) | Container can display **more controls** before hitting the 16dp margin; more actions can be revealed as the window expands; toolbars can be aligned to **opposite edges** of the screen to group similar actions (e.g. undo/redo in one, highlight/erase/select in another) with stylistic differences to clarify hierarchy |
-| **Web / large screens** | Docked toolbar **can be rounded** and placed in different parts of the page; **dividers** can organize large amounts of items; only shrink the height and use **extra small buttons** if vertical space is limited | — |
+| Window size             | Docked                                                                                                                                                                                                                                                                          | Floating                                                                                                                                                                                                                                                                                                                    |
+|-------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Compact**             | Always span 100% of screen width; elements **evenly spaced**                                                                                                                                                                                                                    | Vertical toolbars **not recommended** (take significant screen area, may feel overwhelming, especially with complex layouts) — only use when the screen is simple or the toolbar has few controls. **Don't use multiple toolbars**; use one toolbar for all actions.                                                        |
+| **Medium and larger**   | Adjust padding between controls for a comfortable layout, by **centering all elements**, or **centering a key action and aligning other elements to the edges** (edge alignment makes controls easier to reach on tablets and better highlights a primary action in the middle) | Container can display **more controls** before hitting the 16dp margin; more actions can be revealed as the window expands; toolbars can be aligned to **opposite edges** of the screen to group similar actions (e.g. undo/redo in one, highlight/erase/select in another) with stylistic differences to clarify hierarchy |
+| **Web / large screens** | Docked toolbar **can be rounded** and placed in different parts of the page; **dividers** can organize large amounts of items; only shrink the height and use **extra small buttons** if vertical space is limited                                                              | —                                                                                                                                                                                                                                                                                                                           |
 
 - Floating width can be **capped** to keep it smaller and hide more elements. If there's not enough space for all items, put them in an **overflow menu in the trailing slot**.
 - Trailing-edge actions can collapse into an **overflow menu** at smaller window sizes and reappear at larger sizes.
@@ -410,10 +409,10 @@ Don't:
 - Use cases — with assistive technology people should be able to: navigate and activate any actions in the toolbar; select a destination from a menu; activate a back button; **maintain access to toolbar controls when the content is scrolled or collapsed**.
 - Keyboard navigation:
 
-| Keys | Action |
-|---|---|
-| **Tab or Arrows** | Navigate between interactive elements |
-| **Space or Enter** | Activate the focused element |
+| Keys               | Action                                |
+|--------------------|---------------------------------------|
+| **Tab or Arrows**  | Navigate between interactive elements |
+| **Space or Enter** | Activate the focused element          |
 
 - Initial focus lands on the **first interactive element**.
 - Labeling: **on web, the toolbar container should have the `toolbar` role**; on mobile it can be a generic container. All actions inside the toolbar should follow their respective accessibility guidelines.
@@ -423,11 +422,7 @@ Don't:
 
 ## Gaps (specs referenced but with no values in the text)
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](../component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 
 App bars:

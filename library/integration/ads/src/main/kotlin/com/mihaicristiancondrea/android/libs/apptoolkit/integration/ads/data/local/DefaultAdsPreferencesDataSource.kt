@@ -21,11 +21,10 @@ import android.util.Log
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
-import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.AdsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.datastore.DataStoreNamesConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.AdsDataLogTags
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -47,6 +46,12 @@ import java.io.IOException
  * Owns the single eagerly started [adsEnabled] StateFlow. Constructing this class more than once
  * per process starts a second collector over the same preference, so it is registered as a
  * singleton and reached through the graph rather than built on demand.
+ *
+ * @param dataStore The shared `settings` Preferences DataStore.
+ * @param dispatchers Supplies the IO dispatcher [adsEnabled] is collected on.
+ * @param defaultAdsEnabled Whether ads are on until the person stores a choice.
+ * @param diagnostics Receives breadcrumbs for read retries and a non-fatal when the read fails for
+ * good; null records nothing.
  */
 class DefaultAdsPreferencesDataSource(
     private val dataStore: DataStore<Preferences>,
@@ -57,15 +62,21 @@ class DefaultAdsPreferencesDataSource(
 
     private val scope = CoroutineScope(context = SupervisorJob() + dispatchers.io)
 
-    private val adsKey = booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_ADS)
-    private val reduceAdsKey =
-        booleanPreferencesKey(name = DataStoreNamesConstants.DATA_STORE_REDUCE_ADS)
-
     override fun ads(default: Boolean): Flow<Boolean> =
         dataStore.data.map { preferences: Preferences ->
-            preferences[adsKey] ?: default
+            preferences[AdsPreferenceKeys.ads] ?: default
         }.distinctUntilChanged()
 
+    /**
+     * The stored ads preference, collected eagerly on the IO dispatcher from construction until
+     * [close].
+     *
+     * It starts as `false`: [defaultAdsEnabled] applies only after a successful read confirms the
+     * key is absent, so no ad is requested on a guess before storage answers. While a read fails
+     * with an [IOException] it is `false` and the read is retried after 1, 2, 4 … seconds, at most
+     * 30 seconds apart, until storage recovers. Any other failure is recorded as a non-fatal and
+     * leaves it `false` for the rest of the process.
+     */
     override val adsEnabled: StateFlow<Boolean> = ads(default = defaultAdsEnabled)
         .retryWhen { failure, attempt ->
             if (failure !is IOException) return@retryWhen false
@@ -94,26 +105,26 @@ class DefaultAdsPreferencesDataSource(
         .stateIn(
             scope = scope,
             started = SharingStarted.Eagerly,
-            // A configured default applies only after a successful read confirms the key is absent.
             initialValue = false,
         )
 
     override val reduceAds: Flow<Boolean> = dataStore.data.map { preferences: Preferences ->
-        preferences[reduceAdsKey] ?: false
+        preferences[AdsPreferenceKeys.reduceAds] ?: false
     }.distinctUntilChanged()
 
     override suspend fun saveAds(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[adsKey] = isChecked
+            preferences[AdsPreferenceKeys.ads] = isChecked
         }
     }
 
     override suspend fun saveReduceAds(isChecked: Boolean) {
         dataStore.edit { preferences: MutablePreferences ->
-            preferences[reduceAdsKey] = isChecked
+            preferences[AdsPreferenceKeys.reduceAds] = isChecked
         }
     }
 
+    /** Cancels the collection behind [adsEnabled]; it keeps its last value afterwards. */
     override fun close() {
         scope.cancel()
     }

@@ -23,24 +23,26 @@ import android.service.quicksettings.TileService
 import androidx.annotation.CallSuper
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.DiagnosticsReporter
-import kotlinx.coroutines.cancel
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.MainScope
-import org.koin.core.component.inject
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
 /**
  * Base for the feature's Quick Settings tiles.
  *
- * Records system-confirmed membership when secure Quick Settings configuration is unreadable, and
- * lets a tile follow shared state only while System UI is listening, so changes made elsewhere
- * (the in-app tool, another tile, the system flashlight) show up while the panel is open.
+ * Records system-confirmed membership through [ToolkitTilesRepository] when secure Quick Settings
+ * configuration is unreadable, and lets a tile follow shared state only while System UI is
+ * listening, so changes made elsewhere (the in-app tool, another tile, the system flashlight) show
+ * up while the panel is open.
  */
 abstract class TrackedTileService : TileService(), KoinComponent {
     private val tilesRepository: ToolkitTilesRepository by inject()
@@ -50,17 +52,17 @@ abstract class TrackedTileService : TileService(), KoinComponent {
 
     override fun onTileAdded() {
         super.onTileAdded()
-        recordMembership(true)
+        recordMembership(added = true)
     }
 
     override fun onTileRemoved() {
         super.onTileRemoved()
-        recordMembership(false)
+        recordMembership(added = false)
     }
 
     override fun onStartListening() {
         super.onStartListening()
-        recordMembership(true)
+        recordMembership(added = true)
     }
 
     @CallSuper
@@ -70,7 +72,10 @@ abstract class TrackedTileService : TileService(), KoinComponent {
         super.onStopListening()
     }
 
+    @CallSuper
     override fun onDestroy() {
+        listeningJob?.cancel()
+        listeningJob = null
         serviceScope.cancel()
         super.onDestroy()
     }
@@ -78,10 +83,30 @@ abstract class TrackedTileService : TileService(), KoinComponent {
     /**
      * Renders every value of [flow] until System UI stops listening. Call from [onStartListening];
      * a second call replaces the first.
+     *
+     * Recoverable collection failures are reported to [DiagnosticsReporter] without crashing the
+     * service, while [CancellationException] is rethrown.
      */
-    protected fun <T> renderWhileListening(flow: Flow<T>, render: (T) -> Unit) {
+    protected fun <T> renderWhileListening(
+        flow: Flow<T>,
+        action: String = DEFAULT_RENDER_ACTION,
+        render: (T) -> Unit,
+    ) {
         listeningJob?.cancel()
-        listeningJob = flow.onEach(render).launchIn(serviceScope)
+        listeningJob = flow
+            .onEach(render)
+            .catch { error ->
+                if (error is CancellationException) throw error
+                if (error !is Exception) throw error
+                diagnostics.recordNonFatal(
+                    error,
+                    attributes = mapOf(
+                        ATTR_ACTION to action,
+                        ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
+                    ),
+                )
+            }
+            .launchIn(serviceScope)
     }
 
     /** Publishes [text] and [state] with the text placed where this Android version can show it. */
@@ -104,12 +129,24 @@ abstract class TrackedTileService : TileService(), KoinComponent {
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (error: Exception) {
-                diagnostics.recordNonFatal(error, attributes = mapOf("action" to action))
+                diagnostics.recordNonFatal(
+                    error,
+                    attributes = mapOf(
+                        ATTR_ACTION to action,
+                        ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
+                    ),
+                )
             }
         }
     }
 
     private fun recordMembership(added: Boolean) {
         tilesRepository.recordTileMembership(ComponentName(this, javaClass).flattenToString(), added)
+    }
+
+    private companion object {
+        const val DEFAULT_RENDER_ACTION: String = "renderWhileListening"
+        const val ATTR_ACTION: String = "action"
+        const val ATTR_SERVICE: String = "service"
     }
 }

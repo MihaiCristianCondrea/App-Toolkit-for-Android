@@ -35,9 +35,15 @@ tasks.named<Delete>("clean") {
 
 dependencies {
     compileOnly(libs.android.gradlePlugin)
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.ow2.asm:asm:9.11.1")
     compileOnly(libs.dokka.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
     compileOnly(libs.mannodermaus.gradlePlugin)
+}
+
+tasks.test {
+    jvmArgs("--add-opens=java.base/java.lang=ALL-UNNAMED")
 }
 
 gradlePlugin {
@@ -65,6 +71,10 @@ gradlePlugin {
         register("sampleModule") {
             id = "com.mihaicristiancondrea.android.apptoolkit.sample-module"
             implementationClass = "com.mihaicristiancondrea.android.apptoolkit.buildlogic.SampleModulePlugin"
+        }
+        register("baselineProfiles") {
+            id = "com.mihaicristiancondrea.android.apptoolkit.baseline-profiles"
+            implementationClass = "com.mihaicristiancondrea.android.apptoolkit.buildlogic.BaselineProfilesPlugin"
         }
         register("moduleBoundaries") {
             id = "com.mihaicristiancondrea.android.apptoolkit.module-boundaries"

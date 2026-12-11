@@ -15,8 +15,14 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
+    <string name="paint_chips_widget_description">Warna dinamis wallpaper Anda sebagai kisi chip berlabel.</string>
     <string name="widget_apps_description">Buka cepat aplikasi unggulan dari Mihai-Cristian Condrea.</string>
+    <string name="widget_apps_empty_message">Belum ada aplikasi yang terinstal.</string>
     <string name="widget_apps_error_message">Aplikasi tidak dapat dimuat saat ini.</string>
     <string name="widget_apps_error_retry">Coba lagi</string>
+    <string name="widget_apps_header_title">Aplikasi lainnya</string>
+    <string name="widget_apps_loading_message">Memuat…</string>
+    <string name="widget_apps_open_more_apps">Buka Aplikasi lainnya di App Toolkit</string>
+    <string name="widget_apps_refresh">Segarkan</string>
     <string name="widget_apps_title">Aplikasi oleh Mihai-Cristian Condrea</string>
 </resources>

@@ -22,9 +22,6 @@ internal object AppInteractionGa4Contract {
     const val SOURCE = "source"
     const val INTERACTION = "interaction"
     const val PACKAGE_NAME = "package_name"
-    const val APP_NAME = "app_name"
     const val APP_CATEGORY_ID = "app_category_id"
-    const val APP_CATEGORY_LABEL = "app_category_label"
-    const val INTERACTION_CONTEXT = "interaction_context"
-    val requiredParams = setOf(SOURCE, INTERACTION, PACKAGE_NAME, APP_NAME)
+    val requiredParams = setOf(SOURCE, INTERACTION, PACKAGE_NAME)
 }

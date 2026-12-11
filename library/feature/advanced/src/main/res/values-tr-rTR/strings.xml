@@ -16,12 +16,11 @@
   -->
 <resources>
     <string name="bug_report">Hata raporu</string>
-    <string name="cache_cleared_success">Önbellek başarıyla temizlendi</string>
-    <string name="cache_management">Önbellek yönetimi</string>
-    <string name="clear_cache">Önbelleği temizle</string>
+    <string name="storage_management">Depolama</string>
+    <string name="storage_and_cache">Depolama ve önbellek</string>
     <string name="error_reporting">Hata raporlama</string>
     <string name="summary_preference_settings_bug_report">Hata raporları ve istekleri GitHub sorunlar sayfasına gönderin</string>
-    <string name="summary_preference_settings_clear_cache">Geçici uygulama verilerini temizle.</string>
+    <string name="summary_preference_settings_storage">Android ayarlarında uygulama depolama alanını ve önbelleğini yönetin.</string>
     <string name="advanced">Gelişmiş</string>
     <string name="developer_options">Geliştirici seçenekleri</string>
     <string name="summary_preference_settings_developer_options">Başlangıç sayfasını, gezinme düzenini ve animasyonları test edin</string>

@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
 
 internal object OnboardingEventNames {
     /** Recommended event when the onboarding tutorial begins. */
@@ -28,7 +27,4 @@ internal object OnboardingEventNames {
 
     /** Custom event emitted when a step or page is viewed in the onboarding carousel. */
     const val STEP_VIEW: String = "onboarding_step_view"
-
-    /** Custom action event for discrete buttons and choices. */
-    const val ACTION: String = SettingsAnalytics.Events.ACTION
 }

@@ -17,8 +17,9 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.mappers
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.GroupedItemPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.models.DeviceInfo
+import io.mockk.mockk
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.data.models.AboutInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutItemAction
@@ -26,7 +27,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutItemKey
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
 class AboutMappersTest {
@@ -36,12 +36,13 @@ class AboutMappersTest {
         appVersionCode = 1,
         appToolkitVersion = "3.0.0-test",
         googlePlayServicesVersion = "24.01.12",
-        deviceInfo = "device-info",
+        deviceInfo = mockk<DeviceInfo>(relaxed = true),
+        isDebugBuild = false,
     )
 
     @Test
     fun `maps full about info to ordered items`() {
-        val items = aboutInfo.toAboutItems()
+        val items = aboutInfo.toAboutItems { "device-info" }
 
         assertEquals(
             listOf(
@@ -57,23 +58,18 @@ class AboutMappersTest {
             items.map { it.key },
         )
 
-        val appName = items.preference(AboutItemKey.APP_NAME)
-        assertEquals(GroupedItemPosition.FIRST, appName.position)
-
         val buildVersion = items.preference(AboutItemKey.APP_BUILD_VERSION)
         assertEquals("1.0 (1)", (buildVersion.summary as UiText.DynamicString).content)
 
         val licenses = items.preference(AboutItemKey.OSS_LICENSES)
-        assertEquals(GroupedItemPosition.LAST, licenses.position)
         assertEquals(AboutItemAction.OpenLicenses, licenses.action)
     }
 
     @Test
     fun `device info item carries the displayed report as its copy payload`() {
-        val deviceInfoItem = aboutInfo.toAboutItems().preference(AboutItemKey.DEVICE_INFO)
+        val deviceInfoItem = aboutInfo.toAboutItems { "device-info" }.preference(AboutItemKey.DEVICE_INFO)
 
         assertEquals("device-info", (deviceInfoItem.summary as UiText.DynamicString).content)
-        assertEquals(GroupedItemPosition.SINGLE, deviceInfoItem.position)
         assertEquals(
             AboutItemAction.CopyToClipboard(
                 label = UiText.StringResource(R.string.device_info),
@@ -86,7 +82,7 @@ class AboutMappersTest {
 
     @Test
     fun `version rows copy their own value without a custom confirmation`() {
-        val items = aboutInfo.toAboutItems()
+        val items = aboutInfo.toAboutItems { "device-info" }
 
         assertEquals(
             AboutItemAction.CopyToClipboard(
@@ -106,22 +102,25 @@ class AboutMappersTest {
 
     @Test
     fun `omits google play services when it is not installed`() {
-        val items = aboutInfo.copy(googlePlayServicesVersion = null).toAboutItems()
+        val items = aboutInfo.copy(googlePlayServicesVersion = null).toAboutItems { "device-info" }
 
         assertTrue(items.none { it.key == AboutItemKey.GOOGLE_PLAY_SERVICES_VERSION })
-        assertEquals(GroupedItemPosition.LAST, items.preference(AboutItemKey.OSS_LICENSES).position)
+        assertEquals(
+            AboutItemKey.OSS_LICENSES,
+            items.takeWhile { it.key != AboutItemKey.HEADER_DEVICE_INFO }.last().key,
+        )
     }
 
     @Test
     fun `omits the toolkit version when it is blank`() {
-        val items = aboutInfo.copy(appToolkitVersion = "").toAboutItems()
+        val items = aboutInfo.copy(appToolkitVersion = "").toAboutItems { "device-info" }
 
         assertTrue(items.none { it.key == AboutItemKey.APP_TOOLKIT_VERSION })
     }
 
     @Test
     fun `omits the device info section when there is nothing to show`() {
-        val items = aboutInfo.copy(deviceInfo = "   ").toAboutItems()
+        val items = aboutInfo.toAboutItems { "   " }
 
         assertTrue(items.none { it.key == AboutItemKey.HEADER_DEVICE_INFO })
         assertTrue(items.none { it.key == AboutItemKey.DEVICE_INFO })
@@ -131,7 +130,7 @@ class AboutMappersTest {
     /** A row that looked clickable but did nothing is what made most of this screen seem broken. */
     @Test
     fun `every row that shows a value copies it, except licenses and the build version`() {
-        val items = aboutInfo.toAboutItems()
+        val items = aboutInfo.toAboutItems { "device-info" }
         val preferences = items.filterIsInstance<AboutItem.Preference>()
 
         val notCopyable = preferences
@@ -144,13 +143,13 @@ class AboutMappersTest {
         )
         assertEquals(
             AboutItemAction.OpenLicenses,
-            preferences.first { it.key == AboutItemKey.OSS_LICENSES }.action
+            preferences.first { it.key == AboutItemKey.OSS_LICENSES }.action,
         )
     }
 
     @Test
     fun `the app name row copies the name itself`() {
-        val appName = aboutInfo.toAboutItems().preference(AboutItemKey.APP_NAME)
+        val appName = aboutInfo.toAboutItems { "device-info" }.preference(AboutItemKey.APP_NAME)
 
         val action = appName.action as AboutItemAction.CopyToClipboard
         assertEquals(appName.title, action.text)
@@ -158,18 +157,18 @@ class AboutMappersTest {
 
     @Test
     fun `the build version row feeds the version tap counter and copies nothing`() {
-        val buildVersion = aboutInfo.toAboutItems().preference(AboutItemKey.APP_BUILD_VERSION)
+        val buildVersion = aboutInfo.toAboutItems { "device-info" }.preference(AboutItemKey.APP_BUILD_VERSION)
 
         assertTrue(buildVersion.countsVersionTap)
         assertEquals(UiText.DynamicString("1.0 (1)"), buildVersion.summary)
-        assertNull(buildVersion.action)
+        assertEquals(AboutItemAction.VersionTap, buildVersion.action)
     }
 
     @Test
     fun `no other row feeds the version tap counter`() {
-        val counting = aboutInfo.toAboutItems()
+        val counting = aboutInfo.toAboutItems { "device-info" }
             .filterIsInstance<AboutItem.Preference>()
-            .filter { it.countsVersionTap }
+            .filter { it.action == AboutItemAction.VersionTap }
             .map { it.key }
 
         assertEquals(listOf(AboutItemKey.APP_BUILD_VERSION), counting)

@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">स्वचालित रूप से कभी चालू नहीं होगी</string>
     <string name="will_turn_on_automatically_by_system">सिस्टम द्वारा स्वचालित रूप से चालू हो जाएगी</string>
     <string name="display">डिस्प्ले</string>
+    <string name="dialog_info_language">अपनी पसंदीदा भाषा के साथ अपना अनुभव वैयक्तिकृत करें। कोई भी भाषा परिवर्तन तुरंत प्रभाव में आता है।</string>
+    <string name="dialog_info_startup">यह प्रारंभिक स्क्रीन को कॉन्फ़िगर करता है जो उपयोगकर्ता को ऐप लॉन्च करते समय प्रस्तुत की जाती है।</string>
+    <string name="dialog_language_subtitle">अपनी पसंदीदा भाषा चुनें</string>
+    <string name="dialog_startup_subtitle">अपना पसंदीदा स्टार्टअप पेज चुनें</string>
+    <string name="select_language_title">भाषा चुनें</string>
+    <string name="startup_page">स्टार्टअप पेज</string>
 </resources>

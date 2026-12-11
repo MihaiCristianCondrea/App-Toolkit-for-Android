@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import kotlinx.coroutines.flow.Flow
 
@@ -32,7 +33,7 @@ interface ThemePreferencesRepository {
     /** The stored appearance, with defaults filled in for anything never set. */
     val preferencesState: Flow<ThemePreferencesState>
 
-    val themeMode: Flow<String>
+    val themeMode: Flow<ThemeMode>
 
     val dynamicColors: Flow<Boolean>
 
@@ -41,7 +42,7 @@ interface ThemePreferencesRepository {
      *
      * Turns AMOLED off when moving to the light theme, where a true-black surface has no meaning.
      */
-    suspend fun selectThemeMode(mode: String)
+    suspend fun selectThemeMode(mode: ThemeMode)
 
     suspend fun setAmoledMode(enabled: Boolean)
 

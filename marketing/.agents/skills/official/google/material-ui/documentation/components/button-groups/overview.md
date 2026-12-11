@@ -33,12 +33,12 @@ _Button groups can contain buttons and icon buttons_
 
 ### STATUS_TABLE
 
-| Type | Resource | Status | URL |
-| --- | --- | --- | --- |
-| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE | https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#button-groups |
-| LIT_IMPLEMENTATION | Web: Expressive | UNAVAILABLE |  |
-| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive | AVAILABLE | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#ButtonGroup(androidx.compose.ui.Modifier,kotlin.Float,androidx.compose.foundation.layout.Arrangement.Horizontal,kotlin.Function1) |
-| FIGMA | Design Kit (Figma) | AVAILABLE | https://www.figma.com/community/file/1035203688168086460 |
+| Type                   | Resource                                | Status      | URL                                                                                                                                                                                                                         |
+|------------------------|-----------------------------------------|-------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ANDROID_IMPLEMENTATION | Android Views (MDC-Android): Expressive | AVAILABLE   | https://github.com/material-components/material-components-android/blob/master/docs/components/Button.md#button-groups                                                                                                      |
+| LIT_IMPLEMENTATION     | Web: Expressive                         | UNAVAILABLE |                                                                                                                                                                                                                             |
+| JETPACK_IMPLEMENTATION | Jetpack Compose: Expressive             | AVAILABLE   | https://developer.android.com/reference/kotlin/androidx/compose/material3/package-summary#ButtonGroup(androidx.compose.ui.Modifier,kotlin.Float,androidx.compose.foundation.layout.Arrangement.Horizontal,kotlin.Function1) |
+| FIGMA                  | Design Kit (Figma)                      | AVAILABLE   | https://www.figma.com/community/file/1035203688168086460                                                                                                                                                                    |
 
 ## M3 Expressive update
 

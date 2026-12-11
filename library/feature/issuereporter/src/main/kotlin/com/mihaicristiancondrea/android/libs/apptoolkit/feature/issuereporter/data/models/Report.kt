@@ -21,7 +21,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 data class Report(
     val title: String,
     val description: String,
-    val deviceInfo: DeviceInfo,
+    val deviceInfo: IssueReportDeviceInfo,
     val extraInfo: ExtraInfo,
     val email: String?,
 )

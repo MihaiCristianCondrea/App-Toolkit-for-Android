@@ -17,65 +17,165 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.quicksettings
 
-import android.content.Context
+import android.app.StatusBarManager
 import android.content.ComponentName
+import android.content.Context
+import android.graphics.drawable.Icon
 import android.os.Build
 import android.provider.Settings
 import androidx.annotation.ChecksSdkIntAtLeast
+import androidx.annotation.RequiresApi
 import androidx.core.content.edit
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.QuickSettingsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.constants.TileServiceRequests
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services.models.TileServiceRequest
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
+import java.util.concurrent.atomic.AtomicBoolean
+import java.util.function.Consumer
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 
 class AndroidQuickSettingsTilesLocalDataSource(
     private val context: Context,
-    private val tileComponents: Map<String, String>,
-    private val dispatchers: DispatcherProvider = StandardDispatchers(),
+    private val tileRequests: Map<String, TileServiceRequest> = TileServiceRequests.ALL,
+    dispatchers: DispatcherProvider = StandardDispatchers(),
+    private val sdkIntProvider: () -> Int = { Build.VERSION.SDK_INT },
 ) : QuickSettingsTilesLocalDataSource {
+
     @get:ChecksSdkIntAtLeast(api = Build.VERSION_CODES.TIRAMISU)
     override val supportsAddTileRequest: Boolean
-        get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+        get() = sdkIntProvider() >= Build.VERSION_CODES.TIRAMISU
+
+    /**
+     * Runs one storage task at a time on the IO dispatcher, so membership writes apply in order and
+     * [activeTileComponents] sees every write enqueued before it.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private val storageDispatcher = dispatchers.io.limitedParallelism(1)
+    private val storageScope = CoroutineScope(SupervisorJob() + storageDispatcher)
 
     private val addedTiles by lazy {
-        context.getSharedPreferences("quick_settings_tiles", Context.MODE_PRIVATE)
+        context.getSharedPreferences(QuickSettingsConstants.PREFERENCES_NAME, Context.MODE_PRIVATE)
     }
 
     /**
-     * Records whether [componentName] is in Quick Settings.
+     * Records whether [componentName] is in Quick Settings on a serialized IO dispatcher.
      *
-     * A tile reports this every time System UI starts listening, which is every time the shade
-     * opens, so the value is only written when it changes.
+     * Runs on a data-source-owned scope so service teardown in `TileService.onDestroy` cannot
+     * cancel or reorder a trailing `onTileRemoved` update. A tile also reports membership every
+     * time System UI starts listening, so unchanged values are skipped.
      */
     override fun recordTileAdded(componentName: String, added: Boolean) {
-        val key = componentName
-        if (addedTiles.contains(key) && addedTiles.getBoolean(key, !added) == added) return
-        addedTiles.edit { putBoolean(key, added) }
+        storageScope.launch {
+            persistTileAdded(componentName = componentName, added = added)
+        }
     }
 
-    override suspend fun activeTileComponents(): Set<String> = withContext(dispatchers.io) {
+    private fun persistTileAdded(componentName: String, added: Boolean) {
+        if (addedTiles.contains(componentName) && addedTiles.getBoolean(componentName, !added) == added) {
+            return
+        }
+        addedTiles.edit(commit = true) { putBoolean(componentName, added) }
+    }
+
+    override suspend fun activeTileComponents(): Set<String> = withContext(storageDispatcher) {
         mergeActiveTileComponents(
             systemTiles = readSystemTiles(),
             recorded = addedTiles.all,
         )
     }
 
+    override fun componentName(requestKey: String): String? =
+        tileRequests[requestKey]?.componentName(context)?.flattenToString()
+
+    override suspend fun requestAddTile(requestKey: String): TileRequestResult {
+        if (supportsAddTileRequest) {
+            val request = tileRequests[requestKey] ?: return TileRequestResult.Unavailable
+            return requestAddTileOnTiramisu(request = request)
+        }
+        return TileRequestResult.Unsupported
+    }
+
+    @RequiresApi(Build.VERSION_CODES.TIRAMISU)
+    private suspend fun requestAddTileOnTiramisu(
+        request: TileServiceRequest,
+    ): TileRequestResult {
+        val statusBarManager = context.getSystemService(StatusBarManager::class.java)
+            ?: return TileRequestResult.Failed
+        val componentName = request.componentName(context)
+        val flattenedComponent = componentName.flattenToString()
+
+        return suspendCancellableCoroutine { continuation ->
+            val completed = AtomicBoolean(false)
+            val callback = Consumer<Int> { resultCode ->
+                if (!completed.compareAndSet(false, true)) return@Consumer
+                if (!continuation.isActive) return@Consumer
+                continuation.resume(
+                    mapStatusBarResult(
+                        resultCode = resultCode,
+                        componentName = flattenedComponent,
+                    ),
+                )
+            }
+            try {
+                statusBarManager.requestAddTileService(
+                    componentName,
+                    context.getString(request.labelResId),
+                    Icon.createWithResource(context, request.iconResId),
+                    context.mainExecutor,
+                    callback,
+                )
+            } catch (_: SecurityException) {
+                if (completed.compareAndSet(false, true) && continuation.isActive) {
+                    continuation.resume(TileRequestResult.Failed)
+                }
+            } catch (_: IllegalArgumentException) {
+                if (completed.compareAndSet(false, true) && continuation.isActive) {
+                    continuation.resume(TileRequestResult.Failed)
+                }
+            }
+        }
+    }
+
     private fun readSystemTiles(): Set<String>? = try {
-        Settings.Secure.getString(context.contentResolver, SYSUI_QS_TILES)?.let { specs ->
+        Settings.Secure.getString(
+            context.contentResolver,
+            QuickSettingsConstants.SYSUI_QS_TILES_SETTING,
+        )?.let { specs ->
             specs.split(',').mapNotNull { spec ->
-                val component = spec.trim().removePrefix("custom(").removeSuffix(")")
+                val component = spec.trim()
+                    .removePrefix(QuickSettingsConstants.CUSTOM_TILE_PREFIX)
+                    .removeSuffix(QuickSettingsConstants.CUSTOM_TILE_SUFFIX)
                 ComponentName.unflattenFromString(component)?.flattenToString()
             }.toSet()
         }
     } catch (_: SecurityException) {
         null
     }
+}
 
-    override fun componentName(requestKey: String): String? =
-        tileComponents[requestKey]
+@RequiresApi(Build.VERSION_CODES.TIRAMISU)
+internal fun mapStatusBarResult(
+    resultCode: Int,
+    componentName: String,
+): TileRequestResult = when (resultCode) {
+    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED ->
+        TileRequestResult.Added(componentName = componentName)
 
-    private companion object {
-        const val SYSUI_QS_TILES = "sysui_qs_tiles"
-    }
+    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED ->
+        TileRequestResult.AlreadyAdded(componentName = componentName)
+
+    StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED ->
+        TileRequestResult.Declined
+
+    else -> TileRequestResult.Failed
 }
 
 /**

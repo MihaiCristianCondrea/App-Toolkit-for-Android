@@ -19,17 +19,17 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui
 
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.repositories.AdsSettingsRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.UiText
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.repositories.AdsSettingsRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.ADS_SETTINGS_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsPreferenceKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdsSettingsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.contracts.AdsSettingsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsPreferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.exceptions.ConsentException
@@ -128,7 +128,7 @@ class AdsSettingsViewModelTest {
             val preferences = assertIs<Loadable.Failed>(viewModel.state.value.preferences)
             assertEquals(R.string.error_ads_settings_storage, preferences.message.resourceId)
             assertTrue(preferences.retryable)
-            assertTrue(telemetryRepository.loggedEvents.any { it.name == "vm_op_error" })
+            assertTrue(telemetryRepository.failedOperations().isNotEmpty())
         }
 
     @Test
@@ -165,13 +165,13 @@ class AdsSettingsViewModelTest {
             assertTrue(viewModel.messages.value.isEmpty())
 
             val toggleEvent = telemetryRepository.loggedEvents.single {
-                it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                it.name == SettingsAnalytics.Events.SETTING_CHANGE
             }
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsPreferenceKeys.DISPLAY_ADS),
-                    SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "false"),
+                    SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.DISPLAY_ADS),
+                    SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "false"),
                 ),
                 toggleEvent.params,
             )
@@ -190,13 +190,13 @@ class AdsSettingsViewModelTest {
             assertTrue(preferences.value.reduceAds)
 
             val toggleEvent = telemetryRepository.loggedEvents.single {
-                it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                it.name == SettingsAnalytics.Events.SETTING_CHANGE
             }
             assertEquals(
                 mapOf(
                     SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADS_SETTINGS_SCREEN_NAME),
-                    SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdsPreferenceKeys.REDUCE_ADS),
-                    SettingsAnalytics.Params.ENABLED to AnalyticsValue.Str(value = "true"),
+                    SettingsAnalytics.Params.SETTING to AnalyticsValue.Str(value = AdsSettingsPreferenceKeys.REDUCE_ADS),
+                    SettingsAnalytics.Params.SETTING_VALUE to AnalyticsValue.Str(value = "true"),
                 ),
                 toggleEvent.params,
             )
@@ -222,7 +222,7 @@ class AdsSettingsViewModelTest {
             assertEquals(R.string.error_ads_settings_storage, message.text.resourceId)
             assertTrue(
                 telemetryRepository.loggedEvents.none {
-                    it.name == SettingsAnalytics.Events.PREFERENCE_TOGGLE
+                    it.name == SettingsAnalytics.Events.SETTING_CHANGE
                 },
             )
         }
@@ -300,8 +300,22 @@ class AdsSettingsViewModelTest {
         }
     }
 
+    @Test
+    fun `the privacy options row shows only while UMP requires it`() =
+        runTest(dispatcherExtension.testDispatcher) {
+            val consentRepository = FakeConsentRepository()
+            val viewModel = createViewModel(FakeAdsSettingsRepository(), consentRepository)
+            dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(false, viewModel.state.value.showPrivacyOptions)
+
+            consentRepository.isPrivacyOptionsRequired.value = true
+            dispatcherExtension.testDispatcher.scheduler.advanceUntilIdle()
+            assertEquals(true, viewModel.state.value.showPrivacyOptions)
+        }
+
     private class FakeConsentRepository(
         private val failure: Throwable? = null,
+        override val isPrivacyOptionsRequired: MutableStateFlow<Boolean> = MutableStateFlow(false),
     ) : ConsentRepository {
         val showIfRequiredCalls = mutableListOf<Boolean>()
 

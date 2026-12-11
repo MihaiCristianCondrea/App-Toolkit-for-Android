@@ -24,6 +24,8 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -31,16 +33,21 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.CoinFlipToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.CounterToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.DiceRollToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.RandomNumberToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.WheelToolUiState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.style.LocalAdsEnabled
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.analytics.LocalTelemetry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.EntranceStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -50,6 +57,8 @@ import kotlin.test.assertTrue
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36], qualifiers = "w430dp-h2200dp")
 class OverviewAdPlacementTest {
+    private val catalogue = Loadable.Ready(value = ToolkitTileCatalogue.CATEGORIES.toToolkitTileCategories())
+
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun measureAdSeparatesConversionFromCounting() {
@@ -69,13 +78,27 @@ class OverviewAdPlacementTest {
     }
 
     @Test fun measureSearchHidesTheAd() {
-        render { measure("unit") }
+        val query = mutableStateOf(" compass ")
+        render { measure(query.value) }
+        compose.onNodeWithText("Compass").assertIsDisplayed()
         compose.onNodeWithTag("overview-ad").assertDoesNotExist()
+        compose.runOnIdle { query.value = "DiCe" }
+        compose.onNodeWithText("Dice Roll").assertIsDisplayed()
+        compose.runOnIdle { query.value = "  " }
+        compose.onNodeWithTag("overview-ad").assertIsDisplayed()
     }
 
     @Test fun playSearchHidesTheAd() {
-        render { play("dice") }
+        val query = mutableStateOf("compass")
+        render { play(query.value) }
+        compose.onNodeWithText("Compass").assertIsDisplayed()
         compose.onNodeWithTag("overview-ad").assertDoesNotExist()
+        compose.runOnIdle { query.value = "ruler" }
+        compose.onNodeWithText("Ruler").assertIsDisplayed()
+        compose.runOnIdle { query.value = "no matching tools xyz" }
+        compose.onNodeWithText(compose.activity.getString(R.string.tiles_filter_empty)).assertIsDisplayed()
+        compose.runOnIdle { query.value = "" }
+        compose.onNodeWithTag("overview-ad").assertIsDisplayed()
     }
 
     private fun render(content: @Composable () -> Unit) {
@@ -94,12 +117,18 @@ class OverviewAdPlacementTest {
     }
 
     @Composable private fun measure(query: String = "") {
-        NumbersScreenContent(CounterToolUiState(), PaddingValues(), searchQuery = query,
-            overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) })
+        MeasureScreenContent(
+            counterState = CounterToolUiState(),
+            contentPadding = PaddingValues(),
+            searchQuery = query,
+            searchCatalogue = catalogue,
+            overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) },
+        )
     }
 
     @Composable private fun play(query: String = "") {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues(), searchQuery = query,
+            searchCatalogue = catalogue,
             overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) })
     }
 }

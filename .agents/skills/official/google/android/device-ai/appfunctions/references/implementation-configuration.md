@@ -1,12 +1,10 @@
-Specialized instructions for generating Kotlin implementations of AppFunctions,
-handling system-wide configuration, and managing build dependencies.
+Specialized instructions for generating Kotlin implementations of AppFunctions, handling system-wide configuration, and managing build dependencies.
 
 ## Instructions
 
 ### Step 1: Configure Gradle dependencies and KSP
 
-Add the following to `build.gradle.kts`. App Functions requires the KSP (Kotlin
-Symbol Processing) plugin.
+Add the following to `build.gradle.kts`. App Functions requires the KSP (Kotlin Symbol Processing) plugin.
 
 1. **Version check** : Use library version `1.0.0-beta01` or later from maven.google.com.
 2. **Version catalog** : The following snippet uses version catalog aliases for `androidx.appfunctions:appfunctions` and `androidx.appfunctions:appfunctions-compiler`. Add both to `libs.versions.toml`. Without a version catalog, declare the coordinates and version directly.
@@ -25,13 +23,7 @@ ksp(libs.androidx.appfunctions.compiler)
 
 ### Step 2: Set up app metadata XML
 
-Describe the app's capabilities to the LLM by defining
-`res/xml/app_metadata.xml`. Write the app description in the
-`appfn:instructions` attribute, as described in the KDoc refinement step.
-Before 1.0.0-beta01, this attribute was `appfn:description`. The optional
-`appfn:displayDescription` attribute references a string resource with a
-short, user-visible summary of what the app's functions let agents do.
-Define that resource, or omit the attribute.
+Describe the app's capabilities to the LLM by defining `res/xml/app_metadata.xml`. Write the app description in the `appfn:instructions` attribute, as described in the KDoc refinement step. Before 1.0.0-beta01, this attribute was `appfn:description`. The optional `appfn:displayDescription` attribute references a string resource with a short, user-visible summary of what the app's functions let agents do. Define that resource, or omit the attribute.
 
 
 ```xml
@@ -46,8 +38,7 @@ Define that resource, or omit the attribute.
 
 <br />
 
-Register the service and reference the app metadata in `AndroidManifest.xml`
-within the `<application>` tag:
+Register the service and reference the app metadata in `AndroidManifest.xml` within the `<application>` tag:
 
 
 ```xml
@@ -73,10 +64,7 @@ within the `<application>` tag:
 
 <br />
 
-Set `android:name` to the class that KSP generates from the `serviceName` of
-the `@AppFunctionServiceEntryPoint` class in Step 4, in that class's package.
-Set the `android.app.appfunctions.v2` value to its `appFunctionXmlFileName`
-plus `.xml`.
+Set `android:name` to the class that KSP generates from the `serviceName` of the `@AppFunctionServiceEntryPoint` class in Step 4, in that class's package. Set the `android.app.appfunctions.v2` value to its `appFunctionXmlFileName` plus `.xml`.
 
 ### Step 3: Implement functions
 
@@ -120,18 +108,11 @@ When generating Kotlin code for AppFunctions, you MUST adhere to these rules:
 
 ### Step 4: Set up dependency injection and service entry points
 
-In version 1.0.0-alpha10 and later, App Functions use the compile-time
-`@AppFunctionServiceEntryPoint` architecture. Create an abstract class extending
-`AppFunctionService` annotated with `@AppFunctionServiceEntryPoint`. KSP
-generates the concrete service class and XML schema. Declare only one entry
-point class: before `Build.VERSION_CODES.CINNAMON_BUN`, Android allows only
-one service per app to handle the
-`android.app.appfunctions.AppFunctionService` action.
+In version 1.0.0-alpha10 and later, App Functions use the compile-time `@AppFunctionServiceEntryPoint` architecture. Create an abstract class extending `AppFunctionService` annotated with `@AppFunctionServiceEntryPoint`. KSP generates the concrete service class and XML schema. Declare only one entry point class: before `Build.VERSION_CODES.CINNAMON_BUN`, Android allows only one service per app to handle the `android.app.appfunctions.AppFunctionService` action.
 
 #### Recommended approach with Hilt
 
-Annotate your service with `@AndroidEntryPoint` and inject your data
-repositories or use cases using standard `@Inject internal lateinit var`:
+Annotate your service with `@AndroidEntryPoint` and inject your data repositories or use cases using standard `@Inject internal lateinit var`:
 
 
 ```kotlin
@@ -159,12 +140,7 @@ abstract class BaseAppFunctionServiceHeader : AppFunctionService() {
 
 #### Framework-agnostic approach with alternative dependency injection or service locators
 
-While Hilt is recommended, many Android applications implement AppFunctions with
-alternative dependency injection frameworks (like Koin, Anvil, or manual Service
-Locators). Because `AppFunctionService` inherits from Android
-`android.app.Service` (and therefore `Context`), you are able access your
-application's DI container directly through `applicationContext` in property
-getters or during service lifecycle execution:
+While Hilt is recommended, many Android applications implement AppFunctions with alternative dependency injection frameworks (like Koin, Anvil, or manual Service Locators). Because `AppFunctionService` inherits from Android `android.app.Service` (and therefore `Context`), you are able access your application's DI container directly through `applicationContext` in property getters or during service lifecycle execution:
 
 
 ```kotlin
@@ -196,12 +172,7 @@ abstract class BaseAppFunctionServiceLocator : AppFunctionService() {
 
 ### Step 5: Architectural cleanliness
 
-Don't attempt to make an AppFunction class or method OS-agnostic---AppFunctions
-are inherently part of the Android platform integration in
-`androidx.appfunctions`. For architectural cleanliness, use existing
-application functionality (such as existing repositories, use cases, or domain
-orchestrators) to execute the behavior within the `@AppFunctionDeclaration`
-methods rather than creating redundant abstraction layers around the OS service.
+Don't attempt to make an AppFunction class or method OS-agnostic---AppFunctions are inherently part of the Android platform integration in `androidx.appfunctions`. For architectural cleanliness, use existing application functionality (such as existing repositories, use cases, or domain orchestrators) to execute the behavior within the `@AppFunctionDeclaration` methods rather than creating redundant abstraction layers around the OS service.
 
 <br />
 
@@ -209,18 +180,11 @@ methods rather than creating redundant abstraction layers around the OS service.
 
 ### KSP compliance for serializables
 
-**Critical constraints** : For `@AppFunctionSerializable` data classes, KSP
-only extracts documentation if it's written as inline KDoc directly for each
-property definition. Don't use class-level `@param` or `@property` tags.
-Declare every primary constructor parameter as a `val` property, and keep the
-primary constructor public. Other constructor parameters cause a compiler
-error.
+**Critical constraints** : For `@AppFunctionSerializable` data classes, KSP only extracts documentation if it's written as inline KDoc directly for each property definition. Don't use class-level `@param` or `@property` tags. Declare every primary constructor parameter as a `val` property, and keep the primary constructor public. Other constructor parameters cause a compiler error.
 
 ### Package integrity
 
-The `@AppFunctionDeclaration` annotation, `AppFunctionService`, and
-`AppFunctionName` are located in `androidx.appfunctions`. Before 1.0.0-beta01,
-`AppFunctionName` was in `androidx.appfunctions.metadata`.
+The `@AppFunctionDeclaration` annotation, `AppFunctionService`, and `AppFunctionName` are located in `androidx.appfunctions`. Before 1.0.0-beta01, `AppFunctionName` was in `androidx.appfunctions.metadata`.
 
 ## Examples
 
@@ -305,11 +269,9 @@ abstract class BaseTaskAppFunctionService : AppFunctionService() {
 
 ### Error: Build fails after adding or upgrading the library
 
-**Cause** : An annotation omits `isDescribedByKDoc`, which has no default value
-since 1.0.0-beta01, or the module's `compileSdk` is lower than 37.
+**Cause** : An annotation omits `isDescribedByKDoc`, which has no default value since 1.0.0-beta01, or the module's `compileSdk` is lower than 37.
 
-**Solution** : Set `isDescribedByKDoc = true` on every `@AppFunctionDeclaration`
-and `@AppFunctionSerializable`, and set `compileSdk` to 37 or higher.
+**Solution** : Set `isDescribedByKDoc = true` on every `@AppFunctionDeclaration` and `@AppFunctionSerializable`, and set `compileSdk` to 37 or higher.
 
 ### Error: "AppFunction unavailable" or "Metadata missing"
 

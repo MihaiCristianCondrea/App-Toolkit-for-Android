@@ -31,4 +31,10 @@
     <string name="will_never_turn_on_automatically">Hiçbir zaman otomatik olarak açılmayacak</string>
     <string name="will_turn_on_automatically_by_system">Sistem tarafından otomatik olarak açılacak</string>
     <string name="display">Ekran</string>
+    <string name="dialog_info_language">Tercih ettiğiniz dille deneyiminizi kişiselleştirin</string>
+    <string name="dialog_info_startup">Uygulamanın açılışında kullanıcılara sunulan başlangıç ekranını yapılandırır.</string>
+    <string name="dialog_language_subtitle">Tercih ettiğiniz dili seçin</string>
+    <string name="dialog_startup_subtitle">Tercih ettiğiniz başlangıç sayfasını seçin</string>
+    <string name="select_language_title">Dil seç</string>
+    <string name="startup_page">Başlangıç sayfası</string>
 </resources>

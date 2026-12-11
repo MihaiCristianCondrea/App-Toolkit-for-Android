@@ -110,10 +110,10 @@ _Avoid focusing on the carousel container_
 
 ## Keyboard navigation
 
-| Keys | Actions |
-| --- | --- |
-| **Tab** or **Arrows** | Moves to the previous or next carousel item |
-| **Space** or **Enter** | Activates the focused carousel item |
+| Keys                   | Actions                                     |
+|------------------------|---------------------------------------------|
+| **Tab** or **Arrows**  | Moves to the previous or next carousel item |
+| **Space** or **Enter** | Activates the focused carousel item         |
 
 ## Labeling elements
 

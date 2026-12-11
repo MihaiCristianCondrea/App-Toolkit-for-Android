@@ -44,9 +44,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.ui.SizeConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.extensions.context.openUrl
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.icons.ToolkitIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
@@ -131,15 +131,15 @@ internal fun ChangelogDialogContent(
         modifier = modifier
             .fillMaxHeight()
             .padding(
-                start = SizeConstants.LargeSize,
-                end = SizeConstants.LargeSize,
-                bottom = SizeConstants.LargeSize,
+                start = MaterialTheme.spacing.large,
+                end = MaterialTheme.spacing.large,
+                bottom = MaterialTheme.spacing.large,
             ),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(bottom = SizeConstants.LargeSize),
+                .padding(bottom = MaterialTheme.spacing.large),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(imageVector = Icons.Outlined.NewReleases, contentDescription = null)
@@ -153,7 +153,7 @@ internal fun ChangelogDialogContent(
                 GeneralButton(
                     style = GeneralButtonStyle.Text,
                     onClick = onOpenReleases,
-                    icon = ToolkitIcon.Vector(imageVector = Icons.Outlined.Info),
+                    icon = IconSource.Vector(imageVector = Icons.Outlined.Info),
                     contentDescription = stringResource(id = R.string.changelog_all_releases),
                 )
             }
@@ -164,7 +164,24 @@ internal fun ChangelogDialogContent(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            ChangelogBody(releases = releases)
+            ScreenStateHandler(
+                state = releases,
+                showAd = false,
+                onLoading = {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.Center,
+                    ) {
+                        CircularWavyProgressIndicator()
+                        LargeHorizontalSpacer()
+                        Text(text = stringResource(id = R.string.loading_changelog_message))
+                    }
+                },
+                onEmpty = { Text(text = stringResource(id = R.string.no_new_updates_message)) },
+                onError = { failure -> Text(text = failure.message.asString()) },
+            ) { ready ->
+                ChangelogReleaseList(releases = ready.value)
+            }
         }
         GeneralButton(
             modifier = Modifier.fillMaxWidth(),
@@ -176,27 +193,5 @@ internal fun ChangelogDialogContent(
                 stringResource(id = CoreUiR.string.done_button_content_description)
             },
         )
-    }
-}
-
-@Composable
-private fun ChangelogBody(releases: Loadable<ImmutableList<ChangelogRelease>>) {
-    ScreenStateHandler(
-        state = releases,
-        showAd = false,
-        onLoading = {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center,
-            ) {
-                CircularWavyProgressIndicator()
-                LargeHorizontalSpacer()
-                Text(text = stringResource(id = R.string.loading_changelog_message))
-            }
-        },
-        onEmpty = { Text(text = stringResource(id = R.string.no_new_updates_message)) },
-        onError = { failure -> Text(text = failure.message.asString()) },
-    ) { ready ->
-        ChangelogReleaseList(releases = ready.value)
     }
 }

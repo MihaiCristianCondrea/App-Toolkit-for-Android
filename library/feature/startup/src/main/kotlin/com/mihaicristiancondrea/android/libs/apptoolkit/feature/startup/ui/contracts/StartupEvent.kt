@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.StartupUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 
 /**
@@ -31,4 +32,14 @@ sealed interface StartupEvent {
      * the screen has none, which settles consent at once.
      */
     data class RequestConsent(val host: ConsentHost?) : StartupEvent
+
+    /**
+     * Checks which startup permissions can still be requested and puts them in
+     * [StartupUiState.permissionRequest]. The screen sends it on every resume; the check runs once
+     * per ViewModel.
+     */
+    data object CheckPermissions : StartupEvent
+
+    /** The screen has launched the request in [StartupUiState.permissionRequest]. */
+    data object PermissionsRequested : StartupEvent
 }

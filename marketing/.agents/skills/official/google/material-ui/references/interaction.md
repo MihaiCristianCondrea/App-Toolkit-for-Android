@@ -11,14 +11,14 @@ States show the interaction status of a component or UI element. Six named state
 
 Discriminating rules:
 
-| State | Trigger / meaning | Emphasis |
-|---|---|---|
-| Enabled | Communicates an interactive component or element; uses the default styling for each interactive component | default |
-| Disabled | Communicates an inoperable / non-interactive component or element | color change + reduced elevation |
-| Hover | User has placed/paused a **cursor** above an interactive element | lower-emphasis surface overlay |
-| Focused | User has highlighted an element using an input method such as **keyboard or voice** | higher-emphasis surface overlay |
-| Pressed | User-initiated tap or click via cursor, keyboard, or voice input | high-emphasis; triggers a change in composition |
-| Dragged | User presses and moves an element or component | low emphasis, to avoid distracting users from their task |
+| State    | Trigger / meaning                                                                                         | Emphasis                                                 |
+|----------|-----------------------------------------------------------------------------------------------------------|----------------------------------------------------------|
+| Enabled  | Communicates an interactive component or element; uses the default styling for each interactive component | default                                                  |
+| Disabled | Communicates an inoperable / non-interactive component or element                                         | color change + reduced elevation                         |
+| Hover    | User has placed/paused a **cursor** above an interactive element                                          | lower-emphasis surface overlay                           |
+| Focused  | User has highlighted an element using an input method such as **keyboard or voice**                       | higher-emphasis surface overlay                          |
+| Pressed  | User-initiated tap or click via cursor, keyboard, or voice input                                          | high-emphasis; triggers a change in composition          |
+| Dragged  | User presses and moves an element or component                                                            | low emphasis, to avoid distracting users from their task |
 
 Key takeaways: states have **two visual indicators** to ensure accessibility; states can be **combined** (e.g. selection + hover); apply states **consistently across components**.
 
@@ -45,19 +45,19 @@ Rules:
 
 ### 3. Sizes / variants / configurations
 
-| Item | Value |
-|---|---|
-| State layer size | **40dp** |
+| Item                    | Value    |
+|-------------------------|----------|
+| State layer size        | **40dp** |
 | Interactive target size | **48dp** |
 
 State layer opacity values (fixed percentage per state, applied to the content color):
 
-| State | Opacity |
-|---|---|
-| Hover | **+8%** |
+| State | Opacity  |
+|-------|----------|
+| Hover | **+8%**  |
 | Focus | **+10%** |
 | Press | **+10%** |
-| Drag | **+16%** |
+| Drag  | **+16%** |
 
 (Enabled and Disabled have no state-layer opacity value given.)
 
@@ -101,13 +101,13 @@ State layer opacity values (fixed percentage per state, applied to the content c
 
 #### State inheritance matrix (exact component lists as published)
 
-| State | Inherited by | NOT inherited by |
-|---|---|---|
-| **Disabled** (action, selection, input components) | Buttons, Cards, Checkboxes, Chips, List items, Radio buttons, Switches, Text fields | (communication, containment, navigation, some actions) App bars, Badges, Dialogs, Floating action buttons (FABs), Menus, Navigation bar/drawer/rail, Sheets, Tabs, Tooltips |
-| **Hover** (action, selection, input components) | Buttons, Cards, Checkbox, Chips, Date and time pickers, List items, Slider, Switch, Text fields | (communication, containment, navigation) App bars, Badges, Dialogs, Menus, Navigation bar/drawer/rail, Sheets, Tabs |
-| **Focus** (action, selection, input components) | Buttons, Cards, Checkbox, Chips, Date and time pickers, List items, Selection controls, Text fields | (most communication, containment, navigation) App bars, Badges, Banner, Card, Dialogs, Navigation bar/drawer/rail, Sheets |
-| **Pressed** (action, selection, some containment components) | Buttons, Cards, Checkbox, Chips, List items, Text fields | (communication, navigation, some containment) App bars, Badges, Bottom navigation, Dialogs, Menus, Sheets, Tabs |
-| **Dragged** (some containment and selection components) | Cards, Chips, List items, Sliders | (action, communication, navigation, some containment) App bars, Badges, Buttons, Dialogs, Menus, Navigation bar/drawer/rail |
+| State                                                        | Inherited by                                                                                        | NOT inherited by                                                                                                                                                            |
+|--------------------------------------------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Disabled** (action, selection, input components)           | Buttons, Cards, Checkboxes, Chips, List items, Radio buttons, Switches, Text fields                 | (communication, containment, navigation, some actions) App bars, Badges, Dialogs, Floating action buttons (FABs), Menus, Navigation bar/drawer/rail, Sheets, Tabs, Tooltips |
+| **Hover** (action, selection, input components)              | Buttons, Cards, Checkbox, Chips, Date and time pickers, List items, Slider, Switch, Text fields     | (communication, containment, navigation) App bars, Badges, Dialogs, Menus, Navigation bar/drawer/rail, Sheets, Tabs                                                         |
+| **Focus** (action, selection, input components)              | Buttons, Cards, Checkbox, Chips, Date and time pickers, List items, Selection controls, Text fields | (most communication, containment, navigation) App bars, Badges, Banner, Card, Dialogs, Navigation bar/drawer/rail, Sheets                                                   |
+| **Pressed** (action, selection, some containment components) | Buttons, Cards, Checkbox, Chips, List items, Text fields                                            | (communication, navigation, some containment) App bars, Badges, Bottom navigation, Dialogs, Menus, Sheets, Tabs                                                             |
+| **Dragged** (some containment and selection components)      | Cards, Chips, List items, Sliders                                                                   | (action, communication, navigation, some containment) App bars, Badges, Buttons, Dialogs, Menus, Navigation bar/drawer/rail                                                 |
 
 Note: the Focus "NOT inherited" list as published contains **Card** even though Cards appear in the Focus "inherited" list — reproduced verbatim.
 
@@ -118,10 +118,10 @@ The state layer is an overlay with a fixed opacity per state and **uses the same
 
 An **on color** is a color role used by the content; each container color has its own corresponding on color.
 
-| Enabled container color | Content color | State layer overlay color |
-|---|---|---|
+| Enabled container color | Content color              | State layer overlay color  |
+|-------------------------|----------------------------|----------------------------|
 | **secondary container** | **on secondary container** | **on secondary container** |
-| **surface** | **primary** | **primary** |
+| **surface**             | **primary**                | **primary**                |
 
 ### 9. Do / Don't
 - Do apply states consistently across components.
@@ -149,18 +149,18 @@ Gestures are all the ways people interact with UI elements using **touch**. They
 
 ### 2. Anatomy and types: discriminating rule per gesture
 
-| Gesture | Definition / discriminating rule | Canonical example |
-|---|---|---|
-| **Tap** | Navigate to destinations and interact with elements through touch | Tapping a card opens an article |
-| **Double tap** | Two quick taps to **zoom in and out** of content | Double tapping a photo opens it full screen |
-| **Long press** | Access **additional functionality** by pressing an element for an extended time | Long pressing a list item selects it (reveals a selection checkmark + container color change) |
-| **Scroll and pan** | Slide surfaces vertically, horizontally, or in **any direction** to move through content | Vertical scrolling reveals more content |
-| **Swipe** | Navigate **horizontally** to (a) switch between peer views like tabs, (b) complete actions | Swiping a list item reveals additional actions (swipe right on an email reveals a favorites icon) |
-| **Predictive back** | **Android only.** Swipe left or right on certain components to navigate to a previous destination | Predictive back swipe on a bottom sheet goes back to the previous screen |
-| **Drag** | Move elements around and slide surfaces in and out of view | A list can be reordered by dragging a list item |
-| **Pick up and move** | A **long press and drag** to reorder content | A calendar event picked up and moved to a new time |
-| **Pinch** | Scale surfaces to navigate between screens | Pinch outward → photo full screen; pinch inward → collapse |
-| **Compound gestures** | Users fluidly transition between gestures | Pan + pinch in a map view |
+| Gesture               | Definition / discriminating rule                                                                  | Canonical example                                                                                 |
+|-----------------------|---------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------|
+| **Tap**               | Navigate to destinations and interact with elements through touch                                 | Tapping a card opens an article                                                                   |
+| **Double tap**        | Two quick taps to **zoom in and out** of content                                                  | Double tapping a photo opens it full screen                                                       |
+| **Long press**        | Access **additional functionality** by pressing an element for an extended time                   | Long pressing a list item selects it (reveals a selection checkmark + container color change)     |
+| **Scroll and pan**    | Slide surfaces vertically, horizontally, or in **any direction** to move through content          | Vertical scrolling reveals more content                                                           |
+| **Swipe**             | Navigate **horizontally** to (a) switch between peer views like tabs, (b) complete actions        | Swiping a list item reveals additional actions (swipe right on an email reveals a favorites icon) |
+| **Predictive back**   | **Android only.** Swipe left or right on certain components to navigate to a previous destination | Predictive back swipe on a bottom sheet goes back to the previous screen                          |
+| **Drag**              | Move elements around and slide surfaces in and out of view                                        | A list can be reordered by dragging a list item                                                   |
+| **Pick up and move**  | A **long press and drag** to reorder content                                                      | A calendar event picked up and moved to a new time                                                |
+| **Pinch**             | Scale surfaces to navigate between screens                                                        | Pinch outward → photo full screen; pinch inward → collapse                                        |
+| **Compound gestures** | Users fluidly transition between gestures                                                         | Pan + pinch in a map view                                                                         |
 
 ### 4. Placement / applicability
 **Predictive back compatible components (exactly 5):** Bottom sheet, Navigation bar, Navigation rail, Search bar, Side sheet.
@@ -189,10 +189,10 @@ Intent: designing for inputs lets people **use the inputs they prefer** — e.g.
 
 ### 2. Anatomy: common features of external inputs
 
-| Device | Common features |
-|---|---|
-| **Mouse** | Left and right click; Mouse wheel; Extra buttons |
-| **Trackpad** | Left and right click; Gestures; Haptics |
+| Device                | Common features                                      |
+|-----------------------|------------------------------------------------------|
+| **Mouse**             | Left and right click; Mouse wheel; Extra buttons     |
+| **Trackpad**          | Left and right click; Gestures; Haptics              |
 | **Physical keyboard** | Replaces virtual keyboard; Media keys; Modifier keys |
 
 ### 5. States and interaction behavior
@@ -201,16 +201,16 @@ Intent: designing for inputs lets people **use the inputs they prefer** — e.g.
 
 Framing: **depending on the input device, designers and developers can implement behaviors that meet standard conventions and user expectations.**
 
-| Input device action | Anticipated behavior |
-|---|---|
-| Mouse and trackpad movement | Show a mouse cursor on the screen |
-| Primary click | Treat mouse clicks differently than touch events |
-| Secondary click | Activate context menus |
-| Hover | Change component states |
-| Highlight | Allow text to be selected by the mouse cursor |
-| Mouse wheel and trackpad two finger drag | Scroll list vertically and horizontally |
-| Trackpad pinch | Zoom an element or page |
-| Physical keyboard | Hide and show on screen keyboard |
+| Input device action                      | Anticipated behavior                             |
+|------------------------------------------|--------------------------------------------------|
+| Mouse and trackpad movement              | Show a mouse cursor on the screen                |
+| Primary click                            | Treat mouse clicks differently than touch events |
+| Secondary click                          | Activate context menus                           |
+| Hover                                    | Change component states                          |
+| Highlight                                | Allow text to be selected by the mouse cursor    |
+| Mouse wheel and trackpad two finger drag | Scroll list vertically and horizontally          |
+| Trackpad pinch                           | Zoom an element or page                          |
+| Physical keyboard                        | Hide and show on screen keyboard                 |
 
 #### Mouse and cursor
 - When an external mouse input device is used, **a mouse cursor should be shown, regardless of the device type**.
@@ -224,12 +224,12 @@ Framing: **depending on the input device, designers and developers can implement
 
 **Cursors appear when using external input devices like a mouse or trackpad, and the cursor can change to communicate more information about interactive elements.**
 
-| Cursor | Use |
-|---|---|
-| **Pointer** | Default rendering for external input control |
-| **Hand** | Links or linked / clickable images |
-| **Resize arrows** | On the boundaries of resizable elements |
-| **I-beam** | When hovering on text (selectable text) |
+| Cursor            | Use                                          |
+|-------------------|----------------------------------------------|
+| **Pointer**       | Default rendering for external input control |
+| **Hand**          | Links or linked / clickable images           |
+| **Resize arrows** | On the boundaries of resizable elements      |
+| **I-beam**        | When hovering on text (selectable text)      |
 
 I-beam editable-text interactions:
 - **Single click** places the cursor
@@ -356,27 +356,27 @@ Framing: **usability helps create digital products that are easy to use and enga
 
 Nielsen Norman Group's five aspects of usability:
 
-| Aspect | Definition |
-|---|---|
-| Efficiency | Users can efficiently complete tasks and goals |
-| Errors | Proper design reduces the likelihood of mistakes, and users can easily correct any errors that do occur |
+| Aspect       | Definition                                                                                                 |
+|--------------|------------------------------------------------------------------------------------------------------------|
+| Efficiency   | Users can efficiently complete tasks and goals                                                             |
+| Errors       | Proper design reduces the likelihood of mistakes, and users can easily correct any errors that do occur    |
 | Learnability | New users learn to use the product and complete tasks easily, even if it's the first time they're using it |
-| Memorability | When users come back to a product, they remember how to use it |
-| Satisfaction | Users are satisfied with the designed experience |
+| Memorability | When users come back to a product, they remember how to use it                                             |
+| Satisfaction | Users are satisfied with the designed experience                                                           |
 
 ### 2. Anatomy: usability design tactics
 Named tactics: **containment, size, shape, color, typography** (plus spacing, placement, motion, shape morph). Not all design tactics need to be combined at the same time. An effective combination can: make a product easily understood, learnable, and memorable; help people quickly identify what to do next; minimize distractions to focus on the task.
 
 Method: **start by creating a strong visual hierarchy** to emphasize important information using color, size, spacing, placement, containment; **then add unique emphasis to celebrate success or progress** by adding illustrations, scale, shapes, and shape morph.
 
-| Tactic | Guidance |
-|---|---|
-| **Color & color contrast** | Use eye-catching **primary and secondary** colors to create hierarchy and emphasize key actions. Instead of similar colors, try **contrasting colors, like purple and green**. Colors should always follow basic accessibility guidelines. Material's dynamic **color roles** automatically create palettes with proper emphasis and accessible contrast ratios. |
-| **Containment & grouping content** | Group related elements in **subtle containers**. Break content into manageable sections using containment, **spacing**, and **headings**. |
-| **Motion** | Emphasizes key moments or unique experiences; **use it sparingly since motion can be distracting**. |
-| **Shape & shape morph** | The **Material shape library has 35 shapes**. Shapes are often used to **mask imagery or fill empty space**. Shape: adds emphasis and delight; guides focus; differentiates containers, buttons and animations; signals interaction; sets emotional tone. **Every shape can morph into another in the set.** Shape morph is also applied when interacting with components like **buttons**. Shape morph: communicates interaction states, like **selected, tap, swipe, scroll, release, long press**; emphasizes actions in progress. |
-| **Size** | Size and scale show level of importance. **The most important action or main CTA should be the largest element.** Using larger sizes for key actions **dramatically increases usability** and makes products more efficient — users are satisfied, make fewer errors, and find products more learnable. |
-| **Typography** | Type can separate hierarchies of information. More important information might use one font, less important/supplemental another. **The largest, most legible text on the screen could signal a primary action**; **smaller text signals secondary or tertiary action**; **group similar content by using the same font style**. |
+| Tactic                             | Guidance                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+|------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| **Color & color contrast**         | Use eye-catching **primary and secondary** colors to create hierarchy and emphasize key actions. Instead of similar colors, try **contrasting colors, like purple and green**. Colors should always follow basic accessibility guidelines. Material's dynamic **color roles** automatically create palettes with proper emphasis and accessible contrast ratios.                                                                                                                                                                      |
+| **Containment & grouping content** | Group related elements in **subtle containers**. Break content into manageable sections using containment, **spacing**, and **headings**.                                                                                                                                                                                                                                                                                                                                                                                             |
+| **Motion**                         | Emphasizes key moments or unique experiences; **use it sparingly since motion can be distracting**.                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| **Shape & shape morph**            | The **Material shape library has 35 shapes**. Shapes are often used to **mask imagery or fill empty space**. Shape: adds emphasis and delight; guides focus; differentiates containers, buttons and animations; signals interaction; sets emotional tone. **Every shape can morph into another in the set.** Shape morph is also applied when interacting with components like **buttons**. Shape morph: communicates interaction states, like **selected, tap, swipe, scroll, release, long press**; emphasizes actions in progress. |
+| **Size**                           | Size and scale show level of importance. **The most important action or main CTA should be the largest element.** Using larger sizes for key actions **dramatically increases usability** and makes products more efficient — users are satisfied, make fewer errors, and find products more learnable.                                                                                                                                                                                                                               |
+| **Typography**                     | Type can separate hierarchies of information. More important information might use one font, less important/supplemental another. **The largest, most legible text on the screen could signal a primary action**; **smaller text signals secondary or tertiary action**; **group similar content by using the same font style**.                                                                                                                                                                                                      |
 
 Cross-refs cited by the tactics section (details live on other pages, not here): Color system & **color contrast**, **spacing** (grids-spacing), **shape** overview-principles & **shape morph**, **typography** overview, **motion** how-it-works.
 
@@ -431,15 +431,15 @@ Examples of what Expressive contributes:
 
 Expressive components used: **Extra large button**, **Button groups**, **Switch**, **Navigation bar**.
 
-| Tactic | Application |
-|---|---|
-| Color & contrast | Prominent dark purple **Start breathing** button (1) on a soft light purple background uses **Material primary color roles** for high contrast, making the button easy to find and remember |
-| Hierarchy | Main goal is to tap the large **Start breathing** button (1); daily message (3) and settings (2) are in lighter colors and subtle containers because they are supportive, not required |
-| Placement | Button (1) close to the bottom so it's easy to reach; final, most prominent element in the vertical flow, guiding the eye down the screen without competing with other content |
-| Shape | The rounded button form reinforces it as a distinct, touchable control |
-| Size | Button (1) is **extra large** to make it the most emphasized element on screen |
-| Spacing | Generous spacing separates the button (1) from the message (3) and settings (2) |
-| Typography | Button (1) has larger text to emphasize the primary action |
+| Tactic                     | Application                                                                                                                                                                                                                                 |
+|----------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Color & contrast           | Prominent dark purple **Start breathing** button (1) on a soft light purple background uses **Material primary color roles** for high contrast, making the button easy to find and remember                                                 |
+| Hierarchy                  | Main goal is to tap the large **Start breathing** button (1); daily message (3) and settings (2) are in lighter colors and subtle containers because they are supportive, not required                                                      |
+| Placement                  | Button (1) close to the bottom so it's easy to reach; final, most prominent element in the vertical flow, guiding the eye down the screen without competing with other content                                                              |
+| Shape                      | The rounded button form reinforces it as a distinct, touchable control                                                                                                                                                                      |
+| Size                       | Button (1) is **extra large** to make it the most emphasized element on screen                                                                                                                                                              |
+| Spacing                    | Generous spacing separates the button (1) from the message (3) and settings (2)                                                                                                                                                             |
+| Typography                 | Button (1) has larger text to emphasize the primary action                                                                                                                                                                                  |
 | Visual harmony & hierarchy | Daily message placed at the top in a soft blue container with medium sized text, setting a reflective tone without drawing too much focus; hierarchy guides the user from daily message (3) → settings (2) → **Start breathing** button (1) |
 
 **Example 2 — Breathing session (inhale & exhale).** The guided breathing exercise is the **hero moment**. A **large central flower expands and contracts** as the visual guide for each breath, while a **countdown shows remaining seconds for inhaling, exhaling, and holding the breath**. The **pause** and **stop** buttons are **less prominent than the flower** to encourage focus on the session, and are placed at the bottom so they're easy to reach.
@@ -448,37 +448,37 @@ The flower's **shape, size, and movement** together guide the user to inhale, ex
 
 Expressive components and styles used: **Large buttons** in a **button group**; **Material shape library ("flower" and "sunny")**; **Emphasized typography**.
 
-| Tactic | Application |
-|---|---|
-| Color & contrast | Vibrant **yellow** appears when inhaling to contrast the soft purple background and be obvious |
-| Motion | The flower expands and contracts to guide the pace of the breath; motion uses **Material Spring Motion Tokens** |
-| Placement | **pause** and **stop** at the bottom, spaced away from the flower but easy to reach; **the navigation bar hides during the breathing journey** |
-| Shape | The flower uses the **"flower"** and **"sunny"** Material shapes to draw attention and clearly stand apart from the simple **pause** and **stop** buttons |
-| Size | The animating, breathing flower dominates the screen to draw attention |
-| Typography | Countdown numbers are **very large** compared with the **inhale / hold / exhale** text to focus attention on the exercise — strong visual contrast while keeping instructions associated with the countdown |
+| Tactic           | Application                                                                                                                                                                                                 |
+|------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Color & contrast | Vibrant **yellow** appears when inhaling to contrast the soft purple background and be obvious                                                                                                              |
+| Motion           | The flower expands and contracts to guide the pace of the breath; motion uses **Material Spring Motion Tokens**                                                                                             |
+| Placement        | **pause** and **stop** at the bottom, spaced away from the flower but easy to reach; **the navigation bar hides during the breathing journey**                                                              |
+| Shape            | The flower uses the **"flower"** and **"sunny"** Material shapes to draw attention and clearly stand apart from the simple **pause** and **stop** buttons                                                   |
+| Size             | The animating, breathing flower dominates the screen to draw attention                                                                                                                                      |
+| Typography       | Countdown numbers are **very large** compared with the **inhale / hold / exhale** text to focus attention on the exercise — strong visual contrast while keeping instructions associated with the countdown |
 
 **Example 3 — Breathing report.** Comes after the exercise; it's the **secondary goal**, not the primary hero moment, so it **uses fewer design tactics to reduce cognitive load**. Draws attention to each data point using **shapes and decreasing size**. Its button is **less emphasized than the Start breathing button** on the landing page. Data shown: total breaths taken, exercise duration, heart rate/BPM, breaths per minute.
 
 Expressive components and elements used: **Medium button**, **Material shape library**, **Emphasized typography**.
 
-| Tactic | Application |
-|---|---|
-| Color & contrast | Dark text on light flower shapes creates strong contrast, making each metric easy to read at a glance; solid dark purple **Finish** button stands out against the light purple background, guiding users to the next step |
-| Placement | Metrics spread across the screen in a **loose cluster**, guiding the user from one to the next; **Finish** button **centered at the bottom** so it's easy to reach |
-| Shape | Metrics sit inside **Material flower shapes**, making achievements stand out; flower shapes make the design look consistent |
-| Size & typography | Key numbers like **18** and **3min** are larger and use **emphasized styles**, making the most important data easy to scan |
-| Spacing & grouping | Ample spacing around each metric avoids clutter while keeping the layout tidy and scannable; playful Material shapes serve as clear containers, making the grouping feel lively |
+| Tactic             | Application                                                                                                                                                                                                               |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Color & contrast   | Dark text on light flower shapes creates strong contrast, making each metric easy to read at a glance; solid dark purple **Finish** button stands out against the light purple background, guiding users to the next step |
+| Placement          | Metrics spread across the screen in a **loose cluster**, guiding the user from one to the next; **Finish** button **centered at the bottom** so it's easy to reach                                                        |
+| Shape              | Metrics sit inside **Material flower shapes**, making achievements stand out; flower shapes make the design look consistent                                                                                               |
+| Size & typography  | Key numbers like **18** and **3min** are larger and use **emphasized styles**, making the most important data easy to scan                                                                                                |
+| Spacing & grouping | Ample spacing around each metric avoids clutter while keeping the layout tidy and scannable; playful Material shapes serve as clear containers, making the grouping feel lively                                           |
 
 **Example 4 — Check progress.** A **tertiary goal**: track statistics and see progress over a **monthly view**. Not a primary goal or hero moment, so it uses **more subtle design tactics**. Key data is **dark on a light background**; **yellow shapes on the calendar highlight completed sessions**.
 
 Expressive components and elements used: **App bar**, **Progress indicator**, **Medium button**, **Navigation bar**, **Material shape library**, **Emphasized typography**.
 
-| Tactic | Application |
-|---|---|
-| Color & contrast | Data uses the **primary** role to be darker than all other elements and draw attention; yellow accents on the daily goal bar and calendar use the **secondary** roles to highlight progress |
-| Grouping & spacing | Metrics (days, breaths, minutes) grouped together; **equal vertical spacing** between elements makes data easy to scan |
-| Shape | The rounded Material **flower** shape on highlighted calendar days makes data more expressive and reminds the user of the breathing exercise visualization |
-| Size | **Custom-scaled numbers** for key statistics (days, breaths, minutes) large enough to scan but not dominating the screen |
+| Tactic             | Application                                                                                                                                                                                 |
+|--------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Color & contrast   | Data uses the **primary** role to be darker than all other elements and draw attention; yellow accents on the daily goal bar and calendar use the **secondary** roles to highlight progress |
+| Grouping & spacing | Metrics (days, breaths, minutes) grouped together; **equal vertical spacing** between elements makes data easy to scan                                                                      |
+| Shape              | The rounded Material **flower** shape on highlighted calendar days makes data more expressive and reminds the user of the breathing exercise visualization                                  |
+| Size               | **Custom-scaled numbers** for key statistics (days, breaths, minutes) large enough to scan but not dominating the screen                                                                    |
 
 **Testing & iteration.** **By testing the experience with users, it's easy to identify usability issues and address them.** From **version 1 to version 2** the design shifts from **cluttered to calm and simplified**.
 - **Version 1:** no containment, similar sizes, inconsistent colors; settings for duration, sound, and haptics all fighting for attention, creating unnecessary complexity; loosely-grouped settings each with their own styles.
@@ -557,10 +557,6 @@ Co-design **supports innovation by involving the people who use a product or ser
 
 ## Gaps (referenced but not valued in these pages)
 
-> **Before treating a measurement here as unavailable:** many of these are published as
-> `md.comp.*` values in the generated Compose token files, which are collected in
-> [`component-tokens.md`](./component-tokens.md) — container heights and widths, shape
-> assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the
-> Compose token values, so attribute them as such rather than as guideline text.
+> **Before treating a measurement here as unavailable:** many of these are published as `md.comp.*` values in the generated Compose token files, which are collected in [`component-tokens.md`](./component-tokens.md) — container heights and widths, shape assignments, elevation levels, icon sizes, and internal spacing. Check there first. Those are the Compose token values, so attribute them as such rather than as guideline text.
 
 See `gapsNoted` in the structured output.

@@ -25,19 +25,14 @@
     <string name="device_info">Informazioni sul dispositivo</string>
     <string name="device_model">Modello dispositivo</string>
     <string name="google_play_services_version">Versione Google Play Services</string>
-    <string name="help_and_feedback">Aiuto e feedback</string>
     <string name="manufacturer">Produttore</string>
     <string name="oss_license_title">Licenze open source</string>
     <string name="release">Rilascio</string>
-    <string name="settings">Impostazioni</string>
     <string name="settings_placeholder_description">Nessuna impostazione selezionata. Scegli un\'opzione per visualizzare i dettagli qui.</string>
-    <string name="share">Condividi</string>
     <string name="snack_copied_to_clipboard">Copiato negli appunti</string>
     <string name="snack_copy_failed">Impossibile copiare negli appunti</string>
     <string name="snack_device_info_copied">Informazioni sul dispositivo copiate negli appunti</string>
     <string name="snack_device_info_failed">Impossibile caricare le informazioni del dispositivo</string>
     <string name="summary_preference_settings_oss">Dettagli delle licenze per il software open source</string>
-    <string name="summary_share_message">Guarda questa fantastica app che sto usando. Ha alcune funzionalità davvero interessanti che potrebbero piacerti. Puoi scaricarla dal Play Store al link: %1$s</string>
-    <string name="updates">Aggiornamenti</string>
     <string name="snack_seasonal_themes_unlocked">Temi stagionali e opzioni sviluppatore sbloccati</string>
 </resources>

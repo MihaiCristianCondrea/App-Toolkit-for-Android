@@ -17,24 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.advanced.ui.analytics
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.utils.constants.analytics.SettingsAnalytics
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
 class AdvancedAnalyticsTest {
 
     @Test
-    fun `advancedPreferenceTapEvent reports the advanced screen and preference key`() {
-        val event = advancedPreferenceTapEvent(preferenceKey = AdvancedPreferenceKeys.CLEAR_CACHE)
-
-        assertEquals(SettingsAnalytics.Events.PREFERENCE_VIEW, event.name)
-        assertEquals(
-            mapOf(
-                SettingsAnalytics.Params.SCREEN to AnalyticsValue.Str(value = ADVANCED_SETTINGS_SCREEN.name),
-                SettingsAnalytics.Params.PREFERENCE_KEY to AnalyticsValue.Str(value = AdvancedPreferenceKeys.CLEAR_CACHE),
-            ),
-            event.params,
-        )
+    fun `Advanced settings keeps its screen name`() {
+        assertEquals("AdvancedSettings", ADVANCED_SETTINGS_SCREEN.name)
+        assertEquals("AdvancedSettingsScreen", ADVANCED_SETTINGS_SCREEN.className)
     }
 }
