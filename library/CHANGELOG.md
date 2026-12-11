@@ -2,10 +2,13 @@
 
 ---
 
-# Unreleased
+# December 11, 2026
+
+**Version:** `3.0.0-rc2`
 
 ### Added
 
+- Generated Baseline Profiles for all 33 production library modules replace the five hand-picked profiles and add coverage to the remaining modules. Each AAR ships only rules matching its own compiled classes and methods. Host release builds merge the profiles without requiring device-based generation.
 - `ProvideAppToolkit` in `:library:apptoolkit` (`ui.compositions`) resolves and provides `LocalTelemetry`, `LocalInAppUpdateRepository`, and `LocalRequestInAppReview` from Koin at the root Compose boundary with safe defaults when Koin or an integration is absent.
 - `InAppUpdateEffect()` and `rememberIsInAppUpdateActiveState()` (`integration.update.ui.effects`) with `LocalInAppUpdateRepository`, `ProvideInAppUpdateRepository`, and `rememberInAppUpdateRepository()` (`integration.update.ui.compositions`) move reusable Google Play immediate update orchestration, activity result launcher ownership, session settlement, and update telemetry out of host ViewModels and Activities into `:library:integration:update`.
 - `InAppReviewEffect(shouldRequest = true)` (`integration.review.ui.effects`) with `LocalRequestInAppReview`, `ProvideRequestInAppReview`, and `rememberRequestInAppReview()` (`integration.review.ui.compositions`) move reusable automatic Play in-app review orchestration into `:library:integration:review`, supporting default launch-session timing, contextual host-controlled timing (`shouldRequest`), configuration-change session guards, and automatic coordination with active in-app update flows.
