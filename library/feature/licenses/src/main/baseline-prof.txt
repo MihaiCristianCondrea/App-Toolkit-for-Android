@@ -1,0 +1,11 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/di/LicensesModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/LicensesViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/ComposableSingletons$LicensesNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/LicensesNavigationKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/di/LicensesModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/di/LicensesModuleKt;->getLicensesModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/di/LicensesModuleKt;->licensesModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/ComposableSingletons$LicensesNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/ComposableSingletons$LicensesNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/ComposableSingletons$LicensesNavigationKt;->getLambda$1381527719$licenses()Lkotlin/jvm/functions/Function3;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/licenses/ui/navigation/LicensesNavigationKt;->licensesScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;)V

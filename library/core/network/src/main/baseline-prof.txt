@@ -1,0 +1,13 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/mappers/NetworkExceptionMappersKt;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/mappers/NetworkExceptionMappersKt;->toNetworkException(Lio/ktor/http/HttpStatusCode;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/exceptions/NetworkException;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->configureLogging(Lio/ktor/client/HttpClientConfig;Z)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient$lambda$0$0$0(Lkotlinx/serialization/json/JsonBuilder;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient$lambda$0$0(Lio/ktor/client/plugins/contentnegotiation/ContentNegotiationConfig;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient$lambda$0$1(Lio/ktor/client/plugins/HttpTimeoutConfig;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient$lambda$0$2(Lio/ktor/client/plugins/DefaultRequest$DefaultRequestBuilder;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient$lambda$0(ZLio/ktor/client/HttpClientConfig;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/client/KtorClient;->createClient(Z)Lio/ktor/client/HttpClient;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/network/data/remote/mappers/NetworkExceptionMappersKt;->toNetworkReason(Lio/ktor/http/HttpStatusCode;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/exceptions/NetworkException$Reason;

@@ -1,0 +1,15 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/data/local/PermissionCatalogLocalDataSource;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/data/repositories/PermissionsRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt$permissionsModule$lambda$0$$inlined$viewModelOf$default$1;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/PermissionsViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/ComposableSingletons$PermissionsNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/PermissionsNavigationKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt$permissionsModule$lambda$0$$inlined$viewModelOf$default$1;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt;->getPermissionsModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt;->permissionsModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/ComposableSingletons$PermissionsNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/ComposableSingletons$PermissionsNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/ComposableSingletons$PermissionsNavigationKt;->getLambda$-689590513$permissions()Lkotlin/jvm/functions/Function3;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/ui/navigation/PermissionsNavigationKt;->permissionsScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;)V

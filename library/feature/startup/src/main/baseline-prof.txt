@@ -1,0 +1,14 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/data/local/PermissionStatusDataSource;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/data/models/StartupPermissions;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/data/repositories/StartupPermissionsRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/di/StartupModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/StartupViewModel;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/ComposableSingletons$StartupNavigationKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/StartupNavigationKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/di/StartupModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/di/StartupModuleKt;->getStartupModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/di/StartupModuleKt;->startupModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/ComposableSingletons$StartupNavigationKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/ComposableSingletons$StartupNavigationKt;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/ComposableSingletons$StartupNavigationKt;->getLambda$-696757955$startup()Lkotlin/jvm/functions/Function3;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/startup/ui/navigation/StartupNavigationKt;->startupScreen(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraphBuilder;)V

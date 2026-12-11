@@ -1,0 +1,5 @@
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/gms/data/repositories/GooglePlayServicesRepository;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/gms/di/GooglePlayServicesModuleKt;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/gms/di/GooglePlayServicesModuleKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/gms/di/GooglePlayServicesModuleKt;->getGooglePlayServicesModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/gms/di/GooglePlayServicesModuleKt;->googlePlayServicesModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
