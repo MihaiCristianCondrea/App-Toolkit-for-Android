@@ -45,8 +45,7 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    implementation(project(":sample:core:analytics"))
-    testImplementation(testFixtures(project(":sample:core:analytics")))
+    implementation(project(":sample:core:telemetry"))
     api(project(":sample:core:catalog"))
     api(project(":library:apptoolkit"))
 }

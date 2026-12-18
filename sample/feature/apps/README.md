@@ -30,7 +30,7 @@ The developer's app catalogue as "More apps", the last section of Quick Tools: t
 - `:library:core:system` for installed-app metadata, launcher queries, and clipboard writes.
 
 - [`:sample:core:catalog`](../../core/catalog/README.md) for `DeveloperAppsRepository`, `AppSummary` and `AppDetails`, exported because the ViewModel and UI state name them.
-- `:sample:core:analytics`.
+- `:sample:core:telemetry`.
 - [`:library:apptoolkit`](../../../library/apptoolkit/README.md) for `core.ui.screen`, `storageCall` and the settings DataStore.
 
 ## Used by

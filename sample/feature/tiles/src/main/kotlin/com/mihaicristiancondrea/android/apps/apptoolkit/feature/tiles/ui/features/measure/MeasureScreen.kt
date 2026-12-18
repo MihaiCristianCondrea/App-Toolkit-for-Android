@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
@@ -39,7 +40,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
@@ -78,7 +78,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /**
  * Stateful Measure workspace screen. Connects the shared [ToolkitTilesViewModel] and individual
  * Measure tool ViewModels, manages Quick Settings tile requests and overview native ad loading,
- * and reports screen tracking under [MEASURE_SCREEN].
+ * and reports screen tracking under [AppScreenTracking.Screens.MEASURE].
  */
 @Composable
 fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
@@ -125,7 +125,7 @@ fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
         adUnitId = nativeAdUnitIdForBuild(releaseId = AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = MEASURE_SCREEN) {
+    ScreenHost(screen = AppScreenTracking.Screens.MEASURE) {
         MeasureScreenContent(
             counterState = count,
             contentPadding = contentPadding(),

@@ -241,7 +241,7 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.ext.junit)
     testRuntimeOnly(libs.test.junit.vintage.engine)
-    implementation(project(":sample:core:analytics"))
+    implementation(project(":sample:core:telemetry"))
     implementation(project(":sample:core:catalog"))
     implementation(project(":sample:core:navigation"))
     implementation(project(":sample:integration:ads"))

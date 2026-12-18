@@ -18,16 +18,16 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel
 
 import androidx.lifecycle.SavedStateHandle
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts.WheelToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import kotlinx.collections.immutable.toImmutableList
 import kotlin.random.Random
+import kotlinx.collections.immutable.toImmutableList
 
 class WheelToolViewModel(
     telemetryRepository: TelemetryRepository,
@@ -37,7 +37,7 @@ class WheelToolViewModel(
 ) : LoggedScreenViewModel<WheelToolUiState, WheelToolEvent>(
     initialState = WheelToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = PLAY_SCREEN.name,
+    screenName = AppScreenTracking.Screens.PLAY.name,
     viewModelName = "WheelToolViewModel",
 ) {
     private val usage = ToolUsageTracker(

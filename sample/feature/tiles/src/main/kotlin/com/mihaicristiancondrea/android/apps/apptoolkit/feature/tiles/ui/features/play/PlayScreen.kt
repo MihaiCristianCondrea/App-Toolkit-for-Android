@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
@@ -39,7 +40,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
@@ -77,7 +77,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /**
  * Stateful Play workspace screen. Connects [ToolkitTilesViewModel] and the Play tool ViewModels,
  * handles Quick Settings tile requests and overview native ad loading, and reports screen tracking
- * under [PLAY_SCREEN].
+ * under [AppScreenTracking.Screens.PLAY].
  */
 @Composable
 fun PlayScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
@@ -122,7 +122,7 @@ fun PlayScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
         adUnitId = nativeAdUnitIdForBuild(releaseId = AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = PLAY_SCREEN) {
+    ScreenHost(screen = AppScreenTracking.Screens.PLAY) {
         PlayScreenContent(
             coin = flip,
             dice = roll,

@@ -7,7 +7,7 @@ The installable App Toolkit for Android application: the composition root that a
 ## Owns
 
 - The `AppToolkit` application class, the manifest, `MainActivity`, and the Koin bootstrap.
-- `MainViewModel`, which applies the stored consent at startup, and `MAIN_SCREEN` in `app/main/ui/analytics`, the screen `MainActivity` reports under. `MainActivity` wraps its root UI in `ProvideAppToolkit`, composes `InAppUpdateEffect()` and contextual `InAppReviewEffect(shouldRequest = reviewReady)` driven by `ToolReviewReadiness`, and sets the `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
+- `MainViewModel`, which applies the stored consent at startup. `MainActivity` reports under `AppScreenTracking.Screens.MAIN` from `:sample:core:telemetry`. `MainActivity` wraps its root UI in `ProvideAppToolkit`, composes `InAppUpdateEffect()` and contextual `InAppReviewEffect(shouldRequest = reviewReady)` driven by `ToolReviewReadiness`, and sets the `start_workspace` user property (`startWorkspaceOf`) when the app opens on a workspace.
 - `sampleAppModules` in `di/modules`, the single source of truth used by runtime startup and DI graph tests. `initializeKoin` stays in `di`.
 - `sampleToolkitModules`, also in `di/modules`, which loads the Toolkit modules with shake-to-report enabled, then adds the sample's settings and onboarding extensions.
 - App-only bridges that intentionally connect otherwise independent features, such as the apps feature's "More apps" carousel placed in the Quick Tools footer.

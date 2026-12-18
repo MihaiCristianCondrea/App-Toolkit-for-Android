@@ -24,11 +24,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navig
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.ShellAnalytics
-
-/** The main activity's screen, the one its ViewModel reports operations under. */
-val MAIN_SCREEN: TrackedScreen = TrackedScreen(name = "Main", className = "MainScreen")
 
 /** The `start_workspace` user property: the workspace the app opens on. */
 const val START_WORKSPACE_USER_PROPERTY: String = "start_workspace"

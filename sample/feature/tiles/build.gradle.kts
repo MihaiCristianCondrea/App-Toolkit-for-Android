@@ -44,10 +44,9 @@ dependencies {
     testImplementation(libs.androidx.test.ext.junit)
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
-    implementation(project(":sample:core:analytics"))
+    implementation(project(":sample:core:telemetry"))
     // The system palettes the Material Colors tool and the Paint Chips widget both show.
     implementation(project(":sample:core:navigation"))
-    testImplementation(testFixtures(project(":sample:core:analytics")))
     implementation(project(":sample:integration:ads"))
     api(project(":library:apptoolkit"))
 }

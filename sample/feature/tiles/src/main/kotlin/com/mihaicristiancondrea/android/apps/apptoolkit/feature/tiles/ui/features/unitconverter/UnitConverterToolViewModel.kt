@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.lifecycle.SavedStateHandle
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
@@ -43,7 +43,7 @@ class UnitConverterToolViewModel(
         left = savedStateHandle["left"] ?: "1", right = savedStateHandle["right"] ?: "100", editingLeft = savedStateHandle["editingLeft"] ?: true,
     ),
     telemetryRepository = telemetryRepository,
-    screenName = MEASURE_SCREEN.name,
+    screenName = AppScreenTracking.Screens.MEASURE.name,
     viewModelName = "UnitConverterToolViewModel",
 ) {
     private val usage = ToolUsageTracker(

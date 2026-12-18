@@ -17,9 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.lifecycle.SavedStateHandle
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceRollToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
@@ -38,7 +38,7 @@ class DiceRollToolViewModel(
 ) : LoggedScreenViewModel<DiceRollToolUiState, DiceRollToolEvent>(
     initialState = DiceRollToolUiState(result = savedStateHandle["result"] ?: 1),
     telemetryRepository = telemetryRepository,
-    screenName = MEASURE_SCREEN.name,
+    screenName = AppScreenTracking.Screens.MEASURE.name,
     viewModelName = "DiceRollToolViewModel",
 ) {
     private val usage = ToolUsageTracker(

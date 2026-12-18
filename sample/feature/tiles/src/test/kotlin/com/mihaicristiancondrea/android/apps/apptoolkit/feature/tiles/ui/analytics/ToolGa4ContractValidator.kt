@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.contracts.AppGa4Contract
 
 internal object ToolGa4ContractValidator {
     fun missingRequiredParams(eventName: String, params: Set<String>): Set<String> =
