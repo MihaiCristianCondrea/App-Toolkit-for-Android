@@ -2,6 +2,15 @@
 
 ---
 
+# Unreleased
+
+### Fixed
+
+- `TopBarSearchField` ends a hint that does not fit with an ellipsis instead of dropping its last words.
+- Navigation bar labels are centred under their icon when they are cut to the item's width.
+
+---
+
 # December 11, 2026
 
 **Version:** `3.0.0-rc2`
