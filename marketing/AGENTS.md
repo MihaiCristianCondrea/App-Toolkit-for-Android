@@ -62,7 +62,7 @@ Each concern has one owner. Other skills link to it instead of repeating it.
 
 `official/` and `third-party/` skills stay as their authors published them, with one exception: `official/google/material-ui` is maintained in this repository. Its `documentation/` and `visuals/` mirror Google's material and are never edited.
 
-For an additional editorial review, see the [root writing guidance](../AGENTS.md#writing-and-documentation). For multi-stage production that needs an acceptance ledger, use the [root verification guidance](../AGENTS.md#substantial-verification-work). When implementing an approved prototype in Compose, use the [Compose layout map](../.agents/skills/first-party/compose-layout-skills/README.md) for layout and interaction rules. The prototype continues to follow Material UI and Marketing UI.
+For an additional editorial review, see the [root writing guidance](../AGENTS.md#writing-and-documentation). When implementing an approved prototype in Compose, use the [Compose layout map](../.agents/skills/first-party/compose-layout-skills/README.md) for layout and interaction rules. The prototype continues to follow Material UI and Marketing UI.
 
 ## Research and measurement
 

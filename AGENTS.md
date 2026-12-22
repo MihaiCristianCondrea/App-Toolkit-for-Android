@@ -226,10 +226,6 @@ Use `traceable-code` during implementation and as a final code-style review. Bef
 
 For substantial or risky changes, use `ponytail-review` to examine correctness, security, edge cases, tests, performance, and unnecessary complexity. Code-style review does not replace compilation or functional testing.
 
-### Substantial verification work
-
-Use [Unlazy](.agents/skills/third-party/Leonxlnx/unlazy/SKILL.md) when a task needs an explicit acceptance ledger, such as a multi-stage migration or an exhaustive audit. Keep the project's own test commands and approval boundaries. Read [Unlazy's security guidance](.agents/skills/third-party/Leonxlnx/unlazy/SECURITY.md) before using an inherited ledger. Hook installation and delegated execution require explicit authorization.
-
 ### Analytics
 
 Use `ga4-app-analytics` when implementing, reviewing, or changing analytics instrumentation.
