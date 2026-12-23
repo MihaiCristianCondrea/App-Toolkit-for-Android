@@ -74,6 +74,8 @@ Do not translate:
 * code/API names
 * technical abbreviations such as API, URL, QR, Wi-Fi (mark them `translatable="false"` in `strings.xml`, or place them in `untranslatable_strings.xml` when the project uses one)
 
+Folders keep their real names in every language. A file manager may show `Download` as “Descărcări”, but the folder on the device is still `Download`. Keep a path in a constant and pass it to the text as an argument (`%1$s`), so no translation can change it. A label that names a category, such as “Downloads”, is translated.
+
 Translations must be natural and context-aware, not literal.
 
 Use appropriate UX tone for the target language.
@@ -112,16 +114,17 @@ Translate only the text and keep placeholders intact.
 Do not assume plural categories are identical between languages. Each language defines the quantities it uses, and lint's `MissingQuantity` and `UnusedQuantity` checks report the difference:
 
 ```text
-one, other                          English, German, Swedish, Hindi, Turkish, Spanish, French, Italian, Portuguese
+one, other                          English, German, Swedish, Hindi, Turkish
+one, many, other                    Spanish, French, Italian, Portuguese
 one, few, other                     Romanian
 one, few, many, other               Polish, Russian, Ukrainian
 zero, one, two, few, many, other    Arabic
 other                               Chinese, Japanese, Korean, Thai, Vietnamese, Indonesian
 ```
 
-Do not write `many` for Spanish, French, Italian or Portuguese in a library module. Android Studio marks it as not relevant there, because a library has no target SDK in the editor. Android then uses `other`, which differs only for round millions. Gradle lint uses the newer plural rules and reports `MissingQuantity` for these four languages; leave those warnings.
+Always write `many` for Spanish, French, Italian and Portuguese, in every module. Android uses it for round millions, with a preposition when a noun follows the number: `%1$d de archivos`, `%1$d de fichiers`, `%1$d di file`, `%1$d de arquivos`. When a verb or an adjective follows, `many` is the same as `other`.
 
-In the application module Android Studio knows the target SDK and asks for `many`, so keep it there, with a preposition before the noun: `%1$d de archivos`, `%1$d de fichiers`, `%1$d di file`, `%1$d de arquivos`.
+Lint asks for `many` once the target SDK is 31 or later. A library has no target SDK in Android Studio, so the editor would call `many` not relevant there. Turn `UnusedQuantity` off for the editor only, in the library convention plugin; Gradle still checks it.
 
 Keep one `plurals.xml` in each locale. Do not replace them with a single file in `values/` whose items point to strings, as `arrays.xml` does. Android resolves such references, but lint does not accept the result: every locale must then define all six forms (`MissingTranslation` is an error), and each form is reported as a string that should be a plural (`PluralsCandidate`). Smart Cleaner would have needed about 10,900 texts instead of 5,400.
 
