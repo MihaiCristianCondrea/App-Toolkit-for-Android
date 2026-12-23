@@ -679,6 +679,8 @@ Do not enforce a fixed section count when the module needs additional sections s
 
 Apply `writing-style` to public API KDoc, meaningful internal operations and inline comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
 
+Resource, layout and manifest XML carries no comments apart from the file's license header. Put a reason worth keeping in the owning module's `README.md`. A script that generates XML must not write comments either.
+
 ## Repository-level docs
 
 Module technical documentation belongs with the module.
@@ -763,6 +765,19 @@ test
 ```
 
 These are examples. Run only tasks that actually exist in the current project.
+
+### Lint findings
+
+Fix the cause of a lint warning. Look up the current recommended API or structure first, and search the whole project for the same pattern. Do not add a baseline.
+
+Suppress only when no fix exists, on the smallest scope that works: the attribute, element or function, never a whole file or issue.
+
+* `tools:ignore="VectorRaster"` and the warning about long vector paths are accepted in drawable XML.
+* A resource that replaces a library's resource of the same name may carry `tools:ignore="UnusedResources"`.
+* Do not add a `lint.xml`. When a finding is inside a third-party artifact, update the artifact; if its newest release still has it, leave the finding and note it in the owning module's `README.md`.
+* When Android Studio and Gradle lint disagree, follow Android Studio. The plural form `many` is the known case; see the `android-localization` skill.
+
+Record the reason for any other suppression in the owning module's `README.md`, or in KDoc for Kotlin.
 
 ### App Toolkit
 
