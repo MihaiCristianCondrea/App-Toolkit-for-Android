@@ -4,7 +4,9 @@
  *
  * - backdrop: large, behind one device. It frames the device and may cross into the next screenshot.
  * - bridge: large, across the cut between two screenshots, and clearly visible on both sides.
- * - accent: small, whole and clear of the device, the title, the cut and the other accents.
+ * - accent: small, whole and clear of the device, the title and the cut.
+ *
+ * No two shapes touch.
  */
 export type Role = "backdrop" | "bridge" | "accent";
 export type Piece = { role: Role; shape: string; cx: number; cy: number; size: number; color: string; rotate?: number };
@@ -19,6 +21,8 @@ const CLEAR_OF_DEVICE = 12;
 const CLEAR_OF_TITLE = 24;
 const CLEAR_OF_EDGE = 20;
 const CLEAR_OF_ACCENT = 40;
+const CLEAR_OF_LARGE = 10;
+const LARGE_APART = 40;
 const MIN_BRIDGE_SHOW = 90;
 const MIN_DEVICE_SHOW = 70;
 const MIN_BACKDROP_SHOW = 0.22;
@@ -77,10 +81,13 @@ export const problems = (
       pieces.forEach((o, k) => {
         if (k === i) return;
         if (o.role === "accent" && k > i && between(p, o) < r + reach(o) + CLEAR_OF_ACCENT) found.push(`${name} is too close to ${o.shape}`);
-        if (o.role !== "accent" && o.color === p.color && between(p, o) < r + reach(o) && !o.shape.includes("outlined")) found.push(`${name} disappears on ${o.shape}`);
+        if (o.role !== "accent" && between(p, o) < r + reach(o) + CLEAR_OF_LARGE) found.push(`${name} touches ${o.shape}`);
       });
       return;
     }
+    pieces.forEach((o, k) => {
+      if (k > i && o.role !== "accent" && between(p, o) < r + reach(o) + LARGE_APART) found.push(`${name} touches ${o.shape}`);
+    });
     if (p.role === "backdrop" && !devices.some((d) => distance(at, d) < r / 2)) found.push(`${name} is not behind a device`);
     for (let cut = 1; cut < count; cut++) {
       const shown = Math.min(p.cx + r - cut * width, cut * width - (p.cx - r));
@@ -193,7 +200,7 @@ export const decorate = (
           rotate: rand() * 30,
         };
       },
-      (p) => showing(p, strip) > MIN_BACKDROP_SHOW && pieces.every((o) => between(p, o) > reach(p) + reach(o) + 40),
+      (p) => showing(p, strip) > MIN_BACKDROP_SHOW,
     );
   });
   for (let k = 0; k < strip.count * accents; k++) {
@@ -207,7 +214,6 @@ export const decorate = (
         color: pick(set.accentColors, k),
         rotate: rand() * 40 - 20,
       }),
-      (p) => pieces.every((o) => o.role === "accent" || between(p, o) > reach(o) + reach(p) + 10),
     );
   }
   return pieces;
