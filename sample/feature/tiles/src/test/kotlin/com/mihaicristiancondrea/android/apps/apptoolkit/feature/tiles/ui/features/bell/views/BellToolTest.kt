@@ -32,6 +32,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellAngle
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellCookieScale
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellWaveRipple
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.rememberShellMotion

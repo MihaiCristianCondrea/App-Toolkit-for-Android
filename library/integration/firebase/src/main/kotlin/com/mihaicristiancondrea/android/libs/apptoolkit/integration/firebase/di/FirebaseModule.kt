@@ -29,9 +29,10 @@ import org.koin.dsl.module
 
 /**
  * Koin module for the firebase integration.
+ *
+ * Every event also reaches the app's on-device AnalyticsObservers, whatever the consent.
  */
 val firebaseModule: Module = module {
-    // Every event also reaches the app's on-device AnalyticsObservers, whatever the consent.
     single<TelemetryRepository> {
         val scope = this
         ObservedTelemetryRepository(

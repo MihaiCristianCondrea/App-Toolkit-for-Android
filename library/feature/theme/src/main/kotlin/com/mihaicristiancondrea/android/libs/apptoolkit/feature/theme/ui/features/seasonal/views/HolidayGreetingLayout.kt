@@ -43,6 +43,9 @@ import kotlin.math.roundToInt
  * The art is decorative, since the title and message say what it shows. It fills its slot with
  * `ContentScale.FillBounds`: the slot already has the art's aspect ratio, and `Fit` would leave a
  * pixel of background beside it when the height rounds down.
+ *
+ * The illustrations are drawn on a 360 by 480 viewport. Their scene, the middle band, starts 140
+ * units down and is 200 units tall, with sky above it and ground below.
  */
 @Composable
 internal fun HolidayGreetingLayout(
@@ -72,8 +75,6 @@ internal fun HolidayGreetingLayout(
         val fullWidth = Constraints(minWidth = width, maxWidth = width)
         val headPlaceable = head.first().measure(fullWidth)
         val actPlaceable = act.first().measure(fullWidth)
-        // The illustrations are drawn on a 360 by 480 viewport. Their scene, the middle band, starts
-        // 140 units down and is 200 units tall, with sky above it and ground below.
         val artHeight = (width / (360f / 480f)).roundToInt()
         val artPlaceable = art.first().measure(Constraints.fixed(width, artHeight))
         val sceneTop = (artHeight * (140f / 480f)).roundToInt()

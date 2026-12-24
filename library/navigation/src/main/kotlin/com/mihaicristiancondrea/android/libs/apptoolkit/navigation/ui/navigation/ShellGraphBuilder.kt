@@ -318,6 +318,8 @@ class ShellGraphBuilder(
     /**
      * Builds the graph, with the drawer's footer last.
      *
+     * Entries after the spacer are at the bottom, and the footer follows them.
+     *
      * @throws IllegalArgumentException when the graph has no tab and no page to start on, or a
      * tab or start screen is not registered as one.
      */
@@ -327,7 +329,6 @@ class ShellGraphBuilder(
         tabs = tabs.toList(),
         drawer = drawerEntries + when {
             drawerFooter.isEmpty() -> emptyList()
-            // Already split: whatever follows the spacer is at the bottom, and the footer after it.
             DrawerEntry.Spacer in drawerEntries -> drawerFooter
             else -> listOf(DrawerEntry.Spacer) + drawerFooter
         },

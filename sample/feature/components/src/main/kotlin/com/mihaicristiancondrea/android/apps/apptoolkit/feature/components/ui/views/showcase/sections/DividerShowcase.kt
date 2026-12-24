@@ -36,12 +36,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.constants.DividerShowcaseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSurface
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers.HorizontalWavyDivider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers.VerticalWavyDivider
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers.WavyDividerDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
@@ -61,10 +61,10 @@ fun DividerShowcase() {
         icon = Icons.Outlined.HorizontalRule,
     )
 
-    val widthFraction = rememberSliderState(value = 1f, trackRange = MIN_WIDTH_FRACTION..1f)
+    val widthFraction = rememberSliderState(value = 1f, trackRange = DividerShowcaseConstants.MIN_WIDTH_FRACTION..1f)
     val waveHeight = rememberSliderState(
-        value = WavyDividerDefaults.WaveSize.value,
-        trackRange = MIN_WAVE_HEIGHT..MAX_WAVE_HEIGHT,
+        value = 8f,
+        trackRange = DividerShowcaseConstants.MIN_WAVE_HEIGHT..DividerShowcaseConstants.MAX_WAVE_HEIGHT,
     )
 
     ShowcaseSection {
@@ -76,11 +76,11 @@ fun DividerShowcase() {
 
         ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = 3).shape) {
             val thickness: Float =
-                (waveHeight.value / WavyDividerDefaults.WaveSize.value).coerceAtLeast(minimumValue = 1f)
+                (waveHeight.value / 8f).coerceAtLeast(minimumValue = 1f)
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(MAX_WAVE_HEIGHT.dp),
+                    .height(DividerShowcaseConstants.MAX_WAVE_HEIGHT.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 HorizontalWavyDivider(
@@ -130,7 +130,3 @@ private fun DividerLabel(text: String) {
         fontWeight = FontWeight.SemiBold,
     )
 }
-
-private const val MIN_WAVE_HEIGHT: Float = 4f
-private const val MAX_WAVE_HEIGHT: Float = 24f
-private const val MIN_WIDTH_FRACTION: Float = 0.2f

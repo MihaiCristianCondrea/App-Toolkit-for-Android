@@ -15,7 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models
 
 /** The Toolkit's two snackbar looks: the inverse surface of Material, and the error colours. */

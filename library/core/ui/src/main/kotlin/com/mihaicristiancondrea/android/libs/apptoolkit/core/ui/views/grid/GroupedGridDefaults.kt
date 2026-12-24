@@ -17,54 +17,12 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 
-import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 
-/** Values a [GroupedGrid] falls back to when a caller does not choose its own. */
+/** The colors a [GroupedGrid] falls back to when a caller does not choose its own. */
 object GroupedGridDefaults {
-
-    /**
-     * Columns a grid lays its cells out in.
-     *
-     * Two is the width the cells are designed for: a badge, a title and a size or description still
-     * fit side by side on a compact phone. Grids of icon-only actions can afford more.
-     */
-    const val Columns: Int = 2
-
-    /** Radius of the four corners at the outside of the group. */
-    val OuterRadius: Dp = 20.dp
-
-    /** Radius of every corner inside the group, where two cells meet. */
-    val InnerRadius: Dp = 2.dp
-
-    /** Gap between neighbouring cells, horizontally and vertically. */
-    val ItemSpacing: Dp = DimensionConstants.Level2
-
-    val Measurements: GroupedGridMeasurements = GroupedGridMeasurements.Medium
-
-    /**
-     * Silhouette the icon badge is cut with.
-     *
-     * Any [Shape] is accepted, so the Material 3 shape set is available to callers as
-     * `MaterialShapes.Cookie9Sided.toShape()` and friends without the toolkit shipping artwork of
-     * its own. The default is the circle, which is what the badge was before the shape was a
-     * parameter.
-     *
-     * It reads as a composable because `toShape` is one; a caller building items outside
-     * composition should keep the badge shape out of them and pass it to the grid instead.
-     */
-    val IconShape: Shape
-        @OptIn(ExperimentalMaterial3ExpressiveApi::class)
-        @Composable
-        get() = MaterialShapes.Circle.toShape()
 
     /** Grid colors, overridable one at a time. */
     @Composable

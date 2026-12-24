@@ -97,6 +97,9 @@ internal fun DeviceInfoSection(
  *
  * The bottom corners animate between the group's outer and inner radius, which is what keeps the
  * header joined to the content while expanded and a single rounded row while collapsed.
+ *
+ * Shape tokens expose no Dp to animate, so these mirror shapes.extraSmall and
+ * shapes.largeIncreased, the seam and outer corners segmentedShapes gives the rest of the group.
  */
 @Composable
 private fun DeviceInfoHeaderCard(
@@ -108,8 +111,6 @@ private fun DeviceInfoHeaderCard(
         targetValue = if (expanded) 180f else 0f,
         label = "DeviceInfoArrowRotation",
     )
-    // Shape tokens expose no Dp to animate, so these mirror shapes.extraSmall and
-    // shapes.largeIncreased, the seam and outer corners segmentedShapes gives the rest of the group.
     val bottomRadius: Dp by animateDpAsState(
         targetValue = if (expanded) 4.dp else 20.dp,
         label = "DeviceInfoHeaderCorners",

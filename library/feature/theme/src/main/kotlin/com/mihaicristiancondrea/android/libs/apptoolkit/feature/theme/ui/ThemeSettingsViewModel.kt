@@ -137,6 +137,8 @@ class ThemeSettingsViewModel(
     /**
      * Saves one theme setting as the [ThemeSettingsOperationNames.PERSIST_THEME_SETTING] operation. Every
      * write runs to completion, so a quick second tap never cancels the first.
+     *
+     * A change is reported once it is stored, so one that failed to save is not counted.
      */
     private fun persist(setting: String, change: AnalyticsEvent, write: suspend () -> Unit) {
         launchReport(
@@ -145,7 +147,6 @@ class ThemeSettingsViewModel(
             onError = { error -> showMessage(error.toErrorMessage()) },
         ) {
             write()
-            // Reported once stored, so a change that failed to save is not counted.
             telemetryRepository.logEvent(event = change)
         }
     }

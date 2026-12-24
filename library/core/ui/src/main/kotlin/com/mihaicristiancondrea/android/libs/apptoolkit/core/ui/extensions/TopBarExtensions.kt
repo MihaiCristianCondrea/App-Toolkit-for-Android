@@ -40,6 +40,8 @@ fun TopAppBarScrollBehavior.frameTint(style: TopBarStyle): FrameTint = when {
 /**
  * Moves the bar back to where a newly opened destination starts: fully expanded, or fully
  * collapsed once the bar has measured how far it can collapse.
+ *
+ * The limit is unknown, a huge negative number, until the bar has been laid out once.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
@@ -48,7 +50,6 @@ suspend fun TopAppBarScrollBehavior.resetTo(collapsed: Boolean) {
         state.heightOffset = 0f
         return
     }
-    // The limit is unknown, a huge negative number, until the bar has been laid out once.
     val limit = snapshotFlow { state.heightOffsetLimit }.first { it < 0f && it > -Float.MAX_VALUE }
     state.heightOffset = limit
 }

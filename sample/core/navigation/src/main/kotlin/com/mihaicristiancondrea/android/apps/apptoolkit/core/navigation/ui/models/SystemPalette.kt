@@ -29,11 +29,13 @@ import kotlinx.serialization.Serializable
  * that is given the resource rather than a resolved colour follows wallpaper and theme changes.
  * They exist only on Android 12 (API 31) and later; resolving one on an older version fails.
  *
+ * The entries hold resource ids only, and nothing resolves them below Android 12.
+ *
  * @property label The short technical name Android's theming documentation uses, the same in
  * every language.
  */
 @Serializable
-@SuppressLint("InlinedApi") // Resource ids only; nothing resolves them below Android 12.
+@SuppressLint("InlinedApi")
 enum class SystemPalette(val label: String, @param:ColorRes private val resources: List<Int>) {
     NEUTRAL1(
         label = "N1",

@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mapp
 
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.shouldRefreshCatalog
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.stablePositiveItemId
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -31,7 +31,7 @@ class AppIconsWidgetLayoutMapperTest {
 
     @Test
     fun `2 by 2 layout uses two columns without app names or header title`() {
-        val spec = AppIconsWidgetDefaults.SIZE_2X2.toAppIconsWidgetLayoutSpec()
+        val spec = DpSize(width = 140.dp, height = 140.dp).toAppIconsWidgetLayoutSpec()
 
         assertEquals(2, spec.columns)
         assertFalse(spec.showAppNames)
@@ -41,7 +41,7 @@ class AppIconsWidgetLayoutMapperTest {
 
     @Test
     fun `3 by 2 layout uses three columns with icons only and visible header title`() {
-        val spec = AppIconsWidgetDefaults.SIZE_3X2.toAppIconsWidgetLayoutSpec()
+        val spec = DpSize(width = 220.dp, height = 140.dp).toAppIconsWidgetLayoutSpec()
 
         assertEquals(3, spec.columns)
         assertFalse(spec.showAppNames)
@@ -51,7 +51,7 @@ class AppIconsWidgetLayoutMapperTest {
 
     @Test
     fun `3 by 3 layout uses three columns with app names`() {
-        val spec = AppIconsWidgetDefaults.SIZE_3X3.toAppIconsWidgetLayoutSpec()
+        val spec = DpSize(width = 220.dp, height = 220.dp).toAppIconsWidgetLayoutSpec()
 
         assertEquals(3, spec.columns)
         assertTrue(spec.showAppNames)
@@ -61,27 +61,27 @@ class AppIconsWidgetLayoutMapperTest {
 
     @Test
     fun `4 by 2 layout uses four compact columns without app names`() {
-        val spec = AppIconsWidgetDefaults.SIZE_4X2.toAppIconsWidgetLayoutSpec()
+        val spec = DpSize(width = 300.dp, height = 140.dp).toAppIconsWidgetLayoutSpec()
 
         assertEquals(4, spec.columns)
         assertFalse(spec.showAppNames)
         assertTrue(spec.showHeaderTitle)
-        assertEquals(AppIconsWidgetDefaults.ICON_SIZE_COMPACT, spec.iconSize)
+        assertEquals(36.dp, spec.iconSize)
         assertTrue(spec.iconOnlyTileHeight >= 48.dp)
     }
 
     @Test
     fun `4 by 4 and wider layouts expand to four and five columns with app names`() {
-        val spec4x4 = AppIconsWidgetDefaults.SIZE_4X4.toAppIconsWidgetLayoutSpec()
-        val spec5x4 = AppIconsWidgetDefaults.SIZE_5X4.toAppIconsWidgetLayoutSpec()
+        val spec4x4 = DpSize(width = 300.dp, height = 300.dp).toAppIconsWidgetLayoutSpec()
+        val spec5x4 = DpSize(width = 390.dp, height = 300.dp).toAppIconsWidgetLayoutSpec()
 
         assertEquals(4, spec4x4.columns)
         assertTrue(spec4x4.showAppNames)
-        assertEquals(AppIconsWidgetDefaults.ICON_SIZE_EXPANDED, spec4x4.iconSize)
+        assertEquals(44.dp, spec4x4.iconSize)
 
         assertEquals(5, spec5x4.columns)
         assertTrue(spec5x4.showAppNames)
-        assertEquals(AppIconsWidgetDefaults.ICON_SIZE_STANDARD, spec5x4.iconSize)
+        assertEquals(40.dp, spec5x4.iconSize)
     }
 
     @Test
@@ -141,7 +141,7 @@ class AppIconsWidgetLayoutMapperTest {
                 hasSavedCatalog = true,
                 refreshToken = 0L,
                 lastFetchedToken = 0L,
-                lastFetchAtMs = now - AppIconsWidgetDefaults.AUTO_REFRESH_INTERVAL_MS - 1L,
+                lastFetchAtMs = now - AppIconsWidgetConstants.AUTO_REFRESH_INTERVAL_MS - 1L,
                 nowMs = now,
             ),
         )
@@ -171,7 +171,7 @@ class AppIconsWidgetLayoutMapperTest {
         val availableInnerWidth =
             ((narrowThreeByThree.width - narrowThreeByThreeSpec.horizontalPadding * 2) / narrowThreeByThreeSpec.columns) -
                 (narrowThreeByThreeSpec.cellHalfSpacing * 2) -
-                (AppIconsWidgetDefaults.LABELED_TILE_HORIZONTAL_PADDING * 2)
+                (6.dp * 2)
         assertTrue(narrowThreeByThreeSpec.iconSize <= availableInnerWidth)
     }
 }

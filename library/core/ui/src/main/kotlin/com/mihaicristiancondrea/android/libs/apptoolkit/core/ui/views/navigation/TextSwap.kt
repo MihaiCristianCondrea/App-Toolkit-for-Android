@@ -18,18 +18,16 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation
 
 import androidx.compose.animation.ContentTransform
-import androidx.compose.animation.core.AnimationVector
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.FiniteAnimationSpec
-import androidx.compose.animation.core.TwoWayConverter
 import androidx.compose.animation.core.VectorConverter
-import androidx.compose.animation.core.VectorizedFiniteAnimationSpec
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.material3.MotionScheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.DelayedSpec
 
 /**
  * How an app bar's text gives way to the next, a title to another or to the search field: the old
@@ -50,30 +48,3 @@ private fun FiniteAnimationSpec<Float>.durationNanos(): Long =
 
 /** This spec, held at its start for [delayNanos] first. Works for springs, which take no delay. */
 private fun <T> FiniteAnimationSpec<T>.after(delayNanos: Long): FiniteAnimationSpec<T> = DelayedSpec(this, delayNanos)
-
-private class DelayedSpec<T>(private val spec: FiniteAnimationSpec<T>, private val delayNanos: Long) : FiniteAnimationSpec<T> {
-    override fun <V : AnimationVector> vectorize(converter: TwoWayConverter<T, V>): VectorizedFiniteAnimationSpec<V> =
-        DelayedVectorizedSpec(spec.vectorize(converter), delayNanos)
-}
-
-private class DelayedVectorizedSpec<V : AnimationVector>(
-    private val spec: VectorizedFiniteAnimationSpec<V>,
-    private val delayNanos: Long,
-) : VectorizedFiniteAnimationSpec<V> {
-    override fun getValueFromNanos(playTimeNanos: Long, initialValue: V, targetValue: V, initialVelocity: V): V =
-        if (playTimeNanos < delayNanos) {
-            initialValue
-        } else {
-            spec.getValueFromNanos(playTimeNanos - delayNanos, initialValue, targetValue, initialVelocity)
-        }
-
-    override fun getVelocityFromNanos(playTimeNanos: Long, initialValue: V, targetValue: V, initialVelocity: V): V =
-        if (playTimeNanos < delayNanos) {
-            initialVelocity
-        } else {
-            spec.getVelocityFromNanos(playTimeNanos - delayNanos, initialValue, targetValue, initialVelocity)
-        }
-
-    override fun getDurationNanos(initialValue: V, targetValue: V, initialVelocity: V): Long =
-        delayNanos + spec.getDurationNanos(initialValue, targetValue, initialVelocity)
-}

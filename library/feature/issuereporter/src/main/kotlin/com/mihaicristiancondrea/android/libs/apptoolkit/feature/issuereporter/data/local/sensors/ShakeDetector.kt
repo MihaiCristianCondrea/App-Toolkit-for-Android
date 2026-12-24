@@ -22,6 +22,7 @@ import android.hardware.SensorEvent
 import android.hardware.SensorEventListener
 import android.hardware.SensorManager
 import android.os.SystemClock
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.ShakeDetectorConstants
 import kotlin.math.sqrt
 
 /**
@@ -56,10 +57,10 @@ import kotlin.math.sqrt
  */
 class ShakeDetector(
     private val sensorManager: SensorManager?,
-    private val threshold: Float = DEFAULT_THRESHOLD_G,
-    private val minimumShakes: Int = DEFAULT_MINIMUM_SHAKES,
-    private val minimumDurationMillis: Long = DEFAULT_MINIMUM_DURATION_MILLIS,
-    private val cooldownMillis: Long = DEFAULT_COOLDOWN_MILLIS,
+    private val threshold: Float = ShakeDetectorConstants.DEFAULT_THRESHOLD_G,
+    private val minimumShakes: Int = ShakeDetectorConstants.DEFAULT_MINIMUM_SHAKES,
+    private val minimumDurationMillis: Long = ShakeDetectorConstants.DEFAULT_MINIMUM_DURATION_MILLIS,
+    private val cooldownMillis: Long = ShakeDetectorConstants.DEFAULT_COOLDOWN_MILLIS,
     private val elapsedRealtime: () -> Long = SystemClock::elapsedRealtime,
     private val onShake: () -> Unit,
 ) : SensorEventListener {
@@ -69,13 +70,13 @@ class ShakeDetector(
     }
 
     /** Below this the device has settled enough for the next rise to count as a new shake. */
-    private val releaseLevel: Float = (threshold + REST_G) / 2f
+    private val releaseLevel: Float = (threshold + ShakeDetectorConstants.REST_G) / 2f
 
     private var listening: Boolean = false
     private var aboveThreshold: Boolean = false
-    private var shakingSince: Long = NO_TIMESTAMP
+    private var shakingSince: Long = ShakeDetectorConstants.NO_TIMESTAMP
     private var shakes: Int = 0
-    private var lastShakeAt: Long = NO_TIMESTAMP
+    private var lastShakeAt: Long = ShakeDetectorConstants.NO_TIMESTAMP
 
     /**
      * Registers for accelerometer updates.
@@ -118,7 +119,7 @@ class ShakeDetector(
 
     override fun onSensorChanged(event: SensorEvent?) {
         if (event?.sensor?.type != Sensor.TYPE_ACCELEROMETER) return
-        if (event.values.size < AXIS_COUNT) return
+        if (event.values.size < ShakeDetectorConstants.AXIS_COUNT) return
 
         val x: Float = event.values[0]
         val y: Float = event.values[1]
@@ -146,7 +147,7 @@ class ShakeDetector(
         if ((gForce < threshold) || aboveThreshold) return
         aboveThreshold = true
 
-        if ((shakingSince == NO_TIMESTAMP) || ((now - shakingSince) > GESTURE_WINDOW_MILLIS)) {
+        if ((shakingSince == ShakeDetectorConstants.NO_TIMESTAMP) || ((now - shakingSince) > ShakeDetectorConstants.GESTURE_WINDOW_MILLIS)) {
             shakingSince = now
             shakes = 1
             return
@@ -159,7 +160,7 @@ class ShakeDetector(
         if (!sustained) return
 
         val cooling: Boolean =
-            (lastShakeAt != NO_TIMESTAMP) && ((now - lastShakeAt) < cooldownMillis)
+            (lastShakeAt != ShakeDetectorConstants.NO_TIMESTAMP) && ((now - lastShakeAt) < cooldownMillis)
         resetGesture()
         if (cooling) return
 
@@ -170,30 +171,7 @@ class ShakeDetector(
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 
     private fun resetGesture() {
-        shakingSince = NO_TIMESTAMP
+        shakingSince = ShakeDetectorConstants.NO_TIMESTAMP
         shakes = 0
-    }
-
-    companion object {
-        /** Acceleration, in multiples of gravity, above which the device counts as shaking. */
-        const val DEFAULT_THRESHOLD_G: Float = 2.5f
-
-        /** Shakes a gesture needs: three back-and-forth movements. */
-        const val DEFAULT_MINIMUM_SHAKES: Int = 6
-
-        /** How long a gesture must last before it is reported. */
-        const val DEFAULT_MINIMUM_DURATION_MILLIS: Long = 800L
-
-        /** Quiet period after a reported shake, so one gesture reports once. */
-        const val DEFAULT_COOLDOWN_MILLIS: Long = 1_500L
-
-        /** How long shakes are gathered before a half-finished gesture is forgotten. */
-        private const val GESTURE_WINDOW_MILLIS: Long = 2_000L
-
-        /** The reading of a device at rest: gravity alone. */
-        private const val REST_G: Float = 1f
-
-        private const val AXIS_COUNT: Int = 3
-        private const val NO_TIMESTAMP: Long = -1L
     }
 }

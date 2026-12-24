@@ -37,7 +37,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialShapes
 import androidx.compose.material3.Text
+import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
@@ -52,6 +55,8 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
@@ -80,16 +85,17 @@ import kotlinx.collections.immutable.ImmutableList
  * @param bounceOnClick `true` scales a cell down while it is held. Off by default: a grid is read as
  * one block, and a cell that shrinks on its own breaks the block apart.
  */
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun GroupedGrid(
     items: ImmutableList<GroupedGridItem>,
     modifier: Modifier = Modifier,
-    columns: Int = GroupedGridDefaults.Columns,
-    measurements: GroupedGridMeasurements = GroupedGridDefaults.Measurements,
-    outerRadius: Dp = GroupedGridDefaults.OuterRadius,
-    innerRadius: Dp = GroupedGridDefaults.InnerRadius,
-    itemSpacing: Dp = GroupedGridDefaults.ItemSpacing,
-    iconShape: Shape = GroupedGridDefaults.IconShape,
+    columns: Int = 2,
+    measurements: GroupedGridMeasurements = GroupedGridMeasurements.Medium,
+    outerRadius: Dp = 20.dp,
+    innerRadius: Dp = 2.dp,
+    itemSpacing: Dp = DimensionConstants.Level2,
+    iconShape: Shape = MaterialShapes.Circle.toShape(),
     colors: GroupedGridColors = GroupedGridDefaults.colors(),
     bounceOnClick: Boolean = false,
 ) {

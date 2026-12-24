@@ -17,20 +17,26 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.fadeIn
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarColors
@@ -38,32 +44,28 @@ import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.material3.TwoRowsTopAppBar
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.movableContentWithReceiverOf
-import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
+import androidx.compose.runtime.movableContentWithReceiverOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TitleSlot
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TitleSlotKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleTopBarTitle
 
 /**
@@ -101,6 +103,18 @@ fun topBarInsets(reachesStart: Boolean = true): WindowInsets = WindowInsets.safe
 /**
  * Draws [style]. Draws nothing for [TopBarStyle.Hidden].
  *
+ * - A large bar draws its title twice, once expanded and once collapsed; a field cannot be.
+ * - Wrap centered titles; other styles fill the width available to search.
+ * - The single-row title and search slot are kept separate from large two-row titles so search
+ *   transitions stay pinned to the field height while large titles grow freely with font scaling.
+ * - Share the visual search slot across tabs; the editor has its own per-tab identity.
+ * - A search field and a title swap at once, and the newcomer fades in. The field fills the bar
+ *   while a centred title's slot shrinks around its content, so a slower swap would draw a leaving
+ *   field cut in half.
+ * - The bar is a different Material composable per style, and a tab with search is always small, so
+ *   moving between tabs can swap the bar. Moved rather than rebuilt, the title, the menu button and
+ *   the actions keep their state across that swap instead of replaying their entrance.
+ *
  * @param colors The bar's colours; null keeps Material's, which tint the bar once content scrolls
  * under it.
  * @param titleModifier Applied to the title text of a small or centred bar, such as
@@ -125,26 +139,21 @@ fun ShellTopAppBar(
     article: ArticleTopBarHost? = null,
 ) {
     val showsArticle = article != null && article.isDeclared && search == null && style != TopBarStyle.Hidden
-    // A large bar draws its title twice, once expanded and once collapsed; a field cannot be.
     val resolvedStyle = when {
         search != null && style != TopBarStyle.Hidden -> TopBarStyle.Small
         showsArticle -> style.forArticle(article)
         else -> style
     }
-    // Wrap centered titles; other styles fill the width available to search.
     val centred = resolvedStyle == TopBarStyle.CenterAligned
     val titleAlignment = if (centred) Alignment.Center else Alignment.CenterStart
-    // Compact single-row title and search slot. Kept separate from large two-row titles so search
-    // transitions stay pinned to the field height while large titles grow freely with font scaling.
     val compactTitleContent: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
         AnimatedContent(
             targetState = TitleSlot(search, title, showsArticle),
-            // Share the visual search slot across tabs; the editor has its own per-tab identity.
             contentKey = { slot ->
                 when {
-                    slot.search != null -> SearchFieldKey
-                    slot.article -> ArticleTitleKey
+                    slot.search != null -> TitleSlotKey.SearchField
+                    slot.article -> TitleSlotKey.ArticleTitle
                     else -> slot.title
                 }
             },
@@ -156,9 +165,6 @@ fun ShellTopAppBar(
                 if (initialState.article != targetState.article) {
                     EnterTransition.None togetherWith ExitTransition.None
                 } else if ((initialState.search == null) != (targetState.search == null)) {
-                    // A search field and a title swap at once, the newcomer fading in. The field fills
-                    // the bar and a centred title's slot shrinks around its content, so a field
-                    // leaving it was drawn cut in half while the slot narrowed.
                     fadeIn(motion.fastEffectsSpec()) togetherWith ExitTransition.None
                 } else {
                     motion.textSwap(initialScale = 0.96f, targetScale = 0.98f).using(sizeTransform = null)
@@ -190,9 +196,6 @@ fun ShellTopAppBar(
             }
         }
     }
-    // The bar is a different Material composable per style, and a tab with search is always small,
-    // so moving between tabs can swap the bar. Moved rather than rebuilt, the title, the menu button
-    // and the actions keep their state across that swap instead of replaying their entrance.
     val currentCompactTitle by rememberUpdatedState(compactTitleContent)
     val currentNavigationIcon by rememberUpdatedState(navigationIcon)
     val currentActions by rememberUpdatedState(actions)
@@ -243,16 +246,3 @@ fun ShellTopAppBar(
         }
     }
 }
-
-/**
- * What the title slot shows: a search field, an article's compact title, or the bar's title. A
- * change to or from the article is not animated, since the article declares itself a frame after
- * its screen arrives.
- */
-private data class TitleSlot(val search: TopBarSearch?, val title: String, val article: Boolean)
-
-/** The title slot's content key for a search field, whichever tab's it is. */
-private object SearchFieldKey
-
-/** The title slot's content key for an article's compact title. */
-private object ArticleTitleKey

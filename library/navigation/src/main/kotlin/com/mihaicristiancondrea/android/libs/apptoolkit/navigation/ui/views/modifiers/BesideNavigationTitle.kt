@@ -35,6 +35,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
  *
  * Use it on one title per bar at most, and not on a large bar, which draws its title twice.
  * Anywhere but beside the navigation it is an empty modifier.
+ *
+ * The title is laid out again at each size on the way, so its text ellipsises rather than
+ * stretching, the way `animateContentSize` resizes it.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
@@ -48,8 +51,6 @@ fun besideNavigationTitle(): Modifier {
             animatedVisibilityScope = destination,
             enter = fadeIn(),
             exit = fadeOut(),
-            // Laid out again at each size on the way, so the text ellipsises rather than
-            // stretching, the way `animateContentSize` resizes it.
             resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
         )
     }

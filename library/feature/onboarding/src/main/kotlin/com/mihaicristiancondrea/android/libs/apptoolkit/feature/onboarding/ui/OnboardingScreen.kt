@@ -139,6 +139,10 @@ fun OnboardingScreen() {
  * through [onEvent]. On a large window each page keeps a readable width, centred, instead of
  * stretching across it.
  *
+ * The page the pager settles on, not the one it passes halfway through a swipe, so a swipe given up
+ * reports nothing. The last reported page survives rotation, so coming back to the same page
+ * reports nothing either.
+ *
  * @param renderers The host's renderers for [OnboardingPage.Custom] pages, by page key. A custom
  * page without one draws nothing.
  * @param onEvent Receives the events [OnboardingViewModel] handles.
@@ -166,9 +170,6 @@ internal fun OnboardingScreenContent(
         }
     }
 
-    // The page the pager settles on, not the one it passes halfway through a swipe, so a swipe given
-    // up reports nothing. The last reported page survives rotation, so coming back to the same page
-    // reports nothing either.
     LaunchedEffect(key1 = pagerState.settledPage) {
         val currentPage = pagerState.settledPage
         if (currentPage == lastReportedPage) return@LaunchedEffect

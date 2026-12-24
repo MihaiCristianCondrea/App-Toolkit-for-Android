@@ -23,6 +23,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.RulerStateConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants.RulerToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
@@ -43,10 +44,10 @@ class RulerToolViewModel(
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<RulerToolUiState, RulerToolEvent>(
     initialState = RulerToolUiState(
-        scale = savedStateHandle[DRAFT_SCALE] ?: 1f,
-        marker = savedStateHandle[MARKER] ?: 0.5f,
-        start = savedStateHandle[START] ?: 0f,
-        end = savedStateHandle[END] ?: 0.5f,
+        scale = savedStateHandle[RulerStateConstants.DRAFT_SCALE] ?: 1f,
+        marker = savedStateHandle[RulerStateConstants.MARKER] ?: 0.5f,
+        start = savedStateHandle[RulerStateConstants.START] ?: 0f,
+        end = savedStateHandle[RulerStateConstants.END] ?: 0.5f,
     ),
     telemetryRepository = telemetryRepository,
     screenName = AppScreenTracking.Screens.QUICK_TOOLS.name,
@@ -60,7 +61,7 @@ class RulerToolViewModel(
 
     init {
         repository.scale.collectReport(action = RulerToolOperationNames.LOAD, onError = { setState { copy(saveFailed = true) } }) { scale ->
-            if (!savedStateHandle.contains(DRAFT_SCALE)) setState { copy(scale = scale) }
+            if (!savedStateHandle.contains(RulerStateConstants.DRAFT_SCALE)) setState { copy(scale = scale) }
         }
         repository.settings.collectReport(action = RulerToolOperationNames.LOAD_SETTINGS) { settings ->
             setState { copy(settings = settings) }
@@ -82,7 +83,7 @@ class RulerToolViewModel(
             is RulerToolEvent.ScaleChanged -> {
                 if (!event.scale.isFinite()) return
                 setState { copy(scale = event.scale.coerceIn(0.5f, 2f), saveFailed = false) }
-                savedStateHandle[DRAFT_SCALE] = currentState.scale
+                savedStateHandle[RulerStateConstants.DRAFT_SCALE] = currentState.scale
             }
             RulerToolEvent.SaveScale -> saveScale()
             RulerToolEvent.ResetScale -> {
@@ -99,16 +100,16 @@ class RulerToolViewModel(
             }
             RulerToolEvent.Dismiss -> usage.endSession()
         }
-        savedStateHandle[MARKER] = currentState.marker
-        savedStateHandle[START] = currentState.start
-        savedStateHandle[END] = currentState.end
+        savedStateHandle[RulerStateConstants.MARKER] = currentState.marker
+        savedStateHandle[RulerStateConstants.START] = currentState.start
+        savedStateHandle[RulerStateConstants.END] = currentState.end
     }
 
     private fun saveScale() {
         val scale = currentState.scale
         launchReport(action = RulerToolOperationNames.SAVE, onError = { setState { copy(saveFailed = true) } }) {
             repository.saveScale(scale)
-            savedStateHandle.remove<Float>(DRAFT_SCALE)
+            savedStateHandle.remove<Float>(RulerStateConstants.DRAFT_SCALE)
         }
     }
 
@@ -118,12 +119,5 @@ class RulerToolViewModel(
         launchReport(action = RulerToolOperationNames.SAVE_SETTINGS, onError = { setState { copy(saveFailed = true) } }) {
             repository.saveSettings(settings)
         }
-    }
-
-    private companion object {
-        const val DRAFT_SCALE = "draftScale"
-        const val MARKER = "marker"
-        const val START = "start"
-        const val END = "end"
     }
 }

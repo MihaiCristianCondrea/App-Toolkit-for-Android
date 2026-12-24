@@ -24,7 +24,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -35,15 +34,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.apps.apptoolkit.BuildConfig
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.START_WORKSPACE_USER_PROPERTY
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.startWorkspaceOf
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainActivityConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.MoreAppsLinkEffect
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.ReviewReadinessEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.views.PaintChipsMaterialColorsSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.OpenToolSheets
@@ -61,7 +60,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.ui.Cha
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.effects.InAppReviewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.effects.InAppUpdateEffect
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.OnboardingScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.StartupScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ShellHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.ui.compositions.ProvideAppToolkit
@@ -92,13 +90,19 @@ class MainActivity : AppCompatActivity() {
         setShellContent()
     }
 
+    /**
+     * - Telemetry wraps everything, not only `ShellHost`: effects and dialogs hosted here share
+     *   telemetry, update and review bindings.
+     * - The start screens are read before the first frame: the first-launch screens until
+     *   onboarding is done, then the start page from the display settings. DataStore reads are
+     *   main-safe, so no dispatcher switch is needed.
+     * - The tab the app opens on, as the person chose it in the display settings.
+     */
     private fun setShellContent() {
         setContent {
-            // Around everything, not only ShellHost: effects and dialogs hosted here share
-            // telemetry, update and review bindings.
             ProvideAppToolkit {
                 AppTheme {
-                    rememberReviewReadinessSession(reviewReadiness = reviewReadiness)
+                    ReviewReadinessEffect(reviewReadiness = reviewReadiness)
                     var showChangelog by rememberSaveable { mutableStateOf(value = false) }
                     var shellReady by remember { mutableStateOf(value = false) }
                     var currentDestination by remember { mutableStateOf<NavKey?>(value = null) }
@@ -143,9 +147,6 @@ class MainActivity : AppCompatActivity() {
                     ) {
                         ShellHost(
                             graph = graph,
-                            // Read before the first frame: the first-launch start screens until
-                            // onboarding is done, then the start page chosen in the display settings.
-                            // DataStore reads are main-safe, so no dispatcher switch is needed.
                             resolveStart = {
                                 if (!onboardingRepository.observeOnboardingCompletion().first()) {
                                     StartupScreen
@@ -153,7 +154,6 @@ class MainActivity : AppCompatActivity() {
                                     startKeyFor(
                                         route = displayPreferences.startupPage(default = QuickToolsScreen.ROUTE_ID).first(),
                                     ).also { key ->
-                                        // The tab the app opens on, as the person chose it in the display settings.
                                         startWorkspaceOf(key)?.let { workspace ->
                                             telemetry.setUserProperty(name = START_WORKSPACE_USER_PROPERTY, value = workspace)
                                         }
@@ -165,13 +165,13 @@ class MainActivity : AppCompatActivity() {
                                 keepSplashVisible = false
                                 shellReady = true
                                 currentDestination?.let { destination ->
-                                    workspaceReady = destination !in START_SCREENS
+                                    workspaceReady = destination !in MainActivityConstants.START_SCREENS
                                 }
                             },
                             onDestinationChanged = { destination ->
                                 currentDestination = destination
                                 if (shellReady) {
-                                    workspaceReady = destination !in START_SCREENS
+                                    workspaceReady = destination !in MainActivityConstants.START_SCREENS
                                 }
                             },
                             snackbarHostState = shellSnackbars,
@@ -192,38 +192,5 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
-    }
-
-    private companion object {
-        val START_SCREENS: Set<NavKey> = setOf(StartupScreen, OnboardingScreen)
-    }
-}
-
-@Composable
-internal fun rememberReviewReadinessSession(reviewReadiness: ToolReviewReadiness) {
-    val owner = LocalViewModelStoreOwner.current ?: return
-    viewModel(
-        viewModelStoreOwner = owner,
-        key = ReviewReadinessSession.VIEW_MODEL_KEY,
-    ) {
-        ReviewReadinessSession(reviewReadiness = reviewReadiness)
-    }
-}
-
-private class ReviewReadinessSession(
-    private val reviewReadiness: ToolReviewReadiness,
-) : ViewModel() {
-    init {
-        reviewReadiness.reset()
-    }
-
-    override fun onCleared() {
-        reviewReadiness.reset()
-        super.onCleared()
-    }
-
-    companion object {
-        const val VIEW_MODEL_KEY: String =
-            "com.mihaicristiancondrea.android.apps.apptoolkit.ReviewReadinessSession"
     }
 }

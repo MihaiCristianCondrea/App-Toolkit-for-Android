@@ -17,6 +17,4 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.watereject.contracts
 
-
-
 sealed interface WaterEjectToolEvent { data object Start : WaterEjectToolEvent; data object Stop : WaterEjectToolEvent }

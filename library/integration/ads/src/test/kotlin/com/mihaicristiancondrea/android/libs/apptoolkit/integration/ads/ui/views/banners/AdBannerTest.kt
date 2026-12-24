@@ -28,6 +28,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analy
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.AdsUiLogTags
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.exceptions.AdSlotLoadException
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.BannerAdRequestState
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkStatic

@@ -28,6 +28,11 @@ import org.jetbrains.dokka.gradle.engine.parameters.VisibilityModifier
 
 class LibraryDocsPlugin : Plugin<Project> {
 
+    /**
+     * The other view handles artifacts that cannot be converted to this type.
+     *
+     * Android variants share src/main. Document the variant shipped to consumers.
+     */
     override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("org.jetbrains.dokka")
 
@@ -44,7 +49,6 @@ class LibraryDocsPlugin : Plugin<Project> {
             val runtimeClasses = listOf("android-classes-jar", ArtifactTypeDefinition.JAR_TYPE).map { type ->
                 variant.runtimeConfiguration.incoming.artifactView {
                     attributes.attribute(ArtifactTypeDefinition.ARTIFACT_TYPE_ATTRIBUTE, type)
-                    // The other view handles artifacts that cannot be converted to this type.
                     isLenient = true
                 }.files
             }
@@ -60,7 +64,6 @@ class LibraryDocsPlugin : Plugin<Project> {
         extensions.configure<DokkaExtension> {
             moduleName.set(path)
             dokkaSourceSets.configureEach {
-                // Android variants share src/main. Document the variant shipped to consumers.
                 suppress.set(name != PUBLISHED_VARIANT)
                 if (name == PUBLISHED_VARIANT) {
                     includes.from(moduleDoc.flatMap { it.output })

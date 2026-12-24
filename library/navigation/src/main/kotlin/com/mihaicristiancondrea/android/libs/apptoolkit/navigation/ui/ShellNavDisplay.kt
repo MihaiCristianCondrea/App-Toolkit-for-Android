@@ -44,6 +44,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.scene.NavigationBackHandler
@@ -61,11 +62,11 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler as SystemBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState as rememberSystemBackState
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ShellMotionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.MotionSceneStrategy
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ShellMotionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.CrossActivityBackMotion
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.MotionSceneStrategy
 import kotlin.math.roundToInt
 
 /**
@@ -99,6 +100,10 @@ import kotlin.math.roundToInt
  *
  * Feeding a dispatcher through `DirectNavigationEventInput` is the technique of *3 unique
  * predictive back animations you can create with the Navigation Events library* (tunjid.com).
+ *
+ * The motion reads these when a gesture starts, so they are set once composition has applied.
+ *
+ * The scene state is a new object whenever the entries change; the forwarder outlives it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -121,13 +126,12 @@ fun <T : Any> ShellNavDisplay(
         with(density) {
             CrossActivityBackMotion(
                 scope = scope,
-                enteringStartOffsetPx = ActivityMotionConstants.ENTERING_START_OFFSET.toPx(),
-                displayMarginPx = ActivityMotionConstants.DISPLAY_BOUNDS_MARGIN.toPx(),
+                enteringStartOffsetPx = 96.dp.toPx(),
+                displayMarginPx = 8.dp.toPx(),
             )
         }
     }
     val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    // The motion reads these when a gesture starts, so they are set once composition has applied.
     SideEffect {
         backMotion.durationScale = shellMotion.durationScale
         backMotion.darkTheme = darkTheme
@@ -141,7 +145,6 @@ fun <T : Any> ShellNavDisplay(
     val displayBackState = rememberNavigationEventState(sceneState)
     var size by remember { mutableStateOf(IntSize.Zero) }
     val currentActivityBack by rememberUpdatedState(activityBack)
-    // The scene state is a new object whenever the entries change; the forwarder outlives it.
     val currentSceneState by rememberUpdatedState(sceneState)
     val forwarder = remember(backMotion) {
         GestureForwarder(
@@ -204,13 +207,13 @@ private class GestureForwarder(
         private set
     private var started = false
 
+    /** The display composes the scene underneath and holds it where it is. */
     fun progress(event: NavigationEvent) {
         if (!started) {
             started = true
             drivesMotion = activityBack()
             if (drivesMotion) {
                 motion.start(event, currentSceneKey(), displaySize())
-                // The display composes the scene underneath and holds it where it is.
                 input.backStarted(event.withProgress(0f))
             } else {
                 input.backStarted(event)
@@ -219,10 +222,12 @@ private class GestureForwarder(
         if (drivesMotion) motion.progress(event) else input.backProgressed(event)
     }
 
+    /**
+     * Completion without a gesture is a key or a button that reported no progress: the display pops
+     * with its plain pop transition.
+     */
     fun complete() {
         if (started && drivesMotion) motion.commit()
-        // Without a gesture, this is a key or a button that reported no progress: the display
-        // pops with its plain pop transition.
         input.backCompleted()
         started = false
     }
@@ -250,5 +255,3 @@ private class GestureForwarder(
  */
 private fun hold(durationMillis: Int): ContentTransform =
     fadeIn(tween(durationMillis), initialAlpha = ShellMotionConstants.HELD_ALPHA) togetherWith fadeOut(tween(durationMillis), targetAlpha = ShellMotionConstants.HELD_ALPHA)
-
-

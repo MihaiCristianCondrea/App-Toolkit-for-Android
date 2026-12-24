@@ -17,15 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 
-/** Starting offsets and sizes of the entrance styles. */
+/** Starting scales of the entrance styles. */
 internal object EntranceConstants {
-    /** How far below its place a [EntranceStyle.Slide] element starts. */
-    val SLIDE_DISTANCE: Dp = 32.dp
-
     /** The size a [EntranceStyle.Slide] element starts at, as it rises. */
     const val SLIDE_INITIAL_SCALE: Float = 0.98f
 

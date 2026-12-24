@@ -87,6 +87,12 @@ internal fun WheelTool(state: WheelToolUiState, onEvent: (WheelToolEvent) -> Uni
     }
 }
 
+/**
+ * The kit's third fill is color-mix(primary 24%, surface): opaque, so it reads the same on any
+ * card.
+ *
+ * Without choices the wheel shows the two it starts with, as the kit's overview does.
+ */
 @Composable
 internal fun DecisionWheelVisual(state: WheelToolUiState, compact: Boolean = false, onSettled: () -> Unit = {}) {
     val rotation = remember { Animatable(state.rotation) }
@@ -100,7 +106,6 @@ internal fun DecisionWheelVisual(state: WheelToolUiState, compact: Boolean = fal
         } else rotation.snapTo(state.rotation)
     }
     val colors = MaterialTheme.colorScheme
-    // The kit's third fill is color-mix(primary 24%, surface): opaque, so it reads the same on any card.
     val fills = listOf(colors.primary, colors.primaryContainer, androidx.compose.ui.graphics.lerp(colors.surface, colors.primary, .24f))
     val inks = listOf(colors.onPrimary, colors.onPrimaryContainer, colors.onSurface)
     val measurer = rememberTextMeasurer()
@@ -116,7 +121,6 @@ internal fun DecisionWheelVisual(state: WheelToolUiState, compact: Boolean = fal
     Canvas(Modifier.size(if (compact) 136.dp else 248.dp)) {
         val radius = size.minDimension / 2f - 8.dp.toPx()
         drawCircle(colors.surface, radius + 6.dp.toPx())
-        // Without choices the wheel shows the two it starts with, as the kit's overview does.
         if (items.size < 2) {
             for (i in 0..1) drawArc(fills[i], -90f + i * 180f, 180f, true, center - Offset(radius,radius), Size(radius*2,radius*2))
         }

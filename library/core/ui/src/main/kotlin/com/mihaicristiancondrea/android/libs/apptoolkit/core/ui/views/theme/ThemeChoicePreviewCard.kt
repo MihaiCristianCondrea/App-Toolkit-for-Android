@@ -69,6 +69,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Sm
  *
  * This composable is shared across onboarding and settings screens to keep theme selection
  * interactions consistent.
+ *
+ * A selected card lifts between Material's level 2 (3 dp) and level 3 (6 dp).
  */
 @Composable
 fun ThemeChoicePreviewCard(
@@ -91,7 +93,6 @@ fun ThemeChoicePreviewCard(
         MaterialTheme.colorScheme.surfaceContainerHigh
     }
 
-    // A selected card lifts between Material's level 2 (3 dp) and level 3 (6 dp).
     val cardElevation = if (isSelected) {
         4.dp
     } else {

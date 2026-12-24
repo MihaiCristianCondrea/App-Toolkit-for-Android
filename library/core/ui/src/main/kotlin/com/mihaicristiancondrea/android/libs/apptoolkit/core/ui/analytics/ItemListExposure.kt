@@ -107,6 +107,8 @@ class ItemListExposure internal constructor(
  * `Modifier.trackExposure`. Inside a `ScreenHost`, items count once per visit of that screen;
  * outside one, as in a preview, once while this composition lasts.
  *
+ * Restarts when a visit starts, so what is on screen then is reported for the new visit.
+ *
  * @param itemListId A stable ID for the list, such as `quick_tools` (`item_list_id`).
  * @param itemListName A readable, untranslated name for it (`item_list_name`); defaults to [itemListId].
  */
@@ -118,7 +120,6 @@ fun rememberItemListExposure(itemListId: String, itemListName: String = itemList
     val exposure: ItemListExposure = remember(itemListId, itemListName, visit) {
         ItemListExposure(itemListId = itemListId, itemListName = itemListName, visit = visit)
     }
-    // Restarts when a visit starts, so what is on screen then is reported for the new visit.
     LaunchedEffect(exposure, telemetry, visit?.visitNumber) {
         snapshotFlow { exposure.visible.values.toList() }
             .debounce(ItemListExposure.SETTLE_MILLIS)

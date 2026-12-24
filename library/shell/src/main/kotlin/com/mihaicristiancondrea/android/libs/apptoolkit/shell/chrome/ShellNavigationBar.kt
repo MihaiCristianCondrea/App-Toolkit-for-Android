@@ -42,6 +42,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chr
  *
  * A click plays the click sound and a light haptic, as the Toolkit's bars always have, and plays
  * the tab's icon when it animates.
+ *
+ * - The tab already shown plays nothing: nothing changes.
+ * - The tab already shown plays nothing: nothing changes.
+ * - Material's own switch keeps the label's space and animates it in and out for the selected-only
+ *   case.
  */
 @Composable
 internal fun ShellNavigationBar(
@@ -70,7 +75,6 @@ internal fun ShellNavigationBar(
                 ShortNavigationBarItem(
                     selected = selected,
                     onClick = {
-                        // The tab already shown plays nothing: nothing changes.
                         if (!selected) clicks++
                         feedback()
                         callbacks.onTabClick(index)
@@ -89,14 +93,11 @@ internal fun ShellNavigationBar(
                 NavigationBarItem(
                     selected = selected,
                     onClick = {
-                        // The tab already shown plays nothing: nothing changes.
                         if (!selected) clicks++
                         feedback()
                         callbacks.onTabClick(index)
                     },
                     icon = { TabIcon(tab, selected, clicks) },
-                    // Material's own switch keeps the label's space and animates it in and out
-                    // for the selected-only case.
                     label = label(tab),
                     alwaysShowLabel = alwaysShowLabels,
                     modifier = Modifier.testTag("shell_tab_$index"),

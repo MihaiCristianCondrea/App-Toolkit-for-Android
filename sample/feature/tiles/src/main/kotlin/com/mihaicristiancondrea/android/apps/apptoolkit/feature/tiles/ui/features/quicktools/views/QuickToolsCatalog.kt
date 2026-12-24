@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
@@ -27,14 +29,13 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.QuickToolsWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.constants.QuickToolsCatalogConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.mappers.quickToolsSectionIcon
@@ -107,11 +108,11 @@ internal fun QuickToolsCatalog(
     }
 
     val toolOrder: List<String> = remember(categories) { categories.flatMap { category -> category.tiles.map { it.id } } }
-    val exposure: ToolExposure = rememberToolExposure(workspace = QUICK_TOOLS_WORKSPACE, toolOrder = toolOrder)
+    val exposure: ToolExposure = rememberToolExposure(workspace = QuickToolsWorkspaceConstants.QUICK_TOOLS_WORKSPACE, toolOrder = toolOrder)
     ToolWorkspaceSearch(
         query = searchQuery,
         catalogue = Loadable.Ready(value = categories),
-        workspace = QUICK_TOOLS_WORKSPACE,
+        workspace = QuickToolsWorkspaceConstants.QUICK_TOOLS_WORKSPACE,
         padding = contentPadding,
         onEvent = onEvent,
         onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -172,6 +173,3 @@ internal fun QuickToolsCatalog(
         )
     }
 }
-
-/** The list ID Quick Tools reports its cards' exposure under, as `tool_used` names the workspace. */
-private const val QUICK_TOOLS_WORKSPACE: String = "quick_tools"

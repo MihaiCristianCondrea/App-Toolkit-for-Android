@@ -49,6 +49,8 @@ import kotlinx.coroutines.delay
  * A reversing loop picks [restingAtEnd] up as its first frame, so a loop that starts on an
  * interaction travels on from the frame the icon was resting on rather than snapping to the other
  * one. A restarting loop always opens on the first frame, which is the cycle it repeats.
+ *
+ * Draw the initial frame before changing the target so the drawable can animate.
  */
 @Composable
 internal fun LoopingAnimatedVectorIcon(
@@ -68,7 +70,6 @@ internal fun LoopingAnimatedVectorIcon(
         var atEnd: Boolean by remember(icon) { mutableStateOf(value = !restarts && restingAtEnd) }
 
         LaunchedEffect(icon, cycle) {
-            // Draw the initial frame before changing the target so the drawable can animate.
             withFrameNanos { }
             atEnd = restarts || !atEnd
             delay(timeMillis = cycleMillis)

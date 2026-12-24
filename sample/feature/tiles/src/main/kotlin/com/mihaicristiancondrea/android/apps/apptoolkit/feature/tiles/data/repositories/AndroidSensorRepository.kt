@@ -45,10 +45,13 @@ class AndroidSensorRepository(
     private val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager
     private val displayManager = context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager
 
+    /**
+     * On Android 11 and later the display manager supplies the rotation, which is safer for
+     * background contexts.
+     */
     private val rotation: Int
         get() = try {
             val display = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                // On Android 11+, display manager is safer for background contexts
                 displayManager.getDisplay(Display.DEFAULT_DISPLAY)
                     ?: displayManager.displays.firstOrNull()
             } else {
@@ -60,6 +63,10 @@ class AndroidSensorRepository(
             0
         }
 
+    /**
+     * A reading with NaN or infinity in it has no direction, and would spread NaN through every
+     * angle computed from it.
+     */
     override fun getCompassAzimuth(): Flow<Float> = callbackFlow {
         val rotationMatrix = FloatArray(9)
         val remappedMatrix = FloatArray(9)
@@ -73,8 +80,6 @@ class AndroidSensorRepository(
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent?) {
                 event ?: return
-                // A reading with NaN or infinity in it has no direction, and would spread NaN
-                // through every angle computed from it.
                 if (!event.values.isFiniteReading()) return
                 when (event.sensor.type) {
                     Sensor.TYPE_ROTATION_VECTOR,
@@ -145,6 +150,12 @@ class AndroidSensorRepository(
         awaitClose { sensorManager.unregisterListener(listener) }
     }.flowOn(dispatchers.default)
 
+    /**
+     * A reading with NaN or infinity in it has no direction, and would spread NaN through every
+     * angle computed from it.
+     *
+     * Without a magnetometer, pitch and roll fall back to the accelerometer.
+     */
     override fun getLevelOrientation(): Flow<Pair<Float, Float>> = callbackFlow {
         val rotationMatrix = FloatArray(9)
         val remappedMatrix = FloatArray(9)
@@ -158,8 +169,6 @@ class AndroidSensorRepository(
         val listener = object : SensorEventListener {
             override fun onSensorChanged(event: SensorEvent?) {
                 event ?: return
-                // A reading with NaN or infinity in it has no direction, and would spread NaN
-                // through every angle computed from it.
                 if (!event.values.isFiniteReading()) return
                 when (event.sensor.type) {
                     Sensor.TYPE_ROTATION_VECTOR,
@@ -198,7 +207,6 @@ class AndroidSensorRepository(
                         tiltDegrees(orientation[1], orientation[2])?.let { trySend(it) }
                     }
                 } else if (hasGravity && !hasGeomagnetic) {
-                    // Fallback to accelerometer-only for pitch/roll if magnetometer is missing.
                     val normGravity =
                         gravity[0] * gravity[0] + gravity[1] * gravity[1] + gravity[2] * gravity[2]
                     if (normGravity > 0.1f) {

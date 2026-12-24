@@ -90,6 +90,7 @@ private fun ColorScheme.tertiaryGroup(): AccentGroup = AccentGroup(
     onFixedVariant = onTertiaryFixedVariant,
 )
 
+/** Keep tonal elevation feeling consistent with the “current” primary. */
 private fun ColorScheme.withGroups(
     primary: AccentGroup,
     secondary: AccentGroup,
@@ -123,7 +124,6 @@ private fun ColorScheme.withGroups(
     onTertiaryFixed = tertiary.onFixed,
     onTertiaryFixedVariant = tertiary.onFixedVariant,
 
-    // Keep tonal elevation feeling consistent with the “current” primary
     surfaceTint = surfaceTintOverride,
 )
 

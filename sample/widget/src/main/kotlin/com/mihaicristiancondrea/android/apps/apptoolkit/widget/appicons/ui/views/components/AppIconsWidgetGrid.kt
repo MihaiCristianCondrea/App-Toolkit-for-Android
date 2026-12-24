@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
 import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.cornerRadius
 import androidx.glance.appwidget.lazy.GridCells
@@ -27,7 +28,6 @@ import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
 import kotlinx.collections.immutable.ImmutableList
@@ -49,7 +49,7 @@ internal fun AppIconsWidgetGrid(
         Box(
             modifier = GlanceModifier
                 .fillMaxSize()
-                .cornerRadius(AppIconsWidgetDefaults.GRID_CONTAINER_CORNER_RADIUS),
+                .cornerRadius(16.dp),
         ) {
             LazyVerticalGrid(
                 gridCells = GridCells.Fixed(count = layoutSpec.columns),

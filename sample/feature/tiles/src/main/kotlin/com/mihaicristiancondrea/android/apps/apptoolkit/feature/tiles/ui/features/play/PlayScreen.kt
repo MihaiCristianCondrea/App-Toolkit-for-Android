@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
@@ -27,11 +29,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -169,13 +169,13 @@ internal fun PlayScreenContent(
         val bellTile = tools.firstOrNull { it.id == ToolkitTileIds.BELL }
 
         val exposure: ToolExposure = rememberToolExposure(
-            workspace = PLAY_WORKSPACE,
+            workspace = PlayWorkspaceConstants.PLAY_WORKSPACE,
             toolOrder = PlayWorkspaceConstants.TOOL_IDS,
         )
         ToolWorkspaceSearch(
             query = searchQuery,
             catalogue = searchCatalogue,
-            workspace = PLAY_WORKSPACE,
+            workspace = PlayWorkspaceConstants.PLAY_WORKSPACE,
             padding = padding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -219,6 +219,3 @@ internal fun PlayScreenContent(
         }
     }
 }
-
-/** The list ID Play reports its cards' exposure under, as `tool_used` names the workspace. */
-private const val PLAY_WORKSPACE: String = "play"

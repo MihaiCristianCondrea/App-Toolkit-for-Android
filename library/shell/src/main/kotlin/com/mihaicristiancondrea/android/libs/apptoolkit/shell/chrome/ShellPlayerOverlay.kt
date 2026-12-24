@@ -71,14 +71,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.Sh
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellPlayer
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_DRAG_THRESHOLD
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_DRAG_TRANSLATION_FACTOR
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_MAX_FADE
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.DISMISS_TRAVEL
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.FLING_VELOCITY
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MINI_PLAYER_HEIGHT
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.MIN_DISMISS_FLING_DISTANCE
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants.ShellPlayerConstants.PLAYER_ENTRANCE_RISE
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 
@@ -92,6 +86,12 @@ import kotlinx.coroutines.launch
  * [ShellPlayer.onDismiss] is provided, dragging the collapsed pill down past a deliberate distance
  * or velocity threshold dismisses it without disturbing [expansion]. Back collapses an expanded
  * player before it does anything else.
+ *
+ * - Observe thresholds in composition; read continuous expansion during layout and drawing to avoid
+ *   recomposing player content on every frame.
+ * - The graphics layer above draws the rounded corners and the shadow.
+ * - The back handler is composed only while needed, so it registers after every other handler and
+ *   wins. Its condition is derived, so this scope follows the player opening, not each frame of it.
  */
 @Composable
 internal fun ShellPlayerOverlay(
@@ -167,7 +167,7 @@ internal fun ShellPlayerOverlay(
         }
     }
 
-    val travel = { _: Int -> with(density) { (dockBottom() + MINI_PLAYER_HEIGHT + PLAYER_ENTRANCE_RISE).roundToPx() } }
+    val travel = { _: Int -> with(density) { (dockBottom() + 64.dp + 96.dp).roundToPx() } }
     val reducedMotion = context.isSystemAnimationDisabled()
     val enterTransition = if (reducedMotion) {
         EnterTransition.None
@@ -198,8 +198,8 @@ internal fun ShellPlayerOverlay(
         }
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val fullHeight: Dp = maxHeight
-            val travelPx = { with(density) { (fullHeight - MINI_PLAYER_HEIGHT - dockBottom()).toPx().coerceAtLeast(1f) } }
-            val dismissTravelPx = { with(density) { DISMISS_TRAVEL.toPx().coerceAtLeast(1f) } }
+            val travelPx = { with(density) { (fullHeight - 64.dp - dockBottom()).toPx().coerceAtLeast(1f) } }
+            val dismissTravelPx = { with(density) { 88.dp.toPx().coerceAtLeast(1f) } }
             val dragInteraction = remember { DragCancellationTracker() }
             var gesture by remember { mutableStateOf(PlayerDragGesture.Undecided) }
             val dragState = rememberDraggableState { delta ->
@@ -224,7 +224,6 @@ internal fun ShellPlayerOverlay(
                     PlayerDragGesture.Undecided -> Unit
                 }
             }
-            // Observe thresholds in composition; read continuous expansion during layout and drawing to avoid recomposing player content on every frame.
             val collapsed by remember(expansion) { derivedStateOf { expansion.value == 0f } }
             val showMini by remember(expansion) { derivedStateOf { expansion.value < 1f } }
             val showExpanded by remember(expansion) { derivedStateOf { expansion.value > 0f } }
@@ -273,14 +272,14 @@ internal fun ShellPlayerOverlay(
                             }
                         },
                         onDragStopped = { velocity ->
-                            val flingVelocityPx = with(density) { FLING_VELOCITY.toPx() }
+                            val flingVelocityPx = with(density) { 600.dp.toPx() }
                             val currentGesture = gesture
                             val wasCancelled = dragInteraction.cancelled
                             scope.launch {
                                 when (currentGesture) {
                                     PlayerDragGesture.Dismiss -> {
-                                        val dismissThresholdPx = with(density) { DISMISS_DRAG_THRESHOLD.toPx() }
-                                        val minDismissFlingPx = with(density) { MIN_DISMISS_FLING_DISTANCE.toPx() }
+                                        val dismissThresholdPx = with(density) { 48.dp.toPx() }
+                                        val minDismissFlingPx = with(density) { 12.dp.toPx() }
                                         val shouldDismiss = !wasCancelled &&
                                             velocity > -flingVelocityPx && (
                                                 dismissOffset.value >= dismissThresholdPx ||
@@ -309,7 +308,6 @@ internal fun ShellPlayerOverlay(
                             }
                         },
                     ),
-                // The graphics layer above draws the rounded corners and the shadow.
                 shape = RectangleShape,
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
                 tonalElevation = 3.dp,
@@ -319,7 +317,7 @@ internal fun ShellPlayerOverlay(
                         Box(
                             Modifier
                                 .fillMaxWidth()
-                                .height(MINI_PLAYER_HEIGHT)
+                                .height(64.dp)
                                 .graphicsLayer { alpha = (1f - expansion.value * 4f).coerceIn(0f, 1f) },
                         ) {
                             player.mini()
@@ -340,8 +338,6 @@ internal fun ShellPlayerOverlay(
         }
     }
 
-    // Composed only while needed, so it registers after every other back handler and wins. Derived,
-    // so this scope follows the player opening, not each frame of it.
     val opened by remember(expansion) { derivedStateOf { expansion.value > 0f || expansion.targetValue > 0f } }
     if (active && opened) {
         ShellBackHandler { settle(0f) }

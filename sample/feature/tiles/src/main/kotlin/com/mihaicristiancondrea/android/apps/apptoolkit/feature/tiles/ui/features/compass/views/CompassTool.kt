@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.CompassDialConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import androidx.compose.animation.core.Spring
@@ -67,7 +68,7 @@ import kotlin.math.roundToInt
  */
 @Composable
 fun CompassTool(azimuth: Float, compact: Boolean = false) {
-    val heading = azimuth.roundToInt().mod(FULL_TURN)
+    val heading = azimuth.roundToInt().mod(CompassDialConstants.FULL_TURN)
     val direction = compassDirection(azimuth)
     val colors = ToolCardDefaults.colors(accent = toolAccentOf(toolId = ToolkitTileIds.COMPASS))
 
@@ -101,14 +102,18 @@ fun CompassTool(azimuth: Float, compact: Boolean = false) {
  * The turning rose on its own. [face] draws its disc and [degreeLabels] its numbers; the Quick Tools
  * widget leaves both out, as the marketing kit's `compassRose(..., { labels: false, face: false })` does,
  * and lets the widget's shape show behind it.
+ *
+ * The rose turns the short way round: 359° to 1° is a 2° turn, not 358°.
+ *
+ * Without the degree numbers the rose is small: the cardinals shrink to their initials, as the
+ * kit's do.
  */
 @Composable
 internal fun CompassRose(azimuth: Float, modifier: Modifier = Modifier, face: Boolean = true, degreeLabels: Boolean = true) {
-    val heading = azimuth.roundToInt().mod(FULL_TURN)
+    val heading = azimuth.roundToInt().mod(CompassDialConstants.FULL_TURN)
     val direction = compassDirection(azimuth = azimuth)
-    // The rose turns the short way round: 359° to 1° is a 2° turn, not 358°.
     val turnTracker = remember { floatArrayOf(azimuth) }
-    val targetTurn = turnTracker[0] + ((azimuth - turnTracker[0]) % FULL_TURN + 540f) % FULL_TURN - 180f
+    val targetTurn = turnTracker[0] + ((azimuth - turnTracker[0]) % CompassDialConstants.FULL_TURN + 540f) % CompassDialConstants.FULL_TURN - 180f
     turnTracker[0] = targetTurn
     val rotationState = animateFloatAsState(
         targetValue = targetTurn,
@@ -124,8 +129,7 @@ internal fun CompassRose(azimuth: Float, modifier: Modifier = Modifier, face: Bo
         north = north,
         pointerOutline = MaterialTheme.colorScheme.surfaceContainerLowest,
     )
-    // Without the degree numbers the rose is small: the cardinals shrink to their initials, as the kit's do.
-    val names = CARDINALS.map { stringResource(it) }.map { if (degreeLabels) it else it.take(1).uppercase() }
+    val names = CompassDialConstants.CARDINALS.map { stringResource(it) }.map { if (degreeLabels) it else it.take(1).uppercase() }
     val textMeasurer = rememberTextMeasurer()
     val appFont = MaterialTheme.typography.labelSmall
     val description = stringResource(R.string.tool_compass_heading_description, heading, direction)
@@ -139,7 +143,7 @@ internal fun CompassRose(azimuth: Float, modifier: Modifier = Modifier, face: Bo
                 val top = centerY - 100f * u
                 val numberStyle = appFont.copy(color = colors.tick, fontSize = (9f * u).toSp(), fontWeight = FontWeight.Medium)
                 val measuredDegrees = if (degreeLabels) {
-                    DEGREE_LABELS.map { degrees -> degrees.toFloat() to textMeasurer.measure(degrees.toString(), numberStyle) }
+                    CompassDialConstants.DEGREE_LABELS.map { degrees -> degrees.toFloat() to textMeasurer.measure(degrees.toString(), numberStyle) }
                 } else {
                     emptyList()
                 }
@@ -190,6 +194,7 @@ private class RoseColors(
     val pointerOutline: Color,
 )
 
+/** The lubber mark and the pointer stay still: they are the phone. */
 private fun DrawScope.drawRose(
     rotation: Float,
     u: Float,
@@ -204,7 +209,7 @@ private fun DrawScope.drawRose(
     if (colors.face != Color.Transparent) drawCircle(colors.face, radius = 98f * u)
 
     rotate(-rotation) {
-        for (step in 0 until FULL_TURN / 5) {
+        for (step in 0 until CompassDialConstants.FULL_TURN / 5) {
             val degrees = step * 5
             val length: Float
             val width: Float
@@ -237,17 +242,7 @@ private fun DrawScope.drawRose(
         }
     }
 
-    // The lubber mark and the pointer stay still: they are the phone.
     drawPath(lubber, colors.north)
     drawPath(pointer, colors.majorTick)
     drawPath(pointer, colors.pointerOutline, style = pointerStroke)
 }
-
-private const val FULL_TURN = 360
-private val DEGREE_LABELS = listOf(30, 60, 120, 150, 210, 240, 300, 330)
-private val CARDINALS = listOf(
-    R.string.tool_compass_north,
-    R.string.tool_compass_east,
-    R.string.tool_compass_south,
-    R.string.tool_compass_west,
-)

@@ -15,13 +15,10 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
-/** Fixed sizes of the ruler tool. */
-internal object RulerToolConstants {
-    /** The width of each ruler strip along a screen edge. */
-    val STRIP_WIDTH: Dp = 64.dp
+/** Identifier of the Quick tools workspace. */
+internal object QuickToolsWorkspaceConstants {
+    /** The list ID Quick Tools reports its cards' exposure under, as `tool_used` names the workspace. */
+    const val QUICK_TOOLS_WORKSPACE: String = "quick_tools"
 }

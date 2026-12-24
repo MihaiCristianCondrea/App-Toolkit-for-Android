@@ -21,6 +21,7 @@ import android.content.Context
 import android.media.AudioAttributes
 import android.media.SoundPool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BellAudioConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -38,7 +39,7 @@ class AndroidBellAudioDataSource(
     ) {
         val pool = withContext(dispatchers.io) {
             SoundPool.Builder()
-                .setMaxStreams(MAX_STREAMS)
+                .setMaxStreams(BellAudioConstants.MAX_STREAMS)
                 .setAudioAttributes(
                     AudioAttributes.Builder()
                         .setUsage(AudioAttributes.USAGE_GAME)
@@ -56,7 +57,7 @@ class AndroidBellAudioDataSource(
             onAudioReady(true)
             session { volume, rate ->
                 withContext(dispatchers.io) {
-                    pool.play(sampleId, volume, volume, PRIORITY, NO_LOOP, rate) != 0
+                    pool.play(sampleId, volume, volume, BellAudioConstants.PRIORITY, BellAudioConstants.NO_LOOP, rate) != 0
                 }
             }
         } finally {
@@ -77,14 +78,8 @@ class AndroidBellAudioDataSource(
             continuation.invokeOnCancellation {
                 pool.setOnLoadCompleteListener(null)
             }
-            if (pool.load(context, R.raw.bell_strike, PRIORITY) == 0 && continuation.isActive) {
+            if (pool.load(context, R.raw.bell_strike, BellAudioConstants.PRIORITY) == 0 && continuation.isActive) {
                 continuation.resume(null)
             }
         }
-
-    private companion object {
-        const val MAX_STREAMS: Int = 3
-        const val PRIORITY: Int = 1
-        const val NO_LOOP: Int = 0
-    }
 }

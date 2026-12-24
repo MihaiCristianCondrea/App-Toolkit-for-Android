@@ -26,6 +26,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navig
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.constants.AppIntentActions
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutModule
@@ -245,7 +246,7 @@ class AppGraphTest {
 
     @Test
     fun `the settings shortcut opens the settings page`() {
-        val shortcut = mockk<Intent> { every { action } returns ACTION_OPEN_SETTINGS }
+        val shortcut = mockk<Intent> { every { action } returns AppIntentActions.ACTION_OPEN_SETTINGS }
         val launcher = mockk<Intent> { every { action } returns Intent.ACTION_MAIN }
 
         assertEquals(SettingsScreen, graph().keyFor(shortcut))

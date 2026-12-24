@@ -54,6 +54,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * whichever stands further from [primary]. Both come from the swatch rather than the app's theme:
  * the selected swatch shows the palette the app is drawn in, and on dark schemes the theme's
  * `onPrimaryContainer` sat so close to the swatch's primary that the check disappeared.
+ *
+ * The selection spring is read while drawing, so it never recomposes the swatch.
  */
 @Composable
 fun MaterialYouCircleSwatch(
@@ -105,7 +107,6 @@ fun MaterialYouCircleSwatch(
             modifier = Modifier
                 .fillMaxSize(fraction = indicatorFraction)
                 .graphicsLayer {
-                    // Read in the draw phase, so the selection spring never recomposes the swatch.
                     val value = progress.value
                     alpha = value.coerceIn(0f, 1f)
                     val scale = 0.8f + 0.2f * value

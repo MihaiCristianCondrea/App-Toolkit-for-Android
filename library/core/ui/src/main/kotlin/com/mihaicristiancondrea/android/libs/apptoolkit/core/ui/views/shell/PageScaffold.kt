@@ -19,29 +19,41 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.only
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalContentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalFabHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalHideTopBarOnScroll
@@ -49,42 +61,31 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarStyleOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ToolkitFabColumn
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.rememberFabScrollBehavior
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.WindowInsetsSides
-import androidx.compose.foundation.layout.consumeWindowInsets
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.only
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.SnackbarHostState
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
-import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPaneRole
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalTopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
 
 /**
  * The frame of a page: an app bar with a back button, and a body under it.
@@ -117,6 +118,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.lay
  *
  * A screen inside can turn the app bar into an article bar with `ScaffoldArticleTopBar`; inside a
  * list-detail pane it reaches the scene's bar over that pane instead.
+ *
+ * - A navigation page replaces the tab beside a rail or permanent drawer, so it uses tab chrome.
+ * - Keep the shared navigation color synchronized with the active page's scroll state.
+ * - What sits flush under the bar, such as tabs, takes its colour; a see-through bar has none.
+ * - The buttons fold on the scroll the bar takes too, as on a page too short to scroll far.
+ * - The hiding behaviour runs after the bar's own, so a large bar collapses before it slides away.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -136,7 +143,6 @@ fun PageScaffold(
     val navigator = LocalShellNavigator.current
     val pageKey = LocalPageKey.current
     val pane = LocalPaneRole.current
-    // A navigation page replaces the tab beside a rail or permanent drawer, so it uses tab chrome.
     val beside = LocalBesideNavigation.current
     val topLevel = pane == PaneRole.None && isTopLevelPage(pageKey)
     val carded = topLevel && beside?.tinted == true
@@ -155,11 +161,9 @@ fun PageScaffold(
     val snackbarScope = rememberCoroutineScope()
     val snackbars = remember(snackbarHostState, snackbarScope) { ScaffoldSnackbars(snackbarHostState, snackbarScope) }
     val fabScroll = rememberFabScrollBehavior()
-    // Keep the shared navigation color synchronized with the active page's scroll state.
     if (beside != null && pane == PaneRole.None) {
         FollowScrollWithFrameTint { if (reactsToScroll) scrollBehavior.frameTint(resolvedStyle) else FrameTint.None }
     }
-    // What sits flush under the bar, such as tabs, takes its colour; a see-through bar has none.
     val topBarTint: (() -> FrameTint)? = if (reactsToScroll && !carded && pane == PaneRole.None) {
         remember(scrollBehavior, resolvedStyle) { { scrollBehavior.frameTint(resolvedStyle) } }
     } else {
@@ -173,9 +177,7 @@ fun PageScaffold(
     Scaffold(
         modifier = modifier
             .then(if (carded) Modifier.drawBehind { drawRect(beside.frameColor()) } else Modifier)
-            // The buttons fold on the scroll the bar takes too, as on a page too short to scroll far.
             .then(if (reactsToScroll) Modifier.nestedScroll(fabScroll.observing(scrollBehavior.nestedScrollConnection)) else Modifier)
-            // After the bar's own behaviour, so a large bar collapses before it slides away.
             .then(if (hideTopBar) Modifier.nestedScroll(fabScroll.observing(topHide.nestedScrollConnection)) else Modifier)
             .nestedScroll(fabScroll.nestedScrollConnection),
         topBar = {
@@ -239,7 +241,7 @@ fun PageScaffold(
                 .fillMaxSize()
                 .padding(padding.withoutBottom())
                 .consumeWindowInsets(padding)
-                .then(if (carded) Modifier.clip(ContentCardShape).background(MaterialTheme.colorScheme.surface) else Modifier),
+                .then(if (carded) Modifier.clip(RoundedCornerShape(topStart = 24.dp)).background(MaterialTheme.colorScheme.surface) else Modifier),
         ) {
             CompositionLocalProvider(
                 LocalContentPadding provides PaddingValues(bottom = padding.calculateBottomPadding()),

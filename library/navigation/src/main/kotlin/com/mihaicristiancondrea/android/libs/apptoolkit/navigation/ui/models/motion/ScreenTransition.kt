@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion
 
-
 /** How a child or a page enters, and leaves again on back. */
 enum class ScreenTransition {
     /**

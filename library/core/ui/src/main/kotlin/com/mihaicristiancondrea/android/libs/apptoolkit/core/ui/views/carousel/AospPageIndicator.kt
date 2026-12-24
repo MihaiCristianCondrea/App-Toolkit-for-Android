@@ -45,15 +45,12 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.PageIndicatorConstants
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.sin
-
-private const val AOSP_ANIMATION_DURATION = 250
-private const val AOSP_INACTIVE_ALPHA = 0.42f
-private const val CAPSULE_STRETCH = 0.7f
 
 /**
  * An Android 10 Quick Settings-inspired page indicator that tracks a [PagerState] continuously.
@@ -86,7 +83,7 @@ fun AospPageIndicator(
     maxVisibleDots: Int = 7,
     selectedColor: Color = MaterialTheme.colorScheme.primary,
     unselectedColor: Color = selectedColor.copy(
-        alpha = selectedColor.alpha * AOSP_INACTIVE_ALPHA
+        alpha = selectedColor.alpha * PageIndicatorConstants.AOSP_INACTIVE_ALPHA
     ),
     pageDescription: String? = null,
 ) {
@@ -141,10 +138,10 @@ fun AospPageIndicator(
     dotSize: Dp = 6.4.dp,
     dotSpacing: Dp = 3.2.dp,
     maxVisibleDots: Int = 7,
-    animationDurationMillis: Int = AOSP_ANIMATION_DURATION,
+    animationDurationMillis: Int = PageIndicatorConstants.AOSP_ANIMATION_DURATION,
     selectedColor: Color = MaterialTheme.colorScheme.primary,
     unselectedColor: Color = selectedColor.copy(
-        alpha = selectedColor.alpha * AOSP_INACTIVE_ALPHA
+        alpha = selectedColor.alpha * PageIndicatorConstants.AOSP_INACTIVE_ALPHA
     ),
     pageDescription: String? = null,
 ) {
@@ -195,6 +192,13 @@ fun AospPageIndicator(
     }
 }
 
+/**
+ * - The animation position is read while drawing, rather than recomposing the whole component on
+ *   every frame.
+ * - Inactive dots keep their fixed circular shape.
+ * - The fraction determines how far the active dot has travelled towards the next page.
+ * - At the midpoint the circle becomes a capsule; at integer page positions it returns to a circle.
+ */
 @Composable
 private fun PageIndicatorCanvas(
     pageCount: Int,
@@ -234,8 +238,6 @@ private fun PageIndicatorCanvas(
         val step = dotStep.toPx()
         val centerY = size.height / 2f
 
-        // Read the animation position during drawing, rather than recomposing the whole
-        // component on every frame.
         val position = positionProvider()
             .coerceIn(0f, (pageCount - 1).toFloat())
 
@@ -259,7 +261,6 @@ private fun PageIndicatorCanvas(
                 .toInt()
                 .coerceAtMost(pageCount - 1)
 
-            // Inactive dots keep their fixed circular shape.
             for (index in firstVisible..lastVisible) {
                 drawCircle(
                     color = unselectedColor,
@@ -271,12 +272,10 @@ private fun PageIndicatorCanvas(
                 )
             }
 
-            // The fraction determines how far the active dot has travelled towards the next page.
             val fraction = position - floor(position)
 
-            // At the midpoint the circle becomes a capsule; at integer page positions it returns to a circle.
             val stretch = sin(PI * fraction).toFloat()
-            val capsuleWidth = diameter + step * CAPSULE_STRETCH * stretch
+            val capsuleWidth = diameter + step * PageIndicatorConstants.CAPSULE_STRETCH * stretch
 
             val activeCenterX = centerX(position)
 

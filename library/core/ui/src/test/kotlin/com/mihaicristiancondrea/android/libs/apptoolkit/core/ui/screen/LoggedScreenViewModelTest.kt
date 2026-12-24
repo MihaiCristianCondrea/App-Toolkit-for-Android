@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.collectInBackground
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenStateConstants
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.awaitCancellation
@@ -152,7 +153,7 @@ class LoggedScreenViewModelTest {
             val first = collectInBackground(viewModel.state)
             advance()
             first.cancel()
-            advanceTimeBy(ScreenViewModel.STOP_TIMEOUT_MILLIS - 1)
+            advanceTimeBy(ScreenStateConstants.STOP_TIMEOUT_MILLIS - 1)
             collectInBackground(viewModel.state)
             advance()
 
@@ -170,7 +171,7 @@ class LoggedScreenViewModelTest {
             val first = collectInBackground(viewModel.state)
             advance()
             first.cancel()
-            advanceTimeBy(ScreenViewModel.STOP_TIMEOUT_MILLIS + 1)
+            advanceTimeBy(ScreenStateConstants.STOP_TIMEOUT_MILLIS + 1)
 
             assertEquals(1, stream.stopped)
 

@@ -59,6 +59,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.feature
  * It composes no app theme of its own until there is a greeting to show. It sits over every
  * activity, and a second theme there meant a second set of preference collectors and a second
  * color scheme per screen, most of the year for nothing.
+ *
+ * The overlay composes no app theme, so the weather reads light from dark from the theme mode.
  */
 @Composable
 fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
@@ -69,7 +71,6 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
     val rainStyle: RainfallStyle = remember { RainfallStyle() }
 
     val weatherTargetView: View? = rememberWeatherTargetView()
-    // The overlay composes no app theme, so the weather reads light from dark from the theme mode.
     val darkSurface: Boolean = isAppInDarkTheme(themeMode = state.themeMode)
     Box(modifier = modifier.fillMaxSize()) {
         when {

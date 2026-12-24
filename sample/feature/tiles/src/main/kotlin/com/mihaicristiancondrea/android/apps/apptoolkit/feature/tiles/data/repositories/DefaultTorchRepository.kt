@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.TorchConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.torch.TorchDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchState
@@ -28,11 +29,16 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.delay
-import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
 
-/** App-scoped source of truth for torch capabilities and current strength. */
+/**
+ * App-scoped source of truth for torch capabilities and current strength.
+ *
+ * One failed callback registration must not end the observation for the rest of the process: report
+ * it, then listen again, so later changes from the system flashlight or another app still reach the
+ * tile and the dimmer.
+ */
 class DefaultTorchRepository(
     private val dataSource: TorchDataSource,
     dispatchers: DispatcherProvider,
@@ -50,12 +56,9 @@ class DefaultTorchRepository(
                     error = null,
                 )
             }
-            // One failed callback registration must not end the observation for the rest of the
-            // process: report it, then listen again, so later changes from the system flashlight
-            // or another app still reach the tile and the dimmer.
             .retryWhen { error, _ ->
                 mutableState.value = mutableState.value.copy(error = error)
-                delay(HARDWARE_RETRY_DELAY)
+                delay(TorchConstants.HARDWARE_RETRY_DELAY)
                 true
             }
             .launchIn(scope)
@@ -105,5 +108,3 @@ class DefaultTorchRepository(
         return listOf(1, (maximum + 1) / 2, maximum).distinct().sorted()
     }
 }
-
-private val HARDWARE_RETRY_DELAY = 1.seconds

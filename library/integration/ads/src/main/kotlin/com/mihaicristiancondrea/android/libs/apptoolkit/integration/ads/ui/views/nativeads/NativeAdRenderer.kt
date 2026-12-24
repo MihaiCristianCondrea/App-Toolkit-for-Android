@@ -44,6 +44,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
  *
  * The view tree is created once per [presentation] in the `AndroidView` factory; the palette and the
  * ad are applied in `update`, so a theme change repaints without recreating the ad view.
+ *
+ * Grid cells are square and their content is centred, so the ad view has to fill the cell; every
+ * other presentation wraps its own height.
  */
 @Composable
 internal fun NativeAdRenderer(
@@ -57,8 +60,6 @@ internal fun NativeAdRenderer(
     val factory = LocalNativeAdViewFactory.current
     val sponsoredLabel: String = label ?: stringResource(id = R.string.sponsored_ad_label_plain)
 
-    // Grid cells are square and their content is centred, so the ad view has to fill the cell;
-    // every other presentation wraps its own height.
     val sizeModifier: Modifier = if (presentation is NativeAdPresentation.Grid) {
         Modifier.fillMaxSize()
     } else {

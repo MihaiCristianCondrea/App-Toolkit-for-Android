@@ -39,7 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BreathingPhaseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.imageVector
@@ -61,10 +61,10 @@ internal fun BreatheCard(
 ) {
     val colors = ToolCardDefaults.colors(accent = tile.accent)
     val steps = listOf(
-        R.string.breathe_inhale to BreathingRepository.DURATION_INHALE,
-        R.string.breathe_hold to BreathingRepository.DURATION_HOLD_FULL,
-        R.string.breathe_exhale to BreathingRepository.DURATION_EXHALE,
-        R.string.breathe_hold to BreathingRepository.DURATION_HOLD_EMPTY,
+        R.string.breathe_inhale to BreathingPhaseConstants.DURATION_INHALE,
+        R.string.breathe_hold to BreathingPhaseConstants.DURATION_HOLD_FULL,
+        R.string.breathe_exhale to BreathingPhaseConstants.DURATION_EXHALE,
+        R.string.breathe_hold to BreathingPhaseConstants.DURATION_HOLD_EMPTY,
     )
     Surface(
         onClick = onOpen,

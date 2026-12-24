@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.testing
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.constants.FakeTelemetryConstants
 
 /**
  * Telemetry test double that records what it is given, for any of the narrower contracts too:
@@ -102,17 +103,17 @@ class FakeTelemetryRepository : TelemetryRepository {
      * The operations `LoggedScreenViewModel` started, read from their `vm_op_start` breadcrumbs: they
      * are crash diagnostics, not analytics events.
      */
-    fun startedOperations(): List<LoggedOperation> = operations(message = VM_OP_START)
+    fun startedOperations(): List<LoggedOperation> = operations(message = FakeTelemetryConstants.VM_OP_START)
 
     /** The operations that failed, read from their `vm_op_error` breadcrumbs. */
-    fun failedOperations(): List<LoggedOperation> = operations(message = VM_OP_ERROR)
+    fun failedOperations(): List<LoggedOperation> = operations(message = FakeTelemetryConstants.VM_OP_ERROR)
 
     private fun operations(message: String): List<LoggedOperation> = breadcrumbs
         .filter { (crumb, _) -> crumb == message }
         .map { (_, attributes) ->
             LoggedOperation(
-                action = attributes[ACTION_KEY].orEmpty(),
-                viewModel = attributes[VIEW_MODEL_KEY],
+                action = attributes[FakeTelemetryConstants.ACTION_KEY].orEmpty(),
+                viewModel = attributes[FakeTelemetryConstants.VIEW_MODEL_KEY],
                 attributes = attributes,
             )
         }
@@ -126,11 +127,4 @@ class FakeTelemetryRepository : TelemetryRepository {
         val viewModel: String?,
         val attributes: Map<String, String>,
     )
-
-    private companion object {
-        const val VM_OP_START: String = "vm_op_start"
-        const val VM_OP_ERROR: String = "vm_op_error"
-        const val ACTION_KEY: String = "action"
-        const val VIEW_MODEL_KEY: String = "viewModel"
-    }
 }

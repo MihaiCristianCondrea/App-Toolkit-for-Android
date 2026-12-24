@@ -36,6 +36,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
 /**
  * Loads the verbatim AOSP `shaders/rain_shower_layer.agsl` asset with its `#include` shaders and
  * binds its static inputs (`foreground`, `outlineBuffer`, and identity transform matrices).
+ *
+ * Transparent foreground keeps all three rain depth layers visible; zero outline disables wallpaper
+ * subject-cutout splashes when there is no segmented subject mask.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal fun loadAospRainShader(assets: AssetManager): RuntimeShader? = runCatching {
@@ -43,8 +46,6 @@ internal fun loadAospRainShader(assets: AssetManager): RuntimeShader? = runCatch
         assets = assets,
         assetPath = WeatherEffectsConstants.AOSP_RAIN_SHADER_ASSET_PATH,
     ).apply {
-        // Transparent foreground keeps all three rain depth layers visible; zero outline disables
-        // wallpaper subject-cutout splashes when there is no segmented subject mask.
         setInputBuffer("foreground", AOSP_EMPTY_MASK_SHADER)
         setInputBuffer("outlineBuffer", AOSP_EMPTY_MASK_SHADER)
         setFloatUniform("transformMatrixBitmap", AOSP_IDENTITY_MATRIX_3X3)

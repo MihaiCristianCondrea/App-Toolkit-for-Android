@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models
 
-
-
 internal data class DiceFaceDefinition(
     val face: DiceCubeFace,
     val vertices: List<Vec3>,

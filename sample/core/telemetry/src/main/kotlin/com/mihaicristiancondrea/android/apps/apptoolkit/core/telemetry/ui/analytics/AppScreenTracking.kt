@@ -26,9 +26,9 @@ typealias TrackedScreen = com.mihaicristiancondrea.android.libs.apptoolkit.core.
 object AppScreenTracking {
     object Screens {
         val MAIN = TrackedScreen("Main", "MainScreen")
-        // The Quick Tools tab keeps its earlier name so its analytics history stays one series.
+        /** The Quick Tools tab keeps its earlier name so its analytics history stays one series. */
         val QUICK_TOOLS = TrackedScreen("ToolkitTiles", "ToolkitTilesScreen")
-        // The Measure tab keeps its earlier name, Numbers, for the same reason.
+        /** The Measure tab keeps its earlier name, Numbers, for the same reason. */
         val MEASURE = TrackedScreen("Numbers", "NumbersScreen")
         val PLAY = TrackedScreen("Play", "PlayScreen")
         val COMPONENTS = TrackedScreen("Components", "ComponentsScreen")

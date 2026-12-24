@@ -67,6 +67,23 @@ import kotlinx.coroutines.flow.collectLatest
  * it, like a tab, and the navigation stays where it is: the destination chosen in it stays in view
  * and marked, and choosing another replaces it. Below that width, and on start screens, the frame
  * adds nothing: the chrome draws a bottom bar and a modal drawer, and pages cover them.
+ *
+ * - Beside a rail or a permanent drawer, the navigation and the app bar can share one colour, drawn
+ *   once behind both, so they read as one frame around the content.
+ * - Every app bar beside the navigation that follows scrolling, the tabs' and the pages'; the one
+ *   on top drives the colour.
+ * - The bar on top drives it the way Material tints a bar: a large bar blends as it collapses, the
+ *   others switch, with a spring, once content scrolls under them.
+ * - The navigation replaces what is beside it instead of stacking on it: a tab closes the open
+ *   pages, and an entry swaps them for its own page. Kept across recompositions, as the chrome's
+ *   are: this frame recomposes on every navigation, and new callbacks would recompose every rail
+ *   and drawer item with it.
+ * - The page the navigation opened, at the bottom of the pages, stays marked while pages opened
+ *   from it stack above.
+ * - The navigation already keeps clear of the start edge's cutout and bars.
+ * - The title host is always there, whatever the layout, so a window crossing from one layout to
+ *   another keeps what is shown; its titles only pair up beside the navigation.
+ * - Pages the navigation opens beside it are drawn like tabs.
  */
 @Composable
 internal fun ShellFrame(
@@ -85,18 +102,12 @@ internal fun ShellFrame(
 
     LaunchedEffect(layout.mode) { state.railOverlayOpen = false }
 
-    // Beside a rail or a permanent drawer, the navigation and the app bar can share one colour,
-    // drawn once behind both, so they read as one frame around the content.
     val tintMode = if (framed) settings.navigationTint else NavigationTint.None
-    // Every app bar beside the navigation that follows scrolling, the tabs' and the pages'; the
-    // one on top drives the colour.
     val scrollTint = remember { FrameScrollTint() }
     LaunchedEffect(tintMode) {
         when (tintMode) {
             NavigationTint.None -> state.tint.snapTo(0f)
             NavigationTint.Always -> state.tint.snapTo(1f)
-            // The bar on top drives it the way Material tints a bar: a large bar blends as it
-            // collapses, the others switch, with a spring, once content scrolls under them.
             NavigationTint.OnScroll -> snapshotFlow { scrollTint.current }.collectLatest { target ->
                 if (target.snap) {
                     state.tint.snapTo(target.amount)
@@ -121,10 +132,6 @@ internal fun ShellFrame(
         }
     }
 
-    // The navigation replaces what is beside it instead of stacking on it: a tab closes the open
-    // pages, and an entry swaps them for its own page. Kept across recompositions, as the chrome's
-    // are: this frame recomposes on every navigation, and new callbacks would recompose every rail
-    // and drawer item with it.
     val callbacks = remember(navigator, state, context, focusManager, keyboardController) {
         NavigationCallbacks(
             onTabClick = { index ->
@@ -155,8 +162,6 @@ internal fun ShellFrame(
         )
     }
     val highlightedTab = highlightedTab(graph, navigator, layout.listDetail, pagesReplaceTab = true)
-    // The page the navigation opened, at the bottom of the pages, stays marked while pages opened
-    // from it stack above.
     val selectedEntry = navigator.pages.getOrNull(1)
 
     Box(
@@ -195,15 +200,11 @@ internal fun ShellFrame(
             Box(
                 Modifier
                     .weight(1f)
-                    // The navigation already keeps clear of the start edge's cutout and bars.
                     .then(if (framed) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else Modifier),
             ) {
-                // Always there, whatever the layout, so a window crossing from one layout to
-                // another keeps what is shown; its titles only pair up beside the navigation.
                 SharedTransitionLayout(Modifier.fillMaxSize()) {
                     CompositionLocalProvider(
                         LocalShellFrame provides state,
-                        // Pages the navigation opens beside it are drawn like tabs.
                         LocalBesideNavigation provides besideNavigation,
                         LocalBesideNavigationTransitions provides this,
                         content = content,

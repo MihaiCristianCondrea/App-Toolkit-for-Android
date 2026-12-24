@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.transformers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.ToolNumberPatternConstants
 import java.math.BigDecimal
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.ToolNumberConstants
 
@@ -29,7 +30,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.con
  */
 internal fun toToolDecimalOrNull(input: String): BigDecimal? {
     val number = normalizeToolNumber(input = input) ?: return null
-    if (!DECIMAL_NUMBER.matches(number)) return null
+    if (!ToolNumberPatternConstants.DECIMAL_NUMBER.matches(number)) return null
     return number.toBigDecimalOrNull()
 }
 
@@ -58,5 +59,3 @@ private fun normalizeToolNumber(input: String): String? {
         }
     }
 }
-
-private val DECIMAL_NUMBER = Regex("[-+]?(?:[0-9]+(?:[.][0-9]*)?|[.][0-9]+)")

@@ -39,6 +39,10 @@ import kotlinx.serialization.SerializationException
 /**
  * Translates this into a [NetworkException], keeping it as the cause, or returns `null` when it is
  * not a network failure.
+ *
+ * A refused connect is also what an offline device reports for a host it already resolved.
+ *
+ * A body Ktor could not convert: JsonConvertException is a ContentConvertException.
  */
 fun Throwable.toNetworkException(): NetworkException? {
     val reason: NetworkException.Reason = when (this) {
@@ -54,11 +58,9 @@ fun Throwable.toNetworkException(): NetworkException? {
         is RedirectResponseException,
         is ResponseException -> NetworkException.Reason.UNEXPECTED_RESPONSE
 
-        // A refused connect is also what an offline device reports for a host it already resolved.
         is UnknownHostException,
         is ConnectException -> NetworkException.Reason.NO_INTERNET
         is SSLException -> NetworkException.Reason.SSL
-        // A body Ktor could not convert: JsonConvertException is a ContentConvertException.
         is SerializationException,
         is ContentConvertException,
         is NoTransformationFoundException -> NetworkException.Reason.SERIALIZATION

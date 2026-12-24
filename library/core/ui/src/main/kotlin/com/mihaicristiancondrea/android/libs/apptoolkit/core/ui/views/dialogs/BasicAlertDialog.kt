@@ -35,6 +35,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
  * Alert dialog with caller-owned visibility. Back and outside taps call [onDismiss]; the
  * secondary button calls [onCancel], which defaults to [onDismiss]. Action callbacks must
  * update the caller's visibility state.
+ *
+ * Animates the body's height when its content changes size.
  */
 @Composable
 fun BasicAlertDialog(
@@ -64,7 +66,6 @@ fun BasicAlertDialog(
         },
         title = title?.takeIf { it.isNotEmpty() }?.let { text -> { Text(text = text) } },
         text = {
-            // Animates the body's height when its content changes size.
             Box(modifier = Modifier.animateContentSize()) {
                 content()
             }

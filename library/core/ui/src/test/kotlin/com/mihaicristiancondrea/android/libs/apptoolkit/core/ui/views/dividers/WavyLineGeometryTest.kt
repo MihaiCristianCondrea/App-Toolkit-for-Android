@@ -17,12 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers
 
-import org.junit.jupiter.api.Test
-import org.junit.jupiter.params.ParameterizedTest
-import org.junit.jupiter.params.provider.ValueSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.wavyLineGeometry
 import kotlin.math.abs
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
+import org.junit.jupiter.api.Test
+import org.junit.jupiter.params.ParameterizedTest
+import org.junit.jupiter.params.provider.ValueSource
 
 class WavyLineGeometryTest {
 

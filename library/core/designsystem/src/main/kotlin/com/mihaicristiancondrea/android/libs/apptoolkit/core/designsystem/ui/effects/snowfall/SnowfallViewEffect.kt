@@ -41,6 +41,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
  * animator duration scale reaches zero, or this composable leaves composition. On older devices,
  * software views or shader failure, draws the Canvas fallback in this composable's overlay.
  *
+ * A new tone needs new particles: the fallback reads its colors when it is created.
+ *
  * @param targetView The optional host content view to composite with the AOSP snow shader.
  * @param style Intensity and speed parameters mapped to the snow shader uniforms.
  * @param enabled When false, removes any active snow render effect and stops frame updates.
@@ -77,7 +79,6 @@ fun SnowfallViewEffect(
         )
     }
     if (useFallback) {
-        // A new tone needs new particles: the fallback reads its colors when it is created.
         key(darkSurface) {
             Box(modifier = Modifier.fillMaxSize().snowfallFallback(style = style, darkSurface = darkSurface))
         }

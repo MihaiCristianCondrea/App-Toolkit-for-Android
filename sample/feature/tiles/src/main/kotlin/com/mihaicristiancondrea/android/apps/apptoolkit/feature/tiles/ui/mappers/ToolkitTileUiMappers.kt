@@ -19,13 +19,15 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mapper
 
 import androidx.annotation.StringRes
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.CategoryVisuals
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileVisuals
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
@@ -160,10 +162,3 @@ internal fun ToolkitTileStatus.helperSummaryResId(): Int = when (this) {
     ToolkitTileStatus.NotAdded -> R.string.tiles_how_to_add_summary
     ToolkitTileStatus.Unsupported -> R.string.tool_status_unsupported_summary
 }
-
-private data class CategoryVisuals(@StringRes val titleResId: Int, val icon: ToolkitTileIcon)
-private data class TileVisuals(
-    @StringRes val titleResId: Int,
-    @StringRes val summaryResId: Int,
-    val icon: ToolkitTileIcon,
-)

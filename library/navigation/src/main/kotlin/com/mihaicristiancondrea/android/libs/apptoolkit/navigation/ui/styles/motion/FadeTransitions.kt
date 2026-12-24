@@ -24,10 +24,12 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 
-// The fades both tabs and screens offer, kept in one place so the two cannot drift apart.
-// [duration] scales a duration in milliseconds by the developer options' animation speed.
-
-/** Material's fade through: the old content fades out, then the new one fades and scales in. */
+/**
+ * Material's fade through: the old content fades out, then the new one fades and scales in.
+ *
+ * The fades both tabs and screens offer, kept in one place so the two cannot drift apart.
+ * [duration] scales a duration in milliseconds by the developer options' animation speed.
+ */
 internal fun fadeThrough(duration: (Int) -> Int): ContentTransform {
     val enter = fadeIn(tween(duration(210), delayMillis = duration(90))) +
         scaleIn(tween(duration(210), delayMillis = duration(90)), initialScale = 0.92f)

@@ -55,6 +55,8 @@ import org.koin.compose.koinInject
  * - Inside a lazy list or grid, pass [cache] and [cacheKey] so the ad survives its item scrolling
  *   out of view instead of being destroyed and requested again; see [NativeAdCache].
  *
+ * Debug builds explain empty slots; release builds leave them collapsed.
+ *
  * @param adUnitId the AdMob native ad unit to request.
  * @param presentation the shape the ad takes on screen.
  * @param shape container shape when [showContainer] is `true`. Pass a segmented shape from
@@ -115,7 +117,6 @@ fun NativeAdSlot(
     }
 
     if (nativeAd == null) {
-        // Debug builds explain empty slots; release builds leave them collapsed.
         val failure: AdSlotFailure? = slotState.failure
         if (adsEnabled && failure != null && reporter.showsDebugPlaceholder) {
             AdSlotDebugPlaceholder(

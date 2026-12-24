@@ -50,10 +50,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ListDetailConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.PageChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.widthOf
@@ -62,6 +61,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modi
  * One small app bar over both panes, each half titled after the page under it. A pane that declares
  * an article bar shows the article's compact title in its half, with its reading progress along
  * that half's bottom edge only.
+ *
+ * A list standing in for a tab has no way back but the navigation beside it.
+ *
+ * This module cannot depend on core UI, so it matches top app bar buttons locally using native
+ * Material 3 small filled tonal icon button defaults.
  */
 @Composable
 internal fun ListDetailTopBar(
@@ -90,10 +94,7 @@ internal fun ListDetailTopBar(
                     .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                // A list standing in for a tab has no way back but the navigation beside it.
                 if (showsBack) {
-                    // This module cannot depend on core UI, so it matches top app bar buttons
-                    // locally using native Material 3 small filled tonal icon button defaults.
                     FilledTonalIconButton(
                         onClick = { onCloseList() },
                         colors = IconButtonDefaults.filledTonalIconButtonColors(
@@ -128,7 +129,7 @@ internal fun ListDetailTopBar(
                 ArticleReadingProgress(listArticle, Modifier.align(Alignment.BottomStart))
             }
         }
-        Spacer(Modifier.width(ListDetailConstants.SEPARATOR_WIDTH))
+        Spacer(Modifier.width(24.dp))
         AnimatedContent(
             targetState = detailChrome to detailArticle,
             transitionSpec = { fadeIn() togetherWith fadeOut() },

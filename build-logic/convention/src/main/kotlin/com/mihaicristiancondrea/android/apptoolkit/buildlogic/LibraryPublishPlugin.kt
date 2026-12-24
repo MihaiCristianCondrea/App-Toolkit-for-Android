@@ -32,6 +32,10 @@ import org.gradle.kotlin.dsl.getByType
  */
 class LibraryPublishPlugin : Plugin<Project> {
 
+    /**
+     * The release component only exists once the Android plugin has finished creating its variants,
+     * which happens after this block runs.
+     */
     override fun apply(target: Project): Unit = with(target) {
         pluginManager.apply("maven-publish")
         pluginManager.apply(LibraryDocsPlugin::class.java)
@@ -49,8 +53,6 @@ class LibraryPublishPlugin : Plugin<Project> {
             artifactId = project.name
             version = project.version.toString()
 
-            // The release component only exists once the Android plugin has finished creating its
-            // variants, which happens after this block runs.
             afterEvaluate {
                 from(components.getByName(PUBLISHED_VARIANT))
             }

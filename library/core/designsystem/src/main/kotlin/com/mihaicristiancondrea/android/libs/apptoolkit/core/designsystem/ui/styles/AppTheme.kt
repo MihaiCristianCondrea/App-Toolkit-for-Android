@@ -88,6 +88,10 @@ private fun resolveColorScheme(
  * Preference changes recompose their readers; the color scheme is rebuilt only when its inputs
  * change. Supply a [ColorPalette] binding to set the host's default palette. The blue palette
  * applies when none is bound, and unreadable preferences fall back to their defaults.
+ *
+ * Wrapped contexts may have no Activity; only an Activity-backed view has a window to style.
+ *
+ * Edge-to-edge keeps both bars transparent; their icons follow the resolved app theme.
  */
 @Composable
 fun AppTheme(content: @Composable () -> Unit) {
@@ -124,9 +128,7 @@ fun AppTheme(content: @Composable () -> Unit) {
     val view: View = LocalView.current
     if (!view.isInEditMode) {
         SideEffect {
-            // Wrapped contexts may have no Activity; only an Activity-backed view has a window to style.
             val window: Window = (view.context.findActivity() ?: return@SideEffect).window
-            // Edge-to-edge keeps both bars transparent; their icons follow the resolved app theme.
             WindowCompat.getInsetsController(window, view).apply {
                 isAppearanceLightStatusBars = !isDarkTheme
                 isAppearanceLightNavigationBars = !isDarkTheme

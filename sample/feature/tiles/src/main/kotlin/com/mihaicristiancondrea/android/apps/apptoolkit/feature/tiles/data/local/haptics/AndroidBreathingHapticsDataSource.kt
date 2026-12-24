@@ -24,6 +24,7 @@ import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
 import androidx.annotation.RequiresPermission
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BreathingHapticsConstants
 
 class AndroidBreathingHapticsDataSource(context: Context) : BreathingHapticsDataSource {
     private val vibrator: Vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -49,13 +50,9 @@ class AndroidBreathingHapticsDataSource(context: Context) : BreathingHapticsData
             vibrator.vibrate(VibrationEffect.createPredefined(effectId))
         } else {
             @Suppress("DEPRECATION")
-            vibrator.vibrate(LEGACY_VIBRATION_MS)
+            vibrator.vibrate(BreathingHapticsConstants.LEGACY_VIBRATION_MS)
         }
     }
 
     private enum class Haptic { Tick, HeavyClick }
-
-    private companion object {
-        const val LEGACY_VIBRATION_MS = 50L
-    }
 }

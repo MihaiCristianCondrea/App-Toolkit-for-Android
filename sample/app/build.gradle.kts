@@ -91,7 +91,6 @@ android {
 
     defaultConfig {
         applicationId = releasedApplicationId
-        resValue("string", "app_package_name", releasedApplicationId)
         minSdk = appVersion.minSdk
         targetSdk = appVersion.targetSdk
         versionCode = appVersion.versionCode
@@ -187,7 +186,6 @@ android {
     buildFeatures {
         buildConfig = true
         compose = true
-        resValues = true
     }
 
     bundle {

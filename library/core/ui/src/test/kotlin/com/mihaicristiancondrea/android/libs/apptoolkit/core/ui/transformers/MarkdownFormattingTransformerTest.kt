@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MarkdownMarkerConstants
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 
@@ -28,7 +29,7 @@ class MarkdownFormattingTransformerTest {
             text = "a crash happens",
             selectionStart = 2,
             selectionEnd = 7,
-            marker = MarkdownFormattingTransformer.BOLD_MARKER,
+            marker = MarkdownMarkerConstants.BOLD_MARKER,
         )
 
         assertEquals("a **crash** happens", edit.text)
@@ -41,7 +42,7 @@ class MarkdownFormattingTransformerTest {
             text = "",
             selectionStart = 0,
             selectionEnd = 0,
-            marker = MarkdownFormattingTransformer.BOLD_MARKER,
+            marker = MarkdownMarkerConstants.BOLD_MARKER,
         )
 
         assertEquals("****", edit.text)
@@ -55,7 +56,7 @@ class MarkdownFormattingTransformerTest {
             text = "a **crash** happens",
             selectionStart = 4,
             selectionEnd = 9,
-            marker = MarkdownFormattingTransformer.BOLD_MARKER,
+            marker = MarkdownMarkerConstants.BOLD_MARKER,
         )
 
         assertEquals("a crash happens", edit.text)
@@ -68,7 +69,7 @@ class MarkdownFormattingTransformerTest {
             text = "a **crash** happens",
             selectionStart = 2,
             selectionEnd = 11,
-            marker = MarkdownFormattingTransformer.BOLD_MARKER,
+            marker = MarkdownMarkerConstants.BOLD_MARKER,
         )
 
         assertEquals("a crash happens", edit.text)
@@ -80,7 +81,7 @@ class MarkdownFormattingTransformerTest {
             text = "open app\ntap send\ncrash",
             selectionStart = 2,
             selectionEnd = 12,
-            prefix = MarkdownFormattingTransformer.BULLET_PREFIX,
+            prefix = MarkdownMarkerConstants.BULLET_PREFIX,
         )
 
         assertEquals("- open app\n- tap send\ncrash", edit.text)
@@ -92,7 +93,7 @@ class MarkdownFormattingTransformerTest {
             text = "- open app\n- tap send",
             selectionStart = 0,
             selectionEnd = 21,
-            prefix = MarkdownFormattingTransformer.BULLET_PREFIX,
+            prefix = MarkdownMarkerConstants.BULLET_PREFIX,
         )
 
         assertEquals("open app\ntap send", edit.text)

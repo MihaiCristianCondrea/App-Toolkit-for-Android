@@ -32,6 +32,7 @@ import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.effects.ReviewReadinessEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.OpenToolSheets
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
@@ -229,7 +230,7 @@ class MainActivityReviewSessionTest {
             LocalRequestInAppReview provides requestReview,
             LocalTelemetry provides NoOpTelemetryRepository,
         ) {
-            rememberReviewReadinessSession(reviewReadiness = readiness)
+            ReviewReadinessEffect(reviewReadiness = readiness)
             val toolsReady by readiness.isReady.collectAsStateWithLifecycle()
             val hasOpenSheets by OpenToolSheets.hasOpenSheets.collectAsStateWithLifecycle()
             InAppReviewEffect(shouldRequest = toolsReady && !hasOpenSheets)

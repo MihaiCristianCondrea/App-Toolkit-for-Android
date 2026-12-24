@@ -360,10 +360,10 @@ internal class DefaultBillingRemoteDataSource(
         }
     }
 
+    /** A successful reconnection is reported by connect(), whichever caller made it. */
     private fun scheduleReconnect() {
         if (closed.get()) return
         scope.launch {
-            // A successful reconnection is reported by connect(), whichever caller made it.
             val result: BillingResult = ensureConnected()
             if (closed.get()) return@launch
             if ((result.responseCode != BillingClient.BillingResponseCode.OK) && !result.isRetryable()) {

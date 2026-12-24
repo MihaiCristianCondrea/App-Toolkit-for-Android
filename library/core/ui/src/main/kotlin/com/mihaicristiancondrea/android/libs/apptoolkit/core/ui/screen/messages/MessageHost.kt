@@ -66,6 +66,8 @@ fun MessageHost(
  * Shows [messages] one at a time, oldest first, calling [onShown] with each one's id once it has
  * left. A message still on screen when this leaves composition is not marked as shown, so it shows
  * again next time rather than being lost.
+ *
+ * A Toolkit scaffold already draws its own host; a second one here would show every message twice.
  */
 @Composable
 fun MessageHost(
@@ -96,7 +98,6 @@ fun MessageHost(
         currentOnShown(message.id)
     }
 
-    // A Toolkit scaffold already draws its own host; a second one here would show every message twice.
     if (drawHost) {
         DefaultSnackbarHost(snackbarState = snackbarHostState)
     }

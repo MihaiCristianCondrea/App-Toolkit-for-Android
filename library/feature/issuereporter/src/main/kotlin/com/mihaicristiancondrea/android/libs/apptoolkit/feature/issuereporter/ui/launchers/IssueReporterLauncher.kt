@@ -29,6 +29,7 @@ import androidx.savedstate.setViewTreeSavedStateRegistryOwner
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.ProvideTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.IssueReporterBottomSheet
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.constants.IssueReporterLauncherConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.states.IssueReporterPresence
 
 /**
@@ -44,10 +45,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui
  */
 object IssueReporterLauncher {
 
-    /** Marks the view this launcher added, so it can be found again and removed. */
-    private const val OVERLAY_TAG: String =
-        "com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.Overlay"
-
     /**
      * Shows the reporter over [activity].
      *
@@ -58,6 +55,12 @@ object IssueReporterLauncher {
      * down for.
      *
      * Must be called on the main thread, which is where sensor callbacks are delivered.
+     *
+     * - Install owners before composition so ViewModel resolution does not depend on the host
+     *   having set content.
+     * - This composition sits outside ShellHost and must provide telemetry itself.
+     * - The sheet has its own window; an empty full-screen host view would swallow touches behind
+     *   it.
      */
     fun show(activity: Activity): Boolean {
         if (activity !is ComponentActivity) return false
@@ -65,11 +68,10 @@ object IssueReporterLauncher {
         if (IssueReporterPresence.isShowing) return false
 
         val content: ViewGroup = activity.findViewById(android.R.id.content) ?: return false
-        if (content.findViewWithTag<View?>(OVERLAY_TAG) != null) return false
+        if (content.findViewWithTag<View?>(IssueReporterLauncherConstants.OVERLAY_TAG) != null) return false
 
         val host = ComposeView(activity).apply {
-            tag = OVERLAY_TAG
-            // Install owners before composition so ViewModel resolution does not depend on the host having set content.
+            tag = IssueReporterLauncherConstants.OVERLAY_TAG
             setViewTreeLifecycleOwner(activity)
             setViewTreeViewModelStoreOwner(activity)
             setViewTreeSavedStateRegistryOwner(activity)
@@ -77,10 +79,8 @@ object IssueReporterLauncher {
         }
 
         host.setContent {
-            // This composition sits outside ShellHost and must provide telemetry itself.
             ProvideTelemetry {
                 AppTheme {
-                    // The sheet has its own window; an empty full-screen host view would swallow touches behind it.
                     IssueReporterBottomSheet(onDismissRequest = { content.removeView(host) })
                 }
             }

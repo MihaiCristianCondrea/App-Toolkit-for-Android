@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout
 
-
-
 /**
  * How the shell presents its navigation.
  *

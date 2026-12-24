@@ -15,11 +15,13 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles
+package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.states
 
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.mutableStateOf
+import androidx.lifecycle.ViewModel
 
-/** The corner the content card takes beside a tinted rail or drawer, under the app bar. */
-val ContentCardShape: Shape = RoundedCornerShape(topStart = 24.dp)
+internal class InAppUpdateSession : ViewModel() {
+    var isSettledForSession: Boolean = false
+    val isUpdateFlowActive: MutableState<Boolean> = mutableStateOf(value = false)
+}

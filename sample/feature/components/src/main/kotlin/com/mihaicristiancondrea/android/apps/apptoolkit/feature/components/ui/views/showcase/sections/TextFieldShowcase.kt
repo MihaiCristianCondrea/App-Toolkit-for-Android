@@ -46,6 +46,7 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.constants.TextFieldShowcaseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSurface
@@ -59,10 +60,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.Gen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 
-/** Rows the Markdown preview grows to before it scrolls its own content. */
-private const val MARKDOWN_MIN_LINES: Int = 4
-private const val MARKDOWN_MAX_LINES: Int = 10
-
 /**
  * Every `GeneralTextField` variant, one per card: the five styles, the error state, and the
  * Markdown editor.
@@ -70,6 +67,11 @@ private const val MARKDOWN_MAX_LINES: Int = 10
  * The text these fields hold is scratch state of the showcase itself, so it stays here rather than
  * in the screen: nothing else reads it, and a preview that forgets what was typed in it on rotation
  * would look broken.
+ *
+ * The error state carries its message, so the two cannot drift apart.
+ *
+ * The clear action only exists while there is something to clear, which is the trailing row a
+ * search box wants rather than one permanent icon.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -124,7 +126,6 @@ fun TextFieldShowcase(
         ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 1, count = groupCount).shape) {
             CardTitle(text = stringResource(id = R.string.components_text_field_outlined))
             MediumVerticalSpacer()
-            // The error state carries its message, so the two cannot drift apart.
             val invalidEmail: Boolean = email.isNotBlank() && !email.contains(char = '@')
             GeneralTextField(
                 value = email,
@@ -209,8 +210,6 @@ fun TextFieldShowcase(
                 placeholder = stringResource(
                     id = R.string.components_text_field_search_placeholder,
                 ),
-                // The clear action only exists while there is something to clear, which is the
-                // trailing row a search box wants rather than one permanent icon.
                 trailingContent = if (search.isEmpty()) {
                     null
                 } else {
@@ -268,8 +267,8 @@ fun TextFieldShowcase(
                 leadingIconContentDescription = stringResource(
                     id = R.string.components_text_field_markdown,
                 ),
-                minLines = MARKDOWN_MIN_LINES,
-                maxLines = MARKDOWN_MAX_LINES,
+                minLines = TextFieldShowcaseConstants.MARKDOWN_MIN_LINES,
+                maxLines = TextFieldShowcaseConstants.MARKDOWN_MAX_LINES,
                 keyboardOptions = KeyboardOptions(
                     capitalization = KeyboardCapitalization.Sentences,
                     imeAction = ImeAction.Default,

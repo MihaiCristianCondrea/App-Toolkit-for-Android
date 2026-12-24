@@ -163,6 +163,9 @@ class DefaultBillingRepository internal constructor(
      * it carries a purchase of the launched product or no purchase at all, and settles every
      * purchase it carries.
      * Any other one ends the active launch and is reported for its product.
+     *
+     * An empty successful callback names no purchase at all, so it can only answer the open sheet:
+     * it ends the launch rather than leaving it in progress for good.
      */
     private fun handlePurchaseUpdate(
         billingResult: BillingResult,
@@ -170,8 +173,6 @@ class DefaultBillingRepository internal constructor(
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
             activeLaunch.get()?.let { attempt ->
-                // An empty successful callback names no purchase at all, so it can only answer the
-                // open sheet: it ends the launch rather than leaving it in progress for good.
                 if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.products }) {
                     activeLaunch.compareAndSet(attempt, null)
                 }
@@ -307,6 +308,10 @@ class DefaultBillingRepository internal constructor(
         return handledInApp || handledSubs
     }
 
+    /**
+     * A device without subscription support has no subscriptions to recover, so this is not a
+     * failure to show the user.
+     */
     private suspend fun processPastPurchases(productType: String, expectedProductId: String?): Boolean {
         val (billingResult, purchasesList) = remoteDataSource.queryPurchases(
             productType = productType,
@@ -323,8 +328,6 @@ class DefaultBillingRepository internal constructor(
                     )
                 } ?: false
 
-            // A device without subscription support has no subscriptions to recover, so this is
-            // not a failure to show the user.
             (productType == BillingClient.ProductType.SUBS) &&
                 (responseCode == BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED) -> false
 
@@ -428,6 +431,10 @@ class DefaultBillingRepository internal constructor(
         )
     }
 
+    /**
+     * A failed launch ends only its own attempt: a callback may already have ended it and a newer
+     * launch, even of the same product, may have started since.
+     */
     private fun launchBillingFlow(
         activity: Activity,
         details: ProductDetails,
@@ -595,8 +602,6 @@ class DefaultBillingRepository internal constructor(
                     }
                 }
             } finally {
-                // Ends only this attempt: a callback may already have ended it and a newer launch,
-                // even of the same product, may have started since.
                 if (!handedOffToPlay) {
                     activeLaunch.compareAndSet(attempt, null)
                 }

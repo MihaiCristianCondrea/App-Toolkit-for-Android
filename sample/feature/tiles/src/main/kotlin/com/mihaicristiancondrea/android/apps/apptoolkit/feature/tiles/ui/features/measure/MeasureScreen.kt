@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
@@ -27,11 +29,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
@@ -173,13 +173,13 @@ internal fun MeasureScreenContent(
         val tools = catalogTools
 
         val exposure: ToolExposure = rememberToolExposure(
-            workspace = MEASURE_WORKSPACE,
+            workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
             toolOrder = MeasureWorkspaceConstants.TOOL_IDS,
         )
         ToolWorkspaceSearch(
             query = searchQuery,
             catalogue = searchCatalogue,
-            workspace = MEASURE_WORKSPACE,
+            workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
             padding = contentPadding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -242,6 +242,3 @@ internal fun MeasureScreenContent(
         }
     }
 }
-
-/** The list ID Measure reports its cards' exposure under, as `tool_used` names the workspace. */
-private const val MEASURE_WORKSPACE: String = "measure"

@@ -50,6 +50,11 @@ class WaterEjectToolViewModel(
     private var cycle: Job? = null
     private var generation = 0
 
+    /**
+     * The first countdown confirms playback, unlike an accepted Start tap.
+     *
+     * Completion also runs if Stop cancels a job before its coroutine starts.
+     */
     override fun handleEvent(event: WaterEjectToolEvent) {
         when (event) {
             WaterEjectToolEvent.Start -> {
@@ -66,7 +71,6 @@ class WaterEjectToolViewModel(
                 ) {
                     try {
                         repository.playCycle { seconds ->
-                            // The first countdown confirms playback, unlike an accepted Start tap.
                             if (generation == currentGeneration) {
                                 usage.markUsed()
                                 setState { copy(seconds = seconds) }
@@ -80,7 +84,6 @@ class WaterEjectToolViewModel(
                         }
                     }
                 }.also { job ->
-                    // Completion also runs if Stop cancels a job before its coroutine starts.
                     job.invokeOnCompletion { cause ->
                         val result = if (cause is CancellationException) {
                             ToolGa4Contract.ToolCycleOutcome.CANCELLED

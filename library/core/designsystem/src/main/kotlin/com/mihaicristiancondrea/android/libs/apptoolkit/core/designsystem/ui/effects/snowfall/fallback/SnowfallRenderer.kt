@@ -25,7 +25,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
-import kotlin.math.PI
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SnowCrystalConstants
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -39,27 +39,27 @@ internal class SnowfallRenderer {
      */
     private val crystalPath: Path by lazy(LazyThreadSafetyMode.NONE) {
         Path().apply {
-            repeat(ARMS) { arm ->
-                val angle = arm * (TWO_PI / ARMS)
+            repeat(SnowCrystalConstants.ARMS) { arm ->
+                val angle = arm * (SnowCrystalConstants.TWO_PI / SnowCrystalConstants.ARMS)
                 val dx = cos(angle)
                 val dy = sin(angle)
                 moveTo(0f, 0f)
                 lineTo(dx, dy)
-                val branchX = dx * BRANCH_POSITION
-                val branchY = dy * BRANCH_POSITION
-                for (side in SIDES) {
-                    val branchAngle = angle + side * BRANCH_ANGLE
+                val branchX = dx * SnowCrystalConstants.BRANCH_POSITION
+                val branchY = dy * SnowCrystalConstants.BRANCH_POSITION
+                for (side in SnowCrystalConstants.SIDES) {
+                    val branchAngle = angle + side * SnowCrystalConstants.BRANCH_ANGLE
                     moveTo(branchX, branchY)
                     lineTo(
-                        branchX + cos(branchAngle) * BRANCH_LENGTH,
-                        branchY + sin(branchAngle) * BRANCH_LENGTH,
+                        branchX + cos(branchAngle) * SnowCrystalConstants.BRANCH_LENGTH,
+                        branchY + sin(branchAngle) * SnowCrystalConstants.BRANCH_LENGTH,
                     )
                 }
             }
         }
     }
 
-    private val crystalStroke = Stroke(width = CRYSTAL_STROKE, cap = StrokeCap.Round)
+    private val crystalStroke = Stroke(width = SnowCrystalConstants.CRYSTAL_STROKE, cap = StrokeCap.Round)
 
     fun draw(scope: DrawScope, simulation: SnowfallSimulation) {
         simulation.forEachFlake { color, center, radius, rotation, crystal ->
@@ -75,15 +75,5 @@ internal class SnowfallRenderer {
                 scope.drawCircle(color = color, radius = radius, center = center)
             }
         }
-    }
-
-    private companion object {
-        const val TWO_PI: Float = (2 * PI).toFloat()
-        const val CRYSTAL_STROKE: Float = 0.2f
-        const val ARMS: Int = 6
-        const val BRANCH_POSITION: Float = 0.55f
-        const val BRANCH_LENGTH: Float = 0.35f
-        const val BRANCH_ANGLE: Float = (PI / 4).toFloat()
-        val SIDES: FloatArray = floatArrayOf(-1f, 1f)
     }
 }

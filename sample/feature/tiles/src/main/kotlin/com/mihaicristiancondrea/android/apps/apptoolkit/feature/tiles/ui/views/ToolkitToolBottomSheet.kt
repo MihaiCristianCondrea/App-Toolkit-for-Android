@@ -66,6 +66,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * [onClose] returns to the workspace or search results. [onAddTile] and [onSetupTile] handle
  * Quick Settings actions. [startReaction] starts a round when opening Reaction Test.
  * [onAddPaintChipsWidget] offers widget pinning from Material Colors when available.
+ *
+ * The sheet reaches behind the system navigation; its last control stays above it.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -109,7 +111,6 @@ fun ToolkitToolBottomSheet(
                     .fillMaxWidth()
                     .testTag("tool_sheet_${tile.id}")
                     .verticalScroll(rememberScrollState())
-                    // The sheet reaches behind the system navigation; its last control stays above it.
                     .navigationBarsPadding()
                     .padding(MaterialTheme.spacing.large),
                 verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.large),
@@ -130,6 +131,7 @@ fun ToolkitToolBottomSheet(
     }
 }
 
+/** SOS and Morse are one tool: its message starts as SOS. */
 @Composable
 private fun ToolInteractiveContent(
     tile: ToolkitTile,
@@ -144,7 +146,6 @@ private fun ToolInteractiveContent(
         ToolkitTileIds.COMPASS -> CompassToolSheet()
         ToolkitTileIds.BUBBLE_LEVEL -> LevelToolSheet()
         ToolkitTileIds.REACTION_TEST -> ReactionTestToolSheet(autoStart = startReaction)
-        // SOS and Morse are one tool: its message starts as SOS.
         ToolkitTileIds.SOS, ToolkitTileIds.MORSE -> MorseToolSheet()
         ToolkitTileIds.BREATHING -> BreathingToolSheet()
         ToolkitTileIds.FLASH_DIMMER -> FlashDimmerToolSheet()

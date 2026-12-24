@@ -17,6 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsSectionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logShare
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
@@ -34,14 +38,12 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.setValue
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
@@ -80,17 +82,8 @@ import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Where the details sheet's own actions are reported from, as the former apps page reported them. */
-private const val APP_DETAILS_INTERACTION_SOURCE: String = "app_details"
-
-/** The `link` key of "View all", which opens the developer's page on Google Play. */
-private const val DEVELOPER_PAGE_LINK: String = "developer_page"
-
 /** The developer's page on Google Play, which "View all" opens. */
 internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
-
-/** Sentinel so the initial availability value is always reported on first composition. */
-private val UNSET_AVAILABILITY: Any = Any()
 
 /**
  * "More apps": the developer's other apps as a carousel at the end of Quick Tools, which the app
@@ -100,6 +93,10 @@ private val UNSET_AVAILABILITY: Any = Any()
  * for an app that is not installed. The sheet provides the Play Store action, and
  * "View all" opens the developer's page on Google Play. The section and its details
  * sheet are ad-free.
+ *
+ * From the carousel, an installed app opens or falls back to Google Play.
+ *
+ * From the details sheet, an installed app opens or falls back to App info.
  *
  * @param retryRequest Non-zero request token that retries a failed catalogue once so a host scroll
  * request can recover after coming back online.
@@ -128,7 +125,7 @@ fun MoreAppsSection(
     }
     val availability: Boolean? = moreAppsAvailability(apps = state.apps, retrying = needsRetry)
     val currentOnAvailabilityChanged by rememberUpdatedState(newValue = onAvailabilityChanged)
-    var lastReportedAvailability by remember { mutableStateOf<Any?>(value = UNSET_AVAILABILITY) }
+    var lastReportedAvailability by remember { mutableStateOf<Any?>(value = MoreAppsSectionConstants.UNSET_AVAILABILITY) }
     SideEffect {
         if (lastReportedAvailability != availability) {
             lastReportedAvailability = availability
@@ -152,9 +149,7 @@ fun MoreAppsSection(
     val context = LocalContext.current
     val installedApps: InstalledAppsRepository = koinInject()
     val clipboard: ClipboardRepository = koinInject()
-    // Opens an installed app from the carousel, falling back to Google Play.
     val openApp: (AppSummary) -> Unit = rememberOpenAppAction(installedApps = installedApps)
-    // Opens an installed app from the details sheet, falling back to App info.
     val openDetailsApp: (AppSummary) -> Unit = rememberOpenAppAction(
         installedApps = installedApps,
         onFallback = { packageName -> openAppInfoSettings(packageName) },
@@ -166,28 +161,28 @@ fun MoreAppsSection(
         state = state,
         onEvent = viewModel::onEvent,
         onOpenApp = { app ->
-            telemetry.logAppInteraction(MoreAppsViewModel.INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
+            telemetry.logAppInteraction(MoreAppsConstants.INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
             openApp(app)
         },
         onViewAll = {
-            telemetry.logExternalLink(screen = AppScreenTracking.Screens.QUICK_TOOLS.name, link = DEVELOPER_PAGE_LINK)
+            telemetry.logExternalLink(screen = AppScreenTracking.Screens.QUICK_TOOLS.name, link = MoreAppsSectionConstants.DEVELOPER_PAGE_LINK)
             context.openUrl(DeveloperPageUrl)
         },
         onDetailsClosed = {},
         onFavoriteToggle = { app ->
             telemetry.logAppInteraction(
-                MoreAppsViewModel.INTERACTION_SOURCE,
+                MoreAppsConstants.INTERACTION_SOURCE,
                 app,
                 if (app.packageName in state.favorites) AppInteractionType.RemoveFavorite else AppInteractionType.AddFavorite,
             )
             viewModel.onEvent(MoreAppsEvent.FavoriteToggled(app.packageName))
         },
         onDetailsOpenApp = { app ->
-            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
+            telemetry.logAppInteraction(MoreAppsSectionConstants.APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInstalledApp)
             openDetailsApp(app)
         },
         onDetailsPlayStore = { app ->
-            telemetry.logAppInteraction(APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInPlayStore)
+            telemetry.logAppInteraction(MoreAppsSectionConstants.APP_DETAILS_INTERACTION_SOURCE, app, AppInteractionType.OpenInPlayStore)
             if (app.packageName.isValidPackageName()) {
                 context.openPlayStoreForApp(app.packageName)
             }
@@ -213,6 +208,9 @@ fun MoreAppsSection(
  * Renders [state] with the library's [AppShowcase], and the details sheet of the selected app.
  * Holds no ViewModel and opens nothing itself, so it renders in tests with plain values.
  *
+ * The section ends Quick Tools, so it shows only a catalogue with apps in it, and nothing while the
+ * catalogue loads, is empty or failed without a cached copy.
+ *
  * @param onOpenApp An installed app's Open button was tapped.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -236,8 +234,6 @@ internal fun MoreAppsSectionContent(
 ) {
     val apps = (state.apps as? Loadable.Ready)?.value.orEmpty()
     val summaries = remember(apps) { apps.associateBy { it.packageName } }
-    // The section ends Quick Tools, so it shows only a catalogue with apps in it, and nothing while
-    // the catalogue loads, is empty or failed without a cached copy.
     val showcaseState: AppShowcaseState? = (state.apps as? Loadable.Ready)?.value
         ?.takeIf { it.isNotEmpty() }
         ?.let { ready ->

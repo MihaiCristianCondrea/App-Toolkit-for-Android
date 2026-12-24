@@ -38,14 +38,15 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalInsideEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SCALE_INITIAL_SCALE
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_DISTANCE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_INITIAL_SCALE
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntrancePlaybackConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
@@ -82,6 +83,9 @@ import kotlinx.coroutines.launch
  * It runs in the draw phase without recomposing. When animations are turned off system-wide, or
  * [style] is [EntranceStyle.None], the element simply appears.
  *
+ * The entrance this element last played in is saved with it, so a configuration change or
+ * scrolling an item back within the visit does not play it again.
+ *
  * @param index The element's position in its list, which orders it within the cascade.
  * @param style How it enters; by default the app's [LocalEntranceStyle].
  * @param staggerDelay Delay added per position in the cascade, in milliseconds.
@@ -96,16 +100,14 @@ fun Modifier.animateVisibility(
 ): Modifier {
     val entrance: ScreenEntrance? = LocalScreenEntrance.current
     val replay: EntranceReplay = if (entrance == null) EntranceReplay.OnOpen else LocalEntranceReplay.current
-    val entranceId: Long = entrance?.id ?: OUTSIDE_SCREEN
-    // The entrance this element last played in, saved with it, so a configuration change or an item
-    // scrolled back within the visit does not play it again.
-    var playedIn: Long by rememberSaveable { mutableLongStateOf(NOT_PLAYED) }
+    val entranceId: Long = entrance?.id ?: EntrancePlaybackConstants.OUTSIDE_SCREEN
+    var playedIn: Long by rememberSaveable { mutableLongStateOf(EntrancePlaybackConstants.NOT_PLAYED) }
     val context = LocalContext.current
     val animates: Boolean = remember {
         val due = when (replay) {
             EntranceReplay.EveryVisit -> playedIn != entranceId
-            EntranceReplay.OnOpen -> playedIn == NOT_PLAYED || playedIn < (entrance?.openedAt ?: NOT_PLAYED)
-            EntranceReplay.FirstVisit -> playedIn == NOT_PLAYED && entrance?.firstInRun != false
+            EntranceReplay.OnOpen -> playedIn == EntrancePlaybackConstants.NOT_PLAYED || playedIn < (entrance?.openedAt ?: EntrancePlaybackConstants.NOT_PLAYED)
+            EntranceReplay.FirstVisit -> playedIn == EntrancePlaybackConstants.NOT_PLAYED && entrance?.firstInRun != false
         }
         due && style != EntranceStyle.None && !context.isSystemAnimationDisabled()
     }
@@ -139,12 +141,6 @@ fun Modifier.componentEntrance(): Modifier {
     if (any { it is EntranceElement }) return this
     return animateVisibility()
 }
-
-/** Saved by an element that has not played its entrance yet. */
-private const val NOT_PLAYED: Long = Long.MIN_VALUE
-
-/** The entrance of every element outside a `ScreenHost`, which plays once. */
-private const val OUTSIDE_SCREEN: Long = 0L
 
 /**
  * Shows the composable while [visible] and hides it otherwise, animating both ways with [style]'s
@@ -252,7 +248,7 @@ private class EntranceNode(
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         val lookingAhead = isLookingAhead
-        val distance = SLIDE_DISTANCE.toPx()
+        val distance = 32.dp.toPx()
         return layout(placeable.width, placeable.height) {
             if (awaitingPlacement && !lookingAhead) {
                 awaitingPlacement = false
@@ -262,19 +258,23 @@ private class EntranceNode(
         }
     }
 
+    /**
+     * - A row a scroll or fling brings in enters at once, on the fast springs, outside the cascade:
+     *   in a fast fling rows stream in every frame, and as one growing wave each waited longer than
+     *   the last on the slow fade, so the list stayed half-faded behind the scroll.
+     * - An element takes its place in the cascade on placement, so the elements a screen opens with
+     *   keep their order however long the screen takes to settle.
+     * - An element is marked as it starts, so one that leaves halfway through comes back whole
+     *   rather than playing again.
+     */
     private fun enter() {
         val position = cascade ?: return
-        // A row a scroll or fling brings in enters at once, on the fast springs, outside the
-        // cascade: in a fast fling rows stream in every frame, and as one growing wave each waited
-        // longer than the last on the slow fade, so the list stayed half-faded behind the scroll.
         if (screen != null && screen.settled && screen.isScrolling()) {
             onStarted()
             coroutineScope.launch { effects.animateTo(1f, scrollEffectsSpec) }
             coroutineScope.launch { spatial.animateTo(1f, scrollSpatialSpec) }
             return
         }
-        // Its place in the cascade is taken on placement, so the elements a screen opens with keep
-        // their order however long the screen takes to settle.
         val wait: Long = (screen?.cascade ?: VisibilityCascade.Shared).delayMillisFor(
             index = position.index,
             staggerDelayMillis = position.staggerDelayMillis,
@@ -283,8 +283,6 @@ private class EntranceNode(
         coroutineScope.launch {
             if (screen != null) snapshotFlow { screen.settled }.first { it }
             delay(wait.milliseconds)
-            // Marked as it starts, so an element that leaves halfway through comes back whole
-            // rather than playing again.
             onStarted()
             animateTo(1f)
         }

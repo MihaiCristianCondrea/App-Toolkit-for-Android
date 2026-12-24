@@ -40,7 +40,7 @@ import androidx.glance.state.GlanceStateDefinition
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.repositories.WidgetAppsRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.formatters.appIconsWidgetStrings
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toAppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toWidgetAppEntry
@@ -89,8 +89,8 @@ class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.app_icons_widget
                     val needsRefresh = shouldRefreshCatalog(
                         hasSavedCatalog = hasContent,
                         refreshToken = token,
-                        lastFetchedToken = prefs[AppIconsWidgetDefaults.KEY_LAST_FETCHED_TOKEN],
-                        lastFetchAtMs = prefs[AppIconsWidgetDefaults.KEY_LAST_FETCH_AT_MS],
+                        lastFetchedToken = prefs[AppIconsWidgetConstants.KEY_LAST_FETCHED_TOKEN],
+                        lastFetchAtMs = prefs[AppIconsWidgetConstants.KEY_LAST_FETCH_AT_MS],
                         nowMs = System.currentTimeMillis(),
                     )
                     lastHandledToken = token
@@ -103,8 +103,8 @@ class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.app_icons_widget
                     stateFlow.value = loadApps(savedState = fallback)
                     updateAppWidgetState(context, PreferencesGlanceStateDefinition, id) { currentPrefs ->
                         currentPrefs.toMutablePreferences().apply {
-                            this[AppIconsWidgetDefaults.KEY_LAST_FETCHED_TOKEN] = token
-                            this[AppIconsWidgetDefaults.KEY_LAST_FETCH_AT_MS] = System.currentTimeMillis()
+                            this[AppIconsWidgetConstants.KEY_LAST_FETCHED_TOKEN] = token
+                            this[AppIconsWidgetConstants.KEY_LAST_FETCH_AT_MS] = System.currentTimeMillis()
                         }
                     }
                 }
@@ -113,7 +113,7 @@ class AppIconsWidget : GlanceAppWidget(errorUiLayout = R.layout.app_icons_widget
             try {
                 provideContent {
                     val prefs = currentState<Preferences>()
-                    val refreshToken = prefs[AppIconsWidgetDefaults.KEY_REFRESH_TOKEN] ?: 0L
+                    val refreshToken = prefs[AppIconsWidgetConstants.KEY_REFRESH_TOKEN] ?: 0L
                     SideEffect {
                         refreshTokenFlow.value = refreshToken
                     }
@@ -191,7 +191,7 @@ internal fun shouldRefreshCatalog(
     lastFetchedToken: Long?,
     lastFetchAtMs: Long?,
     nowMs: Long,
-    autoRefreshIntervalMs: Long = AppIconsWidgetDefaults.AUTO_REFRESH_INTERVAL_MS,
+    autoRefreshIntervalMs: Long = AppIconsWidgetConstants.AUTO_REFRESH_INTERVAL_MS,
 ): Boolean {
     if (!hasSavedCatalog) return true
     if (lastFetchedToken == null || refreshToken != lastFetchedToken) return true

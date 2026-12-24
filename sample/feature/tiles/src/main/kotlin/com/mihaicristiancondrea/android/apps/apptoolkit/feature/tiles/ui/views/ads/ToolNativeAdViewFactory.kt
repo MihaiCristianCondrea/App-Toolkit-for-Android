@@ -67,6 +67,13 @@ class ToolNativeAdViewFactory : NativeAdViewFactory {
         if (presentation == NativeAdPresentation.Compact) createToolAd(context) else defaultFactory.createViewHolder(context, presentation)
 }
 
+/**
+ * - The section title is a 20dp icon and the label in the title type, as ToolSection draws it.
+ * - The card is padded by 20dp, with the face and the text side by side and the action across the
+ *   bottom.
+ * - The label reads as the section's title, not as a chip; the rest takes the sponsored colours.
+ * - The library's filled pill is tinted, so its shape and padding stay the library's own.
+ */
 private fun createToolAd(context: Context): NativeAdViewHolder {
     val root = nativeAdRoot(context)
     val content = LinearLayout(context).apply {
@@ -74,7 +81,6 @@ private fun createToolAd(context: Context): NativeAdViewHolder {
         layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
     }
 
-    // The section title: a 20dp icon and the label in the title type, as ToolSection draws it.
     val header = LinearLayout(context).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
@@ -96,7 +102,6 @@ private fun createToolAd(context: Context): NativeAdViewHolder {
     header.addView(headerIcon)
     header.addView(label)
 
-    // The card: 20dp in, the face and the text side by side, the action across the bottom.
     val card = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
         val padding = context.dp(20)
@@ -108,7 +113,7 @@ private fun createToolAd(context: Context): NativeAdViewHolder {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
     }
-    val iconFrame = iconFrameView(context, sizeDp = FACE_SIZE_DP)
+    val iconFrame = iconFrameView(context, sizeDp = 88)
     val icon = iconFrame.getChildAt(0) as ImageView
     val texts = LinearLayout(context).apply {
         orientation = LinearLayout.VERTICAL
@@ -155,18 +160,14 @@ private fun createToolAd(context: Context): NativeAdViewHolder {
         advertiser = advertiser,
         callToAction = callToAction,
         decorate = { palette, _ ->
-            // The label reads as the section's title, not as a chip; the rest takes the sponsored colours.
             val colors = ToolCardDefaults.sponsoredColors(dark = Color(palette.surface).luminance() < .5f)
             label.background = null
             label.setTextColor(palette.onSurface)
             headerIcon.imageTintList = ColorStateList.valueOf(colors.accent.toArgb())
             card.background = roundedDrawable(color = colors.container.toArgb(), radiusPx = context.dp(28))
             advertiser.setTextColor(colors.supporting.toArgb())
-            // Tint the library's filled pill so its shape and padding stay the library's own.
             callToAction.backgroundTintList = ColorStateList.valueOf(colors.accent.toArgb())
             callToAction.setTextColor(colors.container.toArgb())
         },
     )
 }
-
-private const val FACE_SIZE_DP = 88

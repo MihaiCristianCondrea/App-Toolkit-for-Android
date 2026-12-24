@@ -59,6 +59,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
  * The per-tab stacks and the "exit through the first tab" rule are adapted from the multiple back
  * stacks recipe in [android/nav3-recipes](https://github.com/android/nav3-recipes), Apache License
  * 2.0. The tab history, outer page stack, destination kinds and single-detail rule are the shell's.
+ *
+ * State restored after an app update can describe tabs the graph no longer has: it is dropped when
+ * the tab count changed or an index is out of range.
  */
 @Stable
 class ShellNavigator internal constructor(
@@ -71,8 +74,6 @@ class ShellNavigator internal constructor(
 ) {
     init {
         require(tabStacks.size == graph.tabs.size) { "Every tab needs a back stack." }
-        // State restored after an app update can describe tabs the graph no longer has: it is
-        // dropped when the tab count changed or an index is out of range.
         if (tabOpenings.size != tabStacks.size || tabHistory.any { it !in tabStacks.indices }) {
             tabHistory.clear()
             tabOpenings.clear()
@@ -198,11 +199,12 @@ class ShellNavigator internal constructor(
     /**
      * Shows the shell, closing every page, and replacing a start page with the shell for good: a
      * start screen calls this, or navigates to a tab, when it is done.
+     *
+     * A graph of pages only has no shell to enter, so the entry point is done.
      */
     fun enterShell() {
         when {
             inShell -> closePages()
-            // A graph of pages only has no shell to enter: the entry point is done.
             graph.tabs.isEmpty() -> onExit()
             else -> replaceStart(ShellHomeScreen)
         }
@@ -252,6 +254,9 @@ class ShellNavigator internal constructor(
     /**
      * Pops the current tab's top child, or returns from a tab's root to the tab visited before it.
      * False when the first tab's root is showing. The inner display calls it on back.
+     *
+     * When the history runs out on another tab, back goes to the first tab, from which the app is
+     * left.
      */
     fun popTab(): Boolean {
         val stack = tabStacks[currentTabIndex]
@@ -266,7 +271,6 @@ class ShellNavigator internal constructor(
                 true
             }
 
-            // The history ran out away from the first tab: the app is left from the first tab.
             currentTabIndex != 0 -> {
                 tabHistory[0] = 0
                 true

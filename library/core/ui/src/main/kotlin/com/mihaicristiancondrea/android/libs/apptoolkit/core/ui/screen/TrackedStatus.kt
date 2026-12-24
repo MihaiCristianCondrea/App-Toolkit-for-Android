@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.TrackedStatusConstants
+
 /**
  * A status that [ScreenHost] can report in the `screen_state` analytics event.
  *
@@ -28,19 +30,11 @@ interface TrackedStatus {
     val trackingLabel: String
 
     /**
-     * Whether [ScreenHost] sends this status as a `screen_state` event. By default only [ERROR] and
-     * [NO_DATA] are sent: they are the outcomes worth counting. Loading and showing content happen
+     * Whether [ScreenHost] sends this status as a `screen_state` event. By default only [TrackedStatusConstants.ERROR] and
+     * [TrackedStatusConstants.NO_DATA] are sent: they are the outcomes worth counting. Loading and showing content happen
      * on almost every visit, so as events they only added volume. A status of its own that is worth
      * counting overrides this.
      */
     val isReported: Boolean
-        get() = trackingLabel == ERROR || trackingLabel == NO_DATA
-
-    companion object {
-        /** The label of a status that failed. */
-        const val ERROR: String = "error"
-
-        /** The label of a status that loaded and has nothing to show. */
-        const val NO_DATA: String = "no_data"
-    }
+        get() = trackingLabel == TrackedStatusConstants.ERROR || trackingLabel == TrackedStatusConstants.NO_DATA
 }

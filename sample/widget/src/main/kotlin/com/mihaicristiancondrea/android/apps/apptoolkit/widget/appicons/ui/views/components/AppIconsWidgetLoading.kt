@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.appwidget.CircularProgressIndicator
@@ -34,7 +36,6 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
@@ -55,8 +56,8 @@ internal fun AppIconsWidgetLoading(
             modifier = GlanceModifier
                 .fillMaxSize()
                 .background(GlanceTheme.colors.secondaryContainer)
-                .cornerRadius(AppIconsWidgetDefaults.GRID_CONTAINER_CORNER_RADIUS)
-                .padding(AppIconsWidgetDefaults.STATE_CARD_PADDING),
+                .cornerRadius(16.dp)
+                .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -65,13 +66,13 @@ internal fun AppIconsWidgetLoading(
             ) {
                 CircularProgressIndicator(color = GlanceTheme.colors.primary)
                 if (layoutSpec.showStateMessage) {
-                    Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.STATE_ITEM_SPACING))
+                    Spacer(modifier = GlanceModifier.height(8.dp))
                     Text(
                         text = strings.loadingMessage,
                         maxLines = 2,
                         style = TextStyle(
                             color = GlanceTheme.colors.onSecondaryContainer,
-                            fontSize = AppIconsWidgetDefaults.STATE_MESSAGE_FONT_SIZE,
+                            fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             textAlign = TextAlign.Center,
                         ),

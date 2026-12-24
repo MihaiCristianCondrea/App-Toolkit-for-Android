@@ -21,6 +21,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.DisplayPreferenceConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.DisplayPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import kotlinx.coroutines.flow.Flow
@@ -47,7 +48,7 @@ class DefaultDisplayPreferencesDataSource(
     }.distinctUntilChanged()
 
     override val language: Flow<String> = preferencesFlow.map { preferences: Preferences ->
-        preferences[DisplayPreferenceKeys.language] ?: DEFAULT_LANGUAGE
+        preferences[DisplayPreferenceKeys.language] ?: DisplayPreferenceConstants.DEFAULT_LANGUAGE
     }.distinctUntilChanged()
 
     override fun startupPage(default: String): Flow<String> =
@@ -77,9 +78,5 @@ class DefaultDisplayPreferencesDataSource(
         dataStore.edit { preferences: MutablePreferences ->
             preferences[DisplayPreferenceKeys.startupPage] = route
         }
-    }
-
-    private companion object {
-        const val DEFAULT_LANGUAGE: String = "en"
     }
 }

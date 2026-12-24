@@ -29,8 +29,13 @@ import org.gradle.kotlin.dsl.getByType
  */
 class SampleModulePlugin : Plugin<Project> {
 
+    /**
+     * Use AGP's built-in Kotlin support; applying the standalone Android Kotlin plugin conflicts
+     * with it.
+     *
+     * The dependent plugin is applied after the Android extension that it reads.
+     */
     override fun apply(target: Project) = with(target) {
-        // Use AGP's built-in Kotlin support; applying the standalone Android Kotlin plugin conflicts with it.
         pluginManager.apply("com.android.library")
         pluginManager.apply("org.jetbrains.kotlin.plugin.compose")
         pluginManager.apply("com.mihaicristiancondrea.android.apptoolkit.versioning")
@@ -46,7 +51,6 @@ class SampleModulePlugin : Plugin<Project> {
             buildFeatures.buildConfig = true
         }
 
-        // Apply after configuring the Android extension that this plugin reads.
         pluginManager.apply("com.mihaicristiancondrea.android.apptoolkit.jvm-target")
     }
 }

@@ -49,13 +49,14 @@ fun Context.openAppInfoSettings(packageName: String = this.packageName): Boolean
  *
  * Returns `false` without launching an activity when [packageName] is not a valid Android package
  * name or no settings handler is available.
+ *
+ * The extra intent values are for older and OEM Settings apps, and are harmless when ignored.
  */
 fun Context.openAppNotificationSettings(packageName: String): Boolean {
     if (!packageName.isValidPackageName()) return false
 
     val notificationIntent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).apply {
         putExtra(Settings.EXTRA_APP_PACKAGE, packageName)
-        // Legacy and OEM Settings compatibility extras; harmless when ignored.
         putExtra(AppActionConstants.LEGACY_EXTRA_APP_PACKAGE, packageName)
         putExtra(AppActionConstants.LEGACY_PROVIDER_EXTRA_APP_PACKAGE, packageName)
     }

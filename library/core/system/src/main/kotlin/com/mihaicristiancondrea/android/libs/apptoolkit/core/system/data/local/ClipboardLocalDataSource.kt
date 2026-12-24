@@ -25,8 +25,7 @@ import android.os.Build
 import android.os.PersistableBundle
 import android.util.Log
 import androidx.annotation.ChecksSdkIntAtLeast
-
-private const val CLIPBOARD_HELPER_LOG_TAG: String = "ClipboardHelper"
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.constants.ClipboardLogTags
 
 /**
  * Writes clips through the system service using the application context.
@@ -65,7 +64,7 @@ private fun Context.copyTextToClipboard(
 ): Boolean {
     val clipboard = getSystemService(ClipboardManager::class.java)
     if (clipboard == null) {
-        Log.w(CLIPBOARD_HELPER_LOG_TAG, "Clipboard service unavailable")
+        Log.w(ClipboardLogTags.CLIPBOARD_HELPER_LOG_TAG, "Clipboard service unavailable")
         return false
     }
 
@@ -88,7 +87,7 @@ private fun Context.copyTextToClipboard(
         clipboard.setPrimaryClip(clip)
         true
     }.getOrElse { t ->
-        Log.w(CLIPBOARD_HELPER_LOG_TAG, "Failed to write clipboard", t)
+        Log.w(ClipboardLogTags.CLIPBOARD_HELPER_LOG_TAG, "Failed to write clipboard", t)
         false
     }
 }

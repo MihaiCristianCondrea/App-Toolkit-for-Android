@@ -42,9 +42,9 @@ class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
 
     private val adsCoreManager: AppOpenAdController by lazy { getKoin().get<AppOpenAdController>() }
 
+    /** Koin starts first: AppToolkitApplication resolves its dependencies from it in onCreate. */
     override fun onCreate() {
         initializeKoin(context = this)
-        // Koin starts first: AppToolkitApplication resolves its dependencies from it in onCreate.
         super<AppToolkitApplication>.onCreate()
         getKoin().get<IssueReporterShakeManager>().install()
         getKoin().get<SeasonalThemeManager>().install()

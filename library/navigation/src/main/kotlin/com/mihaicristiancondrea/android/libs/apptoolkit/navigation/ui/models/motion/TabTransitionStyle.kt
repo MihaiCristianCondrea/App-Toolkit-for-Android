@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion
 
-
-
 /** How the shell moves between tabs. Pages and children use a [ScreenTransition]. */
 enum class TabTransitionStyle {
     /**

@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome
 
-
 /** How a destination's app bar answers its content scrolling, whatever its [TopBarStyle]. */
 enum class TopBarScrollMode {
     /** The bar follows its style: it collapses, tints and hides on scroll as the shell's settings say. */

@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
+import androidx.compose.material3.DividerDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithCache
@@ -30,9 +31,9 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WavyDividerConstants
-import kotlin.math.max
-import kotlin.math.roundToInt
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toPath
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.wavyLineGeometry
 
 /**
  * A horizontal divider drawn as the toolkit's wavy line, `il_wavy_line`.
@@ -53,9 +54,9 @@ import kotlin.math.roundToInt
 @Composable
 fun HorizontalWavyDivider(
     modifier: Modifier = Modifier,
-    waveHeight: Dp = WavyDividerDefaults.WaveSize,
-    thickness: Dp = WavyDividerDefaults.Thickness,
-    color: Color = WavyDividerDefaults.color,
+    waveHeight: Dp = 8.dp,
+    thickness: Dp = 1.dp,
+    color: Color = DividerDefaults.color,
 ) {
     Spacer(
         modifier = modifier
@@ -80,9 +81,9 @@ fun HorizontalWavyDivider(
 @Composable
 fun VerticalWavyDivider(
     modifier: Modifier = Modifier,
-    waveWidth: Dp = WavyDividerDefaults.WaveSize,
-    thickness: Dp = WavyDividerDefaults.Thickness,
-    color: Color = WavyDividerDefaults.color,
+    waveWidth: Dp = 8.dp,
+    thickness: Dp = 1.dp,
+    color: Color = DividerDefaults.color,
 ) {
     Spacer(
         modifier = modifier
@@ -112,55 +113,3 @@ private fun Modifier.drawWavyLine(vertical: Boolean, thickness: Dp, color: Color
             drawPath(path = path, color = color, style = stroke)
         }
     }
-
-/**
- * Fits the wave of `il_wavy_line` to a line [length] long and [breadth] across.
- *
- * In the drawable's 8-unit tall viewport a half-wave is 15.2 units long, its control points sit
- * 4.67 units off the centre line, and the stroke is 1 unit wide. A cubic curve peaks at three
- * quarters of its control offset, so the crest reaches 3.5 units, and with half the stroke on top
- * it just touches the edge of the band. The same rule is kept here for any stroke: the crest plus
- * half the stroke fills half the breadth. The square caps reach half a stroke past each end, so
- * the line is inset by that much to stay inside its bounds.
- */
-internal fun wavyLineGeometry(length: Float, breadth: Float, strokeWidth: Float): WavyLineGeometry {
-    val halfStroke: Float = strokeWidth / 2f
-    val drawnLength: Float = max(length - strokeWidth, 0f)
-    val naturalHalfWaveLength: Float = breadth * WavyDividerConstants.HALF_WAVE_LENGTH_PER_BREADTH
-    val halfWaveCount: Int = if (naturalHalfWaveLength > 0f) {
-        max((drawnLength / naturalHalfWaveLength).roundToInt(), 1)
-    } else {
-        1
-    }
-    val crest: Float = max(breadth / 2f - halfStroke, 0f)
-
-    return WavyLineGeometry(
-        start = halfStroke,
-        centre = breadth / 2f,
-        halfWaveCount = halfWaveCount,
-        halfWaveLength = drawnLength / halfWaveCount,
-        controlOffset = crest / WavyDividerConstants.CUBIC_PEAK_PER_CONTROL_OFFSET,
-    )
-}
-
-/** Traces [WavyLineGeometry] as a path, along x, or along y when [vertical]. */
-private fun WavyLineGeometry.toPath(vertical: Boolean): Path {
-    fun point(along: Float, across: Float): Pair<Float, Float> =
-        if (vertical) across to along else along to across
-
-    val path = Path()
-    val (startX, startY) = point(along = start, across = centre)
-    path.moveTo(startX, startY)
-
-    var along: Float = start
-    repeat(halfWaveCount) { index ->
-        val side: Float = if (index % 2 == 0) -1f else 1f
-        val across: Float = centre + side * controlOffset
-        val (firstX, firstY) = point(along = along + halfWaveLength / 3f, across = across)
-        val (secondX, secondY) = point(along = along + halfWaveLength * 2f / 3f, across = across)
-        along += halfWaveLength
-        val (endX, endY) = point(along = along, across = centre)
-        path.cubicTo(firstX, firstY, secondX, secondY, endX, endY)
-    }
-    return path
-}

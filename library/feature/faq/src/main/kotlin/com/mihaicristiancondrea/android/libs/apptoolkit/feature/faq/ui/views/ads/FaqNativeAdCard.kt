@@ -38,6 +38,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
  * Displays a compact native ad styled for the FAQ question and support cards.
  * [NativeAdSlot] owns the ad lifecycle.
  *
+ * Match the default content color Card provides to ContactUsCard across dynamic and static palettes
+ * (where dynamic surfaceVariant aliases surfaceContainerHighest).
+ *
  * @param adUnitId Native ad unit configured by the host.
  * @param shape Shape applied to the card surface.
  * @param containerColor Optional host surface override.
@@ -52,8 +55,6 @@ fun FaqNativeAdCard(
     containerColor: Color = Color.Unspecified,
     onAdLoaded: (Boolean) -> Unit = {},
 ) {
-    // Match the default content color Card provides to ContactUsCard across dynamic and static
-    // palettes (where dynamic surfaceVariant aliases surfaceContainerHighest).
     val contentColor: Color = if (containerColor.isSpecified) {
         CardDefaults.cardColors(containerColor = containerColor).contentColor
     } else {

@@ -15,64 +15,46 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The value-based public API still accepts Compose VisualTransformation implementations.
 @file:Suppress("DEPRECATION")
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.CornerBasedShape
-import androidx.compose.foundation.shape.CornerSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldColors
-import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.input.VisualTransformation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toTextFieldValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.GeneralTextFieldSkin
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormattingBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.rememberMarkdownVisualTransformation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.logFocusGain
 
 /**
@@ -141,6 +123,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
  * @param colors Overrides the colors of the field.
  * @param ga4Event Optional GA4 event data, logged when the field gains focus.
  */
+/**
+ * The value-based public API still accepts Compose VisualTransformation implementations.
+ *
+ * The formatting bar owns caret placement; this overload exposes only text changes.
+ */
 @Composable
 fun GeneralTextField(
     value: String,
@@ -205,7 +192,6 @@ fun GeneralTextField(
         return
     }
 
-    // The formatting bar owns caret placement; this overload exposes only text changes.
     if (markdown == GeneralTextFieldMarkdown.Editor) {
         var fieldValue: TextFieldValue by rememberSaveable(stateSaver = TextFieldValue.Saver) {
             mutableStateOf(
@@ -478,196 +464,5 @@ fun GeneralTextField(
     }
 }
 
-/** Both outlined treatments are drawn by the same Material component. */
-private fun GeneralTextFieldStyle.isOutlined(): Boolean =
-    this == GeneralTextFieldStyle.Outlined || this == GeneralTextFieldStyle.SearchOutlined
-
 /** What a search field leads with when its caller names no icon of its own. */
 private val SearchLeadingIcon: IconSource = IconSource.Vector(imageVector = Icons.Outlined.Search)
-
-/** Shapes and colors the chosen style gives the field and the bar under it. */
-@Immutable
-private data class GeneralTextFieldSkin(
-    val fieldShape: Shape,
-    val formattingBarShape: Shape,
-    val formattingBarColor: Color,
-)
-
-/**
- * Cuts the field, and the formatting bar under it, to the style they are drawn in.
- *
- * A grouped field that carries a bar hands the lower corners of its shape to the bar and cuts the
- * seam between them to `shapes.extraSmall`, so the pair still reads as one block.
- */
-@Composable
-private fun rememberGeneralTextFieldSkin(
-    style: GeneralTextFieldStyle,
-    hasFormattingBar: Boolean,
-    shapeOverride: Shape?,
-): GeneralTextFieldSkin {
-    val filledShape: Shape = TextFieldDefaults.shape
-    val outlinedShape: Shape = OutlinedTextFieldDefaults.shape
-    val groupedShape: CornerBasedShape = MaterialTheme.shapes.largeIncreased
-    val seamCorner: CornerSize = MaterialTheme.shapes.extraSmall.topStart
-    val filledBarColor: Color = MaterialTheme.colorScheme.surfaceContainerHighest
-    val filledBarShape: Shape = MaterialTheme.shapes.extraSmall.copy(
-        topStart = ZeroCornerSize,
-        topEnd = ZeroCornerSize,
-    )
-
-    return remember(
-        style,
-        hasFormattingBar,
-        shapeOverride,
-        filledShape,
-        outlinedShape,
-        groupedShape,
-        seamCorner,
-        filledBarColor,
-        filledBarShape,
-    ) {
-        when (style) {
-            GeneralTextFieldStyle.Grouped -> {
-                val baseShape: Shape = shapeOverride ?: groupedShape
-                val fieldShape: Shape = if (hasFormattingBar && baseShape is CornerBasedShape) {
-                    baseShape.copy(bottomStart = seamCorner, bottomEnd = seamCorner)
-                } else {
-                    baseShape
-                }
-                val barBaseShape: CornerBasedShape = baseShape as? CornerBasedShape ?: groupedShape
-                val formattingBarShape: Shape =
-                    barBaseShape.copy(topStart = seamCorner, topEnd = seamCorner)
-                GeneralTextFieldSkin(
-                    fieldShape = fieldShape,
-                    formattingBarShape = formattingBarShape,
-                    formattingBarColor = filledBarColor,
-                )
-            }
-
-            GeneralTextFieldStyle.SearchOutlined -> GeneralTextFieldSkin(
-                fieldShape = shapeOverride ?: CircleShape,
-                formattingBarShape = RectangleShape,
-                formattingBarColor = Color.Transparent,
-            )
-
-            GeneralTextFieldStyle.Outlined -> GeneralTextFieldSkin(
-                fieldShape = shapeOverride ?: outlinedShape,
-                // Leave the bar unfilled beneath the field's existing outline.
-                formattingBarShape = RectangleShape,
-                formattingBarColor = Color.Transparent,
-            )
-
-            // Search styles use the Material search input and have no formatting bar.
-            GeneralTextFieldStyle.Search -> GeneralTextFieldSkin(
-                fieldShape = shapeOverride ?: CircleShape,
-                formattingBarShape = RectangleShape,
-                formattingBarColor = Color.Transparent,
-            )
-
-            GeneralTextFieldStyle.Filled -> GeneralTextFieldSkin(
-                fieldShape = shapeOverride ?: filledShape,
-                // Round the bar's lower corners to complete the filled field's container.
-                formattingBarShape = filledBarShape,
-                formattingBarColor = filledBarColor,
-            )
-        }
-    }
-}
-
-/** The indicator line is dropped for a grouped field: it would cut the block into strips. */
-@Composable
-private fun generalTextFieldColors(style: GeneralTextFieldStyle): TextFieldColors = when (style) {
-    GeneralTextFieldStyle.Outlined, GeneralTextFieldStyle.SearchOutlined ->
-        OutlinedTextFieldDefaults.colors()
-    GeneralTextFieldStyle.Search -> SearchBarDefaults.inputFieldColors()
-    GeneralTextFieldStyle.Filled -> TextFieldDefaults.colors()
-    GeneralTextFieldStyle.Grouped -> TextFieldDefaults.colors(
-        focusedIndicatorColor = Color.Transparent,
-        unfocusedIndicatorColor = Color.Transparent,
-        disabledIndicatorColor = Color.Transparent,
-        errorIndicatorColor = Color.Transparent,
-    )
-}
-
-/** Markdown owns the drawing of the source it highlights, so it replaces the caller's transformation. */
-@Composable
-private fun rememberFieldTransformation(
-    markdown: GeneralTextFieldMarkdown,
-    visualTransformation: VisualTransformation,
-): VisualTransformation {
-    if (markdown == GeneralTextFieldMarkdown.None) return visualTransformation
-    return rememberMarkdownVisualTransformation()
-}
-
-/**
- * The optional Material slots, built from the plain values a caller passes.
- *
- * They are resolved together so both overloads describe a field the same way, and so a null value
- * means the slot is absent rather than empty.
- */
-private class GeneralTextFieldSlots(
-    val label: String?,
-    val placeholder: String?,
-    val supportingText: String?,
-    val leadingIcon: IconSource?,
-    val leadingIconContentDescription: String?,
-    val trailingIcon: IconSource?,
-    val trailingIconContentDescription: String?,
-    val onTrailingIconClick: (() -> Unit)?,
-    val trailingContent: (@Composable RowScope.() -> Unit)?,
-) {
-
-    fun label(): @Composable (() -> Unit)? {
-        val text: String = label ?: return null
-        return { Text(text = text) }
-    }
-
-    fun placeholder(textStyle: TextStyle? = null): @Composable (() -> Unit)? {
-        val text: String = placeholder ?: return null
-        return {
-            if (textStyle == null) {
-                Text(text = text)
-            } else {
-                Text(text = text, style = textStyle)
-            }
-        }
-    }
-
-    fun supportingText(): @Composable (() -> Unit)? {
-        val text: String = supportingText ?: return null
-        return { Text(text = text) }
-    }
-
-    fun leadingIcon(): @Composable (() -> Unit)? {
-        val icon: IconSource = leadingIcon ?: return null
-        return {
-            IconFromSource(
-                icon = icon,
-                contentDescription = leadingIconContentDescription,
-                modifier = Modifier.size(size = MaterialTheme.size.medium),
-            )
-        }
-    }
-
-    fun trailingIcon(): @Composable (() -> Unit)? {
-        val row: (@Composable RowScope.() -> Unit)? = trailingContent
-        if (row != null) return { Row(verticalAlignment = Alignment.CenterVertically, content = row) }
-        val icon: IconSource = trailingIcon ?: return null
-        val onClick: () -> Unit = onTrailingIconClick ?: return {
-            IconFromSource(
-                icon = icon,
-                contentDescription = trailingIconContentDescription,
-                modifier = Modifier.size(size = MaterialTheme.size.medium),
-            )
-        }
-        return {
-            GeneralButton(
-                onClick = onClick,
-                style = GeneralButtonStyle.Text,
-                icon = icon,
-                contentDescription = trailingIconContentDescription,
-                iconSize = ButtonDefaults.IconSize,
-            )
-        }
-    }
-}

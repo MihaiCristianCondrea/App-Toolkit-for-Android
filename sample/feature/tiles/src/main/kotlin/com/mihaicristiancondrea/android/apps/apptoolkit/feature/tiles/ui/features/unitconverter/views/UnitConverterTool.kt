@@ -67,6 +67,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.labelResId
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
 
+/** A selected chip trades its icon for a check mark, as the kit's filter chips do. */
 @Composable
 fun UnitConverterTool(state: UnitConverterToolUiState, onEvent: (UnitConverterToolEvent) -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
@@ -77,7 +78,6 @@ fun UnitConverterTool(state: UnitConverterToolUiState, onEvent: (UnitConverterTo
                     selected = state.category == category,
                     onClick = { onEvent(UnitConverterToolEvent.CategorySelected(category)) },
                     label = { Text(stringResource(category.labelResId())) },
-                    // A selected chip trades its icon for a check mark, as the kit's filter chips do.
                     leadingIcon = {
                         Icon(
                             imageVector = if (category == state.category) ToolSymbols.Check else when (category) {

@@ -15,7 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.snackbar
 
 import androidx.compose.material3.MaterialTheme

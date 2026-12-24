@@ -47,6 +47,7 @@ import androidx.compose.ui.text.input.TextFieldValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MarkdownMarkerConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownEdit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.MarkdownFormattingTransformer
@@ -99,7 +100,7 @@ internal fun MarkdownFormattingBar(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormattingTransformer.BOLD_MARKER,
+                            marker = MarkdownMarkerConstants.BOLD_MARKER,
                         ),
                     )
                 },
@@ -115,7 +116,7 @@ internal fun MarkdownFormattingBar(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormattingTransformer.ITALIC_MARKER,
+                            marker = MarkdownMarkerConstants.ITALIC_MARKER,
                         ),
                     )
                 },
@@ -131,7 +132,7 @@ internal fun MarkdownFormattingBar(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            marker = MarkdownFormattingTransformer.INLINE_CODE_MARKER,
+                            marker = MarkdownMarkerConstants.INLINE_CODE_MARKER,
                         ),
                     )
                 },
@@ -162,7 +163,7 @@ internal fun MarkdownFormattingBar(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            prefix = MarkdownFormattingTransformer.BULLET_PREFIX,
+                            prefix = MarkdownMarkerConstants.BULLET_PREFIX,
                         ),
                     )
                 },
@@ -195,7 +196,7 @@ internal fun MarkdownFormattingBar(
                             text = text,
                             selectionStart = start,
                             selectionEnd = end,
-                            prefix = MarkdownFormattingTransformer.QUOTE_PREFIX,
+                            prefix = MarkdownMarkerConstants.QUOTE_PREFIX,
                         ),
                     )
                 },

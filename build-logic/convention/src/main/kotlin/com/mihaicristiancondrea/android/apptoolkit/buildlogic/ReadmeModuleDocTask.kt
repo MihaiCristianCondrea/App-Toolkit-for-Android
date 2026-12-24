@@ -31,6 +31,7 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 
+/** Linked files can change independently of this module's README. */
 abstract class ReadmeModuleDocTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -43,10 +44,13 @@ abstract class ReadmeModuleDocTask : DefaultTask() {
     abstract val output: RegularFileProperty
 
     init {
-        // Linked files can change independently of this module's README.
         outputs.upToDateWhen { false }
     }
 
+    /**
+     * Dokka's fragment splitter also matches nested headings beginning with Module or Package.
+     * Emphasis preserves the visible title.
+     */
     @TaskAction
     fun generate() {
         val source = readme.get().asFile
@@ -84,8 +88,6 @@ abstract class ReadmeModuleDocTask : DefaultTask() {
                 fence = marker
                 body += line
             } else {
-                // Dokka's fragment splitter also matches nested headings beginning with
-                // Module or Package. Emphasis preserves the visible title.
                 val heading = reservedHeading.replace(line) { match ->
                     "${match.groupValues[1]}**${match.groupValues[2]}**"
                 }

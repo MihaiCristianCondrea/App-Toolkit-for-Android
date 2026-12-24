@@ -63,7 +63,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.Gen
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 
-
 /**
  * A top app bar whose title slot swaps for a search field.
  *
@@ -86,6 +85,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
  *
  * The Support overflow item is rendered only when the host supplies [onSupportClick], matching
  * [MainTopAppBar], so this module stays free of any dependency on a support feature.
+ *
+ * - Keep both states at the field's height to prevent the title jumping after search closes.
+ * - Fade within fixed bounds so the placeholder stays aligned with its final position.
+ * - Center the title at its natural height inside the taller search slot.
  *
  * @param title Shown while [showSearch] is false; defaults to the host's app name.
  * @param navigationIcon The [ImageVector] drawn as the navigation icon, or null for none.
@@ -133,14 +136,12 @@ fun SearchTopAppBar(
 ) {
     val titleSlot: @Composable () -> Unit = {
         val motion = MaterialTheme.motionScheme
-        // Keep both states at the field's height to prevent the title jumping after search closes.
         AnimatedContent(
             targetState = showSearch,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(height = MaterialTheme.size.extraExtraLarge),
             contentAlignment = if (centerTitle) Alignment.Center else Alignment.CenterStart,
-            // Fade within fixed bounds so the placeholder stays aligned with its final position.
             transitionSpec = { motion.textSwap(initialScale = 0.96f, targetScale = 0.98f).using(sizeTransform = null) },
             label = "SearchTopAppBarTitleOrSearch",
         ) { searching ->
@@ -172,7 +173,6 @@ fun SearchTopAppBar(
                     },
                 )
             } else {
-                // Center the title at its natural height inside the taller search slot.
                 Box(
                     modifier = Modifier.fillMaxSize(),
                     contentAlignment = if (centerTitle) Alignment.Center else Alignment.CenterStart,

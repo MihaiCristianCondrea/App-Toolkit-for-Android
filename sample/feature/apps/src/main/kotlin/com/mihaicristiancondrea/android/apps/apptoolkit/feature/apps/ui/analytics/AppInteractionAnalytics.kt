@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toAnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 
 /**
@@ -45,17 +45,6 @@ fun TelemetryRepository.logAppInteraction(
         ),
     )
 }
-
-/**
- * This app as an item of the More apps list: its package name as the item ID, its name, which is
- * the same in every language, and its category ID.
- */
-internal fun AppSummary.toAnalyticsItem(index: Int?): AnalyticsItem = AnalyticsItem(
-    itemId = packageName,
-    itemName = name,
-    itemCategory = category?.id,
-    index = index,
-)
 
 /** The recommended `select_item` event for opening [app]'s details from the list [itemListId]. */
 internal fun selectAppEvent(app: AppSummary, index: Int, itemListId: String, itemListName: String): AnalyticsEvent =

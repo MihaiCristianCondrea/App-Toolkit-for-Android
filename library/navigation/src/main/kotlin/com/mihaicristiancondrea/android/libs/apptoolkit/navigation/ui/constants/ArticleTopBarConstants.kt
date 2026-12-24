@@ -17,23 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
-/** Sizes and timings of the article app bar's compact title and reading progress line. */
-object ArticleTopBarConstants {
-    /** How thick the reading progress line is. */
-    val READING_PROGRESS_HEIGHT: Dp = 3.dp
-
-    /** The height a brand is drawn at before the title. */
-    internal val BRAND_HEIGHT: Dp = 24.dp
-
-    /** The widest a brand may be, as a multiple of [BRAND_HEIGHT]. */
-    internal const val MAX_BRAND_RATIO: Float = 4f
+/** Limits and timings of the article app bar's compact title and reading progress line. */
+internal object ArticleTopBarConstants {
+    /** The widest a brand may be, as a multiple of its height. */
+    const val MAX_BRAND_RATIO: Float = 4f
 
     /** How long the compact title and the progress line take to appear, before the shell's animation speed. */
-    internal const val ENTER_MILLIS: Int = 220
+    const val ENTER_MILLIS: Int = 220
 
     /** How long they take to leave, before the shell's animation speed. */
-    internal const val EXIT_MILLIS: Int = 120
+    const val EXIT_MILLIS: Int = 120
 }

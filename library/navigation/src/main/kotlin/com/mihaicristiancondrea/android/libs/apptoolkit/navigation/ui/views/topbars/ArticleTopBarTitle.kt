@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ArticleTopBarConstants
@@ -99,8 +100,7 @@ private fun ArticleBrand(painter: Painter, contentDescription: String?) {
         contentDescription = contentDescription,
         contentScale = ContentScale.Fit,
         modifier = Modifier
-            .height(ArticleTopBarConstants.BRAND_HEIGHT)
-            .width(ArticleTopBarConstants.BRAND_HEIGHT * ratio),
+            .height(24.dp)
+            .width(24.dp * ratio),
     )
 }
-

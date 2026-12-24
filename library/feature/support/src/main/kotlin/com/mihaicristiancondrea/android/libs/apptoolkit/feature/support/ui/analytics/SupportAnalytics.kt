@@ -22,6 +22,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.PriceConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.transformers.primaryOneTimePurchaseOffer
 
 internal const val SUPPORT_SCREEN_NAME: String = "Support"
@@ -72,6 +73,8 @@ internal object SupportAnalytics {
  * `begin_checkout` for a donation of [details], with its price when Play reported one.
  *
  * GA4 needs `currency` whenever `value` is set, so the two are sent together or not at all.
+ *
+ * GA4's checkout reports read the product from `items`; `product_id` stays for continuity.
  */
 internal fun beginCheckoutEvent(productId: String, details: ProductDetails): AnalyticsEvent {
     val offer: ProductDetails.OneTimePurchaseOfferDetails? = details.primaryOneTimePurchaseOffer()
@@ -83,12 +86,11 @@ internal fun beginCheckoutEvent(productId: String, details: ProductDetails): Ana
             if (offer != null && currency != null) {
                 put(
                     SupportAnalytics.Params.VALUE,
-                    AnalyticsValue.DoubleVal(offer.priceAmountMicros / MICROS_PER_UNIT),
+                    AnalyticsValue.DoubleVal(offer.priceAmountMicros / PriceConstants.MICROS_PER_UNIT),
                 )
                 put(SupportAnalytics.Params.CURRENCY, AnalyticsValue.Str(currency))
             }
         },
-        // GA4's checkout reports read the product from `items`; `product_id` stays for continuity.
         items = listOf(AnalyticsItem(itemId = productId, itemCategory = DONATION_ITEM_CATEGORY)),
     )
 }
@@ -102,8 +104,6 @@ internal fun donationResultEvent(productId: String, outcome: String): AnalyticsE
             SupportAnalytics.Params.OUTCOME to AnalyticsValue.Str(outcome),
         ),
     )
-
-private const val MICROS_PER_UNIT: Double = 1_000_000.0
 
 /** The `item_category` of a donation tier in `begin_checkout`. */
 private const val DONATION_ITEM_CATEGORY: String = "donation"

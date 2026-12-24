@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.repositories
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.IssueReportHistoryConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.IssueReportLimitConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.IssueReportHistoryDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.FiledIssueReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportHistory
@@ -27,7 +28,7 @@ import java.security.MessageDigest
 
 /**
  * Guards filing with the history in [preferences]: the time of the last filed report, and up to
- * [MAX_RECENT_REPORTS] entries of a filing time and a SHA-256 fingerprint of the report's
+ * [IssueReportLimitConstants.MAX_RECENT_REPORTS] entries of a filing time and a SHA-256 fingerprint of the report's
  * normalized title and description.
  *
  * Times are wall-clock, because the guards must hold across reboots. A last report that appears to
@@ -47,7 +48,7 @@ class DefaultIssueReportHistoryRepository(
         val now: Long = currentTimeMillis()
 
         val lastSubmittedAt: Long? = history.lastSubmittedAt
-        if ((lastSubmittedAt != null) && ((now - lastSubmittedAt) in 0 until COOLDOWN_MILLIS)) {
+        if ((lastSubmittedAt != null) && ((now - lastSubmittedAt) in 0 until IssueReportLimitConstants.COOLDOWN_MILLIS)) {
             return IssueReportRefusal.COOLDOWN
         }
 
@@ -57,6 +58,7 @@ class DefaultIssueReportHistoryRepository(
         return if (duplicate) IssueReportRefusal.DUPLICATE else null
     }
 
+    /** A report that was filed counts as recorded even when saving its local history fails. */
     override suspend fun recordSubmission(title: String, description: String) {
         val now: Long = currentTimeMillis()
         val filed = FiledIssueReport(
@@ -69,17 +71,16 @@ class DefaultIssueReportHistoryRepository(
                     lastSubmittedAt = now,
                     reports = (recentReports(history = history, now = now) + filed)
                         .sortedByDescending { report -> report.submittedAt }
-                        .take(n = MAX_RECENT_REPORTS),
+                        .take(n = IssueReportLimitConstants.MAX_RECENT_REPORTS),
                 )
             }
         } catch (_: IOException) {
-            // Filing succeeded. Saving its local history is best effort.
         }
     }
 
     /** The stored reports filed within the duplicate window before [now]. */
     private fun recentReports(history: IssueReportHistory, now: Long): List<FiledIssueReport> =
-        history.reports.filter { report -> (now - report.submittedAt) in 0 until DUPLICATE_WINDOW_MILLIS }
+        history.reports.filter { report -> (now - report.submittedAt) in 0 until IssueReportLimitConstants.DUPLICATE_WINDOW_MILLIS }
 
     /**
      * The report reduced to what makes it the same report: trimmed, lowercased, with runs of
@@ -96,14 +97,6 @@ class DefaultIssueReportHistoryRepository(
         text.trim().lowercase().replace(regex = Whitespace, replacement = " ")
 
     companion object {
-        /** How long after a filed report the next one is held back. */
-        const val COOLDOWN_MILLIS: Long = 5 * 60 * 1_000L
-
-        /** How long the same report is refused after it was filed. */
-        const val DUPLICATE_WINDOW_MILLIS: Long = 24 * 60 * 60 * 1_000L
-
-        /** Fingerprints kept; older ones fall out even inside the duplicate window. */
-        const val MAX_RECENT_REPORTS: Int = 10
 
         private val Whitespace = Regex(pattern = """\s+""")
     }

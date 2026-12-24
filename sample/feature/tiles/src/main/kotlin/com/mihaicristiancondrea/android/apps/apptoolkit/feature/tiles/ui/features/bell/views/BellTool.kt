@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.views
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -62,19 +60,25 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.BellAnimationConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.constants.BellStrikeConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.models.BellWaveRingSpec
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellAngle
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellCookieScale
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.transformers.bellWaveRipple
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toolAccentOf
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.models.BellWaveRipple
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileIcon
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.states.BellToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolCardDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
-import kotlinx.coroutines.delay
-import kotlin.math.abs
 import kotlin.time.Duration.Companion.milliseconds
+import kotlinx.coroutines.delay
 
 @Composable
 internal fun BellTool(state: BellToolUiState, onRing: () -> Unit) {
@@ -102,7 +106,7 @@ internal fun BellTool(state: BellToolUiState, onRing: () -> Unit) {
             cookieScale = 1f
             waveElapsed = -1f
             staticWaves = true
-            delay(duration = (SAMPLE_DURATION_MS / state.playbackRate).toLong().milliseconds)
+            delay(duration = (BellAnimationConstants.SAMPLE_DURATION_MS / state.playbackRate).toLong().milliseconds)
         } else {
             staticWaves = false
             val direction = if (state.strike % 2 == 0) -1 else 1
@@ -116,7 +120,7 @@ internal fun BellTool(state: BellToolUiState, onRing: () -> Unit) {
                 waveElapsed = elapsed
                 angle = bellAngle(elapsed = elapsed, direction = direction, startAngle = startAngle)
                 cookieScale = bellCookieScale(elapsed = elapsed, startScale = startCookieScale)
-            } while (elapsed < SAMPLE_DURATION_MS)
+            } while (elapsed < BellAnimationConstants.SAMPLE_DURATION_MS)
         }
         angle = 0f
         cookieScale = 1f
@@ -210,7 +214,7 @@ private fun BellFace(
         )
         Canvas(modifier = Modifier.fillMaxSize()) {
             if (staticWaves()) {
-                for (ring in BellWaveRings) {
+                for (ring in BellStrikeConstants.WAVE_RINGS) {
                     drawWaveArcPair(
                         ring = ring,
                         scale = 1f,
@@ -225,22 +229,22 @@ private fun BellFace(
             val elapsed = waveElapsed()
             if (elapsed < 0f) return@Canvas
             val direction = waveDirection()
-            for (ring in BellWaveRings) {
-                for (index in BellImpacts.indices) {
+            for (ring in BellStrikeConstants.WAVE_RINGS) {
+                for (index in BellStrikeConstants.IMPACTS.indices) {
                     val ripple = bellWaveRipple(
                         elapsed = elapsed,
                         impactIndex = index,
                         outer = ring.outer,
                     )
-                    if (ripple.alpha <= WAVE_VISIBILITY_EPSILON) continue
-                    val leadsLeft = direction * BellImpacts[index].angle > 0f
+                    if (ripple.alpha <= BellAnimationConstants.WAVE_VISIBILITY_EPSILON) continue
+                    val leadsLeft = direction * BellStrikeConstants.IMPACTS[index].angle > 0f
                     drawWaveArcPair(
                         ring = ring,
                         scale = ripple.scale,
                         strokeWidthDp = ripple.strokeWidthDp,
                         color = colors.accent,
-                        leftAlpha = ripple.alpha * if (leadsLeft) 1f else TRAILING_SIDE_ALPHA,
-                        rightAlpha = ripple.alpha * if (leadsLeft) TRAILING_SIDE_ALPHA else 1f,
+                        leftAlpha = ripple.alpha * if (leadsLeft) 1f else BellAnimationConstants.TRAILING_SIDE_ALPHA,
+                        rightAlpha = ripple.alpha * if (leadsLeft) BellAnimationConstants.TRAILING_SIDE_ALPHA else 1f,
                     )
                 }
             }
@@ -289,154 +293,4 @@ private fun DrawScope.drawWaveArcPair(
         size = arcSize,
         style = stroke,
     )
-}
-
-private const val SAMPLE_DURATION_MS = 1500f
-private const val MAX_IMPACT_ANGLE = 23f
-private const val TRAILING_SIDE_ALPHA = 0.78f
-private const val WAVE_VISIBILITY_EPSILON = 0.001f
-private const val COOKIE_ATTACK_MS = 26f
-private const val COOKIE_PULSE_DURATION_MS = 135f
-private const val COOKIE_PULSE_SCALE = 0.032f
-
-private data class BellImpact(val timeMillis: Int, val angle: Float)
-
-private data class BellWaveRingSpec(
-    val outer: Boolean,
-    val widthFraction: Float,
-    val heightFraction: Float,
-    val sweepAngle: Float,
-    val staggerMs: Float,
-    val attackMs: Float,
-    val durationMs: Float,
-    val finalDurationMs: Float,
-    val peakAlpha: Float,
-    val staticAlpha: Float,
-    val startScale: Float,
-    val endScale: Float,
-    val startStrokeDp: Float,
-    val staticStrokeDp: Float,
-    val endStrokeDp: Float,
-)
-
-private val InnerWaveRing = BellWaveRingSpec(
-    outer = false,
-    widthFraction = 182f / 236f,
-    heightFraction = 120f / 176f,
-    sweepAngle = 68f,
-    staggerMs = 0f,
-    attackMs = 26f,
-    durationMs = 190f,
-    finalDurationMs = 210f,
-    peakAlpha = 0.80f,
-    staticAlpha = 0.75f,
-    startScale = 0.91f,
-    endScale = 1.07f,
-    startStrokeDp = 3.4f,
-    staticStrokeDp = 3.2f,
-    endStrokeDp = 2.0f,
-)
-
-private val OuterWaveRing = BellWaveRingSpec(
-    outer = true,
-    widthFraction = 208f / 236f,
-    heightFraction = 142f / 176f,
-    sweepAngle = 80f,
-    staggerMs = 48f,
-    attackMs = 34f,
-    durationMs = 220f,
-    finalDurationMs = 294f,
-    peakAlpha = 0.48f,
-    staticAlpha = 0.45f,
-    startScale = 0.93f,
-    endScale = 1.09f,
-    startStrokeDp = 2.6f,
-    staticStrokeDp = 2.4f,
-    endStrokeDp = 1.5f,
-)
-
-/** Outer ring draws first so the brighter inner wavefront stays sharp in front. */
-private val BellWaveRings = listOf(OuterWaveRing, InnerWaveRing)
-
-/** The dominant impacts in bell_strike.mp3, measured from the start of the edited recording. */
-private val BellImpacts = listOf(
-    BellImpact(6, 20f), BellImpact(100, -23f), BellImpact(240, 21f),
-    BellImpact(380, -17f), BellImpact(540, 15f), BellImpact(840, -12f),
-)
-
-private val BellSwing = listOf(BellImpact(0, 0f)) +
-    BellImpacts.map { it.copy(timeMillis = it.timeMillis + 28) } +
-    listOf(BellImpact(1000, 5f), BellImpact(1170, -2f), BellImpact(1500, 0f))
-
-internal fun bellAngle(elapsed: Float, direction: Int = 1, startAngle: Float = 0f): Float {
-    val next = BellSwing.indexOfFirst { it.timeMillis > elapsed }
-    if (next < 1) return 0f
-    val before = BellSwing[next - 1]
-    val after = BellSwing[next]
-    val fromAngle = if (next == 1) startAngle else direction * before.angle
-    val toAngle = direction * after.angle
-    val position = (elapsed - before.timeMillis) / (after.timeMillis - before.timeMillis)
-    val eased = position * position * (3f - 2f * position)
-    return fromAngle + (toAngle - fromAngle) * eased
-}
-
-internal fun bellWaveRipple(
-    elapsed: Float,
-    impactIndex: Int,
-    outer: Boolean,
-): BellWaveRipple {
-    val impact = BellImpacts[impactIndex]
-    val ring = if (outer) OuterWaveRing else InnerWaveRing
-    val localElapsed = elapsed - (impact.timeMillis + ring.staggerMs)
-    val totalMs = if (impactIndex == BellImpacts.lastIndex) ring.finalDurationMs else ring.durationMs
-    if (localElapsed <= 0f || localElapsed >= totalMs) {
-        return BellWaveRipple(
-            alpha = 0f,
-            scale = ring.startScale,
-            strokeWidthDp = ring.startStrokeDp,
-        )
-    }
-    val progress = (localElapsed / totalMs).coerceIn(0f, 1f)
-    val remaining = 1f - progress
-    val easedExpand = 1f - remaining * remaining * remaining
-    val scale = ring.startScale + (ring.endScale - ring.startScale) * easedExpand
-    val strokeWidthDp = ring.startStrokeDp + (ring.endStrokeDp - ring.startStrokeDp) * progress
-    val energy = (abs(impact.angle) / MAX_IMPACT_ANGLE).coerceIn(0f, 1f)
-    val envelope = if (localElapsed < ring.attackMs) {
-        val rise = localElapsed / ring.attackMs
-        1f - (1f - rise) * (1f - rise)
-    } else {
-        val decay = (localElapsed - ring.attackMs) / (totalMs - ring.attackMs)
-        (1f - decay) * (1f - decay)
-    }
-    return BellWaveRipple(
-        alpha = ring.peakAlpha * energy * envelope,
-        scale = scale,
-        strokeWidthDp = strokeWidthDp,
-    )
-}
-
-internal fun bellCookieScale(elapsed: Float, startScale: Float = 1f): Float {
-    if (elapsed <= 0f) return startScale
-    if (elapsed >= SAMPLE_DURATION_MS) return 1f
-    var pulse = 0f
-    for (impact in BellImpacts) {
-        val localElapsed = elapsed - impact.timeMillis
-        if (localElapsed <= 0f || localElapsed >= COOKIE_PULSE_DURATION_MS) continue
-        val energy = (abs(impact.angle) / MAX_IMPACT_ANGLE).coerceIn(0f, 1f)
-        val envelope = if (localElapsed < COOKIE_ATTACK_MS) {
-            val rise = localElapsed / COOKIE_ATTACK_MS
-            1f - (1f - rise) * (1f - rise)
-        } else {
-            val decay = (localElapsed - COOKIE_ATTACK_MS) / (COOKIE_PULSE_DURATION_MS - COOKIE_ATTACK_MS)
-            (1f - decay) * (1f - decay)
-        }
-        val candidate = energy * envelope
-        if (candidate > pulse) pulse = candidate
-    }
-    val target = 1f + pulse * COOKIE_PULSE_SCALE
-    if (startScale == 1f || elapsed >= COOKIE_ATTACK_MS) return target
-    val blend = (elapsed / COOKIE_ATTACK_MS).coerceIn(0f, 1f)
-    val eased = blend * blend * (3f - 2f * blend)
-    return startScale + (target - startScale) * eased
 }

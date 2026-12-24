@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.bell.models
 
-
-
 internal data class BellWaveRipple(
     val alpha: Float,
     val scale: Float,

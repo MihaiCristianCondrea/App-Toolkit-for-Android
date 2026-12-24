@@ -18,11 +18,13 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 
 import android.Manifest
+import android.app.Application
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.DeviceInfoRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.di.aboutDeviceReportQualifier
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models.AboutDeviceReport
 import android.content.Context
+import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
@@ -34,15 +36,19 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.lo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
 import io.mockk.every
 import io.mockk.mockk
-import org.junit.jupiter.api.Test
+import org.junit.Test
+import org.junit.runner.RunWith
 import org.koin.core.Koin
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
+import org.robolectric.annotation.Config
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 import kotlin.test.assertSame
 
 /** Resolves the feature-owned settings providers from the app's Toolkit composition. */
+@RunWith(AndroidJUnit4::class)
+@Config(sdk = [36], application = Application::class)
 class AppToolkitSettingsModuleTest {
 
     private val hostBuildConfig = AppToolkitHostBuildConfig(
@@ -58,12 +64,12 @@ class AppToolkitSettingsModuleTest {
      * The graph as a host gets it, minus the Context that `androidContext()` supplies at runtime.
      *
      * The providers only reach for resources inside their methods, so a relaxed stand-in is enough
-     * to build them, which is the thing under test.
+     * to build them, which is the thing under test. They are resolved one by one, so no Android SDK
+     * integration starts.
      */
     private fun koin(): Koin {
         val context = mockk<Context>(relaxed = true)
         every { context.applicationContext } returns context
-        // Resolve providers explicitly without starting eager Android SDK integrations in a JVM test.
         return koinApplication(createEagerInstances = false) {
             modules(module { single<Context> { context } })
             modules(sampleToolkitModules(hostBuildConfig = hostBuildConfig))

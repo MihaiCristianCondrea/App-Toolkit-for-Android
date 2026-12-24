@@ -69,6 +69,8 @@ import org.koin.core.qualifier.named
  *
  * Requires an [AdsConfig] binding qualified by [AdsQualifiers.HELP_NATIVE_AD].
  * A blank ad unit ID disables the ad slot.
+ *
+ * Opening a question is the interest worth counting; closing it again is not another.
  */
 @Composable
 fun FaqScreen() {
@@ -127,7 +129,6 @@ fun FaqScreen() {
                 reviewHost?.let { host -> viewModel.onEvent(event = FaqEvent.RequestReview(host = host)) }
             },
             onQuestionToggled = { question, position, expanded ->
-                // Opening a question is the interest worth counting; closing it again is not another.
                 if (expanded) {
                     telemetry.logEvent(event = faqQuestionSelectEvent(faqId = question.id.value, position = position))
                 }

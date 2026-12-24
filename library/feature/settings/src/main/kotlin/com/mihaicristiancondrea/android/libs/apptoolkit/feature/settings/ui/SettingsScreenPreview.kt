@@ -30,8 +30,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mode
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 
-// Only the loaded and loading states have previews: the empty and failure states draw
-// `NoDataScreen`, which resolves its ad unit through Koin.
+/**
+ * Only the loaded and loading states have previews: the empty and failure states draw
+ * `NoDataScreen`, which resolves its ad unit through Koin.
+ */
 @Preview(showBackground = true)
 @Composable
 private fun SettingsScreenContentPreview() {

@@ -20,7 +20,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants
 import android.graphics.Path
 import android.view.animation.PathInterpolator
 import androidx.compose.animation.core.Easing
-import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.ActivityTransitions
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.CrossActivityBackMotion
 
@@ -31,8 +30,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.mot
 internal object ActivityMotionConstants {
     /** `MAX_SCALE`: how small the closing page gets. */
     const val MINIMUM_SCALE: Float = 0.90f
-    val ENTERING_START_OFFSET = 96.dp
-    val DISPLAY_BOUNDS_MARGIN = 8.dp
 
     /** `POST_COMMIT_DURATION` of the default cross-activity animation. */
     const val DURATION_MILLIS: Int = 450

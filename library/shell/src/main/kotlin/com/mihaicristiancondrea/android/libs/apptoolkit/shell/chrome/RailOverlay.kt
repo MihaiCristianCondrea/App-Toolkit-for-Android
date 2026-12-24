@@ -36,9 +36,9 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.ShellBackHandler
 
+/** The rail sits at the start edge, so it slides in from the left, or from the right in RTL. */
 @Composable
 internal fun RailOverlay(open: Boolean, onDismiss: () -> Unit, rail: @Composable () -> Unit) {
-    // The rail sits at the start edge, so it slides in from the left, or from the right in RTL.
     val fromStart = if (LocalLayoutDirection.current == LayoutDirection.Ltr) -1 else 1
     AnimatedVisibility(visible = open, enter = fadeIn(), exit = fadeOut()) {
         Box(

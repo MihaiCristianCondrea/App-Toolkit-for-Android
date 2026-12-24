@@ -21,6 +21,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.PreferenceDataStoreFactory
 import androidx.datastore.preferences.core.Preferences
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.IssueReportLimitConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.DefaultIssueReportHistoryDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
 import java.io.IOException
@@ -63,7 +64,7 @@ class DefaultIssueReportHistoryRepositoryTest {
         val repository = repository(backgroundScope.dataStore())
         repository.recordSubmission(title = TITLE, description = DESCRIPTION)
 
-        now += DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS - 1
+        now += IssueReportLimitConstants.COOLDOWN_MILLIS - 1
 
         assertEquals(
             IssueReportRefusal.COOLDOWN,
@@ -76,7 +77,7 @@ class DefaultIssueReportHistoryRepositoryTest {
         val repository = repository(backgroundScope.dataStore())
         repository.recordSubmission(title = TITLE, description = DESCRIPTION)
 
-        now += DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS
+        now += IssueReportLimitConstants.COOLDOWN_MILLIS
 
         assertNull(repository.refusalFor(title = "A different title", description = "A different description"))
     }
@@ -86,7 +87,7 @@ class DefaultIssueReportHistoryRepositoryTest {
         val repository = repository(backgroundScope.dataStore())
         repository.recordSubmission(title = TITLE, description = DESCRIPTION)
 
-        now += DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS
+        now += IssueReportLimitConstants.COOLDOWN_MILLIS
 
         assertEquals(
             IssueReportRefusal.DUPLICATE,
@@ -99,7 +100,7 @@ class DefaultIssueReportHistoryRepositoryTest {
         val repository = repository(backgroundScope.dataStore())
         repository.recordSubmission(title = TITLE, description = DESCRIPTION)
 
-        now += DefaultIssueReportHistoryRepository.DUPLICATE_WINDOW_MILLIS
+        now += IssueReportLimitConstants.DUPLICATE_WINDOW_MILLIS
 
         assertNull(repository.refusalFor(title = TITLE, description = DESCRIPTION))
     }
@@ -120,9 +121,9 @@ class DefaultIssueReportHistoryRepositoryTest {
     fun `only the most recent reports are remembered, and never their text`() = runTest {
         val dataStore = backgroundScope.dataStore()
         val repository = repository(dataStore)
-        repeat(times = DefaultIssueReportHistoryRepository.MAX_RECENT_REPORTS + 1) { index ->
+        repeat(times = IssueReportLimitConstants.MAX_RECENT_REPORTS + 1) { index ->
             repository.recordSubmission(title = "$TITLE $index", description = DESCRIPTION)
-            now += DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS
+            now += IssueReportLimitConstants.COOLDOWN_MILLIS
         }
 
         assertNull(repository.refusalFor(title = "$TITLE 0", description = DESCRIPTION))
@@ -138,7 +139,7 @@ class DefaultIssueReportHistoryRepositoryTest {
         val repository = repository(backgroundScope.dataStore())
         repository.recordSubmission(title = TITLE, description = DESCRIPTION)
 
-        now -= DefaultIssueReportHistoryRepository.COOLDOWN_MILLIS
+        now -= IssueReportLimitConstants.COOLDOWN_MILLIS
 
         assertNull(repository.refusalFor(title = "A different title", description = "A different description"))
     }

@@ -17,13 +17,14 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenEntranceConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import android.os.SystemClock
 import android.view.View
 import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
@@ -56,7 +57,7 @@ internal class ScreenEntrance(
     val cascade: VisibilityCascade = VisibilityCascade()
 
     /** When content in the screen last scrolled, on [SystemClock.uptimeMillis]; read on the main thread. */
-    private var scrolledAt: Long = NEVER_SCROLLED
+    private var scrolledAt: Long = ScreenEntranceConstants.NEVER_SCROLLED
 
     /**
      * Notes every scroll inside the screen, a person's drag or the fling after it. [ScreenHost]
@@ -75,12 +76,5 @@ internal class ScreenEntrance(
      * cascade.
      */
     fun isScrolling(now: Long = SystemClock.uptimeMillis()): Boolean =
-        scrolledAt != NEVER_SCROLLED && now - scrolledAt <= SCROLL_QUIET_MILLIS
-
-    private companion object {
-        const val NEVER_SCROLLED: Long = Long.MIN_VALUE
-
-        /** How long after the last scroll step the content still counts as scrolling. */
-        const val SCROLL_QUIET_MILLIS: Long = 150L
-    }
+        scrolledAt != ScreenEntranceConstants.NEVER_SCROLLED && now - scrolledAt <= ScreenEntranceConstants.SCROLL_QUIET_MILLIS
 }

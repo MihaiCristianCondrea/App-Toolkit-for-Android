@@ -45,6 +45,8 @@ import org.koin.compose.viewmodel.koinViewModel
  *
  * Owns [ThemeSettingsViewModel], tracking and messages. Each tap logs its GA4 event before it
  * reaches the ViewModel.
+ *
+ * Which tab is browsed says nothing the palette chosen does not.
  */
 @Composable
 fun ThemeSettingsScreen() {
@@ -59,7 +61,6 @@ fun ThemeSettingsScreen() {
             handleAction = { action: ThemeSettingsAction, dispatch ->
                 when (action) {
                     is ThemeSettingsAction.Retry -> dispatch(ThemeSettingsEvent.Load)
-                    // Which tab is browsed says nothing the palette chosen does not.
                     is ThemeSettingsAction.SelectPaletteTab -> Unit
                     is ThemeSettingsAction.SelectDynamicPalette -> {
                         dispatch(ThemeSettingsEvent.SelectDynamicPalette(variant = action.variant))

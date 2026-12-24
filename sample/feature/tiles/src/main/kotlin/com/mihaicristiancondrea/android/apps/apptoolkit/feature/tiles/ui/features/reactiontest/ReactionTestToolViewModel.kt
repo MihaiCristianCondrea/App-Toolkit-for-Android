@@ -22,6 +22,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analyt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logReactionScore
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ReactionTestConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.constants.ReactionTestToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
@@ -102,9 +103,11 @@ class ReactionTestToolViewModel(
         }
     }
 
+    /**
+     * The result lands before anything is launched, so a second tap on the same signal finds the
+     * round over and is ignored rather than recorded twice.
+     */
     private fun finishRound(reactionTimeMs: Long) {
-        // The result lands before anything is launched, so a second tap on the same signal finds the
-        // round over and is ignored rather than recorded twice.
         setState { withResult(reactionTimeMs) }
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
         launchReport(action = ReactionTestToolOperationNames.FINISH_ROUND) {
@@ -131,10 +134,10 @@ class ReactionTestToolViewModel(
         super.onCleared()
     }
 
-    /** Adds a round to the results; the average covers the last [HISTORY_SIZE] rounds. */
+    /** Adds a round to the results; the average covers the last [ReactionTestConstants.HISTORY_SIZE] rounds. */
     private fun ReactionTestToolUiState.withResult(reactionTimeMs: Long): ReactionTestToolUiState {
         val updatedHistory: ImmutableList<Long> =
-            (history + reactionTimeMs).takeLast(HISTORY_SIZE).toImmutableList()
+            (history + reactionTimeMs).takeLast(ReactionTestConstants.HISTORY_SIZE).toImmutableList()
         return copy(
             phase = ReactionTestPhase.Result,
             lastReactionTimeMs = reactionTimeMs,
@@ -151,9 +154,5 @@ class ReactionTestToolViewModel(
         this in 200..250 -> ReactionRating.Fast
         this in 251..350 -> ReactionRating.Average
         else -> ReactionRating.Slow
-    }
-
-    private companion object {
-        const val HISTORY_SIZE: Int = 5
     }
 }

@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.repositories.StartupPermissionsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.analytics.STARTUP_SCREEN
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.constants.StartupConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.constants.StartupOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.contracts.StartupEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.ui.states.ConsentRequestStatus
@@ -31,8 +32,6 @@ import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.withTimeoutOrNull
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
 
 /**
  * ViewModel for the startup screen: the consent request that has to settle before the person can
@@ -64,7 +63,7 @@ class StartupViewModel(
     }
 
     /**
-     * Waits at most [CONSENT_TIMEOUT] for consent. This is the app's first screen and its only way
+     * Waits at most [StartupConstants.CONSENT_TIMEOUT] for consent. This is the app's first screen and its only way
      * forward is the button shown once consent settles, so a round trip that never reports back
      * must not keep the person here. A later resume restarts a request that is still waiting.
      */
@@ -76,7 +75,7 @@ class StartupViewModel(
                 onError = { settleConsent() },
             ) {
                 if (host != null) {
-                    withTimeoutOrNull(CONSENT_TIMEOUT) {
+                    withTimeoutOrNull(StartupConstants.CONSENT_TIMEOUT) {
                         consentRepository.requestConsent(host = host)
                     }
                 }
@@ -94,10 +93,5 @@ class StartupViewModel(
 
     private fun settleConsent() {
         setState { copy(consent = ConsentRequestStatus.Settled) }
-    }
-
-    private companion object {
-        /** How long the startup screen waits for consent before letting the person carry on. */
-        val CONSENT_TIMEOUT: Duration = 15.seconds
     }
 }

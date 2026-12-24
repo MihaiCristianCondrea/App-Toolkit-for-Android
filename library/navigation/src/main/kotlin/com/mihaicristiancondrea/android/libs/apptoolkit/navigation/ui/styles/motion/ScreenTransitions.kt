@@ -47,6 +47,10 @@ class ScreenTransitions internal constructor(
     fun back(transition: ScreenTransition, mirrored: Boolean = false): ContentTransform =
         play(transition, back = true, mirrored = mirrored)
 
+    /**
+     * The old screen returns from a quarter out; the leaving one slides away whole, and stays on
+     * top until it has.
+     */
     private fun play(transition: ScreenTransition, back: Boolean, mirrored: Boolean = false): ContentTransform = when (transition) {
         ScreenTransition.Activity -> if (back) activity.close() else activity.open()
 
@@ -54,8 +58,6 @@ class ScreenTransitions internal constructor(
             val sign = (if (back) -direction else direction) * (if (mirrored) -1 else 1)
             val spec = tween<IntOffset>(duration(350), easing = FastOutSlowInEasing)
             if (back) {
-                // The old screen returns from a quarter out; the leaving one slides away whole,
-                // and stays on top until it has.
                 val enter = slideInHorizontally(spec) { width -> sign * width / 4 }
                 val exit = slideOutHorizontally(spec) { width -> -sign * width }
                 (enter togetherWith exit).apply { targetContentZIndex = -1f }

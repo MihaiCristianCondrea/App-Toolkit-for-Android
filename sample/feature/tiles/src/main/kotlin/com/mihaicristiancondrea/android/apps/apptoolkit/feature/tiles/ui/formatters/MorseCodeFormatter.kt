@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.MorseSymbolConstants
 
 /**
  * Formats [code], as [MorseRepository.previewCode] spells it, for display. Dots become middle dots
@@ -29,13 +30,9 @@ internal fun formatMorseCode(code: String): String =
     code.split(' ').joinToString(separator = " ") { group ->
         group.map { symbol ->
             when (symbol) {
-                '.' -> MORSE_DOT
-                '-' -> MORSE_DASH
+                '.' -> MorseSymbolConstants.MORSE_DOT
+                '-' -> MorseSymbolConstants.MORSE_DASH
                 else -> symbol
             }
-        }.joinToString(separator = WORD_JOINER)
+        }.joinToString(separator = MorseSymbolConstants.WORD_JOINER)
     }
-
-private const val MORSE_DOT: Char = '\u00B7'
-private const val MORSE_DASH: Char = '\u2212'
-private const val WORD_JOINER: String = "\u2060"

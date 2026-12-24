@@ -38,6 +38,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ArticleTopBarConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
@@ -72,7 +73,7 @@ fun ArticleReadingProgress(host: ArticleTopBarHost, modifier: Modifier = Modifie
     Box(
         modifier
             .fillMaxWidth()
-            .height(ArticleTopBarConstants.READING_PROGRESS_HEIGHT)
+            .height(3.dp)
             .then(semantics)
             .drawBehind {
                 val shownAlpha = alpha.value
@@ -88,4 +89,3 @@ fun ArticleReadingProgress(host: ArticleTopBarHost, modifier: Modifier = Modifie
             },
     )
 }
-

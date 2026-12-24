@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.usecases
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.constants.IssueReportValidationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportFieldError
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
 
@@ -40,9 +41,9 @@ class ValidateIssueReportUseCase {
         return IssueReportValidation(
             titleError = textError(
                 text = reportTitle,
-                minimumLength = TITLE_MIN_LENGTH,
-                maximumLength = TITLE_MAX_LENGTH,
-                minimumLetters = TITLE_MIN_LETTERS,
+                minimumLength = IssueReportValidationConstants.TITLE_MIN_LENGTH,
+                maximumLength = IssueReportValidationConstants.TITLE_MAX_LENGTH,
+                minimumLetters = IssueReportValidationConstants.TITLE_MIN_LETTERS,
             ),
             descriptionError = descriptionError(description = reportDescription, title = reportTitle),
             emailError = emailError(email = email.trim()),
@@ -52,9 +53,9 @@ class ValidateIssueReportUseCase {
     private fun descriptionError(description: String, title: String): IssueReportFieldError? =
         textError(
             text = description,
-            minimumLength = DESCRIPTION_MIN_LENGTH,
-            maximumLength = DESCRIPTION_MAX_LENGTH,
-            minimumLetters = DESCRIPTION_MIN_LETTERS,
+            minimumLength = IssueReportValidationConstants.DESCRIPTION_MIN_LENGTH,
+            maximumLength = IssueReportValidationConstants.DESCRIPTION_MAX_LENGTH,
+            minimumLetters = IssueReportValidationConstants.DESCRIPTION_MIN_LETTERS,
         ) ?: IssueReportFieldError.SameAsTitle.takeIf {
             title.isNotEmpty() && (normalizeText(text = description) == normalizeText(text = title))
         }
@@ -86,7 +87,7 @@ class ValidateIssueReportUseCase {
 
     private fun emailError(email: String): IssueReportFieldError? = when {
         email.isEmpty() -> IssueReportFieldError.Missing
-        (email.length > EMAIL_MAX_LENGTH) || !EmailPattern.matches(input = email) ->
+        (email.length > IssueReportValidationConstants.EMAIL_MAX_LENGTH) || !EmailPattern.matches(input = email) ->
             IssueReportFieldError.InvalidEmail
         else -> null
     }
@@ -108,12 +109,12 @@ class ValidateIssueReportUseCase {
 
     /**
      * Whether [letters] are a handful of characters, or one short unit repeated at least
-     * [MIN_REPEATS] times over the whole text. Only the whole text counts, so a stack trace that
+     * [IssueReportValidationConstants.MIN_REPEATS] times over the whole text. Only the whole text counts, so a stack trace that
      * repeats its frames under a distinct first line is not repetitive.
      */
     private fun isRepetitive(letters: List<Int>): Boolean =
-        letters.toSet().size < MIN_DISTINCT_LETTERS ||
-            shortestPeriod(letters = letters) * MIN_REPEATS <= letters.size
+        letters.toSet().size < IssueReportValidationConstants.MIN_DISTINCT_LETTERS ||
+            shortestPeriod(letters = letters) * IssueReportValidationConstants.MIN_REPEATS <= letters.size
 
     /** Length of the shortest unit that, repeated, spells [letters], from the KMP border table. */
     private fun shortestPeriod(letters: List<Int>): Int {
@@ -131,21 +132,6 @@ class ValidateIssueReportUseCase {
         text.lowercase().replace(regex = Whitespace, replacement = " ")
 
     companion object {
-        const val TITLE_MIN_LENGTH: Int = 10
-        const val TITLE_MAX_LENGTH: Int = 120
-        const val TITLE_MIN_LETTERS: Int = 6
-        const val DESCRIPTION_MIN_LENGTH: Int = 40
-        const val DESCRIPTION_MAX_LENGTH: Int = 5_000
-        const val DESCRIPTION_MIN_LETTERS: Int = 20
-
-        /** The longest address SMTP delivers to. */
-        private const val EMAIL_MAX_LENGTH: Int = 254
-
-        /** Fewer distinct letters than this is a key held down, not a sentence. */
-        private const val MIN_DISTINCT_LETTERS: Int = 4
-
-        /** Repeats of one unit that make a text repetitive rather than emphatic. */
-        private const val MIN_REPEATS: Int = 3
 
         private val LinkPattern = Regex(pattern = """(?i)(?:https?://|www\.)\S+""")
 
