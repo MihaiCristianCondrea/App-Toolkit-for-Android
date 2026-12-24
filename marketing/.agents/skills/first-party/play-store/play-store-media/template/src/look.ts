@@ -48,7 +48,7 @@ export const PIECES: Piece[] = [
   { role: "backdrop", shape: "16-sided-cookie", cx: 8130, cy: 1360, size: 1480, color: "#74E3A6" },
 ];
 
-/** Which side the captions of the tablet and desktop strips stand on, and how far each device sits above or below the middle. */
+/** Which side the tablet and desktop captions stand on, and how far each device sits above or below the middle. */
 export const LARGE = {
   tablet: { side: "left", shifts: [40, -40], salt: 1 },
   desktop: { side: "right", shifts: [-30, 40], salt: 2 },

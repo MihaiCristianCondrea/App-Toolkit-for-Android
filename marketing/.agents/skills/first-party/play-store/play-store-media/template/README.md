@@ -29,7 +29,7 @@ A Remotion project of stills (`src/Root.tsx`), one per graphic, each a pure func
 - `src/Phone.tsx`: the 8640 x 1920 phone panorama and `PhoneShot`, which frames one 1080 x 1920 screenshot of it. Captions follow the `play-store-media` skill's caption rule (`references/captions.md`).
 - `src/PhoneAt.tsx`: a real screen on the 3D Pixel, turned. `src/Shape.tsx`: any shape from `marketing/assets/shapes`.
 - `src/Foldable.tsx`: unfolded `4:3` (`2880 x 2160`) and `1:1` (`2160 x 2160`) stills on the open Pixel 9 Pro Fold, and folded `10:16` (`1200 x 1920`) stills on the closed cover screen. The shapes differ, so each image stands alone.
-- `src/Wide.tsx`: tablet (`Pixel Tablet`) and desktop (`Pixelbook Go`) stills, laid out at 1920 x 1080 and rendered at 2x. Each set is one strip: a device runs over the edge and goes on in the next screenshot.
+- `src/Wide.tsx`: tablet (`Pixel Tablet`) and desktop (`Pixelbook Go`) stills, laid out at 1920 x 1080 and rendered at 2x. Each image stands alone, with the whole device beside its caption.
 - `src/FeatureGraphic.tsx`, `src/TvBanner.tsx`, `src/Icon.tsx`.
 - `scripts/render.mjs`: bundles once, renders every still per language into `../listing/<locale>/graphics/`, flattens the screenshots and the feature graphic to 24-bit PNG, writes `alt-text.txt` (the Wear OS screenshots included), and writes review strips to `output/` (not committed).
 - `metadata.json`: the metadata written into the uploaded files.
@@ -53,7 +53,7 @@ cd ../../.. && node scripts/validate.mjs
 - Captions in the style Google uses for Chrome and its other apps: centred, the key word on the app's green pill with the icon the app shows for that screen. Words follow the brand rules (`marketing/briefs/do-not-do.md`): "clutter", never "junk"; no speed, battery or recovered-space promises.
 - One look for every graphic: a pale mint ground, soft cookies in Android greens behind the devices and a few whole squares, crosses and rounded triangles as accents. The shapes and their places are this app's own. The screens are drawn in the kit's `android-vivid` palette, the app's default.
 - Phones vary: turned and straight ones take turns, none past 9 degrees, and the storage breakdown hangs from the top with its caption below.
-- A device that leaves a screenshot goes on in the next one, on the phones and on the tablet and desktop strips. Google allows an interface that breaks across several screenshots.
+- A phone that leaves a screenshot goes on in the next one. Tablets, desktops and foldables stand whole in their own image.
 - The feature graphic has no icon, as Google recommends. It keeps two devices by the owner's choice, which Google also advises against (neither is a requirement), so some promotion formats may skip the graphic.
 - No WhatsApp or Telegram screens: Play's graphics may not carry other companies' trademarks.
 - Tablet, foldable and desktop screenshots carry captions by the owner's choice (December 24, 2026). Google asks to leave extra text out of tablet and Chromebook screenshots because Play can crop it on some screens.

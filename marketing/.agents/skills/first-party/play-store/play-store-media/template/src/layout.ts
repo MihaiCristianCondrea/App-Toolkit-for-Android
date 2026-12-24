@@ -52,40 +52,27 @@ export const phoneProblems = (count: number): string[] => {
   return found;
 };
 
-/**
- * Tablet and desktop images: a caption on one side and a device that runs over the edge into the next image, so the
- * set is one strip. On the "right" side the strip is mirrored: captions right, devices running over the left edge.
- */
+/** Tablet and desktop images: a caption on one side and a whole device on the other. Each image stands alone. */
 export const CANVAS = { w: 1920, h: 1080 };
 export type WideKind = keyof typeof LARGE;
 /** The devices' own sizes: the Pixel Tablet's art and Material Next's Pixelbook Go. */
 export const WIDE_DEVICE = { tablet: { w: 1294.075, h: 849.6125 }, desktop: { w: 1459.47, h: 973.2 } };
-/** How far a device runs into the next image: its frame and a little of its screen. */
-const TAIL = 110;
-const WIDE_TEXT = { gap: 72, width: 540, top: 400, bottom: 680 };
+const WIDE_TEXT = { width: 540, top: 400, bottom: 680 };
 
-export type Wide = { scale: number; devices: Box[]; titles: Box[]; pieces: Piece[]; side: "left" | "right" };
+export type Wide = { scale: number; device: Box; title: Box; pieces: Piece[] };
 
-export const wideLayout = (kind: WideKind, count: number): Wide => {
+export const wideLayout = (kind: WideKind, index: number): Wide => {
   const { side, shifts, salt } = LARGE[kind];
-  const total = count * CANVAS.w;
-  const textLeft = TAIL + WIDE_TEXT.gap;
-  const left = textLeft + WIDE_TEXT.width + WIDE_TEXT.gap * 0.6;
-  const scale = (CANVAS.w + TAIL - left) / WIDE_DEVICE[kind].w;
+  const scale = 1150 / WIDE_DEVICE[kind].w;
   const h = WIDE_DEVICE[kind].h * scale;
-  const flip = (b: Box): Box => (side === "left" ? b : { ...b, left: total - b.right, right: total - b.left });
-  const order = <T,>(list: T[]) => (side === "left" ? list : list.reverse());
-  const each = Array.from({ length: count }, (_, i) => i);
-  const devices = order(each.map((i) => {
-    const top = (CANVAS.h - h) / 2 + shifts[i % shifts.length];
-    return flip({ left: i * CANVAS.w + left, right: (i + 1) * CANVAS.w + TAIL, top, bottom: top + h });
-  }));
-  /** The first image has no device running in, so its caption gets that room too. */
-  const titles = order(each.map((i) => flip({ left: i * CANVAS.w + (i ? textLeft : textLeft - TAIL / 2), right: i * CANVAS.w + textLeft + WIDE_TEXT.width, top: WIDE_TEXT.top, bottom: WIDE_TEXT.bottom })));
-  return { scale, devices, titles, side, pieces: decorate(SHAPE_SET, salt, { width: CANVAS.w, height: CANVAS.h, count, devices: devices.map(corners), titles }) };
+  const flip = (b: Box): Box => (side === "left" ? b : { ...b, left: CANVAS.w - b.right, right: CANVAS.w - b.left });
+  const top = (CANVAS.h - h) / 2 + shifts[index % shifts.length];
+  const device = flip({ left: 690, right: 1840, top, bottom: top + h });
+  const title = flip({ left: 100, right: 100 + WIDE_TEXT.width, top: WIDE_TEXT.top, bottom: WIDE_TEXT.bottom });
+  return { scale, device, title, pieces: decorate(SHAPE_SET, salt * 10 + index, { width: CANVAS.w, height: CANVAS.h, count: 1, devices: [corners(device)], titles: [title] }) };
 };
 
-/** Foldable images differ in shape, so each stands alone: the caption beside or above a device cut by the far edges. */
+/** Foldable images differ in shape, so each stands alone: the caption beside or above a whole device. */
 export type FoldableAspect = "4:3" | "1:1" | "10:16";
 export const FOLDABLE_CANVAS: Record<FoldableAspect, { w: number; h: number }> = {
   "4:3": { w: 1440, h: 1080 },
@@ -96,9 +83,9 @@ export const FOLDABLE_CANVAS: Record<FoldableAspect, { w: number; h: number }> =
 const OPEN = { w: 904.53, h: 933.27 };
 const CLOSED = { w: 492.11, h: 1016.87 };
 const FOLDABLE: Record<FoldableAspect, { device: { w: number; h: number }; scale: number; left: number; top: number; title: Box; font: number }> = {
-  "4:3": { device: OPEN, scale: 1.02, left: 600, top: 64, title: { left: 84, right: 560, top: 410, bottom: 670 }, font: 66 },
-  "1:1": { device: OPEN, scale: 0.92, left: 123.9, top: 288, title: { left: 100, right: 980, top: 66, bottom: 266 }, font: 74 },
-  "10:16": { device: CLOSED, scale: 1.62, left: 201.4, top: 390, title: { left: 120, right: 1080, top: 100, bottom: 340 }, font: 92 },
+  "4:3": { device: OPEN, scale: 0.88, left: 580, top: 129.4, title: { left: 72, right: 548, top: 410, bottom: 670 }, font: 66 },
+  "1:1": { device: OPEN, scale: 0.8, left: 178.2, top: 282, title: { left: 100, right: 980, top: 60, bottom: 260 }, font: 74 },
+  "10:16": { device: CLOSED, scale: 1.44, left: 245.7, top: 380, title: { left: 120, right: 1080, top: 100, bottom: 340 }, font: 92 },
 };
 
 export const foldableLayout = (aspect: FoldableAspect, index: number) => {
@@ -112,10 +99,21 @@ export const foldableLayout = (aspect: FoldableAspect, index: number) => {
   return { canvas, device, scale, box, title: text, font, beside, side, pieces: decorate(SHAPE_SET, 20 + index, { width: canvas.w, height: canvas.h, count: 1, devices: [corners(box)], titles: [text] }) };
 };
 
-export const wideProblems = (kind: WideKind, count: number): string[] => {
-  const { devices, titles, pieces } = wideLayout(kind, count);
-  const polygons = devices.map(corners);
-  return [...problems(pieces, { width: CANVAS.w, height: CANVAS.h, count, devices: polygons, titles }), ...deviceProblems(polygons, titles, CANVAS.w, CANVAS.h)];
+/** What is wrong with a large-screen image: a shape out of place, or a device that touches the title or an edge. */
+const aloneProblems = (canvas: { w: number; h: number }, device: Box, title: Box, pieces: Piece[]): string[] => {
+  const strip = { width: canvas.w, height: canvas.h, count: 1, devices: [corners(device)], titles: [title] };
+  const cut = device.left < 40 || device.top < 40 || device.right > canvas.w - 40 || device.bottom > canvas.h - 40;
+  return [...problems(pieces, strip), ...deviceProblems(strip.devices, strip.titles, canvas.w, canvas.h), ...(cut ? ["the device is cut by an edge"] : [])];
+};
+
+export const wideProblems = (kind: WideKind, index: number): string[] => {
+  const { device, title, pieces } = wideLayout(kind, index);
+  return aloneProblems(CANVAS, device, title, pieces);
+};
+
+export const foldableProblems = (aspect: FoldableAspect, index: number): string[] => {
+  const { canvas, box, title, pieces } = foldableLayout(aspect, index);
+  return aloneProblems(canvas, box, title, pieces);
 };
 
 /**
