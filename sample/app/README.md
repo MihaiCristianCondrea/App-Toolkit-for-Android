@@ -23,7 +23,7 @@ The installable App Toolkit for Android application: the composition root that a
 ## Does not own
 
 - Any feature. Screens, repositories and ViewModels live in `:sample:feature:*` and `:sample:widget`.
-- Feature strings and layouts, owned by their respective `:sample:feature:*`, core, or widget module. Default themes, colors and backup policies come from [`:library:apptoolkit`](../../library/apptoolkit/README.md). Artwork lives with the module that draws it; this module keeps only its own: the launcher foreground and the TV banner.
+- Feature strings and layouts, owned by their respective `:sample:feature:*`, core, or widget module. The default palette is yellow, bound in `AppModule.kt`; the default themes, colors and backup policies come from [`:library:apptoolkit`](../../library/apptoolkit/README.md). Artwork lives with the module that draws it; this module keeps only its own: the launcher foreground and the TV banner.
 - Advertising configuration, including the sample's AdMob application ID and merged-manifest declaration, owned by [`:sample:integration:ads`](../integration/ads/README.md).
 - The chrome and navigation, owned by [`:library:shell`](../../library/shell/README.md) and [`:library:navigation`](../../library/navigation/README.md).
 

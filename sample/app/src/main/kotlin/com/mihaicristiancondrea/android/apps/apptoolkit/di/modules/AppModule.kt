@@ -18,10 +18,13 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 
 import android.Manifest
+import android.os.Build
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.MainViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.keys.QuickToolsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.google.yellow.yellowPalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestination
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.StartupDestinations
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.startup.data.models.StartupPermissions
@@ -34,11 +37,24 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as Tiles
  * Main application module for `:sample:app`.
  *
  * Holds the wiring that needs to see more than one feature: the main screen's view model, the
- * startup-screen choices and the toolkit extension points this app implements. Features stay
+ * startup-screen choices, the default palette and the toolkit extension points this app implements. Features stay
  * unaware of each other; the drawer and tabs are declared in `appGraph`.
+ *
+ * The startup page offers the app's top-level destinations, in bottom-bar order. MainActivity maps
+ * the stored route back to a tab with `startKeyFor`.
  */
 val appModule: Module = module {
-    single { StartupPermissions(permissions = listOf(Manifest.permission.POST_NOTIFICATIONS)) }
+    single<ColorPalette> { yellowPalette }
+
+    single {
+        StartupPermissions(
+            permissions = buildList {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    add(Manifest.permission.POST_NOTIFICATIONS)
+                }
+            },
+        )
+    }
 
     viewModel {
         MainViewModel(
@@ -47,8 +63,6 @@ val appModule: Module = module {
         )
     }
 
-    // The startup page offers the app's top-level destinations, in bottom-bar order. MainActivity
-    // maps the stored route back to a tab with `startKeyFor`.
     single {
         StartupDestinations(
             destinations = listOf(
