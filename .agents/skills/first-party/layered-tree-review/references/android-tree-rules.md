@@ -269,9 +269,9 @@ A validator checks a rule and reports the outcome: a `Boolean`, a violation or r
 - When an operation crosses layers, first identify its owner. Platform queries and source transformations belong to data. Display formatting and effects belong to UI. Navigation, telemetry, startup, and dispatcher contracts belong to their existing responsibility packages. Put a genuinely shared operation in a core module only when independent modules need it.
 ### Single-use values
 
-Write straightforward single-use dimensions and configuration at the call site. For example, use `Modifier.widthIn(max = 640.dp)` directly. Add a short comment there when the value needs context. A private alias, constants object or constants file adds a lookup without adding a contract. The rule covers declarations made for one use. It does not replace an existing theme token, such as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse those where their role fits.
+Write dimensions at the call site, however often they appear. For example, use `Modifier.widthIn(max = 640.dp)` directly. A `dp` or `sp` size is never a constant, and a one-line shape or size never gets a name first. Explain a value that needs context in the KDoc of the declaration that uses it. Do not add a `Defaults` object that only wraps sizes or shapes. The rule covers declarations made for one use. It does not replace an existing theme token, such as `MaterialTheme.spacing.large`, or a pre-built spacer with a literal: reuse those where their role fits.
 
-Keep named values for shared contracts, stable identifiers, public configuration, algorithms, gestures, physics and simulations. Tuning values of one algorithm, gesture, physics model or simulation stay with the implementation that owns them. Group genuinely shared layer constants by concern in the owning layer's `constants/` package. When multiple layers use the same value, keep it with its owning contract or operation and preserve the dependency direction.
+Keep named values for shared contracts, stable identifiers, public configuration, algorithms, gestures, physics and simulations. Every named constant goes in an `internal object` in an `XConstants.kt` file in the owning layer's `constants/` package, even when one class reads it. This includes the tuning values of an algorithm, gesture or simulation, saved state keys, log tags and patterns. Do not leave one in a companion object or at the top of the file that reads it. When multiple layers use the same value, keep it with its owning contract or operation and preserve the dependency direction.
 
 Values that describe an SDK, the platform or another integration go in the owning layer's `constants/` package, in an `internal object` in an `XConstants.kt` file named for the responsibility, such as `AdLoadErrorConstants` or `TestLabConstants`. This applies even when one class reads the value. It covers:
 
@@ -411,7 +411,7 @@ List all top-level declarations in every reviewed file, including private declar
 1. Multiple independent responsibilities in one file, or a declaration in the wrong package or module.
 2. Screen children in the entry-point file or outside `ui/views/`.
 3. Preview declarations outside their dedicated `*Preview.kt` files.
-4. Private aliases, constants objects or files holding straightforward single-use values, or the reverse: SDK identifiers, lifecycle durations or integration configuration in an implementation class, its companion object or a private top-level value.
+4. Named `dp` or `sp` sizes, named one-line shapes and `Defaults` objects that only wrap them, or the reverse: a constant in an implementation class, its companion object or a top-level value outside `constants/`.
 5. A `domain/` package without a use case or packages outside the vocabulary.
 6. Mappers away from their boundary, reducers that mix state transitions with I/O, and misplaced transformers, validators, formatters or converters. A rule check in `extensions/`, a validator that updates state or performs I/O, or a `domain/` package that exists only to validate.
 7. Extensions, log tags or shared constants outside their owning responsibility. A generic package or file name (`providers`, `utils`, `helpers`, `*Utils.kt`), or an `adapters/` package that holds launchers, sensor sources or effects.
@@ -420,3 +420,13 @@ List all top-level declarations in every reviewed file, including private declar
 10. A moved or renamed Android component, or persisted callback class, whose released name is no longer registered.
 
 Prefer moving or renaming over rewriting behavior. Do not exempt a misplaced responsibility because it is small, private, or currently has one caller. A move of a published package is a breaking change: record it in the project's migration notes.
+
+## Data access and shared telemetry
+
+Place `XRepository` beside `DefaultXRepository` in `data/repositories`. Reserve descriptive prefixes for genuine alternatives such as `NoOp` or test fakes. A repository exposes application operations and owns coordination, consistency and caching. Extract platform calls, persistence formats and client access into injected sources. Reuse an existing source when it already owns the operation.
+
+- Use `data/local` for Android services, DataStore, databases and filesystem access.
+- Use `data/remote` for external services and their SDK clients.
+- Use `data/shared` only for implementation shared by independent sources, such as a mutation lock shared by deletion and restoration. Keep models, constants, transformations and validators in their own packages.
+
+Use `:core:telemetry` for shared reporting contracts and on-device learning. Keep feature ranking, recommendation policy and scheduling with the features. Product event builders belong in UI analytics. Keep reporting SDKs out of local learning.

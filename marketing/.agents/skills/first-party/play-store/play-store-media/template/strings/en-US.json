@@ -1,116 +1,59 @@
 {
   "screenshots": [
-    {
-      "id": "news",
-      "lines": [
-        "Android news,",
-        "in one place"
-      ],
-      "pill": 1,
-      "alt": "News tab with the latest Android stories, each with its topic, date and artwork"
-    },
-    {
-      "id": "guides",
-      "lines": [
-        "Learn how",
-        "Android works"
-      ],
-      "pill": 1,
-      "alt": "Guides tab listing Jetpack Compose guides with topic filters"
-    },
-    {
-      "id": "reader",
-      "lines": [
-        "Guides with",
-        "real Kotlin"
-      ],
-      "pill": 1,
-      "alt": "A guide on parallax scrolling in Jetpack Compose open in the reader"
-    },
-    {
-      "id": "studio-bot",
-      "lines": [
-        "Ask about",
-        "what you read"
-      ],
-      "pill": 1,
-      "alt": "Studio Bot answering a question about parallax scrolling with Kotlin code"
-    },
-    {
-      "id": "attached",
-      "lines": [
-        "Bring the guide",
-        "into the chat"
-      ],
-      "pill": 1,
-      "alt": "Studio Bot with a guide attached and suggested questions about it"
-    },
-    {
-      "id": "search",
-      "lines": [
-        "Find any",
-        "topic fast"
-      ],
-      "pill": 1,
-      "alt": "Search results for Compose in the Guides tab"
-    },
-    {
-      "id": "favorites",
-      "lines": [
-        "Save guides",
-        "for later"
-      ],
-      "pill": 1,
-      "alt": "Guides filtered to favorites, ready to read again"
-    },
-    {
-      "id": "conversations",
-      "lines": [
-        "Pick up any",
-        "conversation"
-      ],
-      "pill": 1,
-      "alt": "Studio Bot conversation history, each chat with its topic and date"
-    }
+    { "id": "dashboard", "lines": ["All the tools", "in one place"], "highlight": "tools", "icon": "dashboard",
+      "alt": "Dashboard with the storage card, its pie of what uses space, Manual Clean and Quick Clean buttons, and four recommended tools" },
+    { "id": "quick-clean", "lines": ["Clear clutter", "in one tap"], "highlight": "clutter", "icon": "cleaning_services",
+      "alt": "Quick Clean scanning at 55 percent with Cache files, Empty folders and Clipboard cleaned" },
+    { "id": "gallery-cleaner", "lines": ["Swipe to keep", "or set aside"], "highlight": "Swipe", "icon": "photo_library",
+      "alt": "Gallery Swipe Cleaner with a photo swiped left to delete, the next photo behind it, and keep, undo and delete buttons" },
+    { "id": "app-manager", "lines": ["Manage the apps", "on your device"], "highlight": "apps", "icon": "apps",
+      "alt": "App Manager listing installed apps with their storage size, last time used, and sort filters" },
+    { "id": "storage-breakdown", "lines": ["See what uses", "your storage"], "highlight": "storage", "icon": "data_usage",
+      "alt": "Storage breakdown: a pie chart of 38 percent used, with installed apps, images, downloads, music, documents and free space listed by size" },
+    { "id": "duplicates", "lines": ["Keep one copy", "of each duplicate"], "highlight": "duplicate", "icon": "content_copy",
+      "alt": "Duplicates grouped by date, with the sharpest copy of each kept as the original and the others selected" },
+    { "id": "large-files", "lines": ["Find the files", "that take up space"], "highlight": "files", "icon": "folder",
+      "alt": "Large Files listing the biggest files first, with two selected to move to the trash" },
+    { "id": "metadata-sanitizer", "lines": ["Remove location", "from your photos"], "highlight": "location", "icon": "privacy_tip",
+      "alt": "Metadata Sanitizer with five files selected to have their location and camera details removed" }
   ],
-  "featureGraphic": {
-    "title": "Android Insider",
-    "tagline": "News, guides and Studio Bot for Android developers"
-  },
   "tabletScreenshots": [
-    {
-      "id": "news",
-      "alt": "News on a foldable: a lead story beside three more, with the navigation rail at the side"
-    },
-    {
-      "id": "guides",
-      "alt": "Guides on a foldable in two columns, the featured guide across the top"
-    },
-    {
-      "id": "reader",
-      "alt": "A guide open beside the Guides list on a foldable, with its headline and summary"
-    },
-    {
-      "id": "studio-bot",
-      "alt": "Studio Bot on a foldable: the conversation list beside an answer with Kotlin code"
-    }
+    { "id": "dashboard", "lines": ["All the tools", "in one place"], "highlight": "tools", "icon": "dashboard",
+      "alt": "Dashboard on a tablet, with the navigation rail, the storage card and four recommended tools" },
+    { "id": "app-manager", "lines": ["Manage", "the apps on", "your device"], "highlight": "apps", "icon": "apps",
+      "alt": "App Manager on a tablet listing installed apps with their size and last use" },
+    { "id": "system-monitor", "lines": ["Check your", "battery and", "device"], "highlight": "battery", "icon": "battery_full",
+      "alt": "System Monitor on a tablet with battery, thermal state and hardware cards side by side" },
+    { "id": "large-files", "lines": ["Find the files", "that take up", "space"], "highlight": "files", "icon": "folder",
+      "alt": "Large Files on a tablet listing the biggest files first, two of them selected" }
+  ],
+  "foldableScreenshots": [
+    { "id": "dashboard", "aspect": "4:3", "posture": "unfolded", "lines": ["All the tools", "in one place"], "highlight": "tools", "icon": "dashboard",
+      "alt": "Dashboard on an unfolded foldable, with the navigation rail, the storage card and four recommended tools" },
+    { "id": "app-manager", "aspect": "1:1", "posture": "unfolded", "lines": ["Manage the apps", "on your device"], "highlight": "apps", "icon": "apps",
+      "alt": "App Manager on an unfolded foldable listing installed apps with their size and last use" },
+    { "id": "system-monitor", "aspect": "4:3", "posture": "unfolded", "lines": ["Check your", "battery and", "device"], "highlight": "battery", "icon": "battery_full",
+      "alt": "System Monitor on an unfolded foldable with battery, thermal state and hardware cards side by side" },
+    { "id": "large-files", "aspect": "10:16", "posture": "folded", "lines": ["Find the files", "that take up space"], "highlight": "files", "icon": "folder",
+      "alt": "Large Files on a folded cover screen listing the biggest files first, two of them selected" }
   ],
   "desktopScreenshots": [
-    {
-      "id": "news",
-      "alt": "News on a desktop window: the lead story beside two more, then three columns of stories"
-    },
-    {
-      "id": "guides",
-      "alt": "Guides on a desktop window in three columns, with the navigation drawer open at the side"
-    },
-    {
-      "id": "reader",
-      "alt": "A guide open beside the Guides list on a desktop window, with its headline and summary"
-    },
-    {
-      "id": "studio-bot",
-      "alt": "Studio Bot on a desktop window: the conversation list beside an answer with Kotlin code"
-    }
-  ]
+    { "id": "dashboard", "lines": ["All the tools", "in one place"], "highlight": "tools", "icon": "dashboard",
+      "alt": "Dashboard in a desktop window with the permanent navigation drawer" },
+    { "id": "app-manager", "lines": ["Manage", "the apps on", "your device"], "highlight": "apps", "icon": "apps",
+      "alt": "App Manager in a desktop window listing installed apps with their size and last use" },
+    { "id": "system-monitor", "lines": ["Check your", "battery and", "device"], "highlight": "battery", "icon": "battery_full",
+      "alt": "System Monitor in a desktop window with battery, thermal state and hardware cards" },
+    { "id": "large-files", "lines": ["Find the files", "that take up", "space"], "highlight": "files", "icon": "folder",
+      "alt": "Large Files in a desktop window listing the biggest files first, two of them selected" }
+  ],
+  "wearScreenshots": [
+    { "file": "1-storage-status.png", "alt": "Smart Cleaner on a Wear OS watch showing the phone's storage status" },
+    { "file": "2-clean-now.png", "alt": "Smart Cleaner on a Wear OS watch with a button to start a cleanup on the phone" },
+    { "file": "3-app-icon.png", "alt": "Smart Cleaner's icon in the Wear OS app list on a watch" }
+  ],
+  "featureGraphic": {
+    "title": "Smart Cleaner",
+    "tagline": "Clear clutter and keep what matters"
+  }
 }

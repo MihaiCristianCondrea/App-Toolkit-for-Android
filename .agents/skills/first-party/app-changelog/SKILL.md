@@ -7,7 +7,7 @@ description: >
   and compatibility. Use for release history, unreleased changes, and changelog reviews.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-22'
+  last-updated: '2026-12-24'
   keywords:
   - changelog
   - releases
@@ -27,6 +27,8 @@ Determine the project structure to structure the changelog correctly:
 
 - **Library with Sample App**: The project consists of library modules and a sample app. The library and the sample each keep their own changelog (`library/CHANGELOG.md` and `sample/CHANGELOG.md` in App Toolkit). Update the one, or both, where the change took place.
 - **Normal App (No Library)**: The project is a standalone application without a library module. Update the changelog directly as an app changelog.
+
+Internal tools such as `marketing/ui` keep no changelog. Git holds their history.
 
 ## What Belongs
 

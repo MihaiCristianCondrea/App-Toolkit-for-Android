@@ -677,7 +677,7 @@ Do not enforce a fixed section count when the module needs additional sections s
 
 ## KDoc and comments
 
-Apply `writing-style` to public API KDoc, meaningful internal operations and inline comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
+Apply `writing-style` to public API KDoc and meaningful internal operations. Kotlin code uses KDoc only, never `//` comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
 
 Resource, layout and manifest XML carries no comments apart from the file's license header. Put a reason worth keeping in the owning module's `README.md`. A script that generates XML must not write comments either.
 

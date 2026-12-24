@@ -1,3 +1,4 @@
-node_modules/
-.vite/
+node_modules
+public/
+out/
 output/

@@ -8,7 +8,7 @@ description: >
   captures, and the parity check against the app.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-25'
+  last-updated: '2026-12-24'
   keywords:
   - marketing-ui
   - material-web
@@ -48,6 +48,8 @@ npm init -y
 npm i lit @material/web material-next-web-components material-symbols
 npm i -D vite playwright-core
 ```
+
+The hub keeps no `CHANGELOG.md`. It is an internal tool without releases, and Git holds its history. Record user-facing changes in the app's changelog.
 
 ```text
 marketing/ui/
