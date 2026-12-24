@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenVisitConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.TrackedStatus
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -118,28 +119,21 @@ internal class ScreenVisitTracker(private val screen: TrackedScreen) {
         if (!changingConfigurations) entranceId = nextEntranceId()
     }
 
+    /** Every label is remembered, so an error that comes back after a recovery is counted again. */
     private fun reportStatus(status: TrackedStatus?, telemetry: AnalyticsReporter) {
         val label: String = status?.trackingLabel ?: return
         if (label == reportedLabel) return
-        // Every label is remembered, so an error that comes back after a recovery is counted again.
         reportedLabel = label
         if (!status.isReported) return
         telemetry.logEvent(
             AnalyticsEvent(
-                name = SCREEN_STATE_EVENT,
+                name = ScreenVisitConstants.SCREEN_STATE_EVENT,
                 params = mapOf(
-                    SCREEN_PARAM to AnalyticsValue.Str(screen.name),
-                    STATE_PARAM to AnalyticsValue.Str(label),
+                    ScreenVisitConstants.SCREEN_PARAM to AnalyticsValue.Str(screen.name),
+                    ScreenVisitConstants.STATE_PARAM to AnalyticsValue.Str(label),
                 ),
             ),
         )
-    }
-
-    /** The screen_state event and its parameters. Dashboards read these names, so they never change. */
-    private companion object {
-        const val SCREEN_STATE_EVENT: String = "screen_state"
-        const val SCREEN_PARAM: String = "screen"
-        const val STATE_PARAM: String = "state"
     }
 }
 

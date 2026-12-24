@@ -67,7 +67,7 @@ Use these rules for project text, including code comments, Markdown, campaign an
 | KDoc            | Declaration purpose, usage requirements, parameters, results, side effects and invariants |
 | Module README   | Module architecture, dependencies, integration, behavioral policies and rationale         |
 | Mermaid         | Relationships, ownership and important control or data flows                              |
-| Inline comments | Exceptional technical constraints that need a local explanation                           |
+| Inline comments | None in Kotlin. Move the explanation to the KDoc of the declaration that holds the code   |
 | Tests           | Observable guarantees and regression coverage                                             |
 
 ### Kotlin declarations
@@ -78,9 +78,9 @@ Prefer short KDoc for distinct internal and private operations when purpose, eff
 
 Start with a concise summary. Use resolvable declaration links and tags where they add information: `@param` or `@property` for inputs and exposed state, `@return` for result semantics, `@throws` for failures callers should handle, `@see` for related APIs and `@sample` for an existing sample in a Dokka source set. Avoid restating names or signatures.
 
-Review inherited KDoc and comments in changed code. Remove stray inline commentary and narration. Preserve explanations of exceptional constraints. Use KDoc for declaration contracts and the module README for architectural rationale. Add a local comment only where the constraint needs it.
+Review inherited KDoc and comments in changed code. Kotlin code has no `//` comments: remove narration, and move an explanation of an exceptional constraint to the KDoc of the function or property that holds it. Use KDoc for declaration contracts and the module README for architectural rationale.
 
-An explanation of how a declaration behaves belongs in that declaration's KDoc, even when it explains one argument inside its initializer. For example, a comment on `initialValue = false` that says when a configured default applies moves into the property's KDoc. State lifecycle, concurrency, storage and initialization guarantees there: when collection starts and stops, which thread or dispatcher runs it, what the value is before the first read and after a failure, and what runs once per process. Keep an inline comment only for a statement-level constraint, such as why two calls must run in a given order or why a workaround exists. Refer to declarations in scope with resolvable links (`[adsEnabled]`, `[AppOpenAdConstants.APP_OPEN_AD_LIFETIME]`) rather than backticks, so Dokka checks them.
+An explanation of how a declaration behaves belongs in that declaration's KDoc, even when it explains one argument inside its initializer. For example, a comment on `initialValue = false` that says when a configured default applies moves into the property's KDoc. State lifecycle, concurrency, storage and initialization guarantees there: when collection starts and stops, which thread or dispatcher runs it, what the value is before the first read and after a failure, and what runs once per process. A statement-level constraint, such as why two calls must run in a given order or why a workaround exists, goes in the KDoc of the function that makes the calls. Refer to declarations in scope with resolvable links (`[adsEnabled]`, `[AppOpenAdConstants.APP_OPEN_AD_LIFETIME]`) rather than backticks, so Dokka checks them.
 
 ### Module README
 

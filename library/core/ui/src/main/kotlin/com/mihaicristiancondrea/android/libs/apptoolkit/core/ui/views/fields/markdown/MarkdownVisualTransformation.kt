@@ -15,7 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-// The value-based public API still accepts Compose VisualTransformation implementations.
 @file:Suppress("DEPRECATION")
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown
@@ -33,6 +32,7 @@ import androidx.compose.ui.text.input.OffsetMapping
 import androidx.compose.ui.text.input.TransformedText
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDecoration
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MarkdownPatternConstants
 
 /**
  * Syntax highlighting for the Markdown a field is written in.
@@ -78,12 +78,12 @@ class MarkdownVisualTransformation(
 
         val codeRanges: MutableList<IntRange> = mutableListOf()
 
-        FENCED_CODE.findAll(source).forEach { match ->
+        MarkdownPatternConstants.FENCED_CODE.findAll(source).forEach { match ->
             codeRanges += match.range
             addStyle(codeStyle, match.range.first, match.range.last + 1)
         }
 
-        INLINE_CODE.findAll(source)
+        MarkdownPatternConstants.INLINE_CODE.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match ->
                 codeRanges += match.range
@@ -92,7 +92,7 @@ class MarkdownVisualTransformation(
                 addSymbolStyle(match.range.last, match.range.last + 1)
             }
 
-        HEADING.findAll(source)
+        MarkdownPatternConstants.HEADING.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match ->
                 addStyle(headingStyle, match.range.first, match.range.last + 1)
@@ -101,11 +101,11 @@ class MarkdownVisualTransformation(
                 }
             }
 
-        QUOTE.findAll(source)
+        MarkdownPatternConstants.QUOTE.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match -> addStyle(quoteStyle, match.range.first, match.range.last + 1) }
 
-        LIST_ITEM.findAll(source)
+        MarkdownPatternConstants.LIST_ITEM.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match ->
                 match.groups[2]?.let { marker ->
@@ -113,19 +113,19 @@ class MarkdownVisualTransformation(
                 }
             }
 
-        BOLD.findAll(source)
+        MarkdownPatternConstants.BOLD.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match -> addWrappedStyle(match, boldStyle) }
 
-        ITALIC.findAll(source)
+        MarkdownPatternConstants.ITALIC.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match -> addWrappedStyle(match, italicStyle) }
 
-        STRIKETHROUGH.findAll(source)
+        MarkdownPatternConstants.STRIKETHROUGH.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match -> addWrappedStyle(match, strikethroughStyle) }
 
-        LINK.findAll(source)
+        MarkdownPatternConstants.LINK.findAll(source)
             .filterNot { match -> match.range overlapsAny codeRanges }
             .forEach { match ->
                 addSymbolStyle(match.range.first, match.range.last + 1)
@@ -149,23 +149,6 @@ class MarkdownVisualTransformation(
 
     private infix fun IntRange.overlapsAny(ranges: List<IntRange>): Boolean =
         ranges.any { other -> first <= other.last && other.first <= last }
-
-    private companion object {
-        /** Matches an unclosed fence too, so a block highlights while it is still being typed. */
-        val FENCED_CODE = Regex("```[\\s\\S]*?(?:```|$)")
-        val INLINE_CODE = Regex("`[^`\\n]+`")
-        val HEADING = Regex("(?m)^(#{1,6})\\s+.*$")
-        val QUOTE = Regex("(?m)^[ \\t]*>.*$")
-        val LIST_ITEM = Regex("(?m)^([ \\t]*)([-*+]|\\d+[.)])\\s")
-
-        /** Requires non-blank content, so `**` on its own is not treated as an empty span. */
-        val BOLD = Regex("(\\*\\*|__)(?=\\S)(.+?)(?<=\\S)\\1")
-
-        /** Single markers only: the lookarounds keep this off the `**` of a bold span. */
-        val ITALIC = Regex("(?<![*_\\w])([*_])(?=\\S)([^*_\\n]+?)(?<=\\S)\\1(?![*_\\w])")
-        val STRIKETHROUGH = Regex("(~~)(?=\\S)(.+?)(?<=\\S)~~")
-        val LINK = Regex("\\[([^\\[\\]\\n]*)]\\(([^)\\s]*)\\)")
-    }
 }
 
 /**

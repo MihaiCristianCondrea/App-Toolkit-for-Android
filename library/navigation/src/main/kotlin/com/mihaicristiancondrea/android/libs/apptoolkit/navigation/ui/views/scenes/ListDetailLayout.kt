@@ -61,6 +61,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.get
@@ -74,18 +75,17 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ListDetailConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.pageChrome
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ListDetailTopBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.FollowScrollWithFrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.pageChrome
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarScrollMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.requiredWidthOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.widthOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.isTopLevelPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ListDetailTopBar
 import kotlin.math.roundToInt
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
@@ -101,9 +101,28 @@ private class ListDetailGesture {
     }
 }
 
-
-
-
+/**
+ * - A second back, or a drag, while a close plays must not close again and pop the list too.
+ * - `fraction` is where the separator rests, as the list's share of the width. The person moves it.
+ * - Inside a tab the list fills the width until a detail opens; the detail then slides in beside it
+ *   rather than appearing at once.
+ * - From the list edge, the separator follows Back; from the detail edge, the pane shrinks toward
+ *   the list. Read frame-changing state during layout or drawing to avoid recomposing panes on
+ *   every drag frame.
+ * - `dragged` is the separator under the finger, ahead of `fraction` until the drag ends.
+ * - The released detail keeps how far it has shrunk in place, and how visible it still is.
+ * - The gesture is kept as last seen, for the moment back completes: the state may be idle by then.
+ * - Settle outside the close guard so a quick back on a newly opened detail is not ignored.
+ * - The detail keeps the width it rests at while it slides out, rather than squeezing.
+ * - The finger takes the separator from wherever it is, stopping any slide.
+ * - The list the navigation beside it opened stands in for a tab, and is drawn like one.
+ * - The bar spans both panes, so the navigation's shared colour follows whichever of them has
+ *   content scrolled under it. A new detail starts at its top.
+ * - A static pane keeps the bar as it is; only a pane that follows the scroll tints it.
+ * - Standing in for the tab, its title grows or shrinks from the one it replaces.
+ * - The shrinking detail moves toward the list, after the finger.
+ * - The entry leaving keeps a host of its own while it fades out.
+ */
 @Composable
 internal fun <T : Any> ListDetailLayout(
     listEntry: NavEntry<T>,
@@ -115,15 +134,11 @@ internal fun <T : Any> ListDetailLayout(
     val motion = LocalShellMotion.current
     val density = LocalDensity.current
     val scope = rememberCoroutineScope()
-    // A second back, or a drag, while a close plays must not close again and pop the list too.
     val closeGuard = remember { CloseGuard(scope) }
     val direction = if (LocalLayoutDirection.current == LayoutDirection.Rtl) -1f else 1f
     val hasDetail = detailEntry != null
 
-    // Where the separator rests, as the list's share of the width. The person moves it.
     var restingFraction by rememberSaveable { mutableFloatStateOf(ListDetailConstants.DEFAULT_LIST_FRACTION) }
-    // Inside a tab the list fills the width until a detail opens; the detail then slides in
-    // beside it rather than appearing at once.
     val fraction = remember { Animatable(if (framed) restingFraction else 1f) }
     if (!framed) {
         LaunchedEffect(Unit) {
@@ -131,14 +146,11 @@ internal fun <T : Any> ListDetailLayout(
         }
     }
 
-    // From the list edge, the separator follows Back; from the detail edge, the pane shrinks toward the list.
-    // Read frame-changing state during layout or drawing to avoid recomposing panes on every drag frame.
     val backState = rememberNavigationEventState(NavigationEventInfo.None)
     val detailEdge = if (direction > 0f) NavigationEvent.EDGE_RIGHT else NavigationEvent.EDGE_LEFT
     val latestEvent: () -> NavigationEvent? = {
         (backState.transitionState as? NavigationEventTransitionState.InProgress)?.latestEvent
     }
-    // The separator under the finger, ahead of [fraction] until the drag ends.
     var dragging by remember { mutableStateOf(false) }
     val dragFraction = remember { mutableFloatStateOf(0f) }
     val baseFraction: () -> Float = { if (dragging) dragFraction.floatValue else fraction.value }
@@ -150,10 +162,8 @@ internal fun <T : Any> ListDetailLayout(
             lerp(baseFraction(), 1f, event?.progress ?: 0f)
         }
     }
-    // How far the detail has shrunk in place, and how visible it still is, once released.
     val inPlace = remember { Animatable(0f) }
     val inPlaceAlpha = remember { Animatable(1f) }
-    // The gesture as last seen, for the moment back completes: the state may be idle by then.
     val lastGesture = remember { ListDetailGesture() }
     LaunchedEffect(backState, detailEdge) {
         snapshotFlow { latestEvent() }.collect { event ->
@@ -170,7 +180,6 @@ internal fun <T : Any> ListDetailLayout(
     val slideToPop: suspend () -> Unit = {
         fraction.animateTo(1f, tween((200 * motion.durationScale).roundToInt()))
         closeDetail()
-        // Settle outside the close guard so a quick back on a newly opened detail is not ignored.
         scope.launch {
             fraction.animateTo(restingFraction, tween((350 * motion.durationScale).roundToInt()))
         }
@@ -206,15 +215,13 @@ internal fun <T : Any> ListDetailLayout(
     )
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
-        val panesWidth = maxWidth - ListDetailConstants.SEPARATOR_WIDTH
+        val panesWidth = maxWidth - 24.dp
         val listWidth: () -> Dp = { panesWidth * shownFraction() }
-        // The detail keeps the width it rests at while it slides out, rather than squeezing.
         val detailWidth: () -> Dp = { panesWidth * (1f - minOf(shownFraction(), restingFraction)) }
         val widthPx = with(density) { panesWidth.toPx() }.coerceAtLeast(1f)
         val separatorInteractions = remember { MutableInteractionSource() }
         val dragState = rememberDraggableState { delta ->
             if (!dragging) {
-                // The finger takes the separator from wherever it is, stopping any slide.
                 dragFraction.floatValue = fraction.value
                 dragging = true
                 scope.launch { fraction.stop() }
@@ -223,12 +230,9 @@ internal fun <T : Any> ListDetailLayout(
             dragFraction.floatValue = (dragFraction.floatValue + direction * delta / widthPx).coerceIn(ListDetailConstants.MIN_FRACTION, max)
         }
 
-        // The list the navigation beside it opened stands in for a tab, and is drawn like one.
         val beside = LocalBesideNavigation.current
         val topLevel = framed && isTopLevelPage(listEntry.pageChrome?.key)
         val carded = topLevel && beside?.tinted == true
-        // The bar spans both panes, so the navigation's shared colour follows whichever of them
-        // has content scrolled under it. A new detail starts at its top.
         val listScroll = remember { PaneScrollOffset() }
         val detailScroll = remember { PaneScrollOffset() }
         val listArticle = remember { ArticleTopBarHost() }
@@ -238,7 +242,6 @@ internal fun <T : Any> ListDetailLayout(
             detailScroll.offset = 0f
         }
         if (framed) {
-            // A static pane keeps the bar as it is; only a pane that follows the scroll tints it.
             val listTints = listEntry.pageChrome?.topBarScrollMode != TopBarScrollMode.Static
             val detailTints = detailEntry?.pageChrome?.topBarScrollMode != TopBarScrollMode.Static
             FollowScrollWithFrameTint {
@@ -263,15 +266,14 @@ internal fun <T : Any> ListDetailLayout(
                         closeList()
                     },
                     showsBack = !topLevel,
-                    // Standing in for the tab, its title grows or shrinks from the one it replaces.
-                    listTitleModifier = if (topLevel) besideNavigationTitle() else Modifier,
+                    listTitleModifier = if (topLevel) Modifier.besideNavigationTitle() else Modifier,
                     containerColor = if (carded) Color.Transparent else MaterialTheme.colorScheme.surface,
                 )
             }
             Row(
                 Modifier
                     .weight(1f)
-                    .then(if (carded) Modifier.clip(ContentCardShape).background(MaterialTheme.colorScheme.surface) else Modifier),
+                    .then(if (carded) Modifier.clip(RoundedCornerShape(topStart = 24.dp)).background(MaterialTheme.colorScheme.surface) else Modifier),
             ) {
                 Box(Modifier.widthOf(listWidth).fillMaxHeight().nestedScroll(listScroll)) {
                     CompositionLocalProvider(
@@ -311,10 +313,9 @@ internal fun <T : Any> ListDetailLayout(
                             val scale = 1f - (1f - ListDetailConstants.DETAIL_BACK_SCALE) * detailShrink
                             scaleX = scale
                             scaleY = scale
-                            // Toward the list, after the finger.
-                            translationX = -direction * ListDetailConstants.DETAIL_BACK_LEAN.toPx() * detailShrink
+                            translationX = -direction * 24.dp.toPx() * detailShrink
                             alpha = inPlaceAlpha.value
-                            shape = RoundedCornerShape(ListDetailConstants.DETAIL_BACK_CORNER * detailShrink)
+                            shape = RoundedCornerShape(24.dp * detailShrink)
                             clip = true
                         }
                         .clipToBounds(),
@@ -338,7 +339,6 @@ internal fun <T : Any> ListDetailLayout(
                                 label = "DetailPane",
                             ) { entry ->
                                 if (entry != null) {
-                                    // The entry leaving keeps a host of its own while it fades out.
                                     val article = if (entry.contentKey == detailKey && detailArticle != null) {
                                         detailArticle
                                     } else {
@@ -360,4 +360,3 @@ internal fun <T : Any> ListDetailLayout(
         }
     }
 }
-

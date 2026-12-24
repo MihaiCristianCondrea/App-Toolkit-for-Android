@@ -23,32 +23,7 @@ import androidx.benchmark.macro.MacrobenchmarkScope
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.Direction
 import androidx.test.uiautomator.Until
-
-internal const val TARGET_PACKAGE = "com.d4rk.android.apps.apptoolkit"
-
-internal const val TAB_QUICK_TOOLS = 0
-internal const val TAB_MEASURE = 1
-internal const val TAB_PLAY = 2
-
-internal const val WORKSPACE_QUICK_TOOLS = "workspace_quick_tools"
-internal const val WORKSPACE_MEASURE = "workspace_measure"
-internal const val WORKSPACE_PLAY = "workspace_play"
-
-internal const val TOOL_UNIT_CONVERTER = "unit_converter"
-internal const val TOOL_DECISION_WHEEL = "decision_wheel"
-internal const val TOOL_BELL = "bell"
-
-private const val ACTION_OPEN_SYSTEM_COLOR =
-    "com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_SYSTEM_COLOR"
-private const val ACTION_OPEN_MORE_APPS =
-    "com.mihaicristiancondrea.android.apps.apptoolkit.action.OPEN_MORE_APPS"
-private const val MATERIAL_COLORS_WIDGET_URI = "apptoolkit://system-color/A1/500"
-private const val MORE_APPS_WIDGET_URI = "apptoolkit://more-apps"
-
-private const val MAX_SCROLLS = 6
-private const val STARTUP_TIMEOUT_MS = 15_000L
-private const val UI_TIMEOUT_MS = 10_000L
-private const val DRAWER_CLICK_TIMEOUT_MS = 2_000L
+import com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile.constants.AppJourneyConstants
 
 private val CloseSheet = By.res("tool_sheet_close")
 
@@ -57,16 +32,16 @@ private val CloseSheet = By.res("tool_sheet_close")
  * cards. Consent and onboarding must already be completed so they stay outside measured startup.
  */
 internal fun MacrobenchmarkScope.awaitCatalog() {
-    check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), STARTUP_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res(AppJourneyConstants.WORKSPACE_QUICK_TOOLS)), AppJourneyConstants.STARTUP_TIMEOUT_MS)) {
         "Complete onboarding and select Quick Tools as the start page before running performance tests."
     }
-    check(device.wait(Until.hasObject(By.res("tool_card_compass")), STARTUP_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res("tool_card_compass")), AppJourneyConstants.STARTUP_TIMEOUT_MS)) {
         "Clear the tool search and open Quick Tools on its first section before running performance tests."
     }
 }
 
 private fun MacrobenchmarkScope.findWorkspace(workspaceTag: String) =
-    checkNotNull(device.wait(Until.findObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
+    checkNotNull(device.wait(Until.findObject(By.res(workspaceTag)), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Workspace $workspaceTag is not visible."
     }.apply {
         setGestureMargin(device.displayWidth / 5)
@@ -82,24 +57,27 @@ internal fun MacrobenchmarkScope.scrollWorkspace(workspaceTag: String, flings: I
 
 /** Scrolls the Quick Tools catalog down and back up. */
 internal fun MacrobenchmarkScope.scrollCatalog() {
-    scrollWorkspace(workspaceTag = WORKSPACE_QUICK_TOOLS, flings = 3)
+    scrollWorkspace(workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS, flings = 3)
 }
 
-/** Selects the navigation tab at [tabIndex] and waits for [workspaceTag] to appear. */
+/**
+ * Selects the navigation tab at [tabIndex] and waits for [workspaceTag] to appear.
+ *
+ * The bottom bar hides on downward scroll; an upward scroll reveals it.
+ */
 internal fun MacrobenchmarkScope.openTab(tabIndex: Int, workspaceTag: String) {
     val tabSelector = By.res("shell_tab_$tabIndex")
     var tab = device.findObject(tabSelector)
     if (tab == null || tab.visibleBounds.height() <= 0 || tab.visibleBounds.top >= device.displayHeight) {
-        // The bottom bar hides on downward scroll; an upward scroll reveals it.
         device.findObject(By.scrollable(true))?.apply {
             setGestureMargin(device.displayWidth / 5)
             scroll(Direction.UP, 0.6f)
         }
         device.waitForIdle()
-        tab = device.wait(Until.findObject(tabSelector), UI_TIMEOUT_MS)
+        tab = device.wait(Until.findObject(tabSelector), AppJourneyConstants.UI_TIMEOUT_MS)
     }
     checkNotNull(tab) { "No navigation tab at index $tabIndex." }.click()
-    check(device.wait(Until.hasObject(By.res(workspaceTag)), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res(workspaceTag)), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Workspace $workspaceTag did not appear after selecting tab $tabIndex."
     }
     device.waitForIdle()
@@ -113,18 +91,18 @@ internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: 
     val cardSelector = By.res("tool_card_$toolId")
     var card = device.findObject(cardSelector)
     var scrolls = 0
-    while ((card == null) && (scrolls < MAX_SCROLLS)) {
+    while ((card == null) && (scrolls < AppJourneyConstants.MAX_SCROLLS)) {
         findWorkspace(workspaceTag).scroll(Direction.DOWN, 0.8f)
         card = device.findObject(cardSelector)
         scrolls++
     }
     checkNotNull(card) { "No tool card found for $toolId in $workspaceTag." }.click()
-    check(device.wait(Until.hasObject(CloseSheet), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The $toolId sheet did not open."
     }
     device.waitForIdle()
     checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
-    check(device.wait(Until.gone(CloseSheet), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.gone(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The $toolId sheet did not close."
     }
 }
@@ -136,7 +114,7 @@ internal fun MacrobenchmarkScope.openAndCloseTool(workspaceTag: String, toolId: 
  * Requires English UI when using English queries such as `"unit"`.
  */
 internal fun MacrobenchmarkScope.searchAndOpenTool(query: String, expectedToolId: String) {
-    val searchField = checkNotNull(device.wait(Until.findObject(By.res("shell_search_field")), UI_TIMEOUT_MS)) {
+    val searchField = checkNotNull(device.wait(Until.findObject(By.res("shell_search_field")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "No top bar search field found."
     }
     searchField.click()
@@ -144,24 +122,24 @@ internal fun MacrobenchmarkScope.searchAndOpenTool(query: String, expectedToolId
     searchField.text = query
     device.waitForIdle()
     val result = checkNotNull(
-        device.wait(Until.findObject(By.res("search_result_$expectedToolId")), UI_TIMEOUT_MS),
+        device.wait(Until.findObject(By.res("search_result_$expectedToolId")), AppJourneyConstants.UI_TIMEOUT_MS),
     ) {
         "Universal search for \"$query\" did not return $expectedToolId."
     }
     result.click()
-    check(device.wait(Until.hasObject(CloseSheet), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Search result sheet for $expectedToolId did not open."
     }
     device.waitForIdle()
     checkNotNull(device.findObject(CloseSheet)) { "The tool sheet close control disappeared." }.click()
-    check(device.wait(Until.gone(CloseSheet), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.gone(CloseSheet), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Search result sheet for $expectedToolId did not close."
     }
-    val clearButton = checkNotNull(device.wait(Until.findObject(By.res("shell_search_clear")), UI_TIMEOUT_MS)) {
+    val clearButton = checkNotNull(device.wait(Until.findObject(By.res("shell_search_clear")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "No clear search button found."
     }
     clearButton.click()
-    check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res(AppJourneyConstants.WORKSPACE_QUICK_TOOLS)), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Clearing search did not restore Quick Tools."
     }
     device.waitForIdle()
@@ -172,13 +150,13 @@ internal fun MacrobenchmarkScope.searchAndOpenTool(query: String, expectedToolId
  * scrolls the palette list, and dismisses the sheet.
  */
 internal fun MacrobenchmarkScope.openAndScrollMaterialColorsSheet() {
-    val intent = Intent(ACTION_OPEN_SYSTEM_COLOR, Uri.parse(MATERIAL_COLORS_WIDGET_URI))
-        .setPackage(TARGET_PACKAGE)
+    val intent = Intent(AppJourneyConstants.ACTION_OPEN_SYSTEM_COLOR, Uri.parse(AppJourneyConstants.MATERIAL_COLORS_WIDGET_URI))
+        .setPackage(AppJourneyConstants.TARGET_PACKAGE)
     startActivityAndWait(intent)
-    check(device.wait(Until.hasObject(By.res("material_colors_sheet")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res("material_colors_sheet")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Material Colors sheet did not open from widget link."
     }
-    val paletteList = checkNotNull(device.wait(Until.findObject(By.res("material_colors_list")), UI_TIMEOUT_MS)) {
+    val paletteList = checkNotNull(device.wait(Until.findObject(By.res("material_colors_list")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Material Colors palette list is not visible."
     }
     paletteList.setGestureMargin(device.displayWidth / 5)
@@ -186,7 +164,7 @@ internal fun MacrobenchmarkScope.openAndScrollMaterialColorsSheet() {
     paletteList.scroll(Direction.UP, 0.8f)
     device.waitForIdle()
     checkNotNull(device.findObject(CloseSheet)) { "The Material Colors close control is missing." }.click()
-    check(device.wait(Until.gone(By.res("material_colors_sheet")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.gone(By.res("material_colors_sheet")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Material Colors sheet did not close."
     }
 }
@@ -196,19 +174,26 @@ internal fun MacrobenchmarkScope.openAndScrollMaterialColorsSheet() {
  * More apps section.
  */
 internal fun MacrobenchmarkScope.openMoreAppsFromWidgetLink() {
-    val intent = Intent(ACTION_OPEN_MORE_APPS, Uri.parse(MORE_APPS_WIDGET_URI))
-        .setPackage(TARGET_PACKAGE)
+    val intent = Intent(AppJourneyConstants.ACTION_OPEN_MORE_APPS, Uri.parse(AppJourneyConstants.MORE_APPS_WIDGET_URI))
+        .setPackage(AppJourneyConstants.TARGET_PACKAGE)
     startActivityAndWait(intent)
-    check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res(AppJourneyConstants.WORKSPACE_QUICK_TOOLS)), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Quick Tools did not open from the widget link."
     }
-    check(device.wait(Until.hasObject(By.text("More apps")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.text("More apps")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The widget link did not scroll Quick Tools to More apps."
     }
     device.waitForIdle()
 }
 
-/** Opens Settings from the navigation drawer, then the Display page, and returns to Quick Tools. */
+/**
+ * Opens Settings from the navigation drawer, then the Display page, and returns to Quick Tools.
+ *
+ * Wait for the modal drawer slide animation to settle before reading entry bounds.
+ *
+ * Material 3's drawer spring can still be settling its sub-pixel tail when waitForIdle() returns,
+ * causing anchoredDraggable to absorb the first tap.
+ */
 internal fun MacrobenchmarkScope.openSettingsAndDisplay() {
     val menuSelector = By.res("shell_nav_menu")
     var menu = device.findObject(menuSelector)
@@ -218,37 +203,34 @@ internal fun MacrobenchmarkScope.openSettingsAndDisplay() {
             scroll(Direction.UP, 0.6f)
         }
         device.waitForIdle()
-        menu = device.wait(Until.findObject(menuSelector), UI_TIMEOUT_MS)
+        menu = device.wait(Until.findObject(menuSelector), AppJourneyConstants.UI_TIMEOUT_MS)
     }
     checkNotNull(menu) { "No navigation menu button." }.click()
-    // Wait for the modal drawer slide animation to settle before reading entry bounds.
     device.waitForIdle()
-    val settingsEntry = checkNotNull(device.wait(Until.findObject(By.res("shell_drawer_settings")), UI_TIMEOUT_MS)) {
+    val settingsEntry = checkNotNull(device.wait(Until.findObject(By.res("shell_drawer_settings")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "The navigation drawer has no Settings entry."
     }
     settingsEntry.click()
-    if (!device.wait(Until.hasObject(By.res("settings_list")), DRAWER_CLICK_TIMEOUT_MS)) {
-        // Material 3's drawer spring can still be settling its sub-pixel tail when waitForIdle()
-        // returns, causing anchoredDraggable to absorb the first tap.
+    if (!device.wait(Until.hasObject(By.res("settings_list")), AppJourneyConstants.DRAWER_CLICK_TIMEOUT_MS)) {
         device.findObject(By.res("shell_drawer_settings"))?.click()
     }
     device.waitForIdle()
-    check(device.wait(Until.hasObject(By.res("settings_list")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res("settings_list")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Settings screen did not open."
     }
-    checkNotNull(device.wait(Until.findObject(By.res("settings_item_display")), UI_TIMEOUT_MS)) {
+    checkNotNull(device.wait(Until.findObject(By.res("settings_item_display")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Settings has no Display entry."
     }.click()
-    check(device.wait(Until.hasObject(By.res("settings_display_list")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res("settings_display_list")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Display settings screen did not open."
     }
     device.waitForIdle()
     device.pressBack()
-    check(device.wait(Until.hasObject(By.res("settings_list")), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res("settings_list")), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Back from Display did not return to Settings."
     }
     device.pressBack()
-    check(device.wait(Until.hasObject(By.res(WORKSPACE_QUICK_TOOLS)), UI_TIMEOUT_MS)) {
+    check(device.wait(Until.hasObject(By.res(AppJourneyConstants.WORKSPACE_QUICK_TOOLS)), AppJourneyConstants.UI_TIMEOUT_MS)) {
         "Back from Settings did not return to Quick Tools."
     }
     device.waitForIdle()

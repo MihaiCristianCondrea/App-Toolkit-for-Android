@@ -54,8 +54,10 @@ internal class DefaultShellPreferencesRepository(
     @Volatile
     private var lastRead: ShellSettings? = null
 
-    // Storage failures are translated before updating lastRead, so a failed read never replaces
-    // the last known settings.
+    /**
+     * Storage failures are translated before updating lastRead, so a failed read never replaces the
+     * last known settings.
+     */
     override val settings: Flow<ShellSettings> = dataSource.settings(defaults = defaults)
         .asStorageFlow()
         .onEach { lastRead = it }

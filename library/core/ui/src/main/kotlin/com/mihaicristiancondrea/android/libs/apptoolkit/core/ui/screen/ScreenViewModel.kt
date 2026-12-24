@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenStateConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import androidx.lifecycle.ViewModel
@@ -113,8 +114,8 @@ abstract class ScreenViewModel<S, E : Any>(initialState: S) : ViewModel() {
 
     /**
      * Runs [block] while the screen collects [state], with the policy of
-     * `SharingStarted.WhileSubscribed(STOP_TIMEOUT_MILLIS)`: it starts when the first collector
-     * arrives, is cancelled [STOP_TIMEOUT_MILLIS] after the last one leaves, so a rotation does not
+     * `SharingStarted.WhileSubscribed(ScreenStateConstants.STOP_TIMEOUT_MILLIS)`: it starts when the first collector
+     * arrives, is cancelled [ScreenStateConstants.STOP_TIMEOUT_MILLIS] after the last one leaves, so a rotation does not
      * restart it, and runs again when a collector returns. Restart the returned [Job] to run
      * [block] again at once.
      */
@@ -127,10 +128,8 @@ abstract class ScreenViewModel<S, E : Any>(initialState: S) : ViewModel() {
     }
 
     companion object {
-        /** How long a stream outlives the screen that stopped collecting it, as Google recommends. */
-        const val STOP_TIMEOUT_MILLIS: Long = 5_000
 
         private val WhileScreenSubscribed: SharingStarted =
-            SharingStarted.WhileSubscribed(stopTimeoutMillis = STOP_TIMEOUT_MILLIS)
+            SharingStarted.WhileSubscribed(stopTimeoutMillis = ScreenStateConstants.STOP_TIMEOUT_MILLIS)
     }
 }

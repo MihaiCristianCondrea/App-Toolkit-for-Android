@@ -62,6 +62,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.c
 /**
  * Displays one consent toggle with an expandable Google privacy link card.
  *
+ * The disclosure icon is drawn at the size of a button's glyph: the default 24dp reads as a control
+ * of its own beside a titleSmall label.
+ *
  * @param checked Whether this consent category is currently granted.
  * @param onCheckedChange Invoked when the switch is toggled.
  * @param onLearnMoreClick Invoked with the external documentation URL when the link card is tapped.
@@ -106,8 +109,6 @@ fun ConsentExpandableItemCard(
                 Icon(
                     imageVector = if (expanded) Icons.Outlined.ExpandLess else Icons.Outlined.ExpandMore,
                     contentDescription = null,
-                    // Drawn at the size of a button's glyph: the default 24dp reads as a control of
-                    // its own beside a titleSmall label, rather than as the label's disclosure.
                     modifier = Modifier.size(size = ButtonDefaults.IconSize),
                 )
 
@@ -191,4 +192,3 @@ fun ConsentExpandableItemCard(
         )
     }
 }
-

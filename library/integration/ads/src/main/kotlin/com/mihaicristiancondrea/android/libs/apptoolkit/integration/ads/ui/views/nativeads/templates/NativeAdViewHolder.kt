@@ -75,9 +75,14 @@ class NativeAdViewHolder(
         root.tag = this
     }
 
+    /**
+     * - BarRow has no room for a chip, and Compact renders the disclosure flush with the headline.
+     * - Update the badge in place so shape and color changes do not recreate the ad view.
+     * - A rounded outline would cut off parts of an arbitrary badge silhouette.
+     * - Pill padding goes with the background, so the CTA aligns with host text buttons.
+     */
     fun applyPalette(palette: NativeAdPalette, style: NativeAdStyle = NativeAdStyle()) {
         label.setTextColor(palette.primary)
-        // BarRow has no room for a chip, and Compact renders the disclosure flush with the headline.
         label.background = if (
             presentation is NativeAdPresentation.BarRow ||
             presentation is NativeAdPresentation.Compact
@@ -107,7 +112,6 @@ class NativeAdViewHolder(
         advertiser.setTextColor(palette.onSurfaceVariant)
 
         iconFrame?.let { frame ->
-            // Update the badge in place so shape and color changes do not recreate the ad view.
             val badgeColor: Int = style.badgeColor.orArgb(fallback = palette.surfaceVariant)
             val badgeShape: NativeAdBadgeShape? = style.badgeShape
             val iconInset: Int? = style.iconInsetDp?.let { frame.context.dp(it.coerceAtLeast(0)) }
@@ -120,7 +124,6 @@ class NativeAdViewHolder(
                 }
                 icon?.scaleType = initialIconScaleType
             }
-            // A rounded outline would cut off parts of an arbitrary badge silhouette.
             frame.clipToOutline = badgeShape == null && initialIconClipToOutline
 
             val hasInsetInCustomBadge: Boolean =
@@ -175,7 +178,6 @@ class NativeAdViewHolder(
                 }
 
                 NativeAdCallToActionStyle.Text -> {
-                    // Remove pill padding with the background so the CTA aligns with host text buttons.
                     cta.background = null
                     cta.setTextColor(palette.primary)
                     cta.setPadding(

@@ -15,8 +15,9 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors
+
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.SensorConstants
 
 /**
  * Whether every value of a sensor reading is a real number. Some sensor drivers report NaN or
@@ -32,7 +33,7 @@ internal fun FloatArray.isFiniteReading(): Boolean = all { it.isFinite() }
 internal fun azimuthDegrees(radians: Float): Float? {
     if (!radians.isFinite()) return null
     val degrees = Math.toDegrees(radians.toDouble()).toFloat()
-    return degrees.mod(FULL_TURN).let { if (it == 0f) 0f else it }
+    return degrees.mod(SensorConstants.FULL_TURN).let { if (it == 0f) 0f else it }
 }
 
 /**
@@ -43,5 +44,3 @@ internal fun tiltDegrees(pitchRadians: Float, rollRadians: Float): Pair<Float, F
     if (!pitchRadians.isFinite() || !rollRadians.isFinite()) return null
     return Math.toDegrees(pitchRadians.toDouble()).toFloat() to Math.toDegrees(rollRadians.toDouble()).toFloat()
 }
-
-private const val FULL_TURN = 360f

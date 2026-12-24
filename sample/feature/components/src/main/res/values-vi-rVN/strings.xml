@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Nút viền</string>
     <string name="components_button_primary">Nút chính</string>
     <string name="components_button_text">Nút văn bản</string>
+    <string name="components_button_group_loading">Nút đang tải</string>
+    <string name="components_button_loading_wavy">Tải dạng sóng</string>
+    <string name="components_button_loading_smooth">Tải dạng trơn</string>
     <string name="components_button_tonal">Nút tông màu</string>
     <string name="components_checkbox_summary">Hiển thị hộp kiểm với phần tóm tắt tùy chọn.</string>
     <string name="components_checkbox_title">Tùy chọn hộp kiểm</string>

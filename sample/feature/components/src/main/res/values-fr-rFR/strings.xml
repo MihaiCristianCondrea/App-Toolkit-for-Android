@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Bouton contouré</string>
     <string name="components_button_primary">Bouton principal</string>
     <string name="components_button_text">Bouton texte</string>
+    <string name="components_button_group_loading">Boutons de chargement</string>
+    <string name="components_button_loading_wavy">Chargement ondulé</string>
+    <string name="components_button_loading_smooth">Chargement lisse</string>
     <string name="components_button_tonal">Bouton tonal</string>
     <string name="components_checkbox_summary">Affiche une case à cocher avec un résumé optionnel.</string>
     <string name="components_checkbox_title">Préférence de case à cocher</string>

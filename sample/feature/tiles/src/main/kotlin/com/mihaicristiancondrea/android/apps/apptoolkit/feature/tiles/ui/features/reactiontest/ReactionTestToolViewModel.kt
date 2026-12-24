@@ -18,11 +18,12 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest
 
 import android.os.SystemClock
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.constants.ReactionTestToolOperationNames
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.logReactionScore
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ReactionTestConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.constants.ReactionTestToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionRating
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
@@ -30,12 +31,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
+import kotlin.random.Random
+import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlin.random.Random
-import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Runs Reaction Test rounds: a random wait, then a signal, then the time to the tap. Each finished
@@ -102,9 +103,11 @@ class ReactionTestToolViewModel(
         }
     }
 
+    /**
+     * The result lands before anything is launched, so a second tap on the same signal finds the
+     * round over and is ignored rather than recorded twice.
+     */
     private fun finishRound(reactionTimeMs: Long) {
-        // The result lands before anything is launched, so a second tap on the same signal finds the
-        // round over and is ignored rather than recorded twice.
         setState { withResult(reactionTimeMs) }
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
         launchReport(action = ReactionTestToolOperationNames.FINISH_ROUND) {
@@ -128,13 +131,12 @@ class ReactionTestToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
-        super.onCleared()
     }
 
-    /** Adds a round to the results; the average covers the last [HISTORY_SIZE] rounds. */
+    /** Adds a round to the results; the average covers the last [ReactionTestConstants.HISTORY_SIZE] rounds. */
     private fun ReactionTestToolUiState.withResult(reactionTimeMs: Long): ReactionTestToolUiState {
         val updatedHistory: ImmutableList<Long> =
-            (history + reactionTimeMs).takeLast(HISTORY_SIZE).toImmutableList()
+            (history + reactionTimeMs).takeLast(ReactionTestConstants.HISTORY_SIZE).toImmutableList()
         return copy(
             phase = ReactionTestPhase.Result,
             lastReactionTimeMs = reactionTimeMs,
@@ -151,9 +153,5 @@ class ReactionTestToolViewModel(
         this in 200..250 -> ReactionRating.Fast
         this in 251..350 -> ReactionRating.Average
         else -> ReactionRating.Slow
-    }
-
-    private companion object {
-        const val HISTORY_SIZE: Int = 5
     }
 }

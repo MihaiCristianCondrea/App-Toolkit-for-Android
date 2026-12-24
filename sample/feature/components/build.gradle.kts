@@ -27,7 +27,6 @@ android {
 
 dependencies {
     testImplementation(project(":library:core:testing"))
-    implementation(project(":sample:core:analytics"))
-    testImplementation(testFixtures(project(":sample:core:analytics")))
+    implementation(project(":sample:core:telemetry"))
     api(project(":library:apptoolkit"))
 }

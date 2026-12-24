@@ -67,7 +67,7 @@ fun <T> LazyListScope.animatedItemsIndexed(
         contentType = { index -> contentType(index, items[index]) },
     ) { index ->
         val scope: LazyItemScope = this
-        EnteringItem(scope.itemMotion(index = index)) { scope.itemContent(index, items[index]) }
+        EnteringItem(Modifier.itemMotion(scope, index = index)) { scope.itemContent(index, items[index]) }
     }
 }
 
@@ -100,7 +100,7 @@ fun <T> LazyGridScope.animatedItemsIndexed(
         contentType = { index -> contentType(index, items[index]) },
     ) { index ->
         val scope: LazyGridItemScope = this
-        EnteringItem(scope.itemMotion(index = index)) { scope.itemContent(index, items[index]) }
+        EnteringItem(Modifier.itemMotion(scope, index = index)) { scope.itemContent(index, items[index]) }
     }
 }
 
@@ -115,7 +115,7 @@ fun LazyListScope.animatedItem(
 ) {
     item(key = key, contentType = contentType) {
         val scope: LazyItemScope = this
-        EnteringItem(scope.itemMotion(index = null)) { scope.content() }
+        EnteringItem(Modifier.itemMotion(scope, index = null)) { scope.content() }
     }
 }
 
@@ -128,7 +128,7 @@ fun LazyGridScope.animatedItem(
 ) {
     item(key = key, span = span, contentType = contentType) {
         val scope: LazyGridItemScope = this
-        EnteringItem(scope.itemMotion(index = null)) { scope.content() }
+        EnteringItem(Modifier.itemMotion(scope, index = null)) { scope.content() }
     }
 }
 
@@ -137,20 +137,28 @@ fun LazyGridScope.animatedItem(
  * which also fades it in, so `animateItem` only places it and fades it out.
  */
 @Composable
-private fun LazyItemScope.itemMotion(index: Int?): Modifier {
+private fun Modifier.itemMotion(scope: LazyItemScope, index: Int?): Modifier {
     val motion = MaterialTheme.motionScheme
-    return Modifier
-        .animateItem(fadeInSpec = null, placementSpec = motion.defaultSpatialSpec(), fadeOutSpec = motion.fastEffectsSpec())
-        .animateVisibility(index = index)
+    return with(scope) {
+        this@itemMotion.animateItem(
+            fadeInSpec = null,
+            placementSpec = motion.defaultSpatialSpec(),
+            fadeOutSpec = motion.fastEffectsSpec(),
+        )
+    }.animateVisibility(index = index)
 }
 
-/** [LazyItemScope.itemMotion] for a grid item. */
+/** The same motion for a grid item. */
 @Composable
-private fun LazyGridItemScope.itemMotion(index: Int?): Modifier {
+private fun Modifier.itemMotion(scope: LazyGridItemScope, index: Int?): Modifier {
     val motion = MaterialTheme.motionScheme
-    return Modifier
-        .animateItem(fadeInSpec = null, placementSpec = motion.defaultSpatialSpec(), fadeOutSpec = motion.fastEffectsSpec())
-        .animateVisibility(index = index)
+    return with(scope) {
+        this@itemMotion.animateItem(
+            fadeInSpec = null,
+            placementSpec = motion.defaultSpatialSpec(),
+            fadeOutSpec = motion.fastEffectsSpec(),
+        )
+    }.animateVisibility(index = index)
 }
 
 /**

@@ -57,6 +57,8 @@ import kotlin.math.roundToInt
  * [IconReplayMode.Reverse] travels forward and back. Whether a loop declared with
  * [IconSource.Animated.loop] is running yet is the caller's decision, because it can depend on the
  * interaction the caller owns; see `shouldLoopIcon`.
+ *
+ * Start interaction-triggered loops from the resting frame so reverse playback can move.
  */
 @Composable
 internal fun LottieIcon(
@@ -80,7 +82,6 @@ internal fun LottieIcon(
                     .coerceAtLeast(minimumValue = IconPlaybackConstants.MIN_LOOP_CYCLE_MILLIS.toInt()),
                 easing = LinearEasing,
             )
-            // Start interaction-triggered loops from the resting frame so reverse playback can move.
             var forward = progress.value < 1f
             while (true) {
                 if (icon.replayMode == IconReplayMode.Restart) {

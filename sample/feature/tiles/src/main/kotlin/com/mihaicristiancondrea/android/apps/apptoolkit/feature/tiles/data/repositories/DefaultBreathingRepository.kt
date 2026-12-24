@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BreathingPhaseConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BreathingTimerConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.haptics.BreathingHapticsDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingPhase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingState
@@ -53,7 +55,7 @@ class DefaultBreathingRepository(
         job = repositoryScope.launch {
             sessionMutex.withLock {
                 try {
-                    runPhase(BreathingPhase.PREPARING, DURATION_PREPARING, 1f, 1f)
+                    runPhase(BreathingPhase.PREPARING, BreathingTimerConstants.DURATION_PREPARING, 1f, 1f)
                     while (isActive) runCycle()
                 } finally {
                     _breathingState.value = BreathingState()
@@ -69,11 +71,11 @@ class DefaultBreathingRepository(
     }
 
     private suspend fun runCycle() {
-        runPhase(BreathingPhase.INHALE, BreathingRepository.DURATION_INHALE, 0.4f, 1f, useHaptics = true)
-        runPhase(BreathingPhase.HOLD_FULL, BreathingRepository.DURATION_HOLD_FULL, 1f, 1f)
+        runPhase(BreathingPhase.INHALE, BreathingPhaseConstants.DURATION_INHALE, 0.4f, 1f, useHaptics = true)
+        runPhase(BreathingPhase.HOLD_FULL, BreathingPhaseConstants.DURATION_HOLD_FULL, 1f, 1f)
         hapticsDataSource.heavyClick()
-        runPhase(BreathingPhase.EXHALE, BreathingRepository.DURATION_EXHALE, 1f, 0.4f)
-        runPhase(BreathingPhase.HOLD_EMPTY, BreathingRepository.DURATION_HOLD_EMPTY, 0.4f, 0.4f)
+        runPhase(BreathingPhase.EXHALE, BreathingPhaseConstants.DURATION_EXHALE, 1f, 0.4f)
+        runPhase(BreathingPhase.HOLD_EMPTY, BreathingPhaseConstants.DURATION_HOLD_EMPTY, 0.4f, 0.4f)
     }
 
     private suspend fun runPhase(
@@ -91,20 +93,13 @@ class DefaultBreathingRepository(
             elapsedTime = startTime.elapsedNow().inWholeMilliseconds
             if (useHaptics && elapsedTime >= nextHapticTrigger) {
                 hapticsDataSource.tick()
-                nextHapticTrigger += INHALE_TICK_INTERVAL
+                nextHapticTrigger += BreathingTimerConstants.INHALE_TICK_INTERVAL
             }
             val fraction = (elapsedTime.toFloat() / duration).coerceIn(0f, 1f)
             val currentProgress = startVal + (endVal - startVal) * fraction
             val secondsLeft = ceil((duration - elapsedTime) / 1000.0).toInt().coerceAtLeast(1)
             _breathingState.value = BreathingState(phase, currentProgress, secondsLeft)
-            delay(FRAME_RATE_MS.milliseconds)
+            delay(BreathingTimerConstants.FRAME_RATE_MS.milliseconds)
         }
-    }
-
-    /** The exercise timing, internal so the Quick Tools Breathe card shows the same rhythm. */
-    internal companion object {
-        const val DURATION_PREPARING = 1000L
-        const val FRAME_RATE_MS = 32L
-        const val INHALE_TICK_INTERVAL = 150L
     }
 }

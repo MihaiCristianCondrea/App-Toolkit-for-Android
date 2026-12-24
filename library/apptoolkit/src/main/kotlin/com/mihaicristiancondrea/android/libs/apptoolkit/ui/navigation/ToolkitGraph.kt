@@ -63,6 +63,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
  *     overflow { supportUs() }
  * }
  * ```
+ *
+ * Android's App info opens the settings page through this action, so it is the app_settings entry.
  */
 fun toolkitGraph(
     @StringRes appTitle: Int,
@@ -72,7 +74,6 @@ fun toolkitGraph(
 ): ShellGraph = ShellGraphBuilder(appTitle, appIcon, defaults).apply {
     builder()
     toolkitScreens()
-    // Android's App info opens the settings page through this action, so it is the app_settings entry.
     deepLinks { action(Intent.ACTION_APPLICATION_PREFERENCES, entryPoint = "app_settings") { SettingsScreen } }
 }.build()
 

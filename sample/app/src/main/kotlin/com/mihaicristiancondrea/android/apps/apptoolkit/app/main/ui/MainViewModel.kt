@@ -17,10 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.analytics.MAIN_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainOperationNames
+import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.constants.MainStateConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.contracts.MainEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.app.main.ui.states.MainUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
@@ -37,7 +38,7 @@ class MainViewModel(
 ) : LoggedScreenViewModel<MainUiState, MainEvent>(
     initialState = MainUiState,
     telemetryRepository = telemetryRepository,
-    screenName = MAIN_SCREEN.name,
+    screenName = AppScreenTracking.Screens.MAIN.name,
     viewModelName = "MainViewModel",
 ) {
 
@@ -60,16 +61,12 @@ class MainViewModel(
                 onError = { error ->
                     breadcrumb(
                         message = "consent_initialization_failed",
-                        attributes = mapOf(ExtraKeys.ERROR to error::class.java.simpleName),
+                        attributes = mapOf(MainStateConstants.ERROR to error::class.java.simpleName),
                     )
                 },
             ) {
                 consentRepository.applyInitialConsent()
             }
         }
-    }
-
-    private object ExtraKeys {
-        const val ERROR: String = "error"
     }
 }

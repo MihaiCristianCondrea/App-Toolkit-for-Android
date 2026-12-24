@@ -18,14 +18,13 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.selectAppEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.toAnalyticsItem
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toAnalyticsItem
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.repositories.DeveloperAppsRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.data.repositories.FavoritesRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toAppDetailsFailed
@@ -134,10 +133,13 @@ class MoreAppsViewModel(
                 installedPackages = installed,
             )
         }
-
     }
 
-    /** Install/update/uninstall checks never touch the network catalogue. */
+    /**
+     * Install/update/uninstall checks never touch the network catalogue.
+     *
+     * A catalogue reload can replace the list while PackageManager is queried.
+     */
     private fun refreshInstalled() {
         currentState.selectedApp?.packageName?.let(::loadSelectedAppInstallInfo)
         val packages = (currentState.apps as? Loadable.Ready)?.value?.map { it.packageName }.orEmpty()
@@ -146,7 +148,6 @@ class MoreAppsViewModel(
             launchReport(action = MoreAppsOperationNames.REFRESH_INSTALLED) {
                 val installed = installedAppsRepository.getInstalledPackages(packages).toImmutableSet()
                 setState {
-                    // A catalogue reload can replace the list while PackageManager is queried.
                     if ((apps as? Loadable.Ready)?.value?.map { it.packageName } == packages) {
                         copy(installedPackages = installed)
                     } else this
@@ -160,8 +161,8 @@ class MoreAppsViewModel(
         carouselExposed = true
         val apps: List<AppSummary> = (currentState.apps as? Loadable.Ready)?.value.orEmpty()
         telemetryRepository.logViewItemList(
-            itemListId = ITEM_LIST_ID,
-            itemListName = ITEM_LIST_NAME,
+            itemListId = MoreAppsConstants.ITEM_LIST_ID,
+            itemListName = MoreAppsConstants.ITEM_LIST_NAME,
             items = apps.mapIndexed { index, app -> app.toAnalyticsItem(index = index) },
         )
     }
@@ -175,23 +176,23 @@ class MoreAppsViewModel(
     private fun toggleFavorite(packageName: String) {
         launchReport(
             action = MoreAppsOperationNames.TOGGLE_FAVORITE,
-            extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
+            extra = mapOf(MoreAppsConstants.PACKAGE_NAME to packageName),
             onError = { error -> showMessage(error.toFavoriteErrorMessage()) },
         ) {
             favoritesRepository.toggleFavorite(packageName)
         }
     }
 
+    /** One event per tap: GA4's recommended select_item, which its item reports count per app. */
     private fun selectApp(packageName: String) {
         val loaded = (currentState.apps as? Loadable.Ready)?.value ?: return
         val selectedApp = loaded.firstOrNull { it.packageName == packageName } ?: return
-        // One event per tap: GA4's recommended select_item, which its item reports count per app.
         telemetryRepository.logEvent(
             event = selectAppEvent(
                 app = selectedApp,
                 index = loaded.indexOf(selectedApp),
-                itemListId = ITEM_LIST_ID,
-                itemListName = ITEM_LIST_NAME,
+                itemListId = MoreAppsConstants.ITEM_LIST_ID,
+                itemListName = MoreAppsConstants.ITEM_LIST_NAME,
             ),
         )
         setState {
@@ -208,7 +209,7 @@ class MoreAppsViewModel(
         appDetailsJob = appDetailsJob.restart {
             launchReport(
                 action = MoreAppsOperationNames.LOAD_APP_DETAILS,
-                extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
+                extra = mapOf(MoreAppsConstants.PACKAGE_NAME to packageName),
                 onError = { error ->
                     updateSelectedApp(packageName) { copy(selectedAppDetails = error.toAppDetailsFailed()) }
                 },
@@ -229,7 +230,7 @@ class MoreAppsViewModel(
         appInstallInfoJob = appInstallInfoJob.restart {
             launchReport(
                 action = MoreAppsOperationNames.LOAD_APP_INSTALL_INFO,
-                extra = mapOf(ExtraKeys.PACKAGE_NAME to packageName),
+                extra = mapOf(MoreAppsConstants.PACKAGE_NAME to packageName),
                 onError = { updateSelectedApp(packageName) { copy(selectedAppInstallInfo = null) } },
             ) {
                 val installInfo = installedAppsRepository.getInstallInfo(packageName)
@@ -260,16 +261,5 @@ class MoreAppsViewModel(
      */
     private fun updateSelectedApp(packageName: String, reduce: MoreAppsUiState.() -> MoreAppsUiState) {
         setState { if (selectedApp?.packageName == packageName) reduce() else this }
-    }
-
-    private object ExtraKeys {
-        const val PACKAGE_NAME: String = "packageName"
-    }
-
-    internal companion object {
-        /** The `app_card_interaction` source of the section's cards. */
-        const val INTERACTION_SOURCE: String = "more_apps"
-        const val ITEM_LIST_ID: String = "more_apps"
-        const val ITEM_LIST_NAME: String = "developer_more_apps"
     }
 }

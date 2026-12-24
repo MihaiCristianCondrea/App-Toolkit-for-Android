@@ -68,6 +68,7 @@ class SampleManifestContractTest {
         val buildScript = File(repositoryRoot, SAMPLE_BUILD_SCRIPT).readText()
         val mainActivity = File(repositoryRoot, SAMPLE_MAIN_ACTIVITY_SOURCE).readText()
         val appGraph = File(repositoryRoot, SAMPLE_APP_GRAPH_SOURCE).readText()
+        val intentActions = File(repositoryRoot, SAMPLE_INTENT_ACTIONS_SOURCE).readText()
 
         val intentBlock = Regex("""<intent\b[^>]*/>""", RegexOption.DOT_MATCHES_ALL)
             .find(shortcut)
@@ -80,8 +81,8 @@ class SampleManifestContractTest {
         assertContains(buildScript, "val releasedApplicationId = \"$SAMPLE_APPLICATION_ID\"")
         assertContains(buildScript, "applicationId = releasedApplicationId")
         assertContains(mainActivity, "ShellHost(")
-        assertContains(appGraph, "\"$OPEN_SETTINGS_ACTION\"")
-        assertContains(appGraph, "action(ACTION_OPEN_SETTINGS) { SettingsScreen }")
+        assertContains(intentActions, "ACTION_OPEN_SETTINGS: String = \"$OPEN_SETTINGS_ACTION\"")
+        assertContains(appGraph, "action(AppIntentActions.ACTION_OPEN_SETTINGS) { SettingsScreen }")
     }
 
     @Test
@@ -223,6 +224,9 @@ class SampleManifestContractTest {
         const val SAMPLE_APP_GRAPH_SOURCE =
             "sample/app/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/" +
                 "ui/navigation/AppGraph.kt"
+        const val SAMPLE_INTENT_ACTIONS_SOURCE =
+            "sample/app/src/main/kotlin/com/mihaicristiancondrea/android/apps/apptoolkit/" +
+                "ui/constants/AppIntentActions.kt"
 
         val FORMER_SAMPLE_DEFAULT_RESOURCES = listOf(
             "sample/core/ui/src/main/res/values/themes.xml",

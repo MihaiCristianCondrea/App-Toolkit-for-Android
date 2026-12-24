@@ -41,6 +41,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as Navigati
  * }
  * ```
  *
+ * GA4's recommended share event. Android's share sheet does not say whether a share was sent, so it
+ * counts the intent to share.
+ *
  * @param onShowUpdates Shows what is new, typically the changelog dialog of
  * `:library:feature:changelog`. Null leaves Updates out.
  */
@@ -63,8 +66,6 @@ fun DrawerBuilder.toolkitFooter(onShowUpdates: (() -> Unit)?) {
         action(
             label = NavigationR.string.share,
             icon = IconSource.AnimatedVector(DesignSystemR.drawable.anim_share),
-            // GA4's recommended share event. Android's share sheet does not say whether a share was
-            // sent, so it counts the intent to share.
             analyticsEvent = AnalyticsEvent(
                 name = "share",
                 params = mapOf(

@@ -69,6 +69,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Bu
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 
+/** The kit's toss: the coin rises 24 dp and grows to 1.12 by 35% of the spin, then settles. */
 @Composable
 fun CoinFlipTool(side: CoinSide, flipRequest: Int, onFlip: () -> Unit, compact: Boolean = false) {
     val haptic = LocalHapticFeedback.current
@@ -119,7 +120,6 @@ fun CoinFlipTool(side: CoinSide, flipRequest: Int, onFlip: () -> Unit, compact: 
                 )
                 .graphicsLayer {
                     val rotation = rotationState.value
-                    // The kit's toss: the coin rises 24 dp and grows to 1.12 by 35% of the spin, then settles.
                     val progress = if (rotationTarget == rotationStart) 1f else ((rotation - rotationStart) / (rotationTarget - rotationStart)).coerceIn(0f, 1f)
                     val lift = if (progress < 0.35f) progress / 0.35f else (1f - progress) / 0.65f
                     val scale = 1f + 0.12f * lift
@@ -176,6 +176,13 @@ internal fun Coin(
     modifier: Modifier = Modifier
 ) = Coin(rotationY = { rotationY }, diameter = diameter, modifier = modifier)
 
+/**
+ * - The coin is 10 dp thick, with the face nearer the viewer at half the thickness along the coin's
+ *   axis.
+ * - The rim is both faces' outlines and the band between them.
+ * - The face turned towards the viewer, squeezed as the turn projects it. Edge-on there is only
+ *   rim.
+ */
 @Composable
 internal fun Coin(
     rotationY: () -> Float,
@@ -194,13 +201,10 @@ internal fun Coin(
         val cos = cos(radians).toFloat()
         val sin = sin(radians).toFloat()
         val radius = size.minDimension / 2f
-        // The coin is 10 dp thick.
         val halfThickness = 10.dp.toPx() / 2f
-        // The face nearer the viewer sits at +half the thickness along the coin's axis.
         val frontOffset = halfThickness * sin
         val squeeze = abs(cos)
 
-        // The rim: both faces' outlines and the band between them.
         val left = center.x - abs(frontOffset)
         val right = center.x + abs(frontOffset)
         drawRect(rimColor, topLeft = Offset(left, center.y - radius), size = Size(right - left, radius * 2f))
@@ -208,7 +212,6 @@ internal fun Coin(
             drawOval(rimColor, topLeft = Offset(x - radius * squeeze, center.y - radius), size = Size(radius * squeeze * 2f, radius * 2f))
         }
 
-        // The face turned towards the viewer, squeezed as the turn projects it. Edge-on there is only rim.
         if (squeeze < 0.06f) return@Canvas
         val face = if (cos >= 0f) heads else tails
         val faceCenter = Offset(center.x + if (cos >= 0f) frontOffset else -frontOffset, center.y)

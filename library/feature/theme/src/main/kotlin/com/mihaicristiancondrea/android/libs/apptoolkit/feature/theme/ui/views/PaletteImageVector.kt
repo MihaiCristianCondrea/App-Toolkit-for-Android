@@ -26,19 +26,18 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.group
 import androidx.compose.ui.graphics.vector.path
 import androidx.compose.ui.unit.dp
-
-private const val VP_W = 888f
-private const val VP_H = 678f
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.constants.PaletteImageConstants
 
 /**
  * Remembers the illustration using every resolved color as a key, so changes to any theme role
  * update the artwork.
+ *
+ * Keep skin color independent of the theme to preserve the character's appearance.
  */
 @Composable
 fun rememberPaletteImageVector(): ImageVector {
     val colorScheme = MaterialTheme.colorScheme
 
-    // Keep skin color independent of the theme to preserve the character's appearance.
     val skin = Color(0xFFFAEED4)
     val hair = colorScheme.onSurfaceVariant
     val cloth = colorScheme.primary
@@ -89,9 +88,9 @@ private fun buildPalette(
     return ImageVector.Builder(
         name = "palette",
         defaultWidth = 100.dp,
-        defaultHeight = 100.dp * (VP_H / VP_W),
-        viewportWidth = VP_W,
-        viewportHeight = VP_H
+        defaultHeight = 100.dp * (PaletteImageConstants.VP_H / PaletteImageConstants.VP_W),
+        viewportWidth = PaletteImageConstants.VP_W,
+        viewportHeight = PaletteImageConstants.VP_H
     ).apply {
         group {
             path(fill = SolidColor(skin)) {

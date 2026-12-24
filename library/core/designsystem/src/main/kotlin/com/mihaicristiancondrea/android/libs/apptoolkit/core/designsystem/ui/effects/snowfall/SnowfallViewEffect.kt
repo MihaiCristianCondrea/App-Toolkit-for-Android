@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherViewEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.aospWeatherViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.snowfallFallback
 
 /**
@@ -40,6 +40,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
  * background, and clears [targetView]'s render effect whenever [enabled] becomes false, the system
  * animator duration scale reaches zero, or this composable leaves composition. On older devices,
  * software views or shader failure, draws the Canvas fallback in this composable's overlay.
+ *
+ * A new tone needs new particles: the fallback reads its colors when it is created.
  *
  * @param targetView The optional host content view to composite with the AOSP snow shader.
  * @param style Intensity and speed parameters mapped to the snow shader uniforms.
@@ -58,7 +60,7 @@ fun SnowfallViewEffect(
     val useFallback = if (targetView == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         true
     } else {
-        AospWeatherViewEffect(
+        aospWeatherViewEffect(
             targetView = targetView,
             style = style,
             enabled = enabled,
@@ -77,7 +79,6 @@ fun SnowfallViewEffect(
         )
     }
     if (useFallback) {
-        // A new tone needs new particles: the fallback reads its colors when it is created.
         key(darkSurface) {
             Box(modifier = Modifier.fillMaxSize().snowfallFallback(style = style, darkSurface = darkSurface))
         }

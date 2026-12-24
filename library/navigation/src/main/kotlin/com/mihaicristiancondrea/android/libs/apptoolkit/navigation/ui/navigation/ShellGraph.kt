@@ -155,11 +155,13 @@ class ShellGraph internal constructor(
         return transitions.resolve(destination.kind, destination.transition, layout)
     }
 
+    /**
+     * Tabs are matched by instance, like [tabIndexOf]: another instance of a tab's class is not a
+     * destination.
+     */
     private fun destinationOrNull(key: NavKey): Destination<*>? {
         if (key == ShellHomeScreen) return null
         val destination = destinations[key::class] ?: return null
-        // Tabs are matched by instance, like [tabIndexOf]: another instance of a tab's class is
-        // not a destination.
         if (destination.kind == DestinationKind.Tab && tabIndexOf(key) < 0) return null
         return destination
     }

@@ -21,6 +21,7 @@ import android.content.ComponentName
 import android.os.Build
 import android.service.quicksettings.TileService
 import androidx.annotation.CallSuper
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.TrackedTileConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
@@ -89,7 +90,7 @@ abstract class TrackedTileService : TileService(), KoinComponent {
      */
     protected fun <T> renderWhileListening(
         flow: Flow<T>,
-        action: String = DEFAULT_RENDER_ACTION,
+        action: String = TrackedTileConstants.DEFAULT_RENDER_ACTION,
         render: (T) -> Unit,
     ) {
         listeningJob?.cancel()
@@ -101,8 +102,8 @@ abstract class TrackedTileService : TileService(), KoinComponent {
                 diagnostics.recordNonFatal(
                     error,
                     attributes = mapOf(
-                        ATTR_ACTION to action,
-                        ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
+                        TrackedTileConstants.ATTR_ACTION to action,
+                        TrackedTileConstants.ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
                     ),
                 )
             }
@@ -132,8 +133,8 @@ abstract class TrackedTileService : TileService(), KoinComponent {
                 diagnostics.recordNonFatal(
                     error,
                     attributes = mapOf(
-                        ATTR_ACTION to action,
-                        ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
+                        TrackedTileConstants.ATTR_ACTION to action,
+                        TrackedTileConstants.ATTR_SERVICE to this@TrackedTileService.javaClass.simpleName,
                     ),
                 )
             }
@@ -142,11 +143,5 @@ abstract class TrackedTileService : TileService(), KoinComponent {
 
     private fun recordMembership(added: Boolean) {
         tilesRepository.recordTileMembership(ComponentName(this, javaClass).flattenToString(), added)
-    }
-
-    private companion object {
-        const val DEFAULT_RENDER_ACTION: String = "renderWhileListening"
-        const val ATTR_ACTION: String = "action"
-        const val ATTR_SERVICE: String = "service"
     }
 }

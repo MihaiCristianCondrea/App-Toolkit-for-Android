@@ -10,16 +10,26 @@ const errors = [];
 const warn = [];
 
 const LIMITS = { "title.txt": 30, "short-description.txt": 80, "full-description.txt": 4000 };
-// Graphics: exact sizes, or the screenshot rules (each side 320 to 3840 px, long side at most twice the short one).
+// Graphics: exact sizes, regular screenshots (320..3840 px, max 2:1 side ratio),
+// and optional foldable sets (3..8 images, 960..3840 px per side, 8 MB, required ratios).
 const GRAPHICS = {
   icon: { exact: [512, 512], max: 1, min: 1 },
   "feature-graphic": { exact: [1024, 500], max: 1, min: 1 },
+  // Only for an app published on Android TV.
+  "tv-banner": { exact: [1280, 720], max: 1, min: 0 },
   "phone-screenshots": { screenshot: true, max: 8, min: 2 },
+  "foldable-screenshots": { screenshot: true, foldable: true, max: 8, min: 0 },
   "tablet-screenshots": { screenshot: true, max: 8, min: 0 },
   "desktop-screenshots": { screenshot: true, max: 8, min: 0 },
 };
 
 // PNG colour type 4 or 6 carries an alpha channel; Play wants screenshots and the feature graphic without one.
+const foldableRatios = new Map([
+  ["1:1", [1, 1]], ["4:3", [4, 3]], ["10:16", [10, 16]],
+  ["3:4", [3, 4]], ["16:10", [16, 10]], ["16:9", [16, 9]], ["9:16", [9, 16]],
+]);
+const foldableRatio = (w, h) =>
+  [...foldableRatios].find(([, [rw, rh]]) => w * rh === h * rw)?.[0] ?? null;
 const pngAlpha = (file) => { const b = readFileSync(file); return b.toString("ascii", 1, 4) === "PNG" && [4, 6].includes(b[25]); };
 
 const pngSize = (file) => {
@@ -66,20 +76,33 @@ for (const [name, dir] of targets) {
       const gdir = join(graphics, kind);
       const files = existsSync(gdir) ? readdirSync(gdir).filter((f) => /\.(png|jpe?g)$/i.test(f)) : [];
       if (files.length < rule.min && name === "default") errors.push(`${tag}/${kind}: ${files.length} image(s), at least ${rule.min} needed`);
+      if (rule.foldable && files.length > 0 && files.length < 3) errors.push(`${tag}/${kind}: ${files.length} image(s), a foldable set needs 3 to 8`);
       if (files.length > rule.max) errors.push(`${tag}/${kind}: ${files.length} images, Play allows ${rule.max}`);
+      const foldablePresent = new Set();
       for (const f of files) {
         const size = pngSize(join(gdir, f));
         if (!size) { errors.push(`${tag}/${kind}/${f}: not a PNG or JPEG`); continue; }
         const [w, h] = size;
         if (rule.exact && (w !== rule.exact[0] || h !== rule.exact[1])) errors.push(`${tag}/${kind}/${f}: ${w}x${h}, must be ${rule.exact.join("x")}`);
         if (kind === "icon" && statSync(join(gdir, f)).size > 1024 * 1024) errors.push(`${tag}/icon/${f}: larger than 1024 KB`);
-        if (kind !== "icon" && pngAlpha(join(gdir, f))) (kind === "phone-screenshots" || kind === "feature-graphic" ? errors : warn).push(`${tag}/${kind}/${f}: has an alpha channel, Play wants 24-bit PNG or JPEG`);
+        if (rule.foldable && statSync(join(gdir, f)).size > 8 * 1024 * 1024) errors.push(`${tag}/${kind}/${f}: larger than 8 MB`);
+        if (kind !== "icon" && pngAlpha(join(gdir, f))) (kind === "phone-screenshots" || kind === "feature-graphic" || rule.foldable ? errors : warn).push(`${tag}/${kind}/${f}: has an alpha channel, Play wants 24-bit PNG or JPEG`);
         if (kind === "phone-screenshots" && Math.min(w, h) < 1080) warn.push(`${tag}/${kind}/${f}: under 1080 px, not eligible for Play's promotion surfaces`);
-        if (rule.screenshot) {
+        if (rule.foldable) {
+          if (Math.min(w, h) < 960 || Math.max(w, h) > 3840) errors.push(`${tag}/${kind}/${f}: ${w}x${h}, both sides must be 960 to 3840 px`);
+          const ratio = foldableRatio(w, h);
+          if (!ratio) errors.push(`${tag}/${kind}/${f}: ${w}x${h}, not an allowed foldable aspect ratio`);
+          else foldablePresent.add(ratio);
+        } else if (rule.screenshot) {
           if (Math.min(w, h) < 320 || Math.max(w, h) > 3840) errors.push(`${tag}/${kind}/${f}: ${w}x${h}, sides must be 320 to 3840 px`);
           if (Math.max(w, h) > 2 * Math.min(w, h)) errors.push(`${tag}/${kind}/${f}: ${w}x${h}, long side more than twice the short side`);
         }
       }
+      if (rule.foldable && files.length) for (const [ratio, posture] of [
+        ["1:1", "unfolded square inner screen"],
+        ["4:3", "unfolded wide landscape inner screen"],
+        ["10:16", "folded portrait outer screen"],
+      ]) if (!foldablePresent.has(ratio)) errors.push(`${tag}/${kind}: missing ${ratio} ${posture} screenshot`);
     }
     const alt = join(listing, locale, "alt-text.txt");
     if (existsSync(alt)) for (const line of readFileSync(alt, "utf8").split(/\r?\n/).filter(Boolean)) {

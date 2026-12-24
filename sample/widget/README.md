@@ -148,7 +148,7 @@ The widget restores the Paint Chips widget of Android 12's Easter egg (`android-
 - `appicons/data/local/AndroidWidgetAppsDataSource`: package icon lookups on IO and icon drawing on Default.
 - `appicons/data/remote/CoilWidgetIconDataSource`: shared Coil cache/network loading and software bitmaps.
 - `appicons/data/repositories/DefaultWidgetAppsRepository`: loads the full developer catalogue with bounded concurrent icon decoding, shared fallback bitmaps, and Toolkit `InstalledAppsRepository` launcher lookups.
-- `appicons/ui/constants/AppIconsWidgetDefaults`, `appicons/ui/models/AppIconsWidgetLayoutSpec`, and `appicons/ui/mappers/AppIconsWidgetLayoutMapper`: dp-driven adaptive layout tokens, column and label breakpoints, and icon size clamping.
+- `appicons/ui/constants/AppIconsWidgetConstants` (preference keys and freshness window), `appicons/ui/models/AppIconsWidgetLayoutSpec`, and `appicons/ui/mappers/AppIconsWidgetLayoutMapper`: dp-driven adaptive layout tokens, column and label breakpoints, and icon size clamping.
 - `appicons/ui/views/components/`: `AppIconsWidgetHeader`, `AppIconsWidgetGrid`, `AppIconsWidgetItem`, `AppIconsWidgetLoading`, `AppIconsWidgetEmpty`, and `AppIconsWidgetError`.
 - `appicons/ui/mappers/WidgetAppMappers`: loaded data to render entries, install state, and launch/store destinations.
 - `appicons/ui/extensions/GlanceModifierExtensions`: the icon's launch action.

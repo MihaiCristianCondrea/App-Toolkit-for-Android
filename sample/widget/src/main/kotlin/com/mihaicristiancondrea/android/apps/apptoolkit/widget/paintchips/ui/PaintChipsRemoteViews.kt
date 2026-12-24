@@ -50,11 +50,12 @@ internal fun paintChipsRemoteViews(context: Context): RemoteViews = RemoteViews(
  *
  * Colours are passed as resources, not resolved values, so the launcher resolves them when it draws
  * the widget and the chips follow wallpaper and theme changes without an update from the app.
+ *
+ * A launcher may apply the same actions twice; start from an empty grid so no chip repeats.
  */
 @RequiresApi(Build.VERSION_CODES.S)
 internal fun paintChipsGridRemoteViews(context: Context, grid: PaintChipsGrid): RemoteViews {
     val views = RemoteViews(context.packageName, R.layout.paint_chips_grid)
-    // A launcher may apply the same actions twice; start from an empty grid so no chip repeats.
     views.removeAllViews(R.id.paint_chips_grid)
     views.setInt(R.id.paint_chips_grid, "setRowCount", grid.shades.size)
     views.setInt(R.id.paint_chips_grid, "setColumnCount", grid.palettes.size)

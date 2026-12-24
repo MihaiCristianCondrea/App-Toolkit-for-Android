@@ -18,6 +18,9 @@
     <string name="components_button_outlined">আউটলাইনযুক্ত বোতাম</string>
     <string name="components_button_primary">প্রাথমিক বোতাম</string>
     <string name="components_button_text">টেক্সট বোতাম</string>
+    <string name="components_button_group_loading">লোডিং বোতাম</string>
+    <string name="components_button_loading_wavy">ঢেউখেলানো লোডিং</string>
+    <string name="components_button_loading_smooth">মসৃণ লোডিং</string>
     <string name="components_button_tonal">টোনাল বোতাম</string>
     <string name="components_checkbox_summary">ঐচ্ছিক সারাংশসহ চেকবক্স দেখায়।</string>
     <string name="components_checkbox_title">চেকবক্স পছন্দ</string>

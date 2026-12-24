@@ -17,11 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.constants.CounterToolOperationNames
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.constants.CounterToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
@@ -39,7 +39,7 @@ class CounterToolViewModel(
 ) : LoggedScreenViewModel<CounterToolUiState, CounterToolEvent>(
     initialState = CounterToolUiState(),
     telemetryRepository = telemetryRepository,
-    screenName = MEASURE_SCREEN.name,
+    screenName = AppScreenTracking.Screens.MEASURE.name,
     viewModelName = "CounterToolViewModel",
 ) {
     private val usage = ToolUsageTracker(

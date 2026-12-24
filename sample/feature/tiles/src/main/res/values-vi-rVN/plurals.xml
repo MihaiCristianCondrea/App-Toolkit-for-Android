@@ -16,10 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="other">Công cụ %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="other">%d lựa chọn · Mở vòng quay</item>
     </plurals>

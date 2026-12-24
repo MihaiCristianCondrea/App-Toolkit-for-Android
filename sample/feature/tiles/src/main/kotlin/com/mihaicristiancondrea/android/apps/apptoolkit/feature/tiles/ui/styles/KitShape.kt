@@ -24,6 +24,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.KitShapeConstants
 import kotlin.math.PI
 import kotlin.math.abs
 import kotlin.math.cos
@@ -41,8 +42,8 @@ import kotlin.math.sin
 internal class KitShape private constructor(private val radius: (Double) -> Double) : Shape {
     /** The outline on a unit box, computed once per shape. */
     private val points: List<Offset> by lazy {
-        val raw = List(SAMPLES) { index ->
-            val t = index.toDouble() / SAMPLES * 2 * PI
+        val raw = List(KitShapeConstants.SAMPLES) { index ->
+            val t = index.toDouble() / KitShapeConstants.SAMPLES * 2 * PI
             val r = radius(t)
             r * cos(t) to r * sin(t)
         }
@@ -63,7 +64,6 @@ internal class KitShape private constructor(private val radius: (Double) -> Doub
         )
 
     companion object {
-        private const val SAMPLES = 180
 
         private fun polygon(sides: Int, t: Double): Double {
             val segment = 2 * PI / sides

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.contracts.ProtractorToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -34,7 +35,7 @@ class ProtractorToolViewModelTest {
 
     @Test
     fun `protractor validates angles and retains its angle on dismiss`() {
-        val viewModel = ProtractorToolViewModel(FakeTelemetryRepository())
+        val viewModel = ProtractorToolViewModel(FakeTelemetryRepository(), savedStateHandle = SavedStateHandle())
         viewModel.onEvent(ProtractorToolEvent.AngleChanged(45f))
         viewModel.onEvent(ProtractorToolEvent.AngleChanged(Float.NaN))
         assertEquals(45f, viewModel.state.value.angle)
@@ -49,7 +50,7 @@ class ProtractorToolViewModelTest {
     @Test
     fun `protractor reports use once per opening`() {
         val telemetry = FakeTelemetryRepository()
-        val viewModel = ProtractorToolViewModel(telemetry)
+        val viewModel = ProtractorToolViewModel(telemetry, savedStateHandle = SavedStateHandle())
         viewModel.onEvent(ProtractorToolEvent.AngleChanged(30f))
         viewModel.onEvent(ProtractorToolEvent.AngleChanged(60f))
         assertEquals(1, telemetry.loggedEvents.count { it.name == "tool_used" })

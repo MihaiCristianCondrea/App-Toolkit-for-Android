@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits
 
 import androidx.lifecycle.ViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenVisitStoreConstants
 
 /** Holds one destination's [ScreenVisitTracker]s, one per screen it shows. */
 internal class ScreenVisits : ViewModel() {
@@ -26,9 +27,4 @@ internal class ScreenVisits : ViewModel() {
 
     fun trackerFor(screen: TrackedScreen): ScreenVisitTracker =
         trackers.getOrPut(screen) { ScreenVisitTracker(screen) }
-
-    companion object {
-        const val VIEW_MODEL_KEY: String =
-            "com.mihaicristiancondrea.android.libs.apptoolkit.ScreenVisits"
-    }
 }

@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenVisitStoreConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
@@ -92,6 +93,8 @@ import kotlinx.coroutines.flow.first
  * screen with nothing that loads passes none, and a screen with several loading sections passes
  * the one that says how the screen is doing, or a status of its own.
  *
+ * Watches the screen's scrolling, so rows a scroll brings in appear rather than enter.
+ *
  * @param screen the stable name and class reported for this screen.
  * @param status what the screen shows now, such as its main `Loadable`, or null.
  * @param viewModel whose queued messages are shown through the surrounding Toolkit scaffold. A
@@ -130,7 +133,6 @@ fun ScreenHost(
         ScaffoldFabs(fabs)
     }
     CompositionLocalProvider(LocalScreenEntrance provides entrance, LocalScreenVisit provides tracker) {
-        // Watches the screen's scrolling, so rows a scroll brings in appear rather than enter.
         Box(Modifier.nestedScroll(entrance.scrollWatcher), propagateMinConstraints = true) {
             content()
         }
@@ -140,6 +142,14 @@ fun ScreenHost(
     }
 }
 
+/**
+ * Adding the observer replays the events up to the current state, so a screen composed while
+ * already resumed starts its visit here.
+ *
+ * The entrance may begin before the transition ends: once the screen is started and the cue
+ * reached, its content arrives as the screen lands. After the first resume, resuming alone settles
+ * it, so a screen under an overlay does not start entering.
+ */
 @Composable
 private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntrance, status: TrackedStatus?) {
     val telemetry: AnalyticsReporter = LocalTelemetry.current
@@ -163,8 +173,6 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
                 else -> Unit
             }
         }
-        // Adding the observer replays the events up to the current state, so a screen composed
-        // while already resumed starts its visit here.
         lifecycleOwner.lifecycle.addObserver(observer)
         onDispose {
             lifecycleOwner.lifecycle.removeObserver(observer)
@@ -175,9 +183,6 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
     LaunchedEffect(tracker, label) { tracker.onStatus(currentStatus, currentTelemetry) }
     val cue: EntranceCue? = LocalEntranceCue.current
     if (cue != null) {
-        // The entrance may begin before the transition ends: once the screen is started and the
-        // cue reached, its content arrives as the screen lands. After the first resume, resuming
-        // alone settles it, so a screen under an overlay does not start entering.
         LaunchedEffect(lifecycleOwner, cue, entrance) {
             lifecycleOwner.lifecycle.currentStateFlow.collectLatest { state ->
                 if (!entrance.resumed && state.isAtLeast(Lifecycle.State.STARTED)) {
@@ -198,7 +203,7 @@ private fun TrackScreenVisits(tracker: ScreenVisitTracker, entrance: ScreenEntra
 private fun rememberScreenVisitTracker(screen: TrackedScreen): ScreenVisitTracker {
     val owner = LocalViewModelStoreOwner.current
     return if (owner != null) {
-        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = ScreenVisits.VIEW_MODEL_KEY) {
+        val holder: ScreenVisits = viewModel(viewModelStoreOwner = owner, key = ScreenVisitStoreConstants.VIEW_MODEL_KEY) {
             ScreenVisits()
         }
         remember(holder, screen) { holder.trackerFor(screen) }

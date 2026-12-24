@@ -18,6 +18,9 @@
     <string name="components_button_outlined">रूपरेखित बटन</string>
     <string name="components_button_primary">प्राथमिक बटन</string>
     <string name="components_button_text">टेक्स्ट बटन</string>
+    <string name="components_button_group_loading">लोड होते बटन</string>
+    <string name="components_button_loading_wavy">लहरदार लोडिंग</string>
+    <string name="components_button_loading_smooth">सपाट लोडिंग</string>
     <string name="components_button_tonal">टोनल बटन</string>
     <string name="components_checkbox_summary">वैकल्पिक सारांश के साथ चेकबॉक्स दिखाता है।</string>
     <string name="components_checkbox_title">चेकबॉक्स प्राथमिकता</string>

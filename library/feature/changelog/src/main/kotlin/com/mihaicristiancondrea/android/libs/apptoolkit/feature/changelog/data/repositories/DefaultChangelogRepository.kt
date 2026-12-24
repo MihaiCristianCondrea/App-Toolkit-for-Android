@@ -21,6 +21,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.d
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.appChangelogUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.network.data.remote.mappers.toNetworkException
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.constants.ChangelogErrorConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.ChangelogRemoteDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.mappers.toChangelogReleases
@@ -56,7 +57,7 @@ class DefaultChangelogRepository(
     private suspend fun fetchChangelogMarkdown(packageName: String): String {
         if (packageName.isBlank()) {
             return getLegacyChangelog(
-                reason = LegacyReason.BLANK_PACKAGE,
+                reason = ChangelogErrorConstants.BLANK_PACKAGE,
                 packageName = packageName,
             )
         }
@@ -68,7 +69,7 @@ class DefaultChangelogRepository(
             ),
         )
         if (primary.status == HttpStatusCode.NotFound) {
-            return getLegacyChangelog(reason = LegacyReason.NOT_FOUND, packageName = packageName)
+            return getLegacyChangelog(reason = ChangelogErrorConstants.NOT_FOUND, packageName = packageName)
         }
         return primary.bodyOrThrow()
     }
@@ -87,10 +88,5 @@ class DefaultChangelogRepository(
     private fun MarkdownResponseDto.bodyOrThrow(): String {
         status.toNetworkException()?.let { failure -> throw failure }
         return body
-    }
-
-    private object LegacyReason {
-        const val BLANK_PACKAGE: String = "blank_package"
-        const val NOT_FOUND: String = "not_found"
     }
 }

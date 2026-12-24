@@ -163,6 +163,8 @@ class SupportViewModel(
      * Launches Play's purchase sheet and keeps the donation buttons disabled until a result arrives,
      * or for [BillingLaunchTimeout] when Play never answers. The [activity] reference is dropped
      * once Play has it, so the wait cannot keep a destroyed activity alive.
+     *
+     * The sheet may still be open, so keep the checkout and report its result when it arrives.
      */
     private fun donate(activity: Activity, productId: String) {
         if (!activity.isAvailableAt(minimumState = Lifecycle.State.RESUMED) || currentState.isBillingInProgress) return
@@ -200,7 +202,6 @@ class SupportViewModel(
                     details = details,
                 )
                 delay(BillingLaunchTimeout)
-                // The sheet may still be open, so keep the checkout and report its result when it arrives.
                 setState { copy(isBillingInProgress = false) }
             }
         }

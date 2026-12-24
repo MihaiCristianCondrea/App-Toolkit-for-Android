@@ -226,10 +226,6 @@ Use `traceable-code` during implementation and as a final code-style review. Bef
 
 For substantial or risky changes, use `ponytail-review` to examine correctness, security, edge cases, tests, performance, and unnecessary complexity. Code-style review does not replace compilation or functional testing.
 
-### Substantial verification work
-
-Use [Unlazy](.agents/skills/third-party/Leonxlnx/unlazy/SKILL.md) when a task needs an explicit acceptance ledger, such as a multi-stage migration or an exhaustive audit. Keep the project's own test commands and approval boundaries. Read [Unlazy's security guidance](.agents/skills/third-party/Leonxlnx/unlazy/SECURITY.md) before using an inherited ledger. Hook installation and delegated execution require explicit authorization.
-
 ### Analytics
 
 Use `ga4-app-analytics` when implementing, reviewing, or changing analytics instrumentation.
@@ -681,7 +677,9 @@ Do not enforce a fixed section count when the module needs additional sections s
 
 ## KDoc and comments
 
-Apply `writing-style` to public API KDoc, meaningful internal operations and inline comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
+Apply `writing-style` to public API KDoc and meaningful internal operations. Kotlin code uses KDoc only, never `//` comments. Include inherited documentation and the owning module's flow chart in review when the affected code changes. Use the configured Dokka checks for published modules.
+
+Resource, layout and manifest XML carries no comments apart from the file's license header. Put a reason worth keeping in the owning module's `README.md`. A script that generates XML must not write comments either.
 
 ## Repository-level docs
 
@@ -767,6 +765,19 @@ test
 ```
 
 These are examples. Run only tasks that actually exist in the current project.
+
+### Lint findings
+
+Fix the cause of a lint warning. Look up the current recommended API or structure first, and search the whole project for the same pattern. Do not add a baseline.
+
+Suppress only when no fix exists, on the smallest scope that works: the attribute, element or function, never a whole file or issue.
+
+* `tools:ignore="VectorRaster"` and the warning about long vector paths are accepted in drawable XML.
+* A resource that replaces a library's resource of the same name may carry `tools:ignore="UnusedResources"`.
+* Do not add a `lint.xml`. When a finding is inside a third-party artifact, update the artifact; if its newest release still has it, leave the finding and note it in the owning module's `README.md`.
+* When Android Studio and Gradle lint disagree, follow Android Studio. The plural form `many` is the known case; see the `android-localization` skill.
+
+Record the reason for any other suppression in the owning module's `README.md`, or in KDoc for Kotlin.
 
 ### App Toolkit
 

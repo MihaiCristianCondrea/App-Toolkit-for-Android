@@ -20,8 +20,8 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.ef
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.SnowfallConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.ParticleSimulation
-import kotlin.math.PI
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.random.Random
@@ -86,6 +86,8 @@ internal class SnowfallSimulation(
      * Flakes start spread over the whole height, so the first frame already looks like snow that has
      * been falling, rather than a curtain dropping in from the top.
      *
+     * Size decides depth: bigger flakes are "closer", so they fall faster and are more opaque.
+     *
      * @param pxPerDp Screen density, so sizes and speeds are the same physical size on every device.
      */
     override fun resize(widthPx: Int, heightPx: Int, pxPerDp: Float) {
@@ -110,27 +112,26 @@ internal class SnowfallSimulation(
         val minRadius = style.minSize.value * pxPerDp / 2f
         val maxRadius = style.maxSize.value * pxPerDp / 2f
         val speed = style.speed.coerceAtLeast(0f)
-        windPxPerMs = style.wind.coerceIn(-1f, 1f) * WIND_DP_PER_SECOND * pxPerDp / MILLIS_PER_SECOND
+        windPxPerMs = style.wind.coerceIn(-1f, 1f) * SnowfallConstants.WIND_DP_PER_SECOND * pxPerDp / SnowfallConstants.MILLIS_PER_SECOND
 
         for (index in 0 until count) {
-            // Size decides depth: bigger flakes are "closer", so they fall faster and are more opaque.
             val depth = random.nextFloat()
             radius[index] = minRadius + (maxRadius - minRadius) * depth
-            fallSpeed[index] = (MIN_FALL_DP_PER_SECOND + FALL_RANGE_DP_PER_SECOND * depth) *
-                speed * pxPerDp / MILLIS_PER_SECOND
+            fallSpeed[index] = (SnowfallConstants.MIN_FALL_DP_PER_SECOND + SnowfallConstants.FALL_RANGE_DP_PER_SECOND * depth) *
+                speed * pxPerDp / SnowfallConstants.MILLIS_PER_SECOND
             val opacity = style.minAlpha + (style.maxAlpha - style.minAlpha) * depth
-            swayAmplitude[index] = (MIN_SWAY_DP + random.nextFloat() * SWAY_RANGE_DP) * pxPerDp
-            swayPhase[index] = random.nextFloat() * TWO_PI
-            swayFrequency[index] = (MIN_SWAY_HZ + random.nextFloat() * SWAY_RANGE_HZ) * TWO_PI /
-                MILLIS_PER_SECOND
-            rotation[index] = random.nextFloat() * FULL_TURN_DEGREES
-            rotationSpeed[index] = (random.nextFloat() - 0.5f) * MAX_ROTATION_DEGREES_PER_MS
+            swayAmplitude[index] = (SnowfallConstants.MIN_SWAY_DP + random.nextFloat() * SnowfallConstants.SWAY_RANGE_DP) * pxPerDp
+            swayPhase[index] = random.nextFloat() * SnowfallConstants.TWO_PI
+            swayFrequency[index] = (SnowfallConstants.MIN_SWAY_HZ + random.nextFloat() * SnowfallConstants.SWAY_RANGE_HZ) * SnowfallConstants.TWO_PI /
+                SnowfallConstants.MILLIS_PER_SECOND
+            rotation[index] = random.nextFloat() * SnowfallConstants.FULL_TURN_DEGREES
+            rotationSpeed[index] = (random.nextFloat() - 0.5f) * SnowfallConstants.MAX_ROTATION_DEGREES_PER_MS
             val base = style.colors[random.nextInt(style.colors.size)]
             color[index] = base.copy(alpha = base.alpha * opacity)
             crystal[index] = when (style.shape) {
                 SnowflakeShape.Dots -> false
                 SnowflakeShape.Crystals -> true
-                SnowflakeShape.Mixed -> depth > MIXED_CRYSTAL_DEPTH && random.nextBoolean()
+                SnowflakeShape.Mixed -> depth > SnowfallConstants.MIXED_CRYSTAL_DEPTH && random.nextBoolean()
             }
             baseX[index] = random.nextFloat() * width
             y[index] = random.nextFloat() * height
@@ -142,20 +143,21 @@ internal class SnowfallSimulation(
      *
      * The step is clamped, so a frame that arrives late (after a pause, or a slow first frame) moves
      * the snow by one ordinary step instead of teleporting it.
+     *
+     * Re-enter above the top edge at a new column, so the pattern never visibly repeats.
      */
     override fun advance(elapsedMillis: Float) {
         if (!elapsedMillis.isFinite()) return
-        val step = elapsedMillis.coerceIn(0f, MAX_STEP_MILLIS)
+        val step = elapsedMillis.coerceIn(0f, SnowfallConstants.MAX_STEP_MILLIS)
         if (step == 0f) return
         for (index in 0 until flakeCount) {
             y[index] += fallSpeed[index] * step
             baseX[index] += windPxPerMs * step
-            swayPhase[index] = (swayPhase[index] + swayFrequency[index] * step) % TWO_PI
-            rotation[index] = (rotation[index] + rotationSpeed[index] * step) % FULL_TURN_DEGREES
+            swayPhase[index] = (swayPhase[index] + swayFrequency[index] * step) % SnowfallConstants.TWO_PI
+            rotation[index] = (rotation[index] + rotationSpeed[index] * step) % SnowfallConstants.FULL_TURN_DEGREES
 
             val margin = radius[index] + swayAmplitude[index]
             if (y[index] - radius[index] > height) {
-                // Re-enter above the top edge at a new column, so the pattern never visibly repeats.
                 y[index] = -radius[index]
                 baseX[index] = random.nextFloat() * width
             }
@@ -177,25 +179,7 @@ internal class SnowfallSimulation(
     private fun flakeCountFor(widthPx: Int, heightPx: Int, pxPerDp: Float): Int {
         if (widthPx <= 0 || heightPx <= 0 || !pxPerDp.isFinite() || pxPerDp <= 0f) return 0
         val areaDp = (widthPx / pxPerDp) * (heightPx / pxPerDp)
-        val wanted = (areaDp * style.density.coerceIn(0f, 1f) * FLAKES_PER_SQUARE_DP).roundToInt()
+        val wanted = (areaDp * style.density.coerceIn(0f, 1f) * SnowfallConstants.FLAKES_PER_SQUARE_DP).roundToInt()
         return wanted.coerceAtMost(style.maxFlakes)
-    }
-
-    private companion object {
-        /** About 70 flakes on a phone-sized screen at the default density. */
-        const val FLAKES_PER_SQUARE_DP: Float = 0.00055f
-        const val MIN_FALL_DP_PER_SECOND: Float = 28f
-        const val FALL_RANGE_DP_PER_SECOND: Float = 52f
-        const val WIND_DP_PER_SECOND: Float = 40f
-        const val MIN_SWAY_DP: Float = 4f
-        const val SWAY_RANGE_DP: Float = 14f
-        const val MIN_SWAY_HZ: Float = 0.05f
-        const val SWAY_RANGE_HZ: Float = 0.15f
-        const val MAX_ROTATION_DEGREES_PER_MS: Float = 0.06f
-        const val MIXED_CRYSTAL_DEPTH: Float = 0.7f
-        const val MAX_STEP_MILLIS: Float = 50f
-        const val MILLIS_PER_SECOND: Float = 1000f
-        const val FULL_TURN_DEGREES: Float = 360f
-        const val TWO_PI: Float = (2 * PI).toFloat()
     }
 }

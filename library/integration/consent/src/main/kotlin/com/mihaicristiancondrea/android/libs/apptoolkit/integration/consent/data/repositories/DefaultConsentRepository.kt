@@ -100,6 +100,8 @@ class DefaultConsentRepository(
      * waiting, but the round trip, and UMP's operation within it, stay tracked until UMP answers, so
      * a later request joins or waits for it rather than overlapping it. No failure changes the
      * stored or applied consent.
+     *
+     * A distinct request needs its own result, but must wait for the active SDK operation.
      */
     override suspend fun requestConsent(
         host: ConsentHost,
@@ -144,7 +146,6 @@ class DefaultConsentRepository(
                 return
             }
 
-            // A distinct request needs its own result, but must wait for the active SDK operation.
             if (request.isHostAlive) {
                 request.result.join()
             } else {

@@ -1,127 +1,204 @@
-// Renders this listing's visuals from one source into every language: each strings/<locale>.json becomes
-// ../listing/<locale>/graphics/ (phone, tablet and desktop screenshots, feature graphic, icon) and
-// ../listing/<locale>/alt-text.txt. Review strips of the phone, tablet and desktop sets go to output/ (not committed).
-// Usage: node scripts/render.mjs [locale ...] [--preview]      CHROME_PATH selects the browser.
-import { createServer } from '../../../../../../ui/node_modules/vite/dist/node/index.js';
-import { chromium } from '../../../../../../ui/node_modules/playwright-core/index.mjs';
-import { fileURLToPath } from 'node:url';
-import { mkdir, writeFile, readFile, rm } from 'node:fs/promises';
-import { readdirSync, readFileSync, existsSync, mkdirSync } from 'node:fs';
-import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
-import path from 'node:path';
-import assert from 'node:assert/strict';
+// Renders this listing's Google Play graphics with Remotion, from one source into every language: each
+// strings/<locale>.json becomes ../listing/<locale>/graphics/ (phone, tablet, foldable and desktop screenshots,
+// feature graphic, icon) and ../listing/<locale>/alt-text.txt. Review strips go to output/ (not committed).
+// The Wear OS screenshots are device captures, not rendered: they stay in graphics/wear-os-screenshots/ and only get their alt text.
+// Usage: npm run render [-- locale ...] [--shot=N] [--only=tablet,foldable]. REMOTION_BROWSER (or CHROME_PATH) picks Chrome.
+import { bundle } from "@remotion/bundler";
+import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
+import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
-const root = fileURLToPath(new URL('../', import.meta.url));
-const listing = path.resolve(root, '..', 'listing');
-const marketing = path.resolve(root, '../../../../..');
-const wanted = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const locales = readdirSync(path.join(root, 'strings')).filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
+const root = fileURLToPath(new URL("../", import.meta.url));
+const listing = path.resolve(root, "..", "listing");
+const output = path.join(root, "output");
+const args = process.argv.slice(2);
+const shotArg = args.find((a) => a.startsWith("--shot="));
+const onlyShot = shotArg ? Number(shotArg.split("=")[1]) : null;
+const onlyArg = args.find((a) => a.startsWith("--only="));
+const ALL_GROUPS = ["phone", "tablet", "foldable", "desktop", "feature", "icon", "tv"];
+// The Android TV banner goes into the app, not the listing, so only --only=banner (npm run banner) renders it. xhdpi is 1x.
+const APP_RES = ["app", "sample/app"].map((app) => path.resolve(root, "../../../../../../..", app, "src/main/res")).find((dir) => existsSync(dir));
+const BANNERS = [["mdpi", 0.5], ["hdpi", 0.75], ["xhdpi", 1], ["xxhdpi", 1.5], ["xxxhdpi", 2]];
+const groups = new Set(onlyArg ? onlyArg.slice("--only=".length).split(",").map((g) => g.trim()).filter(Boolean) : ALL_GROUPS);
+for (const g of groups) if (![...ALL_GROUPS, "banner"].includes(g)) throw new Error(`Unknown --only group "${g}"`);
+const wanted = args.filter((a) => !a.startsWith("--"));
+const locales = (await readdir(path.join(root, "strings"))).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
   .filter((l) => !wanted.length || wanted.includes(l));
+const browserExecutable = process.env.REMOTION_BROWSER ?? process.env.CHROME_PATH ?? undefined;
+const chromiumOptions = { gl: "angle" };
 
-// News stories show their publishers' artwork from the live API, as the app does. A headless browser may not reach it,
-// so each image is downloaded once with curl (which honours the proxy) into output/images/ and served from there.
-const imageCache = path.join(root, 'output', 'images');
-const remoteImage = (url) => {
-  mkdirSync(imageCache, { recursive: true });
-  const file = path.join(imageCache, createHash('sha1').update(url).digest('hex'));
-  if (!existsSync(file)) execFileSync('curl', ['-sSfL', '-m', '60', '-o', file, url]);
-  const body = readFileSync(file);
-  const type = body.subarray(0, 4).toString('latin1') === 'RIFF' ? 'image/webp' : body[0] === 0x89 ? 'image/png' : 'image/jpeg';
-  return { body, type };
+const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public") });
+const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions });
+const still = async (id, inputProps, file, scale = 1) => {
+  const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, browserExecutable, chromiumOptions });
+  await mkdir(path.dirname(file), { recursive: true });
+  await renderStill({
+    composition,
+    serveUrl,
+    inputProps,
+    output: file,
+    scale,
+    puppeteerInstance: browser,
+    browserExecutable,
+    chromiumOptions,
+    imageFormat: "png",
+    timeoutInMilliseconds: 120000,
+  });
 };
 
-const server = await createServer({ configFile: false, root, publicDir: path.join(marketing, 'ui/public'),
-  server: { host: '127.0.0.1', port: 0, fs: { allow: [marketing] } } });
-await server.listen();
-const url = server.resolvedUrls.local[0];
-if (process.argv.includes('--preview')) {
-  console.log(`Preview: ${url}?locale=${locales[0]}`);
-} else {
-  let browser;
-  try {
-    browser = await chromium.launch({ headless: true, executablePath: process.env.CHROME_PATH || 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
-    const page = await browser.newPage({ viewport: { width: 8640, height: 1920 }, deviceScaleFactor: 1 });
-    const errors = [];
-    page.on('pageerror', (e) => errors.push(e.message));
-    await page.route(/^https?:\/\//, async (r) => {
-      if (r.request().url().startsWith(url)) return r.continue();
-      if (r.request().resourceType() === 'image') { const img = remoteImage(r.request().url()); return r.fulfill({ status: 200, contentType: img.type, body: img.body }); }
-      return r.abort();
-    });
-    const open = async (locale, shot) => {
-      await page.goto(`${url}?locale=${locale}&shot=${shot}`);
-      await page.waitForFunction(() => window.storeReady === true);
-      await page.evaluate(() => document.documentElement.setAttribute('data-export', ''));
-    };
+const flattenPngs = (rgbFiles, rgbaFiles = [], thirds = []) => {
+  execFileSync(process.platform === "win32" ? "python" : "python3", [
+    "-c",
+    [
+      "import json, os, sys, time",
+      "from PIL import Image",
+      "def save(path, mode):",
+      "    with Image.open(path) as im:",
+      "        im.load()",
+      "        out = im.convert(mode)",
+      "        if path in thirds: out = out.resize((im.width // 3, im.height // 3), Image.LANCZOS)",
+      "    tmp = path + '.tmp.png'",
+      "    out.save(tmp, optimize=True)",
+      "    for attempt in range(5):",
+      "        try:",
+      "            os.replace(tmp, path)",
+      "            break",
+      "        except OSError:",
+      "            if attempt == 4: raise",
+      "            time.sleep(0.2)",
+      "rgb, rgba, thirds = (json.loads(a) for a in sys.argv[1:4])",
+      "for p in rgb: save(p, 'RGB')",
+      "for p in rgba: save(p, 'RGBA')",
+    ].join("\n"),
+    JSON.stringify(rgbFiles),
+    JSON.stringify(rgbaFiles),
+    JSON.stringify(thirds),
+  ]);
+};
 
-    for (const locale of locales) {
-      const strings = JSON.parse(await readFile(path.join(root, 'strings', `${locale}.json`), 'utf8'));
-      const out = path.join(listing, locale, 'graphics');
-      for (const dir of ['phone-screenshots', 'tablet-screenshots', 'desktop-screenshots', 'feature-graphic', 'icon']) await rm(path.join(out, dir), { recursive: true, force: true });
-      const flatten = [];
+try {
+  await mkdir(output, { recursive: true });
+  if (groups.has("banner")) {
+    const files = BANNERS.map(([density]) => path.join(APP_RES, `drawable-${density}`, "tv_banner.png"));
+    for (const [i, [, scale]] of BANNERS.entries()) await still("TvBanner", {}, files[i], scale);
+    flattenPngs(files);
+    console.log(`rendered tv_banner.png for ${BANNERS.map(([d]) => d).join(", ")}`);
+    groups.delete("banner");
+    if (!groups.size) locales.length = 0;
+  }
+  for (const locale of locales) {
+    const strings = JSON.parse(await readFile(path.join(root, "strings", `${locale}.json`), "utf8"));
+    const out = path.join(listing, locale, "graphics");
 
-      await open(locale, 'panorama');
-      await mkdir(path.join(out, 'phone-screenshots'), { recursive: true });
+    if (onlyShot !== null) {
+      const s = strings.screenshots[onlyShot];
+      if (!s) throw new Error(`Unknown --shot=${onlyShot}`);
+      const file = path.join(out, "phone-screenshots", `${onlyShot + 1}-${s.id}.png`);
+      await still("PhoneShot", { locale, index: onlyShot }, file);
+      flattenPngs([file]);
+      console.log(`${locale}: rendered phone-screenshots/${onlyShot + 1}-${s.id}.png`);
+      continue;
+    }
+
+    const renderedDirs = [
+      ["phone", "phone-screenshots"],
+      ["tablet", "tablet-screenshots"],
+      ["foldable", "foldable-screenshots"],
+      ["desktop", "desktop-screenshots"],
+      ["feature", "feature-graphic"],
+      ["icon", "icon"],
+      ["tv", "tv-banner"],
+    ].filter(([g]) => groups.has(g)).map(([, d]) => d);
+    const flatten = [];
+    const shrink = [];
+    const rgbaFiles = [];
+
+    if (groups.has("phone")) {
+      // Phone: 1080 x 1920 each, cut from the panorama. PhoneShot fails the render if a caption covers over 20%.
       for (const [i, s] of strings.screenshots.entries()) {
-        const file = path.join(out, 'phone-screenshots', `${i + 1}-${s.id}.png`);
-        const el = page.locator(`[data-shot="${i + 1}"]`);
-        await el.screenshot({ path: file, animations: 'disabled' });
-        // Play: taglines take no more than 20% of the image.
-        const share = await el.evaluate((node) => {
-          const r = node.getBoundingClientRect();
-          const c = node.querySelector('.caption').getBoundingClientRect();
-          return (c.width * c.height) / (r.width * r.height);
-        });
-        assert.ok(share <= 0.2, `${file}: caption covers ${(share * 100).toFixed(1)}% of the image (Play allows 20%)`);
+        const file = path.join(out, "phone-screenshots", `${i + 1}-${s.id}.png`);
+        await still("PhoneShot", { locale, index: i }, file);
         flatten.push(file);
       }
-      await mkdir(path.join(root, 'output'), { recursive: true });
-      await page.locator('.pano').screenshot({ path: path.join(root, 'output', `panorama-${locale}.png`) });
-
-      for (const [shot, dir] of [['feature-graphic', 'feature-graphic'], ['icon', 'icon']]) {
-        await open(locale, shot);
-        await mkdir(path.join(out, dir), { recursive: true });
-        const file = path.join(out, dir, `${dir}.png`);
-        // The icon keeps its alpha: no page background behind it.
-        if (dir === 'icon') await page.evaluate(() => { document.documentElement.style.background = 'transparent'; document.body.style.background = 'transparent'; });
-        await page.locator(`[data-shot="${shot}"]`).screenshot({ path: file, omitBackground: dir === 'icon' });
-        if (dir !== 'icon') flatten.push(file);
-      }
-      // Tablet and desktop screenshots at 2x: 3840 x 2160 each (16:9), on the Fold and the Pixelbook Go.
-      const wide = await browser.newPage({ viewport: { width: 1920 * strings.tabletScreenshots.length, height: 1080 }, deviceScaleFactor: 2 });
-      wide.on('pageerror', (e) => errors.push(e.message));
-      await wide.route(/^https?:\/\//, async (r) => {
-        if (r.request().url().startsWith(url)) return r.continue();
-        if (r.request().resourceType() === 'image') { const img = remoteImage(r.request().url()); return r.fulfill({ status: 200, contentType: img.type, body: img.body }); }
-        return r.abort();
-      });
-      for (const [kind, list] of [['tablet', strings.tabletScreenshots], ['desktop', strings.desktopScreenshots]]) {
-        await wide.goto(`${url}?locale=${locale}&shot=${kind}`);
-        await wide.waitForFunction(() => window.storeReady === true);
-        await wide.evaluate(() => document.documentElement.setAttribute('data-export', ''));
-        await mkdir(path.join(out, `${kind}-screenshots`), { recursive: true });
-        for (const [i, s] of list.entries()) {
-          const file = path.join(out, `${kind}-screenshots`, `${i + 1}-${s.id}.png`);
-          await wide.locator(`[data-shot="${kind}-${i + 1}"]`).screenshot({ path: file, animations: 'disabled' });
-          flatten.push(file);
-        }
-        await wide.locator('.strip').screenshot({ path: path.join(root, 'output', `${kind}-strip-${locale}.png`), scale: 'css' });
-      }
-      await wide.close();
-      assert.deepEqual(errors, []);
-      // Play wants screenshots and the feature graphic as 24-bit PNG without alpha; the icon as 32-bit PNG.
-      execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-c',
-        'import sys\nfrom PIL import Image\nfor p in sys.argv[2:]: Image.open(p).convert("RGB").save(p, optimize=True)\nImage.open(sys.argv[1]).convert("RGBA").save(sys.argv[1])',
-        path.join(out, 'icon', 'icon.png'), ...flatten]);
-      // One line per screenshot: its path under graphics/, a tab, its alt text (Play allows 140 characters).
-      const alt = [['phone', strings.screenshots], ['tablet', strings.tabletScreenshots], ['desktop', strings.desktopScreenshots]]
-        .flatMap(([kind, list]) => list.map((s, i) => `${kind}-screenshots/${i + 1}-${s.id}.png\t${s.alt}`));
-      await writeFile(path.join(listing, locale, 'alt-text.txt'), alt.join('\n') + '\n');
-      console.log(`${locale}: ${strings.screenshots.length} phone, ${strings.tabletScreenshots.length} tablet and ${strings.desktopScreenshots.length} desktop screenshots, feature graphic, icon. No page errors.`);
+      await still("PhonePanorama", { locale }, path.join(output, `panorama-${locale}.png`), 0.5);
     }
-  } finally {
-    await browser?.close();
-    await server.close();
+
+    // Tablet and desktop: 1920 x 1080 laid out, rendered at 2x (3840 x 2160).
+    for (const [kind, list, id] of [["tablet", strings.tabletScreenshots, "Tablet"], ["desktop", strings.desktopScreenshots, "Desktop"]]) {
+      if (!groups.has(kind)) continue;
+      for (const [i, s] of list.entries()) {
+        const file = path.join(out, `${kind}-screenshots`, `${i + 1}-${s.id}.png`);
+        await still(`${id}Shot`, { locale, kind, index: i }, file, 2);
+        flatten.push(file);
+      }
+    }
+
+    if (groups.has("foldable")) {
+      const foldableStillFor = {
+        "4:3": ["FoldableShot4x3", 2],
+        "1:1": ["FoldableShot1x1", 2],
+        "10:16": ["FoldableShot10x16", 1],
+      };
+      for (const [i, s] of strings.foldableScreenshots.entries()) {
+        const spec = foldableStillFor[s.aspect];
+        if (!spec) throw new Error(`Unknown foldable aspect "${s.aspect}"`);
+        const [compId, scale] = spec;
+        const file = path.join(out, "foldable-screenshots", `${i + 1}-${s.id}.png`);
+        await still(compId, { locale, index: i }, file, scale);
+        flatten.push(file);
+      }
+    }
+
+    if (groups.has("feature")) {
+      const feature = path.join(out, "feature-graphic", "feature-graphic.png");
+      // Drawn at 3x and scaled down, so the small text on the phones stays sharp at 1024 x 500.
+      await still("FeatureGraphic", { locale }, feature, 3);
+      shrink.push(feature);
+      flatten.push(feature);
+      // As Play crops it to 16:9 in search results, for review.
+      await still("FeatureCrop", { locale }, path.join(output, `feature-graphic-16x9-${locale}.png`));
+    }
+    if (groups.has("icon")) {
+      const icon = path.join(out, "icon", "icon.png");
+      await still("Icon", {}, icon);
+      rgbaFiles.push(icon);
+    }
+
+    if (groups.has("tv")) {
+      // Play's own copy of the banner, 1280 x 720, required for an app on Android TV.
+      const banner = path.join(out, "tv-banner", "tv-banner.png");
+      await still("TvBanner", {}, banner, 4);
+      flatten.push(banner);
+    }
+
+    if (flatten.length || rgbaFiles.length) flattenPngs(flatten, rgbaFiles, shrink);
+    // Only after every image rendered: drop the images a renamed or removed screenshot left behind.
+    const written = new Set([...flatten, ...rgbaFiles].map((f) => path.resolve(f)));
+    for (const dir of renderedDirs) {
+      for (const file of await readdir(path.join(out, dir))) {
+        const full = path.resolve(out, dir, file);
+        if (file.endsWith(".png") && !written.has(full)) await rm(full);
+      }
+    }
+    // One line per screenshot: its path under graphics/, a tab, its alt text (Play allows 140 characters).
+    const alt = [
+      ["phone", strings.screenshots],
+      ["tablet", strings.tabletScreenshots],
+      ["foldable", strings.foldableScreenshots],
+      ["desktop", strings.desktopScreenshots],
+    ]
+      .flatMap(([kind, list]) => list.map((s, i) => `${kind}-screenshots/${i + 1}-${s.id}.png\t${s.alt}`))
+      .concat((strings.wearScreenshots ?? []).map((s) => `wear-os-screenshots/${s.file}\t${s.alt}`));
+    await writeFile(path.join(listing, locale, "alt-text.txt"), alt.join("\n") + "\n");
+    console.log(
+      `${locale}: rendered [${[...groups].join(", ")}] (` +
+      `${strings.screenshots.length} phone, ${strings.tabletScreenshots.length} tablet, ` +
+      `${strings.foldableScreenshots.length} foldable, ${strings.desktopScreenshots.length} desktop).`,
+    );
   }
+} finally {
+  await browser.close({ silent: true });
 }

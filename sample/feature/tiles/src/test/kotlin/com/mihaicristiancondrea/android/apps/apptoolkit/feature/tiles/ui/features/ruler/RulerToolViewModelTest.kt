@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.preferences.FakeToolkitTilesPreferencesDataSource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
@@ -44,6 +45,7 @@ class RulerToolViewModelTest {
         val viewModel = RulerToolViewModel(
             repository = repository,
             telemetryRepository = FakeTelemetryRepository(),
+            savedStateHandle = SavedStateHandle(),
         )
 
         viewModel.onEvent(RulerToolEvent.MarkerMoved(position = 1.4f))

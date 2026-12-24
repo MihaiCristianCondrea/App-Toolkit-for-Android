@@ -51,6 +51,8 @@ import kotlinx.collections.immutable.ImmutableMap
 /**
  * The support page's list: the donation tiers bought through Google Play, the web ad link, and the
  * native ad when [adUnitId] is set.
+ *
+ * A native ad enters on its own once it loads, so its item does not.
  */
 @Composable
 internal fun SupportList(
@@ -155,7 +157,6 @@ internal fun SupportList(
             )
         }
         if (!adUnitId.isNullOrBlank()) {
-            // A native ad enters on its own once it loads, so its item does not.
             item(key = "support_native_ad") {
                 SupportNativeAdCard(
                     modifier = Modifier

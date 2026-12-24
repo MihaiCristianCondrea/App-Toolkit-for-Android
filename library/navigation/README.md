@@ -23,7 +23,7 @@ Every source file is under the `ui` package:
 - State holders, in `ui.states`: `ShellSearch`, `ArticleTopBarHost` and `FrameScrollTint`.
 - Composition effects, in `ui.effects`: `ShellBackHandler`, `ScaffoldArticleTopBar`, `FollowScrollWithFrameTint`, `isTopLevelPage`, `rememberShellLayoutInfo` and `rememberDeviceCornerShape`.
 - Extensions, in `ui.extensions`: `readingProgress()` for `ScrollState` and `LazyListState`, the shell metadata read from a `NavEntry`, and the motion helpers for `Rect`.
-- Fixed sizes and timings, in `ui.constants`: `ArticleTopBarConstants` (public `READING_PROGRESS_HEIGHT`), and the internal `ListDetailConstants`, `ShellMotionConstants` and `ActivityMotionConstants`.
+- Fixed ratios and timings, all internal, in `ui.constants`: `ArticleTopBarConstants`, `ListDetailConstants`, `ShellMotionConstants` and `ActivityMotionConstants`.
 - The article app bar a screen declares: `ArticleTopBarHost`, `ScaffoldArticleTopBar`, the compact title and reading progress line every bar draws for it (`ArticleTopBarTitle`, `ArticleReadingProgress`), and `readingProgress()`. It is here, not in `:library:core:ui`, because the list-detail scene draws it too.
 - `data.models.ShellCapabilities`, the facts declared by the host graph and layout policy.
 - Shared `CompositionLocal` contracts, in `ui.compositions` (one file each): `LocalPageKey`, `LocalShellGraph`, `LocalShellNavigator`, `LocalShellSearch`, `LocalShellCapabilities`, `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`, `LocalBesideNavigationTransitions`, `LocalShellLayout`, `LocalShellMotion`, and `LocalPaneRole`.
@@ -136,7 +136,7 @@ An app built on the whole Toolkit calls `toolkitGraph { }` instead, which adds t
 - All 12 navigation `CompositionLocal`s live in `ui.compositions` (one declaration file each): `LocalShellNavigator`, `LocalShellGraph`, `LocalPageKey`, `LocalShellSearch`, `LocalShellCapabilities`, `LocalPaneRole`, `LocalShellLayout`, `LocalShellMotion`, `LocalTopBarScrollMode`, `LocalArticleTopBarHost`, `LocalBesideNavigation`, and `LocalBesideNavigationTransitions`. While the shared colour beside the navigation follows scrolling, `BesideNavigation.scrollTint` is a `FrameScrollTint`, and app bars join it with `FollowScrollWithFrameTint`, saying how far to tint as a `FrameTint`: the one on top decides, pages above the tabs. `LocalBesideNavigationTransitions` and `besideNavigationTitle()` let the title of the tab's bar and of the page standing in for it grow or shrink into one another as one replaces the other in place. `ShellLayoutInfo` carries the layout drawn now and the content width in force.
 - `ShellCapabilities`, `ShellGraph.toShellCapabilities(policy)`, and `LocalShellCapabilities`, with `ShellLayoutPolicy.reachesBottomBar` and `reachesWideNavigation`. See [Capabilities](#capabilities).
 - `AppToolkitNavKey` and its keys. Their class names are part of saved state: renaming or moving one loses a restored back stack that held it.
-- `ScaffoldArticleTopBar`, `ArticleTopBarHost` (`isDeclared`, `isCompact`, `hasProgress`, `progress()`, `title`, `brand`, `brandContentDescription`), `LocalArticleTopBarHost`, `ArticleTopBarTitle`, `ArticleReadingProgress`, `ArticleTopBarConstants.READING_PROGRESS_HEIGHT` and `readingProgress()`.
+- `ScaffoldArticleTopBar`, `ArticleTopBarHost` (`isDeclared`, `isCompact`, `hasProgress`, `progress()`, `title`, `brand`, `brandContentDescription`), `LocalArticleTopBarHost`, `ArticleTopBarTitle`, `ArticleReadingProgress` and `readingProgress()`.
 
 ## Capabilities
 

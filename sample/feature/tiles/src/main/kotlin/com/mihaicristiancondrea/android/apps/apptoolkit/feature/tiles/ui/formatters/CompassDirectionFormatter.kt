@@ -19,23 +19,12 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.format
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.CompassDirectionConstants
 import kotlin.math.roundToInt
 
 /** The compass point the heading is closest to, such as "Northwest". */
 @Composable
 internal fun compassDirection(azimuth: Float): String {
     val heading = azimuth.roundToInt().mod(360)
-    return stringResource(id = DIRECTIONS[((heading + 22) / 45) % DIRECTIONS.size])
+    return stringResource(id = CompassDirectionConstants.DIRECTIONS[((heading + 22) / 45) % CompassDirectionConstants.DIRECTIONS.size])
 }
-
-private val DIRECTIONS = listOf(
-    R.string.tool_compass_north,
-    R.string.tool_compass_northeast,
-    R.string.tool_compass_east,
-    R.string.tool_compass_southeast,
-    R.string.tool_compass_south,
-    R.string.tool_compass_southwest,
-    R.string.tool_compass_west,
-    R.string.tool_compass_northwest,
-)

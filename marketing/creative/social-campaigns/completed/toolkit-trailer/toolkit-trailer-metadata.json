@@ -39,7 +39,7 @@
     ]
   },
   "files": {
-    "soundtrack.mp3": {
+    "source/assets/soundtrack.mp3": {
       "title": "App Toolkit | Official App Trailer (Soundtrack)",
       "description": "Original 32-second trailer score in F major at 120 BPM composed from the App Toolkit trailer timeline."
     },

@@ -50,6 +50,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
  * Full-width Quick Tools card previewing the active Material color scheme's three accent roles and
  * their containers as a connected swatch strip on the card's visual container. The card itself keeps the
  * tool's own tonal colours, so the strip is the only part that follows the host scheme.
+ *
+ * The strip sits on the card's visual container: the tool theme's secondary container is the gold
+ * card itself, so on the bare card that swatch would vanish. The frame's corners stay concentric
+ * with the swatches' 28 dp ends, and the inset matches the gaps between them.
  */
 @Composable
 internal fun MaterialColorsCard(
@@ -86,9 +90,6 @@ internal fun MaterialColorsCard(
             verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.medium),
         ) {
             WidgetLabel(text = stringResource(id = tile.titleResId), color = colors.supporting)
-            // The strip sits on the card's visual container: the tool theme's secondary container is the
-            // gold card itself, so on the bare card that swatch would vanish. The frame's corners stay
-            // concentric with the swatches' 28 dp ends, and the inset matches the gaps between them.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.la
 
 import androidx.compose.runtime.Stable
 import androidx.compose.ui.graphics.Color
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.ContentCardShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.FrameScrollTint
 
 /**
@@ -31,7 +30,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.Fra
  * in a card.
  *
  * @param tinted Whether the navigation and the app bar share [frameColor]; the content then sits
- * in a card of [ContentCardShape].
+ * in a card with its top start corner rounded.
  * @param scrollTint Set while the shared colour follows scrolling: where the app bars beside the
  * navigation say how far to take it. Null while the colour is fixed.
  * @param frameColor The colour behind the navigation right now, which may be animating. Last, so

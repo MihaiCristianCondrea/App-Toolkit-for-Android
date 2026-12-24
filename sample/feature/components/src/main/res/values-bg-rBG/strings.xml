@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Бутон с контур</string>
     <string name="components_button_primary">Основен бутон</string>
     <string name="components_button_text">Текстов бутон</string>
+    <string name="components_button_group_loading">Бутони със зареждане</string>
+    <string name="components_button_loading_wavy">Вълнообразно зареждане</string>
+    <string name="components_button_loading_smooth">Гладко зареждане</string>
     <string name="components_button_tonal">Тонален бутон</string>
     <string name="components_checkbox_summary">Показва отметка с незадължително обобщение.</string>
     <string name="components_checkbox_title">Предпочитание за отметка</string>

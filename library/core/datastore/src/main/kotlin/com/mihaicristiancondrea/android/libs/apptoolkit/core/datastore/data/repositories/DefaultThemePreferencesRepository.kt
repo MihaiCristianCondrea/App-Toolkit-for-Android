@@ -40,9 +40,9 @@ class DefaultThemePreferencesRepository(
 
     override val dynamicColors: Flow<Boolean> = preferences.dynamicColors.asStorageFlow()
 
+    /** Use the persisted AMOLED preference because a screen may hold an older snapshot. */
     override suspend fun selectThemeMode(mode: ThemeMode): Unit = storageCall {
         preferences.saveThemeMode(mode)
-        // Use the persisted AMOLED preference because a screen may hold an older snapshot.
         if (mode == ThemeMode.LIGHT && preferences.amoledMode.first()) {
             preferences.saveAmoledMode(false)
         }

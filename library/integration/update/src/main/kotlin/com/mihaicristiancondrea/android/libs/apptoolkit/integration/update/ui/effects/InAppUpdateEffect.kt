@@ -21,14 +21,12 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.findActivity
@@ -38,6 +36,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.data.models.InAppUpdateResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.analytics.logInAppUpdate
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.compositions.LocalInAppUpdateRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.constants.InAppUpdateConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.states.InAppUpdateSession
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.states.UpdateJobHolder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
@@ -57,6 +58,11 @@ import kotlinx.coroutines.launch
  * and temporarily unavailable hosts are checked again on the next resume. [InAppUpdateResult.NotAvailable],
  * [InAppUpdateResult.NotAllowed], [InAppUpdateResult.Failed], and unexpected failures settle the
  * session. Obsolete in-flight queries are cancelled when the Activity pauses or leaves composition.
+ *
+ * Play Core reports cancellation or failure through the next resume's update check.
+ *
+ * An update is marked active synchronously during `ON_RESUME`, so sibling review effects defer
+ * before running.
  */
 @Composable
 fun InAppUpdateEffect() {
@@ -71,7 +77,6 @@ fun InAppUpdateEffect() {
     val updateResultLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.StartIntentSenderForResult(),
     ) { _ ->
-        // Play Core reports cancellation or failure through the next resume's update check.
     }
 
     DisposableEffect(activity, session) {
@@ -91,7 +96,7 @@ fun InAppUpdateEffect() {
         if (session.isSettledForSession) {
             telemetry.logBreadcrumb(
                 message = "update_request_skipped",
-                attributes = mapOf(REASON_KEY to "already_settled_this_session"),
+                attributes = mapOf(InAppUpdateConstants.REASON_KEY to "already_settled_this_session"),
             )
             session.isUpdateFlowActive.value = false
             return@ActivityLifecycleEffect
@@ -100,9 +105,8 @@ fun InAppUpdateEffect() {
             return@ActivityLifecycleEffect
         }
 
-        // Mark active synchronously during ON_RESUME so sibling review effects defer before running.
         session.isUpdateFlowActive.value = true
-        val hostAttributes = mapOf(HOST_KEY to activity::class.java.name)
+        val hostAttributes = mapOf(InAppUpdateConstants.HOST_KEY to activity::class.java.name)
         activeJobHolder.job = coroutineScope.launch {
             var keepFlowActive = false
             telemetry.logBreadcrumb(
@@ -119,7 +123,7 @@ fun InAppUpdateEffect() {
                     telemetry.logInAppUpdate(result = result)
                     telemetry.logBreadcrumb(
                         message = "update_result",
-                        attributes = hostAttributes + (OUTCOME_KEY to result::class.java.simpleName),
+                        attributes = hostAttributes + (InAppUpdateConstants.OUTCOME_KEY to result::class.java.simpleName),
                     )
                     when (result) {
                         InAppUpdateResult.Started -> {
@@ -152,13 +156,13 @@ fun InAppUpdateEffect() {
                 telemetry.recordNonFatal(
                     throwable = error,
                     attributes = mapOf(
-                        OPERATION_KEY to OPERATION_NAME,
-                        HOST_KEY to activity::class.java.name,
+                        InAppUpdateConstants.OPERATION_KEY to InAppUpdateConstants.OPERATION_NAME,
+                        InAppUpdateConstants.HOST_KEY to activity::class.java.name,
                     ),
                 )
                 telemetry.logBreadcrumb(
                     message = "update_request_failed",
-                    attributes = hostAttributes + (ERROR_KEY to error::class.java.simpleName),
+                    attributes = hostAttributes + (InAppUpdateConstants.ERROR_KEY to error::class.java.simpleName),
                 )
             } finally {
                 if (!keepFlowActive) {
@@ -183,7 +187,7 @@ fun rememberIsInAppUpdateActiveState(): State<Boolean> {
     return if (owner != null) {
         val session: InAppUpdateSession = viewModel(
             viewModelStoreOwner = owner,
-            key = InAppUpdateSession.VIEW_MODEL_KEY,
+            key = InAppUpdateConstants.VIEW_MODEL_KEY,
         ) {
             InAppUpdateSession()
         }
@@ -199,7 +203,7 @@ private fun rememberInAppUpdateSession(): InAppUpdateSession {
     return if (owner != null) {
         viewModel(
             viewModelStoreOwner = owner,
-            key = InAppUpdateSession.VIEW_MODEL_KEY,
+            key = InAppUpdateConstants.VIEW_MODEL_KEY,
         ) {
             InAppUpdateSession()
         }
@@ -207,35 +211,3 @@ private fun rememberInAppUpdateSession(): InAppUpdateSession {
         remember { InAppUpdateSession() }
     }
 }
-
-internal class InAppUpdateSession : ViewModel() {
-    var isSettledForSession: Boolean = false
-    val isUpdateFlowActive: MutableState<Boolean> = mutableStateOf(value = false)
-
-    companion object {
-        const val VIEW_MODEL_KEY: String =
-            "com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.InAppUpdateSession"
-    }
-}
-
-private class UpdateJobHolder {
-    var job: Job? = null
-
-    fun cancel() {
-        job?.cancel()
-        job = null
-    }
-
-    fun clearIf(job: Job?) {
-        if (this.job === job) {
-            this.job = null
-        }
-    }
-}
-
-private const val OPERATION_NAME: String = "requestInAppUpdate"
-private const val OPERATION_KEY: String = "operation"
-private const val HOST_KEY: String = "host"
-private const val OUTCOME_KEY: String = "outcome"
-private const val ERROR_KEY: String = "error"
-private const val REASON_KEY: String = "reason"

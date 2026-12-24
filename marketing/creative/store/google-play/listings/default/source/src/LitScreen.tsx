@@ -1,7 +1,55 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
-import { mount, setup } from "../../../../../../../ui/src/embed.js";
+import { mount, setup } from "./kit";
 import { PALETTE } from "./theme";
+
+export type PixelFinish = "obsidian" | "porcelain" | "hazel" | "rose-quartz";
+
+export type WindowSpec = {
+  width: number;
+  height: number;
+  system: "phone" | "desktop";
+  device?: string;
+};
+
+type DeviceFrameElement = HTMLElement & {
+  device?: string;
+  yaw: number;
+  pitch: number;
+  perspective: number;
+  finish: string;
+  painted?: Promise<unknown>;
+  paint?: () => void;
+  stopMoving?: () => void;
+  updateComplete?: Promise<unknown>;
+};
+
+const FRAME_STYLE_CSS = `
+  .body--drawn {
+    background: #060709;
+    box-shadow:
+      inset 0 0 0 0.8px #2e333a,
+      inset 0 0 0 5px #c5ccd4,
+      inset 1.8px 1.8px 0 5px #eef2f6,
+      inset -1.8px -1.8px 0 5px #7c838c,
+      inset 0 0 0 6.2px #181b20 !important;
+  }
+  .camera {
+    background: radial-gradient(circle at 36% 34%, #3c4d66 0%, #17202e 28%, #05070a 62%, #1d232d 86%, #060709 100%) !important;
+    box-shadow:
+      inset 0 0 0 1.8px rgba(185, 200, 220, 0.24),
+      0 0 0 2.5px #0a0b0e !important;
+  }
+`;
+
+const injectFrameStyle = (frameEl: DeviceFrameElement) => {
+  const root = frameEl.shadowRoot;
+  if (!root || frameEl.device !== "pixel_9_pro_xl" || root.querySelector("style[data-sc-frame]")) return;
+  const styleEl = document.createElement("style");
+  styleEl.setAttribute("data-sc-frame", "");
+  styleEl.textContent = FRAME_STYLE_CSS;
+  root.appendChild(styleEl);
+};
 
 // One-time setup: the kit's fonts, Material Web and the asset base Remotion serves public/ from.
 const assetBase = staticFile("fonts/GoogleSansFlex.ttf").replace("fonts/GoogleSansFlex.ttf", "");
@@ -16,26 +64,66 @@ export const useFonts = () => {
   }, []);
 };
 
+/** Decodes every `<img>` under `root`, including inside open shadow roots (`mnw-device-frame` renders the 3D Pixel to an `<img>`). */
+const decodeImages = async (root: ParentNode) => {
+  const imgs: HTMLImageElement[] = [];
+  const walk = (node: ParentNode) => {
+    for (const el of Array.from(node.querySelectorAll("*"))) {
+      if (el instanceof HTMLImageElement) imgs.push(el);
+      if (el.shadowRoot) walk(el.shadowRoot);
+    }
+  };
+  walk(root);
+  await Promise.all(imgs.map((img) => img.decode().catch(() => undefined)));
+};
+
 /**
- * A marketing/ui screen in a given state, in its device frame or bare, at a kit window ("phone", "fold" or "desktop").
- * The still waits until every Material Web element has finished updating.
+ * A marketing/ui screen in a given state, in its device frame or bare, at a kit window ("phone", "fold", "desktop", or a custom WindowSpec).
+ * Optional 3D `yaw` / `pitch` / `perspective` / `finish` orient the 3D Pixel 9 Pro XL chassis cleanly before holding still.
  */
 export const LitScreen: React.FC<{
   id: string;
   state?: Record<string, unknown>;
   frame?: boolean;
-  window?: string;
+  window?: string | WindowSpec;
+  yaw?: number;
+  pitch?: number;
+  perspective?: number;
+  finish?: PixelFinish;
   style?: React.CSSProperties;
-}> = ({ id, state = {}, frame = true, window = "phone", style }) => {
+}> = ({ id, state = {}, frame = true, window = "phone", yaw = 0, pitch = 0, perspective, finish = "obsidian", style }) => {
   const ref = useRef<HTMLDivElement>(null);
   const key = JSON.stringify(state);
+  const winKey = typeof window === "string" ? window : JSON.stringify(window);
   useLayoutEffect(() => {
     const handle = delayRender(`Rendering ${id}`);
+    const resolvedWindow = typeof window === "string" ? window : JSON.parse(winKey);
     ready
       // No-op navigation: a still never follows a tap. Screenshots never show ads.
-      .then(() => mount(ref.current!, id, { go: () => {}, set: () => {}, ...JSON.parse(key) }, { frame, window, showAds: false }))
-      .then(() => Promise.all([...ref.current!.querySelectorAll("img")].map((img) => img.decode())))
+      .then(() => mount(ref.current!, id, { go: () => {}, set: () => {}, ...JSON.parse(key) }, { frame, window: resolvedWindow as string, palette: PALETTE, showAds: false }))
+      .then(async () => {
+        const frameEl = ref.current?.querySelector("mnw-device-frame") as DeviceFrameElement | null;
+        if (frameEl) {
+          try {
+            Object.defineProperty(globalThis, "devicePixelRatio", { value: 2, configurable: true });
+          } catch {
+            // Keep host DPR if non-configurable.
+          }
+          frameEl.finish = finish;
+          if (perspective) frameEl.perspective = perspective;
+          frameEl.yaw = yaw;
+          frameEl.pitch = pitch;
+          await frameEl.updateComplete;
+          // Force an immediate full-resolution 3D paint rather than waiting the settle debounce.
+          frameEl.stopMoving?.();
+          frameEl.paint?.();
+          await frameEl.painted;
+          await frameEl.updateComplete;
+          injectFrameStyle(frameEl);
+        }
+        await decodeImages(ref.current!);
+      })
       .then(() => continueRender(handle), cancelRender);
-  }, [id, key, frame, window]);
+  }, [id, key, frame, winKey, yaw, pitch, perspective, finish]);
   return <div ref={ref} style={style} />;
 };

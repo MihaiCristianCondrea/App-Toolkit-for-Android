@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.lifecycle.SavedStateHandle
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.constants.CoinFlipToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
@@ -34,7 +34,7 @@ import kotlin.random.Random
 /** Flips the Coin Flip tool's coin. Closing the sheet shows heads again. */
 class CoinFlipToolViewModel(
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<CoinFlipToolUiState, CoinFlipToolEvent>(
     initialState = CoinFlipToolUiState(side = CoinSide.entries.firstOrNull { it.name == savedStateHandle.get<String>("side") } ?: CoinSide.Heads),

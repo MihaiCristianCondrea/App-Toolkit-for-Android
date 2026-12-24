@@ -43,9 +43,11 @@ import kotlinx.coroutines.isActive
  * Drives an AOSP Android 17 weather [RenderEffect] directly on [targetView] on Android 13 and
  * later while hardware acceleration and system animations are active. Returns true only when
  * the caller must draw its Canvas fallback in the overlay.
+ *
+ * Cancellation is not treated as a shader failure.
  */
 @Composable
-internal fun <S : Any> AospWeatherViewEffect(
+internal fun <S : Any> aospWeatherViewEffect(
     targetView: View,
     style: S,
     enabled: Boolean,
@@ -136,7 +138,6 @@ internal fun <S : Any> AospWeatherViewEffect(
                 }
             }
         } catch (_: RuntimeException) {
-            // Cancellation is not a shader failure.
             if (!currentCoroutineContext().isActive) return@LaunchedEffect
             targetView.clearWeatherRenderEffect()
             fallback = true
@@ -150,14 +151,13 @@ internal fun <S : Any> AospWeatherViewEffect(
     return fallback
 }
 
+/** A view that rejects render effects may also reject clearing one. */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 private fun View.clearWeatherRenderEffect() {
     try {
         setRenderEffect(null)
     } catch (_: RuntimeException) {
-        // A view that rejects render effects may also reject clearing one.
     } catch (_: LinkageError) {
-        // The runtime shader path is unavailable on this device.
     }
 }
 

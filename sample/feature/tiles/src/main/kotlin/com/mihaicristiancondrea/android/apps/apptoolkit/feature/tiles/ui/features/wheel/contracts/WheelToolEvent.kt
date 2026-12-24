@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.contracts
 
-
-
 sealed interface WheelToolEvent {
     data class ChoicesChanged(val text: String) : WheelToolEvent
     data object Spin : WheelToolEvent

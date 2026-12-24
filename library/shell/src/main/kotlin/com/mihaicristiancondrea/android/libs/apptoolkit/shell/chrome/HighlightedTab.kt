@@ -28,6 +28,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation
  * while a child covers it, but still when the child is the detail open beside it. With
  * [pagesReplaceTab], as beside a rail or drawer where an open page takes the tab's place, not
  * while a page is open either; a bottom bar under a page keeps its tab marked for when it returns.
+ *
+ * A graph of pages only has no tab to mark.
  */
 internal fun highlightedTab(
     graph: ShellGraph,
@@ -35,7 +37,6 @@ internal fun highlightedTab(
     listDetail: Boolean,
     pagesReplaceTab: Boolean = false,
 ): Int {
-    // A graph of pages only has no tab to mark.
     if (graph.tabs.isEmpty() || (pagesReplaceTab && navigator.pages.size > 1)) return NoTab
     val tabStack = navigator.currentTabStack
     val rootVisible = tabStack.size == 1 || (

@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Pulsante con contorno</string>
     <string name="components_button_primary">Pulsante principale</string>
     <string name="components_button_text">Pulsante di testo</string>
+    <string name="components_button_group_loading">Pulsanti di caricamento</string>
+    <string name="components_button_loading_wavy">Caricamento ondulato</string>
+    <string name="components_button_loading_smooth">Caricamento liscio</string>
     <string name="components_button_tonal">Pulsante tonale</string>
     <string name="components_checkbox_summary">Mostra una casella di controllo con riepilogo opzionale.</string>
     <string name="components_checkbox_title">Preferenza casella di controllo</string>

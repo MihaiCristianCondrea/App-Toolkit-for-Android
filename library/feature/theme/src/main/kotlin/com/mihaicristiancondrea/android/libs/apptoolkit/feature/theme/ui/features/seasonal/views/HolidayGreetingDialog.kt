@@ -89,6 +89,11 @@ fun HolidayGreetingDialog(
  * such as a phone on its side, spacing tightens and less of the scene is kept clear so both choices
  * fit; with large fonts the card keeps its full height and scrolls. Below the illustration the card
  * continues the art's bottom edge colour.
+ *
+ * The card is 280 to 400 dp wide and at least 240 dp tall, or fills a smaller window. It prefers
+ * 65% of the window's height, up to 500 dp, and lays out compactly under 420 dp.
+ *
+ * In a short window the choices matter more than the whole of the art.
  */
 @Composable
 internal fun HolidayGreetingContent(
@@ -105,8 +110,6 @@ internal fun HolidayGreetingContent(
             .safeDrawingPadding(),
         contentAlignment = Alignment.Center,
     ) {
-        // The card is 280 to 400 dp wide and at least 240 dp tall, or fills a smaller window. It
-        // prefers 65% of the window's height, up to 500 dp, and lays out compactly under 420 dp.
         val windowMargin: Dp = MaterialTheme.spacing.extraExtraLargeCompact
         val cardWidth: Dp = min(maxWidth - windowMargin, 400.dp).coerceAtLeast(min(maxWidth, 280.dp))
         val maxCardHeight: Dp = (maxHeight - windowMargin).coerceAtLeast(min(maxHeight, 240.dp))
@@ -128,7 +131,6 @@ internal fun HolidayGreetingContent(
             HolidayGreetingLayout(
                 style = style,
                 preferredHeight = preferredHeight,
-                // In a short window the choices matter more than the whole of the art.
                 minVisibleArt = if (compact) 0.3f else 0.55f,
                 header = { HolidayGreetingHeader(style = style, title = title, compact = compact) },
                 actions = {

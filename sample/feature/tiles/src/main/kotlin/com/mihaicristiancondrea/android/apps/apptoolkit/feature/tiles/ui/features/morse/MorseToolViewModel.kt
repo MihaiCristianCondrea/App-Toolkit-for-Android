@@ -18,11 +18,13 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse
 
 import androidx.lifecycle.SavedStateHandle
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.MorseStateConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.constants.MorseToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
@@ -42,11 +44,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 class MorseToolViewModel(
     private val repository: MorseRepository,
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
     initialState = repository.stateFor(
-        input = savedStateHandle[INPUT_KEY] ?: MorseRepository.SOS_MESSAGE,
+        input = savedStateHandle[MorseStateConstants.INPUT_KEY] ?: MorseConstants.SOS_MESSAGE,
         playback = repository.state.value,
     ),
     telemetryRepository = telemetryRepository,
@@ -76,12 +78,12 @@ class MorseToolViewModel(
         }
     }
 
+    /** The field is locked while a message flashes, so the preview always shows what is playing. */
     private fun changeInput(input: String) {
-        // The field is locked while a message flashes, so the preview always shows what is playing.
         if (currentState.playback.isActive) return
-        val message: String = input.take(MorseRepository.MAXIMUM_MESSAGE_LENGTH)
+        val message: String = input.take(MorseConstants.MAXIMUM_MESSAGE_LENGTH)
         setState { repository.stateFor(input = message, playback = playback) }
-        savedStateHandle[INPUT_KEY] = message
+        savedStateHandle[MorseStateConstants.INPUT_KEY] = message
     }
 
     private fun observePlayback() {
@@ -91,6 +93,7 @@ class MorseToolViewModel(
         }
     }
 
+    /** A message the torch could not send is not a use. */
     private fun toggle() {
         if (currentState.playback.isActive) {
             stopMessage()
@@ -101,7 +104,6 @@ class MorseToolViewModel(
         val input: String = currentState.input
         val usage: ToolUsageTracker = if (currentState.isSos) sosUsage else morseUsage
         launchReport(action = MorseToolOperationNames.START_MESSAGE) {
-            // A message the torch could not send is not a use.
             if (repository.start(input)) usage.markUsed()
         }
     }
@@ -121,12 +123,6 @@ class MorseToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = false)
-        super.onCleared()
-    }
-
-    private companion object {
-        /** The saved-state key of the typed message. */
-        const val INPUT_KEY: String = "input"
     }
 }
 
@@ -139,7 +135,7 @@ private fun MorseRepository.stateFor(input: String, playback: MorsePlaybackState
     val message: String = MorseRepository.normalize(input)
     val error: MorseInputError? = when {
         message.isEmpty() -> MorseInputError.Empty
-        message.length > MorseRepository.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
+        message.length > MorseConstants.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
         !MorseRepository.isSupportedMessage(message) -> MorseInputError.UnsupportedCharacters
         else -> null
     }

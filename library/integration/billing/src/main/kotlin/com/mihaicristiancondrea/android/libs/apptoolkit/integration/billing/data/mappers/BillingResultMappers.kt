@@ -19,17 +19,11 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.dat
 
 import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingResult
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingResponseConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 
-private val RETRYABLE_RESPONSE_CODES: Set<Int> = setOf(
-    BillingClient.BillingResponseCode.NETWORK_ERROR,
-    BillingClient.BillingResponseCode.SERVICE_DISCONNECTED,
-    BillingClient.BillingResponseCode.SERVICE_UNAVAILABLE,
-    BillingClient.BillingResponseCode.ERROR,
-)
-
 /** Whether this [BillingResult] represents a transient Play Billing failure worth retrying. */
-internal fun BillingResult.isRetryable(): Boolean = responseCode in RETRYABLE_RESPONSE_CODES
+internal fun BillingResult.isRetryable(): Boolean = responseCode in BillingResponseConstants.RETRYABLE_RESPONSE_CODES
 
 /** Maps Play's response to a user-facing reason and preserves its debug message for diagnostics. */
 internal fun BillingResult.toFailureResult(): PurchaseResult.Failed {

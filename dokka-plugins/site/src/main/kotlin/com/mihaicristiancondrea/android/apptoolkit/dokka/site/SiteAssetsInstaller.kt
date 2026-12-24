@@ -13,7 +13,10 @@ object SiteAssetsInstaller : PageTransformer {
             it.modified(embeddedResources = (it.embeddedResources + listOf(SITE_SCRIPT, SITE_STYLES)).distinct())
         }
 
-    // Partials carry relative asset references. Only a complete publication writes the shared files.
+    /**
+     * Partials carry relative asset references. Only a complete publication writes the shared
+     * files.
+     */
     internal fun publish(root: File) {
         root.resolve(SITE_SCRIPT).writeText(siteResource("site.js"))
         root.resolve(SITE_STYLES).writeText(siteResource("site.css"))

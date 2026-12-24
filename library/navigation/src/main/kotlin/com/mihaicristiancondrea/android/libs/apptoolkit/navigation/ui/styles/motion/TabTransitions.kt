@@ -74,15 +74,16 @@ class TabTransitions internal constructor(
      * new, drawn in full under it. A fade through, the old fading out before the new fades in,
      * showed the display's backdrop between the two, a grey flash, and a destination slow to
      * compose held the old one and then swapped it at once.
+     *
+     * The old content is kept whole until the new one covers it: a fade out of one frame, after the
+     * fade in.
      */
     fun inPlace(back: Boolean = false): ContentTransform = if (back) {
         EnterTransition.None togetherWith fadeOut(tween(duration(ShellMotionConstants.TAB_IN_PLACE_MILLIS)))
     } else {
-        // Kept whole until the new one covers it: a fade out of one frame, after the fade in.
         fadeIn(tween(duration(ShellMotionConstants.TAB_IN_PLACE_MILLIS))) togetherWith
             fadeOut(tween(durationMillis = 1, delayMillis = duration(ShellMotionConstants.TAB_IN_PLACE_MILLIS)))
     }
 
     private fun duration(millis: Int): Int = (millis * durationScale).roundToInt()
 }
-

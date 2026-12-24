@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Umrissene Schaltfläche</string>
     <string name="components_button_primary">Primäre Schaltfläche</string>
     <string name="components_button_text">Textschaltfläche</string>
+    <string name="components_button_group_loading">Schaltflächen beim Laden</string>
+    <string name="components_button_loading_wavy">Welliges Laden</string>
+    <string name="components_button_loading_smooth">Glattes Laden</string>
     <string name="components_button_tonal">Tonale Schaltfläche</string>
     <string name="components_checkbox_summary">Zeigt ein Kontrollkästchen mit optionaler Zusammenfassung.</string>
     <string name="components_checkbox_title">Kontrollkästchen-Einstellung</string>

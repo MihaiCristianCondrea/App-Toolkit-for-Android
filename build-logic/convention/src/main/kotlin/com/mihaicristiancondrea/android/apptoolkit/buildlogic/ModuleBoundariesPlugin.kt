@@ -90,6 +90,10 @@ class ModuleBoundariesPlugin : Plugin<Project> {
         }
     }
 
+    /**
+     * Only the app composes features. Core, integration and other reusable sample modules, such as
+     * the widget, read a capability shared with a feature from a core module.
+     */
     private fun enforceProjectDependencies(target: Project) {
         target.afterEvaluate {
             val projectPath = target.path
@@ -97,8 +101,6 @@ class ModuleBoundariesPlugin : Plugin<Project> {
                 .flatMap { configuration -> configuration.dependencies.withType(ProjectDependency::class.java) }
                 .mapTo(mutableSetOf()) { dependency -> dependency.path }
 
-            // Only the app composes features. Core, integration and other reusable sample modules,
-            // such as the widget, read a capability shared with a feature from a core module.
             if (projectPath.startsWith(":sample:") && projectPath != ":sample:app" &&
                 !projectPath.startsWith(":sample:feature:")
             ) {

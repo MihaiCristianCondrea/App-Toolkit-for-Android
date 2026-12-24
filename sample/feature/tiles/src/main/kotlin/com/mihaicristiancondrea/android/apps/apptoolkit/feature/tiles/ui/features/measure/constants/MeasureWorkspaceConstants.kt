@@ -27,6 +27,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.i
  * workspace.
  */
 internal object MeasureWorkspaceConstants {
+    /** The list ID Measure reports its cards' exposure under, as `tool_used` names the workspace. */
+    const val MEASURE_WORKSPACE: String = "measure"
+
     /** Ordered tool identifiers displayed across the Measure sections. */
     val TOOL_IDS: List<String> = listOf(
         ToolkitTileIds.RULER,

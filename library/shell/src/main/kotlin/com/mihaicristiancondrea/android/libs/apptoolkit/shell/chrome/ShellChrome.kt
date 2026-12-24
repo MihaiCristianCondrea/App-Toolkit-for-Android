@@ -82,6 +82,33 @@ import kotlinx.coroutines.launch
  *
  * The player sits under the drawer and the modal rail, so opening either covers it; on a permanent
  * drawer it docks beside the drawer and covers it only when expanded.
+ *
+ * - The player's expansion is read as a yes or no, so the chrome recomposes when the player starts
+ *   or stops opening, not on every frame of it.
+ * - The searches are an immutable list, so the bodies they are passed to can skip; each search is
+ *   itself stable.
+ * - Hosts, by the screen's entry, hold the floating action buttons and article bar each tab screen
+ *   declares.
+ * - A host lives as long as its screen's entry: once a screen has left every tab's stack, its host
+ *   goes too.
+ * - Beside a rail or a permanent drawer the navigation belongs to the frame around the displays
+ *   (ShellFrame), so pages open next to it; below, the chrome draws the bottom bar and the modal
+ *   drawer itself, and pages cover them.
+ * - The controller is kept across recompositions: the bars and drawers it is passed to can then
+ *   skip, and a new one would recompose everything under `LocalShellChrome`, a static local, on
+ *   every navigation.
+ * - With the app named in the navigation beside it, the app bar names the tab instead.
+ * - The bottom inset is read where the player lays out: the hiding bottom bar changes it on every
+ *   frame.
+ * - The shared colour the frame draws behind the navigation is drawn again behind the app bar here,
+ *   since the display between the two paints its own background.
+ * - The banner docks on the bottom navigation bar only: beside a rail or drawer there is none to
+ *   dock on, so the app shows none. The slot is as tall as the system bar, so the player docks
+ *   above it.
+ * - Keep the content, FAB and player clear of Android's navigation area.
+ * - Back handlers are composed only while needed, so they register after the displays' handlers and
+ *   win. None of them may act while a page is on top: the shell stays composed while a page opens
+ *   over it, and back then belongs to the page.
  */
 @Composable
 internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
@@ -95,11 +122,8 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     val scope = rememberCoroutineScope()
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val playerExpansion = rememberPlayerExpansion()
-    // Read as a yes or no, so the chrome recomposes when the player starts or stops opening, not on
-    // every frame of it.
     val playerCollapsed by remember { derivedStateOf { playerExpansion.value == 0f } }
     var bottomDock by remember { mutableStateOf(0.dp) }
-    // An immutable list, so the bodies it is passed to can skip; each search is itself stable.
     val searches: ImmutableList<ShellSearch> = rememberSaveable(
         graph.tabs.size,
         saver = listSaver(
@@ -113,11 +137,7 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
             },
         ),
     ) { graph.tabs.map { ShellSearch() }.toImmutableList() }
-    // Where each tab screen puts the floating action buttons and article bar it declares, by the
-    // screen's entry.
     val entryHosts = remember { EntryHosts() }
-    // A host lives as long as its screen's entry: once a screen has left every tab's stack, its host
-    // goes too, rather than one staying behind for every child ever opened.
     LaunchedEffect(navigator, graph) {
         snapshotFlow {
             graph.tabs.indices.flatMapTo(HashSet()) { tab -> navigator.tabStack(tab).map { tabEntryKey(tab, it) } }
@@ -132,13 +152,7 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
         drawerState.snapTo(DrawerValue.Closed)
     }
 
-    // Beside a rail or a permanent drawer the navigation belongs to the frame around the displays
-    // (ShellFrame), so pages open next to it; below, the chrome draws the bottom bar and the
-    // modal drawer itself, and pages cover them.
     val wide = frame != null && layout.mode.keepsNavigationBeside
-    // Kept across recompositions: the bars and drawers they are passed to can then skip, and a new
-    // controller would recompose everything under LocalShellChrome, a static local, on every
-    // navigation.
     val callbacks = remember(navigator, drawerState, scope, context, focusManager, keyboardController) {
         NavigationCallbacks(
             onTabClick = { index ->
@@ -191,7 +205,6 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
             searches = searches,
             entryHosts = entryHosts,
             callbacks = callbacks,
-            // With the app named in the navigation beside it, the app bar names the tab instead.
             navigationNamesApp = layout.mode == ShellLayoutMode.PermanentDrawer ||
                 (layout.mode == ShellLayoutMode.ExpandedRail && frame?.railExpanded == true),
             showMenuButton = chrome.showsMenuButton,
@@ -209,16 +222,12 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                 player = player,
                 active = playerActive,
                 expansion = playerExpansion,
-                // Read where the player lays out: the hiding bottom bar changes it on every frame.
                 dockBottom = { bottomDock },
-                // Beside the navigation the chrome already starts after it.
                 dockStart = 0.dp,
             )
         }
     }
 
-    // The same shared colour the frame draws behind the navigation, drawn again behind the app bar
-    // here, since the display between the two paints its own background.
     val untintedColor = MaterialTheme.colorScheme.surface
     val tintedColor = MaterialTheme.colorScheme.surfaceContainer
     val frameTint = frame?.tint
@@ -235,9 +244,6 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                 ),
         ) {
             if (wide) {
-                // The banner docks on the bottom navigation bar only: beside a rail or drawer
-                // there is none to dock on, so the app shows none.
-                // The slot is as tall as the system bar, so the player docks above it.
                 body { SystemBottomInset() }
                 playerOverlay()
             } else {
@@ -269,7 +275,6 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                                     )
                                 }
                             } else {
-                                // Keep the content, FAB and player clear of Android's navigation area.
                                 SystemBottomInset()
                             }
                         }
@@ -278,9 +283,6 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                 }
             }
 
-            // Composed only while needed, so they register after the displays' handlers and win.
-            // None of them may act while a page is on top: the shell stays composed while a page
-            // opens over it, and back then belongs to the page.
             val shellOnTop = navigator.pages.size == 1
             if (shellOnTop && drawerState.isOpen) {
                 ShellBackHandler { scope.launch { drawerState.close() } }

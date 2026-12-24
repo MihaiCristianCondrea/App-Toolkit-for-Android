@@ -17,32 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.constants
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
-/** Sizes and gesture limits of the docked player. */
+/** How the docked player follows a dismissal drag. */
 internal object ShellPlayerConstants {
-    /** Height of the collapsed player pill. */
-    val MINI_PLAYER_HEIGHT: Dp = 64.dp
-
-    /** Space the content keeps free at its bottom while the mini player is docked over it. */
-    val MINI_PLAYER_RESERVE: Dp = MINI_PLAYER_HEIGHT + 16.dp
-
-    /** How far below its dock the player starts as it enters. */
-    val PLAYER_ENTRANCE_RISE: Dp = 96.dp
-
-    /** Speed, per second, above which a release counts as a fling. */
-    val FLING_VELOCITY: Dp = 600.dp
-
-    /** How far the collapsed pill is dragged down before release dismisses it. */
-    val DISMISS_DRAG_THRESHOLD: Dp = 48.dp
-
-    /** How far a downward fling must travel to dismiss the collapsed pill. */
-    val MIN_DISMISS_FLING_DISTANCE: Dp = 12.dp
-
-    /** The drag distance over which a dismissal fades and moves the pill fully. */
-    val DISMISS_TRAVEL: Dp = MINI_PLAYER_HEIGHT + 24.dp
-
     /** The share of the drag the pill follows while being dismissed. */
     const val DISMISS_DRAG_TRANSLATION_FACTOR: Float = 0.6f
 

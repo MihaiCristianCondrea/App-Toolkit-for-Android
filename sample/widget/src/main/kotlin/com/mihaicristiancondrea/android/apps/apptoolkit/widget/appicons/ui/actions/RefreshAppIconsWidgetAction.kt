@@ -24,7 +24,7 @@ import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.state.updateAppWidgetState
 import androidx.glance.state.PreferencesGlanceStateDefinition
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.AppIconsWidget
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetConstants
 
 /**
  * Increments the tapped widget instance's refresh token and triggers an update so the catalog
@@ -34,8 +34,8 @@ class RefreshAppIconsWidgetAction : ActionCallback {
     override suspend fun onAction(context: Context, glanceId: GlanceId, parameters: ActionParameters) {
         updateAppWidgetState(context, PreferencesGlanceStateDefinition, glanceId) { prefs ->
             prefs.toMutablePreferences().apply {
-                this[AppIconsWidgetDefaults.KEY_REFRESH_TOKEN] =
-                    (this[AppIconsWidgetDefaults.KEY_REFRESH_TOKEN] ?: 0L) + 1L
+                this[AppIconsWidgetConstants.KEY_REFRESH_TOKEN] =
+                    (this[AppIconsWidgetConstants.KEY_REFRESH_TOKEN] ?: 0L) + 1L
             }
         }
         AppIconsWidget().update(context, glanceId)

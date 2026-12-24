@@ -23,7 +23,11 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.LayoutDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.digits.AnimatedDigit
 
-/** Keep place values stable across carries and expose one complete number to accessibility. */
+/**
+ * Keep place values stable across carries and expose one complete number to accessibility.
+ *
+ * Keep '?' in the same animation slot so the first result also rolls into view.
+ */
 @Composable
 internal fun AnimatedToolNumber(value: String, textStyle: TextStyle, modifier: Modifier = Modifier) {
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
@@ -36,7 +40,6 @@ internal fun AnimatedToolNumber(value: String, textStyle: TextStyle, modifier: M
         ) {
             value.forEachIndexed { index, char ->
                 key(value.length - index) {
-                    // Keep '?' in the same animation slot so the first result also rolls into view.
                     if (char.isDigit() || char == '?') {
                         AnimatedDigit(digit = char, textStyle = textStyle)
                     } else {

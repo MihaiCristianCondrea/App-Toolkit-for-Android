@@ -60,6 +60,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.digits.AnimatedDigit
 import java.text.NumberFormat
 
+/** Keep signed, localized numbers in reading order and announce the complete value once. */
 @Composable
 fun RandomNumberTool(state: RandomNumberToolUiState, onEvent: (RandomNumberToolEvent) -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
@@ -81,7 +82,6 @@ fun RandomNumberTool(state: RandomNumberToolUiState, onEvent: (RandomNumberToolE
                 if (state.result == null) {
                     Text(result, style = textStyle)
                 } else {
-                    // Keep signed, localized numbers in reading order and announce the complete value once.
                     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                         FlowRow(
                             modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(result) },

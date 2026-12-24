@@ -16,11 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">%1$d ٹول</item>
-        <item quantity="other">%1$d ٹولز</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d انتخاب · پہیہ کھولیں</item>
         <item quantity="other">%d انتخابات · پہیہ کھولیں</item>

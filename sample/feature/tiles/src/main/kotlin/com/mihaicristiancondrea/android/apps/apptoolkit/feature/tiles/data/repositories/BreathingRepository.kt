@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BreathingPhaseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingState
 import kotlinx.coroutines.flow.StateFlow
 
@@ -27,12 +28,4 @@ interface BreathingRepository {
     fun start()
 
     fun stop()
-
-    companion object {
-        /** How long, in milliseconds, each phase of a breath lasts. */
-        const val DURATION_INHALE: Long = 4000L
-        const val DURATION_HOLD_FULL: Long = 2000L
-        const val DURATION_EXHALE: Long = 4000L
-        const val DURATION_HOLD_EMPTY: Long = 1000L
-    }
 }

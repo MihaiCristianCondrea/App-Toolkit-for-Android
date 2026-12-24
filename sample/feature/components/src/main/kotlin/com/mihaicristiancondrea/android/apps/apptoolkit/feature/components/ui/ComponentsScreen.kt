@@ -33,13 +33,13 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.COMPONENTS_SCREEN
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.analytics.componentClickEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.AnimationShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ArticleBarShowcase
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.DividerShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ButtonShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.DividerShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FabShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.FilterShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.GridShowcase
@@ -48,11 +48,11 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.vi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.PreferenceShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.TextFieldShowcase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as ToolkitR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import kotlinx.collections.immutable.persistentListOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as ToolkitR
 
 /**
  * The components showcase: the body of the components page `:sample:app` registers.
@@ -65,7 +65,7 @@ fun ComponentsScreen(
     paddingValues: PaddingValues = contentPadding(),
     onOpenArticleDemo: (Boolean) -> Unit = {},
 ) {
-    ScreenHost(screen = COMPONENTS_SCREEN) {
+    ScreenHost(screen = AppScreenTracking.Screens.COMPONENTS) {
         ComponentsScreenContent(contentPadding = paddingValues, onOpenArticleDemo = onOpenArticleDemo)
     }
 }

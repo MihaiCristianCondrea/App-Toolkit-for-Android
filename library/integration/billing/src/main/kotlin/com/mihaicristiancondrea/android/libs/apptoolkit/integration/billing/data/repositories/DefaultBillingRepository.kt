@@ -163,6 +163,9 @@ class DefaultBillingRepository internal constructor(
      * it carries a purchase of the launched product or no purchase at all, and settles every
      * purchase it carries.
      * Any other one ends the active launch and is reported for its product.
+     *
+     * An empty successful callback names no purchase at all, so it can only answer the open sheet:
+     * it ends the launch rather than leaving it in progress for good.
      */
     private fun handlePurchaseUpdate(
         billingResult: BillingResult,
@@ -170,9 +173,7 @@ class DefaultBillingRepository internal constructor(
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
             activeLaunch.get()?.let { attempt ->
-                // An empty successful callback names no purchase at all, so it can only answer the
-                // open sheet: it ends the launch rather than leaving it in progress for good.
-                if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.products }) {
+                if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.productIds }) {
                     activeLaunch.compareAndSet(attempt, null)
                 }
             }
@@ -229,7 +230,7 @@ class DefaultBillingRepository internal constructor(
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
                     if (!purchase.isAcknowledged) {
-                        handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.products
+                        handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.productIds
                         when (productType ?: purchase.launchedProductType()) {
                             BillingClient.ProductType.SUBS -> settlePurchase(
                                 purchase = purchase,
@@ -247,8 +248,8 @@ class DefaultBillingRepository internal constructor(
                 }
 
                 Purchase.PurchaseState.PENDING -> {
-                    handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.products
-                    emitPurchaseResult(result = PurchaseResult.Pending, productIds = purchase.products)
+                    handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.productIds
+                    emitPurchaseResult(result = PurchaseResult.Pending, productIds = purchase.productIds)
                 }
 
                 else -> Unit
@@ -260,8 +261,11 @@ class DefaultBillingRepository internal constructor(
         return handledAny
     }
 
+    private val Purchase.productIds: List<String>
+        get() = productsList.map { product -> product.productId }
+
     private fun Purchase.launchedProductType(): String? =
-        products.firstNotNullOfOrNull { productId -> launchedProductTypes[productId] }
+        productIds.firstNotNullOfOrNull { productId -> launchedProductTypes[productId] }
 
     /** Claims the purchase token before settlement and releases the claim on failure for later recovery. */
     private fun settlePurchase(
@@ -283,9 +287,9 @@ class DefaultBillingRepository internal constructor(
             }
             when (billingResult.responseCode) {
                 BillingClient.BillingResponseCode.OK ->
-                    emitPurchaseResult(result = PurchaseResult.Success, productIds = purchase.products)
+                    emitPurchaseResult(result = PurchaseResult.Success, productIds = purchase.productIds)
 
-                else -> emitPurchaseResult(result = billingResult.toFailureResult(), productIds = purchase.products)
+                else -> emitPurchaseResult(result = billingResult.toFailureResult(), productIds = purchase.productIds)
             }
         }
     }
@@ -307,6 +311,10 @@ class DefaultBillingRepository internal constructor(
         return handledInApp || handledSubs
     }
 
+    /**
+     * A device without subscription support has no subscriptions to recover, so this is not a
+     * failure to show the user.
+     */
     private suspend fun processPastPurchases(productType: String, expectedProductId: String?): Boolean {
         val (billingResult, purchasesList) = remoteDataSource.queryPurchases(
             productType = productType,
@@ -323,8 +331,6 @@ class DefaultBillingRepository internal constructor(
                     )
                 } ?: false
 
-            // A device without subscription support has no subscriptions to recover, so this is
-            // not a failure to show the user.
             (productType == BillingClient.ProductType.SUBS) &&
                 (responseCode == BillingClient.BillingResponseCode.FEATURE_NOT_SUPPORTED) -> false
 
@@ -428,6 +434,10 @@ class DefaultBillingRepository internal constructor(
         )
     }
 
+    /**
+     * A failed launch ends only its own attempt: a callback may already have ended it and a newer
+     * launch, even of the same product, may have started since.
+     */
     private fun launchBillingFlow(
         activity: Activity,
         details: ProductDetails,
@@ -595,8 +605,6 @@ class DefaultBillingRepository internal constructor(
                     }
                 }
             } finally {
-                // Ends only this attempt: a callback may already have ended it and a newer launch,
-                // even of the same product, may have started since.
                 if (!handedOffToPlay) {
                     activeLaunch.compareAndSet(attempt, null)
                 }

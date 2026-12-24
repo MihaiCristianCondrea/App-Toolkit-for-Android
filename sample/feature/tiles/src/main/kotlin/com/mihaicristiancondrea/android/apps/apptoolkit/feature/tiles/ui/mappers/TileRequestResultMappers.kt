@@ -29,7 +29,11 @@ internal data class TileRequestFeedback(
     val duration: Int,
 )
 
-/** Maps a [TileRequestResult] to Toast feedback, or `null` when the outcome is silent. */
+/**
+ * Maps a [TileRequestResult] to Toast feedback, or `null` when the outcome is silent.
+ *
+ * The user declined or dismissed the system prompt; that choice is not a failure.
+ */
 internal fun TileRequestResult.toFeedback(): TileRequestFeedback? = when (this) {
     is TileRequestResult.Added -> TileRequestFeedback(
         messageResId = R.string.tiles_add_result_added,
@@ -41,7 +45,6 @@ internal fun TileRequestResult.toFeedback(): TileRequestFeedback? = when (this) 
         duration = Toast.LENGTH_SHORT,
     )
 
-    // The user declined or dismissed the system prompt; that choice is not a failure.
     TileRequestResult.Declined -> null
     TileRequestResult.Failed -> TileRequestFeedback(
         messageResId = R.string.tiles_add_result_failed,

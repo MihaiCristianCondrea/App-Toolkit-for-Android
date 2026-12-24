@@ -23,6 +23,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
  * Tool ordering and native ad placement constants owned by the Play workspace.
  */
 internal object PlayWorkspaceConstants {
+    /** The list ID Play reports its cards' exposure under, as `tool_used` names the workspace. */
+    const val PLAY_WORKSPACE: String = "play"
+
     /** Ordered tool identifiers displayed across the Play sections. */
     val TOOL_IDS: List<String> = listOf(
         ToolkitTileIds.DECISION_WHEEL,

@@ -29,20 +29,20 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.const
  * Sets the app's typeface (Google Sans Flex) at [weight], so an ad's text matches the Compose text
  * around it instead of falling back to the system font.
  *
- * Uses the variable font `'wght'` axis directly on API 26+ so intermediate weights such as Medium
+ * Uses the variable font `'wght'` axis directly so intermediate weights such as Medium
  * (500) and SemiBold (600) match Compose's [androidx.compose.ui.text.font.FontVariation] rendering
  * instead of collapsing to regular or synthetic bold.
  */
 fun TextView.useAppFont(weight: Int = NativeAdFontWeights.REGULAR) {
     val base: Typeface? = context.appTypeface()
-    if (base != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+    if (base != null) {
         typeface = base
         fontVariationSettings = "'wght' $weight"
     } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-        typeface = Typeface.create(base ?: Typeface.DEFAULT, weight, false)
+        typeface = Typeface.create(Typeface.DEFAULT, weight, false)
     } else {
         typeface = Typeface.create(
-            base ?: Typeface.DEFAULT,
+            Typeface.DEFAULT,
             if (weight >= NativeAdFontWeights.SEMI_BOLD) Typeface.BOLD else Typeface.NORMAL,
         )
     }

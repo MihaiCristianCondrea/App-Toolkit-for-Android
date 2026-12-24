@@ -46,6 +46,9 @@ internal fun computeAospSnowGridSize(widthPx: Float, density: Float): Pair<Float
 /**
  * Loads the verbatim AOSP `shaders/snow_effect.agsl` asset with its `#include` shaders and chains
  * `shaders/snow_flake_samples.agsl` directly as its `snowFlakeSamples` child shader.
+ *
+ * Transparent foreground keeps all five depth layers visible; empty accumulation disables wallpaper
+ * subject-outline snow buildup when there is no segmented subject mask.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)
 internal fun loadAospSnowShader(assets: AssetManager): RuntimeShader? = runCatching {
@@ -67,8 +70,6 @@ internal fun loadAospSnowShader(assets: AssetManager): RuntimeShader? = runCatch
         assets = assets,
         assetPath = WeatherEffectsConstants.AOSP_SNOW_SHADER_ASSET_PATH,
     ).apply {
-        // Transparent foreground keeps all five depth layers visible; empty accumulation disables
-        // wallpaper subject-outline snow buildup when there is no segmented subject mask.
         setInputBuffer("foreground", AOSP_EMPTY_MASK_SHADER)
         setInputBuffer("accumulatedSnow", AOSP_EMPTY_MASK_SHADER)
         setInputShader("snowFlakeSamples", flakeSamplesShader)

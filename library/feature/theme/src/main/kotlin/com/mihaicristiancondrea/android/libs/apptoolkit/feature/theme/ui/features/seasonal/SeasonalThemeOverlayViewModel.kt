@@ -161,7 +161,6 @@ class SeasonalThemeOverlayViewModel(
 
     override fun onCleared() {
         releaseGreeting()
-        super.onCleared()
     }
 
     private fun releaseGreeting() {

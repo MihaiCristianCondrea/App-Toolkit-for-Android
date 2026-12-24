@@ -35,18 +35,18 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.input.pointer.util.VelocityTracker1D
 import androidx.compose.ui.util.lerp
 import androidx.navigationevent.NavigationEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.scaleCentered
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withTimeoutOrNull
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.scaleCentered
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sign
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Android's default cross-activity back animation, driven by a back gesture and drawn on two
@@ -61,7 +61,7 @@ import kotlin.math.sign
  * - **Pre-commit**, while the finger is down: both rectangles move from their start to their target
  *   by the gesture's progress, eased with `BACK_GESTURE`. The closing page shrinks to
  *   [ActivityMotionConstants.MINIMUM_SCALE] and rests against the far edge (or stays centred for a swipe from the right
- *   edge); the entering page, [ActivityMotionConstants.ENTERING_START_OFFSET] further out, shrinks with it.
+ *   edge); the entering page, 96 dp further out, shrinks with it.
  *   Both shift vertically with the finger, by as much as the closing page's *current* size leaves
  *   room for.
  * - **Post-commit**, once back is invoked: both rectangles start from exactly where the gesture
@@ -128,24 +128,35 @@ internal class CrossActivityBackMotion internal constructor(
         phase = Phase.Gesture
     }
 
-    /** The gesture moved, or the system moved its progress, while cancelling included. */
+    /**
+     * The gesture moved, or the system moved its progress, while cancelling included.
+     *
+     * Platforms before the timestamp API report no frame time; the time of arrival stands in.
+     */
     fun progress(event: NavigationEvent) {
         if (phase != Phase.Gesture) return
         gestureProgress = BackGesture.transform(event.progress.coerceIn(0f, 1f))
         touchY = event.touchY
-        // Platforms before the timestamp API report no frame time; the time of arrival stands in.
         val time = event.frameTimeMillis.takeIf { it > 0L } ?: SystemClock.uptimeMillis()
         velocityTracker.addDataPoint(time, gestureProgress)
     }
 
-    /** Back was invoked: plays the post-commit phase from where the gesture left the pages. */
+    /**
+     * Back was invoked: plays the post-commit phase from where the gesture left the pages.
+     *
+     * As in AOSP, the spring starts at velocity (progress per second) × SPRING_SCALE × (1 −
+     * MAX_SCALE), doubled for swipes from a side edge, and at least DEFAULT_FLING_VELOCITY for a
+     * barely started gesture.
+     *
+     * The pages stay where the motion left them, the closing one invisible, until the display lets
+     * the closing scene go. Going idle before that drew it, for a frame or two, at full size over
+     * the page underneath: a flicker.
+     */
     fun commit() {
         if (phase != Phase.Gesture) return
         commitClosing = rawClosingRect()
         commitEntering = rawEnteringRect()
         val velocity = runCatching { velocityTracker.calculateVelocity() }.getOrDefault(0f)
-        // AOSP: velocity (progress per second) × SPRING_SCALE × (1 − MAX_SCALE), doubled for
-        // swipes from a side edge, at least DEFAULT_FLING_VELOCITY for a barely started gesture.
         val edgeFactor = if (swipeEdge == NavigationEvent.EDGE_LEFT || swipeEdge == NavigationEvent.EDGE_RIGHT) 2f else 1f
         var startVelocity = velocity * SpringScale * (1f - ActivityMotionConstants.MINIMUM_SCALE) * edgeFactor
         if (gestureProgress < 0.1f) startVelocity = max(startVelocity, DefaultFlingVelocity)
@@ -162,9 +173,6 @@ internal class CrossActivityBackMotion internal constructor(
                 )
             }
             postCommit.animateTo(1f, tween((ActivityMotionConstants.DURATION_MILLIS * durationScale).roundToInt(), easing = { it }))
-            // The pages stay where the motion left them, the closing one invisible, until the
-            // display lets the closing scene go. Going idle before that drew it, for a frame or
-            // two, at full size over the page underneath: a flicker.
             withTimeoutOrNull(ClosingSceneGraceMillis) { snapshotFlow { closingGone }.first { it } }
             reset()
         }
@@ -249,10 +257,12 @@ internal class CrossActivityBackMotion internal constructor(
         return Rect(displayWidth - right, top, displayWidth - left, bottom)
     }
 
+    /**
+     * The closing page scales into the middle for a swipe from the right edge, and against the
+     * right edge, less the margin, for any other.
+     */
     private fun closingTarget(): Rect {
         val target = full().scaleCentered(ActivityMotionConstants.MINIMUM_SCALE)
-        // Scaled into the middle for a swipe from the right edge, and against the right edge,
-        // less the margin, for any other.
         return if (swipeEdge != NavigationEvent.EDGE_RIGHT) {
             target.translate(size.width - target.right - displayMarginPx, 0f)
         } else {

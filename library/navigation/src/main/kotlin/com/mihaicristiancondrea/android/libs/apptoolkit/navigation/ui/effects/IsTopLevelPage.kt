@@ -31,12 +31,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
  * A page keeps the answer it had while it animates out: once the navigation swaps it for another
  * entry it is no longer on the stack, and without this it would grow a back button and a large
  * app bar for the length of its exit.
+ *
+ * The last value is plain memory rather than state, written once composition has applied.
  */
 @Composable
 fun isTopLevelPage(key: Any?): Boolean {
     if (key == null || LocalBesideNavigation.current == null) return false
     val pages = LocalShellNavigator.current.pages
-    // Plain memory rather than state, written once composition has applied.
     val last = remember(key) { TopLevelMemory() }
     val index = pages.indexOf(key)
     SideEffect { if (index >= 0) last.value = index == 1 }

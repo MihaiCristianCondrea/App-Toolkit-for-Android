@@ -43,9 +43,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.WideNavigationRailItem
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
@@ -56,10 +56,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -74,6 +74,16 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
  * Unlike Material's own rail it holds the drawer entries too, below the tabs, and scrolls when
  * they do not fit, which a short landscape window needs. Entries after the drawer's spacer stay
  * pinned to the bottom while everything fits.
+ *
+ * - The rail's progress between collapsed (0) and expanded (1) follows its animated width, and
+ *   alignment and padding move with it. Switching them at once would make the menu button jump to
+ *   the middle of the still-wide rail and slide back as the width catches up.
+ * - The rail's own width comes after the start inset, so a display cutout or a three-button
+ *   navigation bar on that side widens the surface instead of squeezing the items.
+ * - The header lines up with the app bar beside it. Expanded, it names the app next to the button,
+ *   which frees the app bar to name the destination instead. The button keeps one place in both
+ *   states, centred in the collapsed rail, so neither the width nor the title appearing beside it
+ *   can move it.
  */
 @Composable
 internal fun ShellRail(
@@ -88,21 +98,14 @@ internal fun ShellRail(
     selectedEntry: NavKey? = null,
 ) {
     val feedback = rememberNavigationFeedback(haptic = true)
-    val collapsedWidth = 96.dp
-    val expandedWidth = 280.dp
     val width by animateDpAsState(
-        if (expanded) expandedWidth else collapsedWidth,
+        if (expanded) 280.dp else 96.dp,
         label = "RailWidth"
     )
-    // How far the rail is between collapsed (0) and expanded (1), following its animated width.
-    // Alignment and padding move with it; switching them at once made the menu button jump to
-    // the middle of the still-wide rail and then slide back as the width caught up.
     val openness =
-        ((width - collapsedWidth) / (expandedWidth - collapsedWidth)).coerceIn(0f, 1f)
+        ((width - 96.dp) / (280.dp - 96.dp)).coerceIn(0f, 1f)
     val alignment = BiasAlignment.Horizontal(-openness)
     val (top, footer) = remember(graph.drawer) { graph.drawer.splitAtSpacer() }
-    // The rail's own width comes after the start inset, so a display cutout or a three-button
-    // navigation bar on that side widens the surface instead of squeezing the items.
     Surface(modifier = modifier.fillMaxHeight(), color = containerColor) {
         Column(
             modifier = Modifier
@@ -110,15 +113,11 @@ internal fun ShellRail(
                 .width(width),
             horizontalAlignment = alignment,
         ) {
-            // The header lines up with the app bar beside it. Expanded, it names the app next to the
-            // button, which frees the app bar to name the destination instead. The button keeps one
-            // place in both states, centred in the collapsed rail, so neither the width nor the
-            // title appearing beside it can move it.
             Row(
                 modifier = Modifier
                     .align(Alignment.Start)
                     .height(64.dp)
-                    .padding(start = (collapsedWidth - MaterialTheme.size.extraExtraLarge) / 2),
+                    .padding(start = (96.dp - MaterialTheme.size.extraExtraLarge) / 2),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 AnimatedIconButtonDirection(

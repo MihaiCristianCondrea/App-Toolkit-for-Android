@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.mappers
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.constants.AppInfoConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDeviceType
@@ -32,12 +33,10 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.remote.models.AppSummaryDto
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.validators.sanitizeUrlOrNull
 
-private const val DEFAULT_ICON_URL = "https://c.clc2l.com/t/g/o/google-playstore-Iauj7q.png"
-
 internal fun AppSummaryDto.toAppSummary(): AppSummary = AppSummary(
     name = name,
     packageName = packageName,
-    iconUrl = iconUrl.sanitizeUrlOrNull() ?: DEFAULT_ICON_URL,
+    iconUrl = iconUrl.sanitizeUrlOrNull() ?: AppInfoConstants.DEFAULT_ICON_URL,
     shortDescription = shortDescription.orEmpty(),
     category = category?.toAppCategory(),
 )
@@ -45,7 +44,7 @@ internal fun AppSummaryDto.toAppSummary(): AppSummary = AppSummary(
 internal fun AppDetailsDto.toAppDetails(): AppDetails = AppDetails(
     name = name,
     packageName = packageName,
-    iconUrl = iconUrl.sanitizeUrlOrNull() ?: DEFAULT_ICON_URL,
+    iconUrl = iconUrl.sanitizeUrlOrNull() ?: AppInfoConstants.DEFAULT_ICON_URL,
     description = description,
     shortDescription = shortDescription.orEmpty(),
     category = category?.toAppCategory(),

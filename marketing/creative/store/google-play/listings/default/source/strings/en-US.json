@@ -18,16 +18,34 @@
       "alt": "Morse and SOS sheet ready to flash the SOS pattern with the flashlight" }
   ],
   "tabletScreenshots": [
-    { "id": "quick-tools", "alt": "Quick Tools on a foldable, with the navigation rail and the tool groups in two columns" },
-    { "id": "measure", "alt": "Measure tab on a foldable with live previews of every measuring tool" },
-    { "id": "play", "alt": "Play & Decide on a foldable with the Decision Wheel, random number, coin and dice" },
-    { "id": "unit-converter", "alt": "Unit Converter on a foldable converting one metre to 100 centimetres" }
+    { "id": "quick-tools", "lines": ["Handy tools", "one tap away"], "highlight": "tools", "icon": "grid_view",
+      "alt": "Quick Tools on a tablet, with the navigation rail and the tool groups in columns" },
+    { "id": "measure", "lines": ["Measure", "and convert", "units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure tab on a tablet with live previews of every measuring tool" },
+    { "id": "play", "lines": ["Leave it", "to chance"], "highlight": "chance", "icon": "casino",
+      "alt": "Play & Decide on a tablet with the Decision Wheel, random number, coin and dice" },
+    { "id": "unit-converter", "lines": ["Convert", "units while", "you type"], "highlight": "units", "icon": "swap_horiz",
+      "alt": "Unit Converter on a tablet converting one metre to 100 centimetres" }
+  ],
+  "foldableScreenshots": [
+    { "id": "quick-tools", "aspect": "4:3", "posture": "unfolded", "lines": ["Handy tools", "one tap away"], "highlight": "tools", "icon": "grid_view",
+      "alt": "Quick Tools on an unfolded foldable, with the navigation rail and the tool groups in two columns" },
+    { "id": "measure", "aspect": "1:1", "posture": "unfolded", "lines": ["Measure and", "convert units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure tab on an unfolded foldable with live previews of every measuring tool" },
+    { "id": "play", "aspect": "4:3", "posture": "unfolded", "lines": ["Leave it", "to chance"], "highlight": "chance", "icon": "casino",
+      "alt": "Play & Decide on an unfolded foldable with the Decision Wheel, random number, coin and dice" },
+    { "id": "unit-converter", "aspect": "10:16", "posture": "folded", "lines": ["Convert units", "while you type"], "highlight": "units", "icon": "swap_horiz",
+      "alt": "Unit Converter on a folded cover screen converting one metre to 100 centimetres" }
   ],
   "desktopScreenshots": [
-    { "id": "quick-tools", "alt": "Quick Tools in a desktop window with the permanent navigation drawer" },
-    { "id": "measure", "alt": "Measure tab in a desktop window with the ruler, protractor, converter and counter" },
-    { "id": "play", "alt": "Play & Decide in a desktop window with the Decision Wheel and chance tools" },
-    { "id": "unit-converter", "alt": "Unit Converter in a desktop window converting one metre to 100 centimetres" }
+    { "id": "quick-tools", "lines": ["Handy tools", "one tap away"], "highlight": "tools", "icon": "grid_view",
+      "alt": "Quick Tools in a desktop window with the permanent navigation drawer" },
+    { "id": "measure", "lines": ["Measure", "and convert", "units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure tab in a desktop window with the ruler, protractor, converter and counter" },
+    { "id": "play", "lines": ["Leave it", "to chance"], "highlight": "chance", "icon": "casino",
+      "alt": "Play & Decide in a desktop window with the Decision Wheel and chance tools" },
+    { "id": "unit-converter", "lines": ["Convert", "units while", "you type"], "highlight": "units", "icon": "swap_horiz",
+      "alt": "Unit Converter in a desktop window converting one metre to 100 centimetres" }
   ],
   "featureGraphic": {
     "title": "App Toolkit",

@@ -18,6 +18,9 @@
     <string name="components_button_outlined">آؤٹ لائن بٹن</string>
     <string name="components_button_primary">پرائمری بٹن</string>
     <string name="components_button_text">ٹیکسٹ بٹن</string>
+    <string name="components_button_group_loading">لوڈنگ بٹن</string>
+    <string name="components_button_loading_wavy">لہردار لوڈنگ</string>
+    <string name="components_button_loading_smooth">ہموار لوڈنگ</string>
     <string name="components_button_tonal">ٹونل بٹن</string>
     <string name="components_checkbox_summary">اختیاری خلاصے کے ساتھ چیک باکس دکھاتا ہے۔</string>
     <string name="components_checkbox_title">چیک باکس ترجیح</string>

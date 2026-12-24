@@ -15,12 +15,12 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.fallback
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.toArgb
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.RainfallConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.ParticleSimulation
 import kotlin.math.min
 import kotlin.math.roundToInt
@@ -82,7 +82,7 @@ internal class RainfallSimulation(
     private val showerPhases = FloatArray(2)
 
     /** The prevailing sideways drift per pixel fallen, before local wind and inertia. */
-    var windSlant: Float = baseSlant() + style.gusts * MAX_GUST_SLANT * wave(gustPhases)
+    var windSlant: Float = baseSlant() + style.gusts * RainfallConstants.MAX_GUST_SLANT * wave(gustPhases)
         private set
 
     /** The share of drops that fall visibly right now, from `1 - showers` to `1`. */
@@ -106,6 +106,8 @@ internal class RainfallSimulation(
      * Rebuilds the drops for a [widthPx] by [heightPx] surface, spread over its whole height, so
      * the first frame already looks like rain that has been falling.
      *
+     * Anywhere above where it lands, so the first frames are not one burst of splashes.
+     *
      * @param pxPerDp Screen density, so lengths and speeds are the same physical size everywhere.
      */
     override fun resize(widthPx: Int, heightPx: Int, pxPerDp: Float) {
@@ -115,7 +117,7 @@ internal class RainfallSimulation(
         this.pxPerDp = pxPerDp
 
         val count = dropCountFor(widthPx = widthPx, heightPx = heightPx, pxPerDp = pxPerDp)
-        glassStart = count - min(count / PARTICLES_PER_GLASS_DROP, MAX_GLASS_DROPS)
+        glassStart = count - min(count / RainfallConstants.PARTICLES_PER_GLASS_DROP, RainfallConstants.MAX_GLASS_DROPS)
         x = FloatArray(count)
         y = FloatArray(count)
         length = FloatArray(count)
@@ -136,17 +138,17 @@ internal class RainfallSimulation(
             val depth = (index + random.nextFloat()) / count
             val onGlass = index >= glassStart
             length[index] = minLength + (maxLength - minLength) * depth
-            thickness[index] = style.thickness.value * pxPerDp * (MIN_THICKNESS + THICKNESS_RANGE * depth)
+            thickness[index] = style.thickness.value * pxPerDp * (RainfallConstants.MIN_THICKNESS + RainfallConstants.THICKNESS_RANGE * depth)
             localSlant[index] = slantFor(index, windSlant)
-            val responseMillis = FAR_WIND_RESPONSE_MILLIS * (1f - depth) + NEAR_WIND_RESPONSE_MILLIS * depth
+            val responseMillis = RainfallConstants.FAR_WIND_RESPONSE_MILLIS * (1f - depth) + RainfallConstants.NEAR_WIND_RESPONSE_MILLIS * depth
             windResponse[index] = 1f / responseMillis
             val fallDpPerSecond = if (onGlass) {
-                MIN_GLASS_FALL_DP_PER_SECOND + GLASS_FALL_RANGE_DP_PER_SECOND * random.nextFloat()
+                RainfallConstants.MIN_GLASS_FALL_DP_PER_SECOND + RainfallConstants.GLASS_FALL_RANGE_DP_PER_SECOND * random.nextFloat()
             } else {
-                MIN_FALL_DP_PER_SECOND + FALL_RANGE_DP_PER_SECOND * depth
+                RainfallConstants.MIN_FALL_DP_PER_SECOND + RainfallConstants.FALL_RANGE_DP_PER_SECOND * depth
             }
-            fallSpeed[index] = fallDpPerSecond * speed * pxPerDp / MILLIS_PER_SECOND
-            splashRadius[index] = style.splashSize.value * pxPerDp * (MIN_SPLASH + SPLASH_RANGE * depth)
+            fallSpeed[index] = fallDpPerSecond * speed * pxPerDp / RainfallConstants.MILLIS_PER_SECOND
+            splashRadius[index] = style.splashSize.value * pxPerDp * (RainfallConstants.MIN_SPLASH + RainfallConstants.SPLASH_RANGE * depth)
             val opacity = (style.minAlpha + (style.maxAlpha - style.minAlpha) * depth).coerceIn(0f, 1f)
             val tint = random.nextInt(style.colors.size)
             val base = style.colors[tint]
@@ -154,16 +156,15 @@ internal class RainfallSimulation(
             color[index] = (base.toArgb() and 0x00FFFFFF) or ((base.alpha * opacity * 255).roundToInt() shl 24)
             x[index] = random.nextFloat() * width
             landingY[index] = if (onGlass) height + length[index] else landingFor(depth)
-            // Anywhere above where it lands, so the first frames are not one burst of splashes.
             y[index] = random.nextFloat() * min(landingY[index], height)
             visible[index] = true
         }
 
-        val splashes = if (style.splashes) min(count, MAX_SPLASHES) else 0
+        val splashes = if (style.splashes) min(count, RainfallConstants.MAX_SPLASHES) else 0
         splashX = FloatArray(splashes)
         splashY = FloatArray(splashes)
         splashMaxRadius = FloatArray(splashes)
-        splashAge = FloatArray(splashes) { FREE }
+        splashAge = FloatArray(splashes) { RainfallConstants.FREE }
         splashColor = IntArray(splashes)
         nextSplash = 0
     }
@@ -174,19 +175,19 @@ internal class RainfallSimulation(
      */
     override fun advance(elapsedMillis: Float) {
         if (!elapsedMillis.isFinite() || elapsedMillis <= 0f) return
-        val step = elapsedMillis.coerceAtMost(MAX_STEP_MILLIS)
-        advancePhases(gustPhases, GUST_PERIODS, step)
-        advancePhases(showerPhases, SHOWER_PERIODS, step)
-        windSlant = baseSlant() + style.gusts * MAX_GUST_SLANT * wave(gustPhases)
-        intensity = 1f - style.showers * (HALF + HALF * wave(showerPhases))
+        val step = elapsedMillis.coerceAtMost(RainfallConstants.MAX_STEP_MILLIS)
+        advancePhases(gustPhases, RainfallConstants.GUST_PERIODS, step)
+        advancePhases(showerPhases, RainfallConstants.SHOWER_PERIODS, step)
+        windSlant = baseSlant() + style.gusts * RainfallConstants.MAX_GUST_SLANT * wave(gustPhases)
+        intensity = 1f - style.showers * (RainfallConstants.HALF + RainfallConstants.HALF * wave(showerPhases))
 
         for (index in splashAge.indices) {
             if (splashAge[index] < 0f) continue
             splashAge[index] += step
-            if (splashAge[index] >= SPLASH_MILLIS) splashAge[index] = FREE
+            if (splashAge[index] >= RainfallConstants.SPLASH_MILLIS) splashAge[index] = RainfallConstants.FREE
         }
 
-        val gustAcross = style.gusts * GUST_SHEAR * sin(TWO_PI * gustPhases[1])
+        val gustAcross = style.gusts * RainfallConstants.GUST_SHEAR * sin(RainfallConstants.TWO_PI * gustPhases[1])
         for (index in 0 until dropCount) {
             val fall = fallSpeed[index] * step
             if (!fall.isFinite()) continue
@@ -230,7 +231,7 @@ internal class RainfallSimulation(
     inline fun forEachSplash(draw: (Float, Float, Float, Float, Int) -> Unit) {
         for (index in splashAge.indices) {
             if (splashAge[index] < 0f || splashMaxRadius[index] <= 0f || splashColor[index] ushr 24 == 0) continue
-            draw(splashX[index], splashY[index], splashMaxRadius[index], splashAge[index] / SPLASH_MILLIS, splashColor[index])
+            draw(splashX[index], splashY[index], splashMaxRadius[index], splashAge[index] / RainfallConstants.SPLASH_MILLIS, splashColor[index])
         }
     }
 
@@ -255,25 +256,25 @@ internal class RainfallSimulation(
             splashColor[slot] = color[index]
             splashAge[slot] = splashAgeMillis
         }
-        y[index] = -random.nextFloat() * height * RESPAWN_SPREAD
+        y[index] = -random.nextFloat() * height * RainfallConstants.RESPAWN_SPREAD
         x[index] = random.nextFloat() * width
         visible[index] = random.nextFloat() < intensity
         localSlant[index] = slantFor(index, windSlant)
     }
 
     private fun slantFor(index: Int, slant: Float): Float =
-        if (index >= glassStart) GLASS_WIND_STRENGTH * slant else slant
+        if (index >= glassStart) RainfallConstants.GLASS_WIND_STRENGTH * slant else slant
 
     /**
      * Nearer drops land lower: the surface reads as ground seen from above. The nearest can land
      * past the bottom edge, where they fall out of sight without a splash.
      */
     private fun landingFor(depth: Float): Float {
-        val spread = (random.nextFloat() - HALF) * LANDING_JITTER
-        return height * (LANDING_TOP + LANDING_RANGE * depth + spread)
+        val spread = (random.nextFloat() - RainfallConstants.HALF) * RainfallConstants.LANDING_JITTER
+        return height * (RainfallConstants.LANDING_TOP + RainfallConstants.LANDING_RANGE * depth + spread)
     }
 
-    private fun baseSlant(): Float = style.wind.coerceIn(-1f, 1f) * MAX_SLANT
+    private fun baseSlant(): Float = style.wind.coerceIn(-1f, 1f) * RainfallConstants.MAX_SLANT
 
     private fun advancePhases(phases: FloatArray, periods: FloatArray, step: Float) {
         for (index in phases.indices) {
@@ -286,52 +287,15 @@ internal class RainfallSimulation(
      * repeats within a sitting.
      */
     private fun wave(phases: FloatArray): Float {
-        val first = sin(TWO_PI * phases[0])
-        val second = sin(TWO_PI * phases[1] + PHASE)
-        return first * FIRST_WEIGHT + second * (1f - FIRST_WEIGHT)
+        val first = sin(RainfallConstants.TWO_PI * phases[0])
+        val second = sin(RainfallConstants.TWO_PI * phases[1] + RainfallConstants.PHASE)
+        return first * RainfallConstants.FIRST_WEIGHT + second * (1f - RainfallConstants.FIRST_WEIGHT)
     }
 
     private fun dropCountFor(widthPx: Int, heightPx: Int, pxPerDp: Float): Int {
         if (widthPx <= 0 || heightPx <= 0 || !pxPerDp.isFinite() || pxPerDp <= 0f || !style.density.isFinite()) return 0
         val areaDp = (widthPx / pxPerDp) * (heightPx / pxPerDp)
-        val wanted = (areaDp * style.density.coerceIn(0f, 1f) * DROPS_PER_SQUARE_DP).roundToInt()
+        val wanted = (areaDp * style.density.coerceIn(0f, 1f) * RainfallConstants.DROPS_PER_SQUARE_DP).roundToInt()
         return min(wanted, style.maxDrops)
     }
-
-    private companion object {
-        const val DROPS_PER_SQUARE_DP: Float = 0.0006f
-        const val MIN_FALL_DP_PER_SECOND: Float = 350f
-        const val FALL_RANGE_DP_PER_SECOND: Float = 650f
-        const val PARTICLES_PER_GLASS_DROP: Int = 16
-        const val MAX_GLASS_DROPS: Int = 6
-        const val MIN_GLASS_FALL_DP_PER_SECOND: Float = 32f
-        const val GLASS_FALL_RANGE_DP_PER_SECOND: Float = 36f
-        const val GLASS_WIND_STRENGTH: Float = 0.12f
-        const val MIN_THICKNESS: Float = 0.44f
-        const val THICKNESS_RANGE: Float = 0.98f
-        const val MAX_SLANT: Float = 0.35f
-        const val MAX_GUST_SLANT: Float = 0.3f
-        const val GUST_SHEAR: Float = 0.11f
-        const val FAR_WIND_RESPONSE_MILLIS: Float = 310f
-        const val NEAR_WIND_RESPONSE_MILLIS: Float = 135f
-        const val RESPAWN_SPREAD: Float = 0.25f
-        const val LANDING_TOP: Float = 0.46f
-        const val LANDING_RANGE: Float = 0.62f
-        const val LANDING_JITTER: Float = 0.16f
-        const val MAX_SPLASHES: Int = 48
-        const val MIN_SPLASH: Float = 0.4f
-        const val SPLASH_RANGE: Float = 0.9f
-        const val FREE: Float = -1f
-        const val HALF: Float = 0.5f
-        const val FIRST_WEIGHT: Float = 0.6f
-        const val PHASE: Float = 1.3f
-        const val TWO_PI: Float = 6.2831855f
-        const val MAX_STEP_MILLIS: Float = 50f
-        const val MILLIS_PER_SECOND: Float = 1000f
-
-        val GUST_PERIODS: FloatArray = floatArrayOf(7_300f, 2_900f)
-        val SHOWER_PERIODS: FloatArray = floatArrayOf(23_000f, 9_700f)
-    }
 }
-
-private const val SPLASH_MILLIS: Float = 360f

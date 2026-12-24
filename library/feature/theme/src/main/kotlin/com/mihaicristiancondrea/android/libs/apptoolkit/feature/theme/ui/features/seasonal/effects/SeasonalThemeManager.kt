@@ -24,6 +24,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.isEmpty
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -101,12 +102,14 @@ class SeasonalThemeManager(
     /**
      * Re-checks the content view whenever it lays out, which is what adding the activity's content
      * or replacing it causes. The listener is registered once per content view and dies with it.
+     *
+     * The overlay is attached in a posted task: adding a view from inside a layout pass would
+     * request another layout mid-pass.
      */
     private fun watchContent(activity: Activity, content: ViewGroup) {
         if (content.getTag(R.id.seasonal_theme_overlay_watcher) != null) return
         val listener = View.OnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
             if (hasOverlay(content)) return@OnLayoutChangeListener
-            // Adding a view from inside a layout pass would request another layout mid-pass.
             content.post {
                 if (isEligible(activity)) attachOverlay(activity = activity, content = content)
             }
@@ -115,10 +118,15 @@ class SeasonalThemeManager(
         content.addOnLayoutChangeListener(listener)
     }
 
+    /**
+     * The overlay is never the first child: `setContent` would adopt it as the activity's content.
+     *
+     * The overlay is a composition of its own, outside the activity's, so it provides the telemetry
+     * itself.
+     */
     private fun attachOverlay(activity: Activity, content: ViewGroup) {
         if (activity !is ComponentActivity) return
-        // Never be the first child: setContent would adopt the overlay as the activity's content.
-        if (content.childCount == 0) return
+        if (content.isEmpty()) return
         if (hasOverlay(content)) return
 
         val overlay = ComposeView(activity).apply {
@@ -132,7 +140,6 @@ class SeasonalThemeManager(
             descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
             isFocusable = false
             isClickable = false
-            // A composition of its own, outside the activity's, so it provides the telemetry itself.
             setContent { ProvideTelemetry { SeasonalThemeOverlay() } }
         }
 

@@ -25,8 +25,9 @@ export const IDENTITY = defineProductIdentity({
   },
   colors: {
     // theme/palettes.css (scripts/extract-palettes.mjs), in picker order. "captured" keeps each screen's own.
+    // The default is the palette the sample app binds in AppModule.kt.
     palettes: ["captured", "dynamic", "android-vivid", "android", "blue", "green", "purple", "rose", "monochrome", "orange", "red", "yellow", "skin", "halloween", "christmas"],
-    defaultPalette: "captured",
+    defaultPalette: "yellow",
   },
   destinations: {
     tabs: [

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.BellShakeConstants
 import kotlin.math.sqrt
 
 internal class BellShakeDetector {
@@ -29,10 +30,10 @@ internal class BellShakeDetector {
     fun strikeStrength(x: Float, y: Float, z: Float, timeNanos: Long): Float? {
         val magnitude = sqrt(x * x + y * y + z * z)
         if (!magnitude.isFinite()) return null
-        if (magnitude < REARM_ACCELERATION) armed = true
-        if (magnitude < STRIKE_ACCELERATION) return null
+        if (magnitude < BellShakeConstants.REARM_ACCELERATION) armed = true
+        if (magnitude < BellShakeConstants.STRIKE_ACCELERATION) return null
         val last = lastTime
-        if (last != null && timeNanos - last < MIN_STRIKE_INTERVAL_NANOS) return null
+        if (last != null && timeNanos - last < BellShakeConstants.MIN_STRIKE_INTERVAL_NANOS) return null
         val reversed = x * lastX + y * lastY + z * lastZ < 0
         if (!armed && !reversed) return null
 
@@ -41,12 +42,6 @@ internal class BellShakeDetector {
         lastX = x
         lastY = y
         lastZ = z
-        return (0.55f + (magnitude - STRIKE_ACCELERATION) / 20f).coerceAtMost(1f)
-    }
-
-    private companion object {
-        const val REARM_ACCELERATION = 3f
-        const val STRIKE_ACCELERATION = 8f
-        const val MIN_STRIKE_INTERVAL_NANOS = 90_000_000L
+        return (0.55f + (magnitude - BellShakeConstants.STRIKE_ACCELERATION) / 20f).coerceAtMost(1f)
     }
 }

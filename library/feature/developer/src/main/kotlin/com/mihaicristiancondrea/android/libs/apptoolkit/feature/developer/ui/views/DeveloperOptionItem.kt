@@ -38,6 +38,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.constants.DeveloperOptionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.formatters.accessoryLabel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.formatters.animationSpeedLabel
@@ -64,8 +65,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.Navigati
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
-
-private const val START_OVERRIDE_AS_DECLARED: Int = -1
 
 /**
  * One shell override: it renders [settings] and reports changes through [onChange], so the change
@@ -156,11 +155,11 @@ internal fun DeveloperOptionItem(
         DeveloperOption.StartOverride -> ChoicePreferenceItem(
             title = stringResource(id = R.string.shell_dev_start),
             options = buildList {
-                add(START_OVERRIDE_AS_DECLARED)
+                add(DeveloperOptionConstants.START_OVERRIDE_AS_DECLARED)
                 addAll(graph.startOptions.indices)
             },
             selected = settings.startOverride.takeIf { it in graph.startOptions.indices }
-                ?: START_OVERRIDE_AS_DECLARED,
+                ?: DeveloperOptionConstants.START_OVERRIDE_AS_DECLARED,
             optionLabel = { index -> startLabel(graph = graph, index = index) },
             onSelect = { onChange(DeveloperOptionsEvent.SetStartOverride(value = it)) },
             dialogIcon = Icons.Outlined.RocketLaunch,

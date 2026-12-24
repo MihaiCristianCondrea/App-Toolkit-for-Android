@@ -175,6 +175,8 @@ fun MaterialColorsToolDialog(
  * The Material Colors tool's body: the app's colour scheme, then Android's system palettes where
  * the version has them. Tapping a swatch copies its hex value.
  *
+ * The palettes follow the description, the optional widget action and the app's scheme.
+ *
  * @param selected A system colour to scroll to and mark, as when a Paint Chips chip opened the
  * tool; null selects nothing.
  * @param onAddWidget Asks the launcher to add the Paint Chips widget and returns whether it
@@ -202,7 +204,6 @@ internal fun MaterialColorsToolContent(
         emptyList()
     }
     val addWidgetFailed = stringResource(id = R.string.tool_material_colors_add_widget_failed)
-    // The palettes follow the description, the optional widget action and the app's scheme.
     val firstPaletteIndex = if (onAddWidget != null) 3 else 2
     val selectedIndex = androidColorTables.indexOfFirst { table -> table.palette == selected?.palette }
     val listState = rememberLazyListState(
@@ -273,13 +274,16 @@ internal fun MaterialColorsToolContent(
     }
 }
 
-/** Real scheme roles arranged as one connected bento, rather than nested cards. */
+/**
+ * Real scheme roles arranged as one connected bento, rather than nested cards.
+ *
+ * Wider fonts use fewer columns instead of clipping role names or ARGB values.
+ */
 @Composable
 private fun AppColorBento(table: ColorTable) {
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Text(table.title, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints {
-            // Wider fonts use fewer columns instead of clipping role names or ARGB values.
             val fontScale = LocalDensity.current.fontScale
             val columns = when {
                 fontScale > 1.6f -> 1
@@ -358,6 +362,11 @@ private fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?) {
     }
 }
 
+/**
+ * - Pick the higher-contrast ink, including for mid-tones and translucent roles.
+ * - The system confirms copies itself on Android 13+; confirm in-app only where it does not.
+ * - The colour a Paint Chips chip opened, outlined in its own ink so it shows on any tone.
+ */
 @Composable
 private fun ColorSwatch(
     name: String,
@@ -372,11 +381,9 @@ private fun ColorSwatch(
     val hexString = color.toHexString()
     val copiedMessage = stringResource(R.string.tool_material_colors_copied, hexString)
     val visibleColor = color.compositeOver(MaterialTheme.colorScheme.surface)
-    // Pick the higher-contrast ink, including for mid-tones and translucent roles.
     val contentColor = if (visibleColor.luminance() > 0.179f) Color.Black else Color.White
     Surface(
         onClick = {
-            // The system confirms copies itself on Android 13+; confirm in-app only where it does not.
             val copied = try {
                 clipboard.copyText(label = name, text = hexString)
                 true
@@ -391,7 +398,6 @@ private fun ColorSwatch(
         shape = shape,
         color = color,
         contentColor = contentColor,
-        // The colour a Paint Chips chip opened, outlined in its own ink so it shows on any tone.
         border = if (selected) BorderStroke(width = 3.dp, color = contentColor) else null,
     ) {
         Column(

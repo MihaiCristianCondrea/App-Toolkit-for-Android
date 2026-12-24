@@ -72,6 +72,10 @@ fun rememberNativeAd(
  * Failures are handed to [AdLoadReporter] on the way through, so every toolkit ad surface reports
  * the same way without each one remembering to.
  *
+ * SDK startup is expected; this effect retries when readiness changes.
+ *
+ * A cached holder stays with the cache, which destroys it when the screen leaves.
+ *
  * @param slotName how this placement is named in logs and Crashlytics. Defaults to the ad unit,
  * which is better than nothing but worth passing when the caller has a real name.
  * @param cache keeps the ad while the slot is out of composition. Ignored without [cacheKey].
@@ -109,7 +113,6 @@ fun rememberNativeAdState(
 
         when {
             !enabled || adUnitId.isBlank() -> holder.release()
-            // SDK startup is expected; this effect retries when readiness changes.
             !AdsSdkState.isSdkInitialized() -> holder.waitForSdk()
             else -> holder.load(
                 loaderClient = loaderClient,
@@ -119,7 +122,6 @@ fun rememberNativeAdState(
         }
 
         onDispose {
-            // A cached holder stays with the cache, which destroys it when the screen leaves.
             if (sharedCache == null) holder.release()
         }
     }

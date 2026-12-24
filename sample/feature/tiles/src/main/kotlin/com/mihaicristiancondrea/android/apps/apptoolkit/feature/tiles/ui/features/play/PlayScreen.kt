@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
@@ -26,11 +29,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -39,7 +40,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.PLAY_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
@@ -77,7 +77,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /**
  * Stateful Play workspace screen. Connects [ToolkitTilesViewModel] and the Play tool ViewModels,
  * handles Quick Settings tile requests and overview native ad loading, and reports screen tracking
- * under [PLAY_SCREEN].
+ * under [AppScreenTracking.Screens.PLAY].
  */
 @Composable
 fun PlayScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
@@ -122,7 +122,7 @@ fun PlayScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
         adUnitId = nativeAdUnitIdForBuild(releaseId = AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = PLAY_SCREEN) {
+    ScreenHost(screen = AppScreenTracking.Screens.PLAY) {
         PlayScreenContent(
             coin = flip,
             dice = roll,
@@ -169,13 +169,13 @@ internal fun PlayScreenContent(
         val bellTile = tools.firstOrNull { it.id == ToolkitTileIds.BELL }
 
         val exposure: ToolExposure = rememberToolExposure(
-            workspace = PLAY_WORKSPACE,
+            workspace = PlayWorkspaceConstants.PLAY_WORKSPACE,
             toolOrder = PlayWorkspaceConstants.TOOL_IDS,
         )
         ToolWorkspaceSearch(
             query = searchQuery,
             catalogue = searchCatalogue,
-            workspace = PLAY_WORKSPACE,
+            workspace = PlayWorkspaceConstants.PLAY_WORKSPACE,
             padding = padding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -219,6 +219,3 @@ internal fun PlayScreenContent(
         }
     }
 }
-
-/** The list ID Play reports its cards' exposure under, as `tool_used` names the workspace. */
-private const val PLAY_WORKSPACE: String = "play"

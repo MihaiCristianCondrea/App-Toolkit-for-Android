@@ -32,6 +32,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.re
 /**
  * Draws [content] as a window would: on the theme's surface, clipped to the display's corners, with
  * `onSurface` as the content colour.
+ *
+ * Provide the surface content color for text outside Material surfaces, which otherwise defaults to
+ * black.
  */
 @Composable
 internal fun PageSurface(content: @Composable () -> Unit) {
@@ -41,7 +44,6 @@ internal fun PageSurface(content: @Composable () -> Unit) {
             .clip(rememberDeviceCornerShape(squareStart = LocalBesideNavigation.current != null))
             .background(MaterialTheme.colorScheme.surface),
     ) {
-        // Provide the surface content color for text outside Material surfaces, which otherwise defaults to black.
         CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.onSurface, content = content)
     }
 }

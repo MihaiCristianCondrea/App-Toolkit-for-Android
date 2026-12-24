@@ -29,6 +29,7 @@ import kotlinx.collections.immutable.persistentListOf
  * repository marks the ones that can be, or already are, in Quick Settings.
  */
 internal object ToolkitTileCatalogue {
+    /** The last Quick Tools section: Material Colors opens its full-height palette page. */
     val CATEGORIES: ImmutableList<ToolkitTileCategoryData> = persistentListOf(
         ToolkitTileCategoryData(id = "sensors", tiles = persistentListOf(
             tile(ToolkitTileIds.COMPASS), tile(ToolkitTileIds.BUBBLE_LEVEL),
@@ -38,7 +39,6 @@ internal object ToolkitTileCatalogue {
         )),
         ToolkitTileCategoryData(id = "sound", tiles = persistentListOf(tile(ToolkitTileIds.WATER_EJECT))),
         ToolkitTileCategoryData(id = "wellbeing", tiles = persistentListOf(tile(ToolkitTileIds.BREATHING))),
-        // The last Quick Tools section: Material Colors opens its full-height palette page.
         ToolkitTileCategoryData(id = "colors", tiles = persistentListOf(
             tile(ToolkitTileIds.MATERIAL_COLORS, quickTool = ToolkitQuickTool.MaterialColors),
         )),

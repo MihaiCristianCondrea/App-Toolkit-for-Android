@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.MarkdownMarkerConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownEdit
 
 /**
@@ -94,7 +95,7 @@ internal object MarkdownFormattingTransformer {
             .let { if (it == -1) text.length else it }
 
         val lines = text.substring(blockStart, blockEndExclusive).split("\n")
-        val matcher = if (numbered) NUMBERED_PREFIX else Regex("^${Regex.escape(prefix)}")
+        val matcher = if (numbered) MarkdownMarkerConstants.NUMBERED_PREFIX else Regex("^${Regex.escape(prefix)}")
         val allPrefixed = lines.all { matcher.containsMatchIn(it) }
 
         val updated = lines.mapIndexed { index, line ->
@@ -141,8 +142,8 @@ internal object MarkdownFormattingTransformer {
 
         val leading = if (start > 0 && text[start - 1] != '\n') "\n" else ""
         val trailing = if (end < text.length && text[end] != '\n') "\n" else ""
-        val inserted = "$leading$CODE_FENCE\n$selected\n$CODE_FENCE$trailing"
-        val contentStart = start + leading.length + CODE_FENCE.length + 1
+        val inserted = "$leading${MarkdownMarkerConstants.CODE_FENCE}\n$selected\n${MarkdownMarkerConstants.CODE_FENCE}$trailing"
+        val contentStart = start + leading.length + MarkdownMarkerConstants.CODE_FENCE.length + 1
 
         return MarkdownEdit(
             text = text.replaceRange(start, end, inserted),
@@ -154,13 +155,4 @@ internal object MarkdownFormattingTransformer {
     private fun String.regionMatchesOrNull(index: Int, other: String): Boolean =
         index >= 0 && index + other.length <= length &&
             regionMatches(thisOffset = index, other = other, otherOffset = 0, length = other.length)
-
-    const val BOLD_MARKER: String = "**"
-    const val ITALIC_MARKER: String = "_"
-    const val INLINE_CODE_MARKER: String = "`"
-    const val BULLET_PREFIX: String = "- "
-    const val QUOTE_PREFIX: String = "> "
-    const val CODE_FENCE: String = "```"
-
-    private val NUMBERED_PREFIX = Regex("^\\d+[.)] ")
 }

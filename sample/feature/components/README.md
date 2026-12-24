@@ -9,7 +9,6 @@ The components showcase, a debug-only page for checking the Toolkit's components
 - `ComponentsScreen` and its analytics contract and event builder in `ui/analytics`. `ComponentsScreen` (navigation key) belongs to `:sample:core:navigation`.
 - Localized strings for the component showcase.
 - The showcase's building blocks in `ui/views/showcase` (`ShowcaseHeader`, `ShowcaseSection`, `ShowcaseSurface`) and one section per component family in `ui/views/showcase/sections`.
-- `COMPONENTS_SCREEN` and `ARTICLE_DEMO_SCREEN`, the screens it reports, in `ui/analytics`.
 - The article app bar demo: `ArticleBarShowcase` opens `ArticleDemoScreen`, a made-up article in `ui/features/article/`, a parent-owned destination. It declares `ScaffoldArticleTopBar`, without a brand or with `components_article_brand`, a multicoloured vector mark drawn for this sample.
 - The `GeneralTextField` gallery: one card per variant, including the error state and the Markdown editor. The text typed into it is the showcase's own scratch state and stays inside the section.
 - The animation playground for bundled DesignSystem AVDs: a replay-mode menu, a Loop checkbox, and the menu that chooses whether a loop starts right away or on the first tap. Changing a control resets preview state; previews animate only on taps until a loop is started.
@@ -22,7 +21,7 @@ The components showcase, a debug-only page for checking the Toolkit's components
 
 ## Depends on
 
-- `:sample:core:analytics`.
+- `:sample:core:telemetry`.
 - [`:library:apptoolkit`](../../../library/apptoolkit/README.md) for the screen and state contracts.
 
 ## Used by

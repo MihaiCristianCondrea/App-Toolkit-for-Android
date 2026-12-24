@@ -9,7 +9,7 @@ description: >
   marketing context.
 metadata:
   author: Mihai-Cristian Condrea
-  last-updated: '2026-11-25'
+  last-updated: '2026-12-24'
   keywords:
   - marketing
   - startup
@@ -87,7 +87,9 @@ marketing/creative/social-campaigns/
 │   ├── <campaign-slug>-metadata.json   # metadata skill
 │   ├── .gitignore
 │   ├── captions/                       # social-captions skill: one paste-ready file per platform
-│   ├── source/                         # the code that makes the media (Remotion project, render scripts)
+│   ├── docs/                           # optional: storyboard, audit and other long notes
+│   ├── source/                         # everything needed to rebuild the media: the Remotion project, render scripts or an editor's project file
+│   │   └── assets/                     # media that belongs to this campaign only, the soundtrack included
 │   └── output/                         # finished files by type (video/, images/, audio/); never committed
 └── completed/
     └── <campaign-slug>/                # published campaigns, same layout, frozen
@@ -104,13 +106,16 @@ dist/
 build/
 output/
 source/out/
-source/public/audio/
+source/render/
+source/public/
 *.log
 .DS_Store
 Thumbs.db
 ```
 
 `output/` is never committed: every file in it is rebuilt from `source/`, and the finished files go to the platforms and the owner's archive, not to Git. Reviewers get a preview sent to them, not a commit.
+
+Keep only the README, metadata file, `.gitignore`, `captions/`, `docs/`, `source/` and `output/` at the campaign's root. `package.json`, `src/`, a soundtrack or an editor's project never sit there. The soundtrack is committed in `source/assets/`, or rebuilt by a script in `source/scripts/`. `source/public/` holds copies made by the asset script, so nothing original lives in it.
 
 When a campaign is published, move its folder to `creative/social-campaigns/completed/<campaign-slug>/` (fix any relative paths in `source/` for the extra folder level) and note the publish date in its README. Completed campaigns are a record: never re-render or edit them unless the owner asks. A new idea, even a variation of a completed one, is a new campaign.
 
@@ -122,8 +127,8 @@ When a campaign is published, move its folder to `creative/social-campaigns/comp
 Every campaign in this folder is published and finished. It is kept as a record of what was made and how.
 
 - Do not modify, re-render or update these campaigns, unless the owner asks for one specifically.
-- They may not follow the current marketing skills, folder layout or tooling. That is expected: they are legacy
-  code that served its campaign, not a template to keep up to date.
+- The code, artwork and visuals may not follow the current marketing skills. That is expected: they served their campaign and are not templates to keep up to date.
+- The folder layout is the same for all of them, old and new. Captions that were never saved are marked as not kept instead of being written again.
 - To reuse one, copy what you need into a new campaign under `creative/social-campaigns/` and bring it up to date there.
 ```
 
@@ -140,7 +145,7 @@ When only a few campaigns are completed, the owner may still choose to bring the
 | --- | --- |
 | Status | draft, approved or published (with the date) |
 | Media | e.g. 33 s trailer at 2K 90 fps and 1080p60; 4-slide carousel at 1600x2000 |
-| Captions | `captions/youtube.md`, `captions/instagram.md` |
+| Captions | `captions/youtube.txt`, `captions/instagram.txt` |
 
 ## Build
 

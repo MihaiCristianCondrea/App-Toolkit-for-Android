@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers
 
 import androidx.compose.ui.unit.DpSize
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 
 /**
@@ -26,27 +26,27 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.model
  */
 internal fun DpSize.toAppIconsWidgetLayoutSpec(): AppIconsWidgetLayoutSpec {
     val columns = when {
-        width < AppIconsWidgetDefaults.THREE_COLUMNS_MIN_WIDTH -> AppIconsWidgetDefaults.TWO_COLUMNS
-        width < AppIconsWidgetDefaults.FOUR_COLUMNS_MIN_WIDTH -> AppIconsWidgetDefaults.THREE_COLUMNS
-        width < AppIconsWidgetDefaults.FIVE_COLUMNS_MIN_WIDTH -> AppIconsWidgetDefaults.FOUR_COLUMNS
-        else -> AppIconsWidgetDefaults.FIVE_COLUMNS
+        width < 205.dp -> 2
+        width < 280.dp -> 3
+        width < 380.dp -> 4
+        else -> 5
     }
-    val showAppNames = width >= AppIconsWidgetDefaults.APP_NAMES_MIN_WIDTH &&
-        height >= AppIconsWidgetDefaults.APP_NAMES_MIN_HEIGHT
-    val isCompactHeight = height < AppIconsWidgetDefaults.COMPACT_HEIGHT_THRESHOLD
-    val isCompactWideRow = !showAppNames && columns >= AppIconsWidgetDefaults.FOUR_COLUMNS
-    val horizontalPadding = if (columns == AppIconsWidgetDefaults.TWO_COLUMNS) {
-        AppIconsWidgetDefaults.COMPACT_HORIZONTAL_PADDING
+    val showAppNames = width >= 205.dp &&
+        height >= 205.dp
+    val isCompactHeight = height < 165.dp
+    val isCompactWideRow = !showAppNames && columns >= 4
+    val horizontalPadding = if (columns == 2) {
+        8.dp
     } else {
-        AppIconsWidgetDefaults.SCAFFOLD_HORIZONTAL_PADDING
+        10.dp
     }
     val cellHalfSpacing = if (isCompactWideRow) {
-        AppIconsWidgetDefaults.COMPACT_CELL_HALF_SPACING
+        3.dp
     } else {
-        AppIconsWidgetDefaults.CELL_HALF_SPACING
+        4.dp
     }
     val tileHorizontalPadding = if (showAppNames) {
-        AppIconsWidgetDefaults.LABELED_TILE_HORIZONTAL_PADDING
+        6.dp
     } else {
         cellHalfSpacing
     }
@@ -54,43 +54,43 @@ internal fun DpSize.toAppIconsWidgetLayoutSpec(): AppIconsWidgetLayoutSpec {
         ((width - horizontalPadding * 2) / columns) - (cellHalfSpacing * 2) - (tileHorizontalPadding * 2)
 
     val preferredIconSize = when {
-        isCompactWideRow -> AppIconsWidgetDefaults.ICON_SIZE_COMPACT
-        showAppNames && columns < AppIconsWidgetDefaults.FIVE_COLUMNS -> AppIconsWidgetDefaults.ICON_SIZE_EXPANDED
-        else -> AppIconsWidgetDefaults.ICON_SIZE_STANDARD
+        isCompactWideRow -> 36.dp
+        showAppNames && columns < 5 -> 44.dp
+        else -> 40.dp
     }
     val iconSize = when {
-        availableIconWidth < AppIconsWidgetDefaults.ICON_SIZE_STANDARD -> AppIconsWidgetDefaults.ICON_SIZE_COMPACT
-        availableIconWidth < preferredIconSize -> AppIconsWidgetDefaults.ICON_SIZE_STANDARD
+        availableIconWidth < 40.dp -> 36.dp
+        availableIconWidth < preferredIconSize -> 40.dp
         else -> preferredIconSize
     }
-    val iconCornerRadius = if (iconSize <= AppIconsWidgetDefaults.ICON_SIZE_COMPACT) {
-        AppIconsWidgetDefaults.ICON_CORNER_RADIUS_COMPACT
+    val iconCornerRadius = if (iconSize <= 36.dp) {
+        10.dp
     } else {
-        AppIconsWidgetDefaults.ICON_CORNER_RADIUS_STANDARD
+        12.dp
     }
 
     return AppIconsWidgetLayoutSpec(
         columns = columns,
         showAppNames = showAppNames,
-        showHeaderTitle = width >= AppIconsWidgetDefaults.HEADER_TITLE_MIN_WIDTH,
-        showStateIcon = height >= AppIconsWidgetDefaults.STATE_ICON_MIN_HEIGHT,
-        showStateMessage = height >= AppIconsWidgetDefaults.STATE_MESSAGE_MIN_HEIGHT,
+        showHeaderTitle = width >= 170.dp,
+        showStateIcon = height >= 195.dp,
+        showStateMessage = height >= 150.dp,
         horizontalPadding = horizontalPadding,
         bottomPadding = if (isCompactHeight) {
-            AppIconsWidgetDefaults.COMPACT_BOTTOM_PADDING
+            8.dp
         } else {
-            AppIconsWidgetDefaults.CONTENT_BOTTOM_PADDING
+            10.dp
         },
         cellHalfSpacing = cellHalfSpacing,
         tileCornerRadius = if (isCompactWideRow) {
-            AppIconsWidgetDefaults.COMPACT_TILE_CORNER_RADIUS
+            14.dp
         } else {
-            AppIconsWidgetDefaults.TILE_CORNER_RADIUS
+            16.dp
         },
         iconOnlyTileHeight = if (isCompactWideRow) {
-            AppIconsWidgetDefaults.COMPACT_ICON_ONLY_TILE_HEIGHT
+            52.dp
         } else {
-            AppIconsWidgetDefaults.ICON_ONLY_TILE_HEIGHT
+            56.dp
         },
         iconSize = iconSize,
         iconCornerRadius = iconCornerRadius,

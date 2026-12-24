@@ -52,6 +52,9 @@ import kotlinx.collections.immutable.toImmutableList
 /**
  * Demonstrates `GroupedGrid`: the grouped corners, the per-cell `MaterialShapes` badges, the size
  * classes, and the single-line variant.
+ *
+ * `toShape` is composable, so the silhouettes are resolved here and handed to the cells rather than
+ * built inside the remembered list.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -67,8 +70,6 @@ fun GridShowcase() {
     val documentsLabel: String = stringResource(id = R.string.components_grid_documents)
     val downloadsLabel: String = stringResource(id = R.string.components_grid_downloads)
 
-    // `toShape` is composable, so the silhouettes are resolved here and handed to the cells rather
-    // than built inside the remembered list.
     val installedAppsShape: Shape = MaterialShapes.Cookie9Sided.toShape()
     val imagesShape: Shape = MaterialShapes.Flower.toShape()
     val musicShape: Shape = MaterialShapes.Gem.toShape()

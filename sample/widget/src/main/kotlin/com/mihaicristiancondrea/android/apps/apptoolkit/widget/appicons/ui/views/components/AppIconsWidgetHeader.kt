@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.view
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -42,7 +43,6 @@ import androidx.glance.text.TextStyle
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navigation.MoreAppsLink
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.actions.RefreshAppIconsWidgetAction
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
@@ -70,7 +70,7 @@ internal fun AppIconsWidgetHeader(
             Row(
                 modifier = GlanceModifier
                     .defaultWeight()
-                    .height(AppIconsWidgetDefaults.HEADER_HEIGHT)
+                    .height(48.dp)
                     .padding(horizontal = 4.dp),
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
@@ -78,7 +78,7 @@ internal fun AppIconsWidgetHeader(
                     provider = ImageProvider(R.drawable.ic_widget_more_apps),
                     contentDescription = null,
                     colorFilter = ColorFilter.tint(GlanceTheme.colors.onSurface),
-                    modifier = GlanceModifier.size(AppIconsWidgetDefaults.HEADER_ICON_SIZE),
+                    modifier = GlanceModifier.size(22.dp),
                 )
                 Spacer(modifier = GlanceModifier.width(8.dp))
                 Text(
@@ -86,7 +86,7 @@ internal fun AppIconsWidgetHeader(
                     maxLines = 1,
                     style = TextStyle(
                         color = GlanceTheme.colors.onSurface,
-                        fontSize = AppIconsWidgetDefaults.HEADER_TITLE_FONT_SIZE,
+                        fontSize = 15.sp,
                         fontWeight = FontWeight.Medium,
                     ),
                 )

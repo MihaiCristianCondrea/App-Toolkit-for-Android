@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
@@ -79,9 +80,9 @@ class DefaultMorseRepository(
 
     override fun previewCode(message: String): String =
         MorseRepository.normalize(message).split(' ')
-            .map { word -> word.mapNotNull { MorseRepository.MORSE_ALPHABET[it] }.joinToString(" ") }
+            .map { word -> word.mapNotNull { MorseConstants.MORSE_ALPHABET[it] }.joinToString(" ") }
             .filter { code -> code.isNotEmpty() }
-            .joinToString(MorseRepository.WORD_SEPARATOR)
+            .joinToString(MorseConstants.WORD_SEPARATOR)
 
     override suspend fun stop() = playbackMutex.withLock { stopPlayback() }
 
@@ -102,7 +103,7 @@ class DefaultMorseRepository(
         val words = message.split(Regex(" +"))
         words.forEachIndexed { wordIndex, word ->
             word.forEachIndexed { characterIndex, character ->
-                val code = MorseRepository.MORSE_ALPHABET.getValue(character)
+                val code = MorseConstants.MORSE_ALPHABET.getValue(character)
                 mutableState.value = mutableState.value.copy(
                     currentCharacter = character,
                     currentCode = code,

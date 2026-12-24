@@ -6,7 +6,7 @@
 |--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Status             | Published on 2026-11-09                                                                                                                                                                                     |
 | YouTube            | https://youtu.be/GdYsGWrwLK4 (`App Toolkit \| Official App Trailer`)                                                                                                                                        |
-| Sound              | Our own score, `soundtrack.mp3`, synthesised by `source/scripts/compose.mjs` from the same timeline: 120 BPM in F major, 32 seconds, about -14 LUFS, peak -1 dBFS                                           |
+| Sound              | Our own score, `source/assets/soundtrack.mp3`, synthesised by `source/scripts/compose.mjs` from the same timeline: 120 BPM in F major, 32 seconds, about -14 LUFS, peak -1 dBFS                             |
 | Design size        | 1920 x 1080, 90 fps                                                                                                                                                                                         |
 | Preview (animatic) | 960 x 540, `output/video/app-toolkit-trailer-preview.mp4`                                                                                                                                                   |
 | Review             | 1920 x 1080, `output/video/app-toolkit-trailer-review.mp4`, to watch at normal size before approving                                                                                                        |
@@ -70,7 +70,7 @@ Requires Node 22+ and the UI kit's assets (`npm ci && npm run assets` in `market
 cd marketing/creative/social-campaigns/completed/toolkit-trailer/source
 npm ci
 npm run lint
-npm run music              # the soundtrack, into ../soundtrack.mp3
+npm run music              # the soundtrack, into assets/soundtrack.mp3
 npm run frames             # a still per scene and output/images/contact-sheet.png
 npm run transitions        # before, during and after every transition: output/images/transitions.png
 npm run frames -- 4.6 19.98 # stills at chosen seconds
@@ -80,7 +80,7 @@ npm run review             # 1920 x 1080 with sound, to watch at normal size
 npm run playback           # the review's jumps and sound sync, measured (output/playback.json)
 npm run master             # 2560 x 1440, after approval
 npm run thumbnail          # 2560 x 1440 closing brand poster (output/images/app-toolkit-trailer-thumbnail.png)
-npm run metadata           # tags soundtrack.mp3 and output/**/*, writes output/schema.jsonld, and verifies
+npm run metadata           # tags assets/soundtrack.mp3 and output/**/*, writes output/schema.jsonld, and verifies
 ```
 
 `npm run dev` opens Remotion Studio. All timings are seconds in `src/timeline.json`; frames are seconds times 90.

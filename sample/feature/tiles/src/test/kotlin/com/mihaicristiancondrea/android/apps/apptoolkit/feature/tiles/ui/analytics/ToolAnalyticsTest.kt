@@ -17,24 +17,25 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics
 
+import androidx.lifecycle.SavedStateHandle
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.data.validators.AppGa4ContractValidator
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.contracts.AppGa4ContractValidator
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.DiceRollToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.MorseToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.DiceRollToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.MorseToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.contracts.ReactionTestToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -73,7 +74,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `a tool is reported used once per opening, however often it is used`() {
-        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository)
+        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         repeat(times = 5) { viewModel.onEvent(CoinFlipToolEvent.Flip) }
 
@@ -82,7 +83,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `reopening a tool reports its use again`() {
-        val viewModel = DiceRollToolViewModel(telemetryRepository = telemetryRepository)
+        val viewModel = DiceRollToolViewModel(telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(DiceRollToolEvent.Roll)
         viewModel.onEvent(DiceRollToolEvent.Dismiss)
@@ -93,7 +94,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `opening a tool without using it reports nothing`() {
-        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository)
+        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(CoinFlipToolEvent.Dismiss)
 
@@ -102,7 +103,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `each flip is a breadcrumb of the tiles screen, not an analytics event`() {
-        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository)
+        val viewModel = CoinFlipToolViewModel(telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(CoinFlipToolEvent.Flip)
         viewModel.onEvent(CoinFlipToolEvent.Flip)
@@ -114,7 +115,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `a Morse message that cannot be sent is not use`() {
-        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository)
+        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(MorseToolEvent.InputChanged(input = "   "))
         viewModel.onEvent(MorseToolEvent.Toggle)
@@ -132,7 +133,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `starting SOS is a use of SOS, and stopping it is not another use`() {
-        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository)
+        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(MorseToolEvent.Toggle)
         assertTrue(viewModel.state.value.playback.isActive)
@@ -144,7 +145,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `a message is a use of SOS when it spells SOS, and of Morse otherwise`() {
-        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository)
+        val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(MorseToolEvent.InputChanged(input = "Send SOS"))
         viewModel.onEvent(MorseToolEvent.Toggle)
@@ -200,7 +201,7 @@ class ToolAnalyticsTest {
 
     @Test
     fun `every tool event satisfies the app GA4 contract`() {
-        CoinFlipToolViewModel(telemetryRepository = telemetryRepository).onEvent(CoinFlipToolEvent.Flip)
+        CoinFlipToolViewModel(telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle()).onEvent(CoinFlipToolEvent.Flip)
         var now = 0L
         ReactionTestToolViewModel(
             telemetryRepository = telemetryRepository,

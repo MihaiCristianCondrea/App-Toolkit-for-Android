@@ -1063,7 +1063,7 @@ class DefaultBillingRepositoryTest {
         acknowledged: Boolean = false,
     ): Purchase = mockk(relaxed = true) {
         every { purchaseToken } returns token
-        every { this@mockk.products } returns products
+        every { this@mockk.productsList } returns products.map { productId -> Purchase.Product(productId, 1) }
         every { purchaseState } returns state
         every { isAcknowledged } returns acknowledged
     }

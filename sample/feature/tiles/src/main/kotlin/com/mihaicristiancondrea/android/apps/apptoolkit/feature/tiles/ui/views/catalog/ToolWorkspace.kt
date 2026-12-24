@@ -59,6 +59,9 @@ import kotlin.math.roundToInt
  * padding covers, so `navigationBarsPadding` adds only the part of the system bar left uncovered:
  * nothing while the bottom bar shows, the whole bar once it has gone.
  *
+ * Keep the revealed footer in view if async content above it (such as a native ad) expands after
+ * the reveal finishes, stopping as soon as the user drags or scrolls away.
+ *
  * @param footer Host content after the sections, such as Quick Tools' More apps section.
  * @param revealFooterRequest Non-zero request token that scrolls the footer section into view once
  * its content is available and laid out, then passes the handled token to [onFooterRevealed].
@@ -104,8 +107,6 @@ internal fun ToolWorkspace(
         currentOnFooterRevealed(revealFooterRequest)
     }
 
-    // Keep the revealed footer in view if async content above it (such as a native ad) expands
-    // after the reveal finishes, stopping as soon as the user drags or scrolls away.
     LaunchedEffect(footerAnchorToken, footer != null) {
         if (footerAnchorToken == 0 || footer == null) return@LaunchedEffect
         var anchoredScroll = scrollState.value

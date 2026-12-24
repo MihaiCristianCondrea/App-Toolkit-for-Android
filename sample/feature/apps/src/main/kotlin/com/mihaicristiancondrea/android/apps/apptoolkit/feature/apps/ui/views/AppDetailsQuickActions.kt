@@ -51,6 +51,12 @@ import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Groups app-detail actions in a [GroupedGrid].
+ *
+ * Permissions, storage, and battery subpages have no stable public per-app intent across OEMs for
+ * third-party packages, so all three open the target app's App info screen.
+ *
+ * Use a visibly outlined star for the unselected state; the bundled Material variant appears
+ * filled.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -89,8 +95,6 @@ internal fun AppDetailsQuickActions(
     ) {
         val installed: Boolean = isAppInstalled == true
 
-        // Permissions, storage, and battery subpages have no stable public per-app intent across
-        // OEMs for third-party packages, so all three open the target app's App info screen.
         listOfNotNull(
             GroupedGridItem(
                 title = notificationsLabel,
@@ -114,7 +118,6 @@ internal fun AppDetailsQuickActions(
             ).takeIf { installed },
             GroupedGridItem(
                 title = favoriteLabel,
-                // Use a visibly outlined star for the unselected state; the bundled Material variant appears filled.
                 icon = IconSource.Vector(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarOutline,
                 ),

@@ -39,8 +39,8 @@ import androidx.compose.material3.SegmentedButtonDefaults
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -68,6 +68,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.tra
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.dedupeStaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePalettePickerConstants
 import java.time.LocalDate
 import java.time.ZoneId
 import kotlinx.collections.immutable.ImmutableList
@@ -77,11 +78,6 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
-
-private const val DARK_SURFACE_LUMINANCE: Float = 0.5f
-
-/** The selection index of a row that has nothing selected. */
-private const val NO_SELECTION: Int = -1
 
 private val PaletteTabTitles: ImmutableList<Int> = persistentListOf(R.string.wallpaper_colors, R.string.other_colors)
 
@@ -115,7 +111,7 @@ fun ThemePalettePicker(
     val isDynamicColors: Boolean = preferences.dynamicColors
     val staticPaletteId: String = preferences.staticPaletteId
     val defaultPalette = LocalDefaultThemePalette.current
-    val isAppInDarkTheme: Boolean = MaterialTheme.colorScheme.surface.luminance() < DARK_SURFACE_LUMINANCE
+    val isAppInDarkTheme: Boolean = MaterialTheme.colorScheme.surface.luminance() < ThemePalettePickerConstants.DARK_SURFACE_LUMINANCE
 
     val variantSwatches: ImmutableList<WallpaperSwatchColors> =
         remember(context, supportsDynamicColors, isAppInDarkTheme) {
@@ -153,11 +149,11 @@ fun ThemePalettePicker(
         }.toImmutableList()
     }
 
-    val selectedVariant: Int = if (isDynamicColors) preferences.dynamicPaletteVariant else NO_SELECTION
+    val selectedVariant: Int = if (isDynamicColors) preferences.dynamicPaletteVariant else ThemePalettePickerConstants.NO_SELECTION
     val selectedStaticId: String? = if (!supportsDynamicColors || !isDynamicColors) staticPaletteId else null
     val variantRowState: LazyListState = rememberScrolledToSelected(selectedIndex = selectedVariant)
     val staticRowState: LazyListState = rememberScrolledToSelected(
-        selectedIndex = selectedStaticId?.let(staticOptions::indexOf) ?: NO_SELECTION,
+        selectedIndex = selectedStaticId?.let(staticOptions::indexOf) ?: ThemePalettePickerConstants.NO_SELECTION,
     )
     val rowPadding = PaddingValues(horizontal = horizontalPadding)
 
@@ -268,7 +264,7 @@ private fun PaletteTabs(
     }
 }
 
-/** The wallpaper color variants; [selectedVariant] is [NO_SELECTION] while a static palette is on. */
+/** The wallpaper color variants; [selectedVariant] is [ThemePalettePickerConstants.NO_SELECTION] while a static palette is on. */
 @Composable
 private fun DynamicPaletteRow(
     swatches: ImmutableList<WallpaperSwatchColors>,

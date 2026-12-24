@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers
 
-private val SHADER_INCLUDE_REGEX: Regex = Regex(pattern = """[ \t]*#include +"([\w\d./]+)"""")
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.ShaderIncludeConstants
 
 /**
  * Resolves AOSP `#include "shaders/..."` directives recursively, matching AOSP's
@@ -26,7 +26,7 @@ private val SHADER_INCLUDE_REGEX: Regex = Regex(pattern = """[ \t]*#include +"([
 internal fun resolveAospShaderIncludes(
     source: String,
     readAsset: (String) -> String,
-): String = source.replace(regex = SHADER_INCLUDE_REGEX) { match ->
+): String = source.replace(regex = ShaderIncludeConstants.SHADER_INCLUDE_REGEX) { match ->
     val includePath: String = match.groupValues[1]
     resolveAospShaderIncludes(source = readAsset(includePath), readAsset = readAsset)
 }

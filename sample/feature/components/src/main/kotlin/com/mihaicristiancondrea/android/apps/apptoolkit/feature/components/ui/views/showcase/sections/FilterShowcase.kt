@@ -36,6 +36,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
+/**
+ * The chip row scrolls sideways, so the card pads it vertically only and the row applies the
+ * horizontal inset itself; padding the card would clip chips short of its edge.
+ */
 @Composable
 fun FilterShowcase(
     onLogEvent: (String, String?) -> Ga4EventData,
@@ -56,8 +60,6 @@ fun FilterShowcase(
         }.toImmutableList()
     }
     ShowcaseSection {
-        // The chip row scrolls sideways, so the card pads it vertically only and the row applies
-        // the horizontal inset itself; padding the card would clip chips short of its edge.
         ShowcaseSurface(
             contentPadding = PaddingValues(vertical = MaterialTheme.spacing.large),
         ) {

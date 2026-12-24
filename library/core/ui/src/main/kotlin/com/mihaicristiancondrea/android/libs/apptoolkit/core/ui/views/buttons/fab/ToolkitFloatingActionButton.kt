@@ -46,7 +46,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
 
-/** One [ToolkitFab], in the Material 3 button its size and label call for. */
+/**
+ * One [ToolkitFab], in the Material 3 button its size and label call for.
+ *
+ * Material keeps an extended button's label out of accessibility, so the icon names the button,
+ * expanded or folded; the description defaults to the label.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ToolkitFloatingActionButton(
@@ -75,8 +80,6 @@ fun ToolkitFloatingActionButton(
         AnimatedIcon(
             icon = fab.icon,
             clickCount = clickCount,
-            // Material keeps an extended button's label out of accessibility, so the icon names the
-            // button, expanded or folded; the description defaults to the label.
             contentDescription = fab.contentDescription,
             modifier = if (iconSize != null) Modifier.size(iconSize) else Modifier,
         )

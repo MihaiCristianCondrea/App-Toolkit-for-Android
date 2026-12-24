@@ -45,6 +45,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
  * torch flashes. Their facing corners are small and their outer corners extra large, so the two read
  * as one card.
  *
+ * Only the description is announced, once when it changes, not every flashing character.
+ *
+ * An empty message keeps the segment's height, so the controls below do not move.
+ *
  * @param status What the torch is doing: ready, or the character flashing now.
  * @param statusDescription What a screen reader announces for [status], such as "Flashing" while the
  * status shows each character in turn, so it is not read out on every character.
@@ -88,12 +92,11 @@ internal fun SignalPanel(
                 )
                 Text(
                     text = status,
-                    // Only the description is announced, once when it changes, not every flashing character.
                     modifier = Modifier.clearAndSetSemantics {
                         contentDescription = statusDescription
                         liveRegion = LiveRegionMode.Polite
                     },
-                    style = MaterialTheme.typography.labelLarge.copy(letterSpacing = MORSE_LETTER_SPACING),
+                    style = MaterialTheme.typography.labelLarge.copy(letterSpacing = 1.5.sp),
                     maxLines = 1,
                 )
             }
@@ -107,14 +110,10 @@ internal fun SignalPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = MaterialTheme.spacing.large, vertical = MaterialTheme.spacing.medium),
-                style = MaterialTheme.typography.headlineSmall.copy(letterSpacing = MORSE_LETTER_SPACING),
+                style = MaterialTheme.typography.headlineSmall.copy(letterSpacing = 1.5.sp),
                 textAlign = TextAlign.Center,
-                // An empty message keeps the segment's height, so the controls below do not move.
                 minLines = 1,
             )
         }
     }
 }
-
-/** Opens up dots and dashes so each symbol, and each gap between them, is easy to count. */
-private val MORSE_LETTER_SPACING = 1.5.sp

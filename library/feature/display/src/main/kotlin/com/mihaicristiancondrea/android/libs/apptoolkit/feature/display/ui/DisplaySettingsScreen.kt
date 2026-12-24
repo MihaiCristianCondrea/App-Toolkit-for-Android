@@ -63,6 +63,9 @@ import org.koin.compose.viewmodel.koinViewModel
  * Owns [DisplaySettingsViewModel], tracking, messages, the startup page dialog over the host's
  * [StartupDestinations], the language dialog and the system language settings, and logs each of
  * their GA4 events.
+ *
+ * A change made in the system's language settings is not seen here; the shell reports the language
+ * in use as the `app_language` user property.
  */
 @Composable
 fun DisplaySettingsScreen() {
@@ -97,8 +100,6 @@ fun DisplaySettingsScreen() {
             onOpenThemeSettings = { navigator.navigate(key = ThemeSettingsScreen) },
             onOpenStartupPage = { showStartupDialog = true },
             onOpenLanguage = {
-                // A change made in the system's language settings is not seen here; the shell
-                // reports the language in use as the `app_language` user property.
                 val destination: String = context.openLanguageSettings()
                 if (destination == LanguageDestinations.IN_APP_DIALOG) {
                     showLanguageDialog = true

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.local.sensors
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.ShakeDetectorConstants
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -148,14 +149,14 @@ class ShakeDetectorTest {
         val detector = ShakeDetector(sensorManager = null, elapsedRealtime = { 0L }, onShake = { reported++ })
 
         val after: Long = detector.shake(
-            shakes = ShakeDetector.DEFAULT_MINIMUM_SHAKES / 2,
-            gForce = ShakeDetector.DEFAULT_THRESHOLD_G + 1f,
+            shakes = ShakeDetectorConstants.DEFAULT_MINIMUM_SHAKES / 2,
+            gForce = ShakeDetectorConstants.DEFAULT_THRESHOLD_G + 1f,
         )
         assertEquals(0, reported)
 
         detector.shake(
-            shakes = ShakeDetector.DEFAULT_MINIMUM_SHAKES,
-            gForce = ShakeDetector.DEFAULT_THRESHOLD_G + 1f,
+            shakes = ShakeDetectorConstants.DEFAULT_MINIMUM_SHAKES,
+            gForce = ShakeDetectorConstants.DEFAULT_THRESHOLD_G + 1f,
             startMillis = after + GESTURE_WINDOW_MILLIS,
         )
         assertEquals(1, reported)

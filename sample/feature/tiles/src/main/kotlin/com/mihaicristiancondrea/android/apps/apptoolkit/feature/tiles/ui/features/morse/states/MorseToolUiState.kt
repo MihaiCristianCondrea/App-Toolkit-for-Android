@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 
@@ -34,7 +35,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
  */
 @Immutable
 data class MorseToolUiState(
-    val input: String = MorseRepository.SOS_MESSAGE,
+    val input: String = MorseConstants.SOS_MESSAGE,
     val isSos: Boolean = true,
     val previewCode: String = "",
     val inputError: MorseInputError? = null,

@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models
 
-
-
 enum class BillCurrency(val code: String, val digits: Int) {
     USD("USD", 2), EUR("EUR", 2), GBP("GBP", 2), RON("RON", 2), JPY("JPY", 0), INR("INR", 2),
 }

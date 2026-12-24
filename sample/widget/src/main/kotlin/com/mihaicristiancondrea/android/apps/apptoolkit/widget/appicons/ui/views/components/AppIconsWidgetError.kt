@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
@@ -41,7 +43,6 @@ import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.actions.RefreshAppIconsWidgetAction
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetStrings
 
@@ -62,8 +63,8 @@ internal fun AppIconsWidgetError(
             modifier = GlanceModifier
                 .fillMaxSize()
                 .background(GlanceTheme.colors.secondaryContainer)
-                .cornerRadius(AppIconsWidgetDefaults.GRID_CONTAINER_CORNER_RADIUS)
-                .padding(AppIconsWidgetDefaults.STATE_CARD_PADDING),
+                .cornerRadius(16.dp)
+                .padding(12.dp),
             contentAlignment = Alignment.Center,
         ) {
             Column(
@@ -75,21 +76,21 @@ internal fun AppIconsWidgetError(
                         provider = ImageProvider(R.drawable.ic_widget_error),
                         contentDescription = null,
                         colorFilter = ColorFilter.tint(GlanceTheme.colors.error),
-                        modifier = GlanceModifier.size(AppIconsWidgetDefaults.STATE_ICON_SIZE),
+                        modifier = GlanceModifier.size(28.dp),
                     )
-                    Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.STATE_ITEM_SPACING))
+                    Spacer(modifier = GlanceModifier.height(8.dp))
                 }
                 Text(
                     text = strings.errorMessage,
                     maxLines = 2,
                     style = TextStyle(
                         color = GlanceTheme.colors.onSecondaryContainer,
-                        fontSize = AppIconsWidgetDefaults.STATE_MESSAGE_FONT_SIZE,
+                        fontSize = 13.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
                     ),
                 )
-                Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.STATE_ITEM_SPACING))
+                Spacer(modifier = GlanceModifier.height(8.dp))
                 FilledButton(
                     text = strings.retryLabel,
                     onClick = actionRunCallback<RefreshAppIconsWidgetAction>(),

@@ -57,13 +57,13 @@ data class ListDetailScene<T : Any>(
 ) : Scene<T> {
     override val entries: List<NavEntry<T>> = listOfNotNull(listEntry, detailEntry)
 
+    /** Back pops one page at a time; the list's back arrow closes the detail with it. */
     override val content: @Composable () -> Unit = {
         val layout: @Composable () -> Unit = {
             ListDetailLayout(
                 listEntry = listEntry,
                 detailEntry = detailEntry,
                 closeDetail = onBack,
-                // Back pops one page at a time; the list's back arrow closes the detail with it.
                 closeList = { repeat(entries.size) { onBack() } },
                 framed = framed,
             )

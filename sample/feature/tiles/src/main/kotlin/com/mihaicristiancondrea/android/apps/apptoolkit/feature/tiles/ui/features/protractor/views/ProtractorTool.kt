@@ -72,7 +72,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
 import kotlin.math.cos
 import kotlin.math.sin
 
-/** Full-screen edge alignment, with a side control dock when the window is wide. */
+/**
+ * Full-screen edge alignment, with a side control dock when the window is wide.
+ *
+ * The labels of 0 and 180 are kept on screen, since they sit on the edge the pivot is on.
+ *
+ * In landscape the three-button navigation sits at the side: the dock keeps clear of it.
+ */
 @Composable
 fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) -> Unit, onClose: () -> Unit) {
     val latestEvent by rememberUpdatedState(onEvent)
@@ -127,7 +133,6 @@ fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) 
                         if (degree % labelStep == 0) {
                             val label = measuredLabels.getValue(degree)
                             val p = point(degree.toFloat(), radius - 38.dp.toPx())
-                            // Kept on screen: 0 and 180 sit on the edge the pivot is on.
                             drawText(label, topLeft = Offset(
                                 (p.x - label.size.width / 2f).coerceIn(4.dp.toPx(), (size.width - label.size.width - 4.dp.toPx()).coerceAtLeast(4.dp.toPx())),
                                 (p.y - label.size.height / 2f).coerceIn(4.dp.toPx(), (size.height - label.size.height - 4.dp.toPx()).coerceAtLeast(4.dp.toPx())),
@@ -150,7 +155,6 @@ fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) 
                         contentDescription = stringResource(R.string.tool_dialog_close_content_description),
                     )
                 }
-                // In landscape the three-button navigation sits at the side: the dock keeps clear of it.
                 val dock = if (geometry.landscape) Modifier.align(Alignment.CenterEnd).navigationBarsPadding().displayCutoutPadding().width(280.dp).padding(MaterialTheme.spacing.extraLargeCompact)
                     else Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(MaterialTheme.spacing.largeIncreased)
                 Column(dock.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {

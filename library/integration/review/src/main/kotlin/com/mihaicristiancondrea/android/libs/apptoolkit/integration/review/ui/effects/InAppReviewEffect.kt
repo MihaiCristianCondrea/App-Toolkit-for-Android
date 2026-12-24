@@ -28,7 +28,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -42,6 +41,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domai
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.InAppReviewAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.analytics.logInAppReview
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.compositions.LocalRequestInAppReview
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.constants.InAppReviewConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.states.InAppReviewSession
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.states.ReviewJobHolder
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.effects.rememberIsInAppUpdateActiveState
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -66,6 +68,9 @@ import kotlinx.coroutines.launch
  * without retaining an Activity reference. In-flight requests are not cancelled by `ON_PAUSE` (the
  * Play review overlay pauses the Activity while open), and are cancelled on `ON_STOP` or disposal.
  * If cancelled before completion, the session guard clears so a later resumed moment can retry.
+ *
+ * Wait one frame so sibling lifecycle effects (such as InAppUpdateEffect) finish registering and
+ * marking shared session state active regardless of sibling order.
  *
  * @param shouldRequest Whether the host considers this moment appropriate to request a review.
  */
@@ -121,8 +126,6 @@ fun InAppReviewEffect(
         if (!shouldRequest || !isLifecycleResumed || isUpdateActive || isUpdateActiveState.value) {
             return@LaunchedEffect
         }
-        // Wait one frame so sibling lifecycle effects (such as InAppUpdateEffect) finish
-        // registering and marking shared session state active regardless of sibling order.
         withFrameNanos { }
         if (isUpdateActiveState.value) return@LaunchedEffect
         if (session.hasRequestedReview) return@LaunchedEffect
@@ -130,7 +133,7 @@ fun InAppReviewEffect(
         if (activeJobHolder.job?.isActive == true) return@LaunchedEffect
 
         session.hasRequestedReview = true
-        val hostAttributes = mapOf(HOST_KEY to activity::class.java.name)
+        val hostAttributes = mapOf(InAppReviewConstants.HOST_KEY to activity::class.java.name)
         activeJobHolder.job = coroutineScope.launch {
             var completed = false
             telemetry.logBreadcrumb(
@@ -146,7 +149,7 @@ fun InAppReviewEffect(
                 )
                 telemetry.logBreadcrumb(
                     message = "review_outcome",
-                    attributes = hostAttributes + (OUTCOME_KEY to outcome::class.java.simpleName),
+                    attributes = hostAttributes + (InAppReviewConstants.OUTCOME_KEY to outcome::class.java.simpleName),
                 )
             } catch (cancellation: CancellationException) {
                 if (!completed) {
@@ -157,13 +160,13 @@ fun InAppReviewEffect(
                 telemetry.recordNonFatal(
                     throwable = error,
                     attributes = mapOf(
-                        OPERATION_KEY to OPERATION_NAME,
-                        HOST_KEY to activity::class.java.name,
+                        InAppReviewConstants.OPERATION_KEY to InAppReviewConstants.OPERATION_NAME,
+                        InAppReviewConstants.HOST_KEY to activity::class.java.name,
                     ),
                 )
                 telemetry.logBreadcrumb(
                     message = "review_request_failed",
-                    attributes = hostAttributes + (ERROR_KEY to error::class.java.simpleName),
+                    attributes = hostAttributes + (InAppReviewConstants.ERROR_KEY to error::class.java.simpleName),
                 )
             } finally {
                 activeJobHolder.clearIf(job = currentCoroutineContext()[Job])
@@ -178,7 +181,7 @@ private fun rememberInAppReviewSession(): InAppReviewSession {
     return if (owner != null) {
         viewModel(
             viewModelStoreOwner = owner,
-            key = InAppReviewSession.VIEW_MODEL_KEY,
+            key = InAppReviewConstants.VIEW_MODEL_KEY,
         ) {
             InAppReviewSession()
         }
@@ -186,33 +189,3 @@ private fun rememberInAppReviewSession(): InAppReviewSession {
         remember { InAppReviewSession() }
     }
 }
-
-private class InAppReviewSession : ViewModel() {
-    var hasRequestedReview: Boolean = false
-
-    companion object {
-        const val VIEW_MODEL_KEY: String =
-            "com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.InAppReviewSession"
-    }
-}
-
-private class ReviewJobHolder {
-    var job: Job? = null
-
-    fun cancel() {
-        job?.cancel()
-        job = null
-    }
-
-    fun clearIf(job: Job?) {
-        if (this.job === job) {
-            this.job = null
-        }
-    }
-}
-
-private const val OPERATION_NAME: String = "requestReview"
-private const val OPERATION_KEY: String = "operation"
-private const val HOST_KEY: String = "host"
-private const val OUTCOME_KEY: String = "outcome"
-private const val ERROR_KEY: String = "error"

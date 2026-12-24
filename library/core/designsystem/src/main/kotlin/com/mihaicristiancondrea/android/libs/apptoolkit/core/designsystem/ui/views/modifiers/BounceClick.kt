@@ -30,7 +30,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalBouncyAnimationsEnabled
 
-/** Applies the design system's optional press-scale feedback. */
+/**
+ * Applies the design system's optional press-scale feedback.
+ *
+ * A press answers at once, at the app's tempo.
+ */
 @Composable
 fun Modifier.bounceClick(animationEnabled: Boolean = true): Modifier {
     val globallyEnabled = LocalBouncyAnimationsEnabled.current
@@ -39,7 +43,6 @@ fun Modifier.bounceClick(animationEnabled: Boolean = true): Modifier {
     val pressed = remember { mutableStateOf(value = false) }
     val scaleState = animateFloatAsState(
         targetValue = if (pressed.value) 0.96f else 1f,
-        // A press answers at once, at the app's tempo.
         animationSpec = MaterialTheme.motionScheme.fastSpatialSpec(),
         label = "Button Press Scale Animation",
     )

@@ -67,6 +67,9 @@ fun appToolkitModules(
  * Binds the Toolkit's [ApplicationStartup]: Firebase, the consent crash guard (unless
  * [installConsentCrashGuard] is false), App Check, the session's consent update, then the ads
  * preference and Billing, in that order. A host binding of its own, loaded later, replaces it.
+ *
+ * After Firebase, as Google's consent mode integration requires: asks UMP for this session's
+ * consent update from the first resumed activity, which is what lets ads start.
  */
 private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module = module {
     single<ApplicationStartup> {
@@ -80,8 +83,6 @@ private fun applicationStartupModule(installConsentCrashGuard: Boolean): Module 
                     }
                 }
                 FirebaseStartup.installAppCheck()
-                // After Firebase, as Google's consent mode integration requires: asks UMP for this
-                // session's consent update from the first resumed activity, which is what lets ads start.
                 ConsentSessionStartup(
                     repository = scope.get(),
                     diagnostics = scope.get(),

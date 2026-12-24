@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.contracts.RandomNumberToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -39,7 +40,7 @@ class RandomNumberToolViewModelTest {
 
     @Test
     fun `presets replace invalid ranges and clear generated results`() {
-        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(42))
+        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(42), savedStateHandle = SavedStateHandle())
         for (maximum in listOf(2L, 6L, 10L, 100L)) {
             viewModel.onEvent(RandomNumberToolEvent.MinimumChanged("invalid"))
             viewModel.onEvent(RandomNumberToolEvent.PresetSelected(maximum))
@@ -59,7 +60,7 @@ class RandomNumberToolViewModelTest {
 
     @Test
     fun `random picker includes both bounds and clears results when edited`() {
-        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(42))
+        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(42), savedStateHandle = SavedStateHandle())
         viewModel.onEvent(RandomNumberToolEvent.MinimumChanged("0"))
         viewModel.onEvent(RandomNumberToolEvent.MaximumChanged("1"))
         val results = mutableSetOf<Long>()
@@ -82,7 +83,7 @@ class RandomNumberToolViewModelTest {
 
     @Test
     fun `random picker supports signed Long bounds without overflowing`() {
-        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(1))
+        val viewModel = RandomNumberToolViewModel(FakeTelemetryRepository(), Random(1), savedStateHandle = SavedStateHandle())
         viewModel.onEvent(RandomNumberToolEvent.MinimumChanged(Long.MAX_VALUE.toString()))
         viewModel.onEvent(RandomNumberToolEvent.MaximumChanged(Long.MAX_VALUE.toString()))
         viewModel.onEvent(RandomNumberToolEvent.Generate)

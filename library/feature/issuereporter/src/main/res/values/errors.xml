@@ -27,8 +27,8 @@
     <string name="error_same_as_title">Add more detail than the title.</string>
     <string name="error_title_missing">Enter a title</string>
     <string name="error_too_few_letters">Use words, not only symbols or emoji.</string>
-    <string name="error_too_long">Too long. Use at most %1$d characters.</string>
-    <string name="error_too_short">Too short. Use at least %1$d characters.</string>
+    <string name="error_too_long">Too long. Maximum characters: %1$d</string>
+    <string name="error_too_short">Too short. Minimum characters: %1$d</string>
     <string name="error_unauthorized">Unauthorized: Invalid token</string>
     <string name="error_unprocessable">Invalid data for issue creation</string>
 </resources>

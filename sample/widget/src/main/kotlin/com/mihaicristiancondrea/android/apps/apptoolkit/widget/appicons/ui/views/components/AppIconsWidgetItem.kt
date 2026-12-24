@@ -18,6 +18,8 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.GlanceModifier
 import androidx.glance.GlanceTheme
 import androidx.glance.Image
@@ -39,7 +41,6 @@ import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 import androidx.glance.text.TextAlign
 import androidx.glance.text.TextStyle
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.extensions.appWidgetClickAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
@@ -65,8 +66,8 @@ internal fun AppIconsWidgetItem(
                     .background(GlanceTheme.colors.secondaryContainer)
                     .cornerRadius(layoutSpec.tileCornerRadius)
                     .padding(
-                        horizontal = AppIconsWidgetDefaults.LABELED_TILE_HORIZONTAL_PADDING,
-                        vertical = AppIconsWidgetDefaults.LABELED_TILE_VERTICAL_PADDING,
+                        horizontal = 6.dp,
+                        vertical = 8.dp,
                     )
                     .appWidgetClickAction(entry.launchIntent)
                     .semantics { contentDescription = entry.app.name },
@@ -74,13 +75,13 @@ internal fun AppIconsWidgetItem(
                 verticalAlignment = Alignment.Vertical.CenterVertically,
             ) {
                 AppIcon(entry = entry, layoutSpec = layoutSpec)
-                Spacer(modifier = GlanceModifier.height(AppIconsWidgetDefaults.LABEL_TOP_SPACING))
+                Spacer(modifier = GlanceModifier.height(6.dp))
                 Text(
                     text = entry.app.name,
                     maxLines = 1,
                     style = TextStyle(
                         color = GlanceTheme.colors.onSecondaryContainer,
-                        fontSize = AppIconsWidgetDefaults.LABEL_FONT_SIZE,
+                        fontSize = 11.sp,
                         fontWeight = FontWeight.Medium,
                         textAlign = TextAlign.Center,
                     ),

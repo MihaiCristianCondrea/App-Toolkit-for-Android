@@ -62,7 +62,7 @@ class OverviewAdPlacementTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
 
     @Test fun measureAdSeparatesConversionFromCounting() {
-        render { measure() }
+        render { Measure() }
         val convert = compose.onNodeWithText(compose.activity.getString(R.string.section_convert)).fetchSemanticsNode().boundsInRoot
         val count = compose.onNodeWithText(compose.activity.getString(R.string.section_count)).fetchSemanticsNode().boundsInRoot
         val ad = compose.onNodeWithTag("overview-ad").fetchSemanticsNode().boundsInRoot
@@ -71,7 +71,7 @@ class OverviewAdPlacementTest {
     }
 
     @Test fun playAdFollowsTheChanceTools() {
-        render { play() }
+        render { Play() }
         val dice = compose.onNodeWithText(compose.activity.getString(R.string.widget_dice_value)).fetchSemanticsNode().boundsInRoot
         val ad = compose.onNodeWithTag("overview-ad").fetchSemanticsNode().boundsInRoot
         assertTrue(ad.top > dice.bottom)
@@ -79,7 +79,7 @@ class OverviewAdPlacementTest {
 
     @Test fun measureSearchHidesTheAd() {
         val query = mutableStateOf(" compass ")
-        render { measure(query.value) }
+        render { Measure(query.value) }
         compose.onNodeWithText("Compass").assertIsDisplayed()
         compose.onNodeWithTag("overview-ad").assertDoesNotExist()
         compose.runOnIdle { query.value = "DiCe" }
@@ -90,7 +90,7 @@ class OverviewAdPlacementTest {
 
     @Test fun playSearchHidesTheAd() {
         val query = mutableStateOf("compass")
-        render { play(query.value) }
+        render { Play(query.value) }
         compose.onNodeWithText("Compass").assertIsDisplayed()
         compose.onNodeWithTag("overview-ad").assertDoesNotExist()
         compose.runOnIdle { query.value = "ruler" }
@@ -116,7 +116,7 @@ class OverviewAdPlacementTest {
         compose.waitForIdle()
     }
 
-    @Composable private fun measure(query: String = "") {
+    @Composable private fun Measure(query: String = "") {
         MeasureScreenContent(
             counterState = CounterToolUiState(),
             contentPadding = PaddingValues(),
@@ -126,7 +126,7 @@ class OverviewAdPlacementTest {
         )
     }
 
-    @Composable private fun play(query: String = "") {
+    @Composable private fun Play(query: String = "") {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues(), searchQuery = query,
             searchCatalogue = catalogue,
             overviewAd = { Text("Sponsored content", Modifier.testTag("overview-ad")) })

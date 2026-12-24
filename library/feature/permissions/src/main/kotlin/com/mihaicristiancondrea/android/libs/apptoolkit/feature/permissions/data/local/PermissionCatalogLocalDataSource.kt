@@ -18,12 +18,12 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local
 
 import android.content.Context
-import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.content.pm.PermissionInfo
 import androidx.core.content.pm.PermissionInfoCompat
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions.getPackageInfoCompat
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.constants.PermissionFlagConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
 import kotlinx.coroutines.withContext
 
@@ -42,7 +42,7 @@ internal class PermissionCatalogLocalDataSource(
         val flags = host.requestedPermissionsFlags
         val names = host.requestedPermissions.orEmpty().filterIndexed { index, _ ->
             val permissionFlags = flags?.getOrNull(index) ?: 0
-            permissionFlags and PackageInfo.REQUESTED_PERMISSION_IMPLICIT == 0
+            permissionFlags and PermissionFlagConstants.REQUESTED_IMPLICITLY == 0
         }
 
         names.distinct().map { name ->

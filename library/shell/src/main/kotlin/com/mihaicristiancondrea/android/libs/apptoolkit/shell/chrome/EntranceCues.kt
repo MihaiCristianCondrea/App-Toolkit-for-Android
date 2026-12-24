@@ -25,16 +25,11 @@ import androidx.compose.runtime.remember
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
-
-/**
- * How far into the transition bringing a screen in its entrance begins: late enough that the
- * screen has nearly landed, early enough that its content arrives as it does instead of after.
- */
-internal const val ENTRANCE_CUE_FRACTION: Float = 0.6f
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.constants.EntranceCueConstants
 
 /**
  * Gives the screens in [content] an [EntranceCue] reached once the transition of the entry they
- * are in is [ENTRANCE_CUE_FRACTION] through, and the cue around it is reached too: a tab's screen
+ * are in is [EntranceCueConstants.ENTRANCE_CUE_FRACTION] through, and the cue around it is reached too: a tab's screen
  * waits for its own transition and for the shell's, under a page that is still opening.
  */
 @Composable
@@ -51,5 +46,5 @@ internal fun ProvideEntranceCue(content: @Composable () -> Unit) {
 internal fun Transition<EnterExitState>.isFarEnough(): Boolean = when {
     targetState != EnterExitState.Visible -> false
     currentState == EnterExitState.Visible -> true
-    else -> playTimeNanos >= (totalDurationNanos * ENTRANCE_CUE_FRACTION).toLong()
+    else -> playTimeNanos >= (totalDurationNanos * EntranceCueConstants.ENTRANCE_CUE_FRACTION).toLong()
 }

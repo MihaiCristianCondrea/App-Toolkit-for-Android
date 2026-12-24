@@ -21,6 +21,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import androidx.compose.material3.ColorScheme
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.BuildInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.DeveloperOptionsViewModel
@@ -40,7 +41,8 @@ import org.koin.core.annotation.KoinExperimentalAPI
 @OptIn(KoinExperimentalAPI::class)
 class HostKoinGraphTest {
 
-    private val platformTypes = listOf(Context::class, Activity::class, Application::class)
+    /** Android's own types. Koin gives each ViewModel its `SavedStateHandle`. */
+    private val platformTypes = listOf(Context::class, Activity::class, Application::class, SavedStateHandle::class)
     private val builtByFactoryFunction = listOf(HttpClientEngine::class, ColorScheme::class)
 
     /** Values a screen passes with `parametersOf` when it asks Koin for its ViewModel. */

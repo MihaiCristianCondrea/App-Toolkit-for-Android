@@ -91,7 +91,6 @@ android {
 
     defaultConfig {
         applicationId = releasedApplicationId
-        resValue("string", "app_package_name", releasedApplicationId)
         minSdk = appVersion.minSdk
         targetSdk = appVersion.targetSdk
         versionCode = appVersion.versionCode
@@ -187,7 +186,6 @@ android {
     buildFeatures {
         buildConfig = true
         compose = true
-        resValues = true
     }
 
     bundle {
@@ -241,7 +239,7 @@ dependencies {
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.androidx.test.ext.junit)
     testRuntimeOnly(libs.test.junit.vintage.engine)
-    implementation(project(":sample:core:analytics"))
+    implementation(project(":sample:core:telemetry"))
     implementation(project(":sample:core:catalog"))
     implementation(project(":sample:core:navigation"))
     implementation(project(":sample:integration:ads"))

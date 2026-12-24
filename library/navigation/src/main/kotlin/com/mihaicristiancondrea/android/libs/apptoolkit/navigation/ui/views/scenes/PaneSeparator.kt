@@ -39,7 +39,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ListDetailConstants
 
 /**
  * The handle between the panes. It widens while dragged or hovered, the way Material's pane
@@ -53,7 +52,7 @@ internal fun PaneSeparator(interactions: MutableInteractionSource, modifier: Mod
     val description = stringResource(R.string.shell_pane_separator)
     Box(
         modifier = modifier
-            .width(ListDetailConstants.SEPARATOR_WIDTH)
+            .width(24.dp)
             .fillMaxHeight()
             .hoverable(interactions)
             .semantics { contentDescription = description },
@@ -69,4 +68,3 @@ internal fun PaneSeparator(interactions: MutableInteractionSource, modifier: Mod
         )
     }
 }
-

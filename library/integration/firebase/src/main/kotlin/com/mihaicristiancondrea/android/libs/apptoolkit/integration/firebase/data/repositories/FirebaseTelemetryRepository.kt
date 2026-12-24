@@ -166,6 +166,7 @@ class FirebaseTelemetryRepository(
             .apply { keys.forEach { (key, value) -> putString(key, value) } }
             .build()
 
+    /** Encode booleans consistently as strings. */
     override fun logEvent(event: AnalyticsEvent) {
         if (isTestLabDevice) return
         val name = event.name
@@ -212,7 +213,7 @@ class FirebaseTelemetryRepository(
                 is AnalyticsValue.Bool -> bundle.putString(
                     key,
                     rawValue.value.toString(),
-                ) // Encode booleans consistently as strings.
+                )
             }
             count++
         }

@@ -42,6 +42,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.AppS
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreen
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreen
+import com.mihaicristiancondrea.android.apps.apptoolkit.ui.constants.AppIntentActions
 import com.mihaicristiancondrea.android.apps.apptoolkit.ui.navigation.constants.AppNavigationConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.paintchips.ui.rememberPaintChipsWidgetRequest
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
@@ -67,16 +68,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R as Tiles
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 
 /**
- * The launcher shortcut's action: it opens the settings page.
- *
- * Keep the intent attributes in `res/xml/shortcuts.xml` as literal strings. Static shortcut
- * intents do not support string resource references: Android can register a resource ID as
- * the target package instead of the application ID, causing the launcher to report that the
- * app is not installed.
- */
-const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.action.OPEN_SETTINGS"
-
-/**
  * The sample's whole navigation: three tabs, the drawer, the overflow menu, the debug pages (the
  * components page and its article bar demo), the optional bottom banner and the intents it answers.
  * The demo registers a small bar, the one an article draws anyway, so it does not open large for
@@ -85,6 +76,12 @@ const val ACTION_OPEN_SETTINGS: String = "com.d4rk.android.apps.apptoolkit.actio
  *
  * Route keys live in `:sample:core:navigation`, and the graph belongs to `:sample:app` under
  * `ui/navigation`. Features expose callbacks rather than importing app route keys.
+ *
+ * - The app bar holds a search field for the tools; the screen filters by its query.
+ * - "More apps" ends Quick Tools: the apps feature's carousel, placed by the app since the two
+ *   features may not depend on each other.
+ * - Retained for host integration; keep it off near navigation (accidental-click risk).
+ * - The App Icons widget's arrow: Quick Tools, which scrolls to More apps through revealMoreApps.
  *
  * @param showDebugPages Whether the drawer offers the debug pages, the components showcase: in debug
  * builds.
@@ -111,11 +108,8 @@ fun appGraph(
             resId = DesignSystemR.drawable.anim_grid_select,
             replayMode = IconReplayMode.Reverse,
         ),
-        // The app bar holds a search field for the tools; the screen filters by its query.
         search = TabSearch(hint = TilesR.string.tiles_search_hint),
     ) {
-        // "More apps" ends Quick Tools: the apps feature's carousel, placed by the app since the two
-        // features may not depend on each other.
         var footerAvailable by remember { mutableStateOf<Boolean?>(value = null) }
         val revealRequest = revealMoreAppsRequest()
         QuickToolsScreen(
@@ -167,7 +161,6 @@ fun appGraph(
         val config: AdsConfig = koinInject(qualifier = named(AdsQualifiers.BOTTOM_NAV_BAR_NATIVE_AD))
         BottomAppBarNativeAdBanner(
             adUnitId = config.bannerAdUnitId,
-            // Retained for host integration; keep it off near navigation (accidental-click risk).
             enabled = false,
         )
     }
@@ -184,8 +177,7 @@ fun appGraph(
     }
     overflow { supportUs() }
     deepLinks {
-        action(ACTION_OPEN_SETTINGS) { SettingsScreen }
-        // The App Icons widget's arrow: Quick Tools, which scrolls to More apps through revealMoreApps.
+        action(AppIntentActions.ACTION_OPEN_SETTINGS) { SettingsScreen }
         match(entryPoint = AppNavigationConstants.APP_ICONS_ENTRY_POINT) { intent ->
             QuickToolsScreen.takeIf { MoreAppsLink.matches(intent = intent) }
         }

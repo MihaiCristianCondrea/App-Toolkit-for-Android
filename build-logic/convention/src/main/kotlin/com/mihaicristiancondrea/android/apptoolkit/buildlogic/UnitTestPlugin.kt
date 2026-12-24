@@ -31,13 +31,18 @@ import org.gradle.kotlin.dsl.withType
  */
 class UnitTestPlugin : Plugin<Project> {
 
+    /**
+     * Configure Test tasks directly so this plugin does not depend on Android-extension creation
+     * order.
+     *
+     * Mockk attaches its agent dynamically, and from Java 21 on the JVM warns unless that is
+     * allowed.
+     */
     override fun apply(target: Project) = with(target) {
         pluginManager.apply("de.mannodermaus.android-junit5")
 
-        // Configure Test tasks directly so this plugin does not depend on Android-extension creation order.
         tasks.withType<Test>().configureEach {
             useJUnitPlatform()
-            // mockk attaches its agent dynamically; the JVM warns without this from 21 on.
             jvmArgs("-XX:+EnableDynamicAgentLoading")
         }
 

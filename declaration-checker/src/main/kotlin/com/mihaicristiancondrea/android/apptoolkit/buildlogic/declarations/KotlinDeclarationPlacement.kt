@@ -51,6 +51,16 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
     )
     private val factory = KtPsiFactory(environment.project, markGenerated = false)
 
+    /**
+     * - An entry point file holds the stateful entry point and its stateless content only.
+     * - A repository is an interface beside its implementation, so callers depend on the contract.
+     * - A data source is the data layer's boundary to one source, so it lives where its source
+     *   does: `data.local` for storage, resources and platform state, `data.remote` for the
+     *   network.
+     * - A Koin module is a typed property, so every caller loads the same definitions. This covers
+     *   `di` and its subpackages, such as `di/modules`.
+     * - Compose names UI composables in PascalCase and value-returning ones in camelCase.
+     */
     fun violations(relativePath: String, source: String): List<String> = buildList {
         val name = relativePath.substringAfterLast('/')
         val stem = name.removeSuffix(".kt")
@@ -105,27 +115,21 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             }
         }
 
-        // An entry point file holds the stateful entry point and its stateless content only.
         val isEntryPoint = "ui" in packageSegments && "views" !in packageSegments &&
             ENTRY_POINT_SUFFIXES.any(stem::endsWith) && topLevel.any { declaration ->
                 declaration is KtNamedFunction && declaration.name == stem && annotations.isComposable(declaration)
             }
         for (declaration in topLevel) {
             val symbol = declaration.name ?: continue
-            // A repository is an interface beside its implementation, so callers depend on the contract.
             if (declaration is KtClassOrObject && symbol.endsWith("Repository") &&
                 !(declaration is KtClass && declaration.isInterface()) &&
                 declaration.superTypeListEntries.none { entry -> entry.typeAsUserType?.referencedName?.endsWith("Repository") == true }
             ) {
                 add("$relativePath:${lineNumber(file, declaration.textOffset)} `$symbol` must declare a direct supertype whose name ends with `Repository`")
             }
-            // A data source is the data layer's boundary to one source, so it lives where its source
-            // does: `data.local` for storage, resources and platform state, `data.remote` for the network.
             if (declaration is KtClassOrObject && symbol.endsWith("DataSource") && !isDataSourcePackage(packageSegments)) {
                 add("$relativePath:${lineNumber(file, declaration.textOffset)} move `$symbol` to a `data.local` or `data.remote` package")
             }
-            // A Koin module is a typed property, so every caller loads the same definitions. This covers
-            // `di` and its subpackages, such as `di/modules`.
             if ("di" in packageSegments && declaration is KtNamedFunction &&
                 declaration.receiverTypeReference == null && declaration.valueParameters.isEmpty() &&
                 declaration.typeReference?.text == "Module" && declaration.annotationEntries.none { it.shortName?.asString() == "Deprecated" }
@@ -154,7 +158,6 @@ internal class KotlinDeclarationPlacement : AutoCloseable {
             for (declaration in topLevel) {
                 val symbol = declaration.name ?: continue
                 if (symbol == stem || symbol == "${stem}Content") continue
-                // Compose names UI composables in PascalCase and value-returning ones in camelCase.
                 val privateRenderer = declaration is KtNamedFunction && annotations.isComposable(declaration) &&
                     symbol.first().isUpperCase()
                 if (!declaration.hasModifier(KtTokens.PRIVATE_KEYWORD) || privateRenderer) {

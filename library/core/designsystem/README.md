@@ -302,6 +302,20 @@ GeneralButton(
 )
 ```
 
+### Loading
+
+`loading = true` replaces the icon with an indeterminate ring of the same size and color, so the button keeps its width. `loadingStyle` picks the wavy ring (default) or a smooth one. A labelled button without an icon makes room for the ring. Screen readers hear the button as in progress. `loading` never blocks clicks: pass `enabled = false` as well when the action must not run twice.
+
+```kotlin
+GeneralButton(
+    onClick = ::deleteFiles,
+    label = stringResource(R.string.delete),
+    icon = IconSource.Vector(Icons.Outlined.Delete),
+    loading = isDeleting,
+    enabled = !isDeleting,
+)
+```
+
 ### Breaking migration
 
 `GeneralTextButton`, `GeneralTonalButton`, and `GeneralOutlinedButton` have been removed, with no deprecated aliases. Replace them with `GeneralButton` and the corresponding `Text`, `Tonal`, or `Outlined` style. Rename `iconContentDescription` to `contentDescription`. Replace `colors = ButtonDefaults.buttonColors(...)` with `containerColor` / `contentColor` overrides. `onClick` is now the first parameter; prefer named arguments when migrating positional calls.

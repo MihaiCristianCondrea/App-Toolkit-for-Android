@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Кнопка с контуром</string>
     <string name="components_button_primary">Основная кнопка</string>
     <string name="components_button_text">Текстовая кнопка</string>
+    <string name="components_button_group_loading">Кнопки загрузки</string>
+    <string name="components_button_loading_wavy">Волнистая загрузка</string>
+    <string name="components_button_loading_smooth">Гладкая загрузка</string>
     <string name="components_button_tonal">Тональная кнопка</string>
     <string name="components_checkbox_summary">Показывает флажок с необязательным описанием.</string>
     <string name="components_checkbox_title">Настройка флажка</string>

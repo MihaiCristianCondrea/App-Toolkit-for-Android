@@ -44,7 +44,7 @@ Add the toolkit artifact to the consuming module:
 
 ```kotlin
 dependencies {
-    implementation("com.github.MihaiCristianCondrea.App-Toolkit-for-Android:apptoolkit:3.0.0-rc2")
+    implementation("com.github.MihaiCristianCondrea.App-Toolkit-for-Android:apptoolkit:3.0.0-rc3")
 }
 ```
 
@@ -95,7 +95,7 @@ The build enforces these boundaries:
 - Kotlin packages cannot be split across sample modules.
 - App composition packages cannot be imported from reusable sample modules.
 - Core modules cannot import feature implementations.
-- Analytics screen names come from `TrackedScreen` declarations, not inline literals. A screen one feature owns is declared in its `ui/analytics`; `AppScreenTracking` keeps the shared ones.
+- Analytics screen names come from `TrackedScreen` declarations, not inline literals. Every screen is declared once in `:sample:core:telemetry`'s `AppScreenTracking`.
 - A feature builds its analytics events only in its own `ui/analytics` package.
 
 The library has rules of its own: shared library modules (core, integration, navigation and shell) cannot depend on features or on `:library:apptoolkit`, the library never depends on the sample, library packages are not split, and library features cannot depend on each other beyond the edges listed in `ModuleBoundariesPlugin`, which shrink as each feature moves to the shell graph.
@@ -109,7 +109,7 @@ Run `./gradlew checkModuleBoundaries` to execute the repository-wide source chec
 
 Run `./gradlew :declaration-checker:test` for the checker tests. Child ownership and single-use values still require code review.
 
-The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration. Feature Android components are declared by their owning manifests, advertising configuration lives in `:sample:integration:ads`, and `:sample:core:analytics` keeps only the analytics vocabulary features share: the screen registry, with the GA4 recommended-event contract and its validator in its test fixtures for the features' tests. Each feature owns its own events, parameters and builders in its `ui/analytics` package, so the shared module does not grow with every feature; apps built on the Toolkit are encouraged to do the same. The app remains the intentional merge point for the final manifest, runtime graph, and complete destination set. This can produce conflicts when several destinations are added at once, and the shared sample convention still enables Compose for contract-only sample modules. Existing boundary checks reduce these risks but do not replace feature-specific tests.
+The current modularization keeps runtime and tests on the same `sampleAppModules` DI declaration. Feature Android components are declared by their owning manifests, advertising configuration lives in `:sample:integration:ads`, and `:sample:core:telemetry` keeps the analytics vocabulary features share: the screen registry, the GA4 recommended-event contract and its validator. Each feature owns its own events, parameters and builders in its `ui/analytics` package, so the shared module does not grow with every feature; apps built on the Toolkit are encouraged to do the same. The app remains the intentional merge point for the final manifest, runtime graph, and complete destination set. This can produce conflicts when several destinations are added at once, and the shared sample convention still enables Compose for contract-only sample modules. Existing boundary checks reduce these risks but do not replace feature-specific tests.
 
 ## Build and test
 

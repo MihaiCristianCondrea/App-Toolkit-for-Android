@@ -58,6 +58,8 @@ import org.koin.compose.getKoin
  * screen. A retry button and an ad can be toggled through [showRetry] and [showAd]
  * respectively. When [isError] is true error colors are used.
  *
+ * Only an ad that shows looks up its content, so without one this renders without Koin.
+ *
  * @param text Label for the retry action button.
  * @param textMessage Message describing the empty state.
  * @param icon Icon rendered at the center of the indicator: any [IconSource], such as a drawable
@@ -129,7 +131,6 @@ fun NoDataScreen(
 
         LargeVerticalSpacer()
 
-        // Only an ad that shows looks up its content, so without one this renders without Koin.
         if (showAd) {
             getKoin().getOrNull<NoDataAdContent>()?.Content(
                 modifier = Modifier

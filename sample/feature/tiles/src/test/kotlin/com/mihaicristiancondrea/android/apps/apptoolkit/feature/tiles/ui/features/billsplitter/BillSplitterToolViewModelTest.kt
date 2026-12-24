@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.contracts.BillSplitterToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -39,7 +40,7 @@ class BillSplitterToolViewModelTest {
 
     @Test
     fun `bill splitter recalculates clears invalid results and recovers`() {
-        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository())
+        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), savedStateHandle = SavedStateHandle())
         viewModel.onEvent(BillSplitterToolEvent.BillChanged("100"))
         viewModel.onEvent(BillSplitterToolEvent.PeopleChanged("2"))
         assertEquals(BigDecimal("57.50"), viewModel.state.value.result?.perPerson)
@@ -59,7 +60,7 @@ class BillSplitterToolViewModelTest {
 
     @Test
     fun `people controls recalculate support localized input and stop at bounds`() {
-        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository())
+        val viewModel = BillSplitterToolViewModel(SplitBillUseCase(), FakeTelemetryRepository(), savedStateHandle = SavedStateHandle())
         viewModel.onEvent(BillSplitterToolEvent.BillChanged("100"))
         viewModel.onEvent(BillSplitterToolEvent.RemovePerson)
         assertEquals("1", viewModel.state.value.people)

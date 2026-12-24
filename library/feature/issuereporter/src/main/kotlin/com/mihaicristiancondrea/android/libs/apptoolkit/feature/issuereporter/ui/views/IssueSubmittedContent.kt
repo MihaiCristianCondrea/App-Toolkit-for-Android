@@ -56,6 +56,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.R
  * Nothing here is a card. The card was carrying the confirmation's weight because it was competing
  * with a form around it; alone on the sheet, whitespace does that better, and the check in its
  * filled circle becomes the anchor instead of an outline drawn at launcher-icon size.
+ *
+ * The heading says what happened; a description here would repeat it.
  */
 @Composable
 internal fun IssueSubmittedContent(
@@ -78,7 +80,6 @@ internal fun IssueSubmittedContent(
         ) {
             Icon(
                 imageVector = Icons.Outlined.Check,
-                // The heading says what happened; a description here would repeat it.
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 modifier = Modifier.size(size = MaterialTheme.size.large),

@@ -19,12 +19,13 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
 import androidx.lifecycle.viewModelScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.BreadcrumbConstants
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.FlowCollector
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.launch
-import kotlin.coroutines.cancellation.CancellationException
 
 /**
  * A [ScreenViewModel] that reports its operations as crash diagnostics: a breadcrumb when it is
@@ -51,15 +52,15 @@ abstract class LoggedScreenViewModel<S, E : Any>(
 
     init {
         breadcrumb(
-            message = Breadcrumb.Messages.VM_INIT,
-            attributes = mapOf(Breadcrumb.Keys.STEP to "init"),
+            message = BreadcrumbConstants.Messages.VM_INIT,
+            attributes = mapOf(BreadcrumbConstants.Keys.STEP to "init"),
         )
     }
 
     override fun onEventReceived(event: E) {
         breadcrumb(
-            message = Breadcrumb.Messages.VM_EVENT,
-            attributes = mapOf(Breadcrumb.Keys.EVENT to event.breadcrumbName()),
+            message = BreadcrumbConstants.Messages.VM_EVENT,
+            attributes = mapOf(BreadcrumbConstants.Keys.EVENT to event.breadcrumbName()),
         )
     }
 
@@ -71,8 +72,8 @@ abstract class LoggedScreenViewModel<S, E : Any>(
         telemetryRepository.logBreadcrumb(
             message = message,
             attributes = buildMap(attributes.size + 2) {
-                put(Breadcrumb.Keys.SCREEN, screenName)
-                put(Breadcrumb.Keys.VIEW_MODEL, viewModelName)
+                put(BreadcrumbConstants.Keys.SCREEN, screenName)
+                put(BreadcrumbConstants.Keys.VIEW_MODEL, viewModelName)
                 putAll(attributes)
             },
         )
@@ -84,10 +85,10 @@ abstract class LoggedScreenViewModel<S, E : Any>(
         extra: Map<String, String> = emptyMap(),
     ) {
         breadcrumb(
-            message = Breadcrumb.Messages.VM_OP_START,
+            message = BreadcrumbConstants.Messages.VM_OP_START,
             attributes = buildMap(extra.size + 2) {
-                put(Breadcrumb.Keys.ACTION, action)
-                put(Breadcrumb.Keys.STEP, "start")
+                put(BreadcrumbConstants.Keys.ACTION, action)
+                put(BreadcrumbConstants.Keys.STEP, "start")
                 putAll(extra)
             },
         )
@@ -202,11 +203,11 @@ abstract class LoggedScreenViewModel<S, E : Any>(
     ) {
         val errorClass: String = throwable::class.java.simpleName
         breadcrumb(
-            message = Breadcrumb.Messages.VM_OP_ERROR,
+            message = BreadcrumbConstants.Messages.VM_OP_ERROR,
             attributes = buildMap(extra.size + 3) {
-                put(Breadcrumb.Keys.ACTION, action)
-                put(Breadcrumb.Keys.STEP, "catch")
-                put(Breadcrumb.Keys.ERROR, errorClass)
+                put(BreadcrumbConstants.Keys.ACTION, action)
+                put(BreadcrumbConstants.Keys.STEP, "catch")
+                put(BreadcrumbConstants.Keys.ERROR, errorClass)
                 putAll(extra)
             },
         )
@@ -231,25 +232,5 @@ abstract class LoggedScreenViewModel<S, E : Any>(
         val looksLikeSourceName: Boolean =
             name.isNotEmpty() && name.none { it == '@' || it == '.' || it == '$' }
         return if (looksLikeSourceName) name else this::class.java.simpleName
-    }
-
-    companion object {
-        object Breadcrumb {
-            object Messages {
-                const val VM_INIT: String = "vm_init"
-                const val VM_EVENT: String = "vm_event"
-                const val VM_OP_START: String = "vm_op_start"
-                const val VM_OP_ERROR: String = "vm_op_error"
-            }
-
-            object Keys {
-                const val SCREEN: String = "screen"
-                const val VIEW_MODEL: String = "viewModel"
-                const val EVENT: String = "event"
-                const val ACTION: String = "action"
-                const val STEP: String = "step"
-                const val ERROR: String = "error"
-            }
-        }
     }
 }

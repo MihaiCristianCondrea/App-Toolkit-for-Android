@@ -130,3 +130,7 @@ class CatalogViewModel(private val repository: CatalogRepository) : ViewModel() 
 ```
 
 Use the failure types declared by the actual repository. Add operation identifiers only when used by the project's reporting. A small screen needs no reporting base class or reducer to follow these conventions.
+
+## Constructor dependencies
+
+Require production repositories and collaborators explicitly. Supply fakes or mocks in tests. Use a nullable parameter only for an absence the product supports. Resolve each dependency once in the graph and pass it once. Navigation supplies the actual entry point at every creation site, including deep links and secondary hosts. Keep persisted route defaults compatible when changing a ViewModel constructor.

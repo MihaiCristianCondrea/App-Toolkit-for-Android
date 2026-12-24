@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Tombol berbingkai</string>
     <string name="components_button_primary">Tombol utama</string>
     <string name="components_button_text">Tombol teks</string>
+    <string name="components_button_group_loading">Tombol memuat</string>
+    <string name="components_button_loading_wavy">Pemuatan bergelombang</string>
+    <string name="components_button_loading_smooth">Pemuatan mulus</string>
     <string name="components_button_tonal">Tombol tonal</string>
     <string name="components_checkbox_summary">Menampilkan kotak centang dengan ringkasan opsional.</string>
     <string name="components_checkbox_title">Preferensi kotak centang</string>

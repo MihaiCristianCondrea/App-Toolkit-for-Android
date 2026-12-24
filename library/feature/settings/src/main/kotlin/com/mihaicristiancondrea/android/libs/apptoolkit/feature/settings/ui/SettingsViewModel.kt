@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.constants.SettingsStateConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import android.util.Log
 import androidx.lifecycle.SavedStateHandle
@@ -55,10 +56,10 @@ import kotlinx.coroutines.Job
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     private val onUnregisteredSearchResult: UnregisteredSearchResult = ::logUnregisteredSearchResult,
 ) : LoggedScreenViewModel<SettingsUiState, SettingsEvent>(
-    initialState = SettingsUiState(query = savedStateHandle.get<String>(QUERY_KEY).orEmpty()),
+    initialState = SettingsUiState(query = savedStateHandle.get<String>(SettingsStateConstants.QUERY_KEY).orEmpty()),
     telemetryRepository = telemetryRepository,
     screenName = SETTINGS_SCREEN.name,
     viewModelName = "SettingsViewModel",
@@ -107,7 +108,7 @@ class SettingsViewModel(
     }
 
     private fun setQuery(query: String) {
-        savedStateHandle[QUERY_KEY] = query
+        savedStateHandle[SettingsStateConstants.QUERY_KEY] = query
         setState { copy(query = query) }
         updateResults()
     }
@@ -130,10 +131,6 @@ class SettingsViewModel(
                 settingsRepository.searchEntries(context = context)
                     .toSearchRows(environment = environment, onUnregistered = onUnregisteredSearchResult)
         }.also { searchIndex = it }
-    }
-
-    private companion object {
-        const val QUERY_KEY = "settings_search_query"
     }
 }
 

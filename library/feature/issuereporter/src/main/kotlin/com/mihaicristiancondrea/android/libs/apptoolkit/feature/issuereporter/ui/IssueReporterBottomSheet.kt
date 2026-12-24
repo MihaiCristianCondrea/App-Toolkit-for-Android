@@ -71,6 +71,8 @@ import org.koin.compose.viewmodel.koinViewModel
  *
  * [onDismissRequest] runs after the sheet settles out of view, allowing removal from
  * composition without cutting the exit animation.
+ *
+ * A sheet over the current screen is a screen of its own: it reports its visits and its status.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -97,7 +99,6 @@ fun IssueReporterBottomSheet(
         onDismissRequest()
     }
 
-    // A sheet over the current screen is a screen of its own: it reports its visits and its status.
     ScreenHost(screen = ISSUE_REPORTER_SCREEN, status = state.submissionState) {
         ModalBottomSheet(
             onDismissRequest = dismiss,
@@ -128,6 +129,9 @@ fun IssueReporterBottomSheet(
  * is keyed on whether the report was filed, and the navigation bar inset is consumed before the
  * IME padding so the two are not added together.
  *
+ * The moment the report lands, the editing session closes: the keyboard goes down, focus clears,
+ * and a confirm haptic marks a change that is easy to miss on a glance away.
+ *
  * @param onEvent Receives the events [IssueReporterViewModel] handles.
  * @param onSend Files the report.
  * @param onDeviceInfoExpandedChange Called when the device panel opens or closes.
@@ -150,8 +154,6 @@ internal fun IssueReporterBottomSheetContent(
     val focusManager: FocusManager = LocalFocusManager.current
     val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
 
-    // The moment the report lands, the editing session closes: the keyboard goes down, focus
-    // clears, and a confirm haptic marks a change that is easy to miss on a glance away.
     LaunchedEffect(submitted) {
         if (!submitted) return@LaunchedEffect
         keyboardController?.hide()

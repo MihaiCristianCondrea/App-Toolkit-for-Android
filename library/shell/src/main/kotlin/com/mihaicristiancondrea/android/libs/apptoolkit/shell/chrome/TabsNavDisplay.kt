@@ -61,6 +61,11 @@ import kotlinx.collections.immutable.ImmutableList
  * Each tab decorates its own stack, so a tab's screens keep their scroll position and view models
  * while another tab is selected. Moving between tabs uses the tab transition; pushing and popping
  * children within one tab uses the activity transition.
+ *
+ * - A tab declared as a list shows its detail child beside it on wide windows.
+ * - Back from a child with the activity transition is back between activities; any other back,
+ *   between tabs or from a sliding child, seeks its own transition with the gesture.
+ * - While a page covers the shell, even one still opening, back is the page's.
  */
 @Composable
 internal fun TabsNavDisplay(
@@ -92,7 +97,6 @@ internal fun TabsNavDisplay(
             },
         )
     }
-    // A tab declared as a list shows its detail child beside it on wide windows.
     val strategies = remember(layout.listDetail) {
         listOf(ListDetailSceneStrategy<NavKey>(layout.listDetail, framed = false), SinglePaneSceneStrategy())
     }
@@ -103,13 +107,10 @@ internal fun TabsNavDisplay(
         onBack = { navigator.popTab() },
         transitionSpec = { motion.forTabs(initialState, targetState, back = false, transitionOf) },
         popTransitionSpec = { motion.forTabs(initialState, targetState, back = true, transitionOf) },
-        // Back from a child with the activity transition is back between activities; any other
-        // back, between tabs or from a sliding child, seeks its own transition with the gesture.
         activityBack = {
             navigator.isShowingChild &&
                 graph.transitionOf(navigator.currentTabStack.last(), layout.mode) == ScreenTransition.Activity
         },
-        // While a page covers the shell, even one still opening, back is the page's.
         backEnabled = navigator.pages.size == 1,
         predictivePopTransitionSpec = { swipeEdge ->
             val mirrored = motion.followFingerFromRight && swipeEdge == NavigationEvent.EDGE_RIGHT
@@ -138,6 +139,11 @@ private fun ShellMotion.forTabs(
     }
 }
 
+/**
+ * The same child can be open in two tabs at once; the tab keeps their states apart.
+ *
+ * Picking the tab again opens its screens again, for their entrance.
+ */
 private fun tabEntry(
     graph: ShellGraph,
     key: NavKey,
@@ -150,7 +156,6 @@ private fun tabEntry(
     val destination = graph.destination(key)
     return NavEntry(
         key = key,
-        // The same child can be open in two tabs at once; the tab keeps their states apart.
         contentKey = tabEntryKey(tabIndex, key),
         metadata = ShellEntryInfo(
             kind = destination.kind,
@@ -165,7 +170,6 @@ private fun tabEntry(
             LocalTopBarScrollMode provides destination.topBarScrollMode,
             LocalFabHost provides fabHost,
             LocalArticleTopBarHost provides articleHost,
-            // Picking the tab again opens its screens again, for their entrance.
             LocalScreenOpening provides timesOpened(),
         ) {
             ProvideEntranceCue {

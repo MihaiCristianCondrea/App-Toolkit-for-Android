@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome
 
-
 /** The app bar a tab, child or page is drawn under. */
 enum class TopBarStyle {
     /** Title at the start, stays in place. */

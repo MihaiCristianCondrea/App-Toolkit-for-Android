@@ -41,10 +41,10 @@ class TopBarHideState {
         internal set
 
     val nestedScrollConnection: NestedScrollConnection = object : NestedScrollConnection {
+        /** What the bar took, the content does not scroll: its own height gives the room. */
         override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
             val previous = offset
             offset = (offset + available.y).coerceIn(limit, 0f)
-            // What the bar took, the content does not scroll: its own height gives the room.
             return Offset(0f, offset - previous)
         }
     }

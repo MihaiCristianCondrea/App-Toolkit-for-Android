@@ -20,6 +20,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
+import androidx.compose.ui.unit.DpSize
+import androidx.compose.ui.unit.dp
 import androidx.glance.appwidget.testing.unit.assertHasStartActivityClickAction
 import androidx.glance.appwidget.testing.unit.hasRunCallbackClickAction
 import androidx.glance.appwidget.testing.unit.hasStartActivityClickAction
@@ -34,7 +36,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.navig
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.data.models.WidgetApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.actions.RefreshAppIconsWidgetAction
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetDefaults
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.mappers.toWidgetAppEntry
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.states.AppIconsWidgetState
 import kotlinx.collections.immutable.toImmutableList
@@ -51,7 +52,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `loading state renders header actions and loading message when tall enough`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_3X3)
+        setAppWidgetSize(DpSize(width = 220.dp, height = 220.dp))
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Loading) }
 
@@ -66,7 +67,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `empty state renders empty message and an icon-only refresh button`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_3X3)
+        setAppWidgetSize(DpSize(width = 220.dp, height = 220.dp))
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Empty) }
 
@@ -81,7 +82,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `error state renders error message and retry action`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_3X3)
+        setAppWidgetSize(DpSize(width = 220.dp, height = 220.dp))
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Error) }
 
@@ -95,7 +96,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `content state renders more than nine catalog apps with app names at 3 by 3`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_3X3)
+        setAppWidgetSize(DpSize(width = 220.dp, height = 220.dp))
         val entries = sampleEntries(count = 14)
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Content(entries)) }
@@ -114,7 +115,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `compact 2 by 2 hides app names and header title while keeping header actions clickable`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_2X2)
+        setAppWidgetSize(DpSize(width = 140.dp, height = 140.dp))
         val entries = sampleEntries(count = 6)
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Content(entries)) }
@@ -134,7 +135,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `compact 4 by 2 hides app names while showing header title`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_4X2)
+        setAppWidgetSize(DpSize(width = 300.dp, height = 140.dp))
         val entries = sampleEntries(count = 12)
 
         provideComposable { AppIconsWidgetContent(state = AppIconsWidgetState.Content(entries)) }
@@ -146,7 +147,7 @@ class AppIconsWidgetContentTest {
     @Test
     fun `a tile launches its installed app directly`() = runGlanceAppWidgetUnitTest {
         setContext(context)
-        setAppWidgetSize(AppIconsWidgetDefaults.SIZE_4X4)
+        setAppWidgetSize(DpSize(width = 300.dp, height = 300.dp))
         val launchIntent = Intent("com.example.LAUNCH_INSTALLED_APP")
         val entry = WidgetApp(
             app = AppSummary(

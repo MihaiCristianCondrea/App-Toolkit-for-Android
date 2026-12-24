@@ -54,12 +54,16 @@ class DefaultNativeAdViewFactory : NativeAdViewFactory {
     }
 }
 
+/**
+ * Constrain creative-dependent media height to the Featured presentation's 16:9 frame.
+ *
+ * Weight the spacer because an absent advertiser view occupies no space.
+ */
 private fun createFeatured(context: Context): NativeAdViewHolder {
     val root = nativeAdRoot(context = context)
     val content = verticalContent(context = context, padding = context.dp(NativeAdViewMetricsConstants.CARD_PADDING_DP))
     val label = sponsoredLabelView(context = context)
 
-    // Constrain creative-dependent media height to the Featured presentation's 16:9 frame.
     val mediaFrame =
         AspectRatioFrameLayout(context = context, widthToHeightRatio = NativeAdViewMetricsConstants.MEDIA_ASPECT_RATIO)
             .apply {
@@ -98,7 +102,6 @@ private fun createFeatured(context: Context): NativeAdViewHolder {
             ViewGroup.LayoutParams.WRAP_CONTENT,
         ).apply { marginStart = context.dp(NativeAdViewMetricsConstants.SMALL_SPACING_DP) }
     }
-    // Weight the spacer because an absent advertiser view occupies no space.
     val footerSpacer = Space(context).apply {
         layoutParams = LinearLayout.LayoutParams(0, 0, 1f)
     }
@@ -133,10 +136,15 @@ private fun createFeatured(context: Context): NativeAdViewHolder {
     )
 }
 
+/**
+ * - Apply card padding on NativeAdView itself so AdMob's top-end AdChoices overlay stays inside the
+ *   16dp inset and clears large rounded corners on segmented cards.
+ * - Render the disclosure label flush with the headline column instead of an indented chip whose
+ *   surfaceVariant fill blends into the Material Card container.
+ * - Match Compose bodyLarge metrics (16sp, 24sp line height, 0.5sp tracking) used by support rows.
+ */
 private fun createCompact(context: Context): NativeAdViewHolder {
     val padding: Int = context.dp(value = NativeAdViewMetricsConstants.SPACING_DP)
-    // Apply card padding on NativeAdView itself so AdMob's top-end AdChoices overlay stays inside
-    // the 16dp inset and clears large rounded corners on segmented cards.
     val root = nativeAdRoot(context = context).apply {
         setPadding(padding, padding, padding, padding)
     }
@@ -160,8 +168,6 @@ private fun createCompact(context: Context): NativeAdViewHolder {
             }
     }
 
-    // Render the disclosure label flush with the headline column instead of an indented chip whose
-    // surfaceVariant fill blends into the Material Card container.
     val label = sponsoredLabelView(context = context).apply {
         setPadding(0, 0, 0, 0)
         includeFontPadding = false
@@ -185,7 +191,6 @@ private fun createCompact(context: Context): NativeAdViewHolder {
                 marginEnd = context.dp(value = NativeAdViewMetricsConstants.SMALL_SPACING_DP)
             }
     }
-    // Match Compose bodyLarge metrics (16sp, 24sp line height, 0.5sp tracking) used by support rows.
     val headline = headlineView(context = context, maxLines = 1).apply {
         useAppFont(weight = NativeAdFontWeights.SEMI_BOLD)
         includeFontPadding = false

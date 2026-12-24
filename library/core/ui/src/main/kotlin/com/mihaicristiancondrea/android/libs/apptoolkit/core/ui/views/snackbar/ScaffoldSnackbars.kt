@@ -15,7 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar
 
 import androidx.compose.material3.SnackbarData
@@ -135,7 +134,6 @@ class ScaffoldSnackbars(
     private fun defaultDuration(style: MessageSnackbarStyle, actionLabel: String?): SnackbarDuration =
         if (style == MessageSnackbarStyle.Error || actionLabel != null) SnackbarDuration.Long else SnackbarDuration.Short
 }
-
 
 /**
  * The snackbars of the Toolkit scaffold around this screen. Outside one, snackbars go to a host of

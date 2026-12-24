@@ -33,7 +33,7 @@ private fun PermissionsScreenContentPreview() {
             paddingValues = PaddingValues(),
             settingsConfig = listOf(
                 Permission(name = Manifest.permission.INTERNET, protection = Permission.Protection.Normal),
-                Permission(name = Manifest.permission.POST_NOTIFICATIONS, protection = Permission.Protection.Runtime),
+                Permission(name = Manifest.permission.CAMERA, protection = Permission.Protection.Runtime),
                 Permission(name = "example.app.permission.SYNC", protection = Permission.Protection.Other),
             ).toPermissionSettingsConfig(),
         )

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchCapabilities
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchState
@@ -39,9 +40,9 @@ class DefaultMorseRepositoryTest {
 
     @Test
     fun `encoder supports the reference alphabet`() {
-        assertEquals("...", MorseRepository.MORSE_ALPHABET.getValue('S'))
-        assertEquals("---", MorseRepository.MORSE_ALPHABET.getValue('O'))
-        assertEquals("-----", MorseRepository.MORSE_ALPHABET.getValue('0'))
+        assertEquals("...", MorseConstants.MORSE_ALPHABET.getValue('S'))
+        assertEquals("---", MorseConstants.MORSE_ALPHABET.getValue('O'))
+        assertEquals("-----", MorseConstants.MORSE_ALPHABET.getValue('0'))
         assertTrue(MorseRepository.isSupportedMessage("SOS 123"))
         assertFalse(MorseRepository.isSupportedMessage("SOS!"))
     }
@@ -50,7 +51,7 @@ class DefaultMorseRepositoryTest {
     fun `every spelling of SOS normalizes to SOS, and nothing else does`() {
         for (input in listOf("SOS", "sos", "S.O.S.", "s.o.s", "S O S", " s o s ", "S. O. S.", "S\nO\tS")) {
             assertTrue(MorseRepository.isSos(input), input)
-            assertEquals(MorseRepository.SOS_MESSAGE, MorseRepository.normalize(input), input)
+            assertEquals(MorseConstants.SOS_MESSAGE, MorseRepository.normalize(input), input)
         }
         for (input in listOf("Send SOS", "SOS now", "SOSO", "S.O.S.!", "", "...")) {
             assertFalse(MorseRepository.isSos(input), input)
@@ -81,7 +82,7 @@ class DefaultMorseRepositoryTest {
         assertTrue(repository.start("s.o.s."))
         runCurrent()
 
-        assertEquals(MorseRepository.SOS_MESSAGE, repository.state.value.message)
+        assertEquals(MorseConstants.SOS_MESSAGE, repository.state.value.message)
         assertEquals('S', repository.state.value.currentCharacter)
         assertFalse(repository.start("S.O.S. now"))
         repository.stop()

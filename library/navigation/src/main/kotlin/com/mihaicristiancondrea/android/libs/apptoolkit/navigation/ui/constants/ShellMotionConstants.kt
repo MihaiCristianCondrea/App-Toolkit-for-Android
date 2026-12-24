@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants
 
-
-
 /** Timings and values of the transitions the shell's display and tabs play. */
 internal object ShellMotionConstants {
     /** Close enough to opaque to be invisible, far enough from it to make a transition of it. */

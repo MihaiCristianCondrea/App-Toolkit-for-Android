@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.views
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.constants.DiceCubeConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.mappers.targetAnglesFor
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.models.DiceCubeFace
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -43,29 +45,29 @@ class DiceRollToolTest {
 
     @Test
     fun `ConstantFaceNumbers mapping is stable and follows standard dice layout`() {
-        assertEquals(1, ConstantFaceNumbers[DiceCubeFace.Top])
-        assertEquals(6, ConstantFaceNumbers[DiceCubeFace.Bottom])
-        assertEquals(2, ConstantFaceNumbers[DiceCubeFace.Front])
-        assertEquals(5, ConstantFaceNumbers[DiceCubeFace.Back])
-        assertEquals(3, ConstantFaceNumbers[DiceCubeFace.Right])
-        assertEquals(4, ConstantFaceNumbers[DiceCubeFace.Left])
+        assertEquals(1, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Top])
+        assertEquals(6, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Bottom])
+        assertEquals(2, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Front])
+        assertEquals(5, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Back])
+        assertEquals(3, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Right])
+        assertEquals(4, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Left])
 
         // Verify opposite faces sum to 7 (standard dice)
         assertEquals(
             7,
-            ConstantFaceNumbers.getValue(DiceCubeFace.Top) + ConstantFaceNumbers.getValue(
+            DiceCubeConstants.FACE_NUMBERS.getValue(DiceCubeFace.Top) + DiceCubeConstants.FACE_NUMBERS.getValue(
                 DiceCubeFace.Bottom
             )
         )
         assertEquals(
             7,
-            ConstantFaceNumbers.getValue(DiceCubeFace.Front) + ConstantFaceNumbers.getValue(
+            DiceCubeConstants.FACE_NUMBERS.getValue(DiceCubeFace.Front) + DiceCubeConstants.FACE_NUMBERS.getValue(
                 DiceCubeFace.Back
             )
         )
         assertEquals(
             7,
-            ConstantFaceNumbers.getValue(DiceCubeFace.Right) + ConstantFaceNumbers.getValue(
+            DiceCubeConstants.FACE_NUMBERS.getValue(DiceCubeFace.Right) + DiceCubeConstants.FACE_NUMBERS.getValue(
                 DiceCubeFace.Left
             )
         )
@@ -73,7 +75,7 @@ class DiceRollToolTest {
 
     @Test
     fun `DiceFaceDefinitions cover all 6 faces`() {
-        val faces = DiceFaceDefinitions.map { it.face }.toSet()
+        val faces = DiceCubeConstants.FACES.map { it.face }.toSet()
         assertEquals(6, faces.size)
         assertTrue(faces.contains(DiceCubeFace.Top))
         assertTrue(faces.contains(DiceCubeFace.Bottom))

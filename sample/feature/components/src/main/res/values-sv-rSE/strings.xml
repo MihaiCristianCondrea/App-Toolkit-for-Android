@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Konturerad knapp</string>
     <string name="components_button_primary">Primär knapp</string>
     <string name="components_button_text">Textknapp</string>
+    <string name="components_button_group_loading">Laddningsknappar</string>
+    <string name="components_button_loading_wavy">Vågig laddning</string>
+    <string name="components_button_loading_smooth">Slät laddning</string>
     <string name="components_button_tonal">Tonal knapp</string>
     <string name="components_checkbox_summary">Visar en kryssruta med valfri sammanfattning.</string>
     <string name="components_checkbox_title">Kryssruteinställning</string>

@@ -15,6 +15,8 @@ const LIMITS = { "title.txt": 30, "short-description.txt": 80, "full-description
 const GRAPHICS = {
   icon: { exact: [512, 512], max: 1, min: 1 },
   "feature-graphic": { exact: [1024, 500], max: 1, min: 1 },
+  // Only for an app published on Android TV.
+  "tv-banner": { exact: [1280, 720], max: 1, min: 0 },
   "phone-screenshots": { screenshot: true, max: 8, min: 2 },
   "foldable-screenshots": { screenshot: true, foldable: true, max: 8, min: 0 },
   "tablet-screenshots": { screenshot: true, max: 8, min: 0 },

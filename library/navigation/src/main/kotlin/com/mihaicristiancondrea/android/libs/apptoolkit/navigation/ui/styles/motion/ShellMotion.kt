@@ -23,9 +23,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.ScreenTransition
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
 
 /** The shell's transitions, scaled by the developer options' animation speed. */
 @Immutable
@@ -61,8 +61,8 @@ fun rememberShellMotion(
     return remember(density, direction, tabStyle, durationScale, followFingerFromRight) {
         with(density) {
             val activity = ActivityTransitions(
-                enteringOffsetPx = ActivityMotionConstants.ENTERING_START_OFFSET.roundToPx(),
-                displayMarginPx = ActivityMotionConstants.DISPLAY_BOUNDS_MARGIN.roundToPx(),
+                enteringOffsetPx = 96.dp.roundToPx(),
+                displayMarginPx = 8.dp.roundToPx(),
                 durationScale = durationScale,
                 direction = direction,
             )

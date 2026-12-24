@@ -18,6 +18,9 @@
     <string name="components_button_outlined">윤곽선 버튼</string>
     <string name="components_button_primary">기본 버튼</string>
     <string name="components_button_text">텍스트 버튼</string>
+    <string name="components_button_group_loading">로드 중 버튼</string>
+    <string name="components_button_loading_wavy">물결 모양 로드</string>
+    <string name="components_button_loading_smooth">매끄러운 로드</string>
     <string name="components_button_tonal">톤 버튼</string>
     <string name="components_checkbox_summary">선택적 요약이 있는 체크박스를 표시합니다.</string>
     <string name="components_checkbox_title">체크박스 환경설정</string>

@@ -19,9 +19,10 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolkitTilesConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.analytics.models.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TileRequestResult
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
@@ -179,17 +180,13 @@ class ToolkitTilesViewModel(
         )
         startOperation(
             action = ToolkitTilesOperationNames.OPEN_TILE_SETUP,
-            extra = mapOf(ExtraKeys.TILE_ID to tileId),
+            extra = mapOf(ToolkitTilesConstants.TILE_ID to tileId),
         )
         showNoTileMessage()
     }
 
     private fun showNoTileMessage() {
         showMessage(UiMessage(NoTileText))
-    }
-
-    private object ExtraKeys {
-        const val TILE_ID: String = "tileId"
     }
 
     private companion object {

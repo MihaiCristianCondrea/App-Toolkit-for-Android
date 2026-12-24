@@ -17,10 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants
 
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
-
-/** The list-detail scene's pane widths and the shape of a detail under a back gesture. */
+/** The list-detail scene's pane widths and the scale of a detail under a back gesture. */
 internal object ListDetailConstants {
     /** Where the separator rests at first, as the list's share of the width. */
     const val DEFAULT_LIST_FRACTION: Float = 0.38f
@@ -36,13 +33,4 @@ internal object ListDetailConstants {
 
     /** How small the detail gets under a back gesture from its own side, as a closing window does. */
     const val DETAIL_BACK_SCALE: Float = 0.9f
-
-    /** How far the detail leans toward the list under that gesture. */
-    val DETAIL_BACK_LEAN: Dp = 24.dp
-
-    /** The corners the shrinking detail takes. */
-    val DETAIL_BACK_CORNER: Dp = 24.dp
-
-    /** The width of the handle between the panes. */
-    val SEPARATOR_WIDTH: Dp = 24.dp
 }

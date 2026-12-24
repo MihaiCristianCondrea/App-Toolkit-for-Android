@@ -17,6 +17,9 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import androidx.compose.runtime.CompositionLocalProvider
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
@@ -26,11 +29,9 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
@@ -39,7 +40,6 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.MEASURE_SCREEN
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.BillSplitterToolViewModel
@@ -78,7 +78,7 @@ import org.koin.compose.viewmodel.koinViewModel
 /**
  * Stateful Measure workspace screen. Connects the shared [ToolkitTilesViewModel] and individual
  * Measure tool ViewModels, manages Quick Settings tile requests and overview native ad loading,
- * and reports screen tracking under [MEASURE_SCREEN].
+ * and reports screen tracking under [AppScreenTracking.Screens.MEASURE].
  */
 @Composable
 fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
@@ -125,7 +125,7 @@ fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
         adUnitId = nativeAdUnitIdForBuild(releaseId = AdsConstants.NATIVE_AD_UNIT_ID),
         enabled = query.isBlank(),
     )
-    ScreenHost(screen = MEASURE_SCREEN) {
+    ScreenHost(screen = AppScreenTracking.Screens.MEASURE) {
         MeasureScreenContent(
             counterState = count,
             contentPadding = contentPadding(),
@@ -173,13 +173,13 @@ internal fun MeasureScreenContent(
         val tools = catalogTools
 
         val exposure: ToolExposure = rememberToolExposure(
-            workspace = MEASURE_WORKSPACE,
+            workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
             toolOrder = MeasureWorkspaceConstants.TOOL_IDS,
         )
         ToolWorkspaceSearch(
             query = searchQuery,
             catalogue = searchCatalogue,
-            workspace = MEASURE_WORKSPACE,
+            workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
             padding = contentPadding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -242,6 +242,3 @@ internal fun MeasureScreenContent(
         }
     }
 }
-
-/** The list ID Measure reports its cards' exposure under, as `tool_used` names the workspace. */
-private const val MEASURE_WORKSPACE: String = "measure"

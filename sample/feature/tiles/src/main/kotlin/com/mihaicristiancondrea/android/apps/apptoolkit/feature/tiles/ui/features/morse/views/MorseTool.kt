@@ -55,6 +55,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
  * the torch will flash. While a message flashes, the field is locked and the card's status shows the
  * character flashing now. The field's supporting line holds the safety guidance, or why the message
  * cannot be sent, so the button below it never moves.
+ *
+ * - An empty message is not an error the user made, so it reads as a hint rather than in red.
+ * - Clearing is a step towards typing a new message, so the field keeps focus.
+ * - The keyboard would cover the card that shows what is flashing.
  */
 @Composable
 fun MorseTool(
@@ -75,7 +79,6 @@ fun MorseTool(
         playback.isActive -> flashing
         else -> stringResource(id = R.string.morse_ready)
     }
-    // An empty message is not an error the user made, so it reads as a hint rather than in red.
     val supportingText: String = when (state.inputError) {
         null -> stringResource(id = R.string.signal_guidance)
         MorseInputError.Empty -> stringResource(id = R.string.morse_error_empty)
@@ -108,7 +111,6 @@ fun MorseTool(
                     IconButton(
                         onClick = {
                             onInputChanged("")
-                            // Clearing is a step towards typing a new message, so the field keeps focus.
                             focusRequester.requestFocus()
                         },
                     ) {
@@ -134,7 +136,6 @@ fun MorseTool(
 
         GeneralButton(
             onClick = {
-                // The keyboard would cover the card that shows what is flashing.
                 focusManager.clearFocus()
                 onToggle()
             },

@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse
 
 import androidx.lifecycle.SavedStateHandle
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchCapabilities
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultMorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
@@ -137,9 +138,9 @@ class MorseToolViewModelTest {
     @Test
     fun `a message longer than the limit is cut to it`() {
         val viewModel = viewModel()
-        viewModel.onEvent(MorseToolEvent.InputChanged(input = "E".repeat(MorseRepository.MAXIMUM_MESSAGE_LENGTH + 5)))
+        viewModel.onEvent(MorseToolEvent.InputChanged(input = "E".repeat(MorseConstants.MAXIMUM_MESSAGE_LENGTH + 5)))
 
-        assertEquals(MorseRepository.MAXIMUM_MESSAGE_LENGTH, viewModel.state.value.input.length)
+        assertEquals(MorseConstants.MAXIMUM_MESSAGE_LENGTH, viewModel.state.value.input.length)
         assertNull(viewModel.state.value.inputError)
     }
 

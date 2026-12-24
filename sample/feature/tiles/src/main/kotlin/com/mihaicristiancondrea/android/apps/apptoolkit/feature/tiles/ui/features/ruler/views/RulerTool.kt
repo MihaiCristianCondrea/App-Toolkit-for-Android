@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import android.os.Build
 import android.view.WindowManager
 import androidx.compose.animation.AnimatedVisibility
@@ -87,19 +86,19 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerEdge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.constants.RulerToolConstants.STRIP_WIDTH
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.mappers.rulerScales
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerGeometry
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
+import kotlin.math.abs
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toPersistentList
-import kotlin.math.abs
 
 /**
  * A ruler at the screen's real scale, drawn flush with the screen's edges so an object can be laid
@@ -175,7 +174,7 @@ fun RulerTool(
                         }
                     },
             ) {
-                val thickness = STRIP_WIDTH.toPx()
+                val thickness = 64.dp.toPx()
                 for ((_, edge) in scales) {
                     drawStrip(edge, geometry, thickness, colors.strip)
                 }
@@ -208,10 +207,10 @@ fun RulerTool(
             val reading = (if (settings.advanced) state.end - state.start else state.marker) * lengthPx / pixelsPerMillimetre
             val edges = scales.map { it.second }.toSet()
             val inset = Modifier.padding(
-                start = if (!landscape && RulerEdge.Start in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
-                end = if (!landscape && RulerEdge.End in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
-                top = if (landscape && RulerEdge.Start in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
-                bottom = if (landscape && RulerEdge.End in edges) STRIP_WIDTH else MaterialTheme.spacing.none,
+                start = if (!landscape && RulerEdge.Start in edges) 64.dp else MaterialTheme.spacing.none,
+                end = if (!landscape && RulerEdge.End in edges) 64.dp else MaterialTheme.spacing.none,
+                top = if (landscape && RulerEdge.Start in edges) 64.dp else MaterialTheme.spacing.none,
+                bottom = if (landscape && RulerEdge.End in edges) 64.dp else MaterialTheme.spacing.none,
             )
             Box(Modifier.fillMaxSize().then(inset).safeDrawingPadding()) {
                 RulerPanel(state, reading, landscape, onEvent, onClose)
@@ -328,7 +327,12 @@ private fun RulerReading(units: RulerUnits, millimetres: Float) {
     }
 }
 
-/** The advanced ruler's settings: scales, measurement range and calibration. */
+/**
+ * The advanced ruler's settings: scales, measurement range and calibration.
+ *
+ * The scales are the reference: they follow the slider, so a real ruler held against one shows when
+ * they agree.
+ */
 @Composable
 private fun RulerSettingsPanel(
     state: RulerToolUiState,
@@ -410,7 +414,6 @@ private fun RulerSettingsPanel(
                         label = stringResource(R.string.tool_ruler_reset),
                     )
                 }
-                // The scales are the reference: they follow the slider, so a real ruler held against one shows when they agree.
                 Text(text = stringResource(R.string.tool_ruler_reference), style = MaterialTheme.typography.bodySmall)
                 val scaleSliderState = rememberSliderState(value = state.scale, trackRange = 0.5f..2f)
                 androidx.compose.runtime.SideEffect {

@@ -82,17 +82,19 @@
         </FrameLayout>
     </LinearLayout>
 
-    <LinearLayout
+    <GridLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:orientation="horizontal">
+        android:columnCount="3"
+        android:rowCount="3">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -126,9 +128,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -162,9 +165,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -190,19 +194,13 @@
                 android:textSize="9sp"
                 tools:ignore="HardcodedText,SmallSp" />
         </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -231,9 +229,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -267,9 +266,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -295,19 +295,13 @@
                 android:textSize="9sp"
                 tools:ignore="HardcodedText,SmallSp" />
         </LinearLayout>
-    </LinearLayout>
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -336,9 +330,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -367,9 +362,10 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="match_parent"
+            android:layout_height="0dp"
+            android:layout_rowWeight="1"
+            android:layout_columnWeight="1"
             android:layout_margin="3dp"
-            android:layout_weight="1"
             android:background="@drawable/app_icons_widget_preview_cell"
             android:gravity="center"
             android:orientation="vertical"
@@ -395,5 +391,5 @@
                 android:textSize="9sp"
                 tools:ignore="HardcodedText,SmallSp" />
         </LinearLayout>
-    </LinearLayout>
+    </GridLayout>
 </LinearLayout>

@@ -16,11 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">%1$d eszköz</item>
-        <item quantity="other">%1$d eszközök</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d lehetőség · Kerék megnyitása</item>
         <item quantity="other">%d lehetőség · Kerék megnyitása</item>

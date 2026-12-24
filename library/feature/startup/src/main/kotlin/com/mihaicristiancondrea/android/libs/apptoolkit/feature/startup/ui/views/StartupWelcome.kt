@@ -54,6 +54,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 /**
  * The animation behind a column of the illustration and the terms. On a large window the column
  * keeps a readable width, as onboarding's pages do, centred in the rest.
+ *
+ * The bottom padding keeps the last item reachable above the extended Agree button.
  */
 @Composable
 internal fun StartupWelcome(
@@ -69,7 +71,6 @@ internal fun StartupWelcome(
         start = paddingValues.calculateStartPadding(layoutDirection) + sectionMargin,
         top = paddingValues.calculateTopPadding() + sectionMargin,
         end = paddingValues.calculateEndPadding(layoutDirection) + sectionMargin,
-        // Keeps the last item reachable above the extended Agree button.
         bottom = paddingValues.calculateBottomPadding() + sectionMargin + 88.dp,
     )
     val composition by rememberLottieComposition(
