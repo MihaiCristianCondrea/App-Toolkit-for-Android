@@ -673,7 +673,7 @@ md-icon-button.ai-favorite {
 
 /* Wide windows (kit/layout.js, App Toolkit ShellFrame.kt): from 600 dp the navigation sits beside the content. The
    frame (status bar, navigation and app bar) is surface-container; a tab's content is a surface card with a 24 dp
-   top-start corner (ContentCardShape). A page over the tab (`carded: false`) is plain surface beside the frame. */
+   top-start corner (24px). A page over the tab (`carded: false`) is plain surface beside the frame. */
 
 .sc-frame__body { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .sc-frame__card { flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; background: var(--md-sys-color-surface); }

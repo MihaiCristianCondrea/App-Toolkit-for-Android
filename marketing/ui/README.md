@@ -15,7 +15,7 @@ Material Next also draws the app's shell: its Android preview (`definePreviewApp
 | `id`, `name`   | `app-toolkit`, App Toolkit                                                              | App bars, expanded rail, drawer header, hub, saved preview settings |
 | `icons`        | `app: /logos/icon.svg` (launcher), `logo: /logos/app_logo.svg` (`R.drawable.app_logo`)  | Hub; drawer header                                                  |
 | `fonts`        | Google Sans Flex from `fonts/GoogleSansFlex.ttf`; Material Symbols Outlined and Rounded | `--md-ref-typeface-brand` / `-plain`, `loadFonts()`                 |
-| `colors`       | The `theme/palettes.css` palettes in picker order, starting at `captured`               | Palette pickers, prototype and gallery defaults                     |
+| `colors`       | The `theme/palettes.css` palettes in picker order; `yellow` is the default              | Palette pickers, prototype and gallery defaults                     |
 | `destinations` | Quick Tools, Measure (`numbers`), Apps; `toolkitFooter()`; `overflow: [supportUs()]`    | The Android preview                                                 |
 | `links`        | Repository, privacy policy, code of conduct                                             | Hub drawer                                                          |
 
