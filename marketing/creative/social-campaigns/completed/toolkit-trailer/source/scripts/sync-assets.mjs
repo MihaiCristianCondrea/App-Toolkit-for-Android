@@ -18,4 +18,4 @@ for (const file of ["material-symbols-outlined.woff2", "material-symbols-rounded
 }
 console.log("synced marketing/ui/public -> public/");
 // The soundtrack (scripts/compose.mjs writes it), served to the film as public/soundtrack.mp3.
-cpSync(fileURLToPath(new URL("../../soundtrack.mp3", import.meta.url)), fileURLToPath(new URL("../public/soundtrack.mp3", import.meta.url)));
+cpSync(fileURLToPath(new URL("../assets/soundtrack.mp3", import.meta.url)), fileURLToPath(new URL("../public/soundtrack.mp3", import.meta.url)));

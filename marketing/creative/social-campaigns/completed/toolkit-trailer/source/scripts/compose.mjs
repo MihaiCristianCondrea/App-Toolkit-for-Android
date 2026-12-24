@@ -1,4 +1,4 @@
-// Composes the trailer's soundtrack (node scripts/compose.mjs) into ../soundtrack.mp3. Everything is synthesised
+// Composes the trailer's soundtrack (node scripts/compose.mjs) into assets/soundtrack.mp3. Everything is synthesised
 // here, from nothing but sine waves and seeded noise, so the music is ours and can be changed with the film.
 // It reads src/timeline.json: the bars (from barStart) carry the chords, and the beats place each moment's sound
 // on the frame it happens: the intro's shapes and icon, the waves, the graduations, the protractor's steps, the
@@ -307,7 +307,7 @@ pcm.writeUInt16LE(1, 20); pcm.writeUInt16LE(2, 22); pcm.writeUInt32LE(RATE, 24);
 pcm.writeUInt16LE(4, 32); pcm.writeUInt16LE(16, 34); pcm.write("data", 36); pcm.writeUInt32LE(N * 4, 40);
 for (let i = 0; i < N; i++) { pcm.writeInt16LE(Math.round(L[i] * k * 32767), 44 + i * 4); pcm.writeInt16LE(Math.round(R[i] * k * 32767), 46 + i * 4); }
 
-const wav = fileURLToPath(new URL("../../soundtrack.wav", import.meta.url)), mp3 = fileURLToPath(new URL("../../soundtrack.mp3", import.meta.url));
+const wav = fileURLToPath(new URL("../assets/soundtrack.wav", import.meta.url)), mp3 = fileURLToPath(new URL("../assets/soundtrack.mp3", import.meta.url));
 writeFileSync(wav, pcm);
 execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-i", wav, "-codec:a", "libmp3lame", "-b:a", "320k", "-metadata", "title=App Toolkit trailer", mp3]);
 rmSync(wav);

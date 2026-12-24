@@ -42,7 +42,7 @@ jumps.forEach((j) => console.log(`  ${j.planned ? "cut " : "JUMP"} at ${j.second
 
 // ------------------------------------------------------------------------------------------------ sound
 const pcm = (file) => { const b = run(["-i", file, "-vn", "-ac", "1", "-ar", "48000", "-f", "f32le", "-"]); return new Float32Array(b.buffer, b.byteOffset, b.length / 4); };
-const ref = pcm(path.resolve(root, "../soundtrack.mp3")), film = pcm(video), R = 48000, [w0, w1] = [Math.round(16.5 * R), Math.round(23.5 * R)];
+const ref = pcm(path.resolve(root, "assets/soundtrack.mp3")), film = pcm(video), R = 48000, [w0, w1] = [Math.round(16.5 * R), Math.round(23.5 * R)];
 const corr = (lag) => { let ab = 0, aa = 0, bb = 0; for (let i = w0; i < w1; i++) { const a = ref[i], b = film[i + lag] ?? 0; ab += a * b; aa += a * a; bb += b * b; } return ab / Math.sqrt(aa * bb); };
 let best = { lag: 0, c: -1 };
 for (let lag = -480; lag <= 4800; lag += 16) { const c = corr(lag); if (c > best.c) best = { lag, c }; }
