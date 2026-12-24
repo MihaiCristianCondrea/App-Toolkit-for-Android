@@ -18,6 +18,9 @@
     <string name="components_button_outlined">زر ذو إطار</string>
     <string name="components_button_primary">زر أساسي</string>
     <string name="components_button_text">زر نصي</string>
+    <string name="components_button_group_loading">أزرار التحميل</string>
+    <string name="components_button_loading_wavy">تحميل متموّج</string>
+    <string name="components_button_loading_smooth">تحميل سلس</string>
     <string name="components_button_tonal">زر لوني</string>
     <string name="components_checkbox_summary">يعرض مربع اختيار مع ملخص اختياري.</string>
     <string name="components_checkbox_title">تفضيل مربع اختيار</string>

@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Przycisk z obramowaniem</string>
     <string name="components_button_primary">Przycisk główny</string>
     <string name="components_button_text">Przycisk tekstowy</string>
+    <string name="components_button_group_loading">Przyciski ładowania</string>
+    <string name="components_button_loading_wavy">Faliste ładowanie</string>
+    <string name="components_button_loading_smooth">Gładkie ładowanie</string>
     <string name="components_button_tonal">Przycisk tonalny</string>
     <string name="components_checkbox_summary">Pokazuje pole wyboru z opcjonalnym opisem.</string>
     <string name="components_checkbox_title">Preferencja pola wyboru</string>

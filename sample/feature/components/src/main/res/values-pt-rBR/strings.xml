@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Botão contornado</string>
     <string name="components_button_primary">Botão principal</string>
     <string name="components_button_text">Botão de texto</string>
+    <string name="components_button_group_loading">Botões de carregamento</string>
+    <string name="components_button_loading_wavy">Carregamento ondulado</string>
+    <string name="components_button_loading_smooth">Carregamento liso</string>
     <string name="components_button_tonal">Botão tonal</string>
     <string name="components_checkbox_summary">Mostra uma caixa de seleção com resumo opcional.</string>
     <string name="components_checkbox_title">Preferência de caixa de seleção</string>

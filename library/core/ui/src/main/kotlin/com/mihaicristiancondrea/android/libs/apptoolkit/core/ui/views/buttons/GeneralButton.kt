@@ -85,6 +85,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa
  *
  * Either way the container keeps the dimensions of [measurements]; [iconSize] only ever changes the
  * glyph.
+ *
+ * While [loading], an indeterminate ring in the shape of [loadingStyle] takes the icon's place, at the icon's size and in
+ * its color, so the button doesn't resize. A labelled button without an icon makes room for the ring at [iconPosition].
+ * [loading] only changes what is drawn and announced: pass `enabled = false` too when the button must not be pressed
+ * again before the work ends.
+ *
+ * Small icon buttons already hold their 40dp container inside a 48dp touch target, so their size is
+ * not set again: that would clamp the touch target.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
@@ -96,6 +104,8 @@ fun GeneralButton(
     label: String? = null,
     icon: IconSource? = null,
     iconPosition: ButtonIconPosition = ButtonIconPosition.Start,
+    loading: Boolean = false,
+    loadingStyle: ButtonLoadingStyle = ButtonLoadingStyle.Wavy,
     contentDescription: String? = label,
     measurements: ButtonMeasurements = ButtonMeasurements.Small,
     iconSize: Dp? = null,
@@ -109,6 +119,7 @@ fun GeneralButton(
     val telemetry = LocalTelemetry.current
     val hasLabel = !label.isNullOrBlank()
     require(hasLabel || icon != null) { "GeneralButton requires a nonblank label or an icon." }
+    val hasIconSlot = icon != null || loading
     val hapticFeedback = LocalHapticFeedback.current
     val view = LocalView.current
     var clickCount by remember { mutableIntStateOf(0) }
@@ -133,23 +144,34 @@ fun GeneralButton(
             )
         }
         val image: @Composable () -> Unit = {
-            if (icon != null) {
+            if (hasIconSlot) {
                 val glyphSize = iconSize ?: if (hasLabel) {
                     measurements.labelIconSize
                 } else {
                     measurements.iconButtonIconSize
                 }
-                AnimatedIcon(
-                    icon = icon,
-                    clickCount = clickCount,
-                    contentDescription = if (hasLabel) null else contentDescription,
-                    modifier = Modifier.size(size = glyphSize),
-                    tint = iconTint ?: LocalContentColor.current,
-                )
+                val glyphColor = iconTint ?: LocalContentColor.current
+                val glyphDescription = contentDescription.takeUnless { hasLabel }
+                if (loading) {
+                    ButtonLoadingIndicator(
+                        style = loadingStyle,
+                        size = glyphSize,
+                        color = glyphColor,
+                        contentDescription = glyphDescription,
+                    )
+                } else if (icon != null) {
+                    AnimatedIcon(
+                        icon = icon,
+                        clickCount = clickCount,
+                        contentDescription = glyphDescription,
+                        modifier = Modifier.size(size = glyphSize),
+                        tint = glyphColor,
+                    )
+                }
             }
         }
         if (iconPosition == ButtonIconPosition.Start) image() else text()
-        if (hasLabel && icon != null) Spacer(
+        if (hasLabel && hasIconSlot) Spacer(
             modifier = Modifier.size(size = measurements.labelIconSpacing)
         )
         if (iconPosition == ButtonIconPosition.Start) text() else image()
@@ -160,8 +182,6 @@ fun GeneralButton(
         ?: containerColor?.let { MaterialTheme.colorScheme.contentColorFor(backgroundColor = it) }
         ?: Color.Unspecified
     if (!hasLabel && style != GeneralButtonStyle.Elevated) {
-        // Small icon buttons already enforce their 40dp visual container inside a 48dp touch target.
-        // Applying .size(40.dp) before the Material button would clamp the outer touch target to 40dp.
         val iconButtonModifier = if (measurements == ButtonMeasurements.Small) {
             buttonModifier
         } else {
@@ -237,8 +257,8 @@ fun GeneralButton(
     val resolvedShapes = shape?.let { ButtonDefaults.shapes(shape = it) } ?: sizeShapes
     val labelledModifier = buttonModifier.heightIn(min = measurements.containerHeight)
     val labelledContentPadding = measurements.contentPadding(
-        hasLeadingIcon = icon != null && iconPosition == ButtonIconPosition.Start,
-        hasTrailingIcon = icon != null && iconPosition == ButtonIconPosition.End,
+        hasLeadingIcon = hasIconSlot && iconPosition == ButtonIconPosition.Start,
+        hasTrailingIcon = hasIconSlot && iconPosition == ButtonIconPosition.End,
     )
     when (style) {
         GeneralButtonStyle.Filled -> Button(

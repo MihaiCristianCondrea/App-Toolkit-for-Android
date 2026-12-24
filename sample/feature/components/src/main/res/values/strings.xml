@@ -35,6 +35,9 @@
     <string name="components_button_tonal">Tonal button</string>
     <string name="components_button_outlined">Outlined button</string>
     <string name="components_button_text">Text button</string>
+    <string name="components_button_group_loading">Loading buttons</string>
+    <string name="components_button_loading_wavy">Wavy loading</string>
+    <string name="components_button_loading_smooth">Smooth loading</string>
     <string name="components_icon_content_description">Demo icon</string>
     <string name="components_checkbox_summary">Shows a checkbox with optional summary.</string>
     <string name="components_checkbox_title">Checkbox preference</string>

@@ -18,6 +18,9 @@
     <string name="components_button_outlined">外框按鈕</string>
     <string name="components_button_primary">主要按鈕</string>
     <string name="components_button_text">文字按鈕</string>
+    <string name="components_button_group_loading">載入中按鈕</string>
+    <string name="components_button_loading_wavy">波浪載入</string>
+    <string name="components_button_loading_smooth">平滑載入</string>
     <string name="components_button_tonal">色調按鈕</string>
     <string name="components_checkbox_summary">顯示具有可選摘要的核取方塊。</string>
     <string name="components_checkbox_title">核取方塊偏好設定</string>

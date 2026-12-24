@@ -18,6 +18,9 @@
     <string name="components_button_outlined">ปุ่มเส้นขอบ</string>
     <string name="components_button_primary">ปุ่มหลัก</string>
     <string name="components_button_text">ปุ่มข้อความ</string>
+    <string name="components_button_group_loading">ปุ่มกำลังโหลด</string>
+    <string name="components_button_loading_wavy">การโหลดแบบคลื่น</string>
+    <string name="components_button_loading_smooth">การโหลดแบบเรียบ</string>
     <string name="components_button_tonal">ปุ่มโทน</string>
     <string name="components_checkbox_summary">แสดงกล่องกาเครื่องหมายพร้อมสรุปแบบเลือกได้</string>
     <string name="components_checkbox_title">การตั้งค่ากล่องกาเครื่องหมาย</string>

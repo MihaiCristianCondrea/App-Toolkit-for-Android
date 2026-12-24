@@ -18,6 +18,9 @@
     <string name="components_button_outlined">アウトラインボタン</string>
     <string name="components_button_primary">主ボタン</string>
     <string name="components_button_text">テキストボタン</string>
+    <string name="components_button_group_loading">読み込み中のボタン</string>
+    <string name="components_button_loading_wavy">波形の読み込み</string>
+    <string name="components_button_loading_smooth">なめらかな読み込み</string>
     <string name="components_button_tonal">トーンボタン</string>
     <string name="components_checkbox_summary">任意の概要付きチェックボックスを表示します。</string>
     <string name="components_checkbox_title">チェックボックス設定</string>

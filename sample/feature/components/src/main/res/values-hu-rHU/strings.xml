@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Körvonalas gomb</string>
     <string name="components_button_primary">Elsődleges gomb</string>
     <string name="components_button_text">Szöveggomb</string>
+    <string name="components_button_group_loading">Betöltő gombok</string>
+    <string name="components_button_loading_wavy">Hullámos betöltés</string>
+    <string name="components_button_loading_smooth">Sima betöltés</string>
     <string name="components_button_tonal">Tónusos gomb</string>
     <string name="components_checkbox_summary">Jelölőnégyzetet mutat opcionális összefoglalóval.</string>
     <string name="components_checkbox_title">Jelölőnégyzet beállítás</string>

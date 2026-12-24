@@ -38,7 +38,11 @@ import androidx.compose.material3.SnackbarData
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -59,6 +63,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSn
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonIconPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonLoadingStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
@@ -68,6 +73,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Sm
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 
+/**
+ * Each group of buttons shows one kind of snackbar, through the page frame's snackbars.
+ *
+ * Each shape gets the whole size range, smallest first, so the scale is comparable across rows
+ * rather than demonstrated once on a single shape.
+ */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ButtonShowcase(
@@ -88,7 +99,6 @@ fun ButtonShowcase(
         ).asImageBitmap()
     }
 
-    // Each group of buttons shows one kind of snackbar, through the page frame's snackbars.
     val snackbars = rememberScaffoldSnackbars()
     val pressedMessage = stringResource(id = R.string.components_snackbar_pressed)
     val actionMessage = stringResource(id = R.string.components_snackbar_action_message)
@@ -128,7 +138,7 @@ fun ButtonShowcase(
         title = stringResource(id = R.string.components_section_buttons),
         icon = Icons.Outlined.SmartButton,
     )
-    val groupCount = 8
+    val groupCount = 9
     ShowcaseSection {
         ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 0, count = groupCount).shape) {
             Text(
@@ -284,8 +294,6 @@ fun ButtonShowcase(
                 )
             }
         }
-        // Each shape gets the whole size range, smallest first, so the scale is comparable across
-        // rows rather than demonstrated once on a single shape.
         ButtonSizeGroup(
             titleResId = R.string.components_button_group_icon_sizes,
             titleColor = MaterialTheme.colorScheme.primary,
@@ -345,7 +353,57 @@ fun ButtonShowcase(
                 ga4Event = onLogEvent("button", "trailing_icon_size_${measurements.sizeVariant()}"),
             )
         }
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 8, count = groupCount).shape) {
+            Text(
+                text = stringResource(id = R.string.components_button_group_loading),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+                fontWeight = FontWeight.Bold,
+            )
+            SmallVerticalSpacer()
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+                verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+            ) {
+                LoadingButton(
+                    label = stringResource(id = R.string.components_button_loading_wavy),
+                    loadingStyle = ButtonLoadingStyle.Wavy,
+                    ga4Event = onLogEvent("button", "loading_wavy"),
+                )
+                LoadingButton(
+                    label = stringResource(id = R.string.components_button_loading_smooth),
+                    loadingStyle = ButtonLoadingStyle.Smooth,
+                    ga4Event = onLogEvent("button", "loading_smooth"),
+                )
+                LoadingButton(
+                    label = null,
+                    loadingStyle = ButtonLoadingStyle.Wavy,
+                    ga4Event = onLogEvent("button", "loading_icon_only"),
+                )
+            }
+        }
     }
+}
+
+/** A button that starts loading when it is pressed, and stops when it is pressed again. */
+@Composable
+private fun LoadingButton(
+    label: String?,
+    loadingStyle: ButtonLoadingStyle,
+    ga4Event: Ga4EventData,
+) {
+    var isLoading by rememberSaveable { mutableStateOf(true) }
+    GeneralButton(
+        style = GeneralButtonStyle.Tonal,
+        label = label,
+        icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
+        contentDescription = label ?: stringResource(id = R.string.components_icon_content_description),
+        loading = isLoading,
+        loadingStyle = loadingStyle,
+        onClick = { isLoading = !isLoading },
+        ga4Event = ga4Event,
+    )
 }
 
 /**

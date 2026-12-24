@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Кнопка з контуром</string>
     <string name="components_button_primary">Основна кнопка</string>
     <string name="components_button_text">Текстова кнопка</string>
+    <string name="components_button_group_loading">Кнопки завантаження</string>
+    <string name="components_button_loading_wavy">Хвилясте завантаження</string>
+    <string name="components_button_loading_smooth">Гладке завантаження</string>
     <string name="components_button_tonal">Тональна кнопка</string>
     <string name="components_checkbox_summary">Показує прапорець з необов’язковим описом.</string>
     <string name="components_checkbox_title">Налаштування прапорця</string>

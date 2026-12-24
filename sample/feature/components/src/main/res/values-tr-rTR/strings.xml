@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Çerçeveli düğme</string>
     <string name="components_button_primary">Birincil düğme</string>
     <string name="components_button_text">Metin düğmesi</string>
+    <string name="components_button_group_loading">Yükleme düğmeleri</string>
+    <string name="components_button_loading_wavy">Dalgalı yükleme</string>
+    <string name="components_button_loading_smooth">Düz yükleme</string>
     <string name="components_button_tonal">Tonlu düğme</string>
     <string name="components_checkbox_summary">İsteğe bağlı özetli onay kutusu gösterir.</string>
     <string name="components_checkbox_title">Onay kutusu tercihi</string>

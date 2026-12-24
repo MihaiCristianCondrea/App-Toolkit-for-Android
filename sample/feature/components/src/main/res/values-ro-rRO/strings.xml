@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Buton conturat</string>
     <string name="components_button_primary">Buton principal</string>
     <string name="components_button_text">Buton text</string>
+    <string name="components_button_group_loading">Butoane de încărcare</string>
+    <string name="components_button_loading_wavy">Încărcare ondulată</string>
+    <string name="components_button_loading_smooth">Încărcare netedă</string>
     <string name="components_button_tonal">Buton tonal</string>
     <string name="components_checkbox_summary">Afișează o bifă cu rezumat opțional.</string>
     <string name="components_checkbox_title">Preferință bifă</string>

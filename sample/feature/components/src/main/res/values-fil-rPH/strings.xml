@@ -18,6 +18,9 @@
     <string name="components_button_outlined">Button na may outline</string>
     <string name="components_button_primary">Pangunahing button</string>
     <string name="components_button_text">Text na button</string>
+    <string name="components_button_group_loading">Mga button na naglo-load</string>
+    <string name="components_button_loading_wavy">Maalong pag-load</string>
+    <string name="components_button_loading_smooth">Makinis na pag-load</string>
     <string name="components_button_tonal">Tonal na button</string>
     <string name="components_checkbox_summary">Ipinapakita ang checkbox na may opsyonal na buod.</string>
     <string name="components_checkbox_title">Kagustuhan sa checkbox</string>
