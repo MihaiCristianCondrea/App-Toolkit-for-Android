@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.models.CoinSide
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -36,7 +37,7 @@ class CoinFlipToolViewModelTest {
 
     @Test
     fun `coin flip publishes a new request and retains the outcome on dismiss`() {
-        val viewModel = CoinFlipToolViewModel(telemetryRepository = FakeTelemetryRepository())
+        val viewModel = CoinFlipToolViewModel(telemetryRepository = FakeTelemetryRepository(), savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(CoinFlipToolEvent.Flip)
         assertEquals(1, viewModel.state.value.request)

@@ -30,7 +30,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 
 class ProtractorToolViewModel(
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<ProtractorToolUiState, ProtractorToolEvent>(
     initialState = ProtractorToolUiState(angle = savedStateHandle["angle"] ?: 45f),

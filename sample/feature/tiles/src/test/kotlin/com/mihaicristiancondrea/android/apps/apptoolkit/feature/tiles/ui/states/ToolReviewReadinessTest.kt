@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingPhase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.BreathingState
@@ -156,6 +157,7 @@ class ToolReviewReadinessTest {
                 repository = repository,
                 telemetryRepository = NoOpTelemetryRepository,
                 reviewReadiness = readiness,
+                savedStateHandle = SavedStateHandle(),
             )
 
             viewModel.onEvent(event = MorseToolEvent.Toggle)

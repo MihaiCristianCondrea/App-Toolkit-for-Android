@@ -47,7 +47,7 @@ import kotlinx.coroutines.isActive
  * Cancellation is not treated as a shader failure.
  */
 @Composable
-internal fun <S : Any> AospWeatherViewEffect(
+internal fun <S : Any> aospWeatherViewEffect(
     targetView: View,
     style: S,
     enabled: Boolean,

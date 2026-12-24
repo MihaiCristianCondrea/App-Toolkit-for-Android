@@ -16,13 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">Инструмент %1$d</item>
-        <item quantity="few">Инструмента %1$d</item>
-        <item quantity="many">Инструментов %1$d</item>
-        <item quantity="other">Инструменты %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d вариант · Открыть колесо</item>
         <item quantity="few">%d варианта · Открыть колесо</item>

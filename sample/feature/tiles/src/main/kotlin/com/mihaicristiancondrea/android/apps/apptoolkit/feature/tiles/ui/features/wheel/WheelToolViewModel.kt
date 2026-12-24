@@ -31,7 +31,7 @@ import kotlinx.collections.immutable.toImmutableList
 
 class WheelToolViewModel(
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     private val choose: (Int) -> Int = { Random.nextInt(it) },
     private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<WheelToolUiState, WheelToolEvent>(
@@ -75,7 +75,6 @@ class WheelToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.DECISION_WHEEL, active = false)
-        super.onCleared()
     }
 
     private fun updateChoices(text: String) {

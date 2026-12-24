@@ -44,7 +44,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 class MorseToolViewModel(
     private val repository: MorseRepository,
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     private val reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<MorseToolUiState, MorseToolEvent>(
     initialState = repository.stateFor(
@@ -123,7 +123,6 @@ class MorseToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = false)
-        super.onCleared()
     }
 }
 

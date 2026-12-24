@@ -33,7 +33,7 @@ import kotlin.random.Random
 /** Rolls the Dice Roll tool's die. Closing the sheet shows a one again. */
 class DiceRollToolViewModel(
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<DiceRollToolUiState, DiceRollToolEvent>(
     initialState = DiceRollToolUiState(result = savedStateHandle["result"] ?: 1),

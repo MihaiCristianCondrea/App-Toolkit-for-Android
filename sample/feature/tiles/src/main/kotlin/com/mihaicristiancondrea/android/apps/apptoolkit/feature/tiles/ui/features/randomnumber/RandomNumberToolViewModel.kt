@@ -34,7 +34,7 @@ import kotlin.random.nextLong
 class RandomNumberToolViewModel(
     telemetryRepository: TelemetryRepository,
     private val random: Random = Random.Default,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<RandomNumberToolUiState, RandomNumberToolEvent>(
     initialState = RandomNumberToolUiState(minimum = savedStateHandle["minimum"] ?: "1", maximum = savedStateHandle["maximum"] ?: "100", result = savedStateHandle["result"]),

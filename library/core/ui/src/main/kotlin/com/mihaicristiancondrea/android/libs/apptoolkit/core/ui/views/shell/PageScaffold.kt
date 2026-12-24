@@ -209,7 +209,7 @@ fun PageScaffold(
                     },
                     actions = actions,
                     scrollBehavior = scrollBehavior.takeIf { reactsToScroll },
-                    titleModifier = if (topLevel) besideNavigationTitle() else Modifier,
+                    titleModifier = if (topLevel) Modifier.besideNavigationTitle() else Modifier,
                     colors = if (carded) {
                         TopAppBarDefaults.topAppBarColors(
                             containerColor = Color.Transparent,

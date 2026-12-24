@@ -84,6 +84,5 @@ class BreathingToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.BREATHING, active = false)
-        super.onCleared()
     }
 }

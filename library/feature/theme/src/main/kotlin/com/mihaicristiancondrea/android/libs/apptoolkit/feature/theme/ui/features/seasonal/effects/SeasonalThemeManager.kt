@@ -24,6 +24,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.ComposeView
+import androidx.core.view.isEmpty
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.lifecycle.setViewTreeLifecycleOwner
 import androidx.lifecycle.setViewTreeViewModelStoreOwner
@@ -125,7 +126,7 @@ class SeasonalThemeManager(
      */
     private fun attachOverlay(activity: Activity, content: ViewGroup) {
         if (activity !is ComponentActivity) return
-        if (content.childCount == 0) return
+        if (content.isEmpty()) return
         if (hasOverlay(content)) return
 
         val overlay = ComposeView(activity).apply {

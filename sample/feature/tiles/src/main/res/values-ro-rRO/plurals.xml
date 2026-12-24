@@ -16,12 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">instrument %1$d</item>
-        <item quantity="few">instrumente %1$d</item>
-        <item quantity="other">instrumente %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d opțiune · Deschide roata</item>
         <item quantity="few">%d opțiuni · Deschide roata</item>

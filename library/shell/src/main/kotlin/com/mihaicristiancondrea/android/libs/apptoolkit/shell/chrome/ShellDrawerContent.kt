@@ -123,10 +123,10 @@ private fun DrawerRow(
     label: Int,
     icon: IconSource,
     onClick: () -> Unit,
+    modifier: Modifier = Modifier,
     selectedIcon: IconSource = icon,
     selected: Boolean = false,
     badge: String? = null,
-    modifier: Modifier = Modifier,
 ) {
     val feedback = rememberNavigationFeedback(haptic = false)
     var clicks by remember(label) { mutableIntStateOf(0) }

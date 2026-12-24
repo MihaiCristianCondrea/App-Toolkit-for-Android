@@ -56,7 +56,7 @@ import kotlinx.coroutines.Job
 class SettingsViewModel(
     private val settingsRepository: SettingsRepository,
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     private val onUnregisteredSearchResult: UnregisteredSearchResult = ::logUnregisteredSearchResult,
 ) : LoggedScreenViewModel<SettingsUiState, SettingsEvent>(
     initialState = SettingsUiState(query = savedStateHandle.get<String>(SettingsStateConstants.QUERY_KEY).orEmpty()),

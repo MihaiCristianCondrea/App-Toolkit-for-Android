@@ -26,6 +26,7 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileCatalogue
@@ -67,6 +68,7 @@ class ToolSearchOpeningTest {
                 RulerToolViewModel(
                     repository = DefaultRulerRepository(preferences = FakeToolkitTilesPreferencesDataSource()),
                     telemetryRepository = telemetry,
+                    savedStateHandle = SavedStateHandle(),
                 )
             }
         })

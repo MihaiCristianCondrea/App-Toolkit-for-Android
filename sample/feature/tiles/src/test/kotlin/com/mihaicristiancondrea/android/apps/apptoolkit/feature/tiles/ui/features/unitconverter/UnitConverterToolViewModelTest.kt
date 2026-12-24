@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ConversionUnit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ConvertUnitUseCase
@@ -42,6 +43,7 @@ class UnitConverterToolViewModelTest {
         val viewModel = UnitConverterToolViewModel(
             convertUnit = ConvertUnitUseCase(),
             telemetryRepository = FakeTelemetryRepository(),
+            savedStateHandle = SavedStateHandle(),
         )
 
         viewModel.onEvent(UnitConverterToolEvent.CategorySelected(ConversionCategory.Temperature))

@@ -104,6 +104,5 @@ class WaterEjectToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.WATER_EJECT, active = false)
-        super.onCleared()
     }
 }

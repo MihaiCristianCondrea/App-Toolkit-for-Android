@@ -77,10 +77,11 @@ internal fun ListDetailTopBar(
     onCloseList: () -> Unit,
     showsBack: Boolean,
     containerColor: Color,
+    modifier: Modifier = Modifier,
     listTitleModifier: Modifier = Modifier,
 ) {
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
             .background(containerColor)
             .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))

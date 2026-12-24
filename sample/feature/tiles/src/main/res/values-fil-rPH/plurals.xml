@@ -16,11 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">%1$d tool</item>
-        <item quantity="other">Mga tool ng %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d pagpipilian · Buksan ang wheel</item>
         <item quantity="other">%d na pagpipilian · Buksan ang wheel</item>

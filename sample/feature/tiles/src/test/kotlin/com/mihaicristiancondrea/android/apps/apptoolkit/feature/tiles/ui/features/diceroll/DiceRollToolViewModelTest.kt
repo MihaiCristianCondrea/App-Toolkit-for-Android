@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll
 
+import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.contracts.DiceRollToolEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
@@ -35,7 +36,7 @@ class DiceRollToolViewModelTest {
 
     @Test
     fun `dice roll stays in range and retains the outcome on dismiss`() {
-        val viewModel = DiceRollToolViewModel(telemetryRepository = FakeTelemetryRepository())
+        val viewModel = DiceRollToolViewModel(telemetryRepository = FakeTelemetryRepository(), savedStateHandle = SavedStateHandle())
 
         viewModel.onEvent(DiceRollToolEvent.Roll)
         assertTrue(viewModel.state.value.result in 1..6)

@@ -266,7 +266,7 @@ internal fun <T : Any> ListDetailLayout(
                         closeList()
                     },
                     showsBack = !topLevel,
-                    listTitleModifier = if (topLevel) besideNavigationTitle() else Modifier,
+                    listTitleModifier = if (topLevel) Modifier.besideNavigationTitle() else Modifier,
                     containerColor = if (carded) Color.Transparent else MaterialTheme.colorScheme.surface,
                 )
             }

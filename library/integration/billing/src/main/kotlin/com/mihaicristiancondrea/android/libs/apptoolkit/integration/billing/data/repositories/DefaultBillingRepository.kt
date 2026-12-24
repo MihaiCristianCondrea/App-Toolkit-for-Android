@@ -173,7 +173,7 @@ class DefaultBillingRepository internal constructor(
     ) {
         if ((billingResult.responseCode == BillingClient.BillingResponseCode.OK) && (purchases != null)) {
             activeLaunch.get()?.let { attempt ->
-                if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.products }) {
+                if (purchases.isEmpty() || purchases.any { purchase -> attempt.productId in purchase.productIds }) {
                     activeLaunch.compareAndSet(attempt, null)
                 }
             }
@@ -230,7 +230,7 @@ class DefaultBillingRepository internal constructor(
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
                     if (!purchase.isAcknowledged) {
-                        handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.products
+                        handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.productIds
                         when (productType ?: purchase.launchedProductType()) {
                             BillingClient.ProductType.SUBS -> settlePurchase(
                                 purchase = purchase,
@@ -248,8 +248,8 @@ class DefaultBillingRepository internal constructor(
                 }
 
                 Purchase.PurchaseState.PENDING -> {
-                    handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.products
-                    emitPurchaseResult(result = PurchaseResult.Pending, productIds = purchase.products)
+                    handledAny = handledAny || expectedProductId == null || expectedProductId in purchase.productIds
+                    emitPurchaseResult(result = PurchaseResult.Pending, productIds = purchase.productIds)
                 }
 
                 else -> Unit
@@ -261,8 +261,11 @@ class DefaultBillingRepository internal constructor(
         return handledAny
     }
 
+    private val Purchase.productIds: List<String>
+        get() = productsList.map { product -> product.productId }
+
     private fun Purchase.launchedProductType(): String? =
-        products.firstNotNullOfOrNull { productId -> launchedProductTypes[productId] }
+        productIds.firstNotNullOfOrNull { productId -> launchedProductTypes[productId] }
 
     /** Claims the purchase token before settlement and releases the claim on failure for later recovery. */
     private fun settlePurchase(
@@ -284,9 +287,9 @@ class DefaultBillingRepository internal constructor(
             }
             when (billingResult.responseCode) {
                 BillingClient.BillingResponseCode.OK ->
-                    emitPurchaseResult(result = PurchaseResult.Success, productIds = purchase.products)
+                    emitPurchaseResult(result = PurchaseResult.Success, productIds = purchase.productIds)
 
-                else -> emitPurchaseResult(result = billingResult.toFailureResult(), productIds = purchase.products)
+                else -> emitPurchaseResult(result = billingResult.toFailureResult(), productIds = purchase.productIds)
             }
         }
     }

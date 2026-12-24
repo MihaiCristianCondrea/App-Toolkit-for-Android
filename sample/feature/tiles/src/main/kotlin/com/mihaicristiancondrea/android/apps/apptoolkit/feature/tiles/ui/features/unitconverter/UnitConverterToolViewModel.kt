@@ -33,7 +33,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScr
 class UnitConverterToolViewModel(
     private val convertUnit: ConvertUnitUseCase,
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<UnitConverterToolUiState, UnitConverterToolEvent>(
     initialState = UnitConverterToolUiState(

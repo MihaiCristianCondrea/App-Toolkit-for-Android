@@ -16,15 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="zero">أدوات %1$d</item>
-        <item quantity="one">أداة %1$d</item>
-        <item quantity="two">أداتان %1$d</item>
-        <item quantity="few">أدوات %1$d</item>
-        <item quantity="many">أداة %1$d</item>
-        <item quantity="other">أدوات %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="zero">%d خيار · افتح العجلة</item>
         <item quantity="one">%d خيار · افتح العجلة</item>

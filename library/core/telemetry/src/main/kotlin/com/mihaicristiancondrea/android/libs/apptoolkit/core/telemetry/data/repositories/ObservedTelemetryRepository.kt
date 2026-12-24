@@ -34,11 +34,22 @@ class ObservedTelemetryRepository(
 
     override fun logEvent(event: AnalyticsEvent) {
         delegate.logEvent(event)
-        observers.forEach { observer -> runCatching { observer.onEvent(event) } }
+        notifyObservers { observer -> observer.onEvent(event) }
     }
 
     override fun logScreenView(screenName: String, screenClass: String?) {
         delegate.logScreenView(screenName, screenClass)
-        observers.forEach { observer -> runCatching { observer.onScreenView(screenName, screenClass) } }
+        notifyObservers { observer -> observer.onScreenView(screenName, screenClass) }
+    }
+
+    /** Runs [report] for every observer. One that throws doesn't keep the event from the others. */
+    private inline fun notifyObservers(report: (AnalyticsObserver) -> Unit) {
+        for (observer in observers) {
+            try {
+                report(observer)
+            } catch (_: Exception) {
+                continue
+            }
+        }
     }
 }

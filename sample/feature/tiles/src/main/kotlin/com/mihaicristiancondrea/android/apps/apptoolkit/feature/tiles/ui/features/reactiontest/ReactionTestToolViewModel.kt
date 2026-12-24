@@ -131,7 +131,6 @@ class ReactionTestToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.REACTION_TEST, active = false)
-        super.onCleared()
     }
 
     /** Adds a round to the results; the average covers the last [ReactionTestConstants.HISTORY_SIZE] rounds. */

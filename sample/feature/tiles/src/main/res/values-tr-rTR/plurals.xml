@@ -16,11 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">%1$d araç</item>
-        <item quantity="other">%1$d araçları</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d seçenek · Çarkı aç</item>
         <item quantity="other">%d seçenek · Çarkı aç</item>

@@ -16,11 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="one">Outil %1$d</item>
-        <item quantity="other">Outils %1$d</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="one">%d choix · Ouvrir la roue</item>
         <item quantity="many">%d choix · Ouvrir la roue</item>

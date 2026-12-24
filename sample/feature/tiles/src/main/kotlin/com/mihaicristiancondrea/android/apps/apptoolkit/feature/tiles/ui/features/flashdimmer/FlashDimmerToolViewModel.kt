@@ -100,6 +100,5 @@ class FlashDimmerToolViewModel(
 
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.FLASH_DIMMER, active = false)
-        super.onCleared()
     }
 }

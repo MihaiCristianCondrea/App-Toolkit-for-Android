@@ -35,6 +35,7 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
@@ -192,6 +193,13 @@ private data class EntranceElement(
     )
 
     override fun update(node: EntranceNode) = node.update(visible, style, spatialSpec, effectsSpec)
+
+    override fun InspectorInfo.inspectableProperties() {
+        name = "animateVisibility"
+        properties["visible"] = visible
+        properties["index"] = cascade?.index
+        properties["style"] = style
+    }
 }
 
 /**

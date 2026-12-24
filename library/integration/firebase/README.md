@@ -53,6 +53,7 @@ flowchart TD
 - `FirebaseTelemetryRepository` guards SDK lookups against uninitialized `FirebaseApp` instances so error reporting never masks the original failure, rejects overlong user property names instead of truncating them, drops blank screen names and non-finite doubles, and preserves canonical `view_model` and `action` keys in ViewModel error reports.
 - This module is the deliberate exception to the rule that `data/` code reports no analytics: it is the transport that sends them. `checkModuleBoundaries` names it as such.
 - Messaging remains a framework-created service in `services/` and is wired through the manifest rather than the Koin-created repository lifecycle. It logs non-identifying lifecycle state only and does not display notifications itself; hosts that handle custom data payloads can replace it.
+- Lint reports `MissingFirebaseInstanceTokenRefresh` on `FirebaseNotificationsService`. Firebase Messaging 26 deprecates `onNewToken()` in favour of `onRegistered()`, which the service implements, and the check does not know the new callback yet.
 
 ## Public contracts
 

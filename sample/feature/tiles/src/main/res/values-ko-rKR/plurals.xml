@@ -16,10 +16,6 @@
   -->
 <resources>
 
-    <plurals name="tiles_count_format">
-        <item quantity="other">%1$d 도구</item>
-    </plurals>
-
     <plurals name="widget_wheel_choices">
         <item quantity="other">선택지 %d개 · 돌림판 열기</item>
     </plurals>

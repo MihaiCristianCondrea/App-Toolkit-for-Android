@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Modifier
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AospWeatherViewEffect
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.aospWeatherViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.rainfallFallback
 
 /**
@@ -60,7 +60,7 @@ fun RainfallViewEffect(
     val useFallback = if (targetView == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
         true
     } else {
-        AospWeatherViewEffect(
+        aospWeatherViewEffect(
             targetView = targetView,
             style = style,
             enabled = enabled,

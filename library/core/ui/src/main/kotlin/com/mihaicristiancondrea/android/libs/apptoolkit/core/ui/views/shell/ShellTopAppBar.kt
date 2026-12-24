@@ -132,6 +132,7 @@ fun ShellTopAppBar(
     navigationIcon: @Composable () -> Unit,
     actions: @Composable RowScope.() -> Unit,
     scrollBehavior: TopAppBarScrollBehavior?,
+    modifier: Modifier = Modifier,
     windowInsets: WindowInsets = topBarInsets(),
     search: TopBarSearch? = null,
     colors: TopAppBarColors? = null,
@@ -202,7 +203,7 @@ fun ShellTopAppBar(
     val movableCompactTitle = remember { movableContentOf { currentCompactTitle() } }
     val movableNavigationIcon = remember { movableContentOf { currentNavigationIcon() } }
     val movableActions = remember { movableContentWithReceiverOf<RowScope> { currentActions() } }
-    Box {
+    Box(modifier = modifier) {
         when (resolvedStyle) {
             TopBarStyle.Small -> TopAppBar(
                 title = movableCompactTitle,

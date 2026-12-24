@@ -294,7 +294,7 @@ internal fun ShellBody(
                         OverflowMenu(graph.overflow, callbacks, visible = !isChild)
                     },
                     scrollBehavior = topScroll.takeIf { reactsToScroll },
-                    titleModifier = if (isChild) Modifier else besideNavigationTitle(),
+                    titleModifier = if (isChild) Modifier else Modifier.besideNavigationTitle(),
                     windowInsets = barInsets,
                     search = search,
                     colors = if (tinted) {

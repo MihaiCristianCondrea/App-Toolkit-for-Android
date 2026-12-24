@@ -34,7 +34,7 @@ import kotlin.random.Random
 /** Flips the Coin Flip tool's coin. Closing the sheet shows heads again. */
 class CoinFlipToolViewModel(
     telemetryRepository: TelemetryRepository,
-    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
+    private val savedStateHandle: SavedStateHandle,
     reviewReadiness: ToolReviewReadiness = ToolReviewReadiness(),
 ) : LoggedScreenViewModel<CoinFlipToolUiState, CoinFlipToolEvent>(
     initialState = CoinFlipToolUiState(side = CoinSide.entries.firstOrNull { it.name == savedStateHandle.get<String>("side") } ?: CoinSide.Heads),
