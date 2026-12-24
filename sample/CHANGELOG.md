@@ -2,6 +2,26 @@
 
 ---
 
+# December 24, 2026
+
+**Version:** `26.12.05`
+
+### Added
+
+- The component gallery shows buttons with a wavy or a smooth loading ring.
+
+### Improved
+
+- The app is yellow when dynamic colours are off, unless you picked another palette.
+
+### Fixed
+
+- Labels in the navigation bar stay centred under their icons when they are too long to fit.
+- A search hint that is too long ends with an ellipsis instead of losing its last words.
+- The app asks to show notifications only on Android 13 and later, where the permission exists.
+
+---
+
 # December 11, 2026
 
 **Version:** `26.12.04`

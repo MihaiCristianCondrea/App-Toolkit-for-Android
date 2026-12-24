@@ -2,12 +2,27 @@
 
 ---
 
-# Unreleased
+# December 24, 2026
+
+**Version:** `3.0.0-rc3`
+
+### Breaking changes
+
+- Constants moved out of companion objects and classes into `constants` packages. Values a host may need are public: read the shake detector's defaults from `ShakeDetectorConstants` (`feature.issuereporter.data.constants`), the report's field limits from `IssueReportValidationConstants` (`feature.issuereporter.domain.constants`), and the labels of a failed or empty status from `TrackedStatusConstants` (`core.ui.constants`). The rest are internal: the companions of `ItemListExposure`, `ScreenViewModel`, `DefaultIssueReportHistoryRepository` and `DeepLinkBuilder`, and `LoggedScreenViewModel.Breadcrumb`. The reported names and stored keys are unchanged.
+- Sizes are written where they are used. `WavyDividerDefaults`, `ContentCardShape` and `ArticleTopBarConstants.READING_PROGRESS_HEIGHT` are removed, and `GroupedGridDefaults` keeps only `colors()`. The defaults of `HorizontalWavyDivider`, `VerticalWavyDivider` and `GroupedGrid` have the same values as before; pass your own `8.dp` or `RoundedCornerShape(topStart = 24.dp)` where you read the removed ones.
+- `besideNavigationTitle()` is an extension: write `Modifier.besideNavigationTitle()`.
+- `SettingsViewModel` requires its `savedStateHandle`. A missing one used to lose the search text silently when Android closed the app. The Toolkit's Koin module already passes it.
+
+### Added
+
+- `ShellTopAppBar` takes a `modifier`, its first optional parameter, for the whole bar. Pass the optional parameters by name.
+- `GeneralButton` takes `loading` and `loadingStyle`: an indeterminate ring, `ButtonLoadingStyle.Wavy` or `Smooth`, replaces the icon at the icon's size and color, so the button doesn't resize. TalkBack reads the button as in progress. `enabled` still decides whether it can be pressed.
 
 ### Fixed
 
 - `TopBarSearchField` ends a hint that does not fit with an ellipsis instead of dropping its last words.
 - Navigation bar labels are centred under their icon when they are cut to the item's width.
+- The issue reporter says "Maximum characters: 80" and "Minimum characters: 10" in English, as most translations do, so the text is right for any number.
 
 ---
 

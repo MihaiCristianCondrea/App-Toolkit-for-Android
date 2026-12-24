@@ -122,6 +122,7 @@ lint/tmp/
 # AI AGENTS
 ###############################################################################
 .artifacts
+/.sandbox/
 .claude/
 .codex/
 resources/
