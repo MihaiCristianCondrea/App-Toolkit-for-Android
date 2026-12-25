@@ -22,6 +22,7 @@
 
 - The predictive back gesture beside a rail or a permanent drawer no longer draws the page underneath over the navigation or turns the space around it black. That page stays in place, and only the closing page moves.
 - The bottom navigation bar and the onboarding bar no longer have a pale strip under them with three-button navigation.
+- `BasicAlertDialog` centres a title that takes more than one line when the dialog has an icon.
 
 ---
 

@@ -28,6 +28,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 
@@ -36,7 +37,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Ge
  * secondary button calls [onCancel], which defaults to [onDismiss]. Action callbacks must
  * update the caller's visibility state.
  *
- * Animates the body's height when its content changes size.
+ * Animates the body's height when its content changes size. The title is centred under an [icon].
  */
 @Composable
 fun BasicAlertDialog(
@@ -64,7 +65,9 @@ fun BasicAlertDialog(
                 )
             }
         },
-        title = title?.takeIf { it.isNotEmpty() }?.let { text -> { Text(text = text) } },
+        title = title?.takeIf { it.isNotEmpty() }?.let { text ->
+            { Text(text = text, textAlign = if (icon != null) TextAlign.Center else null) }
+        },
         text = {
             Box(modifier = Modifier.animateContentSize()) {
                 content()
