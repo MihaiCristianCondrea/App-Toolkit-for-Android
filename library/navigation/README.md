@@ -256,6 +256,18 @@ On top of that, a spring (`STIFFNESS_LOW`, `DAMPING_RATIO_LOW_BOUNCY`) starts at
 The shell uses Android's shrink-in-place behavior by default (`BackEdgeStyle.System`). The optional `BackEdgeStyle.FollowFinger` draws a swipe from the right as the mirror image of one from the left (`CrossActivityBackMotion.mirrorRightEdge`): the page rests against the left edge, following the finger, and the page underneath waits on the right, with every AOSP value unchanged. Screens that use a seeked transition, such as `ScreenTransition.Slide`, are mirrored the same way. Developer options in [`:library:feature:developer`](../feature/developer/README.md) retain both styles. Resetting developer options returns to `System`; explicitly stored choices are preserved.
 
 ### How the shell reproduces it
+### Beside a rail or a permanent drawer
+
+Android's rectangles assume a window with nothing beside it. The entering window starts 96dp outside the display, where nobody sees its edge. Next to a rail that edge lands on the rail: the page underneath was drawn over the navigation, and the space it left turned black.
+
+So while `LocalBesideNavigation` is provided, `CrossActivityBackMotion.besideNavigation` changes three things and keeps every other value, the closing page's rectangle, timing and spring included:
+
+- The entering rectangle is always the full space. The page underneath stays where it is, at full size, as the rail beside it does.
+- The scrim grows with the gesture, to 0.2 alpha in light mode and 0.5 in dark mode, since at full strength from the first frame it would cut the page off from the navigation at once.
+- The closing page's start corners, square against the navigation, round off as it shrinks away from it.
+
+Two app bar titles that replace one another in place grow into each other through `besideNavigationTitle()`. While the gesture moves the pages they stop doing so, and each title stays with its own page. `ShellNavDisplay` also clips itself to its own space there, so no page is drawn over the navigation on its way in or out. This applies to the pages and to the children of a tab. On a phone held upright nothing changes.
+
 
 | AOSP                                                               | Shell                                                                                                                                                                                                                                                                                                       |
 |--------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

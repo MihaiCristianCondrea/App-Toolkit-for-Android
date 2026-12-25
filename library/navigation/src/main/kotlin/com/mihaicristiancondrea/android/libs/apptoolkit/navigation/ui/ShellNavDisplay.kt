@@ -39,6 +39,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.onSizeChanged
@@ -62,6 +63,7 @@ import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
 import androidx.navigationevent.compose.NavigationBackHandler as SystemBackHandler
 import androidx.navigationevent.compose.rememberNavigationEventState as rememberSystemBackState
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ShellMotionConstants
@@ -84,6 +86,10 @@ import kotlin.math.roundToInt
  * nothing. Every scene is wrapped in a layer that [CrossActivityBackMotion] places in its
  * rectangle each frame. When back is invoked the display completes the pop and holds both scenes
  * for the post-commit phase, which the motion plays from exactly where the gesture left them.
+ *
+ * Beside a rail or a permanent drawer the display is clipped to its own space, so no page, on its
+ * way in or out, is drawn over the navigation, and the back motion leaves the page underneath where
+ * it is.
  *
  * When [activityBack] is false at the start of a gesture, the gesture is passed through untouched
  * and seeks [predictivePopTransitionSpec] instead, which suits a move between tabs. A back that is
@@ -132,9 +138,11 @@ fun <T : Any> ShellNavDisplay(
         }
     }
     val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
+    val besideNavigation = LocalBesideNavigation.current != null
     SideEffect {
         backMotion.durationScale = shellMotion.durationScale
         backMotion.darkTheme = darkTheme
+        backMotion.besideNavigation = besideNavigation
         backMotion.mirrorRightEdge = shellMotion.followFingerFromRight
     }
 
@@ -176,7 +184,9 @@ fun <T : Any> ShellNavDisplay(
     NavDisplay(
         sceneState = sceneState,
         navigationEventState = displayBackState,
-        modifier = modifier.onSizeChanged { size = it },
+        modifier = modifier
+            .then(if (besideNavigation) Modifier.clipToBounds() else Modifier)
+            .onSizeChanged { size = it },
         transitionSpec = transitionSpec,
         popTransitionSpec = popTransitionSpec,
         predictivePopTransitionSpec = { swipeEdge ->
