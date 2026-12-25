@@ -19,6 +19,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services
 
 import android.content.ComponentName
 import android.content.Context
+import android.content.Intent
+import android.os.Binder
+import android.os.Bundle
+import android.os.DeadObjectException
+import android.os.Parcel
 import android.service.quicksettings.TileService
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -57,6 +62,7 @@ import org.robolectric.annotation.Implements
 import org.robolectric.shadows.ShadowService
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
+import kotlin.test.assertNull
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
@@ -194,6 +200,18 @@ class TrackedTileServiceTest {
         TileServiceRequests.ALL.values.forEach { request ->
             assertTrue(TileService::class.java.isAssignableFrom(request.serviceClass))
         }
+    }
+
+    /** Android's `TileService.onBind` turns a system bar that has gone into a crash of the app. */
+    @Test
+    fun staysUnboundWhenTheSystemBarHasGone() {
+        startTestKoin(FakeRepository())
+        val goneSystemBar = object : Binder() {
+            override fun onTransact(code: Int, data: Parcel, reply: Parcel?, flags: Int): Boolean = throw DeadObjectException()
+        }
+        val intent = Intent().putExtras(Bundle().apply { putBinder("service", goneSystemBar) })
+
+        assertNull(Robolectric.buildService(TestTrackedTileService::class.java).create().get().onBind(intent))
     }
 
     private fun startTestKoin(repository: ToolkitTilesRepository) {

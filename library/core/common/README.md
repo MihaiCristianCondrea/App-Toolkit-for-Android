@@ -16,6 +16,7 @@ Holds low-level contracts, domain result types, host configuration, dispatchers,
 - `corePlatformModule(hostBuildConfig)` binds `StandardDispatchers`, the AdMob application ID data source, `BuildInfo`, and the Android Apps metadata API host.
 - Shared `Activity` availability extensions in `data/extensions` (`ActivityAvailabilityExtensions.kt`): `Activity.isAvailable` and `Activity.isAvailableAt(minimumState)` for checking whether a host activity can safely start or resume SDK work and UI flows across integration and feature modules.
 - Small platform and Kotlin extensions used across modules. An extension or constant that one module uses lives in that module instead: FAQ, changelog, issue reporter, billing, ads and review each own theirs.
+- `SafeTileService` in `services`, the base for a Quick Settings tile. A plain `TileService` crashes the app when Android's system bar restarts while it connects to the tile; this one is bound again later. Change the tile with `updateTile { }` and read text from `localizedContext`.
 - `ApplicationStartup` in `contracts`, the synchronous integration startup contract that `AppToolkitApplication` calls. `FirebaseStartup` and `ConsentSessionStartup` stay in their integration modules; `:library:apptoolkit` binds the sequence that calls them.
 - The `App Name` placeholders for `app_name` and `app_full_name`, plus the default copyright resource used by toolkit UI. A host replaces the name resources with its application identity.
 
