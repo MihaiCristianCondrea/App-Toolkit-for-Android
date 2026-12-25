@@ -30,6 +30,7 @@
 
 - The predictive back gesture beside a rail or a permanent drawer no longer draws the page underneath over the navigation or turns the space around it black. That page stays in place, and only the closing page moves.
 - The bottom navigation bar and the onboarding bar no longer have a pale strip under them with three-button navigation.
+- Numbers and file sizes no longer switch to the phone's language after a full screen ad when the app is set to another one, before Android 13. `AppLanguageStartup` in `feature.display.startup` keeps the process in the app's language; a host that binds its own `ApplicationStartup` installs it itself.
 - `BasicAlertDialog` centres a title that takes more than one line when the dialog has an icon.
 
 ---

@@ -14,6 +14,7 @@ Draws the display settings page: the person's own preferences. The dark theme an
 - The language and startup selection dialogs, `SelectLanguageAlertDialog` and the internal `SelectStartupScreenAlertDialog`, which renders the host's destinations, with `DialogContentSizing` (`ui/models`) and `Modifier.dialogContentHeight` (`ui/views/modifiers`), which size the startup dialog's list.
 - The page's rows, `DisplayRow` and `DisplayCategory` in `data/models`, and `displayRows` in `data/transformers`, which picks the rows that mean something in this app from its capabilities, its startup destination count and the Android version.
 - Its rows in the settings search, `DisplaySettingsSearchDataSource` in `data/local`, a `SettingsSearchDataSource` bound as `display` that lists exactly `displayRows`. And `displaySettingsModule`.
+- `AppLanguageStartup` in `startup`, which keeps the process in the language chosen in the app before Android 13. There an activity from a library, such as a full screen ad, sets it back to the phone's language, and file sizes and numbers follow. `ApplicationStartup` installs it.
 - `displaySettingsScreen()`, the registration of `DisplaySettingsScreen` as a detail of the settings list.
 - Localized display settings resources, including the language names and the language picker's entries and values.
 
