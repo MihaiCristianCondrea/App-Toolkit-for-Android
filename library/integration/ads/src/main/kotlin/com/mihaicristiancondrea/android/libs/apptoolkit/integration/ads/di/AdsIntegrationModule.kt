@@ -31,8 +31,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.di.const
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.AdsSettingsViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers.AppOpenAdController
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.launchers.AppOpenAdLauncher
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NoDataAdSlot
+import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
 import org.koin.core.qualifier.named
@@ -40,7 +42,7 @@ import org.koin.dsl.module
 import org.koin.dsl.onClose
 
 /**
- * Binds ad settings, SDK initialization, the App Open ad controller, the reporter ad slots log
+ * Binds ad settings, SDK initialization, the App Open ad controller and its launcher, the reporter ad slots log
  * failures through, and the [NoDataAdContent] that `NoDataScreen` shows. Hosts supply placement
  * configuration separately: the no-data ad reads the [AdsConfig] bound with
  * [AdsQualifiers.NO_DATA_NATIVE_AD].
@@ -75,6 +77,8 @@ fun adsIntegrationModule(defaultAdsEnabled: Boolean = true): Module = module {
             canRequestAds = get<ConsentRepository>().canRequestAds,
         )
     } onClose { controller -> controller?.close() }
+
+    single { AppOpenAdLauncher(application = androidApplication(), controller = inject()) }
 
     single<AdsSettingsRepository> {
         DefaultAdsSettingsRepository(

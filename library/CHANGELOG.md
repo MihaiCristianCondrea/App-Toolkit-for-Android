@@ -8,6 +8,7 @@
 
 - `TransparentNavigationBarEffect` in `core.ui.effects` lets a page's own bottom bar show its colour behind the system's back, home and recents buttons, for as long as it is on screen. Several bars can use it at once.
 - `ShellNavigator.takesTabPlace(index)`, `ShellNavigator.pageInTabPlace` and `ShellGraph.isInNavigation(key)` tell whether a page stands in for a tab beside a rail or a permanent drawer, and which one the navigation marks.
+- `AppOpenAdLauncher` in `integration.ads.ui.launchers` shows an App Open ad when the person returns to the app, but not when they return from a photo picker, a permission page or another screen the app opened. `adsIntegrationModule` binds it: call `install()` in `Application.onCreate` and remove your own lifecycle callbacks around `showAdIfAvailable`.
 
 ### Changed
 
