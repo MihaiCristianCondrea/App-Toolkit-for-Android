@@ -465,4 +465,33 @@ class ShellNavigatorTest {
         assertEquals(2, restored.currentTabIndex)
         assertEquals(2, restored.timesOpened(2))
     }
+
+    @Test
+    fun `beside the navigation, the first page and every page it lists take the tab's place`() {
+        val listed = ShellGraphBuilder(appTitle = 0).apply {
+            tab(First, 0, icon) {}
+            page<Page> {}
+            page<OtherPage> {}
+            page<SettingsScreen>(paneRole = PaneRole.List) {}
+            drawer {
+                link(SettingsScreen, 0, icon)
+                link(OtherPage, 0, icon)
+            }
+        }.build()
+        val open = mutableListOf(ShellHomeScreen, SettingsScreen, Page)
+        val beside = ShellNavigator(listed, open, listOf(mutableListOf(First)), mutableListOf(0)) { exits++ }
+
+        assertEquals(listOf(false, true, false), open.indices.map(beside::takesTabPlace))
+        assertEquals(SettingsScreen, beside.pageInTabPlace)
+
+        beside.navigate(OtherPage)
+        assertTrue(beside.takesTabPlace(3))
+        assertEquals(OtherPage, beside.pageInTabPlace)
+
+        beside.goBack()
+        assertEquals(SettingsScreen, beside.pageInTabPlace)
+
+        beside.closePages()
+        assertEquals(null, beside.pageInTabPlace)
+    }
 }

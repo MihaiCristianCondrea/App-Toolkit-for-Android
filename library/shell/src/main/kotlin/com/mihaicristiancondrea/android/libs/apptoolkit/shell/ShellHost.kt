@@ -24,6 +24,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.analytics.appEn
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilities
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.mappers.toShellCapabilitiesUiModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.shellInfo
 import android.content.Intent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.LocalActivity
@@ -392,11 +393,14 @@ private fun openIntent(intent: Intent, graph: ShellGraph, navigator: ShellNaviga
 
 /**
  * Whether [from] and [to] replace one another in place: beside a rail or a permanent drawer, the
- * tabs and the page the navigation opened stand for one another, under a navigation that is
- * already on screen, so neither slides in like a new window. Pages opened from that page still do.
+ * tabs and the pages the navigation lists stand for one another, under a navigation that is
+ * already on screen, so neither slides in like a new window. Other pages opened from them still do.
  */
 private fun swapsInPlace(from: Scene<*>, to: Scene<*>, layout: ShellLayoutMode, navigator: ShellNavigator): Boolean =
-    layout.keepsNavigationBeside && navigator.inShell && from.depth <= 1 && to.depth <= 1
+    layout.keepsNavigationBeside && navigator.inShell && from.takesTabPlace && to.takesTabPlace
+
+/** The shell, the first page over it, or a page the navigation lists. */
+private val Scene<*>.takesTabPlace: Boolean get() = depth <= 1 || entries.first().shellInfo?.inNavigation == true
 
 /**
  * How far into the outer stack a scene starts: 0 for the shell, 1 for the first page over it. A
@@ -441,6 +445,7 @@ private fun pageEntry(graph: ShellGraph, navigator: ShellNavigator, key: NavKey)
             tabIndex = -1,
             paneRole = destination.paneRole,
             transition = destination.transition,
+            inNavigation = graph.isInNavigation(key),
         ).toMetadata() +
             placeholder + chrome,
     ) { pageKey ->

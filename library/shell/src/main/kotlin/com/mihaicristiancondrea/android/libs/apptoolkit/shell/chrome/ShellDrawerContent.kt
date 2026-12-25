@@ -51,6 +51,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Me
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.views.modifiers.revealWhenSelected
 
 /**
  * The contents of the modal drawer ([showTabs] false: the navigation bar already has the tabs)
@@ -150,6 +151,7 @@ private fun DrawerRow(
         },
         badge = badge?.let { text -> { TabBadge(text) } },
         modifier = modifier
+            .revealWhenSelected(selected)
             .padding(NavigationDrawerItemDefaults.ItemPadding)
             .bounceClick(),
     )

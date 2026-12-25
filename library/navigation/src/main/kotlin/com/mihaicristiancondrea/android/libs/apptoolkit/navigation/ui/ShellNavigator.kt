@@ -104,6 +104,23 @@ class ShellNavigator internal constructor(
      */
     val currentKey: NavKey get() = pageStack.last().takeIf { it != ShellHomeScreen } ?: currentTabStack.last()
 
+    /**
+     * The open page that takes the tab's place beside a rail or a permanent drawer, and that the
+     * navigation marks: the last one the navigation lists, whatever opened it, or else the first
+     * page over the shell. Null while no page is open.
+     */
+    val pageInTabPlace: NavKey?
+        get() = pageStack.drop(1).run { lastOrNull(graph::isInNavigation) ?: firstOrNull() }
+
+    /**
+     * Whether the page at [index] of [pages] takes the tab's place beside a rail or a permanent
+     * drawer, with the tab's app bar and no back arrow: the first page over the shell, and any page
+     * the navigation lists. Help opened from Settings then looks as it does when the rail opens it,
+     * and back still returns to Settings.
+     */
+    fun takesTabPlace(index: Int): Boolean =
+        index == 1 || (index > 1 && index < pageStack.size && graph.isInNavigation(pageStack[index]))
+
     /** The stack of the selected tab, its root first. */
     val currentTabStack: List<NavKey> get() = tabStacks[currentTabIndex]
 

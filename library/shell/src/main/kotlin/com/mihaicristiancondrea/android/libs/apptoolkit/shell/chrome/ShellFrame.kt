@@ -78,8 +78,8 @@ import kotlinx.coroutines.flow.collectLatest
  *   pages, and an entry swaps them for its own page. Kept across recompositions, as the chrome's
  *   are: this frame recomposes on every navigation, and new callbacks would recompose every rail
  *   and drawer item with it.
- * - The page the navigation opened, at the bottom of the pages, stays marked while pages opened
- *   from it stack above.
+ * - The page in the tab's place stays marked while pages opened from it stack above, and a page
+ *   the navigation lists is marked however it was opened.
  * - The navigation already keeps clear of the start edge's cutout and bars.
  * - The title host is always there, whatever the layout, so a window crossing from one layout to
  *   another keeps what is shown; its titles only pair up beside the navigation.
@@ -162,7 +162,7 @@ internal fun ShellFrame(
         )
     }
     val highlightedTab = highlightedTab(graph, navigator, layout.listDetail, pagesReplaceTab = true)
-    val selectedEntry = navigator.pages.getOrNull(1)
+    val selectedEntry = navigator.pageInTabPlace
 
     Box(
         Modifier
