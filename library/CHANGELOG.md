@@ -2,7 +2,9 @@
 
 ---
 
-# Unreleased
+# December 25, 2026
+
+**Version:** `3.0.0-rc4`
 
 ### Added
 
