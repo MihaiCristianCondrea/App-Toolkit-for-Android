@@ -121,4 +121,10 @@
     <string name="components_article_brand">ناشر تجريبي</string>
     <string name="components_article_headline">شريط تطبيق هادئ يُبقي القصة أولًا</string>
     <string name="components_article_paragraph">يبدأ الشريط بأزراره فقط. مرّر بعد العنوان الرئيسي وسيحلّ العنوان محلّها، بينما يُظهر الخط على حافته السفلية مقدار ما قرأته.</string>
+    <string name="components_button_group_connected">أزرار متصلة</string>
+    <string name="components_preference_group_values">القيم</string>
+    <string name="components_slider_title">شريط التمرير</string>
+    <string name="components_connected_choice_title">خيارات متصلة</string>
+    <string name="components_days_title">الأيام</string>
+    <string name="components_time_title">الوقت</string>
 </resources>

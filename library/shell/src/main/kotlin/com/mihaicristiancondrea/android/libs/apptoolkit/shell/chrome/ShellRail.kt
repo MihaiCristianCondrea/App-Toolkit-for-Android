@@ -67,13 +67,14 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Sm
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.views.modifiers.revealWhenSelected
 
 /**
  * The rail for the rail and expanded rail layouts.
  *
  * Unlike Material's own rail it holds the drawer entries too, below the tabs, and scrolls when
  * they do not fit, which a short landscape window needs. Entries after the drawer's spacer stay
- * pinned to the bottom while everything fits.
+ * pinned to the bottom while everything fits. The selected one scrolls into view.
  *
  * - The rail's progress between collapsed (0) and expanded (1) follows its animated width, and
  *   alignment and padding move with it. Switching them at once would make the menu button jump to
@@ -164,7 +165,7 @@ internal fun ShellRail(
                                 )
                             },
                             railExpanded = expanded,
-                            modifier = itemModifier,
+                            modifier = itemModifier.revealWhenSelected(selected),
                         )
                     }
                     if (top.isNotEmpty()) RailDivider(expanded)
@@ -245,6 +246,6 @@ private fun RailEntry(
         },
         label = { RailLabel(label) },
         railExpanded = expanded,
-        modifier = modifier,
+        modifier = modifier.revealWhenSelected(selected),
     )
 }

@@ -20,13 +20,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.remember
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
 
 /**
- * Whether [key] is the page the navigation beside it opened, which stands in for a tab: the first
- * page over the shell while pages open beside a rail or permanent drawer. Pages opened from it
- * stack above and keep their back button.
+ * Whether [key] stands in for a tab while pages open beside a rail or permanent drawer: the first
+ * page over the shell, and any page the navigation lists, whatever opened it. Other pages opened
+ * from it stack above and keep their back button. See [ShellNavigator.takesTabPlace].
  *
  * A page keeps the answer it had while it animates out: once the navigation swaps it for another
  * entry it is no longer on the stack, and without this it would grow a back button and a large
@@ -37,11 +38,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
 @Composable
 fun isTopLevelPage(key: Any?): Boolean {
     if (key == null || LocalBesideNavigation.current == null) return false
-    val pages = LocalShellNavigator.current.pages
+    val navigator = LocalShellNavigator.current
     val last = remember(key) { TopLevelMemory() }
-    val index = pages.indexOf(key)
-    SideEffect { if (index >= 0) last.value = index == 1 }
-    return if (index >= 0) index == 1 else last.value
+    val index = navigator.pages.indexOf(key)
+    val topLevel = if (index >= 0) navigator.takesTabPlace(index) else last.value
+    SideEffect { last.value = topLevel }
+    return topLevel
 }
 
 private class TopLevelMemory(var value: Boolean = false)

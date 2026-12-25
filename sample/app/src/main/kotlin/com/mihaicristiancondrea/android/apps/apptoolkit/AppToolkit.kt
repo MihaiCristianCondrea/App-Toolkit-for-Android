@@ -28,6 +28,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.AppToolkitAp
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.IssueReporterShakeManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeManager
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers.AppOpenAdController
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.launchers.AppOpenAdLauncher
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.supervisorScope
@@ -35,7 +36,7 @@ import org.koin.android.ext.android.getKoin
 
 /**
  * Sample composition root for Koin and process-lifetime integrations: Mobile Ads SDK
- * initialization, billing recovery, shake reporting, and the seasonal overlay.
+ * initialization, App Open ads on return, billing recovery, shake reporting, and the seasonal overlay.
  * [AppToolkitApplication] owns core startup.
  */
 class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
@@ -48,6 +49,7 @@ class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
         super<AppToolkitApplication>.onCreate()
         getKoin().get<IssueReporterShakeManager>().install()
         getKoin().get<SeasonalThemeManager>().install()
+        getKoin().get<AppOpenAdLauncher>().install()
         ProcessLifecycleOwner.get().lifecycle.addObserver(observer = this)
     }
 

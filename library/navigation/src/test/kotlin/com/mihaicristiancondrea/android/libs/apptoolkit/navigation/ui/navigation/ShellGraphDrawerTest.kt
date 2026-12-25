@@ -23,7 +23,10 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SettingsScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class ShellGraphDrawerTest {
@@ -31,6 +34,7 @@ class ShellGraphDrawerTest {
     private data object Home : NavKey
     private data object Library : NavKey
     private data object Downloads : NavKey
+    private data object Article : NavKey
 
     private val icon = IconSource.Vector(Icons.Outlined.Home)
 
@@ -76,5 +80,20 @@ class ShellGraphDrawerTest {
         val graph = graph { drawer { link(Library, 0, icon) } }
 
         assertEquals(listOf<Any>(Library), graph.drawer.keys())
+    }
+
+    @Test
+    fun `only the pages the drawer links to are in the navigation`() {
+        val graph = graph {
+            page<Article>(paneRole = PaneRole.Detail) {}
+            drawer {
+                link(Library, 0, icon)
+                link(Article, 0, icon)
+            }
+        }
+
+        assertTrue(graph.isInNavigation(Library))
+        assertFalse(graph.isInNavigation(Downloads))
+        assertFalse(graph.isInNavigation(Article), "a detail shows beside its list, which is the one marked")
     }
 }

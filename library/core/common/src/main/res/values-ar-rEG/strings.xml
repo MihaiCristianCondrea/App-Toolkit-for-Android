@@ -18,4 +18,5 @@
     <string name="app_not_installed">التطبيق غير مثبت</string>
     <string name="welcome">مرحباً</string>
     <string name="share_chooser_title">مشاركة</string>
+    <string name="no_app_can_open">لا يوجد تطبيق يمكنه فتح هذا</string>
 </resources>

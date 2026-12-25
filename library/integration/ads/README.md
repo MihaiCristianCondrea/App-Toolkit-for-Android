@@ -7,7 +7,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 ## Owns
 
 - Ads settings event builders and keys in `ui/analytics/AdsSettingsAnalytics.kt`.
-- `di.adsIntegrationModule()` binds `AdsPreferencesDataSource`, `AdsSdkInitializer` (`DefaultAdsSdkInitializer`), `AppOpenAdController`, `AdsSettingsRepository`, `AdsSettingsViewModel`, `AdLoadReporter`, and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts supply their placement configuration and foundation providers.
+- `di.adsIntegrationModule()` binds `AdsPreferencesDataSource`, `AdsSdkInitializer` (`DefaultAdsSdkInitializer`), `AppOpenAdController`, `AppOpenAdLauncher`, `AdsSettingsRepository`, `AdsSettingsViewModel`, `AdLoadReporter`, and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts supply their placement configuration and foundation providers.
 - The ad rendering primitives, in `ui/views` by kind:
   - `banners`: `AdBanner`.
   - `nativeads`: `NativeAdSlot`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`, `NativeAdCache` and the renderer.
@@ -22,6 +22,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 - The `sponsored_ad_label_plain` disclosure string and its translations.
 - Ads settings repository, ViewModel and screen, and `adsSettingsScreen()`, the registration of `AdsSettingsScreen` (opened from the privacy page).
 - `AppOpenAdController` in `ui/controllers` coordinates App Open ad loading, expiration, display, and lifecycle state, delegating SDK initialization to `AdsSdkInitializer`.
+- `AppOpenAdLauncher` in `ui/launchers` decides when the app has been returned to and asks the controller for the ad.
 - `OnShowAdCompleteListener`, called once an app-open ad closes, fails to show, is skipped, is concurrently requested, or is unavailable.
 - App-open ad lifecycle; the `INTERNET`, `ACCESS_NETWORK_STATE`, and `AD_ID` permissions required by the SDK; and default Mobile Ads initialization/loading metadata.
 
@@ -131,6 +132,14 @@ Hosts add their own qualifiers for their own screens rather than extending `AdsQ
 ### App Open
 
 `AppOpenAdController.initializeAds(appOpenUnitId = ...)` takes the unit id directly; there is no qualifier. Passing a blank `appOpenUnitId` still initializes the Mobile Ads SDK for banner and native slots while skipping App Open registration. Callers that wait for an App Open ad to finish or be skipped can use `showAdIfAvailable(activity, scope, onShowAdCompleteListener)`.
+
+To show the ad each time the person returns to the app, install the launcher once in `Application.onCreate`, after Koin starts:
+
+```kotlin
+getKoin().get<AppOpenAdLauncher>().install()
+```
+
+It replaces a host's own lifecycle callbacks around `showAdIfAvailable`; keep only one of the two. Returning from a photo picker, a permission page, a share sheet or another screen the app opened shows no ad. The launcher recognizes such a screen by the app's own task: when the app goes to the background, another app's activity is on top of it. A screen started with `FLAG_ACTIVITY_NEW_TASK` has a task of its own, so returning from it counts as a return to the app.
 
 ## Rendering an ad
 
@@ -431,7 +440,7 @@ The parts that are not ads: `NativeAdSurface`, the card around a slot; `NativeAd
 ## Public contracts
 
 - `AdsSettingsScreen`, `adsSettingsScreen()`, the repository contract, and the UI event and state contracts.
-- `AppOpenAdController` (`ui/controllers`), `OnShowAdCompleteListener` (`ui/contracts`), `AdsSdkInitializer` and `DefaultAdsSdkInitializer` (`data/remote`), and `NativeAdLoaderClient` (`data/remote`).
+- `AppOpenAdController` (`ui/controllers`), `AppOpenAdLauncher` (`ui/launchers`), `OnShowAdCompleteListener` (`ui/contracts`), `AdsSdkInitializer` and `DefaultAdsSdkInitializer` (`data/remote`), and `NativeAdLoaderClient` (`data/remote`).
 - The rendering primitives and their models, `AdsConfig`, `AdsQualifiers` (`di/constants`), `AdsSdkState`, `AdLoadReporter`, `LocalAdsEnabled` and `rememberAdsEnabled`.
 
 ## Internal implementations

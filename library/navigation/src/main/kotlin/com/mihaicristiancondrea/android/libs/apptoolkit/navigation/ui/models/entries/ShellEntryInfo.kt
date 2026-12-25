@@ -31,6 +31,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.mot
  *
  * @param tabIndex The tab whose stack holds the entry, or -1 for pages.
  * @param transition The destination's own transition, or null for its kind's default.
+ * @param inNavigation Whether the navigation lists the page, so that beside a rail or a permanent
+ * drawer it takes the tab's place whatever opened it.
  */
 @Immutable
 data class ShellEntryInfo(
@@ -38,6 +40,7 @@ data class ShellEntryInfo(
     val tabIndex: Int,
     val paneRole: PaneRole,
     val transition: ScreenTransition? = null,
+    val inNavigation: Boolean = false,
 ) {
     object Key : NavMetadataKey<ShellEntryInfo>
 

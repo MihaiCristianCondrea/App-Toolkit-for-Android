@@ -19,7 +19,6 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.mo
 
 import android.os.SystemClock
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
@@ -70,6 +69,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  *   started with the gesture's velocity shrinks both a little further and lets them bounce back.
  * - **Cancel**: the system animates the progress back to zero, and the rectangles follow it.
  *
+ * **Beside a rail or a permanent drawer** ([besideNavigation]) the pages fill the space next to the
+ * navigation rather than the window, so Android's entering page, further out than the closing one,
+ * would cover the navigation. The page underneath waits in its own place instead, at full size, and
+ * only the closing page moves, over a scrim that grows with the gesture.
+ *
  * The progress this receives has already been smoothed by the platform's `BackProgressAnimator`,
  * as the system's own animation receives it; it is not smoothed again here.
  */
@@ -96,6 +100,9 @@ internal class CrossActivityBackMotion internal constructor(
      * plays Android's own animation, which shrinks the page in place for a swipe from the right.
      */
     var mirrorRightEdge: Boolean = false
+
+    /** Whether the pages are drawn beside the navigation, which nothing may cover. */
+    var besideNavigation: Boolean = false
 
     /** The gesture under way came from the right edge and is drawn as a mirrored left swipe. */
     private var mirrored = false
@@ -135,7 +142,7 @@ internal class CrossActivityBackMotion internal constructor(
      */
     fun progress(event: NavigationEvent) {
         if (phase != Phase.Gesture) return
-        gestureProgress = BackGesture.transform(event.progress.coerceIn(0f, 1f))
+        gestureProgress = ActivityMotionConstants.BACK_GESTURE.transform(event.progress.coerceIn(0f, 1f))
         touchY = event.touchY
         val time = event.frameTimeMillis.takeIf { it > 0L } ?: SystemClock.uptimeMillis()
         velocityTracker.addDataPoint(time, gestureProgress)
@@ -158,9 +165,9 @@ internal class CrossActivityBackMotion internal constructor(
         commitEntering = rawEnteringRect()
         val velocity = runCatching { velocityTracker.calculateVelocity() }.getOrDefault(0f)
         val edgeFactor = if (swipeEdge == NavigationEvent.EDGE_LEFT || swipeEdge == NavigationEvent.EDGE_RIGHT) 2f else 1f
-        var startVelocity = velocity * SpringScale * (1f - ActivityMotionConstants.MINIMUM_SCALE) * edgeFactor
-        if (gestureProgress < 0.1f) startVelocity = max(startVelocity, DefaultFlingVelocity)
-        startVelocity = startVelocity.coerceIn(0f, MaxFlingVelocity)
+        var startVelocity = velocity * ActivityMotionConstants.SPRING_SCALE * (1f - ActivityMotionConstants.MINIMUM_SCALE) * edgeFactor
+        if (gestureProgress < 0.1f) startVelocity = max(startVelocity, ActivityMotionConstants.DEFAULT_FLING_VELOCITY)
+        startVelocity = startVelocity.coerceIn(0f, ActivityMotionConstants.MAX_FLING_VELOCITY)
         phase = Phase.PostCommit
         commitJob = scope.launch {
             postCommit.snapTo(0f)
@@ -169,11 +176,11 @@ internal class CrossActivityBackMotion internal constructor(
                 flingScale.animateTo(
                     targetValue = 1f,
                     animationSpec = spring(dampingRatio = 0.75f, stiffness = Spring.StiffnessLow),
-                    initialVelocity = -startVelocity / SpringScale,
+                    initialVelocity = -startVelocity / ActivityMotionConstants.SPRING_SCALE,
                 )
             }
             postCommit.animateTo(1f, tween((ActivityMotionConstants.DURATION_MILLIS * durationScale).roundToInt(), easing = { it }))
-            withTimeoutOrNull(ClosingSceneGraceMillis) { snapshotFlow { closingGone }.first { it } }
+            withTimeoutOrNull(ActivityMotionConstants.CLOSING_SCENE_GRACE_MILLIS) { snapshotFlow { closingGone }.first { it } }
             reset()
         }
     }
@@ -222,25 +229,37 @@ internal class CrossActivityBackMotion internal constructor(
         }
     }
 
-    private fun rawEnteringRect(): Rect = when (phase) {
-        Phase.Idle -> full()
-        Phase.Gesture -> {
+    private fun rawEnteringRect(): Rect = when {
+        phase == Phase.Idle || besideNavigation -> full()
+        phase == Phase.Gesture -> {
             val start = full().translate(-enteringStartOffsetPx, 0f)
             val rect = lerp(start, start.scaleCentered(ActivityMotionConstants.MINIMUM_SCALE), gestureProgress)
             rect.translate(0f, yOffset(lerp(full(), closingTarget(), gestureProgress)))
         }
-        Phase.PostCommit -> lerp(commitEntering, full(), emphasized()).scaleCentered(fling())
+        else -> lerp(commitEntering, full(), emphasized()).scaleCentered(fling())
     }
+
+    /**
+     * How far the gesture has shrunk the closing page, from 0 at full size to 1 at its smallest. It
+     * keeps its last value while the page fades out.
+     */
+    fun closingShrink(): Float = gestureProgress
 
     /** The closing page fades out within the first fifth of the post-commit phase. */
     fun closingAlpha(): Float = if (phase == Phase.PostCommit) max(1f - postCommit.value * 5f, 0f) else 1f
 
     /**
      * The black scrim between the closing page and everything under it: at its full strength
-     * from the start of the gesture, fading out over the post-commit phase.
+     * from the start of the gesture, fading out over the post-commit phase. Beside the navigation
+     * it grows with the gesture, so the page underneath does not darken at once next to it.
      */
     fun scrimAlpha(): Float {
-        val max = if (darkTheme) MaxScrimAlphaDark else MaxScrimAlphaLight
+        val max = when {
+            besideNavigation -> gestureProgress *
+                if (darkTheme) ActivityMotionConstants.IN_PLACE_SCRIM_ALPHA_DARK else ActivityMotionConstants.SCRIM_ALPHA_LIGHT
+            darkTheme -> ActivityMotionConstants.SCRIM_ALPHA_DARK
+            else -> ActivityMotionConstants.SCRIM_ALPHA_LIGHT
+        }
         return when (phase) {
             Phase.Idle -> 0f
             Phase.Gesture -> max
@@ -288,24 +307,10 @@ internal class CrossActivityBackMotion internal constructor(
     private fun fling() = min(flingScale.value, 1f)
 
     enum class Phase { Idle, Gesture, PostCommit }
-
-    companion object {
-        private const val MaxScrimAlphaDark = 0.8f
-        private const val MaxScrimAlphaLight = 0.2f
-        private const val SpringScale = 100f
-        private const val MaxFlingVelocity = 1000f
-        private const val DefaultFlingVelocity = 120f
-
-        /** How long the finished motion waits for the display to remove the closing scene. */
-        private const val ClosingSceneGraceMillis = 1_000L
-
-        /** `Interpolators.BACK_GESTURE`, a `PathInterpolator(0.1, 0.1, 0, 1)`. */
-        private val BackGesture = CubicBezierEasing(0.1f, 0.1f, 0f, 1f)
-
-        /** `DecelerateInterpolator()` with its default factor of 1. */
-        private fun decelerate(x: Float) = 1f - (1f - x) * (1f - x)
-    }
 }
+
+/** `DecelerateInterpolator()` with its default factor of 1. */
+private fun decelerate(x: Float) = 1f - (1f - x) * (1f - x)
 
 private fun lerp(start: Rect, stop: Rect, fraction: Float) = Rect(
     left = lerp(start.left, stop.left, fraction),

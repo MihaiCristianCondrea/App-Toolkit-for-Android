@@ -121,4 +121,10 @@
     <string name="components_article_brand">Editora de exemplo</string>
     <string name="components_article_headline">Uma barra discreta deixa a história em primeiro lugar</string>
     <string name="components_article_paragraph">A barra começa só com seus botões. Role além da manchete e o título ocupa o lugar deles, enquanto a linha na borda inferior mostra quanto você já leu.</string>
+    <string name="components_button_group_connected">Botões conectados</string>
+    <string name="components_preference_group_values">Valores</string>
+    <string name="components_slider_title">Controle deslizante</string>
+    <string name="components_connected_choice_title">Opções conectadas</string>
+    <string name="components_days_title">Dias</string>
+    <string name="components_time_title">Horário</string>
 </resources>

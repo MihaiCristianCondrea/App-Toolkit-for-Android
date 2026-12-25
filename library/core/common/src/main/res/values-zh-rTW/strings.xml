@@ -18,4 +18,5 @@
     <string name="app_not_installed">應用程式未安裝</string>
     <string name="welcome">歡迎</string>
     <string name="share_chooser_title">分享</string>
+    <string name="no_app_can_open">沒有可開啟此項目的應用程式</string>
 </resources>

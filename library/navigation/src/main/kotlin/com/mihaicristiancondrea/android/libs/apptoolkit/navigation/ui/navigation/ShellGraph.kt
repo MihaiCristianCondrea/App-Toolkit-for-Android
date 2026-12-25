@@ -27,6 +27,7 @@ import androidx.navigation3.runtime.NavKey
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.Destination
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.DestinationKind
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.NavigationDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.ShellPlayer
@@ -124,6 +125,14 @@ class ShellGraph internal constructor(
      * registered instance.
      */
     fun contains(key: NavKey): Boolean = destinationOrNull(key) != null
+
+    /**
+     * Whether [key] has a place of its own in the navigation: a link of the [drawer] opens it. A
+     * detail does not count, since it shows beside its list, which is the one the navigation marks.
+     */
+    fun isInNavigation(key: NavKey): Boolean =
+        drawer.any { entry -> entry is DrawerEntry.Link && entry.key == key } &&
+            destinationOrNull(key)?.paneRole != PaneRole.Detail
 
     /** How many destinations the graph registers, tabs included. */
     internal val destinationCount: Int

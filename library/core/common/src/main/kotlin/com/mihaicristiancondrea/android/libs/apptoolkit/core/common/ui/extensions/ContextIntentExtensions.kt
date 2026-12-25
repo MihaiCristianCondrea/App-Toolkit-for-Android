@@ -21,6 +21,7 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import android.widget.Toast
 import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R
@@ -44,6 +45,19 @@ fun Context.startActivitySafely(
             onFailure = { false }
         )
 }
+
+/**
+ * Starts [intent], or says in a toast that no app can open it.
+ *
+ * @param message What the toast says instead, for a more specific reason.
+ */
+fun Context.startActivityOrNotify(
+    intent: Intent,
+    @StringRes message: Int = R.string.no_app_can_open,
+): Boolean = startActivitySafely(
+    intent = intent,
+    onFailure = { Toast.makeText(this, message, Toast.LENGTH_SHORT).show() },
+)
 
 /**
  * Opens [url] in the browser or the app registered for it.

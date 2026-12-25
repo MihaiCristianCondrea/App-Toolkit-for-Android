@@ -121,4 +121,10 @@
     <string name="components_article_brand">Editore di esempio</string>
     <string name="components_article_headline">Una barra discreta mette la storia al primo posto</string>
     <string name="components_article_paragraph">La barra parte con i soli pulsanti. Scorri oltre il titolo principale e il titolo prende il loro posto, mentre la linea sul bordo inferiore mostra quanto hai letto.</string>
+    <string name="components_button_group_connected">Pulsanti collegati</string>
+    <string name="components_preference_group_values">Valori</string>
+    <string name="components_slider_title">Cursore</string>
+    <string name="components_connected_choice_title">Opzioni collegate</string>
+    <string name="components_days_title">Giorni</string>
+    <string name="components_time_title">Ora</string>
 </resources>

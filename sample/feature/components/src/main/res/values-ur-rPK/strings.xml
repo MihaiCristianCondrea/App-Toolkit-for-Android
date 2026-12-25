@@ -121,4 +121,10 @@
     <string name="components_article_brand">نمونہ ناشر</string>
     <string name="components_article_headline">ایک سادہ ایپ بار کہانی کو پہلے رکھتی ہے</string>
     <string name="components_article_paragraph">شروع میں بار صرف اپنے بٹن دکھاتی ہے۔ سرخی سے آگے اسکرول کریں تو عنوان ان کی جگہ لے لیتا ہے، جبکہ نچلے کنارے کی لکیر بتاتی ہے کہ آپ کتنا پڑھ چکے ہیں۔</string>
+    <string name="components_button_group_connected">منسلک بٹن</string>
+    <string name="components_preference_group_values">اقدار</string>
+    <string name="components_slider_title">سلائیڈر</string>
+    <string name="components_connected_choice_title">منسلک اختیارات</string>
+    <string name="components_days_title">دن</string>
+    <string name="components_time_title">وقت</string>
 </resources>

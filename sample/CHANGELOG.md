@@ -2,6 +2,25 @@
 
 ---
 
+# Unreleased
+
+### Added
+
+- The component gallery shows settings rows for a slider, connected choices, days and a time, and a pair of connected buttons.
+
+### Improved
+
+- Help opened from Settings on a wide screen looks the same as when you open it from the side navigation.
+
+### Fixed
+
+- The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
+- The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
+- Long dialog titles are centred under their icon.
+- The app no longer closes when Android restarts its system bar while it loads a Quick Settings tile.
+
+---
+
 # December 24, 2026
 
 **Version:** `26.12.05`

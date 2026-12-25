@@ -121,4 +121,10 @@
     <string name="components_article_brand">নমুনা প্রকাশক</string>
     <string name="components_article_headline">একটি শান্ত অ্যাপ বার গল্পকে প্রথমে রাখে</string>
     <string name="components_article_paragraph">বারটি শুধু তার বোতামগুলো দিয়ে শুরু হয়। শিরোনাম পেরিয়ে স্ক্রল করুন, তখন নিবন্ধের নাম সেগুলোর জায়গা নেয়, আর নিচের প্রান্তের রেখাটি দেখায় আপনি কতটা পড়েছেন।</string>
+    <string name="components_button_group_connected">সংযুক্ত বোতাম</string>
+    <string name="components_preference_group_values">মান</string>
+    <string name="components_slider_title">স্লাইডার</string>
+    <string name="components_connected_choice_title">সংযুক্ত বিকল্প</string>
+    <string name="components_days_title">দিন</string>
+    <string name="components_time_title">সময়</string>
 </resources>

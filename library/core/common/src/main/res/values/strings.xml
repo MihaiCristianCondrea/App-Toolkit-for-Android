@@ -18,4 +18,5 @@
     <string name="app_not_installed">App not installed</string>
     <string name="welcome">Welcome</string>
     <string name="share_chooser_title">Share</string>
+    <string name="no_app_can_open">No app can open this</string>
 </resources>

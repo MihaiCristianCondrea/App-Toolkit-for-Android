@@ -18,4 +18,5 @@
     <string name="app_not_installed">Aplicația nu este instalată</string>
     <string name="welcome">Bine ai venit</string>
     <string name="share_chooser_title">Distribuie</string>
+    <string name="no_app_can_open">Nicio aplicație nu poate deschide acest conținut</string>
 </resources>

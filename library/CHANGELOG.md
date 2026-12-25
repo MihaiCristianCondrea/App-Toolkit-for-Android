@@ -2,6 +2,41 @@
 
 ---
 
+# December 25, 2026
+
+**Version:** `3.0.0-rc4`
+
+### Added
+
+- `TransparentNavigationBarEffect` in `core.ui.effects` lets a page's own bottom bar show its colour behind the system's back, home and recents buttons, for as long as it is on screen. Several bars can use it at once.
+- `ShellNavigator.takesTabPlace(index)`, `ShellNavigator.pageInTabPlace` and `ShellGraph.isInNavigation(key)` tell whether a page stands in for a tab beside a rail or a permanent drawer, and which one the navigation marks.
+- `AppOpenAdLauncher` in `integration.ads.ui.launchers` shows an App Open ad when the person returns to the app, but not when they return from a photo picker, a permission page or another screen the app opened. `adsIntegrationModule` binds it: call `install()` in `Application.onCreate` and remove your own lifecycle callbacks around `showAdIfAvailable`.
+- `SliderPreference`, `ConnectedChoicePreference`, `DayPicker` and `TimePreference` in `core.ui.views.preferences` are settings rows for a range, a few short options, days of the week and a time of day. `PreferenceSurface` and `PreferenceCopy` make the same row for your own content.
+- `TimePickerDialog` in `core.ui.views.dialogs` opens Material's clock at a time given in minutes after midnight, and uses number fields in a low window. `formatClock` in `core.ui.formatters` writes such a time the way the device does.
+- `ConnectedButtonPair` in `core.ui.views.buttons` puts two buttons in one row, and stacks them when a label does not fit in its half.
+- `rememberNotificationPermissionRequest` in `core.ui.effects` asks for permission to post notifications when a feature needs it, and reports whether the app may post.
+- `SafeTileService` in `core.common.services` is a base for Quick Settings tiles that does not crash the app when Android's system bar restarts.
+- `formatPercent` and `formatShare` in `core.ui.formatters` write percentages with the digits, sign and spacing of the app's language. Outside Compose, use the ones in `core.common.ui.formatters` and give them the language.
+- `Context.startActivityOrNotify` in `core.common.ui.extensions` starts an intent, or says in a toast that no app can open it.
+- `ovalDrawable` sits beside `roundedDrawable` for native ad layouts an app draws itself, and `Locale.weekDays` in `core.ui.extensions` lists the days in the order the region starts a week.
+
+### Changed
+
+- Beside a rail or a permanent drawer, a page with an entry in the drawer looks the same whatever opened it. Help opened from Settings, for example, has the tab's app bar without a back arrow, and the rail marks Help. System back still returns to Settings.
+
+### Improved
+
+- A rail or drawer too long for the window scrolls to the marked entry when a page opens.
+
+### Fixed
+
+- The predictive back gesture beside a rail or a permanent drawer no longer draws the page underneath over the navigation or turns the space around it black. That page stays in place, and only the closing page moves.
+- The bottom navigation bar and the onboarding bar no longer have a pale strip under them with three-button navigation.
+- Numbers and file sizes no longer switch to the phone's language after a full screen ad when the app is set to another one, before Android 13. `AppLanguageStartup` in `feature.display.startup` keeps the process in the app's language; a host that binds its own `ApplicationStartup` installs it itself.
+- `BasicAlertDialog` centres a title that takes more than one line when the dialog has an icon.
+
+---
+
 # December 24, 2026
 
 **Version:** `3.0.0-rc3`

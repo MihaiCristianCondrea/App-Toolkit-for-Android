@@ -408,6 +408,24 @@ class ShellScreenshotTest {
     }
 
     @Test
+    @Config(qualifiers = LANDSCAPE)
+    fun landscape_predictive_back_leaves_the_rail_and_the_page_underneath_in_place() {
+        show()
+        openLicenses()
+        backGesture(edge = NavigationEvent.EDGE_LEFT, touchX = 300f, touchY = 400f, progress = 0.5f)
+        capture("landscape_predictive_back")
+    }
+
+    @Test
+    @Config(qualifiers = LANDSCAPE)
+    fun landscape_predictive_back_from_the_right() {
+        show()
+        openLicenses()
+        backGesture(edge = NavigationEvent.EDGE_RIGHT, startX = 1780f, touchX = 1500f, touchY = 400f, progress = 0.5f)
+        capture("landscape_predictive_back_from_right")
+    }
+
+    @Test
     @Config(qualifiers = DESKTOP)
     fun permanent_drawer() {
         show()
@@ -472,6 +490,16 @@ class ShellScreenshotTest {
         compose.waitForIdle()
     }
 
+    /** Opens a page the navigation does not list from a settings detail. */
+    private fun openLicenses() {
+        openSettings()
+        compose.onNodeWithText("Advanced").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("Advanced settings").performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText("License 1").assertExists()
+    }
+
     /** Starts a back gesture from [edge] and holds it at [progress]. */
     private fun backGesture(
         edge: Int,
@@ -526,6 +554,9 @@ internal data object SettingsListKey : NavKey
 @Serializable
 internal data class SettingsDetailKey(val name: String) : NavKey
 
+@Serializable
+internal data object LicensesKey : NavKey
+
 /**
  * A small app: a searchable-looking home tab of items, an updates tab with a large app bar and a
  * floating action button, a child, a settings list with details, the drawer, the overflow menu and
@@ -567,8 +598,10 @@ private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_nam
         Rows(prefix = null, names = listOf("Display", "Privacy", "Advanced")) { name -> SettingsDetailKey(name) }
     }
     page<SettingsDetailKey>(paneRole = PaneRole.Detail, title = { it.name }) { key ->
-        Text("${key.name} settings", Modifier.padding(16.dp))
+        val navigator = LocalShellNavigator.current
+        Text("${key.name} settings", Modifier.clickable { navigator.navigate(LicensesKey) }.padding(16.dp))
     }
+    page<LicensesKey>(title = { "Licenses" }) { Rows(prefix = "License") { LicensesKey } }
     page<SupportScreen>(title = { "Support" }) { Text("Support", Modifier.padding(16.dp)) }
     drawer {
         link(SettingsListKey, NavigationR.string.settings, IconSource.AnimatedVector(DesignSystemR.drawable.anim_settings))

@@ -121,4 +121,10 @@
     <string name="components_article_brand">Видавець для прикладу</string>
     <string name="components_article_headline">Стримана панель залишає першість історії</string>
     <string name="components_article_paragraph">Спочатку панель показує лише свої кнопки. Прокрутіть далі заголовка, і їхнє місце займе назва, а лінія вздовж нижнього краю покаже, скільки ви вже прочитали.</string>
+    <string name="components_button_group_connected">З’єднані кнопки</string>
+    <string name="components_preference_group_values">Значення</string>
+    <string name="components_slider_title">Повзунок</string>
+    <string name="components_connected_choice_title">З’єднані варіанти</string>
+    <string name="components_days_title">Дні</string>
+    <string name="components_time_title">Час</string>
 </resources>

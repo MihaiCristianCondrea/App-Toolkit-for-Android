@@ -121,4 +121,10 @@
     <string name="components_article_brand">サンプル発行元</string>
     <string name="components_article_headline">控えめなアプリバーで記事を主役に</string>
     <string name="components_article_paragraph">最初はボタンだけが表示されます。見出しを過ぎてスクロールするとタイトルが表示され、下端の線でどこまで読んだかがわかります。</string>
+    <string name="components_button_group_connected">連結ボタン</string>
+    <string name="components_preference_group_values">値</string>
+    <string name="components_slider_title">スライダー</string>
+    <string name="components_connected_choice_title">連結した選択肢</string>
+    <string name="components_days_title">曜日</string>
+    <string name="components_time_title">時刻</string>
 </resources>

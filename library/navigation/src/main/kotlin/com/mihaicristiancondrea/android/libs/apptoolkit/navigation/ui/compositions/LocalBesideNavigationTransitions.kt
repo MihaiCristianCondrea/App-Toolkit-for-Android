@@ -19,11 +19,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositi
 
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.runtime.compositionLocalOf
 
 /**
  * Set by the shell around the destinations it shows beside a rail or a permanent drawer: the
- * scope their app bar titles share. Null elsewhere.
+ * scope their app bar titles share. Null elsewhere, and while a back gesture moves the pages, when
+ * each title belongs to its own page.
  */
 @OptIn(ExperimentalSharedTransitionApi::class)
-val LocalBesideNavigationTransitions = staticCompositionLocalOf<SharedTransitionScope?> { null }
+val LocalBesideNavigationTransitions = compositionLocalOf<SharedTransitionScope?> { null }

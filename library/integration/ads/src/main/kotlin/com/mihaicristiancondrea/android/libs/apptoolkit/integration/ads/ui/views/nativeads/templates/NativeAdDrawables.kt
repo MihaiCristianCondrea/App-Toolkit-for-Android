@@ -41,6 +41,12 @@ fun roundedDrawable(color: Int, radiusPx: Int): GradientDrawable = GradientDrawa
     setColor(color)
 }
 
+/** A solid circle, or an oval when the view is not square. */
+fun ovalDrawable(color: Int): GradientDrawable = GradientDrawable().apply {
+    shape = GradientDrawable.OVAL
+    setColor(color)
+}
+
 fun roundedOutline(radiusPx: Int): ViewOutlineProvider = object : ViewOutlineProvider() {
     override fun getOutline(view: View, outline: Outline) {
         outline.setRoundRect(0, 0, view.width, view.height, radiusPx.toFloat())

@@ -19,11 +19,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.services
 
 import android.content.ComponentName
 import android.os.Build
-import android.service.quicksettings.TileService
 import androidx.annotation.CallSuper
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.TrackedTileConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.ToolkitTilesRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.TileText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.services.SafeTileService
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -45,7 +45,7 @@ import org.koin.core.component.inject
  * listening, so changes made elsewhere (the in-app tool, another tile, the system flashlight) show
  * up while the panel is open.
  */
-abstract class TrackedTileService : TileService(), KoinComponent {
+abstract class TrackedTileService : SafeTileService(), KoinComponent {
     private val tilesRepository: ToolkitTilesRepository by inject()
     private val diagnostics: DiagnosticsReporter by inject()
     private val serviceScope = MainScope()
@@ -112,14 +112,14 @@ abstract class TrackedTileService : TileService(), KoinComponent {
 
     /** Publishes [text] and [state] with the text placed where this Android version can show it. */
     protected fun publishTile(state: Int, text: TileText) {
-        val tile = qsTile ?: return
         val visibleText = text.forSubtitleSupport(Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-        tile.state = state
-        tile.label = visibleText.label
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            tile.subtitle = visibleText.subtitle
+        updateTile {
+            this.state = state
+            label = visibleText.label
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                subtitle = visibleText.subtitle
+            }
         }
-        tile.updateTile()
     }
 
     /** Reports an action failure without letting it escape the service's coroutine scope. */

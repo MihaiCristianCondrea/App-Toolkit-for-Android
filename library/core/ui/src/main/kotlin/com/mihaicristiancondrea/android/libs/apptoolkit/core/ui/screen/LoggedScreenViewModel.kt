@@ -117,7 +117,7 @@ abstract class LoggedScreenViewModel<S, E : Any>(
     /**
      * Shape B for an expensive stream: follows this flow into state only while the screen collects
      * [state], the way `stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), initial)`
-     * does. Collection starts when the screen starts collecting, stops [STOP_TIMEOUT_MILLIS] after it
+     * does. Collection starts when the screen starts collecting, stops five seconds after it
      * stops, and starts over when it returns, logging a `vm_op_start` breadcrumb each time. A failure is reported
      * and handed to [onError]; the next return, or a restart of the returned [Job], collects again.
      *

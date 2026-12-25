@@ -121,4 +121,10 @@
     <string name="components_article_brand">Sample publisher</string>
     <string name="components_article_headline">A quiet app bar keeps the story first</string>
     <string name="components_article_paragraph">The bar starts with only its buttons. Scroll past the headline and the title takes their place, while the line along its bottom edge shows how far you have read.</string>
+    <string name="components_button_group_connected">Connected buttons</string>
+    <string name="components_preference_group_values">Values</string>
+    <string name="components_slider_title">Slider</string>
+    <string name="components_connected_choice_title">Connected choice</string>
+    <string name="components_days_title">Days</string>
+    <string name="components_time_title">Time</string>
 </resources>
