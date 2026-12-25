@@ -122,4 +122,9 @@
     <string name="components_article_headline">Ненавязчивая панель оставляет главное статье</string>
     <string name="components_article_paragraph">Сначала на панели только кнопки. Прокрутите дальше заголовка, и на их месте появится название, а линия по нижнему краю покажет, сколько вы уже прочитали.</string>
     <string name="components_button_group_connected">Соединённые кнопки</string>
+    <string name="components_preference_group_values">Значения</string>
+    <string name="components_slider_title">Ползунок</string>
+    <string name="components_connected_choice_title">Соединённые варианты</string>
+    <string name="components_days_title">Дни</string>
+    <string name="components_time_title">Время</string>
 </resources>

@@ -122,4 +122,9 @@
     <string name="components_article_headline">Ненатрапчивата горна лента оставя историята на първо място</string>
     <string name="components_article_paragraph">Лентата започва само с бутоните си. Превъртете след заглавието и то заема мястото им, а линията по долния ѝ край показва докъде сте прочели.</string>
     <string name="components_button_group_connected">Свързани бутони</string>
+    <string name="components_preference_group_values">Стойности</string>
+    <string name="components_slider_title">Плъзгач</string>
+    <string name="components_connected_choice_title">Свързани опции</string>
+    <string name="components_days_title">Дни</string>
+    <string name="components_time_title">Час</string>
 </resources>

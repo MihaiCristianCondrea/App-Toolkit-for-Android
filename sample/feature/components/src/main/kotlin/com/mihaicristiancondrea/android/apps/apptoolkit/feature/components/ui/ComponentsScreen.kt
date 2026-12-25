@@ -47,6 +47,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.vi
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.LayoutShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.PreferenceShowcase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.TextFieldShowcase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.sections.ValuePreferenceShowcase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as ToolkitR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -181,6 +182,8 @@ internal fun ComponentsScreenContent(contentPadding: PaddingValues, onOpenArticl
                 onRadioOptionSelected = { selectedRadioOption = it },
             )
         }
+
+        animatedItem(key = "value_preferences") { ValuePreferenceShowcase() }
 
         animatedItem {
             LayoutShowcase(

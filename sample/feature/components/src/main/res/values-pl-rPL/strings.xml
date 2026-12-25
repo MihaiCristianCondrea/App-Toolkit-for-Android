@@ -122,4 +122,9 @@
     <string name="components_article_headline">Dyskretny pasek aplikacji stawia historię na pierwszym miejscu</string>
     <string name="components_article_paragraph">Pasek zaczyna tylko od swoich przycisków. Przewiń za nagłówek, a ich miejsce zajmie tytuł, a linia wzdłuż dolnej krawędzi pokaże, ile już przeczytano.</string>
     <string name="components_button_group_connected">Połączone przyciski</string>
+    <string name="components_preference_group_values">Wartości</string>
+    <string name="components_slider_title">Suwak</string>
+    <string name="components_connected_choice_title">Połączone opcje</string>
+    <string name="components_days_title">Dni</string>
+    <string name="components_time_title">Godzina</string>
 </resources>

@@ -122,4 +122,9 @@
     <string name="components_article_headline">O bară discretă lasă povestea pe primul loc</string>
     <string name="components_article_paragraph">Bara începe doar cu butoanele sale. Derulează dincolo de titlu, iar titlul articolului le ia locul, în timp ce linia de pe marginea de jos arată cât ai citit.</string>
     <string name="components_button_group_connected">Butoane conectate</string>
+    <string name="components_preference_group_values">Valori</string>
+    <string name="components_slider_title">Glisor</string>
+    <string name="components_connected_choice_title">Opțiuni conectate</string>
+    <string name="components_days_title">Zile</string>
+    <string name="components_time_title">Ora</string>
 </resources>

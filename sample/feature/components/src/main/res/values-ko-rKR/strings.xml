@@ -122,4 +122,9 @@
     <string name="components_article_headline">차분한 앱 바가 기사를 먼저 보여 줍니다</string>
     <string name="components_article_paragraph">처음에는 버튼만 표시됩니다. 헤드라인을 지나 스크롤하면 제목이 나타나고, 아래쪽 가장자리의 선이 얼마나 읽었는지 보여 줍니다.</string>
     <string name="components_button_group_connected">연결된 버튼</string>
+    <string name="components_preference_group_values">값</string>
+    <string name="components_slider_title">슬라이더</string>
+    <string name="components_connected_choice_title">연결된 선택지</string>
+    <string name="components_days_title">요일</string>
+    <string name="components_time_title">시간</string>
 </resources>

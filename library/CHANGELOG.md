@@ -9,6 +9,8 @@
 - `TransparentNavigationBarEffect` in `core.ui.effects` lets a page's own bottom bar show its colour behind the system's back, home and recents buttons, for as long as it is on screen. Several bars can use it at once.
 - `ShellNavigator.takesTabPlace(index)`, `ShellNavigator.pageInTabPlace` and `ShellGraph.isInNavigation(key)` tell whether a page stands in for a tab beside a rail or a permanent drawer, and which one the navigation marks.
 - `AppOpenAdLauncher` in `integration.ads.ui.launchers` shows an App Open ad when the person returns to the app, but not when they return from a photo picker, a permission page or another screen the app opened. `adsIntegrationModule` binds it: call `install()` in `Application.onCreate` and remove your own lifecycle callbacks around `showAdIfAvailable`.
+- `SliderPreference`, `ConnectedChoicePreference`, `DayPicker` and `TimePreference` in `core.ui.views.preferences` are settings rows for a range, a few short options, days of the week and a time of day. `PreferenceSurface` and `PreferenceCopy` make the same row for your own content.
+- `TimePickerDialog` in `core.ui.views.dialogs` opens Material's clock at a time given in minutes after midnight, and uses number fields in a low window. `formatClock` in `core.ui.formatters` writes such a time the way the device does.
 - `ConnectedButtonPair` in `core.ui.views.buttons` puts two buttons in one row, and stacks them when a label does not fit in its half.
 - `rememberNotificationPermissionRequest` in `core.ui.effects` asks for permission to post notifications when a feature needs it, and reports whether the app may post.
 - `SafeTileService` in `core.common.services` is a base for Quick Settings tiles that does not crash the app when Android's system bar restarts.

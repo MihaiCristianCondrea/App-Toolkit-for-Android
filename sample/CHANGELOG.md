@@ -4,6 +4,10 @@
 
 # Unreleased
 
+### Added
+
+- The component gallery shows settings rows for a slider, connected choices, days and a time, and a pair of connected buttons.
+
 ### Improved
 
 - Help opened from Settings on a wide screen looks the same as when you open it from the side navigation.

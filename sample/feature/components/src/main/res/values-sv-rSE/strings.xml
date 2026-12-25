@@ -122,4 +122,9 @@
     <string name="components_article_headline">Ett diskret appfält låter berättelsen gå först</string>
     <string name="components_article_paragraph">Fältet visar först bara sina knappar. Scrolla förbi rubriken så tar titeln deras plats, medan linjen längs nederkanten visar hur långt du har läst.</string>
     <string name="components_button_group_connected">Sammankopplade knappar</string>
+    <string name="components_preference_group_values">Värden</string>
+    <string name="components_slider_title">Reglage</string>
+    <string name="components_connected_choice_title">Sammankopplade val</string>
+    <string name="components_days_title">Dagar</string>
+    <string name="components_time_title">Tid</string>
 </resources>

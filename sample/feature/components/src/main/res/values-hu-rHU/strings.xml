@@ -122,4 +122,9 @@
     <string name="components_article_headline">A visszafogott alkalmazássáv a történetet helyezi előtérbe</string>
     <string name="components_article_paragraph">A sáv eleinte csak a gombjait mutatja. Görgess a főcím alá, és a cím veszi át a helyüket, az alsó szélén futó vonal pedig mutatja, mennyit olvastál el.</string>
     <string name="components_button_group_connected">Összekapcsolt gombok</string>
+    <string name="components_preference_group_values">Értékek</string>
+    <string name="components_slider_title">Csúszka</string>
+    <string name="components_connected_choice_title">Összekapcsolt lehetőségek</string>
+    <string name="components_days_title">Napok</string>
+    <string name="components_time_title">Időpont</string>
 </resources>
