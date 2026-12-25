@@ -2,6 +2,19 @@
 
 ---
 
+# Unreleased
+
+### Improved
+
+- Help opened from Settings on a wide screen looks the same as when you open it from the side navigation.
+
+### Fixed
+
+- The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
+- The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
+
+---
+
 # December 24, 2026
 
 **Version:** `26.12.05`

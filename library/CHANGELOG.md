@@ -2,6 +2,28 @@
 
 ---
 
+# Unreleased
+
+### Added
+
+- `TransparentNavigationBarEffect` in `core.ui.effects` lets a page's own bottom bar show its colour behind the system's back, home and recents buttons, for as long as it is on screen. Several bars can use it at once.
+- `ShellNavigator.takesTabPlace(index)`, `ShellNavigator.pageInTabPlace` and `ShellGraph.isInNavigation(key)` tell whether a page stands in for a tab beside a rail or a permanent drawer, and which one the navigation marks.
+
+### Changed
+
+- Beside a rail or a permanent drawer, a page with an entry in the drawer looks the same whatever opened it. Help opened from Settings, for example, has the tab's app bar without a back arrow, and the rail marks Help. System back still returns to Settings.
+
+### Improved
+
+- A rail or drawer too long for the window scrolls to the marked entry when a page opens.
+
+### Fixed
+
+- The predictive back gesture beside a rail or a permanent drawer no longer draws the page underneath over the navigation or turns the space around it black. That page stays in place, and only the closing page moves.
+- The bottom navigation bar and the onboarding bar no longer have a pale strip under them with three-button navigation.
+
+---
+
 # December 24, 2026
 
 **Version:** `3.0.0-rc3`
