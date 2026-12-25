@@ -121,4 +121,5 @@
     <string name="components_article_brand">Örnek yayıncı</string>
     <string name="components_article_headline">Sade bir uygulama çubuğu haberi öne çıkarır</string>
     <string name="components_article_paragraph">Çubuk başta yalnızca düğmelerini gösterir. Başlığı geçecek kadar kaydırın, başlık onların yerini alır; alt kenarındaki çizgi de ne kadar okuduğunuzu gösterir.</string>
+    <string name="components_button_group_connected">Bağlı düğmeler</string>
 </resources>

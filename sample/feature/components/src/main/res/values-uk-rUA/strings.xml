@@ -121,4 +121,5 @@
     <string name="components_article_brand">Видавець для прикладу</string>
     <string name="components_article_headline">Стримана панель залишає першість історії</string>
     <string name="components_article_paragraph">Спочатку панель показує лише свої кнопки. Прокрутіть далі заголовка, і їхнє місце займе назва, а лінія вздовж нижнього краю покаже, скільки ви вже прочитали.</string>
+    <string name="components_button_group_connected">З’єднані кнопки</string>
 </resources>

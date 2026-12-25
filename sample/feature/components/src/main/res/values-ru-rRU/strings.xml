@@ -121,4 +121,5 @@
     <string name="components_article_brand">Издатель для примера</string>
     <string name="components_article_headline">Ненавязчивая панель оставляет главное статье</string>
     <string name="components_article_paragraph">Сначала на панели только кнопки. Прокрутите дальше заголовка, и на их месте появится название, а линия по нижнему краю покажет, сколько вы уже прочитали.</string>
+    <string name="components_button_group_connected">Соединённые кнопки</string>
 </resources>

@@ -121,4 +121,5 @@
     <string name="components_article_brand">Éditeur fictif</string>
     <string name="components_article_headline">Une barre discrète laisse la place au récit</string>
     <string name="components_article_paragraph">La barre commence avec ses seuls boutons. Faites défiler au-delà du titre principal et le titre prend leur place, tandis que la ligne sur son bord inférieur indique où vous en êtes dans votre lecture.</string>
+    <string name="components_button_group_connected">Boutons connectés</string>
 </resources>

@@ -121,4 +121,5 @@
     <string name="components_article_brand">Nhà xuất bản mẫu</string>
     <string name="components_article_headline">Thanh ứng dụng tinh gọn để câu chuyện lên trước</string>
     <string name="components_article_paragraph">Ban đầu thanh chỉ có các nút. Cuộn qua dòng tiêu đề lớn thì tiêu đề bài viết sẽ thế chỗ, còn đường kẻ ở cạnh dưới cho biết bạn đã đọc được bao nhiêu.</string>
+    <string name="components_button_group_connected">Các nút liền nhau</string>
 </resources>

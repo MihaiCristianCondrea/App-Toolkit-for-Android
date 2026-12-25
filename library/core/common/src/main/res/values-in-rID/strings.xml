@@ -18,4 +18,5 @@
     <string name="app_not_installed">Aplikasi tidak terpasang</string>
     <string name="welcome">Selamat datang</string>
     <string name="share_chooser_title">Bagikan</string>
+    <string name="no_app_can_open">Tidak ada aplikasi yang dapat membuka ini</string>
 </resources>

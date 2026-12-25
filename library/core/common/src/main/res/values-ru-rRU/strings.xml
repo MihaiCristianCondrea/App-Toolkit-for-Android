@@ -18,4 +18,5 @@
     <string name="app_not_installed">Приложение не установлено</string>
     <string name="welcome">Добро пожаловать</string>
     <string name="share_chooser_title">Поделиться</string>
+    <string name="no_app_can_open">Нет приложения, которое может это открыть</string>
 </resources>

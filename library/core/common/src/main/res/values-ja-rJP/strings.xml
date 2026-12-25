@@ -18,4 +18,5 @@
     <string name="app_not_installed">アプリがインストールされていません</string>
     <string name="welcome">ようこそ</string>
     <string name="share_chooser_title">共有</string>
+    <string name="no_app_can_open">これを開けるアプリがありません</string>
 </resources>

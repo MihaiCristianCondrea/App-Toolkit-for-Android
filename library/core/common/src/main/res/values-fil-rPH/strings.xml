@@ -18,4 +18,5 @@
     <string name="app_not_installed">Hindi naka-install ang app</string>
     <string name="welcome">Maligayang pagdating</string>
     <string name="share_chooser_title">Ibahagi</string>
+    <string name="no_app_can_open">Walang app na makakapagbukas nito</string>
 </resources>

@@ -121,4 +121,5 @@
     <string name="components_article_brand">Beispielverlag</string>
     <string name="components_article_headline">Eine zurückhaltende App-Leiste lässt der Geschichte den Vortritt</string>
     <string name="components_article_paragraph">Die Leiste zeigt zunächst nur ihre Schaltflächen. Scrolle an der Überschrift vorbei, dann erscheint dort der Titel, und die Linie am unteren Rand zeigt, wie weit du gelesen hast.</string>
+    <string name="components_button_group_connected">Verbundene Schaltflächen</string>
 </resources>

@@ -121,4 +121,5 @@
     <string name="components_article_brand">Halimbawang publisher</string>
     <string name="components_article_headline">Inuuna ng tahimik na app bar ang kuwento</string>
     <string name="components_article_paragraph">Nagsisimula ang bar sa mga button lang nito. Mag-scroll lampas sa headline at papalit ang pamagat sa kanila, habang ipinapakita ng linya sa ibabang gilid nito kung gaano na kalayo ang nabasa mo.</string>
+    <string name="components_button_group_connected">Magkadugtong na button</string>
 </resources>

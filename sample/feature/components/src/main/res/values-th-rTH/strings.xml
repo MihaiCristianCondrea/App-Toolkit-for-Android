@@ -121,4 +121,5 @@
     <string name="components_article_brand">ผู้เผยแพร่ตัวอย่าง</string>
     <string name="components_article_headline">แถบแอปที่เรียบง่ายให้เรื่องราวมาก่อน</string>
     <string name="components_article_paragraph">ในตอนแรกแถบจะแสดงเพียงปุ่มของมัน เลื่อนผ่านพาดหัวแล้วชื่อเรื่องจะขึ้นมาแทนที่ ส่วนเส้นที่ขอบล่างจะแสดงว่าคุณอ่านไปมากแค่ไหนแล้ว</string>
+    <string name="components_button_group_connected">ปุ่มที่เชื่อมกัน</string>
 </resources>

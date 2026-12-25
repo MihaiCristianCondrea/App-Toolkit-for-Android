@@ -121,4 +121,5 @@
     <string name="components_article_brand">Exempelutgivare</string>
     <string name="components_article_headline">Ett diskret appfält låter berättelsen gå först</string>
     <string name="components_article_paragraph">Fältet visar först bara sina knappar. Scrolla förbi rubriken så tar titeln deras plats, medan linjen längs nederkanten visar hur långt du har läst.</string>
+    <string name="components_button_group_connected">Sammankopplade knappar</string>
 </resources>

@@ -18,4 +18,5 @@
     <string name="app_not_installed">앱이 설치되지 않음</string>
     <string name="welcome">환영합니다</string>
     <string name="share_chooser_title">공유</string>
+    <string name="no_app_can_open">열 수 있는 앱이 없습니다</string>
 </resources>

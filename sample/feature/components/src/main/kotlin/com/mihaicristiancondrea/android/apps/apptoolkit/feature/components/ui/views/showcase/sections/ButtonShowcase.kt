@@ -65,6 +65,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonIconPosition
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonLoadingStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ConnectedButtonPair
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
@@ -138,7 +139,7 @@ fun ButtonShowcase(
         title = stringResource(id = R.string.components_section_buttons),
         icon = Icons.Outlined.SmartButton,
     )
-    val groupCount = 9
+    val groupCount = 10
     ShowcaseSection {
         ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 0, count = groupCount).shape) {
             Text(
@@ -382,6 +383,40 @@ fun ButtonShowcase(
                     ga4Event = onLogEvent("button", "loading_icon_only"),
                 )
             }
+        }
+        ShowcaseSurface(shape = PreferenceItemDefaults.segmentedShapes(index = 9, count = groupCount).shape) {
+            Text(
+                text = stringResource(id = R.string.components_button_group_connected),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.secondary,
+                fontWeight = FontWeight.Bold,
+            )
+            SmallVerticalSpacer()
+            val tonalLabel = stringResource(id = R.string.components_button_tonal)
+            val primaryLabel = stringResource(id = R.string.components_button_primary)
+            ConnectedButtonPair(
+                startLabel = tonalLabel,
+                endLabel = primaryLabel,
+                start = { modifier, shape ->
+                    GeneralButton(
+                        modifier = modifier,
+                        style = GeneralButtonStyle.Tonal,
+                        label = tonalLabel,
+                        shape = shape,
+                        onClick = showPlain,
+                        ga4Event = onLogEvent("button", "connected_start"),
+                    )
+                },
+                end = { modifier, shape ->
+                    GeneralButton(
+                        modifier = modifier,
+                        label = primaryLabel,
+                        shape = shape,
+                        onClick = showPlain,
+                        ga4Event = onLogEvent("button", "connected_end"),
+                    )
+                },
+            )
         }
     }
 }

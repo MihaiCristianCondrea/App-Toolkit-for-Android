@@ -9,7 +9,12 @@
 - `TransparentNavigationBarEffect` in `core.ui.effects` lets a page's own bottom bar show its colour behind the system's back, home and recents buttons, for as long as it is on screen. Several bars can use it at once.
 - `ShellNavigator.takesTabPlace(index)`, `ShellNavigator.pageInTabPlace` and `ShellGraph.isInNavigation(key)` tell whether a page stands in for a tab beside a rail or a permanent drawer, and which one the navigation marks.
 - `AppOpenAdLauncher` in `integration.ads.ui.launchers` shows an App Open ad when the person returns to the app, but not when they return from a photo picker, a permission page or another screen the app opened. `adsIntegrationModule` binds it: call `install()` in `Application.onCreate` and remove your own lifecycle callbacks around `showAdIfAvailable`.
+- `ConnectedButtonPair` in `core.ui.views.buttons` puts two buttons in one row, and stacks them when a label does not fit in its half.
+- `rememberNotificationPermissionRequest` in `core.ui.effects` asks for permission to post notifications when a feature needs it, and reports whether the app may post.
 - `SafeTileService` in `core.common.services` is a base for Quick Settings tiles that does not crash the app when Android's system bar restarts.
+- `formatPercent` and `formatShare` in `core.ui.formatters` write percentages with the digits, sign and spacing of the app's language. Outside Compose, use the ones in `core.common.ui.formatters` and give them the language.
+- `Context.startActivityOrNotify` in `core.common.ui.extensions` starts an intent, or says in a toast that no app can open it.
+- `ovalDrawable` sits beside `roundedDrawable` for native ad layouts an app draws itself, and `Locale.weekDays` in `core.ui.extensions` lists the days in the order the region starts a week.
 
 ### Changed
 

@@ -121,4 +121,5 @@
     <string name="components_article_brand">Penerbit contoh</string>
     <string name="components_article_headline">Bilah aplikasi yang tenang mengutamakan cerita</string>
     <string name="components_article_paragraph">Bilah ini awalnya hanya menampilkan tombolnya. Gulir melewati judul utama dan judul artikel akan menggantikannya, sementara garis di tepi bawahnya menunjukkan seberapa jauh Anda telah membaca.</string>
+    <string name="components_button_group_connected">Tombol terhubung</string>
 </resources>

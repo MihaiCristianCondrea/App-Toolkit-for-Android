@@ -121,4 +121,5 @@
     <string name="components_article_brand">नमूना प्रकाशक</string>
     <string name="components_article_headline">एक शांत ऐप बार कहानी को सबसे आगे रखता है</string>
     <string name="components_article_paragraph">बार शुरू में केवल अपने बटन दिखाता है। शीर्षक से आगे स्क्रॉल करें और लेख का नाम उनकी जगह ले लेता है, जबकि उसके निचले किनारे की रेखा दिखाती है कि आपने कितना पढ़ लिया है।</string>
+    <string name="components_button_group_connected">जुड़े हुए बटन</string>
 </resources>
