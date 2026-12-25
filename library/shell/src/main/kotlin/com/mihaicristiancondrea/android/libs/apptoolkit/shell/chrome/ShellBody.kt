@@ -56,6 +56,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -82,6 +83,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarStyleOverride
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTopBarTint
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.effects.TransparentNavigationBarEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
@@ -124,6 +126,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  * - Extended buttons fold to their icon while the content scrolls down.
  * - The app bar slides away too, whatever its style, when the settings ask for it.
  * - The bottom bar's height is read as laid out, since it shrinks as the bar hides.
+ * - The navigation bar's colour reaches behind the system's buttons, until the bar hides or the
+ *   player covers it.
  * - Every destination starts with its bars as it declares them, whatever the last one scrolled them
  *   to.
  * - Beside the navigation, the shared frame colour can follow this bar; a page the navigation opens
@@ -195,6 +199,9 @@ internal fun ShellBody(
     val topHide = rememberTopBarHideState()
     var bottomBarHeight by remember { mutableIntStateOf(0) }
     val bottomInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom)
+    val hasNavigationBar = LocalShellCapabilities.current.hasBottomNavigationTabs && !layout.mode.keepsNavigationBeside
+    val bottomBarShown by remember { derivedStateOf { bottomBarHeight > 0 && playerExpansion() < 1f } }
+    TransparentNavigationBarEffect(enabled = hasNavigationBar && bottomBarShown)
     val search = tab.search?.takeIf { !isChild }?.let { TopBarSearch(searches[tabIndex], stringResource(it.hint)) }
 
     LaunchedEffect(topKey, hideOnScroll, hideTopBar) {
