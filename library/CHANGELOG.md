@@ -2,6 +2,16 @@
 
 ---
 
+# December 29, 2026
+
+**Version:** `3.0.0-rc5`
+
+### Fixed
+
+- Snow and rain no longer crash the app on a phone whose animation speed is not 1x, for example with animations turned off. Versions `3.0.0-rc2` to `3.0.0-rc4` crash when the weather is the first animation of a window.
+
+---
+
 # December 25, 2026
 
 **Version:** `3.0.0-rc4`

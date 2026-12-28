@@ -18,6 +18,7 @@
 - The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
 - Long dialog titles are centred under their icon.
 - The app no longer closes when Android restarts its system bar while it loads a Quick Settings tile.
+- The app no longer closes when snow or rain starts on a phone with animations turned off, slowed down or sped up.
 
 ---
 
