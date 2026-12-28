@@ -22,7 +22,6 @@ import android.graphics.RenderEffect
 import android.graphics.RuntimeShader
 import android.os.Build
 import androidx.annotation.RequiresApi
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
@@ -40,6 +39,7 @@ import androidx.compose.ui.node.requireGraphicsContext
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.IntSize
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.motionEnabled
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.collectLatest
@@ -230,7 +230,7 @@ internal class AospWeatherRenderNode<S : Any>(
     private fun startIfNeeded() {
         if (!shouldAnimate() || frameLoop?.isActive == true) return
         frameLoop = coroutineScope.launch {
-            snapshotFlow { motionScale?.scaleFactor != 0f }.collectLatest { motionEnabled ->
+            motionScale.motionEnabled().collectLatest { motionEnabled ->
                 invalidateDraw()
                 if (motionEnabled) runFrames()
             }

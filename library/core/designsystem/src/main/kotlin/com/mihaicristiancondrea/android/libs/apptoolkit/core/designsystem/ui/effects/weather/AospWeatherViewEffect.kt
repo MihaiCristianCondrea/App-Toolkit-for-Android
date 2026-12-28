@@ -31,10 +31,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.MotionDurationScale
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.extensions.motionEnabled
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
@@ -95,7 +95,7 @@ internal fun <S : Any> aospWeatherViewEffect(
         val motionScale: MotionDurationScale? = currentCoroutineContext()[MotionDurationScale]
 
         try {
-            snapshotFlow { motionScale?.scaleFactor != 0f }.collectLatest { motionEnabled ->
+            motionScale.motionEnabled().collectLatest { motionEnabled ->
                 if (!motionEnabled) {
                     targetView.clearWeatherRenderEffect()
                     return@collectLatest
