@@ -50,7 +50,7 @@
   "wearScreenshots": [
     { "file": "1-storage-status.png", "alt": "Smart Cleaner on a Wear OS watch showing the phone's storage status" },
     { "file": "2-clean-now.png", "alt": "Smart Cleaner on a Wear OS watch with a button to start a cleanup on the phone" },
-    { "file": "3-app-icon.png", "alt": "Smart Cleaner's icon in the Wear OS app list on a watch" }
+    { "file": "3-cleanup-completed.png", "alt": "Smart Cleaner on a Wear OS watch after a cleanup, with the space freed and the number of items" }
   ],
   "featureGraphic": {
     "title": "Smart Cleaner",
