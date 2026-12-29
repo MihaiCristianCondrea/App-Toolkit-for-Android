@@ -2,17 +2,13 @@
 
 ---
 
-# Unreleased
+# December 29, 2026
+
+**Version:** `3.0.0-rc5`
 
 ### Added
 
 - `Modifier.placeholder` and `ProvidePlaceholderState` in `core.ui.views.modifiers` show loading content as shimmering shapes of its own size. One switch covers a whole screen, the shapes sweep together, and the content keeps its state when loading ends.
-
----
-
-# December 29, 2026
-
-**Version:** `3.0.0-rc5`
 
 ### Fixed
 
