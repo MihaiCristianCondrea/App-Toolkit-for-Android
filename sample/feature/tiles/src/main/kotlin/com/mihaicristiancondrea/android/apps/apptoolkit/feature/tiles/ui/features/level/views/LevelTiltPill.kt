@@ -47,12 +47,10 @@ import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.formatTilt
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 
 /**
- * One direction's tilt. While it is [level], the pill turns to the accent, loses its corners and has a
- * check in place of its [icon].
+ * One direction's tilt. While it is [level], the pill turns to the accent and loses its corners.
  *
  * @param name The direction, for a screen reader.
  */
@@ -104,7 +102,7 @@ internal fun LevelTiltPill(
             ),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(imageVector = if (level) ToolSymbols.Check else icon, contentDescription = name)
+            Icon(imageVector = icon, contentDescription = name)
             Text(
                 text = buildAnnotatedString {
                     append(tilt)

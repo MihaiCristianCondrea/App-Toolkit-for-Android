@@ -43,7 +43,4 @@ internal class LevelColors(
         lerp(accent, lerp(onAccent, lerp(accent, onAccent, 0.2f), standing), level)
 
     fun liquidMark(): Color = onAccent.copy(alpha = 0.6f)
-
-    /** The check, on the bubble or on the liquid. */
-    fun check(standing: Float): Color = lerp(accent, onAccent, standing)
 }

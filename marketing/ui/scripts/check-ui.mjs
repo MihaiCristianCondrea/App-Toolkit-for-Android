@@ -114,6 +114,7 @@ try {
     await show({levelRoll: 0.5, levelPitch: 45});
     assert.deepEqual(await readings(), ['0.5°', '45.0°']);
     assert.deepEqual(await level(), [true, false, false, true, false]);
+    assert.deepEqual(await page.locator('.tk-level__readings md-icon').allInnerTexts(), ['swap_horiz', 'swap_vert']);
     for (const [unit, texts] of [['Percent', ['0.9%', '100.0%']], ['mm/m', ['9 mm/m', '1000 mm/m']], ['in/ft', ['0.10 in/ft', '12.00 in/ft']]]) {
       await page.getByRole('radio', {name: unit}).check();
       assert.deepEqual(await readings(), texts);

@@ -58,7 +58,7 @@ const rim = [0, 15, 30, 45].flatMap((degrees) => [degrees, -degrees, 180 - degre
  * moves both ways. When the phone stands on an edge, the bubble grows into the liquid below a horizon that stays
  * horizontal.
  */
-const vial = ({ roll, pitch, standing, done }, level) => {
+const vial = ({ roll, pitch, standing }, level) => {
   const travel = RADIUS - BUBBLE - 18;
   const tilt = Math.hypot(roll, pitch);
   const away = tilt ? Math.abs(shift(tilt, travel)) / tilt : 0;
@@ -82,7 +82,6 @@ const vial = ({ roll, pitch, standing, done }, level) => {
       <circle class="tk-level__bubble" cx=${cx} cy=${cy} r=${size}/>
       <g class="tk-level__mark tk-level__mark--liquid" clip-path="url(#tk-level-liquid)" opacity=${up}>${rim}</g>
     </g>
-    <path class="tk-level__done" d="M-3 4.2-7.2 0l-1.4 1.4L-3 7 9-5 7.6-6.4z" transform="translate(${x} ${y}) scale(${Math.max(0, done) * between(1.3, 3, standing)})"/>
   </g>`;
 };
 
@@ -101,7 +100,6 @@ export function levelBody(s, set) {
     standing: { to: Number(now.standing), spring: "slowSpatial" },
     rollRound: { to: Number(now.rollLevel), spring: "defaultSpatial" },
     pitchRound: { to: Number(now.pitchLevel), spring: "defaultSpatial" },
-    done: { to: Number(now.level), spring: "fastSpatial" },
   };
   const draw = (at) => html`<svg class="tk-level__glasses" viewBox="0 0 ${SIDE} ${SIDE}" role="img" aria-label="Bubble level, ${now.level ? "level" : "tilted"}">
     ${tube({ long: SIDE, degrees: at.roll, level: now.rollLevel, round: at.rollRound, place: `translate(${SIDE / 2} ${TUBE / 2})` })}
@@ -109,7 +107,7 @@ export function levelBody(s, set) {
     ${vial(at, now.level)}
   </svg>`;
   const reading = (name, icon, degrees, level) => html`<div role="group" aria-label=${name} ?data-level=${level}>
-    <md-icon aria-hidden="true">${level ? "check" : icon}</md-icon>
+    <md-icon aria-hidden="true">${icon}</md-icon>
     <span>${unit.of(degrees)}${unit.sign ?? html`<small> ${unit.name}</small>`}</span>
   </div>`;
   return html`<div class="tk-level" ?data-wide=${wide} style="--_glasses:${win.height - (wide ? 236 : 366)}px">

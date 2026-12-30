@@ -489,13 +489,11 @@ mnw-android-screen,
 .tk-level__bubble { fill:var(--md-sys-color-primary); }
 .tk-level__mark { fill:none; stroke:color-mix(in srgb, var(--md-sys-color-on-primary-container) 40%, transparent); stroke-width:1.5; stroke-linecap:round; }
 .tk-level__mark--liquid { stroke:color-mix(in srgb, var(--md-sys-color-on-primary) 60%, transparent); }
-.tk-level__done { fill:var(--md-sys-color-primary); }
 .tk-level__glass[data-level] .tk-level__face { fill:var(--md-sys-color-primary); }
 .tk-level__glass[data-level] .tk-level__bubble { fill:var(--md-sys-color-on-primary); }
 .tk-level__glass[data-level] .tk-level__mark { stroke:color-mix(in srgb, var(--md-sys-color-on-primary) 50%, transparent); }
 .tk-level__glass[data-level][data-standing] .tk-level__bubble { fill:color-mix(in srgb, var(--md-sys-color-on-primary) 20%, var(--md-sys-color-primary)); }
-.tk-level__glass[data-standing] > .tk-level__done { fill:var(--md-sys-color-on-primary); }
-.tk-level__face, .tk-level__bubble, .tk-level__mark, .tk-level__done { transition:fill var(--_level-fade), stroke var(--_level-fade); }
+.tk-level__face, .tk-level__bubble, .tk-level__mark { transition:fill var(--_level-fade), stroke var(--_level-fade); }
 .tk-level__readings { container-type:inline-size; display:grid; grid-template-columns:1fr 1fr; gap:4px; }
 .tk-level__readings > div { display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; height:64px; border-radius:20px; background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container);
   font:400 clamp(20px, 8cqi, 28px)/36px var(--md-ref-typeface-brand); font-variant-numeric:tabular-nums; white-space:nowrap;

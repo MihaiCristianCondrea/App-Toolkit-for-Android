@@ -28,7 +28,6 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.util.lerp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.constants.LevelConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.constants.LevelDrawingConstants
@@ -80,10 +79,8 @@ internal fun DrawScope.drawLevelTube(
  * The vial for both directions, around the origin and in the shape of [face]. While the phone lies on its
  * back, the bubble moves both ways. When the phone stands up, the bubble grows into the liquid below a
  * horizon that stays horizontal.
- *
- * @param check The check that shows in the bubble, or on the horizon, while both directions are level.
  */
-internal fun DrawScope.drawLevelVial(face: Path, check: Path, motion: LevelMotion, colors: LevelColors) {
+internal fun DrawScope.drawLevelVial(face: Path, motion: LevelMotion, colors: LevelColors) {
     val radius = LevelDrawingConstants.VIAL_RADIUS
     val travel = radius - LevelDrawingConstants.BUBBLE - 18f
     val standing = motion.standing
@@ -117,13 +114,6 @@ internal fun DrawScope.drawLevelVial(face: Path, check: Path, motion: LevelMotio
                 drawLevelRim(liquidMark.copy(alpha = liquidMark.alpha * upright))
             }
         }
-    }
-    val checkScale = max(0f, motion.check) * lerp(1.3f, 3f, standing)
-    withTransform({
-        translate(bubble.x, bubble.y)
-        scale(checkScale, checkScale, Offset.Zero)
-    }) {
-        drawPath(check, colors.check(upright))
     }
 }
 

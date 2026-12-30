@@ -30,7 +30,6 @@ import androidx.compose.ui.graphics.addOutline
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
@@ -76,7 +75,6 @@ internal fun LevelGlasses(reading: LevelReading, modifier: Modifier = Modifier) 
                     addOutline(Cookie16Shape.createOutline(Size(radius * 2f, radius * 2f), layoutDirection, this@drawWithCache))
                     translate(Offset(-radius, -radius))
                 }
-                val check = PathParser().parsePathString("M-3 4.2-7.2 0l-1.4 1.4L-3 7 9-5 7.6-6.4z").toPath()
                 onDrawBehind {
                     scale(size.width / side, Offset.Zero) {
                         translate(side / 2f, tube / 2f) {
@@ -89,7 +87,7 @@ internal fun LevelGlasses(reading: LevelReading, modifier: Modifier = Modifier) 
                             drawLevelTube(radius * 2f, motion.front, motion.frontRound, motion.frontLevel, colors)
                         }
                         translate(radius, side - radius) {
-                            drawLevelVial(face, check, motion, colors)
+                            drawLevelVial(face, motion, colors)
                         }
                     }
                 }

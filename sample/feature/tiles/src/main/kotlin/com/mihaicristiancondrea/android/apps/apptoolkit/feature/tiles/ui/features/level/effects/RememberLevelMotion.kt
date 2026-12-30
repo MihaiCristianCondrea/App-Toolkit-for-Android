@@ -37,12 +37,11 @@ internal fun rememberLevelMotion(reading: LevelReading): LevelMotion {
     val standing = animateSwitch(reading.standing, scheme.slowSpatialSpec(), label = "level-standing")
     val sideRound = animateSwitch(reading.sideLevel, scheme.defaultSpatialSpec(), label = "level-side-round")
     val frontRound = animateSwitch(reading.frontLevel, scheme.defaultSpatialSpec(), label = "level-front-round")
-    val check = animateSwitch(reading.level, scheme.fastSpatialSpec(), label = "level-check")
     val sideLevel = animateSwitch(reading.sideLevel, scheme.defaultEffectsSpec(), label = "level-side-colors")
     val frontLevel = animateSwitch(reading.frontLevel, scheme.defaultEffectsSpec(), label = "level-front-colors")
     val level = animateSwitch(reading.level, scheme.defaultEffectsSpec(), label = "level-colors")
     return remember {
-        LevelMotion(side, front, downX, downY, standing, sideRound, frontRound, check, sideLevel, frontLevel, level)
+        LevelMotion(side, front, downX, downY, standing, sideRound, frontRound, sideLevel, frontLevel, level)
     }
 }
 

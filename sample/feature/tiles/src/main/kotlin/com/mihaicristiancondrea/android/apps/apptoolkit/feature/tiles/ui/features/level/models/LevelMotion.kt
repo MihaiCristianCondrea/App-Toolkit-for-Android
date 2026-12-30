@@ -28,7 +28,6 @@ import androidx.compose.runtime.getValue
  * @property standing How far the bubble is on its way to the liquid below a horizon, from 0 to 1.
  * @property sideRound How far the upper tube has lost its corners.
  * @property frontRound How far the side tube has lost its corners.
- * @property check How large the check is.
  * @property sideLevel How far the upper tube has the colours of a level side.
  * @property frontLevel How far the side tube has them.
  * @property level How far the vial has them.
@@ -42,7 +41,6 @@ internal class LevelMotion(
     standing: State<Float>,
     sideRound: State<Float>,
     frontRound: State<Float>,
-    check: State<Float>,
     sideLevel: State<Float>,
     frontLevel: State<Float>,
     level: State<Float>,
@@ -54,7 +52,6 @@ internal class LevelMotion(
     val standing: Float by standing
     val sideRound: Float by sideRound
     val frontRound: Float by frontRound
-    val check: Float by check
     val sideLevel: Float by sideLevel
     val frontLevel: Float by frontLevel
     val level: Float by level
