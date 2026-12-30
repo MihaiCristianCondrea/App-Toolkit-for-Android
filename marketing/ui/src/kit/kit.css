@@ -953,7 +953,7 @@ mnw-android-screen,
 .mc-table { display: flex; flex-direction: column; gap: 12px; }
 .mc-table h4 { margin: 0; font: 500 16px/24px var(--md-ref-typeface-plain); }
 .mc-table__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-.mc-swatch { grid-column: span 2; min-width: 0; min-height: 104px; padding: 16px; border: 0; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: start; cursor: pointer; }
+.mc-swatch { grid-column: span 2; min-width: 0; min-height: 104px; padding: 16px 12px; border: 0; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-align: start; cursor: pointer; }
 .mc-swatch:first-child { grid-column: 1 / -1; min-height: 140px; border-radius: 28px 28px 8px 8px; }
 .mc-swatch:nth-last-child(-n+2) { grid-column: span 3; }
 .mc-swatch:nth-last-child(2) { border-bottom-left-radius: 28px; }
@@ -1139,7 +1139,7 @@ mnw-android-screen,
 
 /* Android's system palettes in Material Colors (AndroidToneStrip.kt). */
 .mc-strip { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }
-.mc-tone { flex: 0 0 116px; min-height: 104px; padding: 16px; border: 0; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font: inherit; cursor: pointer; }
+.mc-tone { flex: 0 0 116px; min-height: 104px; padding: 16px 12px; border: 0; border-radius: 8px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font: inherit; cursor: pointer; }
 .mc-tone:first-child { border-radius: 28px 8px 8px 28px; }
 .mc-tone:last-child { border-radius: 8px 28px 28px 8px; }
 .mc-tone:focus-visible { outline: 3px solid var(--md-sys-color-primary); outline-offset: -3px; }

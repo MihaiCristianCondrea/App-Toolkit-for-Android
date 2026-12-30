@@ -420,7 +420,7 @@ try {
     await page.waitForFunction(hex => document.querySelector('.mc-sheet__feedback').textContent === `Copied ${hex}`, primaryHex);
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), primaryHex);
     // The component must reflow inside a narrow sheet, independent of the preview's fixed phone frame.
-    for (const width of [320, 430, 560]) {
+    for (const width of [320, 411, 430, 560]) {
       await page.locator('.mc-sheet').evaluate((el, width) => { el.style.width = `${width}px`; }, width);
       assert.equal(await page.locator('.mc-sheet__body').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
       assert.equal(await page.locator('.mc-swatch').evaluateAll(nodes => nodes.every(el => el.scrollWidth <= el.clientWidth + 1)), true);

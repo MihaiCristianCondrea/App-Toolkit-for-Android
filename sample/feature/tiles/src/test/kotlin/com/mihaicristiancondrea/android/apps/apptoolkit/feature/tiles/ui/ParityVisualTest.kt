@@ -33,11 +33,15 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.graphics.drawable.toDrawable
@@ -88,6 +92,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views
 import io.mockk.mockk
 import java.io.File
 import kotlinx.collections.immutable.persistentListOf
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -174,6 +179,15 @@ class ParityVisualTest {
     @Test fun materialColorsDark() = render("material-colors-dark", dark = true, dialog = true) { MaterialColorsSheet() }
     @Test @Config(sdk = [36], qualifiers = "w360dp-h1700dp")
     fun materialColorsNarrow() = render("material-colors-narrow", dark = false, dialog = true) { MaterialColorsSheet() }
+    /** Three columns just fit this width, which many phones have, so no name may break inside a word. */
+    @Test @Config(sdk = [36], qualifiers = "w411dp-h957dp")
+    fun materialColorsPhone() {
+        render("material-colors-phone", dark = true, dialog = true) { MaterialColorsSheet() }
+        val lines = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithText("BACKGROUND", useUnmergedTree = true)
+            .performSemanticsAction(SemanticsActions.GetTextLayoutResult) { action -> action(lines) }
+        assertEquals(1, lines.single().lineCount)
+    }
     @Test @Config(sdk = [36], qualifiers = "w840dp-h900dp")
     fun materialColorsWide() = render("material-colors-wide", dark = false, dialog = true) { MaterialColorsSheet() }
     @Test fun nothingFound() = render("nothing-found", dark = false) { NothingFoundSearch() }

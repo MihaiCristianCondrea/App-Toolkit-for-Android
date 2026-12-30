@@ -84,7 +84,9 @@ internal fun ColorSwatch(
         border = if (selected) BorderStroke(width = 3.dp, color = contentColor) else null,
     ) {
         Column(
-            modifier = Modifier.heightIn(min = if (hero) 140.dp else 104.dp).padding(MaterialTheme.spacing.large),
+            modifier = Modifier
+                .heightIn(min = if (hero) 140.dp else 104.dp)
+                .padding(horizontal = MaterialTheme.spacing.medium, vertical = MaterialTheme.spacing.large),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(name.uppercase(Locale.ENGLISH), style = MaterialTheme.typography.labelMedium)
