@@ -22,7 +22,14 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+
+/** Vertical spacer with an explicit [height], such as any token from [MaterialTheme.spacing]. */
+@Composable
+fun VerticalSpacer(height: Dp) {
+    Spacer(modifier = Modifier.height(height))
+}
 
 /** Vertical spacer using [MaterialTheme.spacing]'s `extraTiny` step (2dp by default). */
 @Composable

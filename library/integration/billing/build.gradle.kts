@@ -35,9 +35,26 @@ android {
     defaultConfig {
         minSdk = versioning.minSdk
     }
+
+    testOptions {
+        unitTests.isIncludeAndroidResources = true
+        unitTests.all { test ->
+            // Robolectric reaches into these JDK internals; newer JDKs close them by default.
+            test.jvmArgs(
+                "--add-opens=java.base/java.io=ALL-UNNAMED",
+                "--add-opens=java.base/java.lang=ALL-UNNAMED",
+                "--add-opens=java.base/java.util=ALL-UNNAMED",
+                "--add-exports=java.base/jdk.internal.access=ALL-UNNAMED",
+            )
+        }
+    }
 }
 
 dependencies {
     api(project(":library:core:common"))
     api(libs.android.billing)
+
+    // The tests that open Google's own screens run on Robolectric under JUnit 4.
+    testImplementation(libs.androidx.test.ext.junit)
+    testRuntimeOnly(libs.test.junit.vintage.engine)
 }

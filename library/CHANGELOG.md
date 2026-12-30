@@ -12,7 +12,8 @@
 - `IssueReporterShakeManager` is now `ShakeToReportLauncher` in `feature.issuereporter.ui.launchers`, and `SeasonalThemeManager` is `SeasonalThemeInstaller`.
 - `ReviewRepository` has a new function, `withRequestLock`. An app with an implementation of its own adds it, for example with a `Mutex`.
 - Constants left their companion objects: read `ItemListExposureConstants` (`core.ui.constants`) instead of `ItemListExposure.SETTLE_MILLIS` and `MIN_VISIBLE_FRACTION`. `NativeAdLoaderClient.Default` and `NativeAdCache.DefaultMaxAdAge` are internal; both are still what you get by default.
-- Parts that nothing used are removed: `SearchTopAppBar`, `rememberCollapsedTopAppBarState`, `BasicFullScreenDialog`, `NonLazyGrid`, `HorizontalSpacer`, `VerticalSpacer`, the system bar spacers other than `NavigationBarSpacer`, `collectDataStoreState`, `persistChanges`, `getApplicationInfoCompat`, `ProvideRequestInAppReview` and `ProvideInAppUpdateRepository`. The migration guide says what to use instead.
+- `LocalBesideNavigationTransitions` is now `LocalBesideNavigationTitleMotion` and holds a `BesideNavigationTitleMotion` instead of a `SharedTransitionScope`. An app that only uses `besideNavigationTitle()` changes nothing.
+- Parts that nothing used are removed: `SearchTopAppBar`, `rememberCollapsedTopAppBarState`, `BasicFullScreenDialog`, `NonLazyGrid`, the system bar spacers other than `NavigationBarSpacer`, `collectDataStoreState`, `persistChanges`, `getApplicationInfoCompat`, `ProvideRequestInAppReview` and `ProvideInAppUpdateRepository`. The migration guide says what to use instead.
 
 ### Added
 
@@ -33,6 +34,7 @@
 
 ### Fixed
 
+- `ShellHost` no longer puts an app's screens inside a shared transition. Compose laid every screen out twice because of it, and a lazy list could crash in that second pass with "measure is called on a deactivated node". The app bar titles beside a rail or drawer still grow and shrink into one another. A shared transition of your own around a lazy list can still crash, because Compose UI 1.13.1 has not fixed it.
 - The end of a tab no longer sits under the system's back, home and recents buttons once the bottom bar has hidden. Apps can remove their own `navigationBarsPadding()` for it.
 - A review that the person asks for and an automatic one no longer overlap when an app uses its own `ReviewRepository`.
 - A text in a `GroupedGrid` cell is no longer cut when the width of the row does not divide evenly between its cells.

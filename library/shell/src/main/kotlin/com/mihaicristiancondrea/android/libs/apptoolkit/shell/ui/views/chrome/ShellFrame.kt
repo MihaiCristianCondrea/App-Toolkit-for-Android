@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.views.chrome
 
-import androidx.compose.animation.SharedTransitionLayout
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.foundation.layout.Box
@@ -48,12 +47,13 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.ShellNavigator
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTransitions
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTitleMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellLayout
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.DrawerEntry
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.BesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.BesideNavigationTitleMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.FrameScrollTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellFrame
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions.LocalShellSettings
@@ -79,8 +79,8 @@ import kotlinx.coroutines.flow.collectLatest
  *   stack above.
  * - The callbacks are the same objects on every navigation, so the items of the rail and the drawer
  *   can skip.
- * - The title host is always there, so a window that crosses from one layout to another keeps what it
- *   shows.
+ * - The space beside the navigation is always there, so a window that crosses from one layout to
+ *   another keeps what it shows.
  */
 @Composable
 internal fun ShellFrame(
@@ -128,6 +128,8 @@ internal fun ShellFrame(
             null
         }
     }
+
+    val titleMotion = remember { BesideNavigationTitleMotion() }
 
     val callbacks = remember(navigator, state, context, focusManager, keyboardController) {
         NavigationCallbacks(
@@ -199,14 +201,12 @@ internal fun ShellFrame(
                     .weight(1f)
                     .then(if (framed) Modifier.consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Start)) else Modifier),
             ) {
-                SharedTransitionLayout(Modifier.fillMaxSize()) {
-                    CompositionLocalProvider(
-                        LocalShellFrame provides state,
-                        LocalBesideNavigation provides besideNavigation,
-                        LocalBesideNavigationTransitions provides this,
-                        content = content,
-                    )
-                }
+                CompositionLocalProvider(
+                    LocalShellFrame provides state,
+                    LocalBesideNavigation provides besideNavigation,
+                    LocalBesideNavigationTitleMotion provides titleMotion,
+                    content = content,
+                )
             }
         }
         if (framed && layout.mode == ShellLayoutMode.Rail) {

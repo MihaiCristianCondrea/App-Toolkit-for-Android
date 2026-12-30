@@ -22,7 +22,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+
+/** Horizontal spacer with an explicit [width], such as any token from [MaterialTheme.spacing]. */
+@Composable
+fun HorizontalSpacer(width: Dp) {
+    Spacer(modifier = Modifier.width(width))
+}
 
 /** Horizontal spacer using [MaterialTheme.spacing]'s `extraTiny` step (2dp by default). */
 @Composable

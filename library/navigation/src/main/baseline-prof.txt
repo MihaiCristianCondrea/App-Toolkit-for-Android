@@ -7,7 +7,7 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigatorKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalArticleTopBarHostKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellGraphKt;
@@ -267,8 +267,8 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/L
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalArticleTopBarHostKt;->getLocalArticleTopBarHost()Landroidx/compose/runtime/ProvidableCompositionLocal;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;->getLocalBesideNavigation()Landroidx/compose/runtime/ProvidableCompositionLocal;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;-><clinit>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;->getLocalBesideNavigationTransitions()Landroidx/compose/runtime/ProvidableCompositionLocal;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;->getLocalBesideNavigationTitleMotion()Landroidx/compose/runtime/ProvidableCompositionLocal;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt;-><clinit>()V

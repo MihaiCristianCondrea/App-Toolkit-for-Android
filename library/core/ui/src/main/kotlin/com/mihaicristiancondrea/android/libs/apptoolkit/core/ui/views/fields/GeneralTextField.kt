@@ -166,7 +166,7 @@ fun GeneralTextField(
             label = null,
             placeholder = placeholder,
             supportingText = null,
-            leadingIcon = leadingIcon ?: SearchLeadingIcon,
+            leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search),
             leadingIconContentDescription = leadingIconContentDescription,
             trailingIcon = trailingIcon,
             trailingIconContentDescription = trailingIconContentDescription,
@@ -255,7 +255,7 @@ fun GeneralTextField(
         label = label,
         placeholder = placeholder,
         supportingText = errorText ?: supportingText,
-        leadingIcon = leadingIcon ?: SearchLeadingIcon.takeIf {
+        leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search).takeIf {
             style == GeneralTextFieldStyle.SearchOutlined
         },
         leadingIconContentDescription = leadingIconContentDescription,
@@ -380,7 +380,7 @@ fun GeneralTextField(
         label = label,
         placeholder = placeholder,
         supportingText = errorText ?: supportingText,
-        leadingIcon = leadingIcon ?: SearchLeadingIcon.takeIf {
+        leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search).takeIf {
             style == GeneralTextFieldStyle.SearchOutlined
         },
         leadingIconContentDescription = leadingIconContentDescription,
@@ -464,6 +464,3 @@ fun GeneralTextField(
         }
     }
 }
-
-/** What a search field leads with when its caller names no icon of its own. */
-private val SearchLeadingIcon: IconSource = IconSource.Vector(imageVector = Icons.Outlined.Search)

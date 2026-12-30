@@ -90,10 +90,10 @@ flowchart TD
 
 ### Duplicate purchase-query callbacks
 
-Cleaner issue `05c41df9eee5b548ee99decabc40eb68` reports `Already resumed` from `BillingRepository.processPastPurchases` after a `SERVICE_UNAVAILABLE` timeout. This is a Toolkit callback-to-coroutine defect, separate from the unresolved proxy-activity crash below. The published `3.0.0-pre12` billing AAR still contains the unguarded continuation resume.
+Cleaner issue `05c41df9eee5b548ee99decabc40eb68` reports `Already resumed` from `BillingRepository.processPastPurchases` after a `SERVICE_UNAVAILABLE` timeout. This is a Toolkit callback-to-coroutine defect, separate from the purchase-screen crash below. The published `3.0.0-pre12` billing AAR still contains the unguarded continuation resume.
 
 The local fix guards every SDK callback inside `DefaultBillingRemoteDataSource` with its private `awaitBillingCallback` helper for connection setup, purchase queries, product queries, consumption, and acknowledgement. Each request attempt accepts its first callback atomically and ignores duplicates and callbacks after cancellation. It preserves the first response and existing retry policy. Regression tests in `DefaultBillingRemoteDataSourceTest` cover duplicate timeout responses, concurrent responses, cancellation, and isolation between retries. Consumers need a newly published Toolkit version containing this fix; an app version increase alone does not establish that it has shipped. See [the incident report](../../../docs/crashes/fixed/billing-duplicate-callback/README.md).
 
 Billing client and callback behavior is compatibility-sensitive to Play Billing Library upgrades.
 
-The reported `ProxyBillingActivity.onCreate` null-`PendingIntent` crash remains unresolved. Expanded `configChanges` overrides currently present in the working tree are an unverified proposal, not a demonstrated fix. This module refactoring does not resolve that SDK crash. See [SDK activity crash investigation](../../../docs/crashes/open/billing-proxy-activity-null-intent/README.md) for the bytecode evidence, limits of existing safeguards, and consumer validation requirements.
+Up to Play Billing 9.1.0, `ProxyBillingActivity` crashed the app when it opened without a purchase to show. Play Billing 9.2.1, which this module uses, closes the screen instead, and `ProxyBillingActivityTest` checks it. The extra `configChanges` in this module's manifest did not fix that crash. Test a real purchase before you remove them. See [the crash record](../../../docs/crashes/fixed/billing-proxy-activity-null-intent/README.md).
