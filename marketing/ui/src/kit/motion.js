@@ -25,8 +25,8 @@ class SprungDirective extends AsyncDirective {
       const old = this.#springs.get(key);
       const to = target.to ?? old?.to ?? 0;
       const { value, velocity, rests } = old ?? { value: target.from ?? to, velocity: 0, rests: true };
-      const there = target.jump?.(values) || (rests && Math.abs(to - value) < NEAR);
-      this.#springs.set(key, there ? { value: to, to, velocity: 0, rests: true } : { value, to, velocity, rests: false });
+      const there = target.jump?.(values) || (rests && old?.setup === target.setup && Math.abs(to - value) < NEAR);
+      this.#springs.set(key, there ? { value: to, to, velocity: 0, rests: true, setup: target.setup } : { value, to, velocity, rests: false, setup: target.setup });
     }
     this.#run();
     return draw(this.#values());
@@ -48,7 +48,7 @@ class SprungDirective extends AsyncDirective {
         const { to } = state;
         const next = stepSpring(spring(name), state, to, seconds);
         const rests = Math.abs(next.value - to) < 0.0005 && Math.abs(next.velocity) < 0.01;
-        this.#springs.set(key, rests ? { value: to, to, velocity: 0, rests } : { ...next, to, rests });
+        this.#springs.set(key, { ...(rests ? { value: to, velocity: 0 } : next), to, rests, setup: state.setup });
       }
       this.#frame = 0;
       this.setValue(this.draw(this.#values()));
@@ -72,8 +72,8 @@ class SprungDirective extends AsyncDirective {
  * `sprung({ width: { to: 88, spring: "defaultSpatial" } }, ({ width }) => html`…`, still)`.
  *
  * A target takes `from`, where it starts the first time, and `jump`, which puts it there at once when the numbers it is
- * given say so. One without `to` keeps the place it was going to. A `still` drawing, and one for a reader who wants less
- * motion, shows the targets.
+ * given say so. One without `to` keeps the place it was going to. A small step is a finger's and is followed at once,
+ * unless its `setup` changed with it. A `still` drawing, and one for a reader who wants less motion, shows the targets.
  */
 export const sprung = directive(SprungDirective);
 

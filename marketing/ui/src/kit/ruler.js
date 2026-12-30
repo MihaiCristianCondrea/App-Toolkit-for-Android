@@ -124,7 +124,8 @@ export function rulerDialog(s, set, header) {
       if (!held) return;
       const [from, to] = linesOf(held);
       e.currentTarget.dataset.unit = held;
-      e.currentTarget.dataset.line = Math.abs(fraction - from) < Math.abs(fraction - to) ? "start" : "end";
+      const holdsStart = from === to ? fraction < from : Math.abs(fraction - from) < Math.abs(fraction - to);
+      e.currentTarget.dataset.line = holdsStart ? "start" : "end";
       e.currentTarget.setPointerCapture(e.pointerId);
     }
     const { unit, line } = e.currentTarget.dataset;
@@ -144,7 +145,7 @@ export function rulerDialog(s, set, header) {
     })),
     "reading inches": { to: Number(shown.units === "imperial"), spring: "slowEffects" },
     back: { to: Number(shown.fromEnd), spring: "defaultSpatial" },
-    ...Object.fromEntries(Object.keys(UNITS).flatMap((unit) => linesOf(unit).map((to, i) => [`${unit} ${i ? "to" : "from"}`, { to, spring: "slowEffects" }]))),
+    ...Object.fromEntries(Object.keys(UNITS).flatMap((unit) => linesOf(unit).map((to, i) => [`${unit} ${i ? "to" : "from"}`, { to, spring: "slowEffects", setup: JSON.stringify([advanced, synced, own.units]) }]))),
     scale: { to: shown.scale, spring: "defaultSpatial" },
     range: { to: advanced ? 1 : 0, spring: "defaultEffects" },
     sixteenths: { to: shown.steps >= 16 ? 1 : 0, spring: "defaultSpatial" },

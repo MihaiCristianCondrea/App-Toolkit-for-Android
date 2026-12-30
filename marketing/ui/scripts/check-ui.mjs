@@ -758,6 +758,12 @@ try {
   await rulersOut(88,88);
   assert.deepEqual([...new Set(await page.evaluate(pickInPage,['cm','right']))],[0]);
   await page.emulateMedia({reducedMotion:null});checks++;
+  // Two range lines at the far end can still be pulled apart: a press before them takes the start line.
+  await openMeasure('ruler',{rulerAdvanced:true,rulerStart:1,rulerEnd:1});
+  await rulersOut(88,88);
+  await rulerReads('metric',0);
+  await dragRuler('left',.4);
+  await rulerReads('metric',.6);checks++;
   await openMeasure('protractor');
   await page.locator('.measure-body .tk-slider input').focus();
   await page.keyboard.press('ArrowRight');
