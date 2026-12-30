@@ -16,33 +16,24 @@ Material Next also draws the app's shell: its Android preview (`definePreviewApp
 | `icons`        | `app: /logos/icon.svg` (launcher), `logo: /logos/app_logo.svg` (`R.drawable.app_logo`)  | Hub; drawer header                                                  |
 | `fonts`        | Google Sans Flex from `fonts/GoogleSansFlex.ttf`; Material Symbols Outlined and Rounded | `--md-ref-typeface-brand` / `-plain`, `loadFonts()`                 |
 | `colors`       | The `theme/palettes.css` palettes in picker order; `yellow` is the default              | Palette pickers, prototype and gallery defaults                     |
-| `destinations` | Quick Tools, Measure (`numbers`), Apps; `toolkitFooter()`; `overflow: [supportUs()]`    | The Android preview                                                 |
+| `destinations` | Quick Tools, Measure (`numbers`), Play & Decide; the footer and menu of `TOOLKIT`       | The Android preview                                                 |
 | `links`        | Repository, privacy policy, code of conduct                                             | Hub drawer                                                          |
 
 Everything else derives from it: `APP` (the shell declaration screens pass to `previewScreen()`), `PRODUCT_CONFIG` (which adds only what the hub alone shows: motion stories, specs, the release), `PALETTES`, `loadFonts()`, and `asset()` / `setAssetBase()`, which move the identity's logo and fonts with every other asset. The assets themselves stay in `public/`.
 
-### Migration notes
+## Toolkit pages
 
-From `src/kit/app.js` and the old `PRODUCT_CONFIG` (before Material Next `0.0.9`):
-
-- `import {APP} from "../kit/app.js"` becomes `import {APP} from "../config/identity.js"`; `kit/app.js` is gone.
-- `PRODUCT_CONFIG` no longer carries `id`, `name`, `icon`, `logo`, `privacyUrl`, `codeOfConductUrl` or `repositoryUrl` of its own: it spreads `IDENTITY.product`. The unused `badges`, `categories`, `tiers`, `featuredScreenIds`, `buildNumber`, `headline` and `description` fields were removed, as were the theme defaults nothing read (`defaultPalette` is `IDENTITY.defaultPalette`).
-- `PALETTES` (`src/controls.js`) is `IDENTITY.palettes`; add a palette to the identity, next to its CSS.
-- `--md-ref-typeface-brand` and `--md-ref-typeface-plain` are no longer in `theme/base.css`: the identity sets them when `theme/index.js` loads.
-- The drawer's mark resolves when the drawer draws, so `setAssetBase()` after import (Remotion) now moves it too.
-- The drawer footer and overflow are Material Next's `toolkitFooter()` and `supportUs()`, the library's own entries.
-
-Android Insider ports the same way: its identity declares its name, icons, fonts, palettes and tabs, and `drawer: {footer: toolkitFooter()}, overflow: [supportUs()]` as its `AppNavigationGraph.kt` does; the App Toolkit shell, rails, drawers and sheets come with Material Next.
+`src/config/toolkit.js` declares what App Toolkit itself gives the app, with Material Next's `defineToolkit()`: onboarding, settings and its pages, help, support and the changelog sheet, and the drawer and menu entries that open them. It holds only what is the sample's own: its version, palettes, permissions and onboarding pages. The questions and the changelog come from the app: `npm run content` writes `src/config/android-content.js`. Add or change such a page in Material Next, not here.
 
 ## Dependencies
 
-It uses Material Next `0.2.x` from npm and needs Node.js 24. The gallery opens each screen in the same page; `screen.html` remains for captures and direct links. Gallery cards start without device frames. Opening screen detail shows a frame automatically, while an explicit `frame=none` URL stays frameless.
+It uses Material Next `0.3.x` from npm and needs Node.js 24. The gallery opens each screen in the same page; `screen.html` remains for captures and direct links. Gallery cards start without device frames. Opening screen detail shows a frame automatically, while an explicit `frame=none` URL stays frameless.
 
-Shared frames and badges are copied from the installed package into ignored `public/material-next/` before development, builds and browser QA. Google Sans Flex is copied from the Android design system so the preview uses the same font file as the app. Logos, illustrations and shapes come from `marketing/assets/`.
+Shared frames and badges are copied from the installed package into ignored `public/material-next/` before development, builds and browser QA. Google Sans Flex is copied from the Android design system so the preview uses the same font file as the app. Logos, app icons, illustrations and shapes come from `marketing/assets/`.
 
 ## Entry Points
 
-* `index.html` (`src/gallery-page.js`) - Showcase hub with Quick Tools, Measure, Play & Decide and Apps, without category filters.
+* `index.html` (`src/gallery-page.js`) - Showcase hub with the tabs and the toolkit pages, without category filters.
 * `screen.html` (`src/screen-page.js`) - Live interactive device frame (`Phone`, `Fold`, `Desktop`) with palette, contrast, light/dark mode, and per-screen state controls.
 * `motion.html` (`src/motion-page.js`) - Material 3 Expressive spatial and effects springs playground and the 35 `MaterialShapes` polygon masks.
 * `specs.html` (`src/specs-page.js`) - Extracted App Toolkit color palettes, Google Sans Flex typography scale, and Compose-to-Web component mapping.
@@ -55,7 +46,7 @@ The drawer, rail and overflow menu are screen state like any other (`drawerOpen`
 
 `screen.html?id=numbers&window=fold&theme=dark&frame=device&panel=none` renders only the screen and frame. `mode=compare&compare=theme|nav|palette|frame` opens a comparison. Palette and theme, window size, frame, system navigation and screen-specific controls are available in the inspector.
 
-The browser check exercises all three screens in light and dark at phone, fold and desktop sizes, closed desktop navigation, interactive sheets, comparison and the public embed entry point, and mounts every screen, preset, sheet and navigation surface the way videos do (without `set()`) to catch anything that needs it. It checks the web migration; Android screenshot parity remains a separate campaign check.
+The browser check exercises every screen in light and dark at phone, fold and desktop sizes, each state of the tabs, closed desktop navigation, interactive sheets, comparison and the public embed entry point, and mounts every screen, preset, sheet and navigation surface the way videos do (without `set()`) to catch anything that needs it. It checks the web migration; Android screenshot parity remains a separate campaign check.
 
 ## 3D device
 
@@ -63,9 +54,13 @@ The phone is Material-Next's own Pixel 9 Pro XL, drawn in 3D by `<mnw-device-fra
 
 ## Translated Screens (`src/screens/`)
 
-* `quick-tools.js` - `QuickToolsScreen.kt` (live sensor and torch widgets, Water Eject under Hardware & sound, Breathe, and Material Colors as the last section).
-* `play.js` - `PlayScreen.kt` (the Decision Wheel, Random Number, Coin Flip and Dice Roll).
-* `numbers.js` - `MeasureScreen.kt`: icon-led sections, ruler and protractor previews, live conversion and per-person bill readouts, Counter controls and Reaction Test. Grouped cards keep 28dp outer and 8dp inner corners; each opens its existing Compose-style tool surface.
+* `quick-tools.js` - `QuickToolsScreen.kt`: live sensor and torch widgets, Water Eject, Breathe, Material Colors, then More apps.
+* `numbers.js` - `MeasureScreen.kt`: ruler and protractor previews, live conversion and per-person bill readouts, Counter and Reaction Test.
+* `play.js` - `PlayScreen.kt`: the Decision Wheel, Random Number, Coin Flip, Dice Roll and the Bell.
+
+A screen lists its sections and states, and the rest is shared. `config/catalog.js` holds every tool once, with its defaults. `kit/workspace.js` draws a tab: the search over the tools of all tabs, loading, failure, the empty catalogue and the sheet a tool opens. `kit/live-widgets.js`, `kit/measure-widgets.js` and `kit/play-widgets.js` draw the cards, and `toolHeader` in `kit/components.js` is the top of every tool: its shape, name, summary and close button, in sheets and in the full-screen Ruler and Protractor. A new tool goes in the catalogue, one of the widget files and a screen's sections.
+
+Cards, section titles and swatches enter one after another with Material Next's `entrance()`.
 
 ## Opening the hub
 
@@ -78,7 +73,8 @@ npm install
 npm run dev      # sync assets and start Vite dev server
 npm run build    # sync assets and build production bundle to dist/
 npm run qa       # sync assets, check the tool card colours and run browser checks (CHROMIUM_PATH can select a local Chromium)
-npm run palettes # regenerate src/theme/palettes.css from Kotlin Color.kt files
+npm run palettes # regenerate src/theme/palettes.css from Kotlin Color.kt files, and Android's system tones
+npm run content  # regenerate the help questions and the changelog from the sample app
 npm run tool-cards # regenerate src/kit/tool-cards.css from ToolCardDefaults.kt
 ```
 
@@ -102,13 +98,13 @@ The web ruler uses a simulated 160 dpi baseline adjusted by calibration, not a m
 
 Bill Splitter supports USD, EUR, GBP, RON (lei), JPY and INR. Currency selects the denomination, without exchange conversion, and updates the sheet and overview together. JPY uses whole-yen inputs and rounding; other currencies use two decimal places. Include tip toggles the animated percentage controls and preserves the chosen percentage when disabled.
 
-Measure uses the shared shell search bar to filter tool names and descriptions. Protractor now opens full-screen like Surface Ruler, with the straight edge on the left in portrait and the bottom in landscape, a draggable angle arm and a keyboard-accessible slider. This is an approved web redesign rather than the current Compose sheet arrangement.
+Protractor opens full-screen like Surface Ruler, with the straight edge on the left in portrait and the bottom in landscape, a draggable angle arm and a keyboard-accessible slider. This is an approved web redesign rather than the current Compose sheet arrangement.
 
 Unit Converter pairs two editable value cards with full unit names, category icons and a swap action that preserves the quantity. Protractor adds angle classification, a highlighted sector and 0/45/90/180-degree presets.
 
 Protractor docks its controls beside the dial in landscape and below it in portrait. Converter unit selectors use Material Web select popovers; the swap action uses a momentary button with keyboard focus indication.
 
-Navigation now has Quick Tools, Measure and Play & Decide. The existing Chance tools live under Play & Decide. The components page is a debug page in the app, so the kit does not draw it. Quick Tools ends with a "More apps" carousel of outlined app cards, hidden while searching; the app draws the same carousel with the library's `AppShowcase`. Water Eject is an explicit-start 165 Hz sine tone with a 30-second limit; Stop, sheet dismissal, leaving the screen or hiding the page stop audio and release its context. The feature is a marketing web prototype, with no water-damage-repair guarantee. Finger chooser and team maker are not implemented.
+The components page is a debug page in the app, so the kit does not draw it. Quick Tools ends with a "More apps" carousel, hidden while searching; the app draws the same carousel with the library's `AppShowcase`. Water Eject is an explicit-start 165 Hz sine tone with a 30-second limit; Stop, sheet dismissal, leaving the screen or hiding the page stop audio and release its context. The feature is a marketing web prototype, with no water-damage-repair guarantee. Finger chooser and team maker are not implemented.
 
 Decision Wheel accepts 2–12 directly editable choices, one per line. Spinning locks edits until the chosen segment settles; reduced motion shows the result without a prolonged spin. Water Eject uses expanding rings with a reduced-motion fallback and fills its section row.
 
@@ -118,7 +114,7 @@ Decision Wheel no longer has preset chips. Morse & SOS has one message field, pr
 
 ## Native ad previews
 
-The prototype's Show ads switch reveals one shared sponsored-content layout on each overview: Quick Tools after Sensors, Measure between Convert & split and Count & time, and Play & Decide below Chance. Search hides these previews. They are static layout samples, not live ad requests, and are absent when Show ads is off. The card uses the sponsored palette (`--tk-sponsored-*`), a muted rosewood that no tool uses and that is not Material's error colour, so an ad does not look like a tool or like SOS.
+The prototype's Show ads switch reveals one shared sponsored-content layout on each overview: Quick Tools after Light & signals, Measure between Convert & split and Count & time, and Play & Decide below Chance. Search hides these previews. They are static layout samples, not live ad requests, and are absent when Show ads is off. The card uses the sponsored palette (`--tk-sponsored-*`), a muted rosewood that no tool uses and that is not Material's error colour, so an ad does not look like a tool or like SOS.
 
 ## Bell design preview
 

@@ -57,7 +57,7 @@ function rulerReading(units, mm) {
   const metric = `${mm.toFixed(1)} mm`, imperial = `${(mm / 25.4).toFixed(2)} in`;
   return html`<div class="measure-display" aria-live="polite">${units === 'imperial' ? imperial : metric}</div>${units === 'both' ? html`<div class="measure-ruler__secondary">${imperial}</div>` : nothing}`;
 }
-export function rulerDialog(s,set,close) {
+export function rulerDialog(s,set,header) {
   const win = windowOf(s.window);
   const width = s.rulerWidth ?? win.width, height = s.rulerHeight ?? win.height, landscape = width > height;
   const length = landscape ? width : height, cross = landscape ? height : width;
@@ -100,12 +100,11 @@ export function rulerDialog(s,set,close) {
     : `left:${edges.has('start') ? RULER_STRIP : 0}px;right:${edges.has('end') ? RULER_STRIP : 0}px;top:0;bottom:0`;
   const [first, second] = landscape ? ['Top', 'Bottom'] : ['Left', 'Right'];
   const [zeroFirst, zeroSecond] = landscape ? ['Left', 'Right'] : ['Top', 'Bottom'];
-  const closeButton = html`<md-icon-button aria-label="Close" @click=${close}><md-icon>close</md-icon></md-icon-button>`;
   // One panel for both modes: title, switch and reading stay put; the settings unfold under them. In simple mode the
   // panel lets drags through to the ruler, apart from its controls.
   const panel = html`
     <div class="measure-ruler__panel" style=${inset} ?data-advanced=${advanced}>
-      <div class="measure-ruler__bar"><h3>Surface Ruler</h3>${closeButton}</div>
+      ${header}
       ${choice('Ruler mode', [['simple', 'Simple'], ['advanced', 'Advanced']], advanced ? 'advanced' : 'simple', v => set?.({ rulerAdvanced: v === 'advanced' }), true)}
       <div class="measure-ruler__card">${rulerReading(units, mm)}<p ?hidden=${advanced}>Drag anywhere to measure from zero</p></div>
       <div class="measure-ruler__settings" ?inert=${!advanced} aria-hidden=${!advanced}><div>
@@ -197,7 +196,7 @@ function reaction(s,set) {
   return html`<div class="measure-body measure-reaction" ${ref(el=>{if(el&&s.reactionAutoStart&&set)requestAnimationFrame(()=>{if(el.isConnected&&!rounds.has(el))startReaction(el,set);});})}><div class="measure-reaction__pad measure-reaction__pad--${phase}" role="button" aria-disabled=${!running} tabindex=${running?0:-1} aria-live="polite" @click=${tap} @keydown=${e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();tap(e);}}}><strong>${label}</strong>${phase==='result'?html`<md-assist-chip label=${last<200?'Lightning ⚡':last<=250?'Fast 🚀':last<=350?'Average 👍':'Relaxed ☕'}></md-assist-chip>`:nothing}</div><div class="measure-actions"><md-filled-button ?disabled=${running} @click=${start}><md-icon slot="icon">play_arrow</md-icon>${phase==='idle'?'Start':running?'In progress…':'Try again'}</md-filled-button>${history.length?html`<md-outlined-button @click=${e=>{stopRound(e.currentTarget.closest('.measure-reaction'));set?.({reactionPhase:'idle',reactionHistory:[],reactionBest:0,reactionAverage:0,reactionRound:0});}}><md-icon slot="icon">refresh</md-icon>Reset</md-outlined-button>`:nothing}</div>${s.reactionBest||history.length?html`<div class="measure-reaction__history"><div class="measure-summary"><b>Best: ${s.reactionBest} ms</b><span>Average: ${s.reactionAverage} ms</span></div>${history.length?html`<p>Round ${s.reactionRound??history.length} of 5</p><div class="measure-history-chips">${history.map(time=>html`<md-assist-chip label="${time} ms"></md-assist-chip>`)}</div>`:nothing}</div>`:nothing}</div>`;
 }
 
-export function protractorDialog(s,set,close) {
+export function protractorDialog(s,set,header) {
   const win=windowOf(s.window),width=s.protractorWidth??win.width,height=s.protractorHeight??win.height;
   const landscape=width>=650 || width>height;
   const angle=Math.max(0,Math.min(180,Number(s.protractorAngle??45))),cy=landscape?height:Math.max(140,(height-204)/2),cx=landscape?(width-320)/2:0,r=Math.max(60,landscape?Math.min((width-368)/2,height-144):Math.min(width-24,cy-144));
@@ -211,7 +210,7 @@ export function protractorDialog(s,set,close) {
       ${Array.from({length:181},(_,d)=>{const [x1,y1]=point(d,r),[x2,y2]=point(d,r-(d%10===0?20:d%5===0?12:6)),[tx,ty]=point(d,r-38);return svg`<line x1=${x1} y1=${y1} x2=${x2} y2=${y2} stroke="currentColor" opacity=${d%5?'.4':'1'}/>${d%(r<200?30:10)?nothing:svg`<text x=${Math.max(12,tx)} y=${landscape?Math.min(height-12,ty):ty} dominant-baseline="middle" text-anchor="middle" fill="currentColor">${d}</text>`}`;})}
       <path d=${landscape?`M${cx+r} ${cy}H${cx}L${x} ${y}`:`M0 ${cy-r}V${cy}L${x} ${y}`} fill="none" stroke="var(--md-sys-color-primary)" stroke-width="4"/><circle cx=${cx} cy=${cy} r="9" fill="var(--md-sys-color-primary)"/><circle cx=${x} cy=${y} r="8" fill="var(--md-sys-color-primary)" stroke="var(--md-sys-color-surface)" stroke-width="3"/>
     </svg>
-    <header><h3>Protractor</h3><md-icon-button aria-label="Close" @click=${close}><md-icon>close</md-icon></md-icon-button></header>
+    ${header}
     <div class="measure-protractor-controls measure-body"><div class="protractor-readout"><div><div class="measure-display" aria-live="polite">${angle}°</div></div><span class="protractor-kind">${angle===0?"Zero":angle<90?"Acute":angle===90?"Right angle":angle<180?"Obtuse":"Straight"}</span></div>${slider({value:angle,min:0,max:180,step:1,label:'Protractor angle',onInput:set&&(v=>set({protractorAngle:v}))})}<div class="protractor-presets">${[0,45,90,180].map(value=>html`<md-text-button aria-label="Set angle to ${value} degrees" @click=${()=>set?.({protractorAngle:value})}>${value}°</md-text-button>`)}</div></div>
   </div>`;
 }

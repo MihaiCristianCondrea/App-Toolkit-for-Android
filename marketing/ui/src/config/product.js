@@ -1,4 +1,5 @@
 import { IDENTITY } from "./identity.js";
+import { TOOLKIT_VERSION } from "./toolkit.js";
 
 /**
  * What only the marketing pages show about App Toolkit: the motion stories, the specs and the release. The
@@ -7,7 +8,7 @@ import { IDENTITY } from "./identity.js";
  */
 export const PRODUCT_CONFIG = {
   ...IDENTITY.product,
-  toolkitVersion: "3.0.0",
+  toolkitVersion: TOOLKIT_VERSION,
 
   theme: {
     defaultTheme: "system",

@@ -80,8 +80,6 @@ export const levelDial = (x = 0.4, y = -0.2, size = 96, { ring = true, edge = fa
   </svg>`;
 };
 
-const stat = (label, value) => html`<div class="tk-stat"><span class="tk-stat__label">${label}</span><span class="tk-stat__value">${value}</span></div>`;
-
 const MORSE = { S: "...", O: "---", E: ".", T: "-", A: ".-", N: "-.", I: "..", M: "--", H: "....", R: ".-.", L: ".-..", D: "-..", U: "..-", W: ".--", K: "-.-", G: "--.", C: "-.-.", B: "-...", F: "..-.", P: ".--.", J: ".---", Q: "--.-", V: "...-", X: "-..-", Y: "-.--", Z: "--..", " ": "/", 0:"-----", 1:".----", 2:"..---", 3:"...--", 4:"....-", 5:".....", 6:"-....", 7:"--...", 8:"---..", 9:"----." };
 /** Mirrors `MorseRepository.isSos`: the whole message spells SOS once case, whitespace and full stops are ignored. */
 const isSos = (text) => text.replace(/[\s.]/g, "").toUpperCase() === "SOS";
@@ -92,53 +90,9 @@ const toMorse = (text) => normalizeMorse(text).split(" ").map((word) => [...word
 /** Mirrors `formatMorseCode`: middle dots and minus signs, held together within a character by a word joiner. */
 const formatMorse = (code) => code.split(" ").map((group) => [...group].map((s) => (s === "." ? "\u00B7" : s === "-" ? "\u2212" : s)).join("\u2060")).join(" ");
 
-const roundShare = (value, mode) => (mode === "up" ? Math.ceil(value) : mode === "five" ? Math.ceil(value / 5) * 5 : value);
-
-/** Returns the template for `tool`, or null when the generic body in components.js should render. */
+/** The body of a tool that measures nothing and plays nothing. */
 export function extraToolBody(tool, state, onState) {
   switch (tool.id) {
-    case "bill_splitter": {
-      const bill = Number(state.billAmount ?? 100);
-      const tipPct = Number(state.tipPercent ?? 15);
-      const people = Math.max(1, Number(state.splitPeople ?? 4));
-      const mode = state.billRound || "exact";
-      const tip = (bill * tipPct) / 100;
-      const total = bill + tip;
-      const share = roundShare(total / people, mode);
-      return html`
-        <div class="tk-tool-interactive">
-          <div class="tk-result">
-            <span class="tk-result__label">Total per person</span>
-            <span class="tk-result__value">$${share.toFixed(2)}</span>
-            <div class="tk-stat-grid">
-              ${stat("Subtotal", `$${bill.toFixed(2)}`)} ${stat(`Tip (${tipPct}%)`, `$${tip.toFixed(2)}`)}
-              ${stat("Total bill", `$${total.toFixed(2)}`)} ${stat("Party split", `${people} ${people === 1 ? "person" : "people"}`)}
-            </div>
-          </div>
-          <md-outlined-text-field label="Bill subtotal ($)" type="number" style="width:100%" .value=${String(bill)}
-            @input=${(e) => onState({ billAmount: Number(e.target.value) || 0 })}></md-outlined-text-field>
-          <div class="tk-field">
-            <span class="tk-field__label">Tip</span>
-            <md-chip-set aria-label="Tip percentage">
-              ${[10, 15, 18, 20, 25].map((p) => html`<md-filter-chip label="${p}%" ?selected=${tipPct === p} @click=${() => onState({ tipPercent: p })}></md-filter-chip>`)}
-            </md-chip-set>
-          </div>
-          <div class="tk-split-stepper">
-            <span class="body-medium">Split between <strong>${people}</strong></span>
-            <div style="display:flex;gap:8px">
-              <md-filled-tonal-icon-button aria-label="Fewer people" @click=${() => onState({ splitPeople: Math.max(1, people - 1) })}><md-icon>remove</md-icon></md-filled-tonal-icon-button>
-              <md-filled-tonal-icon-button aria-label="More people" @click=${() => onState({ splitPeople: people + 1 })}><md-icon>add</md-icon></md-filled-tonal-icon-button>
-            </div>
-          </div>
-          <div class="tk-field">
-            <span class="tk-field__label">Round each share</span>
-            <md-chip-set aria-label="Rounding">
-              ${[["exact", "Exact"], ["up", "Round up"], ["five", "Round to $5"]].map(([id, label]) => html`<md-filter-chip label=${label} ?selected=${mode === id} @click=${() => onState({ billRound: id })}></md-filter-chip>`)}
-            </md-chip-set>
-          </div>
-        </div>`;
-    }
-
     case "compass": {
       const heading = Number(state.compassHeading ?? 312);
       return html`
@@ -177,7 +131,8 @@ export function extraToolBody(tool, state, onState) {
     case "flash_dimmer": {
       // FlashDimmerTool.kt: presets on the left (weight 3), a segmented level bar on the right (weight 2) that
       // follows the finger, 240dp tall. Level 0 is off; the maximum comes from the device (a Pixel 8 Pro has 45).
-      const max = Math.max(1, Number(state.flashMaxLevel ?? 5));
+      const max = Number(state.flashMaxLevel ?? 5);
+      if (max < 1) return html`<div class="tk-tool-interactive tk-tool-interactive--center"><span class="tk-pill tk-pill--single">Flashlight unavailable</span></div>`;
       const level = state.flashOn ? Math.min(Number(state.flashLevel ?? 3), max) : 0;
       if (max === 1) {
         // SimpleTorchControl: a torch that cannot dim is only on or off.
