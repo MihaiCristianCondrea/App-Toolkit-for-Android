@@ -43,7 +43,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.m
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
 import org.koin.compose.viewmodel.koinViewModel
 
-/** Describes the permissions in the host application's installed manifest. */
+/** Describes the permissions in the host application's installed manifest. A tap opens a permission's page on the web. */
 @Composable
 fun PermissionsScreen() {
     val viewModel: PermissionsViewModel = koinViewModel()

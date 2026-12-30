@@ -19,9 +19,12 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.dat
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.local.PermissionCatalogLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.PermissionLinks
 
 internal class DefaultPermissionsRepository(
     private val source: PermissionCatalogLocalDataSource,
+    private val links: PermissionLinks,
 ) : PermissionsRepository {
-    override suspend fun getPermissions(): List<Permission> = source.readPermissions()
+    override suspend fun getPermissions(): List<Permission> =
+        source.readPermissions().map { permission -> permission.copy(link = links.linkFor(permission.name)) }
 }

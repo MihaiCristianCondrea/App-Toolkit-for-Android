@@ -8,6 +8,7 @@ Displays the permissions Android reports for the host's installed manifest, incl
 
 - `PermissionCatalogLocalDataSource`, in `data/local`, reads the host package and resolves permission metadata through `PackageManager` on `DispatcherProvider.io`.
 - `PermissionsRepository` and `DefaultPermissionsRepository`, in `data/repositories`, expose the catalogue as `Permission` values from `data/models`, including entries whose metadata Android cannot resolve.
+- `PermissionLinks`, in `data/models`, holds the web page that explains each permission, with defaults the host can change. See [Permission links](#permission-links).
 - `PermissionsViewModel` loads the catalogue into `Loadable` and handles retry.
 - `PermissionsScreen` renders grouped, descriptive rows. Normal and runtime permissions have their existing localized headings. Other protection levels and unresolved permissions appear under the localized Other permissions heading.
 - `permissionsScreen()` registers the page as `PaneRole.None`, so it stacks above the privacy page.
@@ -17,6 +18,29 @@ Displays the permissions Android reports for the host's installed manifest, incl
 ## Host requirements
 
 `appToolkitModules` installs `permissionsModule`. Hosts assembling a partial graph also load it. To render a host-built catalogue, pass a `SettingsConfig` to `PermissionsScreenContent`.
+
+## Permission links
+
+A tap on a permission opens a web page that explains it.
+
+| Permission                                                                                | Page                                                   |
+|-------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| `android.permission.*`                                                                    | Its entry in the Android reference                     |
+| Billing, license check, advertising ID, push messages and install referrer of Google Play | The documentation of the service                       |
+| Any other                                                                                 | None: the row can't be tapped until the host names one |
+
+A host changes them by binding its own `PermissionLinks`, by full permission name. Its pages win over the defaults, and `null` takes a page away:
+
+```kotlin
+single {
+    PermissionLinks(
+        links = mapOf(
+            Manifest.permission.READ_CONTACTS to "https://example.com/why-contacts",
+            Manifest.permission.WAKE_LOCK to null,
+        ),
+    )
+}
+```
 
 ## Permission usage
 
@@ -51,10 +75,12 @@ flowchart TD
     Manifest[Installed host manifest] --> Manager[PackageManager]
     Manager --> Source[PermissionCatalogLocalDataSource]
     Source --> Repo[DefaultPermissionsRepository]
+    Links[PermissionLinks] --> Repo
     Repo --> VM[PermissionsViewModel]
     VM --> Screen[PermissionsScreen]
     Screen --> Mapper[toPermissionSettingsConfig]
     Mapper --> Rows[PermissionsScreenContent]
+    Rows --> Browser[Web page of a permission]
     System[Permission manager or privacy dashboard] --> Activity[PermissionsActivity]
     Activity --> Info[PermissionInfoScreen]
     VM --> Info
@@ -71,4 +97,4 @@ flowchart TD
 
 - `PermissionsScreen`, `PermissionsScreenContent` and `permissionsScreen()`.
 - `PermissionsActivity`, `PermissionInfoScreen` and the `PermissionsActivityTheme` style.
-- `permissionsModule`, `PermissionsRepository`, `Permission`, `PermissionsViewModel`, `PermissionsUiState` and `PermissionsEvent`.
+- `permissionsModule`, `PermissionsRepository`, `Permission`, `PermissionLinks`, `PermissionsViewModel`, `PermissionsUiState` and `PermissionsEvent`.

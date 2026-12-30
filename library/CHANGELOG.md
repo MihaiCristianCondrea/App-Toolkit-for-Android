@@ -27,6 +27,7 @@
 - `MoreOptionsMenu` in `core.ui.views.dropdowns` is an app bar's "More options" button with its menu.
 - `Modifier.tallestCellHeight(cells)` in `core.ui.views.modifiers` makes the cards of a row equally tall without cutting a text that wraps. `Modifier.inert()` keeps an element visible but out of reach.
 - `OnboardingPageKeys` in `feature.onboarding.data.constants` holds the keys of the onboarding pages most apps have.
+- A tap on a permission in the Permissions page opens a web page that explains it. Android's own permissions and the ones App Toolkit's libraries add have a page already. Bind `PermissionLinks` in Koin to add pages for your own permissions, to replace a default one, or to take one away.
 
 ### Improved
 

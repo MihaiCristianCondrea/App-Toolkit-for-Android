@@ -21,6 +21,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ActivityInfo
 import android.content.pm.PackageManager
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -40,6 +42,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.models.Permission
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.data.repositories.PermissionsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.di.permissionsModule
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -49,9 +53,11 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.koin.android.ext.koin.androidContext
+import org.koin.core.context.loadKoinModules
 import org.koin.core.context.startKoin
 import org.koin.core.context.stopKoin
 import org.koin.dsl.module
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
@@ -151,6 +157,43 @@ class PermissionsActivityTest {
 
             composeRule.waitUntil(timeoutMillis = 10_000) { telemetry.loggedScreenViews.isNotEmpty() }
             assertEquals(listOf("Permissions" to "PermissionsScreen"), telemetry.loggedScreenViews)
+        }
+    }
+
+    @Test
+    fun `a tap on a permission opens the page that explains it, and one without a page does nothing`() {
+        loadKoinModules(
+            module {
+                single<PermissionsRepository> {
+                    object : PermissionsRepository {
+                        override suspend fun getPermissions(): List<Permission> = listOf(
+                            Permission(
+                                name = "example.app.permission.SYNC",
+                                protection = Permission.Protection.Normal,
+                                label = "Sync",
+                                link = "https://example.com/sync",
+                            ),
+                            Permission(name = "example.app.permission.PLAIN", protection = Permission.Protection.Normal, label = "Plain"),
+                        )
+                    }
+                }
+            },
+        )
+
+        launch(VIEW_PERMISSION_USAGE).use { scenario ->
+            composeRule.waitUntil(timeoutMillis = 10_000) {
+                composeRule.onAllNodesWithText("Sync").fetchSemanticsNodes().isNotEmpty()
+            }
+
+            composeRule.onNode(hasText("Plain") and hasClickAction()).assertDoesNotExist()
+            composeRule.onNode(hasText("Sync") and hasClickAction()).performClick()
+            composeRule.waitForIdle()
+
+            scenario.onActivity { activity ->
+                val opened = shadowOf(activity).nextStartedActivity
+                assertEquals(Intent.ACTION_VIEW, opened.action)
+                assertEquals("https://example.com/sync", opened.dataString)
+            }
         }
     }
 
