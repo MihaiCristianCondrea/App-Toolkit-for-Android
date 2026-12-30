@@ -1,3 +1,5 @@
+import { VARIANT } from "./listing";
+
 // What each screenshot mounts from the UI kit: a real screen in a real state. Copy is in strings/<locale>.json.
 const WHEEL = ["Pizza", "Sushi", "Tacos", "Curry"];
 export const SCREENS: Record<string, [string, Record<string, unknown>]> = {
@@ -11,4 +13,5 @@ export const SCREENS: Record<string, [string, Record<string, unknown>]> = {
   "water-eject": ["quick-tools", { activeToolId: "water_eject" }],
   sos: ["quick-tools", { activeToolId: "morse_sos" }],
   "unit-converter": ["numbers", { activeSheet: "unit_converter" }],
+  ...VARIANT.screens,
 };

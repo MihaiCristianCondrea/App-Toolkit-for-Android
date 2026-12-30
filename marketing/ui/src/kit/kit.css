@@ -1842,9 +1842,6 @@ mnw-android-screen,
 .play-wheel-card:active { background:color-mix(in srgb,var(--tk-card-on-container) 10%,var(--tk-card-container)); }
 .play-wheel-card .decision-wheel { width:136px; padding:6px; box-sizing:border-box; border-radius:50%; background:var(--md-sys-color-surface); }
 .play-wheel-card .wheel-plate text { display:none; }
-.play-wheel-card .wheel-plate path:nth-of-type(3n+1) { fill:var(--md-sys-color-primary); }
-.play-wheel-card .wheel-plate path:nth-of-type(3n+2) { fill:var(--md-sys-color-primary-container); }
-.play-wheel-card .wheel-plate path:nth-of-type(3n) { fill:color-mix(in srgb,var(--md-sys-color-primary) 24%,var(--md-sys-color-surface)); }
 .play-wheel-card .wheel-pointer { top:-2px; left:calc(50% - 8px); border-inline-width:8px; border-top-width:16px; }
 .play-wheel-copy { display:flex; min-width:0; flex-direction:column; gap:10px; }
 .play-wheel-copy > .qt-live__label { color:var(--tk-card-supporting); font:600 12px/16px var(--md-ref-typeface-plain); letter-spacing:.8px; text-transform:uppercase; }

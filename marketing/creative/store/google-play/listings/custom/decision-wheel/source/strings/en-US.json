@@ -1,105 +1,54 @@
 {
   "screenshots": [
-    {
-      "id": "wheel",
-      "lines": [
-        "Spin the wheel",
-        "Let chance decide"
-      ],
-      "highlight": "wheel",
-      "icon": "rotate_right",
-      "alt": "Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices"
-    },
-    {
-      "id": "result",
-      "lines": [
-        "One spin",
-        "One random pick"
-      ],
-      "highlight": "random pick",
-      "icon": "check",
-      "alt": "Decision Wheel with six activity choices, settled on Music"
-    },
-    {
-      "id": "choices",
-      "lines": [
-        "Your choices",
-        "Your wheel"
-      ],
-      "highlight": "choices",
-      "icon": "edit",
-      "alt": "Decision Wheel choice entry with Ava, Leo, Mia and Noah"
-    },
-    {
-      "id": "number",
-      "lines": [
-        "Pick a random",
-        "number"
-      ],
-      "highlight": "number",
-      "icon": "numbers",
-      "alt": "Random Number displaying 37 within the range 1 to 100"
-    },
-    {
-      "id": "coin",
-      "lines": [
-        "Heads or tails",
-        "Let it flip"
-      ],
-      "highlight": "Heads or tails",
-      "icon": "monetization_on",
-      "alt": "Coin Flip settled on Tails"
-    },
-    {
-      "id": "dice",
-      "lines": [
-        "Roll the dice",
-        "Make a choice"
-      ],
-      "highlight": "dice",
-      "icon": "casino",
-      "alt": "Dice Roll showing five"
-    }
+    { "id": "wheel", "lines": ["Spin the wheel", "to decide"], "highlight": "wheel", "icon": "rotate_right",
+      "alt": "Decision Wheel with Pizza, Pasta, Sushi and Salad, settled on Pasta" },
+    { "id": "play", "lines": ["More ways", "to choose"], "highlight": "More ways", "icon": "casino",
+      "alt": "Play & Decide with the Decision Wheel, a random number, a coin flip and a dice roll" },
+    { "id": "names", "lines": ["Find out who", "goes first"], "highlight": "first", "icon": "group",
+      "alt": "Decision Wheel with the names Ava, Leo, Mia and Noah, settled on Mia" },
+    { "id": "coin", "lines": ["Flip a coin", "heads or tails"], "highlight": "coin", "icon": "monetization_on",
+      "alt": "Coin Flip settled on Tails, with the option to add it to Quick Settings" },
+    { "id": "activities", "lines": ["One spin", "one random pick"], "highlight": "random pick", "icon": "check",
+      "alt": "Decision Wheel with six activities, settled on Music" },
+    { "id": "number", "lines": ["Pick a number", "at random"], "highlight": "number", "icon": "numbers",
+      "alt": "Random Number showing 37 from the range 1 to 100" },
+    { "id": "dice", "lines": ["Roll a die", "on your phone"], "highlight": "die", "icon": "casino",
+      "alt": "Dice Roll showing five, with the option to add it to Quick Settings" },
+    { "id": "quick-tools", "lines": ["Plus tools", "for every day"], "highlight": "tools", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level, flashlight and SOS" }
   ],
   "tabletScreenshots": [
-    {
-      "id": "wheel",
-      "alt": "Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices on a foldable"
-    },
-    {
-      "id": "result",
-      "alt": "Decision Wheel with six activity choices, settled on Music on a foldable"
-    },
-    {
-      "id": "number",
-      "alt": "Random Number displaying 37 within the range 1 to 100 on a foldable"
-    },
-    {
-      "id": "dice",
-      "alt": "Dice Roll showing five on a foldable"
-    }
+    { "id": "wheel", "lines": ["Spin", "the wheel", "to decide"], "highlight": "wheel", "icon": "rotate_right",
+      "alt": "Decision Wheel settled on Pasta on a tablet, with the navigation rail" },
+    { "id": "play", "lines": ["More ways", "to choose"], "highlight": "More ways", "icon": "casino",
+      "alt": "Play & Decide with the wheel, a random number, a coin and a die on a tablet, with the navigation rail" },
+    { "id": "number", "lines": ["Pick", "a number", "at random"], "highlight": "number", "icon": "numbers",
+      "alt": "Random Number showing 37 from the range 1 to 100 on a tablet, with the navigation rail" },
+    { "id": "names", "lines": ["Find out", "who goes", "first"], "highlight": "first", "icon": "group",
+      "alt": "Decision Wheel with four names, settled on Mia on a tablet, with the navigation rail" }
+  ],
+  "foldableScreenshots": [
+    { "id": "wheel", "aspect": "4:3", "posture": "unfolded", "lines": ["Spin", "the wheel", "to decide"], "highlight": "wheel", "icon": "rotate_right",
+      "alt": "Decision Wheel settled on Pasta on an unfolded foldable" },
+    { "id": "play", "aspect": "1:1", "posture": "unfolded", "lines": ["More ways", "to choose"], "highlight": "More ways", "icon": "casino",
+      "alt": "Play & Decide with the wheel, a random number, a coin and a die on an unfolded foldable" },
+    { "id": "number", "aspect": "4:3", "posture": "unfolded", "lines": ["Pick", "a number", "at random"], "highlight": "number", "icon": "numbers",
+      "alt": "Random Number showing 37 from the range 1 to 100 on an unfolded foldable" },
+    { "id": "names", "aspect": "10:16", "posture": "folded", "lines": ["Find out who", "goes first"], "highlight": "first", "icon": "group",
+      "alt": "Decision Wheel with four names, settled on Mia on a folded cover screen" }
   ],
   "desktopScreenshots": [
-    {
-      "id": "wheel",
-      "alt": "Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices in a desktop window"
-    },
-    {
-      "id": "result",
-      "alt": "Decision Wheel with six activity choices, settled on Music in a desktop window"
-    },
-    {
-      "id": "number",
-      "alt": "Random Number displaying 37 within the range 1 to 100 in a desktop window"
-    },
-    {
-      "id": "dice",
-      "alt": "Dice Roll showing five in a desktop window"
-    }
+    { "id": "wheel", "lines": ["Spin", "the wheel", "to decide"], "highlight": "wheel", "icon": "rotate_right",
+      "alt": "Decision Wheel settled on Pasta in a desktop window, with the navigation drawer" },
+    { "id": "play", "lines": ["More ways", "to choose"], "highlight": "More ways", "icon": "casino",
+      "alt": "Play & Decide with the wheel, a random number, a coin and a die in a desktop window, with the navigation drawer" },
+    { "id": "number", "lines": ["Pick", "a number", "at random"], "highlight": "number", "icon": "numbers",
+      "alt": "Random Number showing 37 from the range 1 to 100 in a desktop window, with the navigation drawer" },
+    { "id": "names", "lines": ["Find out", "who goes", "first"], "highlight": "first", "icon": "group",
+      "alt": "Decision Wheel with four names, settled on Mia in a desktop window, with the navigation drawer" }
   ],
   "featureGraphic": {
-    "brand": "App Toolkit",
-    "title": "Spin the Wheel",
-    "tagline": "Make choosing fun"
+    "title": "App Toolkit",
+    "tagline": "Spin the wheel and let chance decide"
   }
 }

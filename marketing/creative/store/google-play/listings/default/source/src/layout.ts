@@ -26,7 +26,7 @@ export const frameBox = ({ x, top, width }: Stand) => {
   return { k, box: { left, top: y, right: left + FRAME.w * k, bottom: y + FRAME.h * k } };
 };
 
-const phoneCorners = (stand: Stand, offset = 0): Point[] => {
+export const phoneCorners = (stand: Stand, offset = 0): Point[] => {
   const { k, box } = frameBox(stand);
   return turned(box, stand.roll, { x: stand.x, y: box.top + (box.bottom - box.top) * PIVOT }, CORNER * k).map((p) => ({ x: p.x + offset, y: p.y }));
 };

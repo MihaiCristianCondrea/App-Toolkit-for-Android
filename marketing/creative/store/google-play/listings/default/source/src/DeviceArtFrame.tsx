@@ -1,6 +1,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { LitScreen, type WindowSpec } from "./LitScreen";
+import type { Theme } from "./theme";
 
 export type DeviceArtPreset = {
   back: string;
@@ -52,15 +53,17 @@ export type DeviceArtKind = keyof typeof DEVICE_ART;
 
 /**
  * Renders a bare `LitScreen` clipped inside a two-layer Android Studio device frame
- * (`back.webp` chassis behind the screen, `mask.webp` corner/camera overlay on top).
+ * (`back.webp` chassis behind the screen, `mask.webp` corner/camera overlay on top). The shadow belongs to the chassis alone:
+ * around the whole device it would make Chrome leave out parts of the chassis beside an open sheet.
  */
 export const DeviceArtFrame: React.FC<{
   preset: DeviceArtKind;
   id: string;
   state?: Record<string, unknown>;
+  theme: Theme;
   scale?: number;
   style?: React.CSSProperties;
-}> = ({ preset, id, state = {}, scale = 1, style }) => {
+}> = ({ preset, id, state = {}, theme, scale = 1, style }) => {
   const cfg = DEVICE_ART[preset];
   return (
     <div style={{ position: "relative", width: cfg.frameWidth * scale, height: cfg.frameHeight * scale, ...style }}>
@@ -75,7 +78,7 @@ export const DeviceArtFrame: React.FC<{
       >
         <Img
           src={staticFile(cfg.back)}
-          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", userSelect: "none", zIndex: 1 }}
+          style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", userSelect: "none", zIndex: 1, filter: `drop-shadow(0 ${28 / scale}px ${40 / scale}px rgba(${theme.shadow}, .28))` }}
         />
         <div
           style={{
@@ -90,7 +93,7 @@ export const DeviceArtFrame: React.FC<{
             background: "#0b0b0c",
           }}
         >
-          <LitScreen id={id} state={state} frame={false} window={cfg.window} />
+          <LitScreen id={id} state={state} frame={false} window={cfg.window} theme={theme} />
           <Img
             src={staticFile(cfg.mask)}
             style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", userSelect: "none", zIndex: 10 }}
