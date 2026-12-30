@@ -21,6 +21,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -28,6 +29,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalInspectionMode
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.openEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
@@ -91,6 +93,10 @@ fun NativeAdSlot(
 ) {
     val currentOnAdLoaded: (Boolean) -> Unit by rememberUpdatedState(newValue = onAdLoaded)
 
+    if (LocalInspectionMode.current && presentation is NativeAdPresentation.TitledGroup) {
+        TitledGroupNativeAdPlaceholder(label = label, modifier = modifier)
+        return
+    }
     if (LocalInspectionMode.current) {
         NativeAdPlaceholder(
             presentation = presentation,
@@ -111,6 +117,7 @@ fun NativeAdSlot(
         cacheKey = cacheKey,
     )
     val nativeAd: NativeAd? = slotState.ad
+    val arrivesLate = remember { nativeAd == null }
 
     LaunchedEffect(nativeAd) {
         currentOnAdLoaded(nativeAd != null)
@@ -130,7 +137,11 @@ fun NativeAdSlot(
     }
 
     NativeAdSurface(
-        modifier = modifier.componentEntrance(),
+        modifier = if (presentation is NativeAdPresentation.TitledGroup) {
+            modifier.openEntrance(enabled = arrivesLate)
+        } else {
+            modifier.componentEntrance()
+        },
         shape = shape,
         showContainer = showContainer,
         containerColor = containerColor,

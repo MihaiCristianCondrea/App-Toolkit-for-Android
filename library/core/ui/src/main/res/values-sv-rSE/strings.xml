@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Numrerad lista</string>
     <string name="markdown_format_quote">Citat</string>
     <string name="markdown_supported">Markdown stöds</string>
+    <string name="nothing_found">Inget hittades</string>
     <string name="onboarding_theme_dark_desc">Behagligt för ögonen.</string>
     <string name="onboarding_theme_light_desc">Ljust och energiskt.</string>
     <string name="onboarding_theme_system_desc">Matchar din enhet.</string>

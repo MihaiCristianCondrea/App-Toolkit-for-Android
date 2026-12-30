@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Listă numerotată</string>
     <string name="markdown_format_quote">Citat</string>
     <string name="markdown_supported">Markdown acceptat</string>
+    <string name="nothing_found">Nimic găsit</string>
     <string name="onboarding_theme_dark_desc">Ușor pentru ochi.</string>
     <string name="onboarding_theme_light_desc">Luminos și energic.</string>
     <string name="onboarding_theme_system_desc">Se potrivește cu dispozitivul tău.</string>

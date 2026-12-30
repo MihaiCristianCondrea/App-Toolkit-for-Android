@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">نمبر شدہ فہرست</string>
     <string name="markdown_format_quote">اقتباس</string>
     <string name="markdown_supported">Markdown معاون ہے</string>
+    <string name="nothing_found">کچھ نہیں ملا</string>
     <string name="onboarding_theme_dark_desc">آنکھوں کے لیے آرام دہ۔</string>
     <string name="onboarding_theme_light_desc">روشن اور توانا۔</string>
     <string name="onboarding_theme_system_desc">آپ کے آلے سے مطابقت رکھتا ہے۔</string>

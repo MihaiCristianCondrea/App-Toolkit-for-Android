@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Liste numérotée</string>
     <string name="markdown_format_quote">Citation</string>
     <string name="markdown_supported">Markdown pris en charge</string>
+    <string name="nothing_found">Aucun résultat</string>
     <string name="onboarding_theme_dark_desc">Agréable pour les yeux.</string>
     <string name="onboarding_theme_light_desc">Lumineux et énergique.</string>
     <string name="onboarding_theme_system_desc">Correspond à votre appareil.</string>

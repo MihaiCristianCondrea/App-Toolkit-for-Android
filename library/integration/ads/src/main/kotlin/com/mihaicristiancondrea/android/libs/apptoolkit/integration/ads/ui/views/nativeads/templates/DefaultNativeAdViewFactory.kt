@@ -51,6 +51,7 @@ class DefaultNativeAdViewFactory : NativeAdViewFactory {
         )
 
         NativeAdPresentation.BarRow -> createBarRow(context = context)
+        NativeAdPresentation.TitledGroup -> createTitledGroup(context = context)
     }
 }
 

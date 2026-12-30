@@ -24,6 +24,7 @@ import android.content.Context
 import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
 import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -58,6 +59,7 @@ fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
  * than here, so one placement can differ without every factory restating the default.
  */
 fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).apply {
+    textAlignment = View.TEXT_ALIGNMENT_VIEW_START
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.HEADLINE_TEXT_SIZE_SP)
     useAppFont(weight = NativeAdFontWeights.BOLD)
     this.maxLines = maxLines
@@ -70,6 +72,7 @@ fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).
 
 /** The ad's description, cut with an ellipsis after [maxLines]. */
 fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).apply {
+    textAlignment = View.TEXT_ALIGNMENT_VIEW_START
     useAppFont()
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.BODY_TEXT_SIZE_SP)
     this.maxLines = maxLines
@@ -82,6 +85,7 @@ fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).appl
 
 /** The advertiser's name, on one line. */
 fun advertiserView(context: Context): TextView = TextView(context).apply {
+    textAlignment = View.TEXT_ALIGNMENT_VIEW_START
     useAppFont()
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.ADVERTISER_TEXT_SIZE_SP)
     maxLines = 1

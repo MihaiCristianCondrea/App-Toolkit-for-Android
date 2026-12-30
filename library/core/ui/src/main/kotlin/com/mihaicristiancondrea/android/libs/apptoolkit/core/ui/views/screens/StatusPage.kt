@@ -28,6 +28,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +50,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
 
 /**
  * The layout of a page that says how something stands instead of showing its content, such as
- * "Nothing to clean" or a missing permission: [content] is centred and scrolls when it does not fit.
+ * "Nothing to clean" or a missing permission: [content] is centred, at most 420 dp wide, and scrolls
+ * when it does not fit.
  * Start it with a `StatusHero`, and let cards under it enter with `Modifier.statusCardEntrance`.
  *
  * ```
@@ -85,7 +88,9 @@ fun StatusPage(
                     end = MaterialTheme.spacing.large,
                     top = MaterialTheme.spacing.large,
                     bottom = if (action != null) actionAreaHeight else MaterialTheme.spacing.large,
-                ),
+                )
+                .wrapContentWidth()
+                .widthIn(max = 420.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center,
             content = content,

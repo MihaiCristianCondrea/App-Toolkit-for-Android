@@ -59,7 +59,7 @@ class NativeAdViewHolder(
     val iconFrame: View?,
     val headline: TextView,
     val body: TextView?,
-    val advertiser: TextView,
+    val advertiser: TextView?,
     val callToAction: TextView?,
     private val decorate: (NativeAdViewHolder.(palette: NativeAdPalette, style: NativeAdStyle) -> Unit)? = null,
 ) {
@@ -109,7 +109,7 @@ class NativeAdViewHolder(
             }
             style.bodyMaxLines?.let { lines -> bodyView.maxLines = lines }
         }
-        advertiser.setTextColor(palette.onSurfaceVariant)
+        advertiser?.setTextColor(palette.onSurfaceVariant)
 
         iconFrame?.let { frame ->
             val badgeColor: Int = style.badgeColor.orArgb(fallback = palette.surfaceVariant)
@@ -211,8 +211,10 @@ class NativeAdViewHolder(
             bodyView.bindOptionalText(text = nativeAd.body)
         }
 
-        root.advertiserView = advertiser
-        advertiser.bindOptionalText(text = nativeAd.advertiser)
+        advertiser?.let { advertiserView ->
+            root.advertiserView = advertiserView
+            advertiserView.bindOptionalText(text = nativeAd.advertiser)
+        }
 
         icon?.let { iconView ->
             root.iconView = iconView

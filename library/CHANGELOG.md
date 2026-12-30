@@ -13,11 +13,14 @@
 - `ReviewRepository` has a new function, `withRequestLock`. An app with an implementation of its own adds it, for example with a `Mutex`.
 - Constants left their companion objects: read `ItemListExposureConstants` (`core.ui.constants`) instead of `ItemListExposure.SETTLE_MILLIS` and `MIN_VISIBLE_FRACTION`. `NativeAdLoaderClient.Default` and `NativeAdCache.DefaultMaxAdAge` are internal; both are still what you get by default.
 - `LocalBesideNavigationTransitions` is now `LocalBesideNavigationTitleMotion` and holds a `BesideNavigationTitleMotion` instead of a `SharedTransitionScope`. An app that only uses `besideNavigationTitle()` changes nothing.
+- `NativeAdPresentation` has a new entry, `TitledGroup`, and `NativeAdViewHolder.advertiser` can be null. A `NativeAdViewFactory` of your own passes the presentations it doesn't draw to `DefaultNativeAdViewFactory`.
 - Parts that nothing used are removed: `SearchTopAppBar`, `rememberCollapsedTopAppBarState`, `BasicFullScreenDialog`, `NonLazyGrid`, the system bar spacers other than `NavigationBarSpacer`, `collectDataStoreState`, `persistChanges`, `getApplicationInfoCompat`, `ProvideRequestInAppReview` and `ProvideInAppUpdateRepository`. The migration guide says what to use instead.
 
 ### Added
 
 - `StatusPage` in `core.ui.views.screens` lays out a page that says how something stands, such as "Nothing to clean" or a missing permission. Its content is centred and scrolls, and its button stays at the bottom while the content fades out under it. `StatusHero` is the picture, title and text at its top, and `FadedActionArea` the faded button area on its own.
+- `NothingFoundPage` in `core.ui.views.screens` is the page of a search that finds nothing: your picture, what was searched for, a few suggestions to tap, and an ad if you pass one. It sits in the middle of the window. `SuggestionsSection` in `core.ui.views.layouts.sections` is a titled group of such suggestions on its own.
+- `TitledNativeAd` in `integration.ads.ui.views.nativeads` is an ad that looks like one more titled group of the page: its label is the title, over a tile with the icon, two texts and a button. It draws the new `NativeAdPresentation.TitledGroup`.
 - `popEntrance`, `riseEntrance`, `statusCardEntrance` and `openEntrance` in `core.ui.views.modifiers` bring the parts of such a page in one after another, once. They stay still when the system's animations are off.
 - `PageBottomBar` in `core.ui.views.navigation` holds the actions of a whole page. Its colour reaches the edge of the screen, and its buttons stay above the system navigation bar.
 - `PreferenceSection` in `core.ui.views.preferences` groups settings rows outside a lazy list and rounds the group itself, so rows can come and go. Give each row `PreferenceItemDefaults.sectionShapes()`. `PreferenceColumns` puts two groups side by side in a wide window.
@@ -35,6 +38,7 @@
 
 ### Improved
 
+- The content of a `StatusPage` is at most 420 dp wide and stays in the middle of a wide window.
 - The arrow of an advertising consent choice turns, as the one of a question in Help does, instead of changing at once.
 
 ### Fixed
@@ -42,6 +46,7 @@
 - `ShellHost` no longer puts an app's screens inside a shared transition. Compose laid every screen out twice because of it, and a lazy list could crash in that second pass with "measure is called on a deactivated node". The app bar titles beside a rail or drawer still grow and shrink into one another. A shared transition of your own around a lazy list can still crash, because Compose UI 1.13.1 has not fixed it.
 - A tab keeps its state when the window turns or folds and the navigation moves from the bottom bar to a rail or drawer. An open sheet closed and a list went back to its start before.
 - The end of a tab no longer sits under the system's back, home and recents buttons once the bottom bar has hidden. Apps can remove their own `navigationBarsPadding()` for it.
+- The text of a native ad stays beside its icon when an app runs right to left and the ad is in English.
 - A review that the person asks for and an automatic one no longer overlap when an app uses its own `ReviewRepository`.
 - A text in a `GroupedGrid` cell is no longer cut when the width of the row does not divide evenly between its cells.
 
