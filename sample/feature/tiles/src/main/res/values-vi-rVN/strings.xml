@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Nghỉ một lát với bài tập thở có hướng dẫn</string>
     <string name="tile_breathing_title">Tập thở</string>
-    <string name="tile_bubble_level_summary">Căn chỉnh bề mặt và phát hiện độ nghiêng</string>
+    <string name="tile_bubble_level_summary">Căn chỉnh thăng bằng cho bàn, kệ hoặc tường</string>
     <string name="tile_bubble_level_title">Thước thủy</string>
     <string name="tile_coin_flip_summary">Tung đồng xu để xem mặt nào xuất hiện</string>
     <string name="tile_coin_flip_title">Tung đồng xu</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Đặt lại</string>
     <string name="tool_digit_counter_input">Số hoặc văn bản</string>
     <string name="tool_digit_counter_clear">Xóa</string>
+    <string name="tool_level_unit_degrees">Độ</string>
+    <string name="tool_level_unit_percent">Phần trăm</string>
+    <string name="tool_level_side">Trái và phải</string>
+    <string name="tool_level_front">Trước và sau</string>
     <string name="tool_dialog_close_content_description">Đóng công cụ nhanh</string>
     <string name="tool_dice_roll_action">Gieo xúc xắc</string>
     <string name="tool_generic_available_summary">Công cụ này đã sẵn sàng để triển khai mở rộng và hiện có bản xem trước Material để có thể xác thực hành vi trước khi tích hợp sâu hơn.</string>

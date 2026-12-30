@@ -36,5 +36,5 @@ internal fun LevelToolSheet(viewModel: LevelToolViewModel = koinViewModel()) {
         start = { viewModel.onEvent(LevelToolEvent.StartSensor) },
         stop = { viewModel.onEvent(LevelToolEvent.StopSensor) },
     )
-    LevelTool(pitch = state.pitch, roll = state.roll)
+    LevelTool(state = state, onEvent = viewModel::onEvent)
 }

@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.SensorConstants
-import kotlin.math.atan2
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
 import kotlin.math.sqrt
 
 /**
@@ -32,22 +32,23 @@ internal fun azimuthDegrees(radians: Float): Float? {
 }
 
 /**
- * Pitch and roll in degrees for angles in radians, as `SensorManager.getOrientation` gives them.
- * Null when either is not a real number, so a level never draws a NaN tilt.
+ * Which way is up for a phone turned as [rotationMatrix] says: the last row of the matrix, which
+ * `SensorManager` fills with the world's upward direction as the phone sees it. Null when a part of it
+ * is not a real number, so a level never draws a NaN tilt.
  */
-internal fun tiltDegrees(pitchRadians: Float, rollRadians: Float): Pair<Float, Float>? {
-    if (!pitchRadians.isFinite() || !rollRadians.isFinite()) return null
-    return Math.toDegrees(pitchRadians.toDouble()).toFloat() to Math.toDegrees(rollRadians.toDouble()).toFloat()
-}
+internal fun upDirection(rotationMatrix: FloatArray): UpDirection? =
+    UpDirection(x = rotationMatrix[6], y = rotationMatrix[7], z = rotationMatrix[8])
+        .takeIf { it.x.isFinite() && it.y.isFinite() && it.z.isFinite() }
 
 /**
- * Pitch and roll in degrees from an accelerometer reading alone, for a phone whose magnetometer is
- * missing or has not answered yet. Null while the phone falls or the sensor reports no pull.
+ * Writes the direction of an accelerometer reading to the last row of [rotationMatrix], for a phone whose
+ * magnetometer is missing or has not answered yet. The rest of the matrix, which would say where north
+ * is, stays empty. False while the phone falls or the sensor reports no pull.
  */
-internal fun gravityTiltDegrees(gravity: FloatArray): Pair<Float, Float>? {
-    val (x, y, z) = gravity
-    if (x * x + y * y + z * z <= SensorConstants.MINIMUM_SQUARED_GRAVITY) return null
-    val pitch = Math.toDegrees(atan2(y.toDouble(), z.toDouble())).toFloat()
-    val roll = Math.toDegrees(atan2(-x.toDouble(), sqrt((y * y + z * z).toDouble()))).toFloat()
-    return pitch to roll
+internal fun writeUpDirection(gravity: FloatArray, rotationMatrix: FloatArray): Boolean {
+    val pull = gravity.fold(initial = 0f) { sum, part -> sum + part * part }
+    if (pull <= SensorConstants.MINIMUM_SQUARED_GRAVITY) return false
+    rotationMatrix.fill(element = 0f)
+    gravity.forEachIndexed { axis, part -> rotationMatrix[6 + axis] = part / sqrt(pull) }
+    return true
 }

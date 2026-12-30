@@ -17,11 +17,13 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
 import kotlinx.coroutines.flow.Flow
 
 /** Compass and level readings from the device's motion sensors. */
 interface SensorRepository {
     fun getCompassAzimuth(): Flow<Float>
 
-    fun getLevelOrientation(): Flow<Pair<Float, Float>>
+    /** Which way is up, for as long as somebody listens. */
+    fun getUpDirection(): Flow<UpDirection>
 }

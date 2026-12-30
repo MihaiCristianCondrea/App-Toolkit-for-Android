@@ -42,6 +42,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerMotion
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolChoice
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolSheetHeader
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import kotlinx.collections.immutable.persistentListOf
@@ -75,7 +76,7 @@ internal fun RulerPanel(
         advanced = { motion.advanced },
         header = { ToolSheetHeader(tile = tile, onClose = onClose, stackedWidth = textWidth) },
         mode = {
-            RulerChoice(
+            ToolChoice(
                 options = persistentListOf(stringResource(R.string.tool_ruler_simple), stringResource(R.string.tool_ruler_advanced)),
                 selected = if (state.settings.advanced) 1 else 0,
                 onSelect = { onEvent(RulerToolEvent.AdvancedChanged(it == 1)) },

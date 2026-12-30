@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Beginnen Sie eine kurze angeleitete Atempause</string>
     <string name="tile_breathing_title">Atme</string>
-    <string name="tile_bubble_level_summary">Oberflächenausrichtung und Neigungserkennung</string>
+    <string name="tile_bubble_level_summary">Richte einen Tisch, ein Regal oder eine Wand aus</string>
     <string name="tile_bubble_level_title">Wasserwaage</string>
     <string name="tile_coin_flip_summary">Wirf eine Münze für Kopf oder Zahl</string>
     <string name="tile_coin_flip_title">Münzwurf</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Zurücksetzen</string>
     <string name="tool_digit_counter_input">Zahlen oder Text</string>
     <string name="tool_digit_counter_clear">Löschen</string>
+    <string name="tool_level_unit_degrees">Grad</string>
+    <string name="tool_level_unit_percent">Prozent</string>
+    <string name="tool_level_side">Von Seite zu Seite</string>
+    <string name="tool_level_front">Von vorn nach hinten</string>
     <string name="tool_dialog_close_content_description">Schnelltool schließen</string>
     <string name="tool_dice_roll_action">Würfeln</string>
     <string name="tool_reaction_test_start">Start</string>

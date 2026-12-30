@@ -18,10 +18,12 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.states
 
 import androidx.compose.runtime.Immutable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.LevelReading
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
 
-/** State rendered by the Bubble Level tool: the device tilt in degrees. */
+/** What the Bubble Level shows: the last [reading], and the [unit] it reads in. */
 @Immutable
 data class LevelToolUiState(
-    val pitch: Float = 0f,
-    val roll: Float = 0f,
+    val reading: LevelReading = LevelReading(),
+    val unit: LevelUnit = LevelUnit.Degrees,
 )

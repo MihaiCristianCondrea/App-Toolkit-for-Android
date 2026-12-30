@@ -79,6 +79,8 @@ Bell uses a mono edit of [Bell Ring by Universfield](https://pixabay.com/sound-e
 
 Bill splitting uses decimal arithmetic and rounds each share up to cover the total. USD, EUR, GBP, RON and INR use two fractional digits; JPY uses whole yen. Currency changes formatting and precision, not exchange rates. Turning off the tip preserves the chosen rate but applies zero until re-enabled.
 
+Bubble Level has a tube for each direction and a vial for both. `ReadLevelUseCase` turns the sensor's `UpDirection` into a `LevelReading`: a phone on its back is measured along its width and height, and one that stands on an edge is measured from that edge, with a horizon in the vial. A direction is level up to 0.5°, and `LevelConstants` holds the limits it leaves again at, so nothing flickers. The tilt reads in degrees, percent, mm/m or in/ft, and the screen stays on while the tool is open.
+
 Digit Counter counts the digits of every script in a typed or pasted text (`CountDigitsUseCase`) and shows a bar for each one, on its card too. The text stays when the sheet closes. It is counted at any length, but a text over `DigitCounterToolConstants.MAX_SAVED_TEXT_LENGTH` is not kept while Android has the app closed in the background.
 
 Unit Converter retains bidirectional conversion and physical validation. Swap exchanges units and values while keeping the active quantity. Native menus and focus behavior replace the web controls.

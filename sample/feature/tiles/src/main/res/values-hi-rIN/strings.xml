@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">साँस लेने के छोटे से अभ्यास के लिए थोड़ा रुकें</string>
     <string name="tile_breathing_title">साँस लें</string>
-    <string name="tile_bubble_level_summary">सतह संरेखण और झुकाव का पता लगाना</string>
+    <string name="tile_bubble_level_summary">मेज़, शेल्फ़ या दीवार का लेवल जाँचें</string>
     <string name="tile_bubble_level_title">स्पिरिट लेवल</string>
     <string name="tile_coin_flip_summary">चित या पट के लिए सिक्का उछालें</string>
     <string name="tile_coin_flip_title">चित या पट</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">रीसेट करें</string>
     <string name="tool_digit_counter_input">संख्याएँ या टेक्स्ट</string>
     <string name="tool_digit_counter_clear">साफ़ करें</string>
+    <string name="tool_level_unit_degrees">डिग्री</string>
+    <string name="tool_level_unit_percent">प्रतिशत</string>
+    <string name="tool_level_side">अगल-बगल</string>
+    <string name="tool_level_front">आगे-पीछे</string>
     <string name="tool_dialog_close_content_description">त्वरित उपकरण बंद करें</string>
     <string name="tool_dice_roll_action">पासा फेंकें</string>
     <string name="tool_generic_available_summary">Material प्रीव्यू में देखें कि यह टूल पूरी तरह उपलब्ध होने पर कैसे काम करेगा।</string>

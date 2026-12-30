@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Magpahinga sandali sa tulong ng gabay sa paghinga</string>
     <string name="tile_breathing_title">Huminga</string>
-    <string name="tile_bubble_level_summary">Tingnan kung pantay o nakahilig ang ibabaw</string>
+    <string name="tile_bubble_level_summary">I-level ang mesa, istante, o pader</string>
     <string name="tile_bubble_level_title">Spirit level</string>
     <string name="tile_coin_flip_summary">Ihagis ang barya para malaman kung aling panig ang lalabas</string>
     <string name="tile_coin_flip_title">Paghagis ng barya</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">I-reset</string>
     <string name="tool_digit_counter_input">Mga numero o teksto</string>
     <string name="tool_digit_counter_clear">I-clear</string>
+    <string name="tool_level_unit_degrees">Degree</string>
+    <string name="tool_level_unit_percent">Porsiyento</string>
+    <string name="tool_level_side">Magkabilang gilid</string>
+    <string name="tool_level_front">Harap at likod</string>
     <string name="tool_dialog_close_content_description">Isara ang mabilis na tool</string>
     <string name="tool_dice_roll_action">Ihagis ang dice</string>
     <string name="tool_generic_available_summary">Handa na ang tool na ito para sa pinalawak na pagpapatupad at mayroon na ngayong Material preview para ma-validate ang gawi bago ang mas malalim na pagsasama.</string>

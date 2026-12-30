@@ -34,7 +34,7 @@ internal fun ToolkitTileIcon.imageVector(): ImageVector = when (this) {
     ToolkitTileIcon.Protractor -> ToolSymbols.Architecture
     ToolkitTileIcon.BillSplitter -> ToolSymbols.Calculate
     ToolkitTileIcon.RandomNumber -> ToolSymbols.Casino
-    ToolkitTileIcon.Level -> ToolSymbols.Straighten
+    ToolkitTileIcon.Level -> ToolSymbols.ToolsLevel
     ToolkitTileIcon.Compass -> ToolSymbols.Explore
     ToolkitTileIcon.Coin -> ToolSymbols.MonetizationOn
     ToolkitTileIcon.Dice -> ToolSymbols.Casino

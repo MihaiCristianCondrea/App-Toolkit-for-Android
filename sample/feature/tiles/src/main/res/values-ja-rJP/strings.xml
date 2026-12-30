@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">ガイドに沿って短い呼吸エクササイズを始める</string>
     <string name="tile_breathing_title">呼吸エクササイズ</string>
-    <string name="tile_bubble_level_summary">面合わせと傾き検出</string>
+    <string name="tile_bubble_level_summary">テーブルや棚、壁の水平・垂直を確認する</string>
     <string name="tile_bubble_level_title">バブルレベル</string>
     <string name="tile_coin_flip_summary">コインを投げて表か裏かを決める</string>
     <string name="tile_coin_flip_title">コイン投げ</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">リセット</string>
     <string name="tool_digit_counter_input">数字またはテキスト</string>
     <string name="tool_digit_counter_clear">消去</string>
+    <string name="tool_level_unit_degrees">度</string>
+    <string name="tool_level_unit_percent">パーセント</string>
+    <string name="tool_level_side">左右</string>
+    <string name="tool_level_front">前後</string>
     <string name="tool_dialog_close_content_description">クイックツールを閉じる</string>
     <string name="tool_dice_roll_action">サイコロを振る</string>
     <string name="tool_generic_available_summary">実装が完了する前に、Materialのプレビューでツールの動作を確認できます。</string>

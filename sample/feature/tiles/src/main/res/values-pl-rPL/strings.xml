@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Zrób krótką przerwę na ćwiczenie oddechowe</string>
     <string name="tile_breathing_title">Oddychaj</string>
-    <string name="tile_bubble_level_summary">Wyrównanie powierzchni i wykrywanie pochylenia</string>
+    <string name="tile_bubble_level_summary">Wypoziomuj stół, półkę lub ścianę</string>
     <string name="tile_bubble_level_title">Poziomica</string>
     <string name="tile_coin_flip_summary">Rzuć monetą, by wylosować orła lub reszkę</string>
     <string name="tile_coin_flip_title">Rzut monetą</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Zresetuj</string>
     <string name="tool_digit_counter_input">Liczby lub tekst</string>
     <string name="tool_digit_counter_clear">Wyczyść</string>
+    <string name="tool_level_unit_degrees">Stopnie</string>
+    <string name="tool_level_unit_percent">Procent</string>
+    <string name="tool_level_side">Na boki</string>
+    <string name="tool_level_front">Do przodu i do tyłu</string>
     <string name="tool_reaction_test_start">Start</string>
     <string name="tool_reaction_test_in_progress">W trakcie…</string>
     <string name="tool_reaction_test_try_again">Spróbuj ponownie</string>

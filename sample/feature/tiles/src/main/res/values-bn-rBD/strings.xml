@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">নির্দেশনা অনুসরণ করে শ্বাসের ব্যায়ামের জন্য একটু বিরতি নিন</string>
     <string name="tile_breathing_title">শ্বাস নিন</string>
-    <string name="tile_bubble_level_summary">কোনো পৃষ্ঠ সমতল নাকি ঢালু, তা পরীক্ষা করুন</string>
+    <string name="tile_bubble_level_summary">টেবিল, তাক বা দেয়াল সমান করুন</string>
     <string name="tile_bubble_level_title">স্পিরিট লেভেল</string>
     <string name="tile_coin_flip_summary">হেড না টেল দেখতে কয়েন ছুড়ুন</string>
     <string name="tile_coin_flip_title">কয়েন টস</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">রিসেট করুন</string>
     <string name="tool_digit_counter_input">সংখ্যা বা লেখা</string>
     <string name="tool_digit_counter_clear">মুছুন</string>
+    <string name="tool_level_unit_degrees">ডিগ্রি</string>
+    <string name="tool_level_unit_percent">শতাংশ</string>
+    <string name="tool_level_side">পাশাপাশি</string>
+    <string name="tool_level_front">সামনে-পেছনে</string>
     <string name="tool_dialog_close_content_description">দ্রুত টুল বন্ধ করুন</string>
     <string name="tool_dice_roll_action">পাশা ছুড়ুন</string>
     <string name="tool_generic_available_summary">পুরোপুরি যুক্ত করার আগে টুলটি কীভাবে কাজ করবে, তা Material প্রিভিউতে দেখে নিন।</string>

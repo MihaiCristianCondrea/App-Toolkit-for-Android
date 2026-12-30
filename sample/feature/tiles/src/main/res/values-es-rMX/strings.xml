@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Haz una pausa breve con respiración guiada</string>
     <string name="tile_breathing_title">Respira</string>
-    <string name="tile_bubble_level_summary">Alineación de superficies y detección de inclinación</string>
+    <string name="tile_bubble_level_summary">Nivela una mesa, un estante o una pared</string>
     <string name="tile_bubble_level_title">Nivel de burbuja</string>
     <string name="tile_coin_flip_summary">Echa un volado para ver si cae águila o sol</string>
     <string name="tile_coin_flip_title">Águila o sol</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Reiniciar</string>
     <string name="tool_digit_counter_input">Números o texto</string>
     <string name="tool_digit_counter_clear">Borrar</string>
+    <string name="tool_level_unit_degrees">Grados</string>
+    <string name="tool_level_unit_percent">Porcentaje</string>
+    <string name="tool_level_side">De lado a lado</string>
+    <string name="tool_level_front">De adelante hacia atrás</string>
     <string name="tool_dialog_close_content_description">Cerrar herramienta rápida</string>
     <string name="tool_dice_roll_action">Tirar el dado</string>
     <string name="tool_reaction_test_start">Iniciar</string>

@@ -17,8 +17,8 @@
 <resources>
     <string name="tile_breathing_summary">Ia o scurtă pauză de respirație ghidată</string>
     <string name="tile_breathing_title">Respiră</string>
-    <string name="tile_bubble_level_summary">Verifică dacă o suprafață e dreaptă sau înclinată</string>
-    <string name="tile_bubble_level_title">Nivelă cu bulă</string>
+    <string name="tile_bubble_level_summary">Pune la nivel o masă, un raft sau un perete</string>
+    <string name="tile_bubble_level_title">Boloboc</string>
     <string name="tile_coin_flip_summary">Aruncă moneda ca să alegi între cap și pajură</string>
     <string name="tile_coin_flip_title">Cap sau pajură</string>
     <string name="tile_compass_summary">Puncte cardinale și azimut</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Resetează</string>
     <string name="tool_digit_counter_input">Numere sau text</string>
     <string name="tool_digit_counter_clear">Șterge</string>
+    <string name="tool_level_unit_degrees">Grade</string>
+    <string name="tool_level_unit_percent">Procent</string>
+    <string name="tool_level_side">Stânga-dreapta</string>
+    <string name="tool_level_front">Față-spate</string>
     <string name="tool_dialog_close_content_description">Închide instrumentul rapid</string>
     <string name="tool_dice_roll_action">Dă cu zaru\'</string>
     <string name="tool_reaction_test_start">Start</string>

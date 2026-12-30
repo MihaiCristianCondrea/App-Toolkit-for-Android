@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Сделайте короткую паузу с дыхательным упражнением</string>
     <string name="tile_breathing_title">Дышите</string>
-    <string name="tile_bubble_level_summary">Выравнивание поверхности и обнаружение наклона</string>
+    <string name="tile_bubble_level_summary">Выровняйте стол, полку или стену</string>
     <string name="tile_bubble_level_title">Пузырьковый уровень</string>
     <string name="tile_coin_flip_summary">Подбросьте монету и узнайте, что выпадет: орёл или решка</string>
     <string name="tile_coin_flip_title">Подбрасывание монеты</string>
@@ -73,6 +73,10 @@
     <string name="tool_counter_reset">Сброс</string>
     <string name="tool_digit_counter_input">Числа или текст</string>
     <string name="tool_digit_counter_clear">Очистить</string>
+    <string name="tool_level_unit_degrees">Градусы</string>
+    <string name="tool_level_unit_percent">Проценты</string>
+    <string name="tool_level_side">Влево и вправо</string>
+    <string name="tool_level_front">Вперед и назад</string>
     <string name="tool_dialog_close_content_description">Закрыть быстрый инструмент</string>
     <string name="tool_dice_roll_action">Бросить кубик</string>
     <string name="tool_generic_available_summary">Этот инструмент готов к расширенной реализации и теперь имеет предварительный просмотр материала, поэтому поведение можно проверить перед более глубокой интеграцией.</string>

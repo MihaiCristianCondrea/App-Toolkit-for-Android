@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">سانس کی مختصر مشق کے لیے وقفہ لیں</string>
     <string name="tile_breathing_title">سانس لیں</string>
-    <string name="tile_bubble_level_summary">سطح کی سیدھ اور جھکاؤ کا پتہ لگانا</string>
+    <string name="tile_bubble_level_summary">میز، شیلف یا دیوار کو سیدھا کریں</string>
     <string name="tile_bubble_level_title">اسپرٹ لیول</string>
     <string name="tile_coin_flip_summary">چِت یا پَٹ کے لیے سکہ اچھالیں</string>
     <string name="tile_coin_flip_title">چِت یا پَٹ</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">ری سیٹ کریں</string>
     <string name="tool_digit_counter_input">اعداد یا متن</string>
     <string name="tool_digit_counter_clear">صاف کریں</string>
+    <string name="tool_level_unit_degrees">ڈگری</string>
+    <string name="tool_level_unit_percent">فیصد</string>
+    <string name="tool_level_side">دائیں بائیں</string>
+    <string name="tool_level_front">آگے پیچھے</string>
     <string name="tool_dialog_close_content_description">فوری ٹول بند کریں۔</string>
     <string name="tool_dice_roll_action">پانسا پھینکیں</string>
     <string name="tool_generic_available_summary">Material کے پیش منظر میں دیکھیں کہ یہ ٹول مکمل طور پر دستیاب ہونے پر کیسے کام کرے گا۔</string>

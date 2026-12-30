@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">跟著引導，做一小段呼吸練習</string>
     <string name="tile_breathing_title">呼吸練習</string>
-    <string name="tile_bubble_level_summary">表面對準和傾斜檢測</string>
+    <string name="tile_bubble_level_summary">校正桌面、層架或牆面的水平</string>
     <string name="tile_bubble_level_title">氣泡水平儀</string>
     <string name="tile_coin_flip_summary">擲硬幣，看看是正面還是反面</string>
     <string name="tile_coin_flip_title">擲硬幣</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">重置</string>
     <string name="tool_digit_counter_input">數字或文字</string>
     <string name="tool_digit_counter_clear">清除</string>
+    <string name="tool_level_unit_degrees">度數</string>
+    <string name="tool_level_unit_percent">百分比</string>
+    <string name="tool_level_side">左右</string>
+    <string name="tool_level_front">前後</string>
     <string name="tool_dialog_close_content_description">關閉快速工具</string>
     <string name="tool_dice_roll_action">擲骰子</string>
     <string name="tool_generic_available_summary">可在完整整合前，先透過 Material 預覽查看工具的運作方式。</string>

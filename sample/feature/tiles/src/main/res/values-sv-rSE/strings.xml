@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Starta en kort guidad andningspaus</string>
     <string name="tile_breathing_title">Andas</string>
-    <string name="tile_bubble_level_summary">Kontrollera om en yta är plan eller lutar</string>
+    <string name="tile_bubble_level_summary">Räta upp ett bord, en hylla eller en vägg</string>
     <string name="tile_bubble_level_title">Vattenpass</string>
     <string name="tile_coin_flip_summary">Singla slant för att få krona eller klave</string>
     <string name="tile_coin_flip_title">Krona eller klave</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Återställ</string>
     <string name="tool_digit_counter_input">Tal eller text</string>
     <string name="tool_digit_counter_clear">Rensa</string>
+    <string name="tool_level_unit_degrees">Grader</string>
+    <string name="tool_level_unit_percent">Procent</string>
+    <string name="tool_level_side">Från sida till sida</string>
+    <string name="tool_level_front">Framåt och bakåt</string>
     <string name="tool_dialog_close_content_description">Stäng snabbverktyget</string>
     <string name="tool_dice_roll_action">Slå tärningen</string>
     <string name="tool_generic_available_summary">Prova en förhandsvisning i Material-stil innan verktyget integreras helt.</string>

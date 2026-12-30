@@ -15,7 +15,7 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views
+package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.MaterialTheme
@@ -28,13 +28,13 @@ import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
 
 /**
- * A connected choice between two or three short [options], whose names shrink rather than wrap, so they
- * fit between two scales.
+ * A connected choice between two to four short [options], whose names shrink rather than wrap, so they
+ * fit a narrow place, such as the one between two scales of the ruler.
  *
  * @param primary Whether the picked option takes the strongest colour, as the ruler's mode does.
  */
 @Composable
-internal fun RulerChoice(options: ImmutableList<String>, selected: Int, onSelect: (Int) -> Unit, primary: Boolean = false) {
+internal fun ToolChoice(options: ImmutableList<String>, selected: Int, onSelect: (Int) -> Unit, primary: Boolean = false) {
     val colors = MaterialTheme.colorScheme
     ConnectedChoiceGroup(
         options = options.indices.toImmutableList(),

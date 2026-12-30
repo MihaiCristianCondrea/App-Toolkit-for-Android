@@ -26,8 +26,9 @@ import android.hardware.display.DisplayManager
 import android.view.Display
 import android.view.Surface
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.azimuthDegrees
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.gravityTiltDegrees
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.tiltDegrees
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.upDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.writeUpDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.validators.isFiniteReading
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
 import kotlinx.coroutines.channels.awaitClose
@@ -45,52 +46,49 @@ class AndroidSensorRepository(
     private val display: Display? =
         (context.getSystemService(Context.DISPLAY_SERVICE) as DisplayManager).getDisplay(Display.DEFAULT_DISPLAY)
 
-    override fun getCompassAzimuth(): Flow<Float> = orientationReadings(
-        needsMagnetometer = true,
-        read = { orientation -> azimuthDegrees(radians = orientation[0]) },
-    )
+    override fun getCompassAzimuth(): Flow<Float> {
+        val orientation = FloatArray(3)
+        return rotationReadings(needsMagnetometer = true) { rotationMatrix ->
+            azimuthDegrees(radians = SensorManager.getOrientation(rotationMatrix, orientation)[0])
+        }
+    }
 
-    override fun getLevelOrientation(): Flow<Pair<Float, Float>> = orientationReadings(
-        needsMagnetometer = false,
-        read = { orientation -> tiltDegrees(pitchRadians = orientation[1], rollRadians = orientation[2]) },
-        readGravity = ::gravityTiltDegrees,
-    )
+    override fun getUpDirection(): Flow<UpDirection> =
+        rotationReadings(needsMagnetometer = false, read = ::upDirection)
 
     /**
-     * What [read] makes of every orientation the phone reports, turned to the way the screen is held.
-     * [read] gets azimuth, pitch and roll in radians, and leaves a reading out by returning null.
+     * What [read] makes of the rotation matrix for every way the phone is turned, as the screen is held.
+     * [read] leaves a reading out by returning null.
      *
      * The rotation vector sensor is used where there is one, and the accelerometer with the
-     * magnetometer otherwise. While there is no magnetometer reading, [readGravity] may answer from
-     * the accelerometer alone. The stream ends at once on a phone without the sensors it needs.
+     * magnetometer otherwise. While there is no magnetometer reading, a [read] that does not need one
+     * gets a matrix that only knows which way is up. The stream ends at once on a phone without the
+     * sensors it needs.
      *
      * A reading with NaN or infinity in it has no direction, and would spread NaN through every
      * angle computed from it, so it is skipped.
      */
-    private fun <T : Any> orientationReadings(
+    private fun <T : Any> rotationReadings(
         needsMagnetometer: Boolean,
-        read: (orientation: FloatArray) -> T?,
-        readGravity: (gravity: FloatArray) -> T? = { null },
+        read: (rotationMatrix: FloatArray) -> T?,
     ): Flow<T> = callbackFlow {
         val rotationMatrix = FloatArray(9)
         val remappedMatrix = FloatArray(9)
-        val orientation = FloatArray(3)
         val gravity = FloatArray(3)
         val geomagnetic = FloatArray(3)
         var hasGravity = false
         var hasGeomagnetic = false
 
-        fun sendOrientation() {
+        fun sendRotation() {
             remapRotationMatrix(rotationMatrix, display?.rotation ?: Surface.ROTATION_0, remappedMatrix)
-            SensorManager.getOrientation(remappedMatrix, orientation)
-            read(orientation)?.let { trySend(it) }
+            read(remappedMatrix)?.let { trySend(it) }
         }
 
         fun sendFromGravity() {
             when {
                 !hasGravity -> Unit
-                !hasGeomagnetic -> readGravity(gravity)?.let { trySend(it) }
-                SensorManager.getRotationMatrix(rotationMatrix, null, gravity, geomagnetic) -> sendOrientation()
+                !hasGeomagnetic -> if (!needsMagnetometer && writeUpDirection(gravity, rotationMatrix)) sendRotation()
+                SensorManager.getRotationMatrix(rotationMatrix, null, gravity, geomagnetic) -> sendRotation()
             }
         }
 
@@ -100,7 +98,7 @@ class AndroidSensorRepository(
                 when (event.sensor.type) {
                     Sensor.TYPE_ROTATION_VECTOR, Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR -> {
                         SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values)
-                        sendOrientation()
+                        sendRotation()
                     }
 
                     Sensor.TYPE_ACCELEROMETER -> {

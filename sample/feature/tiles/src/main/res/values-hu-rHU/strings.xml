@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Tarts egy rövid szünetet vezetett légzőgyakorlattal</string>
     <string name="tile_breathing_title">Lélegezz</string>
-    <string name="tile_bubble_level_summary">Felület igazítás és dőlésérzékelés</string>
+    <string name="tile_bubble_level_summary">Igazíts egyenesbe egy asztalt, polcot vagy falat</string>
     <string name="tile_bubble_level_title">Vízmérték</string>
     <string name="tile_coin_flip_summary">Dobj fel egy érmét, és nézd meg, fej vagy írás lett-e</string>
     <string name="tile_coin_flip_title">Fej vagy írás</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Visszaállítás</string>
     <string name="tool_digit_counter_input">Számok vagy szöveg</string>
     <string name="tool_digit_counter_clear">Törlés</string>
+    <string name="tool_level_unit_degrees">Fok</string>
+    <string name="tool_level_unit_percent">Százalék</string>
+    <string name="tool_level_side">Oldalirányban</string>
+    <string name="tool_level_front">Előre és hátra</string>
     <string name="tool_dialog_close_content_description">Zárja be a gyorseszközt</string>
     <string name="tool_dice_roll_action">Dobj kockát</string>
     <string name="tool_generic_available_summary">Ez az eszköz készen áll a kiterjesztett megvalósításra, és most már rendelkezik egy anyag előnézetével, így a viselkedés ellenőrizhető a mélyebb integráció előtt.</string>

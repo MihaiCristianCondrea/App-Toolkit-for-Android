@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Inizia una breve pausa respiratoria guidata</string>
     <string name="tile_breathing_title">Respira</string>
-    <string name="tile_bubble_level_summary">Allineamento della superficie e rilevamento dell\'inclinazione</string>
+    <string name="tile_bubble_level_summary">Livella un tavolo, una mensola o una parete</string>
     <string name="tile_bubble_level_title">Livella a bolla</string>
     <string name="tile_coin_flip_summary">Lancia una moneta per scegliere testa o croce</string>
     <string name="tile_coin_flip_title">Lancio della moneta</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Ripristina</string>
     <string name="tool_digit_counter_input">Numeri o testo</string>
     <string name="tool_digit_counter_clear">Cancella</string>
+    <string name="tool_level_unit_degrees">Gradi</string>
+    <string name="tool_level_unit_percent">Percentuale</string>
+    <string name="tool_level_side">Da lato a lato</string>
+    <string name="tool_level_front">Da davanti a dietro</string>
     <string name="tool_reaction_test_start">Avvia</string>
     <string name="tool_reaction_test_in_progress">In corso…</string>
     <string name="tool_reaction_test_try_again">Riprova</string>

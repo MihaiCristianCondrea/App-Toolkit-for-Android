@@ -49,6 +49,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolChoice
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
@@ -77,7 +78,7 @@ internal fun RulerSettingsPanel(
     val parts = listOf<@Composable () -> Unit>(
         {
             RulerSetting(stringResource(R.string.tool_ruler_units)) {
-                RulerChoice(
+                ToolChoice(
                     options = persistentListOf(
                         stringResource(R.string.tool_ruler_unit_metric),
                         stringResource(R.string.tool_ruler_unit_imperial),
@@ -90,7 +91,7 @@ internal fun RulerSettingsPanel(
         },
         {
             RulerSetting(stringResource(R.string.tool_ruler_edge)) {
-                RulerChoice(
+                ToolChoice(
                     options = persistentListOf(
                         stringResource(if (landscape) R.string.tool_ruler_top else R.string.tool_ruler_left),
                         stringResource(if (landscape) R.string.tool_ruler_bottom else R.string.tool_ruler_right),
@@ -102,7 +103,7 @@ internal fun RulerSettingsPanel(
         },
         {
             RulerSetting(stringResource(R.string.tool_ruler_zero)) {
-                RulerChoice(
+                ToolChoice(
                     options = persistentListOf(
                         stringResource(if (landscape) R.string.tool_ruler_left else R.string.tool_ruler_top),
                         stringResource(if (landscape) R.string.tool_ruler_right else R.string.tool_ruler_bottom),
@@ -114,7 +115,7 @@ internal fun RulerSettingsPanel(
         },
         {
             RulerSetting(stringResource(R.string.tool_ruler_inch_steps), visible = settings.units != RulerUnits.Metric) {
-                RulerChoice(
+                ToolChoice(
                     options = RulerConstants.INCH_DIVISIONS.map { stringResource(R.string.tool_ruler_inch_step, 1, it) }.toPersistentList(),
                     selected = RulerConstants.INCH_DIVISIONS.indexOf(settings.inchDivisions),
                     onSelect = { onEvent(RulerToolEvent.InchDivisionsSelected(RulerConstants.INCH_DIVISIONS[it])) },

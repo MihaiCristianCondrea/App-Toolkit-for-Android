@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">안내에 따라 잠시 호흡을 가다듬으세요</string>
     <string name="tile_breathing_title">호흡하기</string>
-    <string name="tile_bubble_level_summary">표면 정렬 및 기울기 감지</string>
+    <string name="tile_bubble_level_summary">테이블, 선반, 벽의 수평을 맞추세요</string>
     <string name="tile_bubble_level_title">수평계</string>
     <string name="tile_coin_flip_summary">동전을 던져 앞면과 뒷면 중 하나를 정하세요</string>
     <string name="tile_coin_flip_title">동전 던지기</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">재설정</string>
     <string name="tool_digit_counter_input">숫자 또는 텍스트</string>
     <string name="tool_digit_counter_clear">지우기</string>
+    <string name="tool_level_unit_degrees">도</string>
+    <string name="tool_level_unit_percent">퍼센트</string>
+    <string name="tool_level_side">좌우</string>
+    <string name="tool_level_front">앞뒤</string>
     <string name="tool_dialog_close_content_description">빠른 도구 닫기</string>
     <string name="tool_dice_roll_action">주사위 굴리기</string>
     <string name="tool_generic_available_summary">정식으로 통합되기 전에 Material 미리보기에서 도구의 작동 방식을 확인하세요.</string>

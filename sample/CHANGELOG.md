@@ -11,6 +11,7 @@
 
 ### Improved
 
+- The bubble level has a tube for each direction, shows a horizon when the phone stands on an edge, and reads in degrees, percent, mm/m or in/ft.
 - The ruler has taller scales that show in colour what you measure. The centimetre and inch scales can be moved separately or together, and only the scales react to a drag.
 - The simple ruler always shows real centimetres and inches. Your calibration applies to the advanced ruler.
 - The ruler's scales unfold, slide and stretch when you change a setting.
@@ -19,6 +20,7 @@
 
 ### Fixed
 
+- The bubble level's bubble goes to the higher end when you raise the top or the bottom of the phone.
 - An open tool stays open, and a page keeps its place, when you turn the phone or unfold it.
 - The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
 - The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.

@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">พักสักครู่ด้วยการฝึกหายใจตามคำแนะนำ</string>
     <string name="tile_breathing_title">ฝึกหายใจ</string>
-    <string name="tile_bubble_level_summary">การจัดตำแหน่งพื้นผิวและการตรวจจับการเอียง</string>
+    <string name="tile_bubble_level_summary">ปรับระดับโต๊ะ ชั้นวาง หรือผนัง</string>
     <string name="tile_bubble_level_title">ระดับน้ำ</string>
     <string name="tile_coin_flip_summary">โยนเหรียญเพื่อดูว่าออกหัวหรือก้อย</string>
     <string name="tile_coin_flip_title">โยนเหรียญ</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">รีเซ็ต</string>
     <string name="tool_digit_counter_input">ตัวเลขหรือข้อความ</string>
     <string name="tool_digit_counter_clear">ล้าง</string>
+    <string name="tool_level_unit_degrees">องศา</string>
+    <string name="tool_level_unit_percent">เปอร์เซ็นต์</string>
+    <string name="tool_level_side">ซ้ายและขวา</string>
+    <string name="tool_level_front">หน้าและหลัง</string>
     <string name="tool_dialog_close_content_description">ปิดเครื่องมือด่วน</string>
     <string name="tool_dice_roll_action">ทอยลูกเต๋า</string>
     <string name="tool_generic_available_summary">ดูตัวอย่างแบบ Material เพื่อทดลองใช้เครื่องมือก่อนเปิดใช้เต็มรูปแบบ</string>

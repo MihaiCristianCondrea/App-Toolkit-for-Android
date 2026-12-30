@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Commencez une courte pause respiratoire guidée</string>
     <string name="tile_breathing_title">Respirer</string>
-    <string name="tile_bubble_level_summary">Alignement de surface et détection d\'inclinaison</string>
+    <string name="tile_bubble_level_summary">Mettre à niveau une table, une étagère ou un mur</string>
     <string name="tile_bubble_level_title">Niveau à bulle</string>
     <string name="tile_coin_flip_summary">Tirez à pile ou face en un instant</string>
     <string name="tile_coin_flip_title">Pile ou face</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Réinitialiser</string>
     <string name="tool_digit_counter_input">Nombres ou texte</string>
     <string name="tool_digit_counter_clear">Effacer</string>
+    <string name="tool_level_unit_degrees">Degrés</string>
+    <string name="tool_level_unit_percent">Pourcentage</string>
+    <string name="tool_level_side">D’un côté à l’autre</string>
+    <string name="tool_level_front">D’avant en arrière</string>
     <string name="tool_dialog_close_content_description">Fermer l\'outil rapide</string>
     <string name="tool_dice_roll_action">Lancer le dé</string>
     <string name="tool_reaction_test_start">Démarrer</string>

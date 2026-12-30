@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Inicie uma breve pausa respiratória guiada</string>
     <string name="tile_breathing_title">Respire</string>
-    <string name="tile_bubble_level_summary">Alinhamento de superfície e detecção de inclinação</string>
+    <string name="tile_bubble_level_summary">Nivele uma mesa, uma prateleira ou uma parede</string>
     <string name="tile_bubble_level_title">Nível de bolha</string>
     <string name="tile_coin_flip_summary">Jogue uma moeda para tirar cara ou coroa</string>
     <string name="tile_coin_flip_title">Cara ou coroa</string>
@@ -73,6 +73,10 @@
     <string name="tool_counter_reset">Redefinir</string>
     <string name="tool_digit_counter_input">Números ou texto</string>
     <string name="tool_digit_counter_clear">Limpar</string>
+    <string name="tool_level_unit_degrees">Graus</string>
+    <string name="tool_level_unit_percent">Porcentagem</string>
+    <string name="tool_level_side">De lado a lado</string>
+    <string name="tool_level_front">De frente para trás</string>
     <string name="tool_dialog_close_content_description">Fechar ferramenta rápida</string>
     <string name="tool_dice_roll_action">Role o dado</string>
     <string name="tool_generic_available_summary">Esta ferramenta está pronta para uma implementação expandida e agora possui uma visualização do Material para que o comportamento possa ser validado antes de uma integração mais profunda.</string>

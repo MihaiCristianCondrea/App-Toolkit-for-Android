@@ -53,6 +53,8 @@ In `:sample:feature:tiles`, `data/local/sensors/SensorReadings.kt`:
 
 The compass and the level keep their last good value while a driver reports NaN.
 
+Since the level has its tubes and its horizon, it reads `upDirection` instead of the pitch and roll angles. That one is null in the same case.
+
 ## Verification
 
 * `SensorReadingsTest` covers NaN and infinite azimuths (no heading, no exception), heading normalisation, NaN tilts, and readings with a non-finite value.

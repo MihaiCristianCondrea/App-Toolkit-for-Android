@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Зробіть коротку паузу з дихальною вправою</string>
     <string name="tile_breathing_title">Дихайте</string>
-    <string name="tile_bubble_level_summary">Вирівнювання поверхні та визначення нахилу</string>
+    <string name="tile_bubble_level_summary">Вирівняйте стіл, полицю або стіну</string>
     <string name="tile_bubble_level_title">Бульбашковий рівень</string>
     <string name="tile_coin_flip_summary">Підкиньте монету, щоб випав орел або решка</string>
     <string name="tile_coin_flip_title">Підкидання монети</string>
@@ -73,6 +73,10 @@
     <string name="tool_counter_reset">Скинути</string>
     <string name="tool_digit_counter_input">Числа або текст</string>
     <string name="tool_digit_counter_clear">Очистити</string>
+    <string name="tool_level_unit_degrees">Градуси</string>
+    <string name="tool_level_unit_percent">Відсотки</string>
+    <string name="tool_level_side">Ліворуч і праворуч</string>
+    <string name="tool_level_front">Вперед і назад</string>
     <string name="tool_dialog_close_content_description">Закрити швидкий інструмент</string>
     <string name="tool_dice_roll_action">Кинути кубик</string>
     <string name="tool_generic_available_summary">Цей інструмент готовий для розширеного впровадження та тепер має попередній перегляд Material, щоб поведінку можна було перевірити перед глибшою інтеграцією.</string>

@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.contracts
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
+
 /** What the Bubble Level tool asks its ViewModel to do. */
 sealed interface LevelToolEvent {
     /** The tool's sheet opened. */
@@ -27,6 +29,8 @@ sealed interface LevelToolEvent {
 
     /** The app left the foreground, or the sheet is closing. */
     data object StopSensor : LevelToolEvent
+
+    data class UnitSelected(val unit: LevelUnit) : LevelToolEvent
 
     /** The tool's sheet closed. */
     data object Dismiss : LevelToolEvent

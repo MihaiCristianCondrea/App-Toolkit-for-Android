@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Направете кратка пауза с водено дишане</string>
     <string name="tile_breathing_title">Дишайте</string>
-    <string name="tile_bubble_level_summary">Подравняване на повърхността и откриване на наклон</string>
+    <string name="tile_bubble_level_summary">Нивелирайте маса, рафт или стена</string>
     <string name="tile_bubble_level_title">Нивелир</string>
     <string name="tile_coin_flip_summary">Хвърлете монета за ези или тура</string>
     <string name="tile_coin_flip_title">Хвърляне на монета</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Нулиране</string>
     <string name="tool_digit_counter_input">Числа или текст</string>
     <string name="tool_digit_counter_clear">Изчистване</string>
+    <string name="tool_level_unit_degrees">Градуси</string>
+    <string name="tool_level_unit_percent">Процент</string>
+    <string name="tool_level_side">Наляво и надясно</string>
+    <string name="tool_level_front">Напред и назад</string>
     <string name="tool_dialog_close_content_description">Затворете бързия инструмент</string>
     <string name="tool_dice_roll_action">Хвърлете зара</string>
     <string name="tool_generic_available_summary">Този инструмент е готов за разширено внедряване и вече има предварителен преглед на материала, така че поведението може да бъде валидирано преди по-дълбока интеграция.</string>

@@ -39,12 +39,16 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.LevelReading
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.CountDigitsUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.states.DigitCounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.views.DigitCounterTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.states.LevelToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.views.LevelTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
@@ -135,6 +139,15 @@ class ParityVisualTest {
     @Test fun digitCounterDark() = render("digit-counter-dark", dark = true) { DigitCounterSheet(text = "") }
     @Test @Config(sdk = [36], qualifiers = "ar-w360dp-h957dp", fontScale = 2f)
     fun digitCounterLargeText() = render("digit-counter-large-text", dark = false) { DigitCounterSheet(text = "0123456789".repeat(n = 12_345)) }
+    @Test fun levelTilted() = render("level-tilted", dark = false) { LevelSheet(LevelReading(side = 4.2f, front = -1.6f)) }
+    @Test fun levelOneSide() = render("level-one-side", dark = false) { LevelSheet(LevelReading(side = 0.1f, front = 7.5f, sideLevel = true), LevelUnit.Percent) }
+    @Test fun levelFlat() = render("level-flat", dark = false) { LevelSheet(LevelReading(side = 0.4f, front = -0.2f, sideLevel = true, frontLevel = true)) }
+    @Test fun levelStanding() = render("level-standing", dark = true) { LevelSheet(LevelReading(side = 12.4f, front = 2.1f, downX = 0.215f, downY = 0.977f, standing = true)) }
+    @Test fun levelStandingFlat() = render("level-standing-flat", dark = false) { LevelSheet(LevelReading(side = 0.2f, front = 0.1f, standing = true, sideLevel = true, frontLevel = true), LevelUnit.Metric) }
+    @Test @Config(sdk = [36], qualifiers = "ar-w320dp-h640dp", fontScale = 2f)
+    fun levelLargeText() = render("level-large-text", dark = false) { LevelSheet(LevelReading(side = 24.4f, front = 40f), LevelUnit.Imperial) }
+    @Test @Config(sdk = [36], qualifiers = "w800dp-h400dp")
+    fun levelWide() = render("level-wide", dark = false) { LevelSheet(LevelReading(side = 4.2f, front = -1.6f)) }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
     @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {
@@ -147,6 +160,13 @@ class ParityVisualTest {
             Box(Modifier.padding(16.dp)) {
                 DigitCounterTool(DigitCounterToolUiState(text = text, digits = CountDigitsUseCase()(text)), {})
             }
+        }
+    }
+
+    @Composable
+    private fun LevelSheet(reading: LevelReading, unit: LevelUnit = LevelUnit.Degrees) {
+        ToolAccentTheme(accent = ToolAccent.Teal) {
+            Box(Modifier.padding(16.dp)) { LevelTool(LevelToolUiState(reading = reading, unit = unit), {}) }
         }
     }
 }

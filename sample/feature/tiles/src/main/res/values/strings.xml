@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Start a short guided breathing pause</string>
     <string name="tile_breathing_title">Breathe</string>
-    <string name="tile_bubble_level_summary">Surface alignment and tilt detection</string>
+    <string name="tile_bubble_level_summary">Level a table, a shelf or a wall</string>
     <string name="tile_bubble_level_title">Bubble Level</string>
     <string name="tile_coin_flip_summary">Flip heads or tails instantly</string>
     <string name="tile_coin_flip_title">Coin Flip</string>
@@ -94,6 +94,10 @@
     <string name="tool_counter_reset">Reset</string>
     <string name="tool_digit_counter_input">Numbers or text</string>
     <string name="tool_digit_counter_clear">Clear</string>
+    <string name="tool_level_unit_degrees">Degrees</string>
+    <string name="tool_level_unit_percent">Percent</string>
+    <string name="tool_level_side">Side to side</string>
+    <string name="tool_level_front">Front to back</string>
     <string name="tool_dialog_close_content_description">Close quick tool</string>
     <string name="tool_dice_roll_action">Roll die</string>
     <string name="tool_reaction_test_start">Start</string>

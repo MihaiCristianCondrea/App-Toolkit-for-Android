@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Rehberli bir nefes egzersiziyle kısa bir mola verin</string>
     <string name="tile_breathing_title">Nefes al</string>
-    <string name="tile_bubble_level_summary">Yüzey hizalaması ve eğim algılama</string>
+    <string name="tile_bubble_level_summary">Bir masayı, rafı veya duvarı teraziye alın</string>
     <string name="tile_bubble_level_title">Su terazisi</string>
     <string name="tile_coin_flip_summary">Yazı mı tura mı geleceğini görmek için para atın</string>
     <string name="tile_coin_flip_title">Yazı-tura</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Sıfırla</string>
     <string name="tool_digit_counter_input">Sayılar veya metin</string>
     <string name="tool_digit_counter_clear">Temizle</string>
+    <string name="tool_level_unit_degrees">Derece</string>
+    <string name="tool_level_unit_percent">Yüzde</string>
+    <string name="tool_level_side">Sağa ve sola</string>
+    <string name="tool_level_front">Öne ve arkaya</string>
     <string name="tool_dialog_close_content_description">Hızlı aracı kapat</string>
     <string name="tool_dice_roll_action">Zar at</string>
     <string name="tool_generic_available_summary">Bu araç, genişletilmiş bir uygulamaya hazırdır ve artık daha derin entegrasyondan önce davranışın doğrulanabilmesi için bir Malzeme ön izlemesine sahiptir.</string>

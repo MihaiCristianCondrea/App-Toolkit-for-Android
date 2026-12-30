@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.emitAll
@@ -28,15 +29,15 @@ import kotlinx.coroutines.flow.flow
  */
 internal class FakeSensorRepository : SensorRepository {
     val azimuth: MutableSharedFlow<Float> = MutableSharedFlow(extraBufferCapacity = BUFFER)
-    val orientation: MutableSharedFlow<Pair<Float, Float>> = MutableSharedFlow(extraBufferCapacity = BUFFER)
+    val up: MutableSharedFlow<UpDirection> = MutableSharedFlow(extraBufferCapacity = BUFFER)
     var failure: Throwable? = null
 
     val subscriptionCount: Int
-        get() = azimuth.subscriptionCount.value + orientation.subscriptionCount.value
+        get() = azimuth.subscriptionCount.value + up.subscriptionCount.value
 
     override fun getCompassAzimuth(): Flow<Float> = readings(azimuth)
 
-    override fun getLevelOrientation(): Flow<Pair<Float, Float>> = readings(orientation)
+    override fun getUpDirection(): Flow<UpDirection> = readings(up)
 
     private fun <T> readings(source: MutableSharedFlow<T>): Flow<T> = flow {
         failure?.let { error -> throw error }

@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">Istirahat sejenak dengan panduan latihan napas</string>
     <string name="tile_breathing_title">Bernapas</string>
-    <string name="tile_bubble_level_summary">Penjajaran permukaan dan deteksi kemiringan</string>
+    <string name="tile_bubble_level_summary">Periksa kerataan meja, rak, atau dinding</string>
     <string name="tile_bubble_level_title">Waterpas</string>
     <string name="tile_coin_flip_summary">Lempar koin untuk memilih sisi gambar atau angka</string>
     <string name="tile_coin_flip_title">Lempar koin</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">Setel ulang</string>
     <string name="tool_digit_counter_input">Angka atau teks</string>
     <string name="tool_digit_counter_clear">Hapus</string>
+    <string name="tool_level_unit_degrees">Derajat</string>
+    <string name="tool_level_unit_percent">Persen</string>
+    <string name="tool_level_side">Kiri ke kanan</string>
+    <string name="tool_level_front">Depan ke belakang</string>
     <string name="tool_dialog_close_content_description">Tutup alat cepat</string>
     <string name="tool_dice_roll_action">Lempar dadu</string>
     <string name="tool_generic_available_summary">Alat ini siap untuk penerapan yang diperluas dan kini memiliki pratinjau Material sehingga perilaku dapat divalidasi sebelum integrasi lebih dalam.</string>

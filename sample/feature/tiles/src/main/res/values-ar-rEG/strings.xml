@@ -17,7 +17,7 @@
 <resources>
     <string name="tile_breathing_summary">خذ استراحة قصيرة مع تمرين تنفّس موجّه</string>
     <string name="tile_breathing_title">تنفّس</string>
-    <string name="tile_bubble_level_summary">محاذاة السطح وكشف الميل</string>
+    <string name="tile_bubble_level_summary">اضبط استواء طاولة أو رف أو جدار</string>
     <string name="tile_bubble_level_title">ميزان الاستواء</string>
     <string name="tile_coin_flip_summary">ارمِ العملة لمعرفة ما إذا كانت ستقع على الملك أم الكتابة</string>
     <string name="tile_coin_flip_title">ملك أم كتابة</string>
@@ -59,6 +59,10 @@
     <string name="tool_counter_reset">إعادة ضبط</string>
     <string name="tool_digit_counter_input">أرقام أو نص</string>
     <string name="tool_digit_counter_clear">مسح</string>
+    <string name="tool_level_unit_degrees">درجات</string>
+    <string name="tool_level_unit_percent">بالمئة</string>
+    <string name="tool_level_side">من جانب إلى جانب</string>
+    <string name="tool_level_front">من الأمام إلى الخلف</string>
     <string name="tool_dialog_close_content_description">إغلاق أداة سريعة</string>
     <string name="tool_dice_roll_action">ارمِ النرد</string>
     <string name="tool_generic_available_summary">تتيح لك معاينة Material تجربة الأداة قبل اكتمال دمجها.</string>

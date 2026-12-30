@@ -38,6 +38,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.CountDigitsUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ReadLevelUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
@@ -156,6 +157,7 @@ val tilesModule: Module = module {
     }
     single { ConvertUnitUseCase() }
     single { CountDigitsUseCase() }
+    single { ReadLevelUseCase() }
     single<RulerRepository> { DefaultRulerRepository(preferences = get()) }
     viewModel {
         UnitConverterToolViewModel(
@@ -220,7 +222,9 @@ val tilesModule: Module = module {
     viewModel {
         LevelToolViewModel(
             repository = get(),
+            readLevel = get(),
             telemetryRepository = get(),
+            savedStateHandle = get(),
             reviewReadiness = get(),
         )
     }
