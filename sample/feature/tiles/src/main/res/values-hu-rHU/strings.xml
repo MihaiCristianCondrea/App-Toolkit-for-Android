@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Reakcióteszt</string>
     <string name="tile_counter_summary">Számolj egyetlen koppintással</string>
     <string name="tile_counter_title">Számláló</string>
+    <string name="tile_digit_counter_summary">Számold meg bármely szöveg számjegyeit</string>
+    <string name="tile_digit_counter_title">Számjegyszámláló</string>
     <string name="tile_dice_roll_summary">Dobj egy hatoldalú kockával</string>
     <string name="tile_dice_roll_title">Kockadobás</string>
     <string name="tile_preview_coin_result">Fej</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Kész?</string>
     <string name="tool_counter_increment">Növelés eggyel</string>
     <string name="tool_counter_reset">Visszaállítás</string>
+    <string name="tool_digit_counter_input">Számok vagy szöveg</string>
+    <string name="tool_digit_counter_clear">Törlés</string>
     <string name="tool_dialog_close_content_description">Zárja be a gyorseszközt</string>
     <string name="tool_dice_roll_action">Dobj kockát</string>
     <string name="tool_generic_available_summary">Ez az eszköz készen áll a kiterjesztett megvalósításra, és most már rendelkezik egy anyag előnézetével, így a viselkedés ellenőrizhető a mélyebb integráció előtt.</string>

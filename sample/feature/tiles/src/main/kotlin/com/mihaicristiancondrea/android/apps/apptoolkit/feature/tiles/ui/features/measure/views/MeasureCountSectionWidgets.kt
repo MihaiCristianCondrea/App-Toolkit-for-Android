@@ -35,6 +35,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.DigitCount
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.trackToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
@@ -52,6 +53,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.sty
 internal fun MeasureCountSectionWidgets(
     visibleTools: List<ToolkitTile>,
     counterState: CounterToolUiState,
+    digits: DigitCount,
     reaction: ReactionTestToolUiState,
     onCounter: (CounterToolEvent) -> Unit,
     onOpenTool: (String) -> Unit,
@@ -65,47 +67,57 @@ internal fun MeasureCountSectionWidgets(
                 top = index == 0,
                 bottom = index == visibleTools.lastIndex,
             )
-            if (tile.id == ToolkitTileIds.COUNTER) {
-                val colors = ToolCardDefaults.colors(accent = tile.accent)
-                MeasureWidget(
-                    tile = tile,
-                    onOpen = { onOpenTool(tile.id) },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
-                    shape = shape,
-                    colors = colors,
-                    headerAction = {
-                        TextButton(
-                            onClick = { onCounter(CounterToolEvent.Reset) },
-                            enabled = counterState.count > 0,
-                        ) {
-                            Icon(
-                                imageVector = ToolSymbols.Refresh,
-                                contentDescription = null,
-                                modifier = Modifier.size(size = ButtonDefaults.IconSize),
-                            )
-                            Spacer(modifier = Modifier.width(width = ButtonDefaults.IconSpacing))
-                            Text(text = stringResource(id = R.string.tool_counter_reset))
-                        }
-                    },
-                    padding = PaddingValues(
-                        start = MaterialTheme.spacing.large,
-                        end = MaterialTheme.spacing.large,
-                        top = MaterialTheme.spacing.medium,
-                        bottom = MaterialTheme.spacing.large,
-                    ),
-                    spacing = MaterialTheme.spacing.small,
-                ) {
-                    CounterControls(
-                        count = counterState.count,
+            when (tile.id) {
+                ToolkitTileIds.COUNTER -> {
+                    val colors = ToolCardDefaults.colors(accent = tile.accent)
+                    MeasureWidget(
+                        tile = tile,
+                        onOpen = { onOpenTool(tile.id) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
+                        shape = shape,
                         colors = colors,
-                        onIncrement = { onCounter(CounterToolEvent.Increment) },
-                        onDecrement = { onCounter(CounterToolEvent.Decrement) },
-                    )
+                        headerAction = {
+                            TextButton(
+                                onClick = { onCounter(CounterToolEvent.Reset) },
+                                enabled = counterState.count > 0,
+                            ) {
+                                Icon(
+                                    imageVector = ToolSymbols.Refresh,
+                                    contentDescription = null,
+                                    modifier = Modifier.size(size = ButtonDefaults.IconSize),
+                                )
+                                Spacer(modifier = Modifier.width(width = ButtonDefaults.IconSpacing))
+                                Text(text = stringResource(id = R.string.tool_counter_reset))
+                            }
+                        },
+                        padding = PaddingValues(
+                            start = MaterialTheme.spacing.large,
+                            end = MaterialTheme.spacing.large,
+                            top = MaterialTheme.spacing.medium,
+                            bottom = MaterialTheme.spacing.large,
+                        ),
+                        spacing = MaterialTheme.spacing.small,
+                    ) {
+                        CounterControls(
+                            count = counterState.count,
+                            colors = colors,
+                            onIncrement = { onCounter(CounterToolEvent.Increment) },
+                            onDecrement = { onCounter(CounterToolEvent.Decrement) },
+                        )
+                    }
                 }
-            } else {
-                ReactionWidget(
+
+                ToolkitTileIds.DIGIT_COUNTER -> DigitCounterWidget(
+                    tile = tile,
+                    digits = digits,
+                    shape = shape,
+                    onOpen = { onOpenTool(tile.id) },
+                    modifier = Modifier.trackToolExposure(exposure = LocalToolExposure.current, toolId = tile.id),
+                )
+
+                else -> ReactionWidget(
                     tile = tile,
                     bestMs = reaction.bestTimeMs,
                     shape = shape,

@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Тест реакції</string>
     <string name="tile_counter_summary">Ведіть підрахунок одним дотиком</string>
     <string name="tile_counter_title">Лічильник</string>
+    <string name="tile_digit_counter_summary">Порахуйте цифри в будь-якому тексті</string>
+    <string name="tile_digit_counter_title">Лічильник цифр</string>
     <string name="tile_dice_roll_summary">Киньте шестигранний кубик</string>
     <string name="tile_dice_roll_title">Кидок кубика</string>
     <string name="tile_preview_coin_result">Орел</string>
@@ -69,6 +71,8 @@
     <string name="tool_reaction_rating_slow">Спокійно ☕</string>
     <string name="tool_counter_increment">Додати 1</string>
     <string name="tool_counter_reset">Скинути</string>
+    <string name="tool_digit_counter_input">Числа або текст</string>
+    <string name="tool_digit_counter_clear">Очистити</string>
     <string name="tool_dialog_close_content_description">Закрити швидкий інструмент</string>
     <string name="tool_dice_roll_action">Кинути кубик</string>
     <string name="tool_generic_available_summary">Цей інструмент готовий для розширеного впровадження та тепер має попередній перегляд Material, щоб поведінку можна було перевірити перед глибшою інтеграцією.</string>

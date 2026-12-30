@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">反應速度測試</string>
     <string name="tile_counter_summary">每點一下就加 1</string>
     <string name="tile_counter_title">計數器</string>
+    <string name="tile_digit_counter_summary">計算任何文字中有幾個數字</string>
+    <string name="tile_digit_counter_title">數字計數器</string>
     <string name="tile_dice_roll_summary">擲一顆六面骰子</string>
     <string name="tile_dice_roll_title">擲骰子</string>
     <string name="tile_preview_coin_result">正面</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">準備好了嗎？</string>
     <string name="tool_counter_increment">加 1</string>
     <string name="tool_counter_reset">重置</string>
+    <string name="tool_digit_counter_input">數字或文字</string>
+    <string name="tool_digit_counter_clear">清除</string>
     <string name="tool_dialog_close_content_description">關閉快速工具</string>
     <string name="tool_dice_roll_action">擲骰子</string>
     <string name="tool_generic_available_summary">可在完整整合前，先透過 Material 預覽查看工具的運作方式。</string>

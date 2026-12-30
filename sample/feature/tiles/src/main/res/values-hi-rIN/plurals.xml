@@ -26,4 +26,9 @@
         <item quantity="other">%d लोग</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s अंक</item>
+        <item quantity="other">%1$s अंक</item>
+    </plurals>
+
 </resources>

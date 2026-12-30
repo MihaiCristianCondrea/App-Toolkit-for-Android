@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Teste de reação</string>
     <string name="tile_counter_summary">Conte com um toque</string>
     <string name="tile_counter_title">Contador</string>
+    <string name="tile_digit_counter_summary">Conte os dígitos de qualquer texto</string>
+    <string name="tile_digit_counter_title">Contador de dígitos</string>
     <string name="tile_dice_roll_summary">Jogue um dado de seis lados</string>
     <string name="tile_dice_roll_title">Lançar o dado</string>
     <string name="tile_preview_coin_result">Cara</string>
@@ -69,6 +71,8 @@
     <string name="tool_reaction_rating_slow">Tranquilo ☕</string>
     <string name="tool_counter_increment">Somar 1</string>
     <string name="tool_counter_reset">Redefinir</string>
+    <string name="tool_digit_counter_input">Números ou texto</string>
+    <string name="tool_digit_counter_clear">Limpar</string>
     <string name="tool_dialog_close_content_description">Fechar ferramenta rápida</string>
     <string name="tool_dice_roll_action">Role o dado</string>
     <string name="tool_generic_available_summary">Esta ferramenta está pronta para uma implementação expandida e agora possui uma visualização do Material para que o comportamento possa ser validado antes de uma integração mais profunda.</string>

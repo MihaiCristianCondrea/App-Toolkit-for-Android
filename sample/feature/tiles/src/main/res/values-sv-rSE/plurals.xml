@@ -26,4 +26,9 @@
         <item quantity="other">%d personer</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s siffra</item>
+        <item quantity="other">%1$s siffror</item>
+    </plurals>
+
 </resources>

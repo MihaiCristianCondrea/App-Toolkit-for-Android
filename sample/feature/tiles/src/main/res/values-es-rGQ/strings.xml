@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Prueba de reacción</string>
     <string name="tile_counter_summary">Lleva un recuento con un toque</string>
     <string name="tile_counter_title">Contador</string>
+    <string name="tile_digit_counter_summary">Cuenta los dígitos de cualquier texto</string>
+    <string name="tile_digit_counter_title">Contador de dígitos</string>
     <string name="tile_dice_roll_summary">Tira un dado de seis caras</string>
     <string name="tile_dice_roll_title">Lanzar el dado</string>
     <string name="tile_preview_coin_result">Cara</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">¿Listo?</string>
     <string name="tool_counter_increment">Sumar 1</string>
     <string name="tool_counter_reset">Reiniciar</string>
+    <string name="tool_digit_counter_input">Números o texto</string>
+    <string name="tool_digit_counter_clear">Borrar</string>
     <string name="tool_dialog_close_content_description">Cerrar herramienta rápida</string>
     <string name="tool_dice_roll_action">Tirar el dado</string>
     <string name="tool_reaction_test_start">Iniciar</string>

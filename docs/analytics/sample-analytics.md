@@ -17,7 +17,7 @@ The app has three workspaces, each a tab. Their screen names are kept from earli
 | Workspace (`workspace`) | Screen name    | Screen class         | Tools (`tool_id`), in order                                                                                   |
 |-------------------------|----------------|----------------------|---------------------------------------------------------------------------------------------------------------|
 | `quick_tools`           | `ToolkitTiles` | `ToolkitTilesScreen` | `compass`, `bubble_level`, `flash_dimmer`, `sos` (Morse & SOS), `water_eject`, `breathing`, `material_colors` |
-| `measure`               | `Numbers`      | `NumbersScreen`      | `ruler`, `protractor`, `unit_converter`, `bill_splitter`, `counter`, `reaction_test`                          |
+| `measure`               | `Numbers`      | `NumbersScreen`      | `ruler`, `protractor`, `unit_converter`, `bill_splitter`, `counter`, `digit_counter`, `reaction_test`         |
 | `play`                  | `Play`         | `PlayScreen`         | `decision_wheel`, `random_number`, `coin_flip`, `dice_roll`, `bell`                                           |
 
 `morse` is the Morse & SOS tool used for a message other than SOS; it has no card of its own. The Components showcase reports as `Components` and its article demo as `ArticleDemo`.

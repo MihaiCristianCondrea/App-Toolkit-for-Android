@@ -25,7 +25,7 @@ The tone strips read their resources from `SystemPalette` in `:sample:core:navig
 | Destination   | Sections and tools                                                                                                                                                     |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Quick Tools   | Sensors: Compass, Bubble Level. Light & signals: Flash Dimmer, combined Morse & SOS. Hardware & sound: Water Eject. Wellbeing: Breathe. Colors, last: Material Colors. |
-| Measure       | Length & angle: Surface Ruler, Protractor. Convert & split: Unit Converter, Tip & Bill Splitter. Count & time: Counter, Reaction Test.                                 |
+| Measure       | Length & angle: Surface Ruler, Protractor. Convert & split: Unit Converter, Tip & Bill Splitter. Count & time: Counter, Digit Counter, Reaction Test.                  |
 | Play & Decide | Chance: Decision Wheel, Random Number, Coin Flip, Dice Roll. Toys: Bell.                                                                                               |
 
 The widgets follow the marketing kit's (`marketing/ui`): `ui/features/quicktools/views/LiveWidget.kt` draws the Quick Tools live widget (a small uppercase label, the tool's face in its shape on the card's visual container, a bold value and a note).
@@ -78,6 +78,8 @@ Bell uses a mono edit of [Bell Ring by Universfield](https://pixabay.com/sound-e
 ## Numeric tools
 
 Bill splitting uses decimal arithmetic and rounds each share up to cover the total. USD, EUR, GBP, RON and INR use two fractional digits; JPY uses whole yen. Currency changes formatting and precision, not exchange rates. Turning off the tip preserves the chosen rate but applies zero until re-enabled.
+
+Digit Counter counts the digits of every script in a typed or pasted text (`CountDigitsUseCase`) and shows a bar for each one, on its card too. The text stays when the sheet closes. It is counted at any length, but a text over `DigitCounterToolConstants.MAX_SAVED_TEXT_LENGTH` is not kept while Android has the app closed in the background.
 
 Unit Converter retains bidirectional conversion and physical validation. Swap exchanges units and values while keeping the active quantity. Native menus and focus behavior replace the web controls.
 

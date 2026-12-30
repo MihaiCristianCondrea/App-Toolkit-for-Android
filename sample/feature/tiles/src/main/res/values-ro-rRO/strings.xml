@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Test de reacție</string>
     <string name="tile_counter_summary">Ține socoteala din câteva atingeri</string>
     <string name="tile_counter_title">Contor</string>
+    <string name="tile_digit_counter_summary">Numără cifrele din orice text</string>
+    <string name="tile_digit_counter_title">Contor de cifre</string>
     <string name="tile_dice_roll_summary">Dă cu un zar cu șase fețe</string>
     <string name="tile_dice_roll_title">Zar</string>
     <string name="tile_preview_coin_result">Cap</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Gata?</string>
     <string name="tool_counter_increment">Adaugă 1</string>
     <string name="tool_counter_reset">Resetează</string>
+    <string name="tool_digit_counter_input">Numere sau text</string>
+    <string name="tool_digit_counter_clear">Șterge</string>
     <string name="tool_dialog_close_content_description">Închide instrumentul rapid</string>
     <string name="tool_dice_roll_action">Dă cu zaru\'</string>
     <string name="tool_reaction_test_start">Start</string>

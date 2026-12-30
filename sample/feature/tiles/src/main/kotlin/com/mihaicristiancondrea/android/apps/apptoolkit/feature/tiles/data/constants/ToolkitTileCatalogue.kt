@@ -51,7 +51,7 @@ internal object ToolkitTileCatalogue {
         ToolkitTileCategoryData(id = "measure", tiles = persistentListOf(
             tile(ToolkitTileIds.RULER), tile(ToolkitTileIds.PROTRACTOR), tile(ToolkitTileIds.UNIT_CONVERTER),
             tile(ToolkitTileIds.BILL_SPLITTER), tile(ToolkitTileIds.COUNTER, requestKey = ToolkitTileIds.COUNTER),
-            tile(ToolkitTileIds.REACTION_TEST),
+            tile(ToolkitTileIds.DIGIT_COUNTER), tile(ToolkitTileIds.REACTION_TEST),
         )),
     )
 

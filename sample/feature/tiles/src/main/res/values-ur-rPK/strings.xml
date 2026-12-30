@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">ردعمل ٹیسٹ</string>
     <string name="tile_counter_summary">ایک ٹیپ سے گنتی بڑھائیں</string>
     <string name="tile_counter_title">کاؤنٹر</string>
+    <string name="tile_digit_counter_summary">کسی بھی متن میں ہندسے گنیں</string>
+    <string name="tile_digit_counter_title">ہندسوں کا کاؤنٹر</string>
     <string name="tile_dice_roll_summary">چھ رخ والا پانسا پھینکیں</string>
     <string name="tile_dice_roll_title">پانسا پھینکیں</string>
     <string name="tile_preview_coin_result">چِت</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">تیار ہیں؟</string>
     <string name="tool_counter_increment">1 بڑھائیں</string>
     <string name="tool_counter_reset">ری سیٹ کریں</string>
+    <string name="tool_digit_counter_input">اعداد یا متن</string>
+    <string name="tool_digit_counter_clear">صاف کریں</string>
     <string name="tool_dialog_close_content_description">فوری ٹول بند کریں۔</string>
     <string name="tool_dice_roll_action">پانسا پھینکیں</string>
     <string name="tool_generic_available_summary">Material کے پیش منظر میں دیکھیں کہ یہ ٹول مکمل طور پر دستیاب ہونے پر کیسے کام کرے گا۔</string>

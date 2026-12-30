@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Reaction Test</string>
     <string name="tile_counter_summary">Increment a quick running count</string>
     <string name="tile_counter_title">Counter</string>
+    <string name="tile_digit_counter_summary">Count the digits in any text</string>
+    <string name="tile_digit_counter_title">Digit Counter</string>
     <string name="tile_dice_roll_summary">Roll a six-sided die</string>
     <string name="tile_dice_roll_title">Dice Roll</string>
     <string name="tile_flash_dimmer_summary">Adjust flashlight brightness and access it from Quick Settings</string>
@@ -90,6 +92,8 @@
     <string name="tool_coin_flip_waiting">Ready?</string>
     <string name="tool_counter_increment">Increment</string>
     <string name="tool_counter_reset">Reset</string>
+    <string name="tool_digit_counter_input">Numbers or text</string>
+    <string name="tool_digit_counter_clear">Clear</string>
     <string name="tool_dialog_close_content_description">Close quick tool</string>
     <string name="tool_dice_roll_action">Roll die</string>
     <string name="tool_reaction_test_start">Start</string>

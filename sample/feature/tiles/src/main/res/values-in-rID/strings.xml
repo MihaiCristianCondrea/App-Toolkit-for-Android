@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Tes Reaksi</string>
     <string name="tile_counter_summary">Tambah hitungan dengan satu ketukan</string>
     <string name="tile_counter_title">Penghitung</string>
+    <string name="tile_digit_counter_summary">Hitung digit dalam teks apa pun</string>
+    <string name="tile_digit_counter_title">Penghitung digit</string>
     <string name="tile_dice_roll_summary">Lempar dadu bersisi enam</string>
     <string name="tile_dice_roll_title">Lempar dadu</string>
     <string name="tile_preview_coin_result">Gambar</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Siap?</string>
     <string name="tool_counter_increment">Tambah 1</string>
     <string name="tool_counter_reset">Setel ulang</string>
+    <string name="tool_digit_counter_input">Angka atau teks</string>
+    <string name="tool_digit_counter_clear">Hapus</string>
     <string name="tool_dialog_close_content_description">Tutup alat cepat</string>
     <string name="tool_dice_roll_action">Lempar dadu</string>
     <string name="tool_generic_available_summary">Alat ini siap untuk penerapan yang diperluas dan kini memiliki pratinjau Material sehingga perilaku dapat divalidasi sebelum integrasi lebih dalam.</string>

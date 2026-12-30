@@ -24,4 +24,8 @@
         <item quantity="other">%d 人</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="other">%1$s個の数字</item>
+    </plurals>
+
 </resources>

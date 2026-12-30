@@ -26,4 +26,9 @@
         <item quantity="other">%d души</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="other">%1$s цифри</item>
+    </plurals>
+
 </resources>

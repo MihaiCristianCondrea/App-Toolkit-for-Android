@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Pagsusuri sa Reaksyon</string>
     <string name="tile_counter_summary">Magdagdag ng isa sa bilang sa bawat tap</string>
     <string name="tile_counter_title">Pambilang</string>
+    <string name="tile_digit_counter_summary">Bilangin ang mga digit sa anumang teksto</string>
+    <string name="tile_digit_counter_title">Pambilang ng digit</string>
     <string name="tile_dice_roll_summary">Maghagis ng dice na may anim na mukha</string>
     <string name="tile_dice_roll_title">Paghagis ng dice</string>
     <string name="tile_preview_coin_result">Mukha</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Handa na?</string>
     <string name="tool_counter_increment">Dagdagan ng 1</string>
     <string name="tool_counter_reset">I-reset</string>
+    <string name="tool_digit_counter_input">Mga numero o teksto</string>
+    <string name="tool_digit_counter_clear">I-clear</string>
     <string name="tool_dialog_close_content_description">Isara ang mabilis na tool</string>
     <string name="tool_dice_roll_action">Ihagis ang dice</string>
     <string name="tool_generic_available_summary">Handa na ang tool na ito para sa pinalawak na pagpapatupad at mayroon na ngayong Material preview para ma-validate ang gawi bago ang mas malalim na pagsasama.</string>

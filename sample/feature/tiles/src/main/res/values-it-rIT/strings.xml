@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Test di reazione</string>
     <string name="tile_counter_summary">Tieni il conto con un tocco</string>
     <string name="tile_counter_title">Contatore</string>
+    <string name="tile_digit_counter_summary">Conta le cifre in qualsiasi testo</string>
+    <string name="tile_digit_counter_title">Contatore di cifre</string>
     <string name="tile_dice_roll_summary">Lancia un dado a sei facce</string>
     <string name="tile_dice_roll_title">Lancio del dado</string>
     <string name="tile_preview_coin_result">Testa</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Pronto?</string>
     <string name="tool_counter_increment">Aggiungi 1</string>
     <string name="tool_counter_reset">Ripristina</string>
+    <string name="tool_digit_counter_input">Numeri o testo</string>
+    <string name="tool_digit_counter_clear">Cancella</string>
     <string name="tool_reaction_test_start">Avvia</string>
     <string name="tool_reaction_test_in_progress">In corso…</string>
     <string name="tool_reaction_test_try_again">Riprova</string>

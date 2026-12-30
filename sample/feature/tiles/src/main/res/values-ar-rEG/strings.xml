@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">اختبار سرعة الاستجابة</string>
     <string name="tile_counter_summary">زد العدّ بنقرة واحدة</string>
     <string name="tile_counter_title">عداد</string>
+    <string name="tile_digit_counter_summary">احسب عدد الأرقام في أي نص</string>
+    <string name="tile_digit_counter_title">عداد الأرقام</string>
     <string name="tile_dice_roll_summary">ارمِ حجر نرد سداسي الأوجه</string>
     <string name="tile_dice_roll_title">رمي النرد</string>
     <string name="tile_preview_coin_result">ملك</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">مستعد؟</string>
     <string name="tool_counter_increment">أضف 1</string>
     <string name="tool_counter_reset">إعادة ضبط</string>
+    <string name="tool_digit_counter_input">أرقام أو نص</string>
+    <string name="tool_digit_counter_clear">مسح</string>
     <string name="tool_dialog_close_content_description">إغلاق أداة سريعة</string>
     <string name="tool_dice_roll_action">ارمِ النرد</string>
     <string name="tool_generic_available_summary">تتيح لك معاينة Material تجربة الأداة قبل اكتمال دمجها.</string>

@@ -24,4 +24,8 @@
         <item quantity="other">%d คน</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="other">%1$s หลัก</item>
+    </plurals>
+
 </resources>

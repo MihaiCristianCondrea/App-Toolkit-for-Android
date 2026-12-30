@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">ทดสอบการตอบสนอง</string>
     <string name="tile_counter_summary">แตะเพื่อนับเพิ่มทีละหนึ่ง</string>
     <string name="tile_counter_title">ตัวนับ</string>
+    <string name="tile_digit_counter_summary">นับตัวเลขในข้อความใดก็ได้</string>
+    <string name="tile_digit_counter_title">ตัวนับตัวเลข</string>
     <string name="tile_dice_roll_summary">ทอยลูกเต๋าหกด้าน</string>
     <string name="tile_dice_roll_title">ทอยลูกเต๋า</string>
     <string name="tile_preview_coin_result">หัว</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">พร้อม?</string>
     <string name="tool_counter_increment">เพิ่ม 1</string>
     <string name="tool_counter_reset">รีเซ็ต</string>
+    <string name="tool_digit_counter_input">ตัวเลขหรือข้อความ</string>
+    <string name="tool_digit_counter_clear">ล้าง</string>
     <string name="tool_dialog_close_content_description">ปิดเครื่องมือด่วน</string>
     <string name="tool_dice_roll_action">ทอยลูกเต๋า</string>
     <string name="tool_generic_available_summary">ดูตัวอย่างแบบ Material เพื่อทดลองใช้เครื่องมือก่อนเปิดใช้เต็มรูปแบบ</string>

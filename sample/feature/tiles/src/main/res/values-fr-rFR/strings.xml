@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Test de réaction</string>
     <string name="tile_counter_summary">Incrémenter un décompte rapide</string>
     <string name="tile_counter_title">Compteur</string>
+    <string name="tile_digit_counter_summary">Compter les chiffres de n’importe quel texte</string>
+    <string name="tile_digit_counter_title">Compteur de chiffres</string>
     <string name="tile_dice_roll_summary">Lancez un dé à six faces</string>
     <string name="tile_dice_roll_title">Lancement de dés</string>
     <string name="tile_preview_coin_result">Face</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Prêt ?</string>
     <string name="tool_counter_increment">Ajouter 1</string>
     <string name="tool_counter_reset">Réinitialiser</string>
+    <string name="tool_digit_counter_input">Nombres ou texte</string>
+    <string name="tool_digit_counter_clear">Effacer</string>
     <string name="tool_dialog_close_content_description">Fermer l\'outil rapide</string>
     <string name="tool_dice_roll_action">Lancer le dé</string>
     <string name="tool_reaction_test_start">Démarrer</string>

@@ -45,6 +45,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.CounterToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.DiceRollToolSheet
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.DigitCounterToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.FlashDimmerToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.LevelToolSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.MorseToolSheet
@@ -143,6 +144,7 @@ private fun ToolInteractiveContent(
         ToolkitTileIds.COIN_FLIP -> CoinFlipToolSheet()
         ToolkitTileIds.DICE_ROLL -> DiceRollToolSheet()
         ToolkitTileIds.COUNTER -> CounterToolSheet()
+        ToolkitTileIds.DIGIT_COUNTER -> DigitCounterToolSheet()
         ToolkitTileIds.COMPASS -> CompassToolSheet()
         ToolkitTileIds.BUBBLE_LEVEL -> LevelToolSheet()
         ToolkitTileIds.REACTION_TEST -> ReactionTestToolSheet(autoStart = startReaction)

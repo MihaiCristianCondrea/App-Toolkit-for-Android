@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Тест реакции</string>
     <string name="tile_counter_summary">Ведите счёт одним касанием</string>
     <string name="tile_counter_title">Счетчик</string>
+    <string name="tile_digit_counter_summary">Посчитайте цифры в любом тексте</string>
+    <string name="tile_digit_counter_title">Счетчик цифр</string>
     <string name="tile_dice_roll_summary">Бросьте шестигранный кубик</string>
     <string name="tile_dice_roll_title">Бросок кубика</string>
     <string name="tile_preview_coin_result">Орёл</string>
@@ -69,6 +71,8 @@
     <string name="tool_reaction_rating_slow">Спокойно ☕</string>
     <string name="tool_counter_increment">Прибавить 1</string>
     <string name="tool_counter_reset">Сброс</string>
+    <string name="tool_digit_counter_input">Числа или текст</string>
+    <string name="tool_digit_counter_clear">Очистить</string>
     <string name="tool_dialog_close_content_description">Закрыть быстрый инструмент</string>
     <string name="tool_dice_roll_action">Бросить кубик</string>
     <string name="tool_generic_available_summary">Этот инструмент готов к расширенной реализации и теперь имеет предварительный просмотр материала, поэтому поведение можно проверить перед более глубокой интеграцией.</string>

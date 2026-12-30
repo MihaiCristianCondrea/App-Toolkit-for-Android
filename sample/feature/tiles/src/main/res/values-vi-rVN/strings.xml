@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Kiểm tra phản xạ</string>
     <string name="tile_counter_summary">Tăng số đếm bằng một lần chạm</string>
     <string name="tile_counter_title">Bộ đếm</string>
+    <string name="tile_digit_counter_summary">Đếm chữ số trong văn bản bất kỳ</string>
+    <string name="tile_digit_counter_title">Bộ đếm chữ số</string>
     <string name="tile_dice_roll_summary">Gieo xúc xắc sáu mặt</string>
     <string name="tile_dice_roll_title">Gieo xúc xắc</string>
     <string name="tile_preview_coin_result">Mặt ngửa</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Sẵn sàng?</string>
     <string name="tool_counter_increment">Tăng 1</string>
     <string name="tool_counter_reset">Đặt lại</string>
+    <string name="tool_digit_counter_input">Số hoặc văn bản</string>
+    <string name="tool_digit_counter_clear">Xóa</string>
     <string name="tool_dialog_close_content_description">Đóng công cụ nhanh</string>
     <string name="tool_dice_roll_action">Gieo xúc xắc</string>
     <string name="tool_generic_available_summary">Công cụ này đã sẵn sàng để triển khai mở rộng và hiện có bản xem trước Material để có thể xác thực hành vi trước khi tích hợp sâu hơn.</string>

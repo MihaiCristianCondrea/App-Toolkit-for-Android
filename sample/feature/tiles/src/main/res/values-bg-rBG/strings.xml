@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Тест за реакция</string>
     <string name="tile_counter_summary">Бройте с едно докосване</string>
     <string name="tile_counter_title">Брояч</string>
+    <string name="tile_digit_counter_summary">Пребройте цифрите във всеки текст</string>
+    <string name="tile_digit_counter_title">Брояч на цифри</string>
     <string name="tile_dice_roll_summary">Хвърлете шестстранен зар</string>
     <string name="tile_dice_roll_title">Хвърляне на зар</string>
     <string name="tile_preview_coin_result">Ези</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Готови ли сте?</string>
     <string name="tool_counter_increment">Добавяне на 1</string>
     <string name="tool_counter_reset">Нулиране</string>
+    <string name="tool_digit_counter_input">Числа или текст</string>
+    <string name="tool_digit_counter_clear">Изчистване</string>
     <string name="tool_dialog_close_content_description">Затворете бързия инструмент</string>
     <string name="tool_dice_roll_action">Хвърлете зара</string>
     <string name="tool_generic_available_summary">Този инструмент е готов за разширено внедряване и вече има предварителен преглед на материала, така че поведението може да бъде валидирано преди по-дълбока интеграция.</string>

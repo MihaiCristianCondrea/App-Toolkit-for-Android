@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Reaktionstest</string>
     <string name="tile_counter_summary">Räkna med ett tryck</string>
     <string name="tile_counter_title">Räknare</string>
+    <string name="tile_digit_counter_summary">Räkna siffrorna i valfri text</string>
+    <string name="tile_digit_counter_title">Sifferräknare</string>
     <string name="tile_dice_roll_summary">Slå en sexsidig tärning</string>
     <string name="tile_dice_roll_title">Tärningskast</string>
     <string name="tile_preview_coin_result">Krona</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Redo?</string>
     <string name="tool_counter_increment">Öka med 1</string>
     <string name="tool_counter_reset">Återställ</string>
+    <string name="tool_digit_counter_input">Tal eller text</string>
+    <string name="tool_digit_counter_clear">Rensa</string>
     <string name="tool_dialog_close_content_description">Stäng snabbverktyget</string>
     <string name="tool_dice_roll_action">Slå tärningen</string>
     <string name="tool_generic_available_summary">Prova en förhandsvisning i Material-stil innan verktyget integreras helt.</string>

@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">반응 속도 테스트</string>
     <string name="tile_counter_summary">탭할 때마다 숫자를 1씩 올리세요</string>
     <string name="tile_counter_title">카운터</string>
+    <string name="tile_digit_counter_summary">텍스트에 있는 숫자의 개수를 세세요</string>
+    <string name="tile_digit_counter_title">숫자 개수 세기</string>
     <string name="tile_dice_roll_summary">6면체 주사위를 굴립니다.</string>
     <string name="tile_dice_roll_title">주사위 굴리기</string>
     <string name="tile_preview_coin_result">앞면</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">준비됐나요?</string>
     <string name="tool_counter_increment">1 더하기</string>
     <string name="tool_counter_reset">재설정</string>
+    <string name="tool_digit_counter_input">숫자 또는 텍스트</string>
+    <string name="tool_digit_counter_clear">지우기</string>
     <string name="tool_dialog_close_content_description">빠른 도구 닫기</string>
     <string name="tool_dice_roll_action">주사위 굴리기</string>
     <string name="tool_generic_available_summary">정식으로 통합되기 전에 Material 미리보기에서 도구의 작동 방식을 확인하세요.</string>

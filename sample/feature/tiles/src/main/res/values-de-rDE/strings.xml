@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Reaktionstest</string>
     <string name="tile_counter_summary">Zähle mit jedem Tippen eins hoch</string>
     <string name="tile_counter_title">Zähler</string>
+    <string name="tile_digit_counter_summary">Zähle die Ziffern in jedem Text</string>
+    <string name="tile_digit_counter_title">Ziffernzähler</string>
     <string name="tile_dice_roll_summary">Wirf einen sechsseitigen Würfel</string>
     <string name="tile_dice_roll_title">Würfeln</string>
     <string name="tile_preview_coin_result">Kopf</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Bereit?</string>
     <string name="tool_counter_increment">Um 1 erhöhen</string>
     <string name="tool_counter_reset">Zurücksetzen</string>
+    <string name="tool_digit_counter_input">Zahlen oder Text</string>
+    <string name="tool_digit_counter_clear">Löschen</string>
     <string name="tool_dialog_close_content_description">Schnelltool schließen</string>
     <string name="tool_dice_roll_action">Würfeln</string>
     <string name="tool_reaction_test_start">Start</string>

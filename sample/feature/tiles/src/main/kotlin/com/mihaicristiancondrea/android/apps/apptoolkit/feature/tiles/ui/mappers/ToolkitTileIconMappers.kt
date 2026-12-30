@@ -39,6 +39,7 @@ internal fun ToolkitTileIcon.imageVector(): ImageVector = when (this) {
     ToolkitTileIcon.Coin -> ToolSymbols.MonetizationOn
     ToolkitTileIcon.Dice -> ToolSymbols.Casino
     ToolkitTileIcon.Counter -> ToolSymbols.Dehaze
+    ToolkitTileIcon.DigitCounter -> ToolSymbols.Pin
     ToolkitTileIcon.Breathing -> ToolSymbols.Favorite
     ToolkitTileIcon.Sos -> ToolSymbols.Emergency
     ToolkitTileIcon.Morse -> ToolSymbols.Emergency
@@ -61,7 +62,7 @@ internal fun ToolkitTileIcon.backgroundShape(): Shape = when (this) {
     ToolkitTileIcon.Breathing, ToolkitTileIcon.BillSplitter, ToolkitTileIcon.Palette -> KitShape.SoftBurst
     ToolkitTileIcon.Counter -> KitShape.Flower
     ToolkitTileIcon.Coin, ToolkitTileIcon.Dice, ToolkitTileIcon.Ruler, ToolkitTileIcon.Wheel -> KitShape.Cookie12
-    ToolkitTileIcon.RandomNumber -> KitShape.Gem
+    ToolkitTileIcon.RandomNumber, ToolkitTileIcon.DigitCounter -> KitShape.Gem
 }
 
 /**

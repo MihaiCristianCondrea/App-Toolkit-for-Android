@@ -39,9 +39,12 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileData
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.CountDigitsUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.states.CoinFlipToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.diceroll.states.DiceRollToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.states.DigitCounterToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.views.DigitCounterTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.MeasureScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.play.PlayScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
@@ -115,7 +118,9 @@ class ParityVisualTest {
         QuickToolsScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(quickTools())), PaddingValues(), {})
     }
     @Test @Config(sdk = [36], qualifiers = "w430dp-h1500dp")
-    fun measureDark() = render("measure-dark", dark = true) { MeasureScreenContent(CounterToolUiState(count = 42), PaddingValues()) }
+    fun measureDark() = render("measure-dark", dark = true) {
+        MeasureScreenContent(CounterToolUiState(count = 42), PaddingValues(), digits = CountDigitsUseCase()("3.14159265358979"))
+    }
     @Test
     fun playDark() = render("play-dark", dark = true) {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues())
@@ -126,9 +131,22 @@ class ParityVisualTest {
             Box(Modifier.padding(16.dp)) { UnitConverterTool(UnitConverterToolUiState(), {}) }
         }
     }
+    @Test fun digitCounter() = render("digit-counter", dark = false) { DigitCounterSheet(text = "3.14159265358979") }
+    @Test fun digitCounterDark() = render("digit-counter-dark", dark = true) { DigitCounterSheet(text = "") }
+    @Test @Config(sdk = [36], qualifiers = "ar-w360dp-h957dp", fontScale = 2f)
+    fun digitCounterLargeText() = render("digit-counter-large-text", dark = false) { DigitCounterSheet(text = "0123456789".repeat(n = 12_345)) }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
     @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {
         RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true)), {})
+    }
+
+    @Composable
+    private fun DigitCounterSheet(text: String) {
+        ToolAccentTheme(accent = ToolAccent.Gold) {
+            Box(Modifier.padding(16.dp)) {
+                DigitCounterTool(DigitCounterToolUiState(text = text, digits = CountDigitsUseCase()(text)), {})
+            }
+        }
     }
 }

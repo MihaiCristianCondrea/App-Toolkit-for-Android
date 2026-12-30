@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.DigitCount
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.billsplitter.states.BillSplitterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
@@ -40,6 +41,7 @@ internal fun MeasureSectionWidgets(
     counterState: CounterToolUiState,
     bill: BillSplitterToolUiState,
     converter: UnitConverterToolUiState,
+    digits: DigitCount,
     reaction: ReactionTestToolUiState,
     protractorAngle: Float,
     locale: Locale,
@@ -51,6 +53,7 @@ internal fun MeasureSectionWidgets(
         MeasureCountSectionWidgets(
             visibleTools = visibleTools,
             counterState = counterState,
+            digits = digits,
             reaction = reaction,
             onCounter = onCounter,
             onOpenTool = onOpenTool,

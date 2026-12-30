@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">反応速度テスト</string>
     <string name="tile_counter_summary">タップするたびにカウントを1増やす</string>
     <string name="tile_counter_title">カウンター</string>
+    <string name="tile_digit_counter_summary">テキストに含まれる数字の個数を数える</string>
+    <string name="tile_digit_counter_title">数字カウンター</string>
     <string name="tile_dice_roll_summary">6面サイコロを振る</string>
     <string name="tile_dice_roll_title">サイコロ</string>
     <string name="tile_preview_coin_result">表</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">準備はいい？</string>
     <string name="tool_counter_increment">1増やす</string>
     <string name="tool_counter_reset">リセット</string>
+    <string name="tool_digit_counter_input">数字またはテキスト</string>
+    <string name="tool_digit_counter_clear">消去</string>
     <string name="tool_dialog_close_content_description">クイックツールを閉じる</string>
     <string name="tool_dice_roll_action">サイコロを振る</string>
     <string name="tool_generic_available_summary">実装が完了する前に、Materialのプレビューでツールの動作を確認できます。</string>

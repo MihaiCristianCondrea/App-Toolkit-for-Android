@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">Test reakcji</string>
     <string name="tile_counter_summary">Licz jednym dotknięciem</string>
     <string name="tile_counter_title">Licznik</string>
+    <string name="tile_digit_counter_summary">Policz cyfry w dowolnym tekście</string>
+    <string name="tile_digit_counter_title">Licznik cyfr</string>
     <string name="tile_dice_roll_summary">Rzuć sześciościenną kostką</string>
     <string name="tile_dice_roll_title">Rzut kostką</string>
     <string name="tile_preview_coin_result">Orzeł</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">Gotowy?</string>
     <string name="tool_counter_increment">Dodaj 1</string>
     <string name="tool_counter_reset">Zresetuj</string>
+    <string name="tool_digit_counter_input">Liczby lub tekst</string>
+    <string name="tool_digit_counter_clear">Wyczyść</string>
     <string name="tool_reaction_test_start">Start</string>
     <string name="tool_reaction_test_in_progress">W trakcie…</string>
     <string name="tool_reaction_test_try_again">Spróbuj ponownie</string>

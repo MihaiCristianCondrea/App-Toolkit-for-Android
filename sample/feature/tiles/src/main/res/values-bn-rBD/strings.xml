@@ -27,6 +27,8 @@
     <string name="tile_reaction_test_title">প্রতিক্রিয়া পরীক্ষা</string>
     <string name="tile_counter_summary">এক ট্যাপেই গণনা বাড়ান</string>
     <string name="tile_counter_title">কাউন্টার</string>
+    <string name="tile_digit_counter_summary">যেকোনো লেখায় কয়টি অঙ্ক আছে গুনুন</string>
+    <string name="tile_digit_counter_title">অঙ্ক কাউন্টার</string>
     <string name="tile_dice_roll_summary">ছয় মুখের পাশা ছুড়ুন</string>
     <string name="tile_dice_roll_title">পাশা ছোড়া</string>
     <string name="tile_preview_coin_result">হেড</string>
@@ -55,6 +57,8 @@
     <string name="tool_coin_flip_waiting">প্রস্তুত?</string>
     <string name="tool_counter_increment">১ যোগ করুন</string>
     <string name="tool_counter_reset">রিসেট করুন</string>
+    <string name="tool_digit_counter_input">সংখ্যা বা লেখা</string>
+    <string name="tool_digit_counter_clear">মুছুন</string>
     <string name="tool_dialog_close_content_description">দ্রুত টুল বন্ধ করুন</string>
     <string name="tool_dice_roll_action">পাশা ছুড়ুন</string>
     <string name="tool_generic_available_summary">পুরোপুরি যুক্ত করার আগে টুলটি কীভাবে কাজ করবে, তা Material প্রিভিউতে দেখে নিন।</string>

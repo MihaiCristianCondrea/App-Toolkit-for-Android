@@ -28,4 +28,10 @@
         <item quantity="other">%d persone</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s cifra</item>
+        <item quantity="many">%1$s di cifre</item>
+        <item quantity="other">%1$s cifre</item>
+    </plurals>
+
 </resources>

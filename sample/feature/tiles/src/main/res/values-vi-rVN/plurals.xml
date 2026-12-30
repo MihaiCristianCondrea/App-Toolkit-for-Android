@@ -24,4 +24,8 @@
         <item quantity="other">%d người</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="other">%1$s chữ số</item>
+    </plurals>
+
 </resources>
