@@ -585,8 +585,8 @@ mnw-android-screen,
 
 /* Measure tools follow the Compose arrangement and color roles. */
 .measure-body { display:flex; flex-direction:column; gap:12px; min-width:0; }
-.measure-body h4,.measure-ruler h4 { margin:0; font:500 14px/20px var(--md-ref-typeface-plain); }
-.measure-body p,.measure-ruler p { margin:0; font:400 14px/20px var(--md-ref-typeface-plain); }
+.measure-body h4 { margin:0; font:500 14px/20px var(--md-ref-typeface-plain); }
+.measure-body p { margin:0; font:400 14px/20px var(--md-ref-typeface-plain); }
 .measure-body md-outlined-text-field { width:100%; min-width:0; }
 .measure-body md-outlined-segmented-button-set { display:flex; width:100%; }
 .measure-body md-outlined-segmented-button { flex:1; min-width:0; }
@@ -608,31 +608,70 @@ mnw-android-screen,
 .measure-conversion-row md-outlined-select { width:120px; flex:none; }
 .measure-protractor { width:100%; height:240px; touch-action:none; }
 .measure-protractor text { font:11px var(--md-ref-typeface-plain); }
-.measure-ruler { position:absolute; inset:0; z-index:100; background:var(--md-sys-color-surface); color:var(--md-sys-color-on-surface); }
-.measure-ruler__scale { position:absolute; inset:0; width:100%; height:100%; touch-action:none; }
-.measure-ruler__strip { fill:var(--md-sys-color-surface-container-low); }
-.measure-ruler__scale text { font:500 12px var(--md-ref-typeface-plain); fill:currentColor; }
-.measure-ruler__panel { position:absolute; display:flex; flex-direction:column; gap:16px; padding:16px; overflow-y:auto; pointer-events:none; background:transparent; transition:background-color .3s cubic-bezier(.2,0,0,1); }
-.measure-ruler__panel[data-advanced] { pointer-events:auto; background:var(--md-sys-color-surface); }
-.measure-ruler__panel > * { pointer-events:auto; }
-.measure-ruler__card { padding:16px 24px; border-radius:28px; background:var(--md-sys-color-surface-container-high); text-align:center; }
-/* The settings unfold under the reading: a grid row that animates from nothing to its content's height. */
-.measure-ruler__settings { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .35s cubic-bezier(.2,0,0,1), opacity .25s ease; }
-.measure-ruler__panel[data-advanced] .measure-ruler__settings { grid-template-rows:1fr; opacity:1; }
-.measure-ruler__settings > div { min-height:0; overflow:hidden; display:flex; flex-direction:column; gap:12px; }
-.measure-ruler__card .measure-display { color:var(--md-sys-color-primary); font-size:36px; }
-.measure-ruler__card p { margin:4px auto 0; max-width:200px; font:400 12px/16px var(--md-ref-typeface-plain); color:var(--md-sys-color-on-surface-variant); text-wrap:balance; }
-.measure-ruler__secondary { font:400 22px/28px var(--md-ref-typeface-plain); }
-.measure-ruler header { display:flex; align-items:center; gap:8px; }
-.measure-ruler h3 { margin:0; flex:1; font:400 24px/32px var(--md-ref-typeface-plain); }
-.measure-ruler .measure-calibration header h4 { flex:1; }
-.measure-ruler .measure-display { font-size:32px; color:var(--md-sys-color-primary); }
-.measure-ruler md-outlined-segmented-button-set { display:flex; }
-/* The last button draws its outline 1px outside; the settings clip what leaves them. */
-.measure-ruler__settings md-outlined-segmented-button-set { margin-inline-end:1px; }
-.measure-ruler md-outlined-segmented-button { flex:1; --md-outlined-segmented-button-with-icon-icon-size:0; }
-.measure-calibration { background:var(--md-sys-color-surface-container); border-radius:16px; padding:12px; display:flex; flex-direction:column; gap:8px; }
-.measure-calibration p { font-size:12px; }
+.measure-ruler { position:absolute; inset:0; z-index:100; overflow:hidden; user-select:none; background:var(--md-sys-color-surface); color:var(--md-sys-color-on-surface); --_move:var(--mnw-spring-default-spatial-ms) var(--mnw-spring-default-spatial); --_fade:var(--mnw-spring-default-effects-ms) var(--mnw-spring-default-effects); }
+.measure-ruler :is(h4,p) { margin:0; }
+.measure-ruler p { font:400 12px/16px var(--md-ref-typeface-plain); color:var(--md-sys-color-on-surface-variant); }
+.measure-ruler__scale { position:absolute; inset:0; width:100%; height:100%; touch-action:none; pointer-events:none; }
+.measure-ruler__scale text { font:500 16px var(--md-ref-typeface-plain); fill:currentColor; }
+.measure-ruler__scale :is(line,rect) { transition:stroke var(--_fade), fill var(--_fade); }
+.measure-ruler__strip { fill:var(--md-sys-color-surface-container); pointer-events:auto; }
+.measure-ruler__band { opacity:.16; }
+/* The controls between the scales. Only the scales can be dragged. */
+.measure-ruler__panel { position:absolute; overflow-y:auto; scrollbar-width:none; container-type:inline-size; }
+.measure-ruler__layout { box-sizing:border-box; min-height:100%; display:flex; flex-direction:column; gap:16px; padding:16px 12px 24px; }
+.measure-ruler:not([data-landscape]) .measure-ruler__layout { padding-top:calc(16px + max(48px, var(--_status-bar, 0px))); }
+.measure-ruler__layout > .tk-sheet-title-row { flex-wrap:wrap; justify-content:space-between; gap:12px; }
+/* A connected button group: a button is round while it is chosen, and tightens while it is pressed. */
+.measure-ruler__options { display:flex; gap:2px; }
+.measure-ruler__options label { position:relative; flex:1; min-width:0; height:40px; display:grid; place-items:center; border-radius:8px; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface-variant); cursor:pointer; transition:border-radius var(--mnw-spring-fast-spatial-ms) var(--mnw-spring-fast-spatial), background-color var(--_fade), color var(--_fade); }
+.measure-ruler__options label:first-child { border-start-start-radius:20px; border-end-start-radius:20px; }
+.measure-ruler__options label:last-child { border-start-end-radius:20px; border-end-end-radius:20px; }
+.measure-ruler__options label:active { border-radius:4px; }
+.measure-ruler__options label:has(:checked) { border-radius:20px; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); }
+.measure-ruler__options label:has(:focus-visible) { outline:3px solid var(--md-sys-color-secondary); outline-offset:2px; z-index:1; }
+.measure-ruler__options input { position:absolute; inset:0; margin:0; opacity:0; cursor:inherit; }
+.measure-ruler__main { flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; transition:flex-grow var(--_move); }
+.measure-ruler__readings { display:flex; flex-direction:column; font:400 clamp(40px, 24cqi, 57px)/1.15 var(--md-ref-typeface-brand); letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap; transition:font-size var(--_move); }
+.measure-ruler__readings [data-unit] { transition:color var(--_fade); }
+.measure-ruler__readings small { font-size:.5em; letter-spacing:0; }
+.measure-ruler__reveal > :is(p,div:has(> .measure-ruler__sync)) { padding-top:8px; }
+.measure-ruler__sync { display:inline-flex; align-items:center; gap:12px; min-height:48px; cursor:pointer; }
+/* A part that unfolds: a grid row that grows from nothing to its content's height. */
+.measure-ruler__reveal { display:grid; grid-template-rows:0fr; min-width:0; opacity:0; visibility:hidden; transition:grid-template-rows var(--_move), opacity var(--_fade), visibility var(--_fade); }
+.measure-ruler__reveal[data-open] { grid-template-rows:1fr; opacity:1; visibility:visible; }
+.measure-ruler__reveal > * { min-width:0; min-height:0; overflow:clip; overflow-clip-margin:6px; }
+.measure-ruler__reveal > :has(> .measure-ruler__sync) { overflow-clip-margin:16px; }
+.measure-ruler__settings > div { display:grid; align-content:start; margin-top:-20px; }
+.measure-ruler__settings section { display:flex; flex-direction:column; gap:8px; padding-top:20px; }
+.measure-ruler__settings .measure-ruler__options label:has(:checked) { background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); }
+.measure-ruler__settings header { display:flex; align-items:center; justify-content:space-between; }
+.measure-ruler__panel[data-advanced] .measure-ruler__main { flex-grow:0; }
+.measure-ruler__panel[data-advanced] .measure-ruler__readings { font-size:32px; }
+/* Beside a phone's scales the title goes below the shape and the close button, and its lines break at the same words however far the scales are out. */
+@container (max-width: 599px) {
+  .measure-ruler__layout .tk-sheet-title-meta { order:1; flex:1 0 100%; text-wrap:balance; }
+  .measure-ruler__layout .tk-sheet-sub { max-width:200px; }
+  .measure-ruler__settings p { max-width:230px; }
+}
+/* With room, the readings stand side by side and fold sideways, and Advanced keeps them beside its settings. */
+@container (min-width: 600px) {
+  .measure-ruler__layout { display:grid; grid-template:auto auto 1fr / minmax(280px, 340px) 1fr; gap:24px 48px; padding-inline:24px; }
+  .measure-ruler__layout > .tk-sheet-title-row { grid-area:1 / 1 / auto / -1; }
+  .measure-ruler__layout > .measure-ruler__options { grid-area:2 / 1; }
+  .measure-ruler__main { grid-area:3 / 1 / auto / -1; align-items:center; text-align:center; }
+  .measure-ruler__readings { flex-direction:row; font-size:72px; }
+  .measure-ruler__readings > .measure-ruler__reveal { grid-template:1fr / 0fr; transition-property:grid-template-columns, opacity, visibility; }
+  .measure-ruler__readings > [data-open] { grid-template-columns:1fr; }
+  .measure-ruler__readings > :first-child [data-unit] { padding-inline-end:.75em; }
+  .measure-ruler__panel[data-advanced] .measure-ruler__main { grid-column:1; align-items:start; justify-content:start; text-align:start; }
+  .measure-ruler__panel[data-advanced] .measure-ruler__readings { font-size:36px; }
+  .measure-ruler__settings { grid-area:2 / 2 / span 2; grid-template-rows:1fr; transition:opacity var(--_fade), translate var(--_move), display var(--_fade) allow-discrete, visibility var(--_fade); }
+  .measure-ruler__settings:not([data-open]) { display:none; translate:24px 0; }
+  @starting-style { .measure-ruler__settings[data-open] { opacity:0; translate:24px 0; } }
+  .measure-ruler__settings > div { grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); column-gap:32px; margin-top:-24px; }
+  .measure-ruler__settings section { padding-top:24px; }
+}
+@media (prefers-reduced-motion: reduce) { .measure-ruler * { transition:none; } }
 .measure-reaction__pad { height:160px; border-radius:16px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:4px; background:var(--md-sys-color-surface-container-high); }
 .measure-reaction__pad strong { font:500 16px/24px var(--md-ref-typeface-plain); }
 .measure-reaction__pad--waiting { background:color-mix(in srgb,var(--md-sys-color-error-container) 30%,transparent); }
@@ -891,9 +930,6 @@ mnw-android-screen,
   .mc-swatch:last-child { grid-column: 1 / -1; border-bottom-left-radius: 28px; }
 }
 
-/* Full-screen ruler controls keep clear of the preview camera cutout. */
-.measure-ruler:not([data-landscape]) .measure-ruler__panel { padding-top: calc(16px + max(48px, var(--_status-bar, 0px))); }
-
 /* More apps shares the tools' filled surfaces, spacing and outer corners. */
 .qt-more-apps { container-type:inline-size; }
 .qt-more-apps__heading { display:flex; align-items:center; gap:8px; }
@@ -1019,10 +1055,6 @@ mnw-android-screen,
 
 /* The shared tool header in the sheets and full-screen tools that lay themselves out. */
 .mc-sheet > .tk-sheet-title-row { flex: none; padding: 24px 24px 16px; }
-.measure-ruler__panel > .tk-sheet-title-row { container-type: inline-size; pointer-events: none; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-/* Between a phone's two scales the text goes below the shape and the close button. */
-@container (max-width: 340px) { .measure-ruler__panel .tk-sheet-title-meta { order: 1; flex: 1 0 100%; } }
-.measure-ruler__panel > .tk-sheet-title-row md-icon-button { pointer-events: auto; }
 
 /* Android's system palettes in Material Colors (AndroidToneStrip.kt). */
 .mc-strip { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -24px; padding-inline: 24px; }

@@ -1,6 +1,6 @@
 /*
- * App-wide design tokens that are not colours (colours live in palettes.css): SizeConstants and the Material 3
- * Expressive corner scale. The type scale (.t-title-medium ...) comes from Material Next's toolkit.js.
+ * App-wide design tokens that are not colours (colours live in palettes.css): the Material 3 Expressive corner scale.
+ * The type scale (.t-title-medium ...) comes from Material Next's toolkit.js.
  * 1 CSS px = 1 dp; screens are laid out at 430 × 957 dp.
  */
 @import "material-symbols/outlined.css";
@@ -10,8 +10,6 @@
 
 :root {
   --md-icon-font: "Material Symbols Outlined";
-
-  /* SizeConstants (dp) */
 
   /* Material 3 Expressive shape scale */
   --md-sys-shape-corner-extra-small: 4px;

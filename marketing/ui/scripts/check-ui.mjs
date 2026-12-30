@@ -625,7 +625,7 @@ try {
     for(const activeSheet of ['ruler','protractor','counter','bill_splitter','unit_converter','reaction_test']) {
       await page.goto(`${base}/screen.html?id=numbers&window=${window}&theme=${theme}&panel=none&state=${encodeURIComponent(JSON.stringify({activeSheet}))}`);
       await page.locator('[role="dialog"]').waitFor();
-      if(activeSheet==='ruler') {assert.equal(await page.locator(SHEET).count(),0);assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1);assert.equal(await page.locator('.measure-ruler__settings[aria-hidden="true"]').count(),1);assert.equal(await page.locator('.measure-ruler__card').count(),1);}
+      if(activeSheet==='ruler') {assert.equal(await page.locator(SHEET).count(),0);assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1);assert.equal(await page.locator('.measure-ruler__settings[inert]').count(),1);assert.equal(await page.locator('.measure-ruler__readings > div').count(),2);}
       if(activeSheet==='protractor') { assert.equal(await page.locator(SHEET).count(),0); assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1); }
       if(activeSheet==='counter') assert.equal(await page.locator('[aria-label="Step increment"]').count(),0);
       checks++;
@@ -641,24 +641,123 @@ try {
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='1');
   await page.locator('.measure-actions md-outlined-button').click();
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='0');checks++;
-  // The simple ruler reads from zero to wherever it is dragged; advanced shows the range and the settings.
+  // Simple reads the real centimetres and inches, each from zero to its own line, until the two are synced.
   await openMeasure('ruler');
+  // The rulers unfold from the edges: how far each one is out, start edge first.
+  const rulersOut=(...reach)=>page.waitForFunction(reach=>{
+    const inset=getComputedStyle(document.querySelector('.measure-ruler__panel'));
+    const wide=document.querySelector('.measure-ruler').hasAttribute('data-landscape');
+    return [wide?inset.top:inset.left,wide?inset.bottom:inset.right].every((side,i)=>Math.abs(parseFloat(side)-reach[i])<.5);
+  },reach);
+  await rulersOut(88,88);
   const rulerBox=await page.locator('.measure-ruler__scale').boundingBox();
-  await page.mouse.move(rulerBox.x+8,rulerBox.y+rulerBox.height/4);
-  await page.mouse.down();await page.mouse.up();
-  await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('.measure-ruler__card .measure-display').textContent)-parseFloat(document.querySelector('.measure-ruler__scale').clientHeight)/4/(160/25.4))<0.2);
-  await page.locator('md-outlined-segmented-button[label="Advanced"]').click();
-  await page.locator('.measure-ruler__panel[data-advanced] .tk-slider--range').waitFor();
-  await page.locator('md-outlined-segmented-button[label="Imperial"]').click();
-  await page.waitForFunction(()=>document.querySelector('.measure-ruler .measure-display').textContent.includes('in'));
+  const rulerReads=(unit,fraction,scale=1)=>page.waitForFunction(([unit,fraction,scale])=>{
+    const inches=document.querySelector('.measure-ruler__scale').clientHeight*fraction/160/scale;
+    return Math.abs(parseFloat(document.querySelector(`.measure-ruler__readings [data-unit="${unit}"]`)?.textContent)-(unit==='metric'?inches*2.54:inches))<0.02;
+  },[unit,fraction,scale]);
+  const dragRuler=async(side,fraction)=>{
+    await page.mouse.move(rulerBox.x+(side==='left'?8:rulerBox.width-8),rulerBox.y+rulerBox.height*fraction);
+    await page.mouse.down();await page.mouse.up();
+  };
+  await dragRuler('left',.25);
+  await dragRuler('right',.75);
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);checks++;
+  // Only the rulers can be dragged: a press between them changes nothing, and neither does moving on over a ruler.
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.4);
+  await page.mouse.down();
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.6);
+  await page.mouse.move(rulerBox.x+8,rulerBox.y+rulerBox.height*.6);
+  await page.mouse.up();
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);
+  // A drag that started on a ruler goes on when the finger leaves it.
+  await page.mouse.move(rulerBox.x+80,rulerBox.y+rulerBox.height*.4);
+  await page.mouse.down();
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.25,{steps:4});
+  await page.mouse.up();
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);checks++;
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await rulerReads('imperial',.25);
+  await dragRuler('right',.6);
+  await rulerReads('metric',.6);await rulerReads('imperial',.6);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  // The ruler moved last stays, and the other comes to it, whichever side it is on.
+  await dragRuler('right',.3);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await rulerReads('metric',.3);await rulerReads('imperial',.3);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await dragRuler('right',.6);
+  await dragRuler('left',.5);
+  await rulerReads('metric',.5);await rulerReads('imperial',.6);checks++;
+  // No line runs through a number or past its scale, wherever it stops.
+  const crossed=await page.evaluate(async()=>{
+    const {rulerDialog}=await import('/src/kit/ruler.js');const {render,html}=await import('/node_modules/lit/index.js');
+    const target=document.createElement('div');target.style.cssText='position:fixed;inset:0;width:430px;height:957px';document.body.append(target);
+    const found=[];
+    for(let marker=0;marker<=1;marker+=.004) {
+      render(rulerDialog({rulerWidth:430,rulerHeight:957,rulerMarker:marker,rulerInchMarker:1-marker},undefined,html``),target);
+      const texts=[...target.querySelectorAll('text')].map(el=>el.getBoundingClientRect());
+      const panel=target.querySelector('.measure-ruler__panel').getBoundingClientRect();
+      for(const line of target.querySelectorAll('.measure-ruler__scale line:not([stroke="currentColor"])')) {
+        const box=line.getBoundingClientRect();
+        if(texts.some(text=>box.left<text.right&&box.right>text.left&&box.bottom>text.top+3&&box.top<text.bottom-3)) found.push(marker);
+        if(box.right>panel.left+1&&box.left<panel.right-1) found.push(marker);
+      }
+    }
+    target.remove();
+    return found;
+  });
+  assert.deepEqual(crossed,[]);checks++;
+  await page.getByRole('radio',{name:'Advanced'}).check();
+  await page.locator('.measure-ruler__panel[data-advanced] .tk-slider--range').first().waitFor();
+  assert.equal(await page.locator('.measure-ruler__panel .tk-slider--range').count(),2);
+  // Another unit folds one ruler away and unfolds the other, and what lies between them stretches along, frame by frame.
+  const pickInPage=async ([name,side])=>{
+    [...document.querySelectorAll('.measure-ruler__options label')].find(label=>label.textContent.trim()===name).click();
+    const reach=[];
+    for(let frame=0;frame<40;frame++){await new Promise(requestAnimationFrame);reach.push(parseFloat(getComputedStyle(document.querySelector('.measure-ruler__panel'))[side]));}
+    return reach;
+  };
+  assert.ok((await page.evaluate(pickInPage,['cm','right'])).filter(right=>right>1&&right<87).length>3);
+  await rulersOut(88,0);
+  await page.waitForFunction(()=>document.querySelectorAll('.measure-ruler__strip').length===1);checks++;
+  // On its own it keeps its line in place too, and only the reading changes.
+  const readingNow=()=>page.locator('.measure-ruler__readings [data-open] [data-unit]').first().textContent().then(parseFloat);
+  const centimetres=await readingNow();
+  // On the same side the ruler stays open, whether its unit changes or its zero goes to the other end and back.
+  for(const name of ['in','Bottom','Top']) assert.deepEqual([...new Set(await page.evaluate(pickInPage,[name,'left']))],[88]);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.measure-ruler__scale text')].filter(el=>el.getAttribute('opacity')!=='0').map(el=>el.textContent).join()==='in,1,2,3,4,5');
+  await page.waitForFunction(inches=>Math.abs(parseFloat(document.querySelector('.measure-ruler__readings [data-open] [data-unit]').textContent)-inches)<.011,centimetres/2.54);checks++;
+  await page.waitForFunction(()=>document.querySelectorAll('.measure-ruler__readings [data-open]').length===1&&document.querySelector('.measure-ruler__readings [data-open] [data-unit="imperial"]'));
   // Calibrating rescales the ruler itself, so the slider stays where it is: nothing in the panel grows.
-  const calibration=page.locator('.measure-calibration .tk-slider');
+  const calibration=page.locator('.measure-ruler .tk-slider').last();
   await calibration.locator('input').focus();
   await calibration.scrollIntoViewIfNeeded();
   const calibrationTop=(await calibration.boundingBox()).y;
   await page.keyboard.press('End');
-  await page.waitForFunction(()=>document.querySelector('.measure-calibration .tk-slider input').value==='2');
+  await page.waitForFunction(()=>document.querySelector('.measure-ruler [aria-label="Calibration"]').value==='2');
   assert.equal((await calibration.boundingBox()).y,calibrationTop);checks++;
+  // Simple keeps both units at their real size, whatever Advanced was set to.
+  await page.getByRole('radio',{name:'Simple'}).check();
+  await rulerReads('metric',.5);await rulerReads('imperial',.6);checks++;
+  // Wide windows have the rulers above and below, and the space between them changes nothing there either.
+  await page.goto(`${base}/screen.html?id=numbers&panel=none&window=desktop&state=${encodeURIComponent(JSON.stringify({activeSheet:'ruler'}))}`);
+  await page.locator('[role="dialog"]').waitFor();
+  await rulersOut(88,88);
+  const wideBox=await page.locator('.measure-ruler__scale').boundingBox();
+  const wideReading=()=>page.locator('.measure-ruler__readings').innerText();
+  const wideBefore=await wideReading();
+  await page.mouse.click(wideBox.x+wideBox.width*.8,wideBox.y+wideBox.height/2);
+  assert.equal(await wideReading(),wideBefore);
+  await page.mouse.click(wideBox.x+wideBox.width*.25,wideBox.y+8);
+  await page.waitForFunction(before=>document.querySelector('.measure-ruler__readings').innerText!==before,wideBefore);
+  await page.locator('.measure-ruler [aria-label="Close"]').click();
+  assert.equal(await page.locator('[role="dialog"]').count(),0);checks++;
+  // A reader who wants less motion gets every change at once.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await openMeasure('ruler',{rulerAdvanced:true});
+  await rulersOut(88,88);
+  assert.deepEqual([...new Set(await page.evaluate(pickInPage,['cm','right']))],[0]);
+  await page.emulateMedia({reducedMotion:null});checks++;
   await openMeasure('protractor');
   await page.locator('.measure-body .tk-slider input').focus();
   await page.keyboard.press('ArrowRight');

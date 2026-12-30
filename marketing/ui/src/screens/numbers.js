@@ -31,6 +31,7 @@ export default {
     workspaceStates([["ready", "Ready"]]),
     toolStates([
       ["Ruler", { activeSheet: "ruler" }],
+      ["Ruler, synced", { activeSheet: "ruler", rulerSynced: true }],
       ["Ruler, advanced", { activeSheet: "ruler", rulerAdvanced: true }],
       ["Ruler, calibration not saved", { activeSheet: "ruler", rulerAdvanced: true, rulerSaveFailed: true }],
       ["Protractor", { activeSheet: "protractor", protractorAngle: 60 }],

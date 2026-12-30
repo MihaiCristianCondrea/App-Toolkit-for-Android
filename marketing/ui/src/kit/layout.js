@@ -1,5 +1,5 @@
 // Shared App Toolkit window classes and shell geometry come from Material Next.
-import {shellLayout, windowOf} from "material-next-web-components/marketing.js";
+import {shellLayout} from "material-next-web-components/marketing.js";
 export {SHELL_POLICY, NAV_WIDTHS, WINDOWS, windowOf, shellLayout, LIST_DETAIL} from "material-next-web-components/marketing.js";
 
 /** ListingLayout.kt. `width` and `height` are the pane minus its 16 dp padding. */

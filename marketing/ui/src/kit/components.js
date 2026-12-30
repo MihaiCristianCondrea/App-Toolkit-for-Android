@@ -1,7 +1,8 @@
 import {wheelBody} from "./decision-wheel.js";
 import {waterBody} from "./water-eject.js";
 import "./bell.js";
-import { measureBody, rulerDialog, protractorDialog } from "./measure.js";
+import { measureBody, protractorDialog } from "./measure.js";
+import { rulerDialog } from "./ruler.js";
 import { chanceBody } from "./chance.js";
 import { html, nothing } from "lit";
 import { shapeMaskStyle, shapeUrl } from "./assets.js";
