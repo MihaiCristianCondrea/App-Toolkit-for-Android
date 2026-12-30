@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Välbefinnande</string>
     <string name="tiles_error_failed_to_load">Det gick inte att läsa in snabbverktyg</string>
     <string name="tiles_filter_empty">Inga verktyg matchar detta filter ännu.</string>
+    <string name="tiles_search_empty">Inget verktyg matchar ”%1$s”</string>
+    <string name="tiles_search_try">Testa något av dessa</string>
     <string name="tiles_how_to_add_summary">Verktyg märkta ”Snabbknapp” kan läggas till i snabbinställningarna. Tryck på ”Lägg till” på Android 13 eller senare. På äldre versioner öppnar du redigeringsläget för snabbinställningarna och drar in snabbknapparna från App Toolkit i den aktiva panelen.</string>
     <string name="tiles_how_to_add_title">Verktyg för snabbinställningarna</string>
     <string name="tiles_no_tile_message">Verktyget har ingen snabbknapp i snabbinställningarna än.</string>

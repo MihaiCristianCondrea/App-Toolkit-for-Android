@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">ความเป็นอยู่ที่ดี</string>
     <string name="tiles_error_failed_to_load">โหลดเครื่องมือด่วนไม่สำเร็จ</string>
     <string name="tiles_filter_empty">ยังไม่มีเครื่องมือที่ตรงกับตัวกรองนี้</string>
+    <string name="tiles_search_empty">ไม่มีเครื่องมือที่ตรงกับ “%1$s”</string>
+    <string name="tiles_search_try">ลองใช้เครื่องมือเหล่านี้</string>
     <string name="tiles_how_to_add_summary">เพิ่มเครื่องมือที่มีป้าย “ไทล์” ในการตั้งค่าด่วนได้ บน Android 13 ขึ้นไป ให้แตะ “เพิ่ม” สำหรับเวอร์ชันก่อนหน้า ให้เปิดโหมดแก้ไขการตั้งค่าด่วน แล้วลากไทล์ของ App Toolkit ไปยังแผงที่ใช้งานอยู่</string>
     <string name="tiles_how_to_add_title">เครื่องมือสำหรับการตั้งค่าด่วน</string>
     <string name="tiles_no_tile_message">เครื่องมือนี้ยังไม่มีไทล์ในการตั้งค่าด่วน</string>

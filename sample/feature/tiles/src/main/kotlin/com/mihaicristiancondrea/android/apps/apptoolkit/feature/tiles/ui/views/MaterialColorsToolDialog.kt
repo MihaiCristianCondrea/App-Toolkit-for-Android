@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemColor
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
@@ -107,7 +108,8 @@ fun MaterialColorsToolDialog(
                 TileIconBadge(
                     icon = ToolkitTileIcon.Palette,
                     accent = toolAccentOf(toolId = ToolkitTileIds.MATERIAL_COLORS),
-                    large = true,
+                    size = 64.dp,
+                    iconSize = 32.dp,
                 )
                 LargeHorizontalSpacer()
                 Text(

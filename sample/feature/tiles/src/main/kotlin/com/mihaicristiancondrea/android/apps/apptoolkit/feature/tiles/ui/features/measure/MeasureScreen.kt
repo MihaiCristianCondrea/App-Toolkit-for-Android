@@ -186,6 +186,7 @@ internal fun MeasureScreenContent(
             query = searchQuery,
             catalogue = searchCatalogue,
             workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
+            workspaceTools = MeasureWorkspaceConstants.TOOL_IDS,
             padding = contentPadding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,

@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">웰빙</string>
     <string name="tiles_error_failed_to_load">빠른 도구를 로드하지 못했습니다.</string>
     <string name="tiles_filter_empty">아직 이 필터와 일치하는 도구가 없습니다.</string>
+    <string name="tiles_search_empty">“%1$s”와(과) 일치하는 도구가 없습니다</string>
+    <string name="tiles_search_try">이런 도구는 어떠세요</string>
     <string name="tiles_how_to_add_summary">‘타일’ 표시가 있는 도구는 빠른 설정에 추가할 수 있어요. Android 13 이상에서는 ‘추가’를 탭하세요. 이전 버전에서는 빠른 설정 편집 화면을 열고 App Toolkit 타일을 사용 중인 패널로 끌어다 놓으세요.</string>
     <string name="tiles_how_to_add_title">빠른 설정에 추가할 수 있는 도구</string>
     <string name="tiles_no_tile_message">이 도구에는 아직 빠른 설정 타일이 없습니다.</string>

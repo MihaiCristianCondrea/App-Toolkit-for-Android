@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">कल्याण</string>
     <string name="tiles_error_failed_to_load">त्वरित उपकरण लोड करने में विफल</string>
     <string name="tiles_filter_empty">अभी तक कोई भी उपकरण इस फ़िल्टर से मेल नहीं खाता है।</string>
+    <string name="tiles_search_empty">कोई उपकरण “%1$s” से मेल नहीं खाता</string>
+    <string name="tiles_search_try">इनमें से कोई आज़माएँ</string>
     <string name="tiles_how_to_add_summary">«टाइल» लेबल वाले टूल क्विक सेटिंग में जोड़े जा सकते हैं। Android 13 या नए वर्शन पर «जोड़ें» पर टैप करें। पुराने वर्शन पर क्विक सेटिंग में बदलाव करने का विकल्प खोलें और App Toolkit की टाइलों को सक्रिय पैनल में खींचें।</string>
     <string name="tiles_how_to_add_title">क्विक सेटिंग के टूल</string>
     <string name="tiles_no_tile_message">इस टूल के लिए अभी तक कोई क्विक सेटिंग टाइल नहीं है।</string>

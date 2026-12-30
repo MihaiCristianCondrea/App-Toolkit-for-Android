@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Bem-estar</string>
     <string name="tiles_error_failed_to_load">Falha ao carregar Ferramentas Rápidas</string>
     <string name="tiles_filter_empty">Nenhuma ferramenta corresponde a este filtro ainda.</string>
+    <string name="tiles_search_empty">Nenhuma ferramenta corresponde a “%1$s”</string>
+    <string name="tiles_search_try">Experimente uma destas</string>
     <string name="tiles_how_to_add_summary">Ferramentas com a etiqueta «Bloco» podem ser adicionadas às Configurações rápidas. No Android 13 ou mais recente, toque em «Adicionar». Nas versões anteriores, abra o modo de edição das Configurações rápidas e arraste os blocos do App Toolkit para o painel ativo.</string>
     <string name="tiles_how_to_add_title">Ferramentas para as Configurações rápidas</string>
     <string name="tiles_no_tile_message">Esta ferramenta ainda não tem um bloco nas Configurações rápidas.</string>

@@ -112,6 +112,7 @@ internal fun QuickToolsCatalog(
         query = searchQuery,
         catalogue = Loadable.Ready(value = categories),
         workspace = QuickToolsWorkspaceConstants.QUICK_TOOLS_WORKSPACE,
+        workspaceTools = remember(filtered) { filtered.flatMap { category -> category.tiles.map { it.id } } },
         padding = contentPadding,
         onEvent = onEvent,
         onAddPaintChipsWidget = onAddPaintChipsWidget,

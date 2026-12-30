@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">সুস্থতা</string>
     <string name="tiles_error_failed_to_load">দ্রুত টুল লোড করতে ব্যর্থ হয়েছে</string>
     <string name="tiles_filter_empty">এই ফিল্টারের সঙ্গে কোনো টুল মেলেনি।</string>
+    <string name="tiles_search_empty">“%1$s”-এর সাথে কোনো টুল মেলেনি</string>
+    <string name="tiles_search_try">এগুলোর মধ্যে একটি ব্যবহার করে দেখুন</string>
     <string name="tiles_how_to_add_summary">«টাইল» লেখা টুলগুলো দ্রুত সেটিংসে যোগ করা যায়। Android 13 বা তার পরের সংস্করণে «যোগ করুন» ট্যাপ করুন। আগের সংস্করণে দ্রুত সেটিংসের সম্পাদনা মোড খুলে App Toolkit-এর টাইলগুলো সক্রিয় প্যানেলে টেনে আনুন।</string>
     <string name="tiles_how_to_add_title">দ্রুত সেটিংসের টুল</string>
     <string name="tiles_no_tile_message">এই টুলের জন্য এখনও কোনও দ্রুত সেটিংস টাইল নেই।</string>

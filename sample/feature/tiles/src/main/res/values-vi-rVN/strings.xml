@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Sức khỏe</string>
     <string name="tiles_error_failed_to_load">Không tải được Công cụ nhanh</string>
     <string name="tiles_filter_empty">Chưa có công cụ nào phù hợp với bộ lọc này.</string>
+    <string name="tiles_search_empty">Không có công cụ nào khớp với “%1$s”</string>
+    <string name="tiles_search_try">Thử một trong các công cụ này</string>
     <string name="tiles_how_to_add_summary">Bạn có thể thêm công cụ có nhãn «Ô» vào Cài đặt nhanh. Trên Android 13 trở lên, hãy nhấn «Thêm». Trên các phiên bản cũ hơn, mở chế độ chỉnh sửa Cài đặt nhanh rồi kéo các ô của App Toolkit vào bảng đang dùng.</string>
     <string name="tiles_how_to_add_title">Công cụ cho Cài đặt nhanh</string>
     <string name="tiles_no_tile_message">Công cụ này chưa có ô trong Cài đặt nhanh.</string>

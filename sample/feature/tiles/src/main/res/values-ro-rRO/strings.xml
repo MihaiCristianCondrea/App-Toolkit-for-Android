@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Stare de bine</string>
     <string name="tiles_error_failed_to_load">Instrumentele rapide nu s-au încărcat</string>
     <string name="tiles_filter_empty">Niciun instrument nu se potrivește încă cu acest filtru.</string>
+    <string name="tiles_search_empty">Niciun instrument nu se potrivește cu „%1$s”</string>
+    <string name="tiles_search_try">Încearcă unul dintre acestea</string>
     <string name="tiles_how_to_add_summary">Instrumentele cu eticheta „Buton” pot fi adăugate în Setări rapide. Pe Android 13 sau mai nou, apasă „Adaugă”. Pe versiunile mai vechi, deschide modul de editare al Setărilor rapide și trage butoanele App Toolkit în panoul activ.</string>
     <string name="tiles_how_to_add_title">Instrumente pentru Setări rapide</string>
     <string name="tiles_no_tile_message">Acest instrument nu are încă un buton în Setări rapide.</string>

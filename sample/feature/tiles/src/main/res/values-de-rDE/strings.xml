@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Wohlbefinden</string>
     <string name="tiles_error_failed_to_load">Quick Tools konnten nicht geladen werden</string>
     <string name="tiles_filter_empty">Es gibt noch keine Tools, die diesem Filter entsprechen.</string>
+    <string name="tiles_search_empty">Kein Tool passt zu „%1$s“</string>
+    <string name="tiles_search_try">Probiere eines davon</string>
     <string name="tiles_how_to_add_summary">Tools mit dem Hinweis „Kachel“ lassen sich zu den Schnelleinstellungen hinzufügen. Tippe ab Android 13 auf „Hinzufügen“. Öffne auf älteren Versionen den Bearbeitungsmodus der Schnelleinstellungen und ziehe die App Toolkit-Kacheln in den aktiven Bereich.</string>
     <string name="tiles_how_to_add_title">Tools für die Schnelleinstellungen</string>
     <string name="tiles_no_tile_message">Dieses Tool hat noch keine Kachel in den Schnelleinstellungen.</string>

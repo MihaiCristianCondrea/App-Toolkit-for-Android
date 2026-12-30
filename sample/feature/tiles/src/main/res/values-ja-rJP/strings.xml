@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">ウェルビーイング</string>
     <string name="tiles_error_failed_to_load">クイックツールのロードに失敗しました</string>
     <string name="tiles_filter_empty">このフィルターに一致するツールはまだありません。</string>
+    <string name="tiles_search_empty">「%1$s」に一致するツールはありません</string>
+    <string name="tiles_search_try">こちらはいかがですか</string>
     <string name="tiles_how_to_add_summary">「タイル」と表示されるツールはクイック設定に追加できます。Android 13以降では「追加」をタップしてください。それ以前のバージョンでは、クイック設定の編集画面でApp Toolkitのタイルを使用中のパネルにドラッグしてください。</string>
     <string name="tiles_how_to_add_title">タイル対応ツール</string>
     <string name="tiles_no_tile_message">このツールにはまだクイック設定タイルがありません。</string>

@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">身心健康</string>
     <string name="tiles_error_failed_to_load">快速工具載入失敗</string>
     <string name="tiles_filter_empty">沒有符合此篩選條件的工具。</string>
+    <string name="tiles_search_empty">找不到符合「%1$s」的工具</string>
+    <string name="tiles_search_try">試試這些工具</string>
     <string name="tiles_how_to_add_summary">有「圖塊」標示的工具可加到快速設定。Android 13 以上版本可輕觸「新增」。舊版請開啟快速設定的編輯畫面，將 App Toolkit 圖塊拖到使用中的面板。</string>
     <string name="tiles_how_to_add_title">可加到快速設定的工具</string>
     <string name="tiles_no_tile_message">這項工具目前沒有快速設定圖塊。</string>

@@ -19,8 +19,11 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui
 
 import android.graphics.Bitmap
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -29,11 +32,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.asAndroidBitmap
+import androidx.compose.ui.platform.LocalInspectionMode
+import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.graphics.drawable.toDrawable
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitQuickTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileCategoryData
@@ -67,12 +74,17 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolAccentTheme
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.search.ToolSearchPicture
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.nativeAdPalette
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.TitledNativeAd
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.DefaultNativeAdViewFactory
 import io.mockk.mockk
 import java.io.File
 import kotlinx.collections.immutable.persistentListOf
@@ -100,7 +112,7 @@ class ParityVisualTest {
 
     private fun scheme(dark: Boolean): ColorScheme = if (dark) kitDark else kitLight
 
-    private fun render(name: String, dark: Boolean, dialog: Boolean = false, content: @Composable () -> Unit) {
+    private fun render(name: String, dark: Boolean, dialog: Boolean = false, millis: Long = 2_000, content: @Composable () -> Unit) {
         compose.setContent {
             MaterialTheme(colorScheme = scheme(dark), typography = AppTypography) {
                 CompositionLocalProvider(LocalAdsEnabled provides false, LocalTelemetry provides FakeTelemetryRepository()) {
@@ -108,11 +120,14 @@ class ParityVisualTest {
                 }
             }
         }
-        compose.mainClock.advanceTimeBy(milliseconds = 2_000)
+        compose.mainClock.advanceTimeBy(milliseconds = millis)
         compose.waitForIdle()
+        save(name, if (dialog) compose.onNode(isDialog()) else compose.onRoot())
+    }
+
+    private fun save(name: String, node: SemanticsNodeInteraction) {
         val output = File("build/outputs/parity/$name.png")
         output.parentFile?.mkdirs()
-        val node = if (dialog) compose.onNode(isDialog()) else compose.onRoot()
         output.outputStream().use { node.captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
@@ -161,6 +176,24 @@ class ParityVisualTest {
     fun materialColorsNarrow() = render("material-colors-narrow", dark = false, dialog = true) { MaterialColorsSheet() }
     @Test @Config(sdk = [36], qualifiers = "w840dp-h900dp")
     fun materialColorsWide() = render("material-colors-wide", dark = false, dialog = true) { MaterialColorsSheet() }
+    @Test fun nothingFound() = render("nothing-found", dark = false) { NothingFoundSearch() }
+    @Test fun nothingFoundDark() = render("nothing-found-dark", dark = true) { NothingFoundSearch() }
+    /** The magnifying glass over the compass and over Water Eject, on its first look around. */
+    @Test @Config(sdk = [36], qualifiers = "w430dp-h240dp")
+    fun nothingFoundLook() {
+        compose.mainClock.autoAdvance = false
+        render("nothing-found-look-before", dark = false, millis = 4_500) { ToolSearchPicture() }
+        compose.mainClock.advanceTimeBy(milliseconds = 2_400)
+        save("nothing-found-look-after", compose.onRoot())
+    }
+    @Test @Config(sdk = [36], qualifiers = "w840dp-h900dp")
+    fun nothingFoundWide() = render("nothing-found-wide", dark = false) { NothingFoundSearch() }
+    @Test @Config(sdk = [36], qualifiers = "ar-w360dp-h1500dp", fontScale = 2f)
+    fun nothingFoundLargeText() = render("nothing-found-large-text", dark = false) { NothingFoundSearch() }
+    @Test fun titledAd() = render("titled-ad", dark = false) { TitledAd() }
+    @Test fun titledAdDark() = render("titled-ad-dark", dark = true) { TitledAd() }
+    @Test @Config(sdk = [36], qualifiers = "ar-w360dp-h957dp", fontScale = 2f)
+    fun titledAdLargeText() = render("titled-ad-large-text", dark = false) { TitledAd() }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
     @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {
@@ -180,6 +213,37 @@ class ParityVisualTest {
     private fun LevelSheet(reading: LevelReading, unit: LevelUnit = LevelUnit.Degrees) {
         ToolAccentTheme(accent = ToolAccent.Teal) {
             Box(Modifier.padding(16.dp)) { LevelTool(LevelToolUiState(reading = reading, unit = unit), {}) }
+        }
+    }
+
+    @Composable
+    private fun NothingFoundSearch() {
+        CompositionLocalProvider(LocalInspectionMode provides true, LocalAdsEnabled provides true) {
+            QuickToolsScreenContent(ToolkitTilesUiState(categories = Loadable.Ready(quickTools())), PaddingValues(), {}, searchQuery = "piano")
+        }
+    }
+
+    /** The ad view an ad fills in, over what previews show for it. */
+    @Composable
+    private fun TitledAd() {
+        val palette = nativeAdPalette()
+        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            AndroidView(
+                factory = { context ->
+                    DefaultNativeAdViewFactory().createViewHolder(context, NativeAdPresentation.TitledGroup).apply {
+                        label.text = "Sponsored content"
+                        headline.text = "Android Insider"
+                        body?.text = "News, guides and tips about Android, every day of the week."
+                        callToAction?.text = "Install"
+                        icon?.setImageDrawable(0xFF3366CC.toInt().toDrawable())
+                        applyPalette(palette)
+                    }.root
+                },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            CompositionLocalProvider(LocalInspectionMode provides true, LocalAdsEnabled provides true) {
+                TitledNativeAd(adUnitId = "preview", label = "Sponsored content")
+            }
         }
     }
 

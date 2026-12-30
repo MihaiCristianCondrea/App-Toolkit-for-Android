@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Bienestar</string>
     <string name="tiles_error_failed_to_load">No se pudieron cargar las herramientas rápidas</string>
     <string name="tiles_filter_empty">Ninguna herramienta coincide con este filtro todavía.</string>
+    <string name="tiles_search_empty">Ninguna herramienta coincide con “%1$s”</string>
+    <string name="tiles_search_try">Prueba una de estas</string>
     <string name="tiles_how_to_add_summary">Puedes agregar a Configuración rápida las herramientas marcadas como «Mosaico». En Android 13 o posterior, toca «Agregar». En versiones anteriores, abre el modo de edición de Configuración rápida y arrastra los mosaicos de App Toolkit al panel activo.</string>
     <string name="tiles_how_to_add_title">Herramientas para Configuración rápida</string>
     <string name="tiles_no_tile_message">Esta herramienta aún no tiene un mosaico en la Configuración rápida.</string>

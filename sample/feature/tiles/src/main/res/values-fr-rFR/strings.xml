@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Bien-être</string>
     <string name="tiles_error_failed_to_load">Échec du chargement des outils rapides</string>
     <string name="tiles_filter_empty">Aucun outil ne correspond encore à ce filtre.</string>
+    <string name="tiles_search_empty">Aucun outil ne correspond à « %1$s »</string>
+    <string name="tiles_search_try">Essayez l’un de ceux-ci</string>
     <string name="tiles_how_to_add_summary">Les outils marqués « Tuile » peuvent être ajoutés aux paramètres rapides. Sur Android 13 ou version ultérieure, appuyez sur « Ajouter ». Sur les versions antérieures, modifiez les paramètres rapides et faites glisser les tuiles App Toolkit dans le panneau actif.</string>
     <string name="tiles_how_to_add_title">Outils pour les paramètres rapides</string>
     <string name="tiles_no_tile_message">Cet outil n\'a pas encore de tuile dans les paramètres rapides.</string>

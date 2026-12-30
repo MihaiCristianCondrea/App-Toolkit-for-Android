@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Benessere</string>
     <string name="tiles_error_failed_to_load">Impossibile caricare gli Strumenti rapidi</string>
     <string name="tiles_filter_empty">Nessuno strumento corrisponde ancora a questo filtro.</string>
+    <string name="tiles_search_empty">Nessuno strumento corrisponde a “%1$s”</string>
+    <string name="tiles_search_try">Prova uno di questi</string>
     <string name="tiles_how_to_add_summary">Puoi aggiungere gli strumenti con l\'etichetta «Riquadro» alle Impostazioni rapide. Su Android 13 o versioni successive, tocca «Aggiungi». Sulle versioni precedenti, apri la modalità di modifica delle Impostazioni rapide e trascina i riquadri di App Toolkit nel pannello attivo.</string>
     <string name="tiles_how_to_add_title">Strumenti per le Impostazioni rapide</string>
     <string name="tiles_no_tile_message">Questo strumento non ha ancora un riquadro nelle Impostazioni rapide.</string>

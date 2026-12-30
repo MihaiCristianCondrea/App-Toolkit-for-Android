@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Refah</string>
     <string name="tiles_error_failed_to_load">Hızlı Araçlar yüklenemedi</string>
     <string name="tiles_filter_empty">Henüz bu filtreyle eşleşen araç yok.</string>
+    <string name="tiles_search_empty">“%1$s” ile eşleşen araç yok</string>
+    <string name="tiles_search_try">Bunlardan birini deneyin</string>
     <string name="tiles_how_to_add_summary">«Kutucuk» etiketli araçları Hızlı Ayarlar\'a ekleyebilirsiniz. Android 13 ve sonrasında «Ekle»ye dokunun. Daha eski sürümlerde Hızlı Ayarlar düzenleme modunu açıp App Toolkit kutucuklarını etkin panele sürükleyin.</string>
     <string name="tiles_how_to_add_title">Hızlı Ayarlar araçları</string>
     <string name="tiles_no_tile_message">Bu aracın henüz bir Hızlı Ayarlar kutucuğu yok.</string>

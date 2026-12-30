@@ -84,6 +84,8 @@
     <string name="tiles_category_wellbeing">Wellbeing</string>
     <string name="tiles_error_failed_to_load">Failed to load Quick Tools</string>
     <string name="tiles_filter_empty">No tools match this filter yet.</string>
+    <string name="tiles_search_empty">No tool matches “%1$s”</string>
+    <string name="tiles_search_try">Try one of these</string>
     <string name="tiles_how_to_add_summary">Tools with the Tile chip can be added to Quick Settings. Tap Add on Android 13 or newer, or open Quick Settings edit mode and drag App Toolkit tiles into your active panel.</string>
     <string name="tiles_how_to_add_title">Tile-ready tools</string>
     <string name="tiles_no_tile_message">This tool has no Quick Settings tile yet.</string>

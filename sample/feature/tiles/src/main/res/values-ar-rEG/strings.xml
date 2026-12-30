@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">الرفاهية</string>
     <string name="tiles_error_failed_to_load">فشل تحميل الأدوات السريعة</string>
     <string name="tiles_filter_empty">لا توجد أدوات تتطابق مع هذا الفلتر حتى الآن.</string>
+    <string name="tiles_search_empty">لا توجد أداة تطابق «%1$s»</string>
+    <string name="tiles_search_try">جرّب إحدى هذه الأدوات</string>
     <string name="tiles_how_to_add_summary">يمكنك إضافة الأدوات التي تحمل علامة «مربّع» إلى الإعدادات السريعة. في Android 13 والإصدارات الأحدث، اضغط على «إضافة». في الإصدارات الأقدم، افتح وضع تعديل الإعدادات السريعة واسحب مربعات App Toolkit إلى اللوحة النشطة.</string>
     <string name="tiles_how_to_add_title">أدوات للإعدادات السريعة</string>
     <string name="tiles_no_tile_message">لا يتوفر لهذه الأداة مربّع في الإعدادات السريعة بعد.</string>

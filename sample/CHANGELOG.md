@@ -7,6 +7,7 @@
 ### Added
 
 - A digit counter in Measure counts the digits in any text and shows how often each one is there.
+- A search that finds no tool suggests a few to open instead. If you misspell a tool's name, that tool comes first.
 - The component gallery shows settings rows for a slider, connected choices, days and a time, and a pair of connected buttons.
 
 ### Improved

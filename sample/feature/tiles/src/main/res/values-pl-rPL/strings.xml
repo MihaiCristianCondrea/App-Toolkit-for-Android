@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Dobre samopoczucie</string>
     <string name="tiles_error_failed_to_load">Nie udało się załadować Szybkich narzędzi</string>
     <string name="tiles_filter_empty">Żadne narzędzia nie pasują jeszcze do tego filtra.</string>
+    <string name="tiles_search_empty">Żadne narzędzie nie pasuje do „%1$s”</string>
+    <string name="tiles_search_try">Wypróbuj jedno z tych</string>
     <string name="tiles_how_to_add_summary">Narzędzia z oznaczeniem „Kafelek” możesz dodać do Szybkich ustawień. W Androidzie 13 lub nowszym dotknij „Dodaj”. W starszych wersjach otwórz tryb edycji Szybkich ustawień i przeciągnij kafelki App Toolkit do aktywnego panelu.</string>
     <string name="tiles_how_to_add_title">Narzędzia do Szybkich ustawień</string>
     <string name="tiles_no_tile_message">To narzędzie nie ma jeszcze kafelka w Szybkich ustawieniach.</string>

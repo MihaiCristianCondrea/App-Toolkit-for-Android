@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Самочувствие</string>
     <string name="tiles_error_failed_to_load">Не удалось загрузить быстрые инструменты.</string>
     <string name="tiles_filter_empty">Пока нет инструментов, соответствующих этому фильтру.</string>
+    <string name="tiles_search_empty">Нет инструментов по запросу «%1$s»</string>
+    <string name="tiles_search_try">Попробуйте один из этих</string>
     <string name="tiles_how_to_add_summary">Инструменты с пометкой «Плитка» можно добавить в быстрые настройки. На Android 13 и новее нажмите «Добавить». В более ранних версиях откройте режим редактирования быстрых настроек и перетащите плитки App Toolkit на активную панель.</string>
     <string name="tiles_how_to_add_title">Инструменты для быстрых настроек</string>
     <string name="tiles_no_tile_message">У этого инструмента пока нет плитки в быстрых настройках.</string>

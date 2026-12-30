@@ -141,7 +141,7 @@ class RedesignVisualTest {
                         .createViewHolder(context, com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdPresentation.Compact).apply {
                             label.text = "Sponsored content"; headline.text = "Advertiser app name"
                             body?.text = "One short line from the advertiser about what the app does."
-                            advertiser.text = "Advertiser"; callToAction?.text = "Install"
+                            advertiser?.text = "Advertiser"; callToAction?.text = "Install"
                             icon?.setImageDrawable(android.graphics.drawable.ColorDrawable(0xFF3366CC.toInt()))
                         }.root
                 }, update = { view -> (view.tag as com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.templates.NativeAdViewHolder).applyPalette(palette, style) })

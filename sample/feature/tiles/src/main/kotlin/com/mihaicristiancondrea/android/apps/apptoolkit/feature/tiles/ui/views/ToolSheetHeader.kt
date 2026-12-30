@@ -32,6 +32,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
@@ -57,7 +58,7 @@ internal fun ToolSheetHeader(
 ) {
     Column(modifier = modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            TileIconBadge(icon = tile.icon, accent = tile.accent, large = true)
+            TileIconBadge(icon = tile.icon, accent = tile.accent, size = 64.dp, iconSize = 32.dp)
             if (stackedWidth != null) {
                 Spacer(modifier = Modifier.weight(1f))
             } else {

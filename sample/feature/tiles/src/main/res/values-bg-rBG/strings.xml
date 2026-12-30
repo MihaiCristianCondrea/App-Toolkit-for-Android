@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Благосъстояние</string>
     <string name="tiles_error_failed_to_load">Неуспешно зареждане на Бързи инструменти</string>
     <string name="tiles_filter_empty">Все още няма инструменти, които отговарят на този филтър.</string>
+    <string name="tiles_search_empty">Няма инструмент, съответстващ на „%1$s“</string>
+    <string name="tiles_search_try">Опитайте някой от тези</string>
     <string name="tiles_how_to_add_summary">Инструментите с етикет „Плочка“ могат да се добавят към Бързи настройки. На Android 13 или по-нова версия докоснете „Добавяне“. На по-стари версии отворете режима за редактиране на Бързи настройки и плъзнете плочките на App Toolkit в активния панел.</string>
     <string name="tiles_how_to_add_title">Инструменти за Бързи настройки</string>
     <string name="tiles_no_tile_message">Този инструмент още няма плочка в бързите настройки.</string>

@@ -96,7 +96,7 @@ class OverviewAdPlacementTest {
         compose.runOnIdle { query.value = "ruler" }
         compose.onNodeWithText("Ruler").assertIsDisplayed()
         compose.runOnIdle { query.value = "no matching tools xyz" }
-        compose.onNodeWithText(compose.activity.getString(R.string.tiles_filter_empty)).assertIsDisplayed()
+        compose.onNodeWithText(compose.activity.getString(R.string.tiles_search_empty, "no matching tools xyz")).assertIsDisplayed()
         compose.runOnIdle { query.value = "" }
         compose.onNodeWithTag("overview-ad").assertIsDisplayed()
     }

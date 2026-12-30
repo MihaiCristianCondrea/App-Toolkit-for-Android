@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Jó közérzet</string>
     <string name="tiles_error_failed_to_load">Nem sikerült betölteni a Gyorseszközöket</string>
     <string name="tiles_filter_empty">Ennek a szűrőnek még egyetlen eszköz sem felel meg.</string>
+    <string name="tiles_search_empty">Nincs a következőnek megfelelő eszköz: „%1$s”</string>
+    <string name="tiles_search_try">Próbáld ki ezek egyikét</string>
     <string name="tiles_how_to_add_summary">A „Csempe” jelölésű eszközök hozzáadhatók a Gyorsbeállításokhoz. Android 13-tól koppints a „Hozzáadás” gombra. Régebbi verziókon nyisd meg a Gyorsbeállítások szerkesztőjét, és húzd az App Toolkit csempéit az aktív panelre.</string>
     <string name="tiles_how_to_add_title">Eszközök a Gyorsbeállításokhoz</string>
     <string name="tiles_no_tile_message">Ehhez az eszközhöz még nincs gyorsbeállítás-csempe.</string>

@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Kesejahteraan</string>
     <string name="tiles_error_failed_to_load">Gagal memuat Alat Cepat</string>
     <string name="tiles_filter_empty">Belum ada alat yang cocok dengan filter ini.</string>
+    <string name="tiles_search_empty">Tidak ada alat yang cocok dengan “%1$s”</string>
+    <string name="tiles_search_try">Coba salah satu ini</string>
     <string name="tiles_how_to_add_summary">Alat berlabel «Ubin» bisa ditambahkan ke Setelan Cepat. Ketuk «Tambah» di Android 13 atau versi yang lebih baru. Di versi sebelumnya, buka mode edit Setelan Cepat dan seret ubin App Toolkit ke panel aktif.</string>
     <string name="tiles_how_to_add_title">Alat untuk Setelan Cepat</string>
     <string name="tiles_no_tile_message">Alat ini belum memiliki ubin di Setelan Cepat.</string>

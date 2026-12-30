@@ -49,6 +49,8 @@
     <string name="tiles_category_wellbeing">Kalusugan at kaginhawaan</string>
     <string name="tiles_error_failed_to_load">Nabigong i-load ang Quick Tools</string>
     <string name="tiles_filter_empty">Wala pang mga tool na tumutugma sa filter na ito.</string>
+    <string name="tiles_search_empty">Walang tool na tumutugma sa “%1$s”</string>
+    <string name="tiles_search_try">Subukan ang isa sa mga ito</string>
     <string name="tiles_how_to_add_summary">Puwedeng idagdag sa Mabilisang Settings ang mga tool na may label na “Tile”. Sa Android 13 o mas bago, i-tap ang “Idagdag”. Sa mas lumang bersyon, buksan ang edit mode ng Mabilisang Settings at i-drag ang mga tile ng App Toolkit sa aktibong panel.</string>
     <string name="tiles_how_to_add_title">Mga tool para sa Mabilisang Settings</string>
     <string name="tiles_no_tile_message">Wala pang tile ang tool na ito sa Mabilisang Settings.</string>
