@@ -14,6 +14,7 @@
 
 ### Fixed
 
+- An open tool stays open, and a page keeps its place, when you turn the phone or unfold it.
 - The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
 - The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
 - Long dialog titles are centred under their icon.

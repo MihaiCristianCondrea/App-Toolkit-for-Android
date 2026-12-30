@@ -36,6 +36,7 @@
 ### Fixed
 
 - `ShellHost` no longer puts an app's screens inside a shared transition. Compose laid every screen out twice because of it, and a lazy list could crash in that second pass with "measure is called on a deactivated node". The app bar titles beside a rail or drawer still grow and shrink into one another. A shared transition of your own around a lazy list can still crash, because Compose UI 1.13.1 has not fixed it.
+- A tab keeps its state when the window turns or folds and the navigation moves from the bottom bar to a rail or drawer. An open sheet closed and a list went back to its start before.
 - The end of a tab no longer sits under the system's back, home and recents buttons once the bottom bar has hidden. Apps can remove their own `navigationBarsPadding()` for it.
 - A review that the person asks for and an automatic one no longer overlap when an app uses its own `ReviewRepository`.
 - A text in a `GroupedGrid` cell is no longer cut when the width of the row does not divide evenly between its cells.

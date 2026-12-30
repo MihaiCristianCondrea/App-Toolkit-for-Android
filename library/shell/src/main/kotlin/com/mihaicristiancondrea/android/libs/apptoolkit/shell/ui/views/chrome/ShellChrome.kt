@@ -89,6 +89,9 @@ import kotlinx.coroutines.launch
  * The player sits under the drawer and the modal rail, so opening either covers it. Beside a permanent
  * drawer it docks next to the drawer and covers it only when expanded.
  *
+ * - The body is composed in one place for every layout, inside a drawer that stays closed and empty
+ *   where the navigation is beside it. Compose restores saved state by place, so a second one would
+ *   lose an open sheet or a scroll position whenever the window turns or folds.
  * - Beside a rail or a permanent drawer the navigation belongs to [ShellFrame], so pages open next to
  *   it. Below that width the bottom bar and the modal drawer are drawn here, and pages cover them.
  * - The hosts of a tab screen's buttons and article bar live as long as the screen's entry.
@@ -187,36 +190,6 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
     val tintMode = if (wide) settings.navigationTint else NavigationTint.None
     val tinted = tintMode != NavigationTint.None
 
-    val body: @Composable (bottomBar: @Composable () -> Unit) -> Unit = { bottomBar ->
-        ShellBody(
-            graph = graph,
-            navigator = navigator,
-            searches = searches,
-            entryHosts = entryHosts,
-            callbacks = callbacks,
-            navigationNamesApp = layout.mode == ShellLayoutMode.PermanentDrawer ||
-                (layout.mode == ShellLayoutMode.ExpandedRail && frame?.railExpanded == true),
-            showMenuButton = chrome.showsMenuButton,
-            onMenuClick = openNavigation,
-            playerActive = playerActive,
-            playerExpansion = { playerExpansion.value },
-            onBottomDockChange = { bottomDock = it },
-            tinted = tinted,
-            bottomBar = bottomBar,
-        )
-    }
-    val playerOverlay: @Composable () -> Unit = {
-        if (player != null) {
-            ShellPlayerOverlay(
-                player = player,
-                active = playerActive,
-                expansion = playerExpansion,
-                dockBottom = { bottomDock },
-                dockStart = 0.dp,
-            )
-        }
-    }
-
     val untintedColor = MaterialTheme.colorScheme.surface
     val tintedColor = MaterialTheme.colorScheme.surfaceContainer
     val frameTint = frame?.tint
@@ -232,15 +205,12 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                     },
                 ),
         ) {
-            if (wide) {
-                body { SystemBottomInset() }
-                playerOverlay()
-            } else {
-                ModalNavigationDrawer(
-                    drawerState = drawerState,
-                    gesturesEnabled = !navigator.isShowingChild && playerCollapsed,
-                    drawerContent = {
-                        ModalDrawerSheet(drawerState, windowInsets = DrawerContentInsets) {
+            ModalNavigationDrawer(
+                drawerState = drawerState,
+                gesturesEnabled = !wide && !navigator.isShowingChild && playerCollapsed,
+                drawerContent = {
+                    ModalDrawerSheet(drawerState, windowInsets = DrawerContentInsets) {
+                        if (!wide) {
                             ShellDrawerContent(
                                 graph = graph,
                                 selectedIndex = highlightedTab,
@@ -248,26 +218,48 @@ internal fun ShellChrome(graph: ShellGraph, navigator: ShellNavigator) {
                                 callbacks = callbacks,
                             )
                         }
-                    },
-                ) {
-                    Box(Modifier.fillMaxSize()) {
-                        body {
-                            if (LocalShellCapabilities.current.hasBottomNavigationTabs) {
-                                Column {
-                                    BannerSlot(banner, visible = !playerActive)
-                                    ShellNavigationBar(
-                                        tabs = graph.tabs,
-                                        selectedIndex = highlightedTab,
-                                        callbacks = callbacks,
-                                        short = settings.navigationBarStyle == NavigationBarStyle.Short,
-                                        alwaysShowLabels = LocalShowBottomBarLabels.current,
-                                    )
-                                }
-                            } else {
-                                SystemBottomInset()
+                    }
+                },
+            ) {
+                Box(Modifier.fillMaxSize()) {
+                    ShellBody(
+                        graph = graph,
+                        navigator = navigator,
+                        searches = searches,
+                        entryHosts = entryHosts,
+                        callbacks = callbacks,
+                        navigationNamesApp = layout.mode == ShellLayoutMode.PermanentDrawer ||
+                            (layout.mode == ShellLayoutMode.ExpandedRail && frame?.railExpanded == true),
+                        showMenuButton = chrome.showsMenuButton,
+                        onMenuClick = openNavigation,
+                        playerActive = playerActive,
+                        playerExpansion = { playerExpansion.value },
+                        onBottomDockChange = { bottomDock = it },
+                        tinted = tinted,
+                    ) {
+                        if (!wide && LocalShellCapabilities.current.hasBottomNavigationTabs) {
+                            Column {
+                                BannerSlot(banner, visible = !playerActive)
+                                ShellNavigationBar(
+                                    tabs = graph.tabs,
+                                    selectedIndex = highlightedTab,
+                                    callbacks = callbacks,
+                                    short = settings.navigationBarStyle == NavigationBarStyle.Short,
+                                    alwaysShowLabels = LocalShowBottomBarLabels.current,
+                                )
                             }
+                        } else {
+                            SystemBottomInset()
                         }
-                        playerOverlay()
+                    }
+                    if (player != null) {
+                        ShellPlayerOverlay(
+                            player = player,
+                            active = playerActive,
+                            expansion = playerExpansion,
+                            dockBottom = { bottomDock },
+                            dockStart = 0.dp,
+                        )
                     }
                 }
             }
