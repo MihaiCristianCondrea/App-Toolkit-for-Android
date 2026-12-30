@@ -20,6 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.di
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.models.AppToolkitHostBuildConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.clipboardModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.deviceInfoModule
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.documentModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.di.installedAppsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.di.modules.corePlatformModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.di.telemetryModule
@@ -48,6 +49,7 @@ fun appToolkitFoundationModules(
         telemetryModule,
         clipboardModule,
         deviceInfoModule,
+        documentModule,
         installedAppsModule,
         dataStoreModule,
         corePlatformModule(hostBuildConfig = hostBuildConfig),
