@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Geri dönüştürmek için değerlerden birini düzenleyin.</string>
     <string name="tool_ruler_calibration">Kalibrasyon</string>
     <string name="tool_ruler_range">Ölçüm aralığı</string>
+    <string name="tool_ruler_range_metric">Santimetre aralığı</string>
+    <string name="tool_ruler_range_imperial">İnç aralığı</string>
+    <string name="tool_ruler_sync">cm ve inç eşitlensin</string>
     <string name="tool_ruler_reference">Gerçek bir cetveli ölçeğe dayayın ve çizgiler hizalanana kadar kaydırıcıyı hareket ettirin.</string>
     <string name="tool_ruler_save_failed">Kalibrasyon kaydedilemedi.</string>
     <string name="tool_ruler_advanced">Gelişmiş</string>
     <string name="tool_ruler_simple">Basit</string>
     <string name="tool_ruler_units">Birimler</string>
-    <string name="tool_ruler_units_metric">Metrik</string>
-    <string name="tool_ruler_units_imperial">İngiliz ölçü birimleri</string>
     <string name="tool_ruler_units_both">İkisi de</string>
     <string name="tool_ruler_edge">Ölçek kenarı</string>
     <string name="tool_ruler_zero">Sıfır konumu</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Üst</string>
     <string name="tool_ruler_bottom">Alt</string>
     <string name="tool_ruler_inch_steps">İnç bölmeleri</string>
-    <string name="tool_ruler_drag_hint">Sıfırdan ölçmek için herhangi bir yere sürükleyin</string>
+    <string name="tool_ruler_drag_hint">Sıfırdan ölçmek için bir cetvelin üzerinde sürükleyin</string>
     <string name="tool_ruler_reset">Sıfırla</string>
     <string name="tile_protractor_title">İletki</string>
     <string name="tile_protractor_summary">Açıyı ölçmek için kolları hizalayın.</string>

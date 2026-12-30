@@ -54,6 +54,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.states.UnitConverterToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.views.UnitConverterTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
@@ -119,15 +120,15 @@ class ParityVisualTest {
     fun playDark() = render("play-dark", dark = true) {
         PlayScreenContent(CoinFlipToolUiState(), DiceRollToolUiState(), RandomNumberToolUiState(), WheelToolUiState(), PaddingValues())
     }
-    @Test fun protractor() = render("protractor", dark = false, dialog = true) { ProtractorTool(ProtractorToolUiState(angle = 45f), {}, {}) }
+    @Test fun protractor() = render("protractor", dark = false, dialog = true) { ProtractorTool(ToolkitTileData("protractor", status = ToolkitTileStatus.Available).toToolkitTile(), ProtractorToolUiState(angle = 45f), {}, {}) }
     @Test fun converter() = render("converter", dark = false) {
         ToolAccentTheme(accent = ToolAccent.Magenta) {
             Box(Modifier.padding(16.dp)) { UnitConverterTool(UnitConverterToolUiState(), {}) }
         }
     }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
-    @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(RulerToolUiState(), {}) }
+    @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {
-        RulerTool(RulerToolUiState(settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true)), {})
+        RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true)), {})
     }
 }

@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Sửa một trong hai giá trị để chuyển đổi ngược lại.</string>
     <string name="tool_ruler_calibration">Hiệu chuẩn</string>
     <string name="tool_ruler_range">Phạm vi đo</string>
+    <string name="tool_ruler_range_metric">Phạm vi centimet</string>
+    <string name="tool_ruler_range_imperial">Phạm vi inch</string>
+    <string name="tool_ruler_sync">Đồng bộ cm và inch</string>
     <string name="tool_ruler_reference">Đặt một thước thật áp vào thang đo và kéo thanh trượt cho đến khi các vạch khớp nhau.</string>
     <string name="tool_ruler_save_failed">Không thể lưu hiệu chuẩn.</string>
     <string name="tool_ruler_advanced">Nâng cao</string>
     <string name="tool_ruler_simple">Đơn giản</string>
     <string name="tool_ruler_units">Đơn vị</string>
-    <string name="tool_ruler_units_metric">Hệ mét</string>
-    <string name="tool_ruler_units_imperial">Hệ Anh</string>
     <string name="tool_ruler_units_both">Cả hai</string>
     <string name="tool_ruler_edge">Cạnh thước</string>
     <string name="tool_ruler_zero">Vị trí số 0</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Trên</string>
     <string name="tool_ruler_bottom">Dưới</string>
     <string name="tool_ruler_inch_steps">Vạch chia inch</string>
-    <string name="tool_ruler_drag_hint">Kéo ở bất kỳ đâu để đo từ số 0</string>
+    <string name="tool_ruler_drag_hint">Kéo trên thước để đo từ số 0</string>
     <string name="tool_ruler_reset">Đặt lại</string>
     <string name="tile_protractor_title">Thước đo góc</string>
     <string name="tile_protractor_summary">Căn hai cạnh của góc với thước đo.</string>

@@ -23,4 +23,9 @@ internal object RulerStateConstants {
     const val MARKER = "marker"
     const val START = "start"
     const val END = "end"
+    const val INCH_MARKER = "inchMarker"
+    const val INCH_START = "inchStart"
+    const val INCH_END = "inchEnd"
+    const val MOVED_MARKER = "movedMarker"
+    const val MOVED_RANGE = "movedRange"
 }

@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">I-edit ang alinmang value para i-convert pabalik.</string>
     <string name="tool_ruler_calibration">Kalibrasyon</string>
     <string name="tool_ruler_range">Saklaw ng sukat</string>
+    <string name="tool_ruler_range_metric">Saklaw sa sentimetro</string>
+    <string name="tool_ruler_range_imperial">Saklaw sa pulgada</string>
+    <string name="tool_ruler_sync">I-sync ang cm at pulgada</string>
     <string name="tool_ruler_reference">Itapat ang totoong ruler sa isang scale at galawin ang slider hanggang magtugma ang mga marka.</string>
     <string name="tool_ruler_save_failed">Hindi na-save ang kalibrasyon.</string>
     <string name="tool_ruler_advanced">Advanced</string>
     <string name="tool_ruler_simple">Simple</string>
     <string name="tool_ruler_units">Mga unit</string>
-    <string name="tool_ruler_units_metric">Metric</string>
-    <string name="tool_ruler_units_imperial">Imperial</string>
     <string name="tool_ruler_units_both">Pareho</string>
     <string name="tool_ruler_edge">Gilid ng scale</string>
     <string name="tool_ruler_zero">Posisyon ng zero</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Itaas</string>
     <string name="tool_ruler_bottom">Ibaba</string>
     <string name="tool_ruler_inch_steps">Hati ng pulgada</string>
-    <string name="tool_ruler_drag_hint">I-drag kahit saan para sukatin mula sa zero</string>
+    <string name="tool_ruler_drag_hint">I-drag sa isang ruler para sukatin mula sa zero</string>
     <string name="tool_ruler_reset">I-reset</string>
     <string name="tile_protractor_title">Protractor</string>
     <string name="tile_protractor_summary">Itapat ang mga braso para sukatin ang anggulo.</string>

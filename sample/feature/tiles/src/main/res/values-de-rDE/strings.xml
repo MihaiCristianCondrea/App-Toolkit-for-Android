@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Bearbeiten Sie einen der Werte, um zurückzurechnen.</string>
     <string name="tool_ruler_calibration">Kalibrierung</string>
     <string name="tool_ruler_range">Messbereich</string>
+    <string name="tool_ruler_range_metric">Zentimeterbereich</string>
+    <string name="tool_ruler_range_imperial">Zollbereich</string>
+    <string name="tool_ruler_sync">cm und Zoll synchronisieren</string>
     <string name="tool_ruler_reference">Halten Sie ein echtes Lineal an eine Skala und verschieben Sie den Regler, bis die Striche übereinstimmen.</string>
     <string name="tool_ruler_save_failed">Kalibrierung konnte nicht gespeichert werden.</string>
     <string name="tool_ruler_advanced">Erweitert</string>
     <string name="tool_ruler_simple">Einfach</string>
     <string name="tool_ruler_units">Einheiten</string>
-    <string name="tool_ruler_units_metric">Metrisch</string>
-    <string name="tool_ruler_units_imperial">Zoll</string>
     <string name="tool_ruler_units_both">Beide</string>
     <string name="tool_ruler_edge">Skalenkante</string>
     <string name="tool_ruler_zero">Null bei</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Oben</string>
     <string name="tool_ruler_bottom">Unten</string>
     <string name="tool_ruler_inch_steps">Zollteilung</string>
-    <string name="tool_ruler_drag_hint">Irgendwo ziehen, um ab null zu messen</string>
+    <string name="tool_ruler_drag_hint">Auf einem Lineal ziehen, um ab null zu messen</string>
     <string name="tool_ruler_reset">Zurücksetzen</string>
     <string name="tile_protractor_title">Winkelmesser</string>
     <string name="tile_protractor_summary">Richte die Schenkel aus, um einen Winkel zu messen.</string>

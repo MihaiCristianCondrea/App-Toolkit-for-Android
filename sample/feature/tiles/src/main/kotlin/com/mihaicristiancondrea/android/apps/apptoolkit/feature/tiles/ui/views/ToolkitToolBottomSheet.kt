@@ -86,11 +86,11 @@ fun ToolkitToolBottomSheet(
     ToolSheetVisit(toolId = tile.id)
     when (tile.id) {
         ToolkitTileIds.PROTRACTOR -> {
-            ProtractorToolSheet(onClose = onClose)
+            ProtractorToolSheet(tile = tile, onClose = onClose)
             return
         }
         ToolkitTileIds.RULER -> {
-            RulerToolSheet(onClose = onClose)
+            RulerToolSheet(tile = tile, onClose = onClose)
             return
         }
     }

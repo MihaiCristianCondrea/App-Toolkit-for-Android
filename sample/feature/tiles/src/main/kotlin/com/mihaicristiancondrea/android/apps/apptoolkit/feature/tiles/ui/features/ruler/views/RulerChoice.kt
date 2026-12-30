@@ -17,29 +17,40 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views
 
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ConnectedChoiceGroup
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
-/** A row of segmented choices without check marks, so three of them fit between two scales. */
+/**
+ * A connected choice between two or three short [options], whose names shrink rather than wrap, so they
+ * fit between two scales.
+ *
+ * @param primary Whether the picked option takes the strongest colour, as the ruler's mode does.
+ */
 @Composable
-internal fun RulerChoice(options: ImmutableList<String>, selected: Int, onSelect: (Int) -> Unit) {
-    SingleChoiceSegmentedButtonRow(modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { index, label ->
-            SegmentedButton(
-                selected = index == selected,
-                onClick = { if (index != selected) onSelect(index) },
-                shape = SegmentedButtonDefaults.itemShape(index = index, count = options.size),
-                icon = {},
-            ) {
-                Text(text = label, maxLines = 1)
-            }
-        }
+internal fun RulerChoice(options: ImmutableList<String>, selected: Int, onSelect: (Int) -> Unit, primary: Boolean = false) {
+    val colors = MaterialTheme.colorScheme
+    ConnectedChoiceGroup(
+        options = options.indices.toImmutableList(),
+        selected = selected,
+        onSelect = { if (it != selected) onSelect(it) },
+        colors = ToggleButtonDefaults.colors(
+            containerColor = colors.surfaceContainerHigh,
+            contentColor = colors.onSurfaceVariant,
+            checkedContainerColor = if (primary) colors.primary else colors.primaryContainer,
+            checkedContentColor = if (primary) colors.onPrimary else colors.onPrimaryContainer,
+        ),
+    ) { index ->
+        Text(
+            text = options[index],
+            maxLines = 1,
+            autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = MaterialTheme.typography.labelLarge.fontSize),
+        )
     }
 }

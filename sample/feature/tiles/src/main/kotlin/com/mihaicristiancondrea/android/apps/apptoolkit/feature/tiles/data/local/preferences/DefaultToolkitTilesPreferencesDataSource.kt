@@ -83,6 +83,7 @@ class DefaultToolkitTilesPreferencesDataSource(
             edge = RulerEdge.entries.firstOrNull { it.name == preferences[ToolkitTilesPreferenceKeys.RULER_EDGE] } ?: defaults.edge,
             countFromEnd = preferences[ToolkitTilesPreferenceKeys.RULER_COUNT_FROM_END] ?: defaults.countFromEnd,
             inchDivisions = preferences[ToolkitTilesPreferenceKeys.RULER_INCH_DIVISIONS]?.takeIf { it in RulerConstants.INCH_DIVISIONS } ?: defaults.inchDivisions,
+            synced = preferences[ToolkitTilesPreferenceKeys.RULER_SYNCED] ?: defaults.synced,
             advanced = preferences[ToolkitTilesPreferenceKeys.RULER_ADVANCED] ?: defaults.advanced,
         )
     }.distinctUntilChanged()
@@ -94,6 +95,7 @@ class DefaultToolkitTilesPreferencesDataSource(
             preferences[ToolkitTilesPreferenceKeys.RULER_EDGE] = settings.edge.name
             preferences[ToolkitTilesPreferenceKeys.RULER_COUNT_FROM_END] = settings.countFromEnd
             preferences[ToolkitTilesPreferenceKeys.RULER_INCH_DIVISIONS] = settings.inchDivisions
+            preferences[ToolkitTilesPreferenceKeys.RULER_SYNCED] = settings.synced
             preferences[ToolkitTilesPreferenceKeys.RULER_ADVANCED] = settings.advanced
         }
     }

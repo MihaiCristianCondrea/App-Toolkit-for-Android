@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">編輯任一數值即可反向換算。</string>
     <string name="tool_ruler_calibration">校正</string>
     <string name="tool_ruler_range">測量範圍</string>
+    <string name="tool_ruler_range_metric">公分範圍</string>
+    <string name="tool_ruler_range_imperial">英吋範圍</string>
+    <string name="tool_ruler_sync">同步公分與英吋</string>
     <string name="tool_ruler_reference">將實體直尺貼齊螢幕上的尺，拖曳滑桿直到刻度對齊。</string>
     <string name="tool_ruler_save_failed">無法儲存校正。</string>
     <string name="tool_ruler_advanced">進階</string>
     <string name="tool_ruler_simple">簡易</string>
     <string name="tool_ruler_units">單位</string>
-    <string name="tool_ruler_units_metric">公制</string>
-    <string name="tool_ruler_units_imperial">英制</string>
     <string name="tool_ruler_units_both">兩者</string>
     <string name="tool_ruler_edge">刻度邊緣</string>
     <string name="tool_ruler_zero">零點位置</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">上</string>
     <string name="tool_ruler_bottom">下</string>
     <string name="tool_ruler_inch_steps">英吋刻度</string>
-    <string name="tool_ruler_drag_hint">在任意位置拖曳，從零開始測量</string>
+    <string name="tool_ruler_drag_hint">在直尺上拖曳，從零開始測量</string>
     <string name="tool_ruler_reset">重設</string>
     <string name="tile_protractor_title">量角器</string>
     <string name="tile_protractor_summary">對齊兩條邊以測量角度。</string>

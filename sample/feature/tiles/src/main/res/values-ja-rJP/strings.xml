@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">どちらの値を編集しても逆方向に換算できます。</string>
     <string name="tool_ruler_calibration">校正</string>
     <string name="tool_ruler_range">測定範囲</string>
+    <string name="tool_ruler_range_metric">センチメートルの範囲</string>
+    <string name="tool_ruler_range_imperial">インチの範囲</string>
+    <string name="tool_ruler_sync">cm とインチを同期</string>
     <string name="tool_ruler_reference">本物の定規を目盛りに当て、目盛りが揃うまでスライダーを動かします。</string>
     <string name="tool_ruler_save_failed">校正を保存できませんでした。</string>
     <string name="tool_ruler_advanced">詳細</string>
     <string name="tool_ruler_simple">シンプル</string>
     <string name="tool_ruler_units">単位</string>
-    <string name="tool_ruler_units_metric">メートル法</string>
-    <string name="tool_ruler_units_imperial">ヤード・ポンド法</string>
     <string name="tool_ruler_units_both">両方</string>
     <string name="tool_ruler_edge">目盛りの端</string>
     <string name="tool_ruler_zero">ゼロの位置</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">上</string>
     <string name="tool_ruler_bottom">下</string>
     <string name="tool_ruler_inch_steps">インチの目盛り</string>
-    <string name="tool_ruler_drag_hint">どこでもドラッグしてゼロから測定</string>
+    <string name="tool_ruler_drag_hint">定規をドラッグしてゼロから測定</string>
     <string name="tool_ruler_reset">リセット</string>
     <string name="tile_protractor_title">分度器</string>
     <string name="tile_protractor_summary">辺を合わせて角度を測ります。</string>

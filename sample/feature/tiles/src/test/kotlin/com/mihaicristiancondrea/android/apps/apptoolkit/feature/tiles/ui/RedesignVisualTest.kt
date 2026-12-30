@@ -44,6 +44,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.QuickToolsScreenContent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.randomnumber.states.RandomNumberToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.wheel.states.WheelToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
@@ -92,7 +93,7 @@ class RedesignVisualTest {
     @Test
     @Config(sdk = [36], qualifiers = "w957dp-h430dp")
     fun protractorLandscape() {
-        compose.setContent { MaterialTheme { ProtractorTool(ProtractorToolUiState(angle = 120f), {}, {}) } }
+        compose.setContent { MaterialTheme { ProtractorTool(ToolkitTileData("protractor", status = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus.Available).toToolkitTile(), ProtractorToolUiState(angle = 120f), {}, {}) } }
         compose.waitForIdle()
         val output = File("build/outputs/redesign/protractor-landscape.png")
         output.parentFile?.mkdirs()
@@ -162,20 +163,20 @@ class RedesignVisualTest {
     }
     private fun ruler(name: String, state: com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState) {
         compose.setContent { MaterialTheme(typography = com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography) {
-            com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool(state, {})
+            com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool(ToolkitTileData("ruler", status = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.ToolkitTileStatus.Available).toToolkitTile(), state, {})
         } }
         compose.waitForIdle()
         val output = File("build/outputs/redesign/"+name+".png")
         output.parentFile?.mkdirs()
         output.outputStream().use { compose.onNode(isDialog()).captureToImage().asAndroidBitmap().compress(Bitmap.CompressFormat.PNG,100,it) }
     }
-    @Test fun rulerSimple() = ruler("ruler-simple", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(marker = .3f))
+    @Test fun rulerSimple() = ruler("ruler-simple", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(metric = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerLines(marker = .3f, start = 0f, end = .5f)))
     @Test fun rulerAdvanced() = ruler("ruler-advanced", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(
-        settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true, inchDivisions = 8), start = .1f, end = .4f))
+        settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(advanced = true, inchDivisions = 8), metric = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerLines(marker = .5f, start = .1f, end = .4f)))
     @Test
     @Config(sdk = [36], qualifiers = "w957dp-h430dp")
     fun rulerLandscape() = ruler("ruler-landscape", com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.states.RulerToolUiState(
-        settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(countFromEnd = true), marker = .4f))
+        settings = com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings(countFromEnd = true, advanced = true)))
     @Test
     @Config(sdk = [36], qualifiers = "w411dp-h760dp")
     fun morseSosLight() = morse("morse-sos", dark = false, com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState(

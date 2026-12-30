@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Edite qualquer valor para converter no sentido inverso.</string>
     <string name="tool_ruler_calibration">Calibração</string>
     <string name="tool_ruler_range">Intervalo de medição</string>
+    <string name="tool_ruler_range_metric">Intervalo em centímetros</string>
+    <string name="tool_ruler_range_imperial">Intervalo em polegadas</string>
+    <string name="tool_ruler_sync">Sincronizar cm e polegadas</string>
     <string name="tool_ruler_reference">Encoste uma régua de verdade em uma escala e mova o controle até as marcas coincidirem.</string>
     <string name="tool_ruler_save_failed">Não foi possível salvar a calibração.</string>
     <string name="tool_ruler_advanced">Avançado</string>
     <string name="tool_ruler_simple">Simples</string>
     <string name="tool_ruler_units">Unidades</string>
-    <string name="tool_ruler_units_metric">Métrico</string>
-    <string name="tool_ruler_units_imperial">Imperial</string>
     <string name="tool_ruler_units_both">Ambos</string>
     <string name="tool_ruler_edge">Borda da escala</string>
     <string name="tool_ruler_zero">Zero em</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Topo</string>
     <string name="tool_ruler_bottom">Base</string>
     <string name="tool_ruler_inch_steps">Divisões da polegada</string>
-    <string name="tool_ruler_drag_hint">Arraste em qualquer lugar para medir a partir do zero</string>
+    <string name="tool_ruler_drag_hint">Arraste sobre uma régua para medir a partir do zero</string>
     <string name="tool_ruler_reset">Redefinir</string>
     <string name="tile_protractor_title">Transferidor</string>
     <string name="tile_protractor_summary">Alinhe os braços para medir um ângulo.</string>

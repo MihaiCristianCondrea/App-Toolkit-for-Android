@@ -20,4 +20,12 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
 
-internal class RulerColors(val line: Color, val marker: Color, val strip: Color)
+/**
+ * The ruler's colours.
+ *
+ * @property marks The marks and the numbers.
+ * @property strip What a scale is drawn on.
+ * @property metric The centimetres' lines and measurement, which synced scales share.
+ * @property imperial The inches' lines and measurement.
+ */
+internal class RulerColors(val marks: Color, val strip: Color, val metric: Color, val imperial: Color)

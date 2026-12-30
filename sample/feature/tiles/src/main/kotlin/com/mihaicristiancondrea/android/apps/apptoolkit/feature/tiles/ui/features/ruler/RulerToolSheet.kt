@@ -23,11 +23,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.DisposeTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.contracts.RulerToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.views.RulerTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-internal fun RulerToolSheet(onClose: () -> Unit, viewModel: RulerToolViewModel = koinViewModel()) {
+internal fun RulerToolSheet(tile: ToolkitTile, onClose: () -> Unit, viewModel: RulerToolViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     DisposeTool { viewModel.onEvent(RulerToolEvent.Dismiss) }
-    RulerTool(state = state, onEvent = viewModel::onEvent, onClose = onClose)
+    RulerTool(tile = tile, state = state, onEvent = viewModel::onEvent, onClose = onClose)
 }

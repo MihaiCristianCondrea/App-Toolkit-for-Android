@@ -21,9 +21,9 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
 
-/** The scales to draw and the edge each sits on: with both units, inches take the edge opposite centimetres. */
-internal fun rulerScales(settings: RulerSettings): List<Pair<RulerUnits, RulerEdge>> = when (settings.units) {
-    RulerUnits.Metric -> listOf(RulerUnits.Metric to settings.edge)
-    RulerUnits.Imperial -> listOf(RulerUnits.Imperial to settings.edge)
-    RulerUnits.Both -> listOf(RulerUnits.Metric to settings.edge, RulerUnits.Imperial to settings.edge.opposite)
+/** The unit of the scale on [edge], or null when there is none: with both, inches take the edge opposite centimetres. */
+internal fun RulerSettings.unitsOn(edge: RulerEdge): RulerUnits? = when {
+    units != RulerUnits.Both -> units.takeIf { edge == this.edge }
+    edge == this.edge -> RulerUnits.Metric
+    else -> RulerUnits.Imperial
 }

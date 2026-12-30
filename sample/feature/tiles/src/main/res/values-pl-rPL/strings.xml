@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Edytuj dowolną wartość, aby przeliczyć w drugą stronę.</string>
     <string name="tool_ruler_calibration">Kalibracja</string>
     <string name="tool_ruler_range">Zakres pomiaru</string>
+    <string name="tool_ruler_range_metric">Zakres w centymetrach</string>
+    <string name="tool_ruler_range_imperial">Zakres w calach</string>
+    <string name="tool_ruler_sync">Synchronizuj cm i cale</string>
     <string name="tool_ruler_reference">Przyłóż prawdziwą linijkę do skali i przesuwaj suwak, aż podziałki się pokryją.</string>
     <string name="tool_ruler_save_failed">Nie udało się zapisać kalibracji.</string>
     <string name="tool_ruler_advanced">Zaawansowana</string>
     <string name="tool_ruler_simple">Prosta</string>
     <string name="tool_ruler_units">Jednostki</string>
-    <string name="tool_ruler_units_metric">Metryczne</string>
-    <string name="tool_ruler_units_imperial">Imperialne</string>
     <string name="tool_ruler_units_both">Obie</string>
     <string name="tool_ruler_edge">Krawędź skali</string>
     <string name="tool_ruler_zero">Zero na</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Góra</string>
     <string name="tool_ruler_bottom">Dół</string>
     <string name="tool_ruler_inch_steps">Podziałka cala</string>
-    <string name="tool_ruler_drag_hint">Przeciągnij w dowolnym miejscu, aby mierzyć od zera</string>
+    <string name="tool_ruler_drag_hint">Przeciągnij po linijce, aby mierzyć od zera</string>
     <string name="tool_ruler_reset">Resetuj</string>
     <string name="tile_protractor_title">Kątomierz</string>
     <string name="tile_protractor_summary">Ustaw ramiona, aby zmierzyć kąt.</string>

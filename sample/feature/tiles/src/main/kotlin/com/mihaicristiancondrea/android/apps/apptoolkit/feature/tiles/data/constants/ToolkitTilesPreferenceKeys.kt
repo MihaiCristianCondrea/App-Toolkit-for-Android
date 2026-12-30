@@ -31,6 +31,7 @@ internal object ToolkitTilesPreferenceKeys {
     val RULER_EDGE = stringPreferencesKey("toolkit_ruler_edge")
     val RULER_COUNT_FROM_END = booleanPreferencesKey("toolkit_ruler_count_from_end")
     val RULER_INCH_DIVISIONS = intPreferencesKey("toolkit_ruler_inch_divisions")
+    val RULER_SYNCED = booleanPreferencesKey("toolkit_ruler_synced")
     val RULER_ADVANCED = booleanPreferencesKey("toolkit_ruler_advanced")
     val COUNTER_VALUE = intPreferencesKey("toolkit_tile_counter_value")
 }

@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">แก้ไขค่าใดก็ได้เพื่อแปลงกลับ</string>
     <string name="tool_ruler_calibration">การปรับเทียบ</string>
     <string name="tool_ruler_range">ช่วงการวัด</string>
+    <string name="tool_ruler_range_metric">ช่วงเซนติเมตร</string>
+    <string name="tool_ruler_range_imperial">ช่วงนิ้ว</string>
+    <string name="tool_ruler_sync">ซิงค์ ซม. และนิ้ว</string>
     <string name="tool_ruler_reference">วางไม้บรรทัดจริงทาบกับสเกล แล้วเลื่อนแถบเลื่อนจนขีดตรงกัน</string>
     <string name="tool_ruler_save_failed">บันทึกการปรับเทียบไม่ได้</string>
     <string name="tool_ruler_advanced">ขั้นสูง</string>
     <string name="tool_ruler_simple">แบบง่าย</string>
     <string name="tool_ruler_units">หน่วย</string>
-    <string name="tool_ruler_units_metric">เมตริก</string>
-    <string name="tool_ruler_units_imperial">อิมพีเรียล</string>
     <string name="tool_ruler_units_both">ทั้งสอง</string>
     <string name="tool_ruler_edge">ขอบของสเกล</string>
     <string name="tool_ruler_zero">ตำแหน่งเลขศูนย์</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">บน</string>
     <string name="tool_ruler_bottom">ล่าง</string>
     <string name="tool_ruler_inch_steps">ขีดแบ่งนิ้ว</string>
-    <string name="tool_ruler_drag_hint">ลากที่ใดก็ได้เพื่อวัดจากศูนย์</string>
+    <string name="tool_ruler_drag_hint">ลากบนไม้บรรทัดเพื่อวัดจากศูนย์</string>
     <string name="tool_ruler_reset">รีเซ็ต</string>
     <string name="tile_protractor_title">ไม้โปรแทรกเตอร์</string>
     <string name="tile_protractor_summary">จัดแนวแขนเพื่อวัดมุม</string>

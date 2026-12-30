@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">어느 쪽이든 값을 바꾸면 다른 쪽 값이 자동으로 계산됩니다.</string>
     <string name="tool_ruler_calibration">보정</string>
     <string name="tool_ruler_range">측정 범위</string>
+    <string name="tool_ruler_range_metric">센티미터 범위</string>
+    <string name="tool_ruler_range_imperial">인치 범위</string>
+    <string name="tool_ruler_sync">cm와 인치 동기화</string>
     <string name="tool_ruler_reference">실제 자를 눈금에 대고 눈금이 맞을 때까지 슬라이더를 움직이세요.</string>
     <string name="tool_ruler_save_failed">보정값을 저장하지 못했습니다.</string>
     <string name="tool_ruler_advanced">고급</string>
     <string name="tool_ruler_simple">기본</string>
     <string name="tool_ruler_units">단위</string>
-    <string name="tool_ruler_units_metric">미터법</string>
-    <string name="tool_ruler_units_imperial">야드파운드법</string>
     <string name="tool_ruler_units_both">둘 다</string>
     <string name="tool_ruler_edge">눈금 가장자리</string>
     <string name="tool_ruler_zero">0 위치</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">위</string>
     <string name="tool_ruler_bottom">아래</string>
     <string name="tool_ruler_inch_steps">인치 눈금</string>
-    <string name="tool_ruler_drag_hint">아무 곳이나 드래그해 0부터 측정</string>
+    <string name="tool_ruler_drag_hint">자를 드래그해 0부터 측정</string>
     <string name="tool_ruler_reset">재설정</string>
     <string name="tile_protractor_title">각도기</string>
     <string name="tile_protractor_summary">선을 맞춰 각도를 측정하세요.</string>

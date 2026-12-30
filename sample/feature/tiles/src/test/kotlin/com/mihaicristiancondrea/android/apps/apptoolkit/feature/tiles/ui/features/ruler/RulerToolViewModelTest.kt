@@ -48,12 +48,12 @@ class RulerToolViewModelTest {
             savedStateHandle = SavedStateHandle(),
         )
 
-        viewModel.onEvent(RulerToolEvent.MarkerMoved(position = 1.4f))
-        assertEquals(1f, viewModel.state.value.marker)
+        viewModel.onEvent(RulerToolEvent.MarkerMoved(RulerUnits.Metric, position = 1.4f))
+        assertEquals(1f, viewModel.state.value.metric.marker)
 
-        viewModel.onEvent(RulerToolEvent.RangeChanged(start = -0.2f, end = 1.5f))
-        assertEquals(0f, viewModel.state.value.start)
-        assertEquals(1f, viewModel.state.value.end)
+        viewModel.onEvent(RulerToolEvent.RangeChanged(RulerUnits.Metric, start = -0.2f, end = 1.5f))
+        assertEquals(0f, viewModel.state.value.metric.start)
+        assertEquals(1f, viewModel.state.value.metric.end)
 
         viewModel.onEvent(RulerToolEvent.ScaleChanged(scale = 1.25f))
         viewModel.onEvent(RulerToolEvent.SaveScale)
@@ -77,4 +77,58 @@ class RulerToolViewModelTest {
         assertEquals(1f, viewModel.state.value.scale)
         assertEquals(1f, preferences.rulerScale.value)
     }
+
+    @Test
+    fun `each scale has lines of its own until they are synced to the one moved last`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(RulerToolEvent.MarkerMoved(RulerUnits.Metric, position = 0.2f))
+        viewModel.onEvent(RulerToolEvent.MarkerMoved(RulerUnits.Imperial, position = 0.7f))
+        assertEquals(0.2f, viewModel.state.value.to(RulerUnits.Metric))
+        assertEquals(0.7f, viewModel.state.value.to(RulerUnits.Imperial))
+
+        viewModel.onEvent(RulerToolEvent.SyncedChanged(synced = true))
+        assertEquals(0.7f, viewModel.state.value.to(RulerUnits.Metric))
+        viewModel.onEvent(RulerToolEvent.MarkerMoved(RulerUnits.Imperial, position = 0.4f))
+        assertEquals(0.4f, viewModel.state.value.to(RulerUnits.Metric))
+        assertEquals(0.4f, viewModel.state.value.to(RulerUnits.Imperial))
+
+        viewModel.onEvent(RulerToolEvent.SyncedChanged(synced = false))
+        viewModel.onEvent(RulerToolEvent.MarkerMoved(RulerUnits.Metric, position = 0.9f))
+        assertEquals(0.4f, viewModel.state.value.to(RulerUnits.Imperial))
+    }
+
+    @Test
+    fun `a scale on its own keeps its range in place when its unit changes`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(RulerToolEvent.AdvancedChanged(advanced = true))
+        viewModel.onEvent(RulerToolEvent.RangeChanged(RulerUnits.Metric, start = 0.1f, end = 0.6f))
+        viewModel.onEvent(RulerToolEvent.UnitsSelected(RulerUnits.Imperial))
+        assertEquals(0.35f, viewModel.state.value.to(RulerUnits.Imperial))
+
+        viewModel.onEvent(RulerToolEvent.UnitsSelected(RulerUnits.Metric))
+        viewModel.onEvent(RulerToolEvent.RangeChanged(RulerUnits.Metric, start = 0.1f, end = 0.6f))
+        viewModel.onEvent(RulerToolEvent.UnitsSelected(RulerUnits.Imperial))
+        assertEquals(0.1f, viewModel.state.value.from(RulerUnits.Imperial))
+        assertEquals(0.6f, viewModel.state.value.to(RulerUnits.Imperial))
+    }
+
+    @Test
+    fun `the simple ruler shows the real scales whatever the advanced one is set to`() {
+        val viewModel = viewModel()
+        viewModel.onEvent(RulerToolEvent.UnitsSelected(RulerUnits.Imperial))
+        viewModel.onEvent(RulerToolEvent.CountFromEndChanged(countFromEnd = true))
+        viewModel.onEvent(RulerToolEvent.ScaleChanged(scale = 1.5f))
+        assertEquals(RulerSettings(), viewModel.state.value.shown)
+        assertEquals(1f, viewModel.state.value.shownScale)
+
+        viewModel.onEvent(RulerToolEvent.AdvancedChanged(advanced = true))
+        assertEquals(viewModel.state.value.settings, viewModel.state.value.shown)
+        assertEquals(1.5f, viewModel.state.value.shownScale)
+    }
+
+    private fun viewModel() = RulerToolViewModel(
+        repository = DefaultRulerRepository(preferences = FakeToolkitTilesPreferencesDataSource()),
+        telemetryRepository = FakeTelemetryRepository(),
+        savedStateHandle = SavedStateHandle(),
+    )
 }

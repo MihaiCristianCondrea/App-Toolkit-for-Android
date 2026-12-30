@@ -149,13 +149,14 @@
     <string name="tool_converter_hint">Edit either value to convert back.</string>
     <string name="tool_ruler_calibration">Calibration</string>
     <string name="tool_ruler_range">Measurement range</string>
+    <string name="tool_ruler_range_metric">Centimetre range</string>
+    <string name="tool_ruler_range_imperial">Inch range</string>
+    <string name="tool_ruler_sync">Sync cm and in</string>
     <string name="tool_ruler_reference">Hold a real ruler against a scale and move the slider until the marks line up.</string>
     <string name="tool_ruler_save_failed">Could not save calibration.</string>
     <string name="tool_ruler_advanced">Advanced</string>
     <string name="tool_ruler_simple">Simple</string>
     <string name="tool_ruler_units">Units</string>
-    <string name="tool_ruler_units_metric">Metric</string>
-    <string name="tool_ruler_units_imperial">Imperial</string>
     <string name="tool_ruler_units_both">Both</string>
     <string name="tool_ruler_edge">Scale edge</string>
     <string name="tool_ruler_zero">Zero at</string>
@@ -164,7 +165,7 @@
     <string name="tool_ruler_top">Top</string>
     <string name="tool_ruler_bottom">Bottom</string>
     <string name="tool_ruler_inch_steps">Inch steps</string>
-    <string name="tool_ruler_drag_hint">Drag anywhere to measure from zero</string>
+    <string name="tool_ruler_drag_hint">Drag a ruler to measure from zero</string>
     <string name="tool_ruler_reset">Reset</string>
     <string name="tile_protractor_title">Protractor</string>
     <string name="tile_protractor_summary">Align the arms to measure an angle.</string>

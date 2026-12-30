@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Bármelyik értéket szerkesztheti a visszafelé váltáshoz.</string>
     <string name="tool_ruler_calibration">Kalibrálás</string>
     <string name="tool_ruler_range">Mérési tartomány</string>
+    <string name="tool_ruler_range_metric">Centiméteres tartomány</string>
+    <string name="tool_ruler_range_imperial">Hüvelykes tartomány</string>
+    <string name="tool_ruler_sync">cm és hüvelyk szinkronizálása</string>
     <string name="tool_ruler_reference">Tartson egy valódi vonalzót a skálához, és mozgassa a csúszkát, amíg a jelölések egybe nem esnek.</string>
     <string name="tool_ruler_save_failed">A kalibrálás mentése sikertelen.</string>
     <string name="tool_ruler_advanced">Speciális</string>
     <string name="tool_ruler_simple">Egyszerű</string>
     <string name="tool_ruler_units">Mértékegységek</string>
-    <string name="tool_ruler_units_metric">Metrikus</string>
-    <string name="tool_ruler_units_imperial">Angolszász</string>
     <string name="tool_ruler_units_both">Mindkettő</string>
     <string name="tool_ruler_edge">Skála széle</string>
     <string name="tool_ruler_zero">Nulla helye</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Fent</string>
     <string name="tool_ruler_bottom">Lent</string>
     <string name="tool_ruler_inch_steps">Hüvelyk osztása</string>
-    <string name="tool_ruler_drag_hint">Húzza bárhol a nullától mért távolsághoz</string>
+    <string name="tool_ruler_drag_hint">Húzza az ujját egy vonalzón a nullától való méréshez</string>
     <string name="tool_ruler_reset">Visszaállítás</string>
     <string name="tile_protractor_title">Szögmérő</string>
     <string name="tile_protractor_summary">Igazítsd a szárakat a szög méréséhez.</string>

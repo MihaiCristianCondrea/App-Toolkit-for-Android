@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">عدّل أيًّا من القيمتين للتحويل في الاتجاه الآخر.</string>
     <string name="tool_ruler_calibration">المعايرة</string>
     <string name="tool_ruler_range">نطاق القياس</string>
+    <string name="tool_ruler_range_metric">نطاق السنتيمتر</string>
+    <string name="tool_ruler_range_imperial">نطاق البوصة</string>
+    <string name="tool_ruler_sync">مزامنة السنتيمتر والبوصة</string>
     <string name="tool_ruler_reference">ضع مسطرة حقيقية بمحاذاة المقياس وحرّك شريط التمرير حتى تتطابق العلامات.</string>
     <string name="tool_ruler_save_failed">تعذر حفظ المعايرة.</string>
     <string name="tool_ruler_advanced">متقدّم</string>
     <string name="tool_ruler_simple">بسيط</string>
     <string name="tool_ruler_units">الوحدات</string>
-    <string name="tool_ruler_units_metric">متري</string>
-    <string name="tool_ruler_units_imperial">إمبراطوري</string>
     <string name="tool_ruler_units_both">كلاهما</string>
     <string name="tool_ruler_edge">حافة المقياس</string>
     <string name="tool_ruler_zero">الصفر عند</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">الأعلى</string>
     <string name="tool_ruler_bottom">الأسفل</string>
     <string name="tool_ruler_inch_steps">أجزاء البوصة</string>
-    <string name="tool_ruler_drag_hint">اسحب في أي مكان للقياس من الصفر</string>
+    <string name="tool_ruler_drag_hint">اسحب على مسطرة للقياس من الصفر</string>
     <string name="tool_ruler_reset">إعادة الضبط</string>
     <string name="tile_protractor_title">منقلة</string>
     <string name="tile_protractor_summary">حاذِ الضلعين لقياس الزاوية.</string>

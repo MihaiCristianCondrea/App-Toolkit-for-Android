@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Redigera något av värdena för att räkna om åt andra hållet.</string>
     <string name="tool_ruler_calibration">Kalibrering</string>
     <string name="tool_ruler_range">Mätområde</string>
+    <string name="tool_ruler_range_metric">Centimeterområde</string>
+    <string name="tool_ruler_range_imperial">Tumområde</string>
+    <string name="tool_ruler_sync">Synka cm och tum</string>
     <string name="tool_ruler_reference">Håll en riktig linjal mot en skala och dra reglaget tills strecken stämmer överens.</string>
     <string name="tool_ruler_save_failed">Kunde inte spara kalibreringen.</string>
     <string name="tool_ruler_advanced">Avancerad</string>
     <string name="tool_ruler_simple">Enkel</string>
     <string name="tool_ruler_units">Enheter</string>
-    <string name="tool_ruler_units_metric">Metriska</string>
-    <string name="tool_ruler_units_imperial">Brittiska mått</string>
     <string name="tool_ruler_units_both">Båda</string>
     <string name="tool_ruler_edge">Skalans kant</string>
     <string name="tool_ruler_zero">Noll vid</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Upptill</string>
     <string name="tool_ruler_bottom">Nedtill</string>
     <string name="tool_ruler_inch_steps">Tumindelning</string>
-    <string name="tool_ruler_drag_hint">Dra var som helst för att mäta från noll</string>
+    <string name="tool_ruler_drag_hint">Dra på en linjal för att mäta från noll</string>
     <string name="tool_ruler_reset">Återställ</string>
     <string name="tile_protractor_title">Gradskiva</string>
     <string name="tile_protractor_summary">Rikta in armarna för att mäta en vinkel.</string>

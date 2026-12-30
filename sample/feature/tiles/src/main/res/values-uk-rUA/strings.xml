@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">Змініть будь-яке значення, щоб перерахувати у зворотний бік.</string>
     <string name="tool_ruler_calibration">Калібрування</string>
     <string name="tool_ruler_range">Діапазон вимірювання</string>
+    <string name="tool_ruler_range_metric">Діапазон у сантиметрах</string>
+    <string name="tool_ruler_range_imperial">Діапазон у дюймах</string>
+    <string name="tool_ruler_sync">Синхронізувати см і дюйми</string>
     <string name="tool_ruler_reference">Прикладіть справжню лінійку до шкали й рухайте повзунок, доки поділки не збіжаться.</string>
     <string name="tool_ruler_save_failed">Не вдалося зберегти калібрування.</string>
     <string name="tool_ruler_advanced">Розширений</string>
     <string name="tool_ruler_simple">Простий</string>
     <string name="tool_ruler_units">Одиниці</string>
-    <string name="tool_ruler_units_metric">Метричні</string>
-    <string name="tool_ruler_units_imperial">Імперські</string>
     <string name="tool_ruler_units_both">Обидві</string>
     <string name="tool_ruler_edge">Край шкали</string>
     <string name="tool_ruler_zero">Положення нуля</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">Угорі</string>
     <string name="tool_ruler_bottom">Унизу</string>
     <string name="tool_ruler_inch_steps">Поділки дюйма</string>
-    <string name="tool_ruler_drag_hint">Проведіть будь-де, щоб виміряти від нуля</string>
+    <string name="tool_ruler_drag_hint">Проведіть по лінійці, щоб виміряти від нуля</string>
     <string name="tool_ruler_reset">Скинути</string>
     <string name="tile_protractor_title">Транспортир</string>
     <string name="tile_protractor_summary">Сумістіть промені, щоб виміряти кут.</string>

@@ -136,13 +136,14 @@
     <string name="tool_converter_hint">الٹا تبدیل کرنے کے لیے کسی بھی قدر میں ترمیم کریں۔</string>
     <string name="tool_ruler_calibration">کیلیبریشن</string>
     <string name="tool_ruler_range">پیمائش کی حد</string>
+    <string name="tool_ruler_range_metric">سینٹی میٹر کی حد</string>
+    <string name="tool_ruler_range_imperial">انچ کی حد</string>
+    <string name="tool_ruler_sync">سینٹی میٹر اور انچ ہم آہنگ کریں</string>
     <string name="tool_ruler_reference">اصلی رولر کو پیمانے کے ساتھ رکھیں اور سلائیڈر کو اس وقت تک کھسکائیں جب تک نشان مل نہ جائیں۔</string>
     <string name="tool_ruler_save_failed">کیلیبریشن محفوظ نہیں ہو سکی۔</string>
     <string name="tool_ruler_advanced">جدید</string>
     <string name="tool_ruler_simple">آسان</string>
     <string name="tool_ruler_units">اکائیاں</string>
-    <string name="tool_ruler_units_metric">میٹرک</string>
-    <string name="tool_ruler_units_imperial">امپیریل</string>
     <string name="tool_ruler_units_both">دونوں</string>
     <string name="tool_ruler_edge">پیمانے کا کنارہ</string>
     <string name="tool_ruler_zero">صفر کی جگہ</string>
@@ -151,7 +152,7 @@
     <string name="tool_ruler_top">اوپر</string>
     <string name="tool_ruler_bottom">نیچے</string>
     <string name="tool_ruler_inch_steps">انچ کے حصے</string>
-    <string name="tool_ruler_drag_hint">صفر سے ناپنے کے لیے کہیں بھی گھسیٹیں</string>
+    <string name="tool_ruler_drag_hint">صفر سے ناپنے کے لیے کسی پیمانے پر گھسیٹیں</string>
     <string name="tool_ruler_reset">ری سیٹ کریں</string>
     <string name="tile_protractor_title">زاویہ پیما</string>
     <string name="tile_protractor_summary">زاویہ ناپنے کے لیے بازو سیدھے کریں۔</string>
