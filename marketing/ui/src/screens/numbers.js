@@ -53,6 +53,7 @@ export default {
   render: (s) =>
     workspace(s, {
       tab: "numbers",
+      tools: SECTIONS.flatMap(({ tools }) => tools),
       openKey: "activeSheet",
       className: "measure-overview",
       overview: (open) => SECTIONS.map(section(s, open)),

@@ -37,6 +37,7 @@ export default {
     if (s.bellShake && s.activeToolId !== "bell" && s.set) queueMicrotask(() => s.set({ bellShake: false }));
     return workspace(s, {
       tab: "play",
+      tools: ["decision_wheel", "random_number", "coin_flip", "dice_roll", "bell"],
       overview: (open) => {
         const widget = (id) => PLAY_WIDGETS[id](s, () => open(id));
         return html`

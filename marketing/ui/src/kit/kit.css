@@ -1090,8 +1090,38 @@ mnw-android-screen,
 .ws-result { appearance: none; width: 100%; box-sizing: border-box; border: 0; background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; display: flex; align-items: center; gap: 16px; padding: 12px 16px; }
 .ws-result__text { min-width: 0; display: flex; flex-direction: column; font: 400 16px/24px var(--md-ref-typeface-plain); }
 .ws-result__text > :last-child { font: 400 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
-.ws-empty { margin: 0; font: 400 16px/24px var(--md-ref-typeface-plain); }
 .ws-empty-card { padding: 16px; font: 400 16px/24px var(--md-ref-typeface-plain); }
+
+/* Nothing found (nothing-found.js): a magnifying glass over the tools' shapes, then tools to try. */
+.nf { display: flex; flex-direction: column; gap: 24px; width: 100%; max-width: 420px; margin-inline: auto; }
+.nf-picture { position: relative; height: 192px; border-radius: 28px; overflow: hidden; background: var(--md-sys-color-surface-container-highest); contain: paint; animation: nf-look 8s cubic-bezier(.3, 0, .1, 1) 1.2s infinite; }
+.nf-picture[data-still] { animation: none; }
+.nf-field, .nf-lens { position: absolute; inset: 50% auto auto 50%; }
+.nf-tool, .nf-gap { position: absolute; width: 56px; height: 56px; margin: -28px; }
+.nf-gap { background: var(--md-sys-color-surface); }
+.nf-picture > .nf-field > .nf-tool { opacity: .6; }
+.nf-lens { translate: var(--nf-x); }
+.nf-lens > * { position: absolute; }
+.nf-lens__handle { width: 20px; height: 56px; margin: -28px -10px; border-radius: 4px 4px 10px 10px; background: var(--md-sys-color-primary); translate: 58px 58px; rotate: -45deg; }
+.nf-lens__glass { box-sizing: border-box; width: 124px; height: 124px; margin: -62px; border: 10px solid var(--md-sys-color-primary); border-radius: 50%; overflow: hidden; background: var(--md-sys-color-surface-container-highest); }
+.nf-lens__glass > .nf-field { scale: 1.4; transform: translate(calc(var(--nf-x) * -1)); }
+@property --nf-x { syntax: "<length>"; inherits: true; initial-value: 0px; }
+@keyframes nf-look {
+  0%, 20%, 92%, 100% { --nf-x: 0px; }
+  34%, 48% { --nf-x: -76px; }
+  64%, 78% { --nf-x: 76px; }
+}
+.nf-text { text-align: center; }
+.nf-text h2 { margin: 0; font: 500 28px/36px var(--md-ref-typeface-brand); color: var(--md-sys-color-primary); }
+.nf-text p { margin: 4px 0 0; font: 400 16px/24px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.nf-tools h3 { margin: 0 4px 8px; font: 500 14px/20px var(--md-ref-typeface-plain); color: var(--md-sys-color-on-surface-variant); }
+.nf-tools__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; border-radius: 28px; overflow: hidden; }
+.nf-tools__grid button { min-height: 72px; padding: 12px 16px; border: 0; border-radius: 8px; display: flex; align-items: center; gap: 12px; background: var(--md-sys-color-surface-container-highest); color: var(--md-sys-color-on-surface); font: 500 14px/20px var(--md-ref-typeface-plain); text-align: start; cursor: pointer; }
+.nf-tools__grid button > span { min-width: 0; overflow-wrap: anywhere; }
+.nf-tools__grid button:hover { background: color-mix(in srgb, var(--md-sys-color-on-surface) 8%, var(--md-sys-color-surface-container-highest)); }
+.nf-tools__grid button:active { background: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, var(--md-sys-color-surface-container-highest)); }
+.nf-tools__grid button:focus-visible { outline: 3px solid var(--md-sys-color-secondary); outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .nf-picture { animation: none; } }
 
 /* The shared tool header in the sheets and full-screen tools that lay themselves out. */
 .mc-sheet > .tk-sheet-title-row { flex: none; padding: 24px 24px 16px; }

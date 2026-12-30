@@ -65,6 +65,7 @@ export default {
   render: (s) =>
     workspace(s, {
       tab: "quick-tools",
+      tools: SECTIONS.flatMap(({ tools }) => tools),
       waits: true,
       overview: (open) => html`
         ${s.phase === "empty" ? emptyCatalogue() : SECTIONS.map(section(s, open))}

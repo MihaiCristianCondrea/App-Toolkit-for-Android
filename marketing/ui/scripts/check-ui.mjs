@@ -580,8 +580,17 @@ try {
     await search.fill(query);
     assert.deepEqual(await page.locator('.ws-result').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),ids);
     assert.equal(await page.locator('.qt-section').count(),0);
-    assert.equal(await page.locator('.ws-empty').count(),ids.length?0:1);
+    assert.equal(await page.locator('.nf').count(),ids.length?0:1);
   }
+  // Without results the page names the search and offers the tab's tools, a misspelt one first; each opens in place.
+  const offered = () => page.locator('.nf-tools button').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));
+  assert.match(await page.locator('.nf-text').innerText(),/No tool matches “zzzz”/);
+  assert.deepEqual(await offered(),['ruler','protractor','unit_converter','bill_splitter']);
+  await search.fill('compss');
+  assert.deepEqual(await offered(),['compass','ruler','protractor','unit_converter']);
+  await page.locator('.nf-tools button').first().click();
+  await page.locator(SHEET_CONTENT).getByRole('heading',{name:'Compass'}).waitFor();
+  await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
   await search.fill('heads');
   await page.locator('.ws-result').click();
   await page.locator(SHEET_CONTENT).getByRole('heading',{name:'Coin Flip'}).waitFor();

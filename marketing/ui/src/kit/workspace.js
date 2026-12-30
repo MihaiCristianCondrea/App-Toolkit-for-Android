@@ -4,6 +4,7 @@ import { entrance, groupedList, phasePresets, screenState } from "material-next-
 import { TOOLS, TOOL_CLOSED, TOOL_DEFAULTS } from "../config/catalog.js";
 import { APP } from "../config/identity.js";
 import { shapeBadge, toolOverlay } from "./components.js";
+import { nothingFound } from "./nothing-found.js";
 
 const NO_MATCH = "No tools match this filter yet.";
 const NO_TOOLS = "Failed to load Quick Tools";
@@ -51,35 +52,35 @@ const matching = (query) => {
 };
 
 /** ToolSearchResults.kt: the tools of every tab in one segmented list. */
-const searchResults = (query, open) => {
-  const tools = matching(query);
-  if (!tools.length) return html`<p class="ws-empty" role="status">${NO_MATCH}</p>`;
-  return groupedList(tools.map((tool) => html`
+const searchResults = (tools, open) =>
+  groupedList(tools.map((tool) => html`
     <button type="button" class="ws-result" data-tool=${tool.id} @click=${() => open(tool.id)}>
       ${shapeBadge({ shape: tool.shape, icon: tool.icon, palette: tool.palette, size: 44, iconSize: 24 })}
       <span class="ws-result__text"><span>${tool.title}</span><span>${tool.subtitle}</span></span>
     </button>`));
-};
 
 /** EmptyFilterCard.kt. */
 export const emptyCatalogue = () => html`<md-elevated-card class="ws-empty-card" role="status" ${entrance()}>${NO_MATCH}</md-elevated-card>`;
 
 /**
  * A tab of tools (ToolWorkspace.kt, ToolWorkspaceSearch): the shared search, loading and failure, and the sheet a tool
- * opens. `openKey` is the state that holds the open tool; `overview(open)` draws the tab while nothing is searched.
+ * opens. `openKey` is the state that holds the open tool, `tools` are the tab's own, and `overview(open)` draws the tab
+ * while nothing is searched.
  * Without `set()`, as in videos, everything holds still.
  */
-export const workspace = (s, { tab, openKey = "activeToolId", className = "", waits = false, overview }) => {
+export const workspace = (s, { tab, tools, openKey = "activeToolId", className = "", waits = false, overview }) => {
   const query = (s.searchQuery ?? "").trim();
   const open = (id) => s.set?.({ [openKey]: id, ...TOOL_CLOSED, ...(id === "reaction_test" ? { reactionPhase: "idle" } : {}) });
   const tool = TOOLS[s[openKey]];
+  const found = query ? matching(query) : [];
+  const search = () => (found.length ? searchResults(found, open) : nothingFound({ query, ids: tools, open, still: !s.set }));
   // Only Quick Tools waits for the catalogue; on the other tabs just the search needs it.
   const phase = query || waits ? s.phase : "ready";
   return previewScreen(APP, s, {
     tab,
     search: { placeholder: "Search tools", value: s.searchQuery ?? "", onInput: (searchQuery) => s.set?.({ searchQuery }) },
     content: screenState(phase === "empty" ? "ready" : phase, {
-      content: () => html`<div class="tk-screen-pad ${className}">${query ? searchResults(query, open) : overview(open)}</div>`,
+      content: () => html`<div class="tk-screen-pad ${className}">${query ? search() : overview(open)}</div>`,
       error: { text: NO_TOOLS, onAction: () => s.set?.({ phase: "ready" }) },
     }),
     overlay: tool
