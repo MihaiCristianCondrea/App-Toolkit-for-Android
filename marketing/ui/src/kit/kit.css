@@ -186,6 +186,9 @@ mnw-android-screen,
 .corner-bento-top {
   border-radius: 28px 28px 8px 8px;
 }
+.corner-bento-middle {
+  border-radius: 8px;
+}
 .corner-bento-bottom {
   border-radius: 8px 8px 28px 28px;
 }
@@ -471,6 +474,20 @@ mnw-android-screen,
 .tk-level__target { width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--md-sys-color-on-primary-container) 40%, transparent); }
 .tk-level__bubble { width: 30px; height: 30px; border-radius: 50%; background: var(--md-sys-color-secondary); transition: transform .2s ease; }
 .tk-level__bubble.is-level { background: var(--md-sys-color-primary); }
+
+/* Digit Counter (kit/digit-counter.js): one bar for each digit, as high as it is frequent. */
+.tk-digits { gap:16px; }
+.tk-digits__result { display:grid; gap:16px; padding:20px; border-radius:28px; background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); }
+.tk-digits .tk-digits__total { display:flex; align-items:baseline; gap:8px; font:400 16px/24px var(--md-ref-typeface-plain); }
+.tk-digits__total strong { font:400 57px/64px var(--md-ref-typeface-brand); letter-spacing:-.02em; }
+.tk-digits__result ol { display:grid; grid-template-columns:repeat(10, 1fr); gap:6px; margin:0; padding:0; list-style:none; }
+.tk-digits__result li { display:grid; justify-items:center; gap:4px; font:500 12px/16px var(--md-ref-typeface-plain); font-variant-numeric:tabular-nums; }
+.tk-digits__result li:not([data-some]) > :not(.tk-digits__bar) { opacity:.6; }
+.tk-digits__result li b { font:500 16px/24px var(--md-ref-typeface-plain); }
+.tk-digits__bar { --_width:24px; position:relative; width:min(100%, var(--_width)); height:var(--_bar-height, 96px); border-radius:12px; background:color-mix(in srgb, currentColor 10%, transparent); }
+.tk-digits__bar::after { content:""; position:absolute; inset:auto 0 0; height:0; border-radius:inherit; background:var(--md-sys-color-primary); transition:height var(--mnw-spring-default-spatial-ms) var(--mnw-spring-default-spatial); }
+.tk-digits__bar[data-some]::after { height:calc(var(--_width) + (100% - var(--_width)) * var(--share)); }
+@media (prefers-reduced-motion: reduce) { .tk-digits__bar::after { transition:none; } }
 
 /* BreathingTool.kt. */
 .tk-breathe { width: 200px; height: 200px; border-radius: 50%; display: grid; place-items: center; background: var(--md-sys-color-surface-variant); color: var(--md-sys-color-on-surface-variant); transition: transform .4s cubic-bezier(.2, 0, 0, 1), background-color .3s ease; --md-icon-size: 64px; }
@@ -779,9 +796,14 @@ mnw-android-screen,
 
 .mw-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .mw-actions > * { position: relative; z-index: 1; }
-.mw-widget--reaction { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; }
-.mw-widget--reaction .mw-title { grid-column: 1; }
-.mw-widget--reaction .mw-actions { grid-column: 2; grid-row: 1 / 3; }
+.mw-widget--row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 16px 20px; }
+.mw-widget--row .mw-title { grid-column: 1; }
+.mw-widget--row .mw-actions { grid-column: 2; grid-row: 1 / 3; }
+/* The digit counter's bars, thin and without their tracks. */
+.mw-digits { display: flex; align-items: flex-end; gap: 4px; --_bar-height: 48px; }
+.mw-digits > .tk-digits__bar { --_width: 6px; width: 6px; border-radius: 3px; background: none; }
+.mw-digits > .tk-digits__bar::after { background: var(--tk-card-accent); }
+.mw-digits > .tk-digits__bar:not([data-some])::after { height: 6px; opacity: .3; }
 .mw-reaction { min-width: 0; grid-column: 1; }
 .mw-reaction > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; }
 .mw-reaction strong { font: 500 24px/32px var(--md-ref-typeface-brand); font-variant-numeric: tabular-nums; }

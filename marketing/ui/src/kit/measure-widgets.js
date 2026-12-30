@@ -2,6 +2,7 @@ import { html, nothing, svg } from "lit";
 import { entrance } from "material-next-web-components/toolkit.js";
 import { TOOLS } from "../config/catalog.js";
 import { animatedNumber } from "./animated-number.js";
+import { digitBars, digitsIn, digitsLabel } from "./digit-counter.js";
 import { billSummary, conversionSummary } from "./measure.js";
 
 /** Measure's widgets (MeasureWidget.kt, ReactionWidget.kt). A card opens its tool; its own controls work in place. */
@@ -82,8 +83,17 @@ const counter = (s, open) => {
     </article>`;
 };
 
+const digitCounter = (s, open) => {
+  const digits = digitsIn(s.digitText ?? "");
+  return widget("digit_counter", "corner-bento-middle mw-widget--row", {
+    open,
+    visual: html`<div class="mw-reaction"><div><strong>${digits.total}</strong><span>${digitsLabel(digits.total)}</span></div></div>`,
+    actions: html`<div class="mw-actions"><div class="mw-digits" aria-hidden="true">${digitBars(digits)}</div></div>`,
+  });
+};
+
 /** Its Start button opens the test and begins a round at once. */
-const reactionTest = (s, open) => widget("reaction_test", "corner-bento-bottom mw-widget--reaction", {
+const reactionTest = (s, open) => widget("reaction_test", "corner-bento-bottom mw-widget--row", {
   open,
   visual: html`<div class="mw-reaction"><div><strong>${s.reactionBest ? html`${s.reactionBest}<small> ms</small>` : "Ready?"}</strong><span>${s.reactionBest ? "Personal best" : "Test your reflexes"}</span></div></div>`,
   actions: html`<div class="mw-actions"><md-filled-tonal-button @click=${() => { open(); s.set?.({ reactionAutoStart: true }); }}><md-icon slot="icon">play_arrow</md-icon>Start</md-filled-tonal-button></div>`,
@@ -95,5 +105,6 @@ export const MEASURE_WIDGETS = {
   unit_converter: unitConverter,
   bill_splitter: billSplitter,
   counter,
+  digit_counter: digitCounter,
   reaction_test: reactionTest,
 };

@@ -7,7 +7,7 @@ import { WORKSPACE_DEFAULTS, toolSection, toolStates, workspace, workspaceStates
 const SECTIONS = [
   { title: "Length & angle", icon: "square_foot", tools: ["ruler", "protractor"], group: "bento-row-2" },
   { title: "Convert & split", icon: "swap_horiz", tools: ["unit_converter", "bill_splitter"], group: "bento-row-2", ad: true },
-  { title: "Count & time", icon: "timer", tools: ["counter", "reaction_test"], group: "bento-stack" },
+  { title: "Count & time", icon: "timer", tools: ["counter", "digit_counter", "reaction_test"], group: "bento-stack" },
 ];
 
 const section = (s, open) => ({ title, icon, tools, group, ad }) => html`
@@ -25,7 +25,7 @@ export default {
   categoryLabel: "Measure",
   tier: 1,
   palette: "google",
-  description: "Ruler, protractor, converter, bill splitter, counter, reaction test.",
+  description: "Ruler, protractor, converter, bill splitter, counter, digit counter, reaction test.",
   defaults: { ...WORKSPACE_DEFAULTS, activeSheet: "none" },
   controls: [
     workspaceStates([["ready", "Ready"]]),
@@ -39,6 +39,9 @@ export default {
       ["Unit Converter, wrong value", { activeSheet: "unit_converter", converterInput: "2,2,2" }],
       ["Bill splitter", { activeSheet: "bill_splitter" }],
       ["Counter", { activeSheet: "counter", counterValue: 24 }],
+      ["Digit Counter", { activeSheet: "digit_counter" }],
+      ["Digit Counter, empty", { activeSheet: "digit_counter", digitText: "" }],
+      ["Digit Counter, text", { activeSheet: "digit_counter", digitText: "Flight RO 381 leaves at 07:45 from gate 12, and lands at 09:10." }],
       ["Reaction Test", { activeSheet: "reaction_test" }],
       ["Reaction Test: waiting", { activeSheet: "reaction_test", reactionPhase: "waiting" }],
       ["Reaction Test: tap now", { activeSheet: "reaction_test", reactionPhase: "signal" }],

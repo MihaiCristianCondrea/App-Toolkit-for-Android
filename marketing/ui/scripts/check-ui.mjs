@@ -552,7 +552,7 @@ try {
   await page.goto(`${base}/screen.html?id=numbers&panel=none`);
   // Every tab searches the tools of all tabs, and a result opens its tool in place.
   const search = page.getByRole('searchbox', {name:'Search tools'});
-  for (const [query, ids] of [['RULER',['ruler']],['tip',['bill_splitter']],['reflex',['reaction_test']],['heads',['coin_flip']],['flash',['flash_dimmer']],['zzzz',[]]]) {
+  for (const [query, ids] of [['RULER',['ruler']],['tip',['bill_splitter']],['reflex',['reaction_test']],['digits',['digit_counter']],['heads',['coin_flip']],['flash',['flash_dimmer']],['zzzz',[]]]) {
     await search.fill(query);
     assert.deepEqual(await page.locator('.ws-result').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),ids);
     assert.equal(await page.locator('.qt-section').count(),0);
@@ -564,7 +564,7 @@ try {
   await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
   assert.equal(await page.locator('.ws-result').count(),1);
   await search.fill('');
-  assert.deepEqual(await page.locator('.mw-widget').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),['ruler','protractor','unit_converter','bill_splitter','counter','reaction_test']);
+  assert.deepEqual(await page.locator('.mw-widget').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),['ruler','protractor','unit_converter','bill_splitter','counter','digit_counter','reaction_test']);
   checks++;
   // The states a tab can be in. Only Quick Tools waits for its catalogue; on the others just the search does.
   {
@@ -622,7 +622,7 @@ try {
   }
   // Compose Measure presentations at every supported window and theme.
   for(const window of ['phone','fold','desktop']) for(const theme of ['light','dark']) {
-    for(const activeSheet of ['ruler','protractor','counter','bill_splitter','unit_converter','reaction_test']) {
+    for(const activeSheet of ['ruler','protractor','counter','digit_counter','bill_splitter','unit_converter','reaction_test']) {
       await page.goto(`${base}/screen.html?id=numbers&window=${window}&theme=${theme}&panel=none&state=${encodeURIComponent(JSON.stringify({activeSheet}))}`);
       await page.locator('[role="dialog"]').waitFor();
       if(activeSheet==='ruler') {assert.equal(await page.locator(SHEET).count(),0);assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1);assert.equal(await page.locator('.measure-ruler__settings[inert]').count(),1);assert.equal(await page.locator('.measure-ruler__readings > div').count(),2);}
@@ -641,6 +641,16 @@ try {
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='1');
   await page.locator('.measure-actions md-outlined-button').click();
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='0');checks++;
+  // Digit Counter counts the digits of any script, and nothing else.
+  await openMeasure('digit_counter',{digitText:''});
+  const digits=()=>page.locator('.tk-digits__result').evaluate(el=>[el.querySelector('.tk-digits__total').textContent.replace(/\s+/g,' ').trim(),[...el.querySelectorAll('li')].map(li=>li.firstElementChild.textContent).join('')]);
+  assert.deepEqual(await digits(),['0 digits','0000000000']);
+  for(const [text,total,counts] of [['7','1 digit','0000000100'],['Room 12, floor 1½','3 digits','0210000000'],['٣٠٣ ९ 𝟗','5 digits','1002000002']]) {
+    await page.locator('.tk-digits textarea').fill(text);
+    assert.deepEqual(await digits(),[total,counts]);
+  }
+  await page.locator('.tk-digits [aria-label="Clear"]').click();
+  assert.deepEqual(await digits(),['0 digits','0000000000']);checks++;
   // Simple reads the real centimetres and inches, each from zero to its own line, until the two are synced.
   await openMeasure('ruler');
   // The rulers unfold from the edges: how far each one is out, start edge first.
@@ -888,7 +898,7 @@ try {
         const presets = screen.controls?.filter((c) => c.type === 'presets').flatMap((c) => c.options.map(([, patch]) => patch)) ?? [];
         for (const patch of [{}, ...presets, {drawerOpen: true}, {railOpen: true}, {overflowOpen: true}]) states.push([screen.id, patch]);
       }
-      for (const activeSheet of ['ruler', 'protractor', 'counter', 'bill_splitter', 'unit_converter', 'reaction_test']) states.push(['numbers', {activeSheet}]);
+      for (const activeSheet of ['ruler', 'protractor', 'counter', 'digit_counter', 'bill_splitter', 'unit_converter', 'reaction_test']) states.push(['numbers', {activeSheet}]);
       for (const activeToolId of ['compass', 'bubble_level', 'flash_dimmer', 'morse_sos', 'breathing', 'water_eject']) states.push(['quick-tools', {activeToolId}]);
       for(const activeToolId of ['random_number','dice_roll','coin_flip','decision_wheel']) states.push(['play',{activeToolId}]);
       const onError = (e) => failures.push(String(e.message ?? e.reason));

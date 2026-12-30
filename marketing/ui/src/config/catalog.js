@@ -21,6 +21,7 @@ export const TOOLS = {
   unit_converter: { title: "Unit Converter", subtitle: "Convert length, mass, temperature, volume and data.", icon: "straighten", shape: "cookie_9sided", palette: "magenta" },
   bill_splitter: { title: "Tip & Bill Splitter", subtitle: "Add a tip and split the bill.", icon: "calculate", shape: "soft_burst", palette: "magenta" },
   counter: { title: "Counter", subtitle: "Increment a quick running count", icon: "dehaze", shape: "flower", palette: "gold", tile: true },
+  digit_counter: { title: "Digit Counter", subtitle: "Count the digits in any text", icon: "pin", shape: "gem", palette: "gold" },
   reaction_test: { title: "Reaction Test", subtitle: "Test your visual reflexes with randomized delays", icon: "timer", shape: "cookie_9sided", palette: "gold" },
 };
 for (const [id, tool] of Object.entries(TOOLS)) tool.id = id;
@@ -78,6 +79,7 @@ export const TOOL_DEFAULTS = {
   splitPeople: 4,
   billRound: "exact",
   counterValue: 42,
+  digitText: "3.14159265358979",
   reactionPhase: "idle",
   reactionAutoStart: false,
   reactionLast: 231,

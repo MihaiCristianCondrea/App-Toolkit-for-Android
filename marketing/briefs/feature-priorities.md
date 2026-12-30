@@ -25,4 +25,4 @@ Each of them has its own store listing, because people search for it by name.
 
 ## For detail
 
-Counter, Reaction Test, Breathe, Bell, Material Colors and the Quick Settings tiles. They belong in a walkthrough or a listing's text, not in a headline.
+Counter, Digit Counter, Reaction Test, Breathe, Bell, Material Colors and the Quick Settings tiles. They belong in a walkthrough or a listing's text, not in a headline.
