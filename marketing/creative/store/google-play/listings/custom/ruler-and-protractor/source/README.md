@@ -1,31 +1,26 @@
-# Ruler and Protractor creative source
+# ruler-and-protractor: source
 
-Five phone, four tablet and four desktop screenshots, a feature graphic and the official icon are rendered from the Marketing UI. Each phone screenshot contains exactly one Pixel.
+The pictures of this listing come from the [default listing's source](../../../default/source/README.md). Phones, tablets, captions and shapes stand in exactly the same places, because this folder holds only what differs:
 
-## Art direction
+- `strings/en-US.json`: the captions, alt texts and the feature graphic's line.
+- `listing.ts`: the screens and the shapes (corners and arcs, like set squares and protractors). The colours are the default listing's ambers.
+- `metadata.json`: the metadata written into the uploaded files.
 
-The default App Toolkit listing supplies the cream ground, warm brown typography and amber caption pills. Large pale-yellow MaterialShapes sit behind the phones; smaller amber shapes and fine ruler or angle ornaments provide balance. The application retains its captured palette.
-
-Surface Ruler leads, followed by Protractor, Advanced Ruler, Unit Converter and the Measure workspace. Phone poses vary in scale, position, yaw and roll while retaining the full device and critical UI. The feature graphic uses the same warm shapes and measurement ornaments without a device.
-
-## Render
-
-From this directory:
-
-```text
-npm ci
-npm run lint
-npm run probe -- ruler protractor advanced converter measure ruler@fold protractor@fold advanced@fold measure@fold ruler@desktop protractor@desktop advanced@desktop measure@desktop
-npm run solve
-npm run verify -- en-US
-npm run render -- en-US
-npm run metadata
+```bash
+cd ../../../default/source
+npm run check                                              # the layout checks of every listing
+npm run render -- --listing=ruler-and-protractor       # add --only=phone,feature for some groups
+cd ../../custom/ruler-and-protractor/source
+python3 ../../../../../../../.agents/skills/first-party/metadata/files-metadata/scripts/inject_metadata.py --manifest metadata.json \
+  --readme ../../../../../../../README.md ../listing/en-US/graphics/*/*.png
+cd ../../../.. && node scripts/validate.mjs
 ```
 
-The composition solver, renderer and verifier share projected geometry and safe-area rules. Verification writes clean and debug contact sheets plus report.json to output/verify/. Rendering stages all graphics before replacing the upload folder.
+The icon and the TV banner are the default listing's: upload them from `default/listing/en-US/graphics/`.
 
-## Verification
+## Decisions
 
-The warm campaign's 13 screenshot compositions passed all hard checks. Phone caption contrast is at least 13.17:1, pill text 5.62:1, with zero measured interference in the caption zones. The closing image has a soft pixel-balance preference at 0.558 W. Its asymmetric composition was inspected visually.
-
-The renderer continues to report an intermittent local WOFF2 request error. Visible type and icons were inspected, but the request error itself remains unresolved. Production availability must be confirmed before upload.
+- The ruler is on your screen and only as long as it, and every picture shows it that way. No text calls it accurate or professional, because the scale depends on the screen until someone calibrates it.
+- The protractor is set by touch. No text or keyword mentions a camera, augmented reality or a plumb line, and none asks for an angle meter or an inclinometer.
+- Bubble Level is the tool for tilt. It is on one picture, so people who search for an angle tool see both.
+- The texts follow the listing template of the owner's apps: an opening paragraph, groups with an emoji heading, "How it works" and "Feedback", without a "Get started" part.

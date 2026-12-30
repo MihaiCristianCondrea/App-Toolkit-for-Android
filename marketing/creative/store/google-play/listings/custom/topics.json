@@ -1,0 +1,7 @@
+[
+  { "listing": "decision-wheel", "words": ["wheel", "spinner", "decision", "decide", "choice", "choices", "choose", "pick", "picker", "random", "coin", "heads or tails", "dice", "die", "who goes first", "tie breaker"] },
+  { "listing": "speaker-water-eject", "words": ["water", "wet", "speaker", "eject"] },
+  { "listing": "tip-and-bill-splitter", "words": ["tip", "bill", "gratuity", "split", "splitter", "check"] },
+  { "listing": "ruler-and-protractor", "words": ["ruler", "protractor", "angle", "angles", "measure", "measuring"] },
+  { "listing": "unit-converter", "words": ["converter", "convert", "conversion", "units", "cm", "mm", "km", "inches", "feet", "meters", "yards", "kg", "lbs", "pounds", "grams", "ounces", "celsius", "kelvin", "liters", "ml", "gb", "mb"] }
+]

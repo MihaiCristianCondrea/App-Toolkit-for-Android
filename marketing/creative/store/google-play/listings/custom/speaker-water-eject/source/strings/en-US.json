@@ -1,95 +1,54 @@
 {
   "screenshots": [
-    {
-      "id": "water-eject",
-      "lines": [
-        "Water Eject",
-        "for wet speakers"
-      ],
-      "highlight": "Water Eject",
-      "icon": "water_drop",
-      "alt": "A Pixel with Water Eject ready at 165 Hz, an illustrated wave of water leaving its speaker grille"
-    },
-    {
-      "id": "water-running",
-      "lines": [
-        "Up to",
-        "30 seconds"
-      ],
-      "highlight": "30 seconds",
-      "icon": "timer",
-      "alt": "A close view of Water Eject running with 20 seconds left in its cycle"
-    },
-    {
-      "id": "water-stop",
-      "lines": [
-        "You choose",
-        "when to stop"
-      ],
-      "highlight": "stop",
-      "icon": "stop_circle",
-      "alt": "A whole Pixel turned to show its side, Water Eject at 8 seconds with the Stop cycle button"
-    },
-    {
-      "id": "quick-tools",
-      "lines": [
-        "A useful little",
-        "toolbox too"
-      ],
-      "highlight": "toolbox",
-      "icon": "grid_view",
-      "alt": "Two App Toolkit tools side by side: Unit Converter turning metres into centimetres, and Quick Tools with compass, level and flashlight"
-    },
-    {
-      "id": "level",
-      "lines": [
-        "Find your",
-        "level"
-      ],
-      "highlight": "level",
-      "icon": "straighten",
-      "alt": "Bubble Level with roll and pitch readings"
-    }
+    { "id": "water-eject", "lines": ["Water Eject", "for wet speakers"], "highlight": "Water Eject", "icon": "water_drop",
+      "alt": "Water Eject ready to play a 165 Hz tone, with the Start 30-second cycle button" },
+    { "id": "water-running", "lines": ["Up to", "30 seconds"], "highlight": "30 seconds", "icon": "timer",
+      "alt": "Water Eject running, with 20 seconds left in its cycle" },
+    { "id": "water-stop", "lines": ["You choose", "when to stop"], "highlight": "stop", "icon": "stop_circle",
+      "alt": "Water Eject with 8 seconds left and the Stop cycle button" },
+    { "id": "quick-tools", "lines": ["A useful little", "toolbox too"], "highlight": "toolbox", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level, flashlight and SOS" },
+    { "id": "level", "lines": ["Find your", "level"], "highlight": "level", "icon": "straighten",
+      "alt": "Bubble Level with its target and the roll and pitch below it" },
+    { "id": "flashlight", "lines": ["Dim or brighten", "the flashlight"], "highlight": "flashlight", "icon": "flashlight_on",
+      "alt": "Flash Dimmer at level 3 of 5, with its brightness controls" },
+    { "id": "compass", "lines": ["See which way", "is north"], "highlight": "north", "icon": "explore",
+      "alt": "Compass showing a heading of 312 degrees, northwest" },
+    { "id": "measure", "lines": ["Measure and", "convert units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure with the ruler, protractor, unit converter, bill splitter and counter" }
   ],
   "tabletScreenshots": [
-    {
-      "id": "water-eject",
-      "alt": "Water Eject ready on a foldable with the adaptive navigation rail"
-    },
-    {
-      "id": "water-running",
-      "alt": "Water Eject running on a foldable with 20 seconds remaining"
-    },
-    {
-      "id": "quick-tools",
-      "alt": "Quick Tools in the wide foldable layout"
-    },
-    {
-      "id": "unit-converter",
-      "alt": "Unit Converter on a foldable"
-    }
+    { "id": "water-eject", "lines": ["Water Eject", "for wet", "speakers"], "highlight": "Water Eject", "icon": "water_drop",
+      "alt": "Water Eject ready to play a 165 Hz tone on a tablet" },
+    { "id": "water-running", "lines": ["Up to", "30 seconds"], "highlight": "30 seconds", "icon": "timer",
+      "alt": "Water Eject running, with 20 seconds left on a tablet" },
+    { "id": "quick-tools", "lines": ["A useful", "little", "toolbox too"], "highlight": "toolbox", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level and flashlight on a tablet" },
+    { "id": "measure", "lines": ["Measure", "and convert", "units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure with the ruler, protractor and unit converter on a tablet" }
+  ],
+  "foldableScreenshots": [
+    { "id": "water-eject", "aspect": "4:3", "posture": "unfolded", "lines": ["Water Eject", "for wet", "speakers"], "highlight": "Water Eject", "icon": "water_drop",
+      "alt": "Water Eject ready to play a 165 Hz tone on an unfolded foldable" },
+    { "id": "water-running", "aspect": "1:1", "posture": "unfolded", "lines": ["Up to", "30 seconds"], "highlight": "30 seconds", "icon": "timer",
+      "alt": "Water Eject running, with 20 seconds left on an unfolded foldable" },
+    { "id": "quick-tools", "aspect": "4:3", "posture": "unfolded", "lines": ["A useful", "little", "toolbox too"], "highlight": "toolbox", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level and flashlight on an unfolded foldable" },
+    { "id": "measure", "aspect": "10:16", "posture": "folded", "lines": ["Measure and", "convert units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure with the ruler, protractor and unit converter on a folded cover screen" }
   ],
   "desktopScreenshots": [
-    {
-      "id": "water-eject",
-      "alt": "Water Eject ready in the desktop layout"
-    },
-    {
-      "id": "water-running",
-      "alt": "Water Eject running in the desktop layout"
-    },
-    {
-      "id": "quick-tools",
-      "alt": "Quick Tools with the desktop navigation drawer"
-    },
-    {
-      "id": "unit-converter",
-      "alt": "Unit Converter in a desktop window"
-    }
+    { "id": "water-eject", "lines": ["Water Eject", "for wet", "speakers"], "highlight": "Water Eject", "icon": "water_drop",
+      "alt": "Water Eject ready to play a 165 Hz tone in a desktop window" },
+    { "id": "water-running", "lines": ["Up to", "30 seconds"], "highlight": "30 seconds", "icon": "timer",
+      "alt": "Water Eject running, with 20 seconds left in a desktop window" },
+    { "id": "quick-tools", "lines": ["A useful", "little", "toolbox too"], "highlight": "toolbox", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level and flashlight in a desktop window" },
+    { "id": "measure", "lines": ["Measure", "and convert", "units"], "highlight": "Measure", "icon": "straighten",
+      "alt": "Measure with the ruler, protractor and unit converter in a desktop window" }
   ],
   "featureGraphic": {
-    "brand": "App Toolkit",
-    "title": "Water Eject",
-    "tagline": "A short tone for wet speakers"
+    "title": "App Toolkit",
+    "tagline": "Play a short tone for a wet speaker"
   }
 }

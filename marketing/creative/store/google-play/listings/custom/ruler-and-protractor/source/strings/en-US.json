@@ -1,95 +1,54 @@
 {
   "screenshots": [
-    {
-      "id": "ruler",
-      "lines": [
-        "A ruler on",
-        "your screen"
-      ],
-      "highlight": "ruler",
-      "icon": "straighten",
-      "alt": "Surface Ruler with centimetre and inch scales and a movable reading line"
-    },
-    {
-      "id": "protractor",
-      "lines": [
-        "Measure angles",
-        "by touch"
-      ],
-      "highlight": "angles",
-      "icon": "architecture",
-      "alt": "Protractor displaying a 45 degree angle with its slider and presets"
-    },
-    {
-      "id": "advanced",
-      "lines": [
-        "Adjust your",
-        "ruler"
-      ],
-      "highlight": "ruler",
-      "icon": "tune",
-      "alt": "Surface Ruler in Advanced mode with measurement settings"
-    },
-    {
-      "id": "converter",
-      "lines": [
-        "Convert units",
-        "with ease"
-      ],
-      "highlight": "units",
-      "icon": "swap_horiz",
-      "alt": "Unit Converter showing a length conversion"
-    },
-    {
-      "id": "measure",
-      "lines": [
-        "Tools together",
-        "in App Toolkit"
-      ],
-      "highlight": "App Toolkit",
-      "icon": "grid_view",
-      "alt": "Measure workspace with ruler and protractor tools"
-    }
+    { "id": "ruler", "lines": ["A ruler on", "your screen"], "highlight": "ruler", "icon": "straighten",
+      "alt": "Surface Ruler with a centimetre and an inch scale and a line at 76 mm" },
+    { "id": "protractor", "lines": ["Measure angles", "by touch"], "highlight": "angles", "icon": "architecture",
+      "alt": "Protractor set to 45 degrees, with its slider and presets" },
+    { "id": "calibrate", "lines": ["Match it to", "a real ruler"], "highlight": "real ruler", "icon": "tune",
+      "alt": "Surface Ruler in Advanced mode, with its units, measurement range and calibration slider" },
+    { "id": "measure", "lines": ["More tools", "to measure with"], "highlight": "More tools", "icon": "grid_view",
+      "alt": "Measure with the ruler, protractor, unit converter, bill splitter and counter" },
+    { "id": "level", "lines": ["See if a shelf", "is level"], "highlight": "level", "icon": "straighten",
+      "alt": "Bubble Level with its target and the roll and pitch below it" },
+    { "id": "right-angle", "lines": ["Set it to", "90 degrees"], "highlight": "90 degrees", "icon": "square_foot",
+      "alt": "Protractor set to 90 degrees, a right angle" },
+    { "id": "inches", "lines": ["Turn inches", "into centimetres"], "highlight": "centimetres", "icon": "swap_vert",
+      "alt": "Unit Converter turning 5 inches into 12.7 centimetres" },
+    { "id": "quick-tools", "lines": ["Plus tools", "for every day"], "highlight": "tools", "icon": "grid_view",
+      "alt": "Quick Tools with a live compass, bubble level, flashlight and SOS" }
   ],
   "tabletScreenshots": [
-    {
-      "id": "ruler",
-      "alt": "Surface Ruler on a foldable"
-    },
-    {
-      "id": "protractor",
-      "alt": "Protractor on a foldable"
-    },
-    {
-      "id": "advanced",
-      "alt": "Advanced Surface Ruler settings on a foldable"
-    },
-    {
-      "id": "measure",
-      "alt": "Measure workspace on a foldable"
-    }
+    { "id": "ruler", "lines": ["A ruler", "on your", "screen"], "highlight": "ruler", "icon": "straighten",
+      "alt": "Surface Ruler with a centimetre and an inch scale on a tablet" },
+    { "id": "protractor", "lines": ["Measure", "angles", "by touch"], "highlight": "angles", "icon": "architecture",
+      "alt": "Protractor set to 45 degrees on a tablet" },
+    { "id": "inches", "lines": ["Turn", "inches into", "centimetres"], "highlight": "centimetres", "icon": "swap_vert",
+      "alt": "Unit Converter turning 5 inches into 12.7 centimetres on a tablet" },
+    { "id": "measure", "lines": ["More tools", "to measure", "with"], "highlight": "More tools", "icon": "grid_view",
+      "alt": "Measure with the ruler, protractor and unit converter on a tablet" }
+  ],
+  "foldableScreenshots": [
+    { "id": "ruler", "aspect": "4:3", "posture": "unfolded", "lines": ["A ruler", "on your", "screen"], "highlight": "ruler", "icon": "straighten",
+      "alt": "Surface Ruler with a centimetre and an inch scale on an unfolded foldable" },
+    { "id": "protractor", "aspect": "1:1", "posture": "unfolded", "lines": ["Measure angles", "by touch"], "highlight": "angles", "icon": "architecture",
+      "alt": "Protractor set to 45 degrees on an unfolded foldable" },
+    { "id": "calibrate", "aspect": "4:3", "posture": "unfolded", "lines": ["Match it", "to a real", "ruler"], "highlight": "ruler", "icon": "tune",
+      "alt": "Surface Ruler in Advanced mode with its calibration slider on an unfolded foldable" },
+    { "id": "measure", "aspect": "10:16", "posture": "folded", "lines": ["More tools", "to measure with"], "highlight": "More tools", "icon": "grid_view",
+      "alt": "Measure with the ruler, protractor and unit converter on a folded cover screen" }
   ],
   "desktopScreenshots": [
-    {
-      "id": "ruler",
-      "alt": "Surface Ruler in a desktop window"
-    },
-    {
-      "id": "protractor",
-      "alt": "Protractor in a desktop window"
-    },
-    {
-      "id": "advanced",
-      "alt": "Advanced Surface Ruler settings in a desktop window"
-    },
-    {
-      "id": "measure",
-      "alt": "Measure workspace in a desktop window"
-    }
+    { "id": "ruler", "lines": ["A ruler", "on your", "screen"], "highlight": "ruler", "icon": "straighten",
+      "alt": "Surface Ruler with a centimetre and an inch scale in a desktop window" },
+    { "id": "protractor", "lines": ["Measure", "angles", "by touch"], "highlight": "angles", "icon": "architecture",
+      "alt": "Protractor set to 45 degrees in a desktop window" },
+    { "id": "inches", "lines": ["Turn", "inches into", "centimetres"], "highlight": "centimetres", "icon": "swap_vert",
+      "alt": "Unit Converter turning 5 inches into 12.7 centimetres in a desktop window" },
+    { "id": "measure", "lines": ["More tools", "to measure", "with"], "highlight": "More tools", "icon": "grid_view",
+      "alt": "Measure with the ruler, protractor and unit converter in a desktop window" }
   ],
   "featureGraphic": {
-    "brand": "App Toolkit",
-    "title": "Ruler & Protractor",
-    "tagline": "Lengths and angles on screen"
+    "title": "App Toolkit",
+    "tagline": "Measure lengths and angles on your screen"
   }
 }

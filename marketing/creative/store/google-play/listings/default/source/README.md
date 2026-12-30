@@ -20,7 +20,7 @@ A Remotion project of stills (`src/Root.tsx`), one per graphic, each a pure func
 
 - `strings/<locale>.json`: every caption (`lines`, the `highlight` drawn on the pill and its Material Symbol `icon`), every alt text, and the feature graphic's text. A new language is a new strings file listed in `src/strings.ts`.
 - `src/screens.ts`: which kit screen and state each screenshot mounts.
-- `src/listing.ts`: the custom listings that share this source and what each changes (captions, screens, shapes, colours). They keep every position. `src/palettes.ts` has the themes to choose from. `npm run render -- --listing=<id>` draws one into `../../custom/<id>/listing/`.
+- `src/listing.ts`: the custom listings that share this source and what each changes (captions, screens, shapes, colours). They keep every position; `lifts` moves a phone up a little when its result would be cut off. `src/palettes.ts` has the themes to choose from. `npm run render -- --listing=<id>` draws one into `../../custom/<id>/listing/`.
 - `src/paper.ts` and `src/Confetti.tsx`: the paper over the free ground of a listing that has `confetti`, clear of devices, titles and shapes. Only Decision Wheel has it.
 - `src/LitScreen.tsx`: mounts a kit screen through `src/kit.ts` (`marketing/ui/src/embed.js`), in its device frame and window (`phone`, `fold`, `desktop` or a custom size), and holds the still until Material Web has settled and every entrance, such as a sheet sliding in, has finished. Ads are off.
 - `src/DeviceArtFrame.tsx`: wraps a bare screen in Android Studio's device art (`pixel_tablet` or `pixel_9_pro_fold/closed`), with the shadow on the art alone.

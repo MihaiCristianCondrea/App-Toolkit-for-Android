@@ -1,16 +1,22 @@
 import * as decisionWheel from "../../../custom/decision-wheel/source/listing.ts";
+import * as rulerAndProtractor from "../../../custom/ruler-and-protractor/source/listing.ts";
+import * as speakerWaterEject from "../../../custom/speaker-water-eject/source/listing.ts";
+import * as tipAndBillSplitter from "../../../custom/tip-and-bill-splitter/source/listing.ts";
+import * as unitConverter from "../../../custom/unit-converter/source/listing.ts";
 import type { Piece } from "./decor.ts";
 import { THEME, type Theme, type Tone } from "./theme.ts";
 
 /**
  * What a custom listing changes: the screens it mounts, the shape drawn where the default has another and how that shape
- * turns. `theme` colours the whole listing and `themes` a picture by its screen's id. `feature` names the screens on the
+ * turns. `lifts` raises a phone by some pixels, by its place in the row, so a result low on its screen stays in the
+ * picture. `theme` colours the whole listing and `themes` a picture by its screen's id. `feature` names the screens on the
  * feature graphic's phones. `confetti` scatters paper in these colours over the free ground of every picture.
  */
 type Variant = {
   screens: Record<string, [string, Record<string, unknown>]>;
   shapes: Record<string, string>;
   turns: Record<string, (degrees: number) => number>;
+  lifts?: Record<number, number>;
   theme?: Theme;
   themes?: Record<string, Theme>;
   feature?: [string, string];
@@ -20,6 +26,10 @@ type Variant = {
 const VARIANTS: Record<string, Variant> = {
   default: { screens: {}, shapes: {}, turns: {} },
   "decision-wheel": decisionWheel,
+  "ruler-and-protractor": rulerAndProtractor,
+  "speaker-water-eject": speakerWaterEject,
+  "tip-and-bill-splitter": tipAndBillSplitter,
+  "unit-converter": unitConverter,
 };
 
 /** The listing being drawn. `--listing=<id>` sets it for a render or a check; the default listing otherwise. */

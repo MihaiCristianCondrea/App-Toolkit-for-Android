@@ -1,22 +1,49 @@
-Calculate the tip and see what each person pays. App Toolkit's Tip & Bill Splitter adds a selected tip to your bill and divides the total equally between the people at the table.
+Dinner's over and the bill is on the table. Type in the amount, pick a tip and set how many people are paying. App Toolkit shows the tip, the total and what each person pays. It has handy tools for converting units, measuring, light and more, too.
 
-Tip and split
-• Enter the bill amount.
-• Choose a 10%, 15% or 20% tip, or turn the tip off.
-• Set the number of people with the field or the plus and minus controls.
-• See the tip amount, total including tip and per-person share together.
-Results update as you change the inputs, so you can check another amount or group size without starting again.
+🧾 Tip and split
 
-Choose your currency
-Select USD, EUR, GBP, RON, JPY or INR for the bill. Currency selection sets the denomination, formatting and decimal places. It does not convert money or use exchange rates. Enter the bill in the currency you selected.
+• Add a Tip: Choose 10%, 15% or 20%, or leave the tip out.
+• Split the Bill: Set the number of people and get one equal share.
+• Live Results: The tip, the total and the share change as you type.
+• Your Currency: Use dollars, euros, pounds, lei, yen or rupees.
+
+📐 Measure and calculate
+
+• Unit Converter: Convert length, mass, temperature, volume and data.
+• Counter: Keep count of anything with a tap.
+• Ruler: Measure small things on your screen, in millimetres or inches.
+• Protractor: Measure an angle with your finger.
+
+🔦 Quick tools
+
+• Compass: See which way you're facing.
+• Bubble Level: Check if a shelf or a table is straight.
+• Flash Dimmer: Turn on the flashlight and make it dimmer or brighter on supported phones.
+• Morse & SOS: Send a message or an SOS with the flashlight.
+• Water Eject: Play a short tone that may help move water out of a wet speaker. It doesn't repair water damage.
+• Quick Settings Tiles: Keep Flash Dimmer, Counter, Coin Flip and Dice Roll one swipe away.
+
+🎲 Play & Decide
+
+• Decision Wheel: Type in your choices, spin and let the wheel pick one.
+• Random Number: Set your own range, or tap a preset like 1 to 10 or 1 to 100.
+• Coin Flip: Flip a coin and get heads or tails.
+• Dice Roll: Roll a six-sided die when the real one is missing.
+
+🎈 Take a break
+
+• Breathe: Follow a short breathing exercise.
+• Reaction Test: See how fast you are and try to beat your best time.
+• Bell: Shake your phone to ring it, just because you can.
 
 How it works
-Open Measure in App Toolkit and select Tip & Bill Splitter. Enter the bill, choose the tip and set the number of people. For example, a €52 bill with a 10% tip totals €57.20, or €28.60 each for two people.
 
-Rounding and limits
-The tip is rounded to the currency's decimal places. Each person's share rounds up to cover the total, so collected shares may add up to slightly more than the bill. Yen amounts use whole yen.
+Open App Toolkit, go to Measure and tap Tip & Bill Splitter. A €52 bill with a 10% tip comes to €57.20, so two people pay €28.60 each.
 
-This is an equal-share calculator. It does not scan receipts, divide individual items, handle payments or provide tipping rules. Check any included service charge before choosing a tip.
+Every share rounds up to cover the whole bill, so together you may pay a few cents more. The split is always equal. It doesn't scan receipts, split by item, convert currencies or send payments. If the service is already on the bill, leave the tip out.
 
-More everyday tools
-App Toolkit also includes Unit Converter and Counter, alongside an on-screen Surface Ruler and Protractor in the Measure workspace.
+Feedback
+
+We are constantly improving App Toolkit. If you have suggestions or discover an issue, please leave a review or contact us. Describing the issue helps us investigate and improve the app.
+
+Thank you for choosing App Toolkit!

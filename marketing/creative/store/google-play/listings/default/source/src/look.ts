@@ -20,7 +20,7 @@ export type Pose = { x: number; top: number; width: number; roll: number; captio
  * Turned and straight phones take turns, and one hangs from the top. A phone may lean into the next screenshot: it goes
  * on there.
  */
-export const POSES: Pose[] = [
+const STANDS: Pose[] = [
   { x: 550, top: 480, width: 770, roll: 11, captionAt: "top" },
   { x: 510, top: 640, width: 750, roll: 0, captionAt: "top" },
   { x: 540, top: 450, width: 740, roll: -9, captionAt: "top" },
@@ -30,6 +30,9 @@ export const POSES: Pose[] = [
   { x: 560, top: 440, width: 730, roll: 0, captionAt: "top" },
   { x: 540, top: 590, width: 780, roll: 8, captionAt: "top" },
 ];
+
+/** Where the phones of this listing stand. */
+export const POSES: Pose[] = STANDS.map((pose, i) => ({ ...pose, top: pose.top - (VARIANT.lifts?.[i] ?? 0) }));
 
 /** The phone panorama's shapes, 1080 px per screenshot. */
 export const PIECES: Piece[] = piecesHere([

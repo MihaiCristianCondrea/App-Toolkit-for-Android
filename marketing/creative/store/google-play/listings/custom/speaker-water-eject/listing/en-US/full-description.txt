@@ -1,36 +1,49 @@
-Water in your phone's speaker after a splash? App Toolkit includes Water Eject, a tool that plays a fixed 165 Hz speaker tone that may help dislodge droplets. Start a cycle lasting up to 30 seconds, follow the countdown and stop whenever you want.
+Speaker sounding muffled after a splash? Water Eject plays a low 165 Hz tone that may help move water out of it. One cycle lasts up to 30 seconds, and you can stop it whenever you want. It's part of App Toolkit, next to handy tools for measuring, light and quick decisions.
 
-Water Eject is part of App Toolkit, a collection of everyday tools for measuring, calculating and making quick decisions.
+💧 Water Eject
 
-Features
+• Speaker Tone: Play a steady 165 Hz tone through your phone's speaker.
+• Timed Cycle: A countdown shows how much of the 30 seconds is left.
+• Stop Anytime: End the tone early with one tap.
+• Short Guidance: Point the speaker down and start at a comfortable volume.
 
-Water Eject
-• Fixed speaker tone: Play a 165 Hz sound through your phone's speaker.
-• Timed cycle: See the time remaining during a cycle of up to 30 seconds.
-• Stop anytime: Start and stop the tone using simple controls.
-• On-screen guidance: Point the speaker downward and begin at a comfortable volume.
+📐 Measure and calculate
 
-More everyday tools
-• Compass and Bubble Level for direction and surface tilt.
-• Ruler and Protractor for on-screen length and angle tools.
-• Unit Converter and Tip & Bill Splitter for everyday calculations.
-• Flash Dimmer and Morse/SOS light signals on supported hardware.
-• Decision Wheel, Random Number, Coin Flip and Dice Roll.
-• Counter, Reaction Test and a short guided breathing exercise.
+• Ruler: Measure small things on your screen, in millimetres or inches.
+• Protractor: Measure an angle with your finger.
+• Unit Converter: Convert length, mass, temperature, volume and data.
+• Tip & Bill Splitter: Add the tip and see what each person pays.
+• Counter: Keep count of anything with a tap.
 
-Benefits
+🔦 Quick tools
 
-• Simple controls: Start the tone when you are ready and stop it whenever you want.
-• Useful beyond Water Eject: Keep everyday tools together in one app.
-• Quick access: Add Coin Flip, Counter, Dice Roll and Flash Dimmer to Android Quick Settings.
-• Adaptive design: Use App Toolkit on phones, foldables and larger screens.
+• Compass: See which way you're facing.
+• Bubble Level: Check if a shelf or a table is straight.
+• Flash Dimmer: Turn on the flashlight and make it dimmer or brighter on supported phones.
+• Morse & SOS: Send a message or an SOS with the flashlight.
+• Quick Settings Tiles: Keep Flash Dimmer, Counter, Coin Flip and Dice Roll one swipe away.
+
+🎲 Play & Decide
+
+• Decision Wheel: Type in your choices, spin and let the wheel pick one.
+• Random Number: Set your own range, or tap a preset like 1 to 10 or 1 to 100.
+• Coin Flip: Flip a coin and get heads or tails.
+• Dice Roll: Roll a six-sided die when the real one is missing.
+
+🎈 Take a break
+
+• Breathe: Follow a short breathing exercise.
+• Reaction Test: See how fast you are and try to beat your best time.
+• Bell: Shake your phone to ring it, just because you can.
 
 How it works
 
-Open Quick Tools, select Water Eject and follow the on-screen guidance. Point your speaker downward, start at a comfortable volume and tap Start 30-second cycle. The countdown shows the time remaining. Tap Stop cycle to end it early.
+Open App Toolkit, go to Quick Tools and tap Water Eject. Point the speaker down, start at a comfortable volume and tap Start 30-second cycle.
 
-The tone may help dislodge droplets near the speaker, but results vary by device and water exposure. It does not guarantee water removal, clean dust or debris, repair water damage or make your phone waterproof. Follow your device manufacturer's guidance after liquid exposure.
+Results depend on your phone and on how wet it got. The tone may help with droplets near the speaker. It doesn't repair water damage, clean out dust or make your phone waterproof. If your phone was under water, follow its maker's advice first.
 
 Feedback
 
-If you have a suggestion or encounter a problem, leave a Google Play review or use Help & feedback in the app. Describe what happened so the issue can be investigated.
+We are constantly improving App Toolkit. If you have suggestions or discover an issue, please leave a review or contact us. Describing the issue helps us investigate and improve the app.
+
+Thank you for choosing App Toolkit!

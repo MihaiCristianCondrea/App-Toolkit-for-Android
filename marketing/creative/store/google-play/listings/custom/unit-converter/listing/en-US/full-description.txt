@@ -1,24 +1,51 @@
-Everyday unit conversions in one place. App Toolkit's Unit Converter brings length, mass, temperature, volume and digital storage together in a clear interface. Choose two units, enter a value and read the conversion.
+Recipe in pounds, scale in kilograms? Pick two units, type a number and read the answer as you go. App Toolkit converts length, mass, temperature, volume and data, both ways. A ruler, a bill splitter and other handy tools are right next to it.
 
-Length
-Switch between metric and imperial lengths: millimetres, centimetres, metres, kilometres, inches, feet, yards and miles. Check familiar pairs such as metres and centimetres, or miles and kilometres.
+🔁 Convert units
 
-Mass
-Convert grams, kilograms, ounces, pounds and stone. Use the same two fields whether you start with a weight in kilograms or pounds.
+• Length: Millimetres, centimetres, metres, kilometres, inches, feet, yards and miles.
+• Mass: Grams, kilograms, ounces, pounds and stone.
+• Temperature: Celsius, Fahrenheit and Kelvin.
+• Volume: Millilitres, litres, cubic metres and US gallons.
+• Data: Bytes, kilobytes, megabytes, gigabytes and terabytes.
+• Both Ways: Type in either field, or swap the two units with one tap.
 
-Temperature
-Convert Celsius, Fahrenheit and Kelvin. For example, 20 degrees Celsius is 68 degrees Fahrenheit. Values below absolute zero are not accepted.
+📐 Measure and calculate
 
-Volume
-Work with millilitres, litres, cubic metres and US gallons. The gallon unit is US gallon, not imperial gallon.
+• Ruler: Measure small things on your screen, in millimetres or inches.
+• Protractor: Measure an angle with your finger.
+• Tip & Bill Splitter: Add the tip and see what each person pays.
+• Counter: Keep count of anything with a tap.
 
-Data
-Convert bytes, kilobytes, megabytes, gigabytes and terabytes. These use decimal multiples: 1 GB equals 1000 MB. Binary units such as MiB and GiB are not included.
+🔦 Quick tools
+
+• Compass: See which way you're facing.
+• Bubble Level: Check if a shelf or a table is straight.
+• Flash Dimmer: Turn on the flashlight and make it dimmer or brighter on supported phones.
+• Morse & SOS: Send a message or an SOS with the flashlight.
+• Water Eject: Play a short tone that may help move water out of a wet speaker. It doesn't repair water damage.
+• Quick Settings Tiles: Keep Flash Dimmer, Counter, Coin Flip and Dice Roll one swipe away.
+
+🎲 Play & Decide
+
+• Decision Wheel: Type in your choices, spin and let the wheel pick one.
+• Random Number: Set your own range, or tap a preset like 1 to 10 or 1 to 100.
+• Coin Flip: Flip a coin and get heads or tails.
+• Dice Roll: Roll a six-sided die when the real one is missing.
+
+🎈 Take a break
+
+• Breathe: Follow a short breathing exercise.
+• Reaction Test: See how fast you are and try to beat your best time.
+• Bell: Shake your phone to ring it, just because you can.
 
 How it works
-Open Measure in App Toolkit and select Unit Converter. Pick a category, then choose the From and To units. Edit either value to convert in the other direction, or tap the swap button to exchange the units.
 
-More everyday tools
-App Toolkit also includes Surface Ruler for on-screen lengths, Protractor for interactive angles and Tip & Bill Splitter for everyday calculations.
+Open App Toolkit, go to Measure and tap Unit Converter. Choose a category, then the two units, and type in either field. 20 °C is 68 °F, for example.
 
-Five categories and 25 units cover everyday conversions. Results are a practical reference, not a promise of certified measurement precision.
+Gallons are US gallons, and data counts in steps of 1000, so 1 GB is 1000 MB. The converter doesn't do currencies, area or speed. It's made for everyday use, not for work that needs a certified result.
+
+Feedback
+
+We are constantly improving App Toolkit. If you have suggestions or discover an issue, please leave a review or contact us. Describing the issue helps us investigate and improve the app.
+
+Thank you for choosing App Toolkit!
