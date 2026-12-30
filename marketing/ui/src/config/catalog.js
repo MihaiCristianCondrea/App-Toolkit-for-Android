@@ -5,7 +5,7 @@
  */
 export const TOOLS = {
   compass: { title: "Compass", subtitle: "Cardinal directions and azimuth", icon: "explore", shape: "sunny", palette: "teal" },
-  bubble_level: { title: "Bubble Level", subtitle: "Surface alignment and tilt detection", icon: "straighten", shape: "pill", palette: "teal" },
+  bubble_level: { title: "Bubble Level", subtitle: "Level a table, a shelf or a wall", icon: "tools_level", shape: "pill", palette: "teal" },
   flash_dimmer: { title: "Flash Dimmer", subtitle: "Adjust flashlight brightness and access it from Quick Settings", icon: "flashlight_on", shape: "burst", palette: "gold", tile: true },
   morse_sos: { title: "Morse & SOS", subtitle: "Send a message with the torch", icon: "emergency", shape: "cookie_7sided", palette: "red" },
   water_eject: { title: "Water Eject", subtitle: "Play a short speaker tone", icon: "water_drop", shape: "cookie_9sided", palette: "blue" },
@@ -31,6 +31,8 @@ export const TOOL_DEFAULTS = {
   compassHeading: 312,
   levelRoll: 0.4,
   levelPitch: -0.2,
+  levelStanding: false,
+  levelUnit: "degrees",
   flashOn: true,
   flashLevel: 3,
   // The torch's maximum level comes from the device: 1 means it cannot dim (on or off only); a Pixel 8 Pro has 45.

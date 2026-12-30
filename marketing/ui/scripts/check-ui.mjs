@@ -100,7 +100,30 @@ try {
     await checkMask(compass.locator('.qt-live__face'), '8-sided-cookie.svg');
     await checkMask(bubbleLevel.locator('.qt-live__face'), '16-sided-cookie.svg');
     await bubbleLevel.click();
-    await checkMask(page.locator(SHEET_CONTENT).locator('.tk-level'), '16-sided-cookie.svg');
+    await page.locator(SHEET_CONTENT).locator('.tk-level').waitFor();
+    checks++;
+  }
+  // Bubble Level: each direction turns level on its own, the vial keeps the card's cookie, and the phone may stand on an edge.
+  {
+    const show = async (state) => {
+      await page.goto(`${base}/screen.html?id=quick-tools&panel=none&state=${encodeURIComponent(JSON.stringify({activeToolId: 'bubble_level', ...state}))}`);
+      await page.locator('.tk-level').waitFor();
+    };
+    const readings = () => page.locator('.tk-level__readings > div > span').allInnerTexts();
+    const level = () => page.locator('.tk-level__readings > div, .tk-level__glass').evaluateAll(parts => parts.map(part => part.hasAttribute('data-level')));
+    await show({levelRoll: 0.5, levelPitch: 45});
+    assert.deepEqual(await readings(), ['0.5°', '45.0°']);
+    assert.deepEqual(await level(), [true, false, false, true, false]);
+    for (const [unit, texts] of [['Percent', ['0.9%', '100.0%']], ['mm/m', ['9 mm/m', '1000 mm/m']], ['in/ft', ['0.10 in/ft', '12.00 in/ft']]]) {
+      await page.getByRole('radio', {name: unit}).check();
+      assert.deepEqual(await readings(), texts);
+    }
+    checks++;
+    assert.deepEqual(await page.locator('.tk-level input').evaluateAll(inputs => inputs.map(input => input.type)), Array(4).fill('radio'));
+    assert.match(await page.locator('.tk-level__glasses mask image').getAttribute('href'), /16-sided-cookie\.svg$/);
+    await show({levelRoll: 6, levelPitch: 0, levelStanding: true});
+    assert.deepEqual(await readings(), ['6.0°', '0.0°']);
+    assert.equal(await page.locator('.tk-level__glass[data-standing]').count(), 1);
     checks++;
   }
   // Chance uses Compose range controls and six-sided dice.
@@ -722,7 +745,7 @@ try {
   assert.equal(await page.locator('.measure-ruler__panel .tk-slider--range').count(),2);
   // Another unit folds one ruler away and unfolds the other, and what lies between them stretches along, frame by frame.
   const pickInPage=async ([name,side])=>{
-    [...document.querySelectorAll('.measure-ruler__options label')].find(label=>label.textContent.trim()===name).click();
+    [...document.querySelectorAll('.measure-ruler .tk-group label')].find(label=>label.textContent.trim()===name).click();
     const reach=[];
     for(let frame=0;frame<40;frame++){await new Promise(requestAnimationFrame);reach.push(parseFloat(getComputedStyle(document.querySelector('.measure-ruler__panel'))[side]));}
     return reach;

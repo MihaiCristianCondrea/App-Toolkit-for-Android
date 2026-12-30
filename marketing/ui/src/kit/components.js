@@ -5,6 +5,7 @@ import { measureBody, protractorDialog } from "./measure.js";
 import { rulerDialog } from "./ruler.js";
 import { chanceBody } from "./chance.js";
 import { digitCounterBody } from "./digit-counter.js";
+import { levelBody } from "./level.js";
 import { html, nothing } from "lit";
 import { shapeMaskStyle, shapeUrl } from "./assets.js";
 import { extraToolBody } from "./tool-bodies.js";
@@ -163,6 +164,7 @@ export function toolOverlay({ tool, state, onState, onClose, showQuickSettingsAc
 function renderToolBody(tool, state, onState) {
   if(tool.id === "decision_wheel") return wheelBody(state,onState);
   if(tool.id === "water_eject") return waterBody(state,onState);
+  if (tool.id === "bubble_level") return levelBody(state, onState);
   if (tool.id === "digit_counter") return digitCounterBody(state, onState);
   if (tool.id === "bell") {
     return html`<tk-bell .motionAvailable=${state.bellMotionAvailable !== false} .capture=${Boolean(state.bellCapture)}

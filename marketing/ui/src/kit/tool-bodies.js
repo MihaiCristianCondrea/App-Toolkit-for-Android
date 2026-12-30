@@ -66,10 +66,10 @@ export const compassRose = (heading = 312, size = 240, { labels = true, face = t
   </svg>`;
 };
 
-/** Bubble level dial; x and y are tilt in degrees and move the bubble inside the 10 degree window. */
+/** Bubble level dial; the bubble goes to the higher side as the tilt, x and y in degrees, grows to 10. */
 export const levelDial = (x = 0.4, y = -0.2, size = 96, { ring = true, edge = false } = {}) => {
-  const px = 50 + Math.max(-1, Math.min(1, x / 10)) * 30;
-  const py = 50 + Math.max(-1, Math.min(1, y / 10)) * 30;
+  const px = 50 - Math.max(-1, Math.min(1, x / 10)) * 30;
+  const py = 50 - Math.max(-1, Math.min(1, y / 10)) * 30;
   return html`<svg class="tk-dial tk-dial--level" width=${size} height=${size} viewBox="0 0 100 100" role="img"
     aria-label="Bubble level, ${x} degrees roll, ${y} degrees pitch">
     ${ring ? svg`<circle class="tk-dial__ring" cx="50" cy="50" r="46" />` : nothing}
@@ -103,28 +103,6 @@ export function extraToolBody(tool, state, onState) {
             <span class="tk-compass-readout__dir">${direction(heading)}</span>
             <span class="tk-readout__note">Magnetic north, from the geomagnetic sensor</span>
           </div>
-        </div>`;
-    }
-
-    case "bubble_level": {
-      // LevelTool.kt: a 200dp face over the pitch and roll pills, with a 40dp target ring and a 30dp bubble that moves
-      // 80dp at 45°, primary when level and secondary otherwise. The face is the 16-sided cookie, crossed edge to
-      // edge like the Quick Tools widget, and the pills sit under it.
-      const roll = Number(state.levelRoll ?? 0.4);
-      const pitch = Number(state.levelPitch ?? -0.2);
-      const flat = Math.abs(roll) < 1 && Math.abs(pitch) < 1;
-      const shift = (deg) => (-Math.max(-45, Math.min(45, deg)) / 45) * 80;
-      return html`
-        <div class="tk-tool-interactive tk-tool-interactive--center">
-          <div class="tk-level" style=${shapeMaskStyle(asset("shapes/16-sided-cookie.svg"))} role="img"
-            aria-label="Bubble level, ${flat ? "level" : "tilted"}, pitch ${Math.trunc(pitch)} degrees, roll ${Math.trunc(roll)} degrees">
-            <svg class="tk-level__cross" viewBox="0 0 100 100" aria-hidden="true">
-              <line x1="0" y1="50" x2="100" y2="50" /><line x1="50" y1="0" x2="50" y2="100" />
-            </svg>
-            <span class="tk-level__target"></span>
-            <span class="tk-level__bubble ${flat ? "is-level" : ""}" style="transform:translate(${shift(roll)}px, ${shift(pitch)}px)"></span>
-          </div>
-          ${pillPair(`P: ${Math.trunc(pitch)}°`, `R: ${Math.trunc(roll)}°`)}
         </div>`;
     }
 

@@ -98,6 +98,12 @@ In the Surface Ruler (`kit/ruler.js`), Simple always shows the real centimetres 
 
 Digit Counter (`kit/digit-counter.js`) counts the digits of every script in a text and shows how often each one is there.
 
+## Bubble Level
+
+The level (`kit/level.js`) has a tube for each direction and a vial for both, in the 16-sided cookie its card has. A direction is level up to 0.5°: its tube and its reading turn to the accent and lose their corners, and the vial turns to the accent when both are level. When the phone stands on an edge, the vial shows a horizon instead of the bubble. The tilt reads in degrees, percent, mm/m or in/ft. The panel's tilt sliders stand for the sensor; nothing in the sheet moves the bubble, as in the app.
+
+## Ruler scale
+
 The web ruler uses a simulated 160 dpi baseline, not a measured physical display DPI; calibrate it in Advanced against a real ruler before measuring. Calibration stays in prototype state. Browser rendering, haptics, digit transitions and device screenshot parity have not been verified against an Android device.
 
 Bill Splitter supports USD, EUR, GBP, RON (lei), JPY and INR. Currency selects the denomination, without exchange conversion, and updates the sheet and overview together. JPY uses whole-yen inputs and rounding; other currencies use two decimal places. Include tip toggles the animated percentage controls and preserves the chosen percentage when disabled.

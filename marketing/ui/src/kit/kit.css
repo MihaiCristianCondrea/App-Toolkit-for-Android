@@ -468,12 +468,43 @@ mnw-android-screen,
 .tk-pill-pair > :last-child { border-radius: 8px 30px 30px 8px; }
 .tk-pill--single { border-radius: 30px; }
 
-/* LevelTool.kt, on the 16-sided cookie. */
-.tk-level { position: relative; width: 200px; height: 200px; display: grid; place-items: center; background: var(--md-sys-color-primary-container); }
-.tk-level > * { grid-area: 1 / 1; }
-.tk-level__target { width: 40px; height: 40px; border-radius: 50%; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--md-sys-color-on-primary-container) 40%, transparent); }
-.tk-level__bubble { width: 30px; height: 30px; border-radius: 50%; background: var(--md-sys-color-secondary); transition: transform .2s ease; }
-.tk-level__bubble.is-level { background: var(--md-sys-color-primary); }
+/* A connected button group: a button is round while it is chosen, and tightens while it is pressed. */
+.tk-group { display:flex; gap:2px; }
+.tk-group label { position:relative; flex:1; min-width:0; height:40px; display:grid; place-items:center; border-radius:8px; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface-variant);
+  cursor:pointer; transition:border-radius var(--mnw-spring-fast-spatial-ms) var(--mnw-spring-fast-spatial), 
+    background-color var(--mnw-spring-default-effects-ms) var(--mnw-spring-default-effects), color var(--mnw-spring-default-effects-ms) var(--mnw-spring-default-effects); }
+.tk-group label:first-child { border-start-start-radius:20px; border-end-start-radius:20px; }
+.tk-group label:last-child { border-start-end-radius:20px; border-end-end-radius:20px; }
+.tk-group label:active { border-radius:4px; }
+.tk-group label:has(:checked) { border-radius:20px; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); }
+.tk-group label:has(:focus-visible) { outline:3px solid var(--md-sys-color-secondary); outline-offset:2px; z-index:1; }
+.tk-group input { position:absolute; inset:0; margin:0; opacity:0; cursor:inherit; }
+@media (prefers-reduced-motion: reduce) { .tk-group label { transition:none; } }
+
+/* Bubble Level (kit/level.js): what is level turns from the accent's container to the accent. */
+.tk-level { --_level-fade:var(--mnw-spring-default-effects-ms) var(--mnw-spring-default-effects); display:grid; gap:16px; }
+.tk-level__glasses { display:block; justify-self:center; width:min(100%, clamp(200px, var(--_glasses), 400px)); overflow:visible; }
+.tk-level__panel { display:grid; align-content:center; gap:16px; min-width:0; }
+.tk-level__face { fill:var(--md-sys-color-primary-container); }
+.tk-level__bubble { fill:var(--md-sys-color-primary); }
+.tk-level__mark { fill:none; stroke:color-mix(in srgb, var(--md-sys-color-on-primary-container) 40%, transparent); stroke-width:1.5; stroke-linecap:round; }
+.tk-level__mark--liquid { stroke:color-mix(in srgb, var(--md-sys-color-on-primary) 60%, transparent); }
+.tk-level__done { fill:var(--md-sys-color-primary); }
+.tk-level__glass[data-level] .tk-level__face { fill:var(--md-sys-color-primary); }
+.tk-level__glass[data-level] .tk-level__bubble { fill:var(--md-sys-color-on-primary); }
+.tk-level__glass[data-level] .tk-level__mark { stroke:color-mix(in srgb, var(--md-sys-color-on-primary) 50%, transparent); }
+.tk-level__glass[data-level][data-standing] .tk-level__bubble { fill:color-mix(in srgb, var(--md-sys-color-on-primary) 20%, var(--md-sys-color-primary)); }
+.tk-level__glass[data-standing] > .tk-level__done { fill:var(--md-sys-color-on-primary); }
+.tk-level__face, .tk-level__bubble, .tk-level__mark, .tk-level__done { transition:fill var(--_level-fade), stroke var(--_level-fade); }
+.tk-level__readings { container-type:inline-size; display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+.tk-level__readings > div { display:flex; align-items:center; justify-content:center; gap:8px; min-width:0; height:64px; border-radius:20px; background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container);
+  font:400 clamp(20px, 8cqi, 28px)/36px var(--md-ref-typeface-brand); font-variant-numeric:tabular-nums; white-space:nowrap;
+  transition:border-radius var(--mnw-spring-default-spatial-ms) var(--mnw-spring-default-spatial), background-color var(--_level-fade), color var(--_level-fade); }
+.tk-level__readings > [data-level] { border-radius:32px; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); }
+.tk-level__readings small { font-size:16px; }
+.tk-level[data-wide] { grid-template-columns:auto minmax(0, 1fr); gap:32px; }
+.tk-level[data-wide] > .tk-level__glasses { width:clamp(200px, var(--_glasses), 320px); }
+@media (prefers-reduced-motion: reduce) { .tk-level * { transition:none; } }
 
 /* Digit Counter (kit/digit-counter.js): one bar for each digit, as high as it is frequent. */
 .tk-digits { gap:16px; }
@@ -510,8 +541,6 @@ mnw-android-screen,
 .tk-flash__segment.is-on { background: var(--md-sys-color-primary); }
 
 .sc-rounded { --md-icon-font: "Material Symbols Rounded"; font-family: "Material Symbols Rounded"; }
-.tk-level__cross { width: 100%; height: 100%; }
-.tk-level__cross line { stroke: var(--md-sys-color-on-primary-container); stroke-width: 1; opacity: .25; }
 .qt-section__title { display: flex; align-items: center; gap: 8px; }
 .qt-section__title md-icon { --md-icon-size: 20px; color: var(--tk-card-accent); }
 
@@ -638,15 +667,6 @@ mnw-android-screen,
 .measure-ruler__layout { box-sizing:border-box; min-height:100%; display:flex; flex-direction:column; gap:16px; padding:16px 12px 24px; }
 .measure-ruler:not([data-landscape]) .measure-ruler__layout { padding-top:calc(16px + max(48px, var(--_status-bar, 0px))); }
 .measure-ruler__layout > .tk-sheet-title-row { flex-wrap:wrap; justify-content:space-between; gap:12px; }
-/* A connected button group: a button is round while it is chosen, and tightens while it is pressed. */
-.measure-ruler__options { display:flex; gap:2px; }
-.measure-ruler__options label { position:relative; flex:1; min-width:0; height:40px; display:grid; place-items:center; border-radius:8px; background:var(--md-sys-color-surface-container-high); color:var(--md-sys-color-on-surface-variant); cursor:pointer; transition:border-radius var(--mnw-spring-fast-spatial-ms) var(--mnw-spring-fast-spatial), background-color var(--_fade), color var(--_fade); }
-.measure-ruler__options label:first-child { border-start-start-radius:20px; border-end-start-radius:20px; }
-.measure-ruler__options label:last-child { border-start-end-radius:20px; border-end-end-radius:20px; }
-.measure-ruler__options label:active { border-radius:4px; }
-.measure-ruler__options label:has(:checked) { border-radius:20px; background:var(--md-sys-color-primary); color:var(--md-sys-color-on-primary); }
-.measure-ruler__options label:has(:focus-visible) { outline:3px solid var(--md-sys-color-secondary); outline-offset:2px; z-index:1; }
-.measure-ruler__options input { position:absolute; inset:0; margin:0; opacity:0; cursor:inherit; }
 .measure-ruler__main { flex:1 0 auto; display:flex; flex-direction:column; justify-content:center; transition:flex-grow var(--_move); }
 .measure-ruler__readings { display:flex; flex-direction:column; font:400 clamp(40px, 24cqi, 57px)/1.15 var(--md-ref-typeface-brand); letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap; transition:font-size var(--_move); }
 .measure-ruler__readings [data-unit] { transition:color var(--_fade); }
@@ -660,7 +680,7 @@ mnw-android-screen,
 .measure-ruler__reveal > :has(> .measure-ruler__sync) { overflow-clip-margin:16px; }
 .measure-ruler__settings > div { display:grid; align-content:start; margin-top:-20px; }
 .measure-ruler__settings section { display:flex; flex-direction:column; gap:8px; padding-top:20px; }
-.measure-ruler__settings .measure-ruler__options label:has(:checked) { background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); }
+.measure-ruler__settings .tk-group label:has(:checked) { background:var(--md-sys-color-primary-container); color:var(--md-sys-color-on-primary-container); }
 .measure-ruler__settings header { display:flex; align-items:center; justify-content:space-between; }
 .measure-ruler__panel[data-advanced] .measure-ruler__main { flex-grow:0; }
 .measure-ruler__panel[data-advanced] .measure-ruler__readings { font-size:32px; }
@@ -674,7 +694,7 @@ mnw-android-screen,
 @container (min-width: 600px) {
   .measure-ruler__layout { display:grid; grid-template:auto auto 1fr / minmax(280px, 340px) 1fr; gap:24px 48px; padding-inline:24px; }
   .measure-ruler__layout > .tk-sheet-title-row { grid-area:1 / 1 / auto / -1; }
-  .measure-ruler__layout > .measure-ruler__options { grid-area:2 / 1; }
+  .measure-ruler__layout > .tk-group { grid-area:2 / 1; }
   .measure-ruler__main { grid-area:3 / 1 / auto / -1; align-items:center; text-align:center; }
   .measure-ruler__readings { flex-direction:row; font-size:72px; }
   .measure-ruler__readings > .measure-ruler__reveal { grid-template:1fr / 0fr; transition-property:grid-template-columns, opacity, visibility; }

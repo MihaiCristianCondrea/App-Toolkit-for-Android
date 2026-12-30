@@ -3,6 +3,7 @@ import { entrance } from "material-next-web-components/toolkit.js";
 import { TOOLS } from "../config/catalog.js";
 import { asset, shapeMaskStyle, shapeUrl } from "./assets.js";
 import { shapeBadge } from "./components.js";
+import { levelOf } from "./level.js";
 import { STRIP } from "./material-colors.js";
 import { BREATH_STEPS, compassRose, direction, levelDial } from "./tool-bodies.js";
 import { activate } from "./workspace.js";
@@ -33,13 +34,13 @@ const compass = (s, open) => liveWidget("compass", {
 });
 
 const bubbleLevel = (s, open) => {
-  const flat = Math.abs(s.levelRoll) < 1 && Math.abs(s.levelPitch) < 1;
+  const { roll, pitch, level } = levelOf(s);
   return liveWidget("bubble_level", {
     open,
-    label: `Bubble level, ${flat ? "level" : "tilted"}`,
-    visual: face(asset("shapes/16-sided-cookie.svg"), levelDial(s.levelRoll, s.levelPitch, 148, { ring: false, edge: true })),
-    value: flat ? "Level" : "Tilted",
-    note: `${Math.abs(s.levelRoll).toFixed(1)}° · ${Math.abs(s.levelPitch).toFixed(1)}°`,
+    label: `Bubble level, ${level ? "level" : "tilted"}`,
+    visual: face(asset("shapes/16-sided-cookie.svg"), levelDial(roll, pitch, 148, { ring: false, edge: true })),
+    value: level ? "Level" : "Tilted",
+    note: `${Math.abs(roll).toFixed(1)}° · ${Math.abs(pitch).toFixed(1)}°`,
   });
 };
 

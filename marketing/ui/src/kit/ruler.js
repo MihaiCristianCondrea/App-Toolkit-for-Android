@@ -1,5 +1,6 @@
 import { html, nothing, svg } from "lit";
 import { ref } from "lit/directives/ref.js";
+import { choiceGroup } from "./button-groups.js";
 import { windowOf } from "./layout.js";
 import { lineAround } from "./lines.js";
 import { glide, sprung } from "./motion.js";
@@ -58,13 +59,6 @@ const marksOf = (inches, { sixteenths, thirtySeconds }) => {
       .map((i) => [i / 32, step * (i % 8 === 0 ? 24 : i % 4 === 0 ? 18 : 13 * (i % 2 === 0 ? sixteenths : thirtySeconds))]),
   ].filter(([, long]) => long > 0.5);
 };
-
-/** A connected button group: `[value, label]` options side by side, the chosen one fully round. */
-const options = (label, values, selected, onSelect) => html`<form class="measure-ruler__options" aria-label=${label}>
-  ${values.map(([value, text]) => html`<label class="t-label-large">
-    <input type="radio" name="option" .checked=${value === selected} @change=${() => onSelect(value)}>${text}
-  </label>`)}
-</form>`;
 
 /** A part that unfolds to its height, and folds away. */
 const reveal = (open, content, className = "") =>
@@ -245,12 +239,12 @@ export function rulerDialog(s, set, header) {
     const [from, to] = [POSITIONS[own.units], POSITIONS[units]];
     set?.({ rulerUnits: units, ...(alone ? { [to.start]: valueOf(from.start), [to.end]: valueOf(from.end) } : {}) });
   };
-  const mode = options("Ruler mode", [[false, "Simple"], [true, "Advanced"]], advanced, pick("rulerAdvanced"));
+  const mode = choiceGroup("Ruler mode", [[false, "Simple"], [true, "Advanced"]], advanced, pick("rulerAdvanced"));
   const settings = reveal(advanced, html`<div>
-    ${setting("Units", options("Units", [["metric", "cm"], ["imperial", "in"], ["both", "Both"]], own.units, pickUnits))}
-    ${setting("Scale edge", options("Scale edge", [["start", first], ["end", second]], own.edge, pick("rulerEdge")))}
-    ${setting("Zero at", options("Zero at", [[false, zeroFirst], [true, zeroSecond]], own.fromEnd, pick("rulerFromEnd")))}
-    ${setting("Inch steps", options("Inch steps", [8, 16, 32].map((n) => [n, `1/${n}`]), own.steps, pick("rulerInchSteps")), { open: own.units !== "metric" })}
+    ${setting("Units", choiceGroup("Units", [["metric", "cm"], ["imperial", "in"], ["both", "Both"]], own.units, pickUnits))}
+    ${setting("Scale edge", choiceGroup("Scale edge", [["start", first], ["end", second]], own.edge, pick("rulerEdge")))}
+    ${setting("Zero at", choiceGroup("Zero at", [[false, zeroFirst], [true, zeroSecond]], own.fromEnd, pick("rulerFromEnd")))}
+    ${setting("Inch steps", choiceGroup("Inch steps", [8, 16, 32].map((n) => [n, `1/${n}`]), own.steps, pick("rulerInchSteps")), { open: own.units !== "metric" })}
     ${range(apart ? "Centimetre range" : "Measurement range", own.units === "imperial" ? "imperial" : "metric", true)}
     ${range("Inch range", "imperial", apart)}
     ${setting("Calibration", html`
