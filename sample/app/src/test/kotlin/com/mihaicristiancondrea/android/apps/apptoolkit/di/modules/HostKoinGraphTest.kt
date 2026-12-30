@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.di.modules
 
 import android.app.Activity
 import android.app.Application
+import android.content.ContentResolver
 import android.content.Context
 import androidx.compose.material3.ColorScheme
 import androidx.lifecycle.SavedStateHandle
@@ -42,7 +43,13 @@ import org.koin.core.annotation.KoinExperimentalAPI
 class HostKoinGraphTest {
 
     /** Android's own types. Koin gives each ViewModel its `SavedStateHandle`. */
-    private val platformTypes = listOf(Context::class, Activity::class, Application::class, SavedStateHandle::class)
+    private val platformTypes = listOf(
+        Context::class,
+        Activity::class,
+        Application::class,
+        ContentResolver::class,
+        SavedStateHandle::class,
+    )
     private val builtByFactoryFunction = listOf(HttpClientEngine::class, ColorScheme::class)
 
     /** Values a screen passes with `parametersOf` when it asks Koin for its ViewModel. */
