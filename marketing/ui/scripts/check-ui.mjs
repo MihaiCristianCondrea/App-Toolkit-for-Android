@@ -583,12 +583,21 @@ try {
     assert.equal(await page.locator('.nf').count(),ids.length?0:1);
   }
   // Without results the page names the search and offers the tab's tools, a misspelt one first; each opens in place.
-  const offered = () => page.locator('.nf-tools button').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));
+  const offered = () => page.locator('.tk-suggestions button').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));
   assert.match(await page.locator('.nf-text').innerText(),/No tool matches “zzzz”/);
   assert.deepEqual(await offered(),['ruler','protractor','unit_converter','bill_splitter']);
   await search.fill('compss');
   assert.deepEqual(await offered(),['compass','ruler','protractor','unit_converter']);
-  await page.locator('.nf-tools button').first().click();
+  // The page is in the middle of the screen, with and without its ad.
+  const middleOf = (view) => view.locator('.nf-page').evaluate((el) => {
+    const page = el.getBoundingClientRect(), nf = el.querySelector('.nf').getBoundingClientRect();
+    return {above: nf.top - page.top, below: page.bottom - nf.bottom};
+  });
+  const assertCentered = ({above, below}) =>
+    assert.ok(above >= 16 && Math.abs(above - below) < 2, `nothing found is centered: ${above} above, ${below} below`);
+  assertCentered(await middleOf(page));
+  checks++;
+  await page.locator('.tk-suggestions button').first().click();
   await page.locator(SHEET_CONTENT).getByRole('heading',{name:'Compass'}).waitFor();
   await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
   await search.fill('heads');
@@ -990,20 +999,26 @@ try {
   }
   assert.deepEqual(errors, []);
   await page.close();
-  // Every overview uses the same ad preview and suppresses it during search and clean captures.
+  // Every overview uses the same ad preview. Search results and clean captures have none, and a search that
+  // finds nothing ends with an ad of its own.
   {
     const adPage = await browser.newPage({viewport: {width: 430, height: 1000}});
     const adErrors = [];
     adPage.on('pageerror', error => adErrors.push(error.message));
     for (const theme of ['light', 'dark']) {
       for (const id of ['quick-tools', 'numbers', 'play']) {
-        for (const mode of ['on', 'off', 'search']) {
+        for (const mode of ['on', 'off', 'search', 'nothing']) {
           const params = new URLSearchParams({id, theme, window: 'phone', frame: 'none', panel: 'none'});
           if (mode !== 'off') params.set('ads', 'on');
           if (mode === 'search') params.set('state', JSON.stringify({searchQuery: id === 'numbers' ? 'unit' : id === 'play' ? 'dice' : 'compass'}));
+          if (mode === 'nothing') params.set('state', JSON.stringify({searchQuery: 'zzzz'}));
           await adPage.goto(base + '/screen.html?' + params);
           await adPage.locator('mnw-android-screen').waitFor();
-          assert.equal(await adPage.locator('[data-native-ad]').count(), mode === 'on' ? 1 : 0, id + ' ' + theme + ' ' + mode);
+          assert.equal(await adPage.locator('[data-native-ad]').count(), mode === 'on' || mode === 'nothing' ? 1 : 0, id + ' ' + theme + ' ' + mode);
+          if (mode === 'nothing') {
+            assert.equal(await adPage.locator('.nf > :last-child[data-native-ad]').count(), 1, `${id}: the ad ends the page`);
+            assertCentered(await middleOf(adPage));
+          }
           if (mode === 'on') {
             const order = await adPage.locator('[data-native-ad]').evaluate(el => ({
               before: el.previousElementSibling?.querySelector('h2')?.textContent ?? '',

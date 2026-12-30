@@ -73,14 +73,16 @@ export const workspace = (s, { tab, tools, openKey = "activeToolId", className =
   const open = (id) => s.set?.({ [openKey]: id, ...TOOL_CLOSED, ...(id === "reaction_test" ? { reactionPhase: "idle" } : {}) });
   const tool = TOOLS[s[openKey]];
   const found = query ? matching(query) : [];
-  const search = () => (found.length ? searchResults(found, open) : nothingFound({ query, ids: tools, open, still: !s.set }));
   // Only Quick Tools waits for the catalogue; on the other tabs just the search needs it.
   const phase = query || waits ? s.phase : "ready";
   return previewScreen(APP, s, {
     tab,
     search: { placeholder: "Search tools", value: s.searchQuery ?? "", onInput: (searchQuery) => s.set?.({ searchQuery }) },
     content: screenState(phase === "empty" ? "ready" : phase, {
-      content: () => html`<div class="tk-screen-pad ${className}">${query ? search() : overview(open)}</div>`,
+      content: () =>
+        query && !found.length
+          ? nothingFound({ query, ids: tools, open, ad: Boolean(s.showAds), still: !s.set })
+          : html`<div class="tk-screen-pad ${className}">${query ? searchResults(found, open) : overview(open)}</div>`,
       error: { text: NO_TOOLS, onAction: () => s.set?.({ phase: "ready" }) },
     }),
     overlay: tool

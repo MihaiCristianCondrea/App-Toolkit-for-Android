@@ -3,6 +3,7 @@ import { entrance } from "material-next-web-components/toolkit.js";
 import { TOOLS } from "../config/catalog.js";
 import { shapeBadge } from "./components.js";
 import { shapeMaskStyle, shapeUrl } from "./assets.js";
+import { sponsoredGroup } from "./native-ad.js";
 
 const COOKIE = shapeMaskStyle(shapeUrl("cookie_12sided"));
 
@@ -49,21 +50,27 @@ const suggestions = (query, ids) => {
   return [...new Set([...near.map(({ id }) => id), ...ids])].slice(0, 4).map((id) => TOOLS[id]);
 };
 
-/** NothingFound.kt: a search without results. `ids` are the open tab's tools, and `open` opens one of them. */
-export const nothingFound = ({ query, ids, open, still = false }) => html`
-  <div class="nf">
-    ${picture(still)}
-    <div class="nf-text" role="status" ${entrance(1)}>
-      <h2>Nothing found</h2>
-      <p>No tool matches “${query}”</p>
-    </div>
-    <section class="nf-tools" aria-label="Try one of these" ${entrance(2)}>
-      <h3>Try one of these</h3>
-      <div class="nf-tools__grid">
-        ${suggestions(query, ids).map(({ id, title, shape, icon, palette }) => html`
-          <button type="button" data-tool=${id} @click=${open ? () => open(id) : nothing}>
-            ${shapeBadge({ shape, icon, palette, size: 44, iconSize: 24 })}<span>${title}</span>
-          </button>`)}
+/**
+ * NothingFoundPage.kt with ToolSearchPicture.kt: a search without results, in the middle of the screen. `ids` are the
+ * open tab's tools, `open` opens one of them, and `ad` ends the page with an ad.
+ */
+export const nothingFound = ({ query, ids, open, ad = false, still = false }) => html`
+  <div class="nf-page">
+    <div class="nf">
+      ${picture(still)}
+      <div class="nf-text" role="status" ${entrance(1)}>
+        <h2>Nothing found</h2>
+        <p>No tool matches “${query}”</p>
       </div>
-    </section>
+      <section class="tk-group" aria-label="Try one of these" ${entrance(2)}>
+        <h3 class="tk-group__title">Try one of these</h3>
+        <div class="tk-suggestions">
+          ${suggestions(query, ids).map(({ id, title, shape, icon, palette }) => html`
+            <button type="button" data-tool=${id} @click=${open ? () => open(id) : nothing}>
+              ${shapeBadge({ shape, icon, palette, size: 36, iconSize: 20 })}<span>${title}</span>
+            </button>`)}
+        </div>
+      </section>
+      ${ad ? sponsoredGroup({ order: 3 }) : nothing}
+    </div>
   </div>`;
