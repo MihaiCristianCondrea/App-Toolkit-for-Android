@@ -17,7 +17,7 @@
   "dependencies": {
     "@material/web": "^2.5.0",
     "lit": "^3.3.3",
-    "material-next-web-components": "^0.3.1",
+    "material-next-web-components": "^0.3.2",
     "material-symbols": "^0.47.5"
   },
   "devDependencies": {

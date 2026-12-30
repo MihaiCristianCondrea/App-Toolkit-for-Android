@@ -11,7 +11,10 @@ export const TOOLKIT_VERSION = "3.0.0-rc5";
  */
 export const TOOLKIT = defineToolkit({
   app: () => IDENTITY.app,
+  fullName: "App Toolkit for Android",
   version: "26.12.05",
+  // release.properties: product family 1, target SDK 37, then the version name.
+  versionCode: 137261205,
   toolkitVersion: TOOLKIT_VERSION,
   palettes: {
     // AppModule.kt binds the yellow palette.
