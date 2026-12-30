@@ -38,8 +38,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
  * Wider fonts use fewer columns instead of clipping role names or ARGB values.
  */
 @Composable
-internal fun AppColorBento(table: ColorTable) {
-    Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
+internal fun AppColorBento(table: ColorTable, modifier: Modifier = Modifier) {
+    Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
         Text(table.title, style = MaterialTheme.typography.titleMedium)
         BoxWithConstraints {
             val fontScale = LocalDensity.current.fontScale

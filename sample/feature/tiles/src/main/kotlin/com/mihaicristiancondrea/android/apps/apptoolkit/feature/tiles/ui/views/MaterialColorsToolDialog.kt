@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -96,13 +95,13 @@ fun MaterialColorsToolDialog(
         Column(
             modifier = Modifier
                 .fillMaxHeight()
-                .testTag("material_colors_sheet")
-                .padding(horizontal = MaterialTheme.spacing.large)
-                .padding(top = MaterialTheme.spacing.large),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+                .testTag("material_colors_sheet"),
         ) {
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = MaterialTheme.spacing.extraLargeCompact)
+                    .padding(top = MaterialTheme.spacing.extraLargeCompact, bottom = MaterialTheme.spacing.large),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 TileIconBadge(

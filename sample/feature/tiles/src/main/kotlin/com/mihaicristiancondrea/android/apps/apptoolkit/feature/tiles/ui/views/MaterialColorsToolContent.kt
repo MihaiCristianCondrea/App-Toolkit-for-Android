@@ -23,6 +23,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.calculateEndPadding
 import androidx.compose.foundation.layout.calculateStartPadding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -92,6 +94,7 @@ internal fun MaterialColorsToolContent(
         }
     }
     val layoutDirection = LocalLayoutDirection.current
+    val margin = MaterialTheme.spacing.extraLargeCompact
 
     LazyColumn(
         state = listState,
@@ -100,15 +103,16 @@ internal fun MaterialColorsToolContent(
             start = contentPadding.calculateStartPadding(layoutDirection),
             top = contentPadding.calculateTopPadding(),
             end = contentPadding.calculateEndPadding(layoutDirection),
-            bottom = contentPadding.calculateBottomPadding() + MaterialTheme.spacing.extraLargeCompact,
+            bottom = contentPadding.calculateBottomPadding() + margin,
         ),
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
+        verticalArrangement = Arrangement.spacedBy(margin),
     ) {
         item(contentType = "description") {
             Text(
                 text = stringResource(id = R.string.tool_material_colors_description),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = margin),
             )
         }
         if (onAddWidget != null) {
@@ -122,11 +126,12 @@ internal fun MaterialColorsToolContent(
                     },
                     label = stringResource(id = R.string.tool_material_colors_add_widget),
                     icon = IconSource.Vector(ToolSymbols.Widgets),
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = margin),
                 )
             }
         }
         item(contentType = "app_bento") {
-            AppColorBento(table = appColorTable)
+            AppColorBento(table = appColorTable, modifier = Modifier.padding(horizontal = margin))
         }
         if (androidColorTables.isNotEmpty()) {
             items(
@@ -137,6 +142,7 @@ internal fun MaterialColorsToolContent(
                 AndroidToneStrip(
                     table = table,
                     selected = selected?.shade?.takeIf { selected.palette == table.palette },
+                    margin = margin,
                 )
             }
         } else {
@@ -145,6 +151,7 @@ internal fun MaterialColorsToolContent(
                     text = stringResource(id = R.string.tool_material_colors_android_unavailable),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = margin),
                 )
             }
         }

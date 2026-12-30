@@ -66,18 +66,24 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolAccent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolkitTilesUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.ToolAccentTheme
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.MaterialColorsToolDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.typography.AppTypography
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalAdsEnabled
+import io.mockk.mockk
+import java.io.File
 import kotlinx.collections.immutable.persistentListOf
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.koin.compose.KoinIsolatedContext
+import org.koin.dsl.koinApplication
+import org.koin.dsl.module
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import java.io.File
 
 /**
  * Renders the screens and tool sheets in the kit's design scheme and Google Sans, light and dark, for side-by-side review with the marketing kit. Images land in
@@ -102,6 +108,7 @@ class ParityVisualTest {
                 }
             }
         }
+        compose.mainClock.advanceTimeBy(milliseconds = 2_000)
         compose.waitForIdle()
         val output = File("build/outputs/parity/$name.png")
         output.parentFile?.mkdirs()
@@ -148,6 +155,12 @@ class ParityVisualTest {
     fun levelLargeText() = render("level-large-text", dark = false) { LevelSheet(LevelReading(side = 24.4f, front = 40f), LevelUnit.Imperial) }
     @Test @Config(sdk = [36], qualifiers = "w800dp-h400dp")
     fun levelWide() = render("level-wide", dark = false) { LevelSheet(LevelReading(side = 4.2f, front = -1.6f)) }
+    @Test fun materialColors() = render("material-colors", dark = false, dialog = true) { MaterialColorsSheet() }
+    @Test fun materialColorsDark() = render("material-colors-dark", dark = true, dialog = true) { MaterialColorsSheet() }
+    @Test @Config(sdk = [36], qualifiers = "w360dp-h1700dp")
+    fun materialColorsNarrow() = render("material-colors-narrow", dark = false, dialog = true) { MaterialColorsSheet() }
+    @Test @Config(sdk = [36], qualifiers = "w840dp-h900dp")
+    fun materialColorsWide() = render("material-colors-wide", dark = false, dialog = true) { MaterialColorsSheet() }
     @Test fun randomNumber() = render("random-number", dark = false) { Box(Modifier.padding(16.dp)) { RandomNumberTool(RandomNumberToolUiState(), {}) } }
     @Test fun rulerSimple() = render("ruler-simple", dark = false, dialog = true) { RulerTool(ToolkitTileData("ruler", status = ToolkitTileStatus.Available).toToolkitTile(), RulerToolUiState(), {}) }
     @Test fun rulerAdvanced() = render("ruler-advanced", dark = false, dialog = true) {
@@ -167,6 +180,13 @@ class ParityVisualTest {
     private fun LevelSheet(reading: LevelReading, unit: LevelUnit = LevelUnit.Degrees) {
         ToolAccentTheme(accent = ToolAccent.Teal) {
             Box(Modifier.padding(16.dp)) { LevelTool(LevelToolUiState(reading = reading, unit = unit), {}) }
+        }
+    }
+
+    @Composable
+    private fun MaterialColorsSheet() {
+        KoinIsolatedContext(context = koinApplication { modules(module { single<ClipboardRepository> { mockk(relaxed = true) } }) }) {
+            MaterialColorsToolDialog(onClose = {}, onAddWidget = { true })
         }
     }
 }

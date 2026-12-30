@@ -15,6 +15,7 @@
 - The ruler has taller scales that show in colour what you measure. The centimetre and inch scales can be moved separately or together, and only the scales react to a drag.
 - The simple ruler always shows real centimetres and inches. Your calibration applies to the advanced ruler.
 - The ruler's scales unfold, slide and stretch when you change a setting.
+- Material Colors has more room around its sections, and Android's palettes scroll from edge to edge.
 - The ruler and the protractor have a badge, a title and a close button like the other tools, and their lines no longer run through the numbers.
 - Help opened from Settings on a wide screen looks the same as when you open it from the side navigation.
 

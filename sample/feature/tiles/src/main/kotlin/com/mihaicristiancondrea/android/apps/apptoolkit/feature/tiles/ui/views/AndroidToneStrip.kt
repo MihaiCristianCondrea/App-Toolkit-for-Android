@@ -19,6 +19,8 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -31,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.navigation.ui.models.SystemShade
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.AndroidColorData
@@ -38,11 +41,20 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 
-/** One system palette's tones in a row; [selected], when given, is scrolled to and marked. */
+/**
+ * One system palette's tones in a row that scrolls from edge to edge.
+ *
+ * @param selected The tone to scroll to and mark, when there is one.
+ * @param margin The space beside the title, and before the first and after the last tone.
+ */
 @Composable
-internal fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?) {
+internal fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?, margin: Dp) {
     Column(verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {
-        Text(table.title, style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = table.title,
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.padding(horizontal = margin),
+        )
         val tileWidth = 116.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
         val outer = MaterialTheme.shapes.extraLarge
         val inner = MaterialTheme.shapes.small
@@ -55,6 +67,7 @@ internal fun AndroidToneStrip(table: AndroidColorTable, selected: SystemShade?) 
         }
         LazyRow(
             state = rowState,
+            contentPadding = PaddingValues(horizontal = margin),
             horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
         ) {
             items(table.colors, key = AndroidColorData::name, contentType = { "swatch" }) { color ->
