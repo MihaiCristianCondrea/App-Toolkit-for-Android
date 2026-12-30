@@ -34,6 +34,7 @@ Provides the reusable Compose presentation foundation: screen/ViewModel contract
 - `ExpandChevron` (`views/icons`), the arrow of a section that opens. `Modifier.tallestCellHeight` (`views/modifiers`) makes the cards of a row equally tall, and `Modifier.inert` keeps an element visible but out of reach.
 - `ConnectedChoiceGroup` (`views/buttons`) lets the user pick one of two to five short options that share a row: Material's replacement of segmented buttons. `ConnectedChoicePreference` is the same group as a settings row.
 - `ConnectedButtonPair` (`views/buttons`) puts two buttons in one row, and stacks them when a translation or larger text no longer fits.
+- `rememberPermissionRequest` and `rememberSettingsAccessRequest` (`effects`), the requests for an access a screen cannot work without: permissions Android asks for in a dialog, and an access that only the settings grant. Both return an `AccessRequest` (`states`). After Android stops showing its dialog, the first opens the app's settings page.
 - `rememberNotificationPermissionRequest` (`effects`) asks for permission to post notifications when a feature needs it, and reports whether the app may post.
 - `TransparentNavigationBarEffect` (`effects`) lets a bar at the bottom of the window show its own colour behind the system's back, home and recents buttons, instead of the pale layer Android adds with three-button navigation. The shell and onboarding use it. Call it next to any other bar that reaches the bottom edge, with `enabled = false` while the bar is scrolled away. Several bars can ask at once; the layer returns when the last one leaves.
 - `CelebrationConfetti` (`effects`), the shared particle overlay for About and onboarding. Each feature controls when it mounts and removes the overlay.
@@ -53,6 +54,7 @@ Provides the reusable Compose presentation foundation: screen/ViewModel contract
 ## Depends on
 
 - [`:library:core:common`](../common/README.md) for common models, Firebase contracts, and platform helpers.
+- [`:library:core:system`](../system/README.md) for the settings page a refused permission opens.
 - No DataStore dependency: reusable modifiers consume design-system-provided values rather than DataStore. Modules that need `:library:core:datastore` declare it themselves.
 - [`:library:core:designsystem`](../designsystem/README.md) for theme primitives and the `IconSource` slot the buttons render.
 - [`:library:navigation`](../../navigation/README.md) for the navigator, the page key and pane role, and the layout the page frame reads.

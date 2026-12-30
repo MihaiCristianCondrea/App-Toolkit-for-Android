@@ -28,6 +28,7 @@
 - `Modifier.tallestCellHeight(cells)` in `core.ui.views.modifiers` makes the cards of a row equally tall without cutting a text that wraps. `Modifier.inert()` keeps an element visible but out of reach.
 - `OnboardingPageKeys` in `feature.onboarding.data.constants` holds the keys of the onboarding pages most apps have.
 - `ConnectedChoiceGroup` in `core.ui.views.buttons` is a connected group of two to five buttons with one picked, Material's replacement of segmented buttons. `ConnectedChoicePreference` uses it.
+- `rememberPermissionRequest` in `core.ui.effects` asks for the permissions a screen cannot work without, such as the camera. Once Android no longer shows its dialog, the same request opens the app's settings page, so its button never does nothing. `rememberSettingsAccessRequest` does the same for an access that only the settings grant, such as usage access. Both return an `AccessRequest`, which knows whether the access is granted and notices a change made in the settings.
 - A tap on a permission in the Permissions page opens a web page that explains it. Android's own permissions and the ones App Toolkit's libraries add have a page already. Bind `PermissionLinks` in Koin to add pages for your own permissions, to replace a default one, or to take one away.
 
 ### Improved
