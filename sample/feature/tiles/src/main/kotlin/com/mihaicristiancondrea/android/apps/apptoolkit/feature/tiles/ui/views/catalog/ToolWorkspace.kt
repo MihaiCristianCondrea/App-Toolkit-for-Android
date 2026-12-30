@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -54,13 +53,8 @@ import kotlin.math.roundToInt
  * banner, player and transparent system navigation bar, while [padding] reserves space inside the
  * scrollable content so the last card can still scroll clear of them.
  *
- * The bottom bar hides on scroll and takes the system navigation bar's inset with it, so while it
- * is hidden [padding] no longer covers the gesture or button bar. The shell consumes what its
- * padding covers, so `navigationBarsPadding` adds only the part of the system bar left uncovered:
- * nothing while the bottom bar shows, the whole bar once it has gone.
- *
- * Keep the revealed footer in view if async content above it (such as a native ad) expands after
- * the reveal finishes, stopping as soon as the user drags or scrolls away.
+ * The revealed footer stays in view when content above it, such as a native ad, grows after the
+ * reveal has finished, until the user drags or scrolls away.
  *
  * @param footer Host content after the sections, such as Quick Tools' More apps section.
  * @param revealFooterRequest Non-zero request token that scrolls the footer section into view once
@@ -144,7 +138,6 @@ internal fun ToolWorkspace(
             .fillMaxSize()
             .verticalScroll(state = scrollState)
             .padding(paddingValues = padding)
-            .navigationBarsPadding()
             .padding(top = MaterialTheme.spacing.small, bottom = MaterialTheme.spacing.large),
         verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraLargeCompact),
     ) {

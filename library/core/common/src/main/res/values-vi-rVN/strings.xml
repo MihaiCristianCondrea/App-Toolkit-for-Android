@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="app_not_installed">Ứng dụng chưa được cài đặt</string>
     <string name="welcome">Chào mừng</string>
     <string name="share_chooser_title">Chia sẻ</string>
     <string name="no_app_can_open">Không có ứng dụng nào mở được mục này</string>

@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.extensions
 
-import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
 import android.content.pm.PackageManager
 import android.os.Build
@@ -47,21 +46,6 @@ fun PackageManager.getPackageInfoCompat(packageName: String, flags: Int = 0): Pa
     } else {
         @Suppress("DEPRECATION")
         getPackageInfo(packageName, flags)
-    }
-
-/**
- * Reads [packageName]'s [ApplicationInfo] with the `PackageManager.GET_*` [flags], through the
- * `ApplicationInfoFlags` overload on API 33 and later, and the integer overload, the only one
- * earlier versions have, below it.
- *
- * @throws PackageManager.NameNotFoundException when the package is not installed or not visible.
- */
-fun PackageManager.getApplicationInfoCompat(packageName: String, flags: Int = 0): ApplicationInfo =
-    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        getApplicationInfo(packageName, PackageManager.ApplicationInfoFlags.of(flags.toLong()))
-    } else {
-        @Suppress("DEPRECATION")
-        getApplicationInfo(packageName, flags)
     }
 
 /**

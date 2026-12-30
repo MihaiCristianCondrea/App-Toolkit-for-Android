@@ -17,11 +17,7 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.constants
 
-/** Stable page identifiers for the sample app's onboarding flow. */
-object OnboardingKeys {
-    const val WELCOME: String = "welcome"
-    const val THEME_OPTIONS: String = "theme_options"
+/** Keys of the onboarding pages only the sample has. */
+internal object OnboardingKeys {
     const val QUICK_SETTINGS: String = "quick_settings"
-    const val CRASHLYTICS_OPTIONS: String = "crashlytics_options"
-    const val ONBOARDING_COMPLETE: String = "onboarding_complete"
 }

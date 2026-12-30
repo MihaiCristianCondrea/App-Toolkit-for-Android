@@ -41,10 +41,8 @@
     <string name="more_apps_title">Інші додатки</string>
     <string name="more_apps_view_all">Усі</string>
     <string name="more_apps_view_all_description">Усі додатки в Google Play</string>
-    <string name="more_apps_google_play">Google Play</string>
     <string name="more_apps_open">Відкрити</string>
     <string name="more_apps_empty">Зараз немає доступних додатків.</string>
-    <string name="more_apps_store_action_description">Відкрити %1$s у Google Play</string>
     <string name="more_apps_open_action_description">Відкрити %1$s</string>
     <string name="more_apps_open_details">Відкрити відомості</string>
     <string name="more_apps_details_action_description">Відкрити відомості: %1$s</string>

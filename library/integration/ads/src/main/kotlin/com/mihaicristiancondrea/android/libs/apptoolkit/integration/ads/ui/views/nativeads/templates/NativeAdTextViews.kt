@@ -28,10 +28,11 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdFontWeights
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.extensions.useAppFont
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.constants.NativeAdViewMetricsConstants
 
+/** The label that says the content is an ad. */
 fun sponsoredLabelView(context: Context): TextView = TextView(context).apply {
     useAppFont(weight = NativeAdFontWeights.MEDIUM)
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.LABEL_TEXT_SIZE_SP)
@@ -67,6 +68,7 @@ fun headlineView(context: Context, maxLines: Int): TextView = TextView(context).
     )
 }
 
+/** The ad's description, cut with an ellipsis after [maxLines]. */
 fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).apply {
     useAppFont()
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.BODY_TEXT_SIZE_SP)
@@ -78,6 +80,7 @@ fun bodyView(context: Context, maxLines: Int): TextView = TextView(context).appl
     )
 }
 
+/** The advertiser's name, on one line. */
 fun advertiserView(context: Context): TextView = TextView(context).apply {
     useAppFont()
     setTextSize(TypedValue.COMPLEX_UNIT_SP, NativeAdViewMetricsConstants.ADVERTISER_TEXT_SIZE_SP)

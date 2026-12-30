@@ -20,28 +20,27 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui
 import android.app.Activity
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPages
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingPagesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.repositories.OnboardingRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.analytics.OnboardingParams
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingCompletionMethod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.contracts.OnboardingStepDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.states.OnboardingCompletion
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.models.ConsentSettings
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.consent.data.repositories.ConsentRepository
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
@@ -49,6 +48,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertSame
 import kotlin.test.assertTrue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 class OnboardingViewModelTest {
 
@@ -157,6 +157,7 @@ class OnboardingViewModelTest {
             assertEquals(AnalyticsValue.Str("forward"), stepView.params[OnboardingParams.DIRECTION])
         }
 
+    /** Going back is the step view's `direction`; no separate action is reported. */
     @Test
     fun `navigating backward logs step view and step back action`() =
         runTest(dispatcherExtension.testDispatcher) {
@@ -171,12 +172,12 @@ class OnboardingViewModelTest {
                 )
             )
 
-            // Going back is the step view's `direction`; no separate action is reported.
             val back = telemetryRepository.loggedEvents.last { it.name == "onboarding_step_view" }
             assertEquals(AnalyticsValue.Str("backward"), back.params[OnboardingParams.DIRECTION])
             assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 
+    /** The skip is tutorial_complete's method; no separate action is reported. */
     @Test
     fun `skipping saves completion and logs skip method`() =
         runTest(dispatcherExtension.testDispatcher) {
@@ -195,7 +196,6 @@ class OnboardingViewModelTest {
             assertEquals(AnalyticsValue.LongVal(1L), completeEvent.params[OnboardingParams.STEP_INDEX])
             assertEquals(AnalyticsValue.Str("theme"), completeEvent.params[OnboardingParams.PAGE_KEY])
 
-            // The skip is tutorial_complete's method; no separate action is reported.
             assertTrue(telemetryRepository.loggedEvents.none { it.name == "settings_action" })
         }
 

@@ -25,6 +25,7 @@ import android.os.Build
 import android.os.PersistableBundle
 import android.util.Log
 import androidx.annotation.ChecksSdkIntAtLeast
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.constants.ClipboardConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.constants.ClipboardLogTags
 
 /**
@@ -75,7 +76,7 @@ private fun Context.copyTextToClipboard(
                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                         ClipDescription.EXTRA_IS_SENSITIVE
                     } else {
-                        "android.content.extra.IS_SENSITIVE"
+                        ClipboardConstants.LEGACY_EXTRA_IS_SENSITIVE
                     },
                     true
                 )

@@ -32,13 +32,13 @@ class WallpaperSwatchColorsMappersTest {
         assertEquals(android.primaryContainer, swatch.primary, "the exact Android green")
     }
 
+    /** Blue's light primary is already its most saturated tone; its pale container is not. */
     @Test
     fun `a muted role gives way to its more colorful container and back`() {
         val blue = paletteById(StaticPaletteIds.GOOGLE_BLUE).lightColorScheme
 
         val swatch = blue.toSwatchColors()
 
-        // Blue's light primary is already its most saturated tone; its pale container is not.
         assertEquals(blue.primary, swatch.primary)
     }
 

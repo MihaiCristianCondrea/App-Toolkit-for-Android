@@ -263,7 +263,7 @@ A drawer action can carry an `analyticsEvent`, sent when it is tapped (`DrawerBu
 
 `rememberItemListExposure(itemListId, itemListName)` and `Modifier.trackExposure(exposure, item)` report which items of a list people saw, as GA4's recommended `view_item_list` with an `items` array.
 
-- An item counts as seen once at least half of it has stayed on screen for one second (`ItemListExposure.SETTLE_MILLIS`, `MIN_VISIBLE_FRACTION`). A fast scroll that passes over it does not count.
+- An item counts as seen once at least half of it has stayed on screen for one second (`ItemListExposureConstants.SETTLE_MILLIS`, `MIN_VISIBLE_FRACTION`). A fast scroll that passes over it does not count.
 - Items that appear together go in one event.
 - Each item is reported at most once per visit of the screen around it. Recomposition, scrolling back, rotation and the entrance animation do not send it again. A new visit, such as coming back from another tab or the background, counts it afresh.
 - The visit is the `ScreenHost` visit, kept in the destination's ViewModel store, so a rotation keeps it.

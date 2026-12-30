@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import android.os.Bundle
 import android.os.Looper
 import androidx.activity.ComponentActivity
@@ -29,7 +28,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.hasText
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -37,9 +36,10 @@ import androidx.lifecycle.compose.rememberLifecycleOwner
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -63,6 +63,7 @@ class ScreenHostTest {
         .filter { it.name == "screen_state" }
         .map { (it.params.getValue("state") as AnalyticsValue.Str).value }
 
+    /** An overlay or a cancelled back gesture caps it again; it was never left. */
     @Test
     fun `a screen is reported once it is resumed, not while it only animates in`() {
         var cap by mutableStateOf(Lifecycle.State.STARTED)
@@ -81,7 +82,6 @@ class ScreenHostTest {
         compose.waitForIdle()
         assertEquals(1, views())
 
-        // An overlay or a cancelled back gesture caps it again; it was never left.
         cap = Lifecycle.State.STARTED
         compose.waitForIdle()
         cap = Lifecycle.State.RESUMED
@@ -89,6 +89,7 @@ class ScreenHostTest {
         assertEquals(1, views())
     }
 
+    /** Loading and content are not reported; the error is, once. */
     @Test
     fun `recomposition and repeated labels report nothing new`() {
         var status: Loadable<String> by mutableStateOf(Loadable.Loading)
@@ -112,7 +113,6 @@ class ScreenHostTest {
         compose.waitForIdle()
 
         assertEquals(1, views())
-        // Loading and content are not reported; the error is, once.
         assertEquals(listOf("error"), states())
     }
 
@@ -199,6 +199,7 @@ class ScreenHostRecreationTest {
 
     private fun idle() = shadowOf(Looper.getMainLooper()).idle()
 
+    /** After process death the saved state comes back, and the ViewModels do not. */
     @Test
     fun `a configuration change keeps the visit and process death starts a new one`() {
         val telemetry = ScreenHostTestActivity.telemetry
@@ -211,7 +212,6 @@ class ScreenHostRecreationTest {
         idle()
         assertEquals(1, telemetry.loggedScreenViews.size)
 
-        // Process death: the saved state comes back, the ViewModels do not.
         val saved = Bundle()
         controller.saveInstanceState(saved).pause().stop().destroy()
         Robolectric.buildActivity(ScreenHostTestActivity::class.java).setup(saved)

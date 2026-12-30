@@ -28,7 +28,7 @@ import kotlin.test.assertEquals
 
 class ToolkitTileFilterTransformersTest {
 
-    // String resources stand in as ids; the test resolves them from this table.
+    /** String resources stand in as ids; the test resolves them from this table. */
     private val text = mapOf(
         1 to "Sensors", 2 to "Level", 3 to "Check a surface is flat", 4 to "Compass", 5 to "Find north",
         6 to "Utilities", 7 to "Coin flip", 8 to "Heads or tails",

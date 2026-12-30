@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- One Paint Chips chip. Equal weights share the grid's space; the label shrinks, inside a small margin, before it clips. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/paint_chip"

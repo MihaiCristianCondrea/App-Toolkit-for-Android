@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- The launcher foreground draws the mark inside the adaptive-icon safe zone. This viewport is cropped to the artwork, so the mark fills the slot it is given. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:width="24dp"

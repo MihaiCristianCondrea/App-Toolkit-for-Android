@@ -54,42 +54,51 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonIconPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonLoadingStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.buttonShapes
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.containerHeight
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.contentPadding
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.iconButtonContainerSize
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.iconButtonIconSize
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.iconButtonShapes
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.labelIconSize
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.labelIconSpacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.labelTextStyle
 
 /**
  * Adaptive action button. A nonblank label selects a content button; otherwise [icon] is required.
- * [contentDescription] is optional; for icon-only actions, null marks the icon as decorative.
- * A labelled action uses its visible text unless an explicit description replaces it. Icons beside labels are decorative.
+ * [contentDescription] is optional; for icon-only actions, null marks the icon as decorative. A
+ * labelled action uses its visible text unless an explicit description replaces it. Icons beside
+ * labels are decorative.
  *
- * Feedback, analytics and icon replay run once per enabled click, before [onClick]. Do not add
- * click feedback at call sites. Null color overrides retain each Material style's defaults,
- * including disabled colors; when only [containerColor] is provided and matches a theme role,
- * [contentColor] derives from it. [iconTint] follows IconSource tinting rules (Lottie must be tintable).
- * Elevated icon-only buttons use a compact ElevatedButton with Material elevation and touch target.
+ * Feedback, analytics and icon replay run once per enabled click, before [onClick]. Do not add click
+ * feedback at call sites. Null color overrides retain each Material style's defaults, including
+ * disabled colors; when only [containerColor] is provided and matches a theme role, [contentColor]
+ * derives from it. [iconTint] follows IconSource tinting rules (Lottie must be tintable). Elevated
+ * icon-only buttons use a compact ElevatedButton with Material elevation and touch target.
  *
  * [measurements] picks one of the five Material 3 Expressive size classes. Container height, shape,
- * content padding, icon size, icon spacing and label typography all follow it, so a caller chooses
- * a size rather than restating the specification. [shape] still overrides the resting shape when
- * set.
+ * content padding, icon size, icon spacing and label typography all follow it, so a caller chooses a
+ * size rather than restating the specification. [shape] still overrides the resting shape when set.
  *
- * [iconSize] pins the glyph to one size instead. Left null, the default, it scales with
- * [measurements] (the labelled-button icon size beside a label, the icon-button size when this
- * renders icon-only. Pass [ButtonDefaults.IconSize] where an icon should stay the size toolkit
- * icons are drawn at everywhere else, which is what a row of small affordances such as a favourite,
- * share or expand button wants; pass any other [Dp] for a one-off such as a drawer hamburger.
+ * [iconSize] pins the glyph to one size instead of scaling it with [measurements]; the container
+ * keeps its dimensions. Pass [ButtonDefaults.IconSize] for a row of small actions, such as
+ * favourite, share and expand.
  *
- * Either way the container keeps the dimensions of [measurements]; [iconSize] only ever changes the
- * glyph.
- *
- * While [loading], an indeterminate ring in the shape of [loadingStyle] takes the icon's place, at the icon's size and in
- * its color, so the button doesn't resize. A labelled button without an icon makes room for the ring at [iconPosition].
- * [loading] only changes what is drawn and announced: pass `enabled = false` too when the button must not be pressed
- * again before the work ends.
+ * While [loading], an indeterminate ring in the shape of [loadingStyle] takes the icon's place, at
+ * the icon's size and in its color, so the button doesn't resize. A labelled button without an icon
+ * makes room for the ring at [iconPosition]. [loading] only changes what is drawn and announced:
+ * pass `enabled = false` too when the button must not be pressed again before the work ends.
  *
  * Small icon buttons already hold their 40dp container inside a 48dp touch target, so their size is
  * not set again: that would clamp the touch target.

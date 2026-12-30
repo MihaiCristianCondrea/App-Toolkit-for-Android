@@ -276,9 +276,9 @@ class HostSettingsSearchTest {
         }
     }
 
+    /** Each test starts a new Koin instance; Compose must not reuse a closed default context. */
     private fun openSettings() {
         compose.setContent {
-            // Each test starts a new Koin instance; Compose must not reuse a closed default context.
             KoinIsolatedContext(koinApplication) {
                 AppTheme {
                     ShellHost(graph = hostGraph, preferences = InMemoryShellPreferencesRepository())
@@ -325,7 +325,7 @@ private object HostSettingsLocalDataSource : SettingsLocalDataSource {
     )
 }
 
-// Navigation 3 discovers object serializers by reflection, which requires JVM-visible route classes.
+/** Navigation 3 discovers object serializers by reflection, which requires JVM-visible route classes. */
 @Serializable
 internal data object HostHome : NavKey
 

@@ -17,9 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.flashdimmer.views
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.gestures.awaitEachGesture
-import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -32,15 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
@@ -48,10 +37,6 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ResultPill
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import kotlin.math.roundToInt
 
 @Composable
 fun FlashDimmerTool(
@@ -118,169 +103,5 @@ fun FlashDimmerTool(
                     .padding(horizontal = MaterialTheme.spacing.medium),
             )
         }
-    }
-}
-
-@Composable
-private fun PresetControls(
-    currentLevel: Int,
-    maximumLevel: Int,
-    onPresetSelected: (TorchPreset) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val halfLevel = ((maximumLevel + 1) / 2).coerceAtLeast(1)
-    Column(
-        modifier = modifier,
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-    ) {
-        PresetButton(
-            label = stringResource(R.string.flash_dimmer_maximum),
-            selected = currentLevel == maximumLevel,
-            onClick = { onPresetSelected(TorchPreset.Maximum) },
-            modifier = Modifier.weight(1f),
-        )
-        PresetButton(
-            label = stringResource(R.string.flash_dimmer_half),
-            selected = currentLevel == halfLevel,
-            onClick = { onPresetSelected(TorchPreset.Half) },
-            modifier = Modifier.weight(1f),
-        )
-        PresetButton(
-            label = stringResource(R.string.flash_dimmer_minimum),
-            selected = currentLevel == 1,
-            onClick = { onPresetSelected(TorchPreset.Minimum) },
-            modifier = Modifier.weight(1f),
-        )
-        PresetButton(
-            label = stringResource(R.string.flash_dimmer_turn_off),
-            selected = currentLevel == 0,
-            onClick = { onPresetSelected(TorchPreset.Off) },
-            modifier = Modifier.weight(1f),
-        )
-    }
-}
-
-@Composable
-private fun PresetButton(
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    if (selected) {
-        GeneralButton(
-            onClick = onClick,
-            modifier = modifier.fillMaxWidth(),
-            measurements = ButtonMeasurements.Medium,
-            label = label,
-        )
-    } else {
-        GeneralButton(
-            style = GeneralButtonStyle.Tonal,
-            onClick = onClick,
-            modifier = modifier.fillMaxWidth(),
-            measurements = ButtonMeasurements.Medium,
-            label = label,
-        )
-    }
-}
-
-@Composable
-private fun SegmentedLevelControl(
-    currentLevel: Int,
-    maximumLevel: Int,
-    stateDescription: String,
-    onLevelChanged: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val activeColor = MaterialTheme.colorScheme.primary
-    val inactiveColor = MaterialTheme.colorScheme.surfaceContainerHighest
-
-    Canvas(
-        modifier = modifier
-            .semantics {
-                this.stateDescription = stateDescription
-                progressBarRangeInfo = ProgressBarRangeInfo(
-                    current = currentLevel.toFloat(),
-                    range = 0f..maximumLevel.toFloat(),
-                    steps = (maximumLevel - 1).coerceAtLeast(0),
-                )
-                setProgress { targetLevel ->
-                    onLevelChanged(targetLevel.roundToInt().coerceIn(0, maximumLevel))
-                    true
-                }
-            }
-            .pointerInput(maximumLevel, onLevelChanged) {
-                awaitEachGesture {
-                    var lastRequestedLevel = Int.MIN_VALUE
-                    fun updateLevel(y: Float) {
-                        val selectedLevel = (
-                                maximumLevel *
-                                        (1f - y.coerceIn(0f, size.height.toFloat()) / size.height)
-                                ).roundToInt().coerceIn(0, maximumLevel)
-                        if (selectedLevel != lastRequestedLevel) {
-                            lastRequestedLevel = selectedLevel
-                            onLevelChanged(selectedLevel)
-                        }
-                    }
-
-                    var change = awaitFirstDown()
-                    updateLevel(change.position.y)
-                    while (change.pressed) {
-                        val event = awaitPointerEvent()
-                        change = event.changes.first()
-                        updateLevel(change.position.y)
-                        change.consume()
-                    }
-                }
-            },
-    ) {
-        val segmentGap = minOf(3.dp.toPx(), size.height / maximumLevel * 0.3f)
-        val segmentHeight = (
-                (size.height - segmentGap * (maximumLevel - 1)) / maximumLevel
-                ).coerceAtLeast(1f)
-        val cornerRadius = CornerRadius(8.dp.toPx())
-
-        repeat(maximumLevel) { index ->
-            val representedLevel = maximumLevel - index
-            val top = index * (segmentHeight + segmentGap)
-            drawRoundRect(
-                color = when {
-                    currentLevel >= representedLevel -> activeColor
-                    else -> inactiveColor
-                },
-                topLeft = Offset(x = 0f, y = top),
-                size = Size(width = size.width, height = segmentHeight),
-                cornerRadius = cornerRadius,
-            )
-        }
-    }
-}
-
-@Composable
-private fun SimpleTorchControl(
-    state: TorchState,
-    onPresetSelected: (TorchPreset) -> Unit,
-) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-    ) {
-        ResultPill(
-            label = stringResource(
-                if (state.isEnabled) R.string.flash_dimmer_on else R.string.flash_dimmer_off
-            )
-        )
-        GeneralButton(
-            onClick = {
-                onPresetSelected(if (state.isEnabled) TorchPreset.Off else TorchPreset.Maximum)
-            },
-            measurements = ButtonMeasurements.Medium,
-            label = stringResource(
-                if (state.isEnabled) R.string.flash_dimmer_turn_off
-                else R.string.flash_dimmer_turn_on
-            ),
-        )
     }
 }

@@ -11,7 +11,7 @@ Encapsulates Google Play in-app review eligibility, prompting, persisted request
 - Coordination of persisted preferences, serialized automatic/forced requests, and remote review calls in `ReviewRepository` and `DefaultReviewRepository` (`data/repositories`).
 - Normal and forced in-app review use cases (`RequestInAppReviewUseCase`, `ForceInAppReviewUseCase`) and domain models (`ReviewHost`, `ReviewOutcome`). The normal prompt waits for `ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW` sessions (`domain/constants`).
 - The `in_app_review` analytics vocabulary in `ui/analytics` (`InAppReviewAnalytics`, `inAppReviewEvent`, `logInAppReview`): which trigger asked and how Play answered. An automatic request that was not eligible is not reported.
-- Composition-local binding in `ui/compositions/LocalRequestInAppReview.kt` (`LocalRequestInAppReview`, `ProvideRequestInAppReview`, `rememberRequestInAppReview`), mirroring `LocalTelemetry`.
+- Composition-local binding in `ui/compositions/LocalRequestInAppReview.kt` (`LocalRequestInAppReview`, `rememberRequestInAppReview`), mirroring `LocalTelemetry`.
 - Reusable automatic review orchestration in `ui/effects/InAppReviewEffect.kt` (`InAppReviewEffect(shouldRequest = true)`), which coordinates with `InAppUpdateEffect`, manages the per-session guard across configuration changes, and reports analytics and diagnostics through `LocalTelemetry`.
 - The `ReviewHost(activity)` factory for the Play review flow, and the `Context` install source checks in `data/extensions` (`installingPackageNameOrNull`, `hasPlayStore`, `isInstalledFromPlayStore`) that decide whether to ask.
 
@@ -39,13 +39,13 @@ Encapsulates Google Play in-app review eligibility, prompting, persisted request
 
 ```mermaid
 flowchart TD
-    Root[ProvideAppToolkit / ProvideRequestInAppReview] --> Local[LocalRequestInAppReview]
+    Root[ProvideAppToolkit] --> Local[LocalRequestInAppReview]
     HostUI[Host composition] --> Effect[InAppReviewEffect]
     Local --> Effect
     UpdateState[rememberIsInAppUpdateActiveState] --> Effect
     Effect -->|shouldRequest true, RESUMED, no active update, once per session| Normal[RequestInAppReviewUseCase]
     Explicit[Explicit user action, such as Help] --> Forced[ForceInAppReviewUseCase]
-    Normal --> Lock[DefaultReviewRepository request lock]
+    Normal --> Lock[ReviewRepository.withRequestLock]
     Forced --> Lock
     Lock --> Store[ReviewPreferencesDataSource]
     Store --> Eligible{Normal session / prompt eligibility met?}
@@ -109,7 +109,7 @@ If `LocalRequestInAppReview.current` is null, such as in Compose previews or hos
 - Play Review SDK communication, Play Store install checks, `ReviewInfo` preparation, and dialog launching live behind `ReviewRemoteDataSource` (`DefaultReviewRemoteDataSource`). `DefaultReviewRepository` coordinates `ReviewPreferencesDataSource` and `ReviewRemoteDataSource` without calling `ReviewManagerFactory` directly.
 - `DefaultReviewRemoteDataSource` dispatches package visibility and `requestReviewFlow` calls on `dispatchers.io`, and launches `launchReviewFlow` on `dispatchers.main` regardless of the caller's dispatcher. It validates `activity.isAvailableAt(Lifecycle.State.RESUMED)` before requesting, after suspending on `requestReviewFlow`, and immediately before launching.
 - Prepared single-use `ReviewInfo` instances are held in an `AtomicReference` and claimed with `getAndSet(null)` inside a launch mutex, so concurrent callers cannot reuse the same token. Play `Task` callbacks are guarded against duplicate completion and ignored after coroutine cancellation.
-- `RequestInAppReviewUseCase` and `ForceInAppReviewUseCase` serialize full review requests through `DefaultReviewRepository`'s internal request mutex, preventing overlapping automatic and forced requests from racing on session count, prompt history, or prepared review tokens.
+- `RequestInAppReviewUseCase` and `ForceInAppReviewUseCase` serialize full review requests through `ReviewRepository.withRequestLock`, so overlapping automatic and forced requests do not race on the session count, the prompt history or a prepared review token. `DefaultReviewRepository` holds one `Mutex` for it; a host that binds its own `ReviewRepository` provides its own lock.
 - Both use cases check availability before launching, so an eligible user on an install Play cannot serve gets `Unavailable` rather than `Failed`. Neither sets the prompt flag, so the user still gets their one prompt once Play can serve it.
 - Activity access is represented by `ReviewHost`; the repository does not retain a feature screen or assume a global activity.
 - Persisted review preference reads and writes translate storage failures to `StorageException` through `asStorageFlow` and `storageCall`, while leaving cancellation and programming errors unchanged.
@@ -117,7 +117,7 @@ If `LocalRequestInAppReview.current` is null, such as in Compose previews or hos
 ## Public contracts
 
 - `InAppReviewEffect(shouldRequest: Boolean = true)` (`ui/effects`).
-- `LocalRequestInAppReview`, `ProvideRequestInAppReview`, and `rememberRequestInAppReview()` (`ui/compositions`).
+- `LocalRequestInAppReview` and `rememberRequestInAppReview()` (`ui/compositions`).
 - `ReviewRepository`, `ReviewPreferencesDataSource`, `ReviewRemoteDataSource`, `RequestInAppReviewUseCase`, `ForceInAppReviewUseCase`, `ReviewHost`, `ReviewOutcome`, and `reviewModule`. Persisted preference reads and writes on `DefaultReviewRepository` report storage failures as `StorageException`.
 - `ReviewHost(activity)`, which builds the host from the activity a page reads from `LocalActivity.current`.
 

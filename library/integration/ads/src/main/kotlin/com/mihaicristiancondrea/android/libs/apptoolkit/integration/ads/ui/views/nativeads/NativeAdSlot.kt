@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.LocalInspectionMode
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.AdSlotFailure
@@ -35,7 +36,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdSlotState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.nativeAdPalette
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.NativeAdCache
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.debug.AdSlotDebugPlaceholder
 import org.koin.compose.koinInject
 
@@ -46,7 +47,6 @@ import org.koin.compose.koinInject
  * rather than a new component with its own view tree, so ad policy, lifecycle, palette handling, and
  * the disclosure label live in one place.
  *
- * Behaviour worth knowing:
  * - Nothing is rendered until an ad is bound, so a failed load leaves no empty card behind.
  * - [onAdLoaded] reports `true` once an ad is bound and `false` when there is none, so hosts can
  *   collapse the slot together with its spacing instead of leaving a gap.

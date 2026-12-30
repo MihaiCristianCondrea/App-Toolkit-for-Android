@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
+/** A small screen of the app in the light theme, for the card that chooses it. */
 @Composable
 fun LightModeThumbnail(modifier: Modifier = Modifier) {
     MiniUiThumbnail(

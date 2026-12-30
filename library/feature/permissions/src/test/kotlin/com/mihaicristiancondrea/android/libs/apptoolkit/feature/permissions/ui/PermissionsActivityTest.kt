@@ -60,7 +60,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
  * privacy dashboard do, and checks that it shows the permission page, reports its visit, and
  * leaves for the system's settings on the back arrow and on system back.
  */
-// The same Android version as the shell's screenshot tests.
+/** The same Android version as the shell's screenshot tests. */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])
 class PermissionsActivityTest {

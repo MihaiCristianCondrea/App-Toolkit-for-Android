@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases
 
 import android.app.Activity
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -36,7 +36,11 @@ import org.junit.jupiter.api.Test
 
 class RequestInAppReviewUseCaseTest {
 
-    private val reviewRepository = mockk<ReviewRepository>(relaxed = true)
+    private val reviewRepository = mockk<ReviewRepository>(relaxed = true) {
+        coEvery { withRequestLock(any<suspend () -> ReviewOutcome>()) } coAnswers {
+            firstArg<suspend () -> ReviewOutcome>().invoke()
+        }
+    }
     private val useCase = RequestInAppReviewUseCase(reviewRepository = reviewRepository)
     private val host = object : ReviewHost {
         override val activity: Activity = mockk()

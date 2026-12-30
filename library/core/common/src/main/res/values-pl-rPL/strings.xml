@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
-    <string name="app_not_installed">Aplikacja nie jest zainstalowana</string>
     <string name="welcome">Witamy</string>
     <string name="share_chooser_title">Udostępnij</string>
     <string name="no_app_can_open">Żadna aplikacja nie może tego otworzyć</string>

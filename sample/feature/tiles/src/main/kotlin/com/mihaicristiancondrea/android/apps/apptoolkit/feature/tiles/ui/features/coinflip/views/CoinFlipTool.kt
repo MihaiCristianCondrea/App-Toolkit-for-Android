@@ -17,55 +17,39 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.views
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
-import androidx.compose.ui.semantics.Role
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import kotlin.math.abs
-import kotlin.math.cos
-import kotlin.math.sin
-import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.drawscope.withTransform
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.models.CoinSide
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 
@@ -159,72 +143,3 @@ fun CoinFlipTool(side: CoinSide, flipRequest: Int, onFlip: () -> Unit, compact: 
         )
     }
 }
-
-/**
- * The kit's coin (`.chance-coin` in marketing/ui/src/kit/kit.css): a 10 dp thick disc, heads on the
- * primary container and tails on the secondary container, each ringed with 4 dp of primary at 25%,
- * between them a rim of primary mixed 45% into the primary container.
- *
- * It is drawn as the kit's 3D transform projects it rather than flipped as a flat layer: each face is
- * the circle squeezed by the cosine of the turn and pushed sideways by half the thickness times the
- * sine, and the rim is the hull between the two, so the coin keeps its edge when it turns side-on.
- */
-@Composable
-internal fun Coin(
-    rotationY: Float,
-    diameter: Dp,
-    modifier: Modifier = Modifier
-) = Coin(rotationY = { rotationY }, diameter = diameter, modifier = modifier)
-
-/**
- * - The coin is 10 dp thick, with the face nearer the viewer at half the thickness along the coin's
- *   axis.
- * - The rim is both faces' outlines and the band between them.
- * - The face turned towards the viewer, squeezed as the turn projects it. Edge-on there is only
- *   rim.
- */
-@Composable
-internal fun Coin(
-    rotationY: () -> Float,
-    diameter: Dp,
-    modifier: Modifier = Modifier
-) {
-    val scheme = MaterialTheme.colorScheme
-    val rimColor = lerp(scheme.primaryContainer, scheme.primary, 0.45f)
-    val ringColor = scheme.primary.copy(alpha = 0.25f)
-    val heads = CoinPaint(scheme.primaryContainer, scheme.onPrimaryContainer, painterResource(R.drawable.ic_coin_heads))
-    val tails = CoinPaint(scheme.secondaryContainer, scheme.onSecondaryContainer, painterResource(R.drawable.ic_coin_tails))
-    val iconSize = if (diameter < 120.dp) 48.dp else 64.dp
-
-    Canvas(modifier.size(diameter)) {
-        val radians = Math.toRadians(rotationY().toDouble())
-        val cos = cos(radians).toFloat()
-        val sin = sin(radians).toFloat()
-        val radius = size.minDimension / 2f
-        val halfThickness = 10.dp.toPx() / 2f
-        val frontOffset = halfThickness * sin
-        val squeeze = abs(cos)
-
-        val left = center.x - abs(frontOffset)
-        val right = center.x + abs(frontOffset)
-        drawRect(rimColor, topLeft = Offset(left, center.y - radius), size = Size(right - left, radius * 2f))
-        for (x in floatArrayOf(left, right)) {
-            drawOval(rimColor, topLeft = Offset(x - radius * squeeze, center.y - radius), size = Size(radius * squeeze * 2f, radius * 2f))
-        }
-
-        if (squeeze < 0.06f) return@Canvas
-        val face = if (cos >= 0f) heads else tails
-        val faceCenter = Offset(center.x + if (cos >= 0f) frontOffset else -frontOffset, center.y)
-        withTransform({ scale(squeeze, 1f, pivot = faceCenter) }) {
-            drawCircle(face.container, radius, faceCenter)
-            val ring = 4.dp.toPx()
-            drawCircle(ringColor, radius - ring / 2f, faceCenter, style = Stroke(ring))
-            val icon = iconSize.toPx()
-            translate(faceCenter.x - icon / 2f, faceCenter.y - icon / 2f) {
-                with(face.icon) { draw(Size(icon, icon), colorFilter = ColorFilter.tint(face.content)) }
-            }
-        }
-    }
-}
-
-private class CoinPaint(val container: Color, val content: Color, val icon: Painter)

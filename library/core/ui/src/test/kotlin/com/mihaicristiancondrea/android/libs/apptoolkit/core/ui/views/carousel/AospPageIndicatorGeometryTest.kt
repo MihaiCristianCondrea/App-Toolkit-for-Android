@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.carousel
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.pageIndicatorPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.pageIndicatorWindowStart
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

@@ -99,12 +99,10 @@ class InAppUpdateEffectTest {
         compose.waitForIdle()
         assertEquals(1, calls)
 
-        // Recomposition must not re-check.
         trigger++
         compose.waitForIdle()
         assertEquals(1, calls)
 
-        // Pause and resume must skip once settled.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
@@ -144,21 +142,18 @@ class InAppUpdateEffectTest {
         assertEquals(1, calls)
         assertTrue(activeObserved)
 
-        // First interruption recovery resume.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         assertEquals(2, calls)
         assertTrue(activeObserved)
 
-        // Final resume settles to NotAvailable and clears active state.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         assertEquals(3, calls)
         assertFalse(activeObserved)
 
-        // Further resume does not re-check once settled.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
@@ -213,6 +208,7 @@ class InAppUpdateEffectTest {
         assertEquals(listOf("not_allowed"), outcomes)
     }
 
+    /** Pausing cancels the obsolete in-flight query without reporting a non-fatal failure. */
     @Test
     fun `backgrounding cancels in-flight update query and allows retry on next resume`() {
         var calls = 0
@@ -245,13 +241,11 @@ class InAppUpdateEffectTest {
         compose.waitForIdle()
         assertEquals(1, calls)
 
-        // Pausing cancels the obsolete in-flight query without reporting a non-fatal failure.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.waitForIdle()
         assertEquals(1, cancelledCount)
         assertTrue(telemetry.nonFatals.isEmpty())
 
-        // Resuming retries cleanly and settles.
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         assertEquals(2, calls)
@@ -286,6 +280,7 @@ class InAppUpdateEffectTest {
         assertEquals(1, calls)
     }
 
+    /** A new activity with the same ViewModelStoreOwner stands for a configuration change. */
     @Test
     fun `configuration change retains settled session without retaining old activity`() {
         val sharedStore = ViewModelStore()
@@ -320,7 +315,6 @@ class InAppUpdateEffectTest {
         shadowOf(Looper.getMainLooper()).idle()
         compose.waitForIdle()
 
-        // New Activity sharing the same ViewModelStoreOwner simulates configuration change.
         val secondController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         secondController.get().setContent {
             CompositionLocalProvider(

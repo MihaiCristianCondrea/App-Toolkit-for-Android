@@ -17,8 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.ui.views.pages
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.constants.OnboardingKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.diagnostics.ui.features.onboarding.TelemetryOnboardingPage
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.constants.OnboardingPageKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.features.theme.ThemeOnboardingPageTab
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.models.OnboardingPageContents
@@ -27,13 +27,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.ui.vi
 /** The renderers for the sample's custom onboarding pages, one per `Custom` key its data source lists. */
 internal val appOnboardingPageContents: OnboardingPageContents = OnboardingPageContents(
     contents = listOf(
-        OnboardingPageContent(key = OnboardingKeys.THEME_OPTIONS) { _ ->
+        OnboardingPageContent(key = OnboardingPageKeys.THEME_OPTIONS) { _ ->
             ThemeOnboardingPageTab()
         },
-        OnboardingPageContent(key = OnboardingKeys.CRASHLYTICS_OPTIONS) { isSelected ->
+        OnboardingPageContent(key = OnboardingPageKeys.CRASHLYTICS_OPTIONS) { isSelected ->
             TelemetryOnboardingPage(isSelected = isSelected)
         },
-        OnboardingPageContent(key = OnboardingKeys.ONBOARDING_COMPLETE) { isSelected ->
+        OnboardingPageContent(key = OnboardingPageKeys.ONBOARDING_COMPLETE) { isSelected ->
             FinishOnboardingPage(isSelected = isSelected)
         },
     ),

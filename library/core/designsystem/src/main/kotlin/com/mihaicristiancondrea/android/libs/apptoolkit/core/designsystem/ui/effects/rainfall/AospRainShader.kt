@@ -28,7 +28,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_EMPTY_MASK_SHADER
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_IDENTITY_MATRIX_3X3
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherAspectRatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherGridScale
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.loadAospShaderFromAssets
@@ -48,8 +47,8 @@ internal fun loadAospRainShader(assets: AssetManager): RuntimeShader? = runCatch
     ).apply {
         setInputBuffer("foreground", AOSP_EMPTY_MASK_SHADER)
         setInputBuffer("outlineBuffer", AOSP_EMPTY_MASK_SHADER)
-        setFloatUniform("transformMatrixBitmap", AOSP_IDENTITY_MATRIX_3X3)
-        setFloatUniform("transformMatrixWeather", AOSP_IDENTITY_MATRIX_3X3)
+        setFloatUniform("transformMatrixBitmap", WeatherEffectsConstants.AOSP_IDENTITY_MATRIX_3X3)
+        setFloatUniform("transformMatrixWeather", WeatherEffectsConstants.AOSP_IDENTITY_MATRIX_3X3)
     }
 }.getOrNull()
 

@@ -17,24 +17,23 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.views
 
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolExposure
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.rememberToolExposure
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.QuickToolsWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.constants.QuickToolsCatalogConstants
@@ -54,7 +53,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.con
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.nativeAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.rememberNativeAdCache
 import kotlinx.collections.immutable.ImmutableList
 
 /**

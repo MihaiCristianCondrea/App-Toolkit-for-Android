@@ -38,6 +38,12 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 
+/**
+ * Material's switch with an icon on its thumb, which slides to the other one when the switch turns, and
+ * the matching vibration.
+ *
+ * @param onCheckedChange Null when the row around the switch takes the tap.
+ */
 @Composable
 fun CustomSwitch(
     modifier: Modifier = Modifier,
@@ -70,13 +76,10 @@ fun CustomSwitch(
             AnimatedContent(
                 targetState = checked,
                 transitionSpec = {
-                    if (targetState) {
-                        slideInVertically { height: Int -> height } + fadeIn() togetherWith
-                            slideOutVertically { height: Int -> -height } + fadeOut()
-                    } else {
-                        slideInVertically { height: Int -> -height } + fadeIn() togetherWith
-                            slideOutVertically { height: Int -> height } + fadeOut()
-                    } using SizeTransform(clip = false)
+                    val direction = if (targetState) 1 else -1
+                    val enter = slideInVertically { height -> direction * height } + fadeIn()
+                    val exit = slideOutVertically { height -> -direction * height } + fadeOut()
+                    (enter togetherWith exit) using SizeTransform(clip = false)
                 },
                 label = "SwitchIconAnimation",
             ) { targetChecked: Boolean ->

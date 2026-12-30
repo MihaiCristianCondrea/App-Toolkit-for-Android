@@ -36,20 +36,20 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.eff
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.SnowfallViewEffect
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.isAppInDarkTheme
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayConstants.OVERLAY_TAG
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.contracts.SeasonalThemeOverlayEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeInstaller
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.states.SeasonalThemeOverlayUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.views.HolidayGreetingDialog
 import org.koin.compose.viewmodel.koinViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants.SeasonalThemeOverlayConstants.OVERLAY_TAG
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeManager
 
 /**
  * The seasonal layer drawn over one activity: the weather effect (snow while the Christmas palette
  * is worn, or rain when picked in the theme settings), and the holiday greeting when one is due.
  *
- * [SeasonalThemeManager] puts this over every activity. On Android 13 and later, rain and snow run
+ * [SeasonalThemeInstaller] puts this over every activity. On Android 13 and later, rain and snow run
  * the verbatim AOSP `rain_shower_layer.agsl` and `snow_effect.agsl` `RenderEffect`s on the
- * activity's content view so droplets refract and snowflakes composite cleanly over the UI
+ * activity's content view so droplets refract and snowflakes are drawn over the UI
  * underneath. A host that places this composable directly inside its own root `Box` can skip the
  * manager; in that setup weather targets the host's Compose view. Older devices and shader
  * failures use Canvas particles in the existing overlay instead.
@@ -105,7 +105,7 @@ fun SeasonalThemeOverlay(modifier: Modifier = Modifier) {
 /**
  * Resolves the view whose rendered UI should receive the active AOSP weather `RenderEffect`.
  *
- * When hosted by [SeasonalThemeManager], returns the sibling content view inside
+ * When hosted by [SeasonalThemeInstaller], returns the sibling content view inside
  * `android.R.id.content`. When composed directly by a host app, returns `LocalView.current`.
  */
 @Composable

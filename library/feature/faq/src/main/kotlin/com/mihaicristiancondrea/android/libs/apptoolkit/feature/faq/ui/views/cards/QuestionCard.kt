@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.faq.ui.views.cards
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -27,7 +26,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.outlined.QuestionAnswer
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -39,12 +37,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.icons.ExpandChevron
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.text.HtmlText
@@ -66,10 +64,6 @@ fun QuestionCard(
     shape: Shape = CardDefaults.shape,
 ) {
     val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
-    val expandIconRotation by animateFloatAsState(
-        targetValue = if (isExpanded) 180f else 0f,
-        label = "ExpandIconRotation",
-    )
 
     Card(
         modifier = modifier
@@ -111,12 +105,9 @@ fun QuestionCard(
                     modifier = Modifier.weight(weight = 1f)
                 )
 
-                Icon(
-                    imageVector = Icons.Filled.ExpandMore,
-                    contentDescription = null,
-                    modifier = Modifier
-                        .padding(start = MaterialTheme.spacing.small)
-                        .graphicsLayer { rotationZ = expandIconRotation },
+                ExpandChevron(
+                    expanded = isExpanded,
+                    modifier = Modifier.padding(start = MaterialTheme.spacing.small),
                 )
             }
             if (isExpanded) {

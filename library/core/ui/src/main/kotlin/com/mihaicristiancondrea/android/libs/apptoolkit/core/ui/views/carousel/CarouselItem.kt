@@ -31,6 +31,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 
+/**
+ * A page of a carousel on its card, which shrinks and fades as it leaves the middle.
+ *
+ * @param pageOffset How far the page is from the middle, in pages: 0 in the middle, 1 for a neighbour.
+ */
 @Composable
 fun <T> CarouselItem(
     item: T,

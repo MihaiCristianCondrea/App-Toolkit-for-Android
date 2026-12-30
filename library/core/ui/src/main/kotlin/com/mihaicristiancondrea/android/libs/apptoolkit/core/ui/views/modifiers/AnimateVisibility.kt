@@ -51,10 +51,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.Entran
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
-import kotlin.time.Duration.Companion.milliseconds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.VisibilityCascade
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Brings a composable into place as its screen is shown, in a cascade.
@@ -63,11 +64,12 @@ import kotlinx.coroutines.launch
  * transition over, then arrive one after another in their order on screen. Give list items their
  * [index] and each waits [staggerDelay] per position after the first item shown, up to
  * [maxStaggeredItems] positions; leave it out and elements cascade in the order they appear. An
- * item a scroll brings into view enters at once, on the fast springs, outside the cascade. By default an element enters each time its screen
- * is opened, and not on going back to it; `LocalEntranceReplay` can replay it on every return
- * (`EntranceReplay.EveryVisit`) or play it only for the first copy of each screen in a run
- * (`EntranceReplay.FirstVisit`). Returning from the background, rotating or scrolling back within
- * the visit never does.
+ * item a scroll brings into view enters at once, on the fast springs, outside the cascade.
+ *
+ * By default an element enters each time its screen is opened, and not on going back to it;
+ * `LocalEntranceReplay` can replay it on every return (`EntranceReplay.EveryVisit`) or play it only
+ * for the first copy of each screen in a run (`EntranceReplay.FirstVisit`). Returning from the
+ * background, rotating or scrolling back within the visit never does.
  *
  * ```kotlin
  * LazyColumn {
@@ -82,7 +84,7 @@ import kotlinx.coroutines.launch
  * enters on screen. The motion follows `MaterialTheme.motionScheme`, its default spatial spring for
  * the movement and its slow effects spring for the fade, so the app's `MotionTempo` sets the pace.
  * It runs in the draw phase without recomposing. When animations are turned off system-wide, or
- * [style] is [EntranceStyle.None], the element simply appears.
+ * [style] is [EntranceStyle.None], the element appears at once.
  *
  * The entrance this element last played in is saved with it, so a configuration change or
  * scrolling an item back within the visit does not play it again.

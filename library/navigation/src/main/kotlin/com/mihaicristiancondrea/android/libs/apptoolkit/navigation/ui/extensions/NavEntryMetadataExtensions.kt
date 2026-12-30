@@ -24,11 +24,14 @@ import androidx.navigation3.scene.Scene
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.PageChrome
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.entries.ShellEntryInfo
 
+/** What the shell keeps with this entry, or null for an entry it did not make. */
 val NavEntry<*>.shellInfo: ShellEntryInfo?
     get() = metadata[ShellEntryInfo.Key]
 
+/** What the shell keeps with the entry on top of this scene. */
 val Scene<*>.topShellInfo: ShellEntryInfo?
     get() = entries.lastOrNull()?.shellInfo
 
+/** The title and app bar actions of a page, or null for a tab. */
 val NavEntry<*>.pageChrome: PageChrome?
     get() = metadata[PageChrome.Key]

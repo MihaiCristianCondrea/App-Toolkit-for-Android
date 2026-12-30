@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellChromeController
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellChromeController
 
 /**
  * The [ShellChromeController] of the shell the screen is in. Outside `ShellHost`, such as in a

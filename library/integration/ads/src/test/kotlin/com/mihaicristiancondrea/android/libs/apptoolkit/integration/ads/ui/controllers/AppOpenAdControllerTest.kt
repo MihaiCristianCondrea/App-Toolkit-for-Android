@@ -93,12 +93,14 @@ class AppOpenAdControllerTest {
     private lateinit var initializer: FakeAdsSdkInitializer
     private lateinit var diagnostics: FakeTelemetryRepository
 
+    /**
+     * android.util.Log is a stub that throws in plain JVM unit tests, and AppOpenAdController logs
+     * warnings on SDK or preference failures.
+     */
     @BeforeEach
     fun resetFixtures() {
         initializer = FakeAdsSdkInitializer()
         diagnostics = FakeTelemetryRepository()
-        // android.util.Log is a stub that throws in plain JVM unit tests, and
-        // AppOpenAdController logs warnings on SDK or preference failures.
         mockkStatic(Log::class)
         every { Log.e(any(), any()) } returns 0
         every { Log.w(any(), any<String>()) } returns 0
@@ -357,6 +359,11 @@ class AppOpenAdControllerTest {
         assertSame(ad, adField.get(inner))
     }
 
+    /**
+     * Activity leaves RESUMED while preference read is suspended.
+     *
+     * A later resumed activity can still show the preserved ad.
+     */
     @Test
     fun `activity becoming unavailable during reduce-ads read skips show and preserves ad`() = runTest {
         val reduceAdsGate = CompletableDeferred<Boolean>()
@@ -382,7 +389,6 @@ class AppOpenAdControllerTest {
 
         assertEquals(0, firstCompletions)
 
-        // Activity leaves RESUMED while preference read is suspended.
         currentState = Lifecycle.State.STARTED
         reduceAdsGate.complete(false)
 
@@ -391,7 +397,6 @@ class AppOpenAdControllerTest {
         val adField = inner.javaClass.getDeclaredField("appOpenAd").apply { isAccessible = true }
         assertSame(ad, adField.get(inner))
 
-        // A later resumed activity can still show the preserved ad.
         val resumedActivity = lifecycleActivity(state = { Lifecycle.State.RESUMED })
         manager.showAdIfAvailable(
             activity = resumedActivity,
@@ -636,6 +641,13 @@ class AppOpenAdControllerTest {
         verify(exactly = 0) { AppOpenAd.load(any(), any()) }
     }
 
+    /**
+     * The second request is suppressed while the first is still in flight.
+     *
+     * Once the in-flight request settles without producing an ad, a new one is allowed through.
+     *
+     * A held, unexpired ad must suppress additional load requests.
+     */
     @Test
     fun `concurrent load requests chain correctly`() {
         val manager = managerWith(dataStore = stubDataStore(adsEnabled = true))
@@ -658,10 +670,8 @@ class AppOpenAdControllerTest {
             invoke(inner)
         }
 
-        // The second request is suppressed while the first is still in flight.
         verify(exactly = 1) { AppOpenAd.load(any(), any()) }
 
-        // Once the in-flight request settles without producing an ad, a new one is allowed through.
         slot.captured.onAdFailedToLoad(mockk())
         inner.javaClass.getDeclaredMethod("loadAd").apply {
             isAccessible = true
@@ -669,7 +679,6 @@ class AppOpenAdControllerTest {
         }
         verify(exactly = 2) { AppOpenAd.load(any(), any()) }
 
-        // A held, unexpired ad must suppress additional load requests.
         slot.captured.onAdLoaded(mockk())
         inner.javaClass.getDeclaredMethod("loadAd").apply {
             isAccessible = true

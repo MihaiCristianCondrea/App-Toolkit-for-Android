@@ -24,8 +24,8 @@ import com.google.firebase.crashlytics.FirebaseCrashlytics
 import com.google.firebase.perf.FirebasePerformance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.TestLabLocalDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.firebase.data.local.TestLabLocalDataSource
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.mockkConstructor
@@ -281,6 +281,7 @@ class FirebaseTelemetryRepositoryTest {
         verify { crashlytics.log("user_clicked_button | button_id=save, screen=profile") }
     }
 
+    /** The keys belong to this report only; persistent keys would follow every later crash. */
     @Test
     fun `reportViewModelError preserves canonical keys and records exception without persistent keys`() {
         val exception = RuntimeException("test error")
@@ -307,7 +308,6 @@ class FirebaseTelemetryRepositoryTest {
         assertEquals("3", recordedKeys["retry_count"])
         assertEquals(RuntimeException::class.java.name, recordedKeys["exception_type"])
         assertEquals("test error", recordedKeys["exception_message"])
-        // The keys belong to this report only; persistent keys would follow every later crash.
         verify(exactly = 0) { crashlytics.setCustomKey(any<String>(), any<String>()) }
     }
 

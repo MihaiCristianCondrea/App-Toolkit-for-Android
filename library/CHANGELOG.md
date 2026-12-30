@@ -2,6 +2,43 @@
 
 ---
 
+# December 30, 2026
+
+**Version:** `3.0.0-rc6`
+
+### Breaking changes
+
+- Types that are not composables left the `views` packages. Styles are in `core.ui.styles`, states such as `FabHost` in `core.ui.states`, and models such as `GroupedGridItem` in `core.ui.models`. The [migration guide](../docs/migration/3.0.0.md#rc5-to-rc6) lists every new import. Nothing about them changed but the package.
+- `IssueReporterShakeManager` is now `ShakeToReportLauncher` in `feature.issuereporter.ui.launchers`, and `SeasonalThemeManager` is `SeasonalThemeInstaller`.
+- `ReviewRepository` has a new function, `withRequestLock`. An app with an implementation of its own adds it, for example with a `Mutex`.
+- Constants left their companion objects: read `ItemListExposureConstants` (`core.ui.constants`) instead of `ItemListExposure.SETTLE_MILLIS` and `MIN_VISIBLE_FRACTION`. `NativeAdLoaderClient.Default` and `NativeAdCache.DefaultMaxAdAge` are internal; both are still what you get by default.
+- Parts that nothing used are removed: `SearchTopAppBar`, `rememberCollapsedTopAppBarState`, `BasicFullScreenDialog`, `NonLazyGrid`, `HorizontalSpacer`, `VerticalSpacer`, the system bar spacers other than `NavigationBarSpacer`, `collectDataStoreState`, `persistChanges`, `getApplicationInfoCompat`, `ProvideRequestInAppReview` and `ProvideInAppUpdateRepository`. The migration guide says what to use instead.
+
+### Added
+
+- `StatusPage` in `core.ui.views.screens` lays out a page that says how something stands, such as "Nothing to clean" or a missing permission. Its content is centred and scrolls, and its button stays at the bottom while the content fades out under it. `StatusHero` is the picture, title and text at its top, and `FadedActionArea` the faded button area on its own.
+- `popEntrance`, `riseEntrance`, `statusCardEntrance` and `openEntrance` in `core.ui.views.modifiers` bring the parts of such a page in one after another, once. They stay still when the system's animations are off.
+- `PageBottomBar` in `core.ui.views.navigation` holds the actions of a whole page. Its colour reaches the edge of the screen, and its buttons stay above the system navigation bar.
+- `PreferenceSection` in `core.ui.views.preferences` groups settings rows outside a lazy list and rounds the group itself, so rows can come and go. Give each row `PreferenceItemDefaults.sectionShapes()`. `PreferenceColumns` puts two groups side by side in a wide window.
+- `AnimatedNumberText` in `core.ui.views.digits` rolls the digits of an amount such as `1.36 GB` and leaves the unit still. Screen readers hear one text. `splitAmount` takes such an amount apart when you draw the unit differently.
+- `formatNumber` and `formatRelativeDate` in `core.ui.formatters` write a number, and a date as "Today", "Yesterday" or the day, in the app's language. Outside Compose, use the ones in `core.common.ui.formatters` and give them the language.
+- `ExpandChevron` in `core.ui.views.icons` is the arrow of a section that opens. `Modifier.chevronRotation` turns your own.
+- `MoreOptionsMenu` in `core.ui.views.dropdowns` is an app bar's "More options" button with its menu.
+- `Modifier.tallestCellHeight(cells)` in `core.ui.views.modifiers` makes the cards of a row equally tall without cutting a text that wraps. `Modifier.inert()` keeps an element visible but out of reach.
+- `OnboardingPageKeys` in `feature.onboarding.data.constants` holds the keys of the onboarding pages most apps have.
+
+### Improved
+
+- The arrow of an advertising consent choice turns, as the one of a question in Help does, instead of changing at once.
+
+### Fixed
+
+- The end of a tab no longer sits under the system's back, home and recents buttons once the bottom bar has hidden. Apps can remove their own `navigationBarsPadding()` for it.
+- A review that the person asks for and an automatic one no longer overlap when an app uses its own `ReviewRepository`.
+- A text in a `GroupedGrid` cell is no longer cut when the width of the row does not divide evenly between its cells.
+
+---
+
 # December 29, 2026
 
 **Version:** `3.0.0-rc5`

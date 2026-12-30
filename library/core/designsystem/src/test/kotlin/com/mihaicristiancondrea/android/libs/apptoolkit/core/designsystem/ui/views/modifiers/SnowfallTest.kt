@@ -27,6 +27,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.MotionDurationScale
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
@@ -46,7 +47,6 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
-import androidx.compose.ui.graphics.luminance
 
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -86,8 +86,10 @@ class SnowfallTest {
         assertTrue(hasSnow(background = background))
     }
 
-    // API 28 has no RuntimeShader, so the public modifier draws the Canvas fallback, which
-    // is the only path that colors by surface. On API 33+ the AGSL shader refracts the content.
+    /**
+     * API 28 has no RuntimeShader, so the public modifier draws the Canvas fallback, which is the
+     * only path that colors by surface. On API 33+ the AGSL shader refracts the content.
+     */
     @Config(sdk = [28])
     @Test
     fun `the snowfall modifier draws darker flakes when the surface turns light`() {

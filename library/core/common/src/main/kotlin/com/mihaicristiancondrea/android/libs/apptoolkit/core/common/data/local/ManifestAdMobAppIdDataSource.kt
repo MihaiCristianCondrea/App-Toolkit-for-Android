@@ -26,7 +26,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.d
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.StandardDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdLogTags
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeAdMobAppId
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.validators.sanitizeAdMobAppId
 import kotlinx.coroutines.withContext
 
 /**

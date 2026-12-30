@@ -23,24 +23,24 @@ import android.content.pm.PackageManager
 import android.os.Bundle
 import android.util.Log
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.AdMobAppIdConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.transformers.sanitizeAdMobAppId
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.validators.sanitizeAdMobAppId
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
+import io.mockk.every
+import io.mockk.mockk
+import io.mockk.mockkStatic
+import io.mockk.unmockkStatic
 import io.mockk.verify
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.async
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.runCurrent
-import kotlin.test.assertFalse
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.mockkStatic
-import io.mockk.unmockkStatic
+import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
-import kotlinx.coroutines.test.runTest
+import kotlin.test.assertFalse
 
 /**
  * Guards the rule that the toolkit never invents an AdMob app id.

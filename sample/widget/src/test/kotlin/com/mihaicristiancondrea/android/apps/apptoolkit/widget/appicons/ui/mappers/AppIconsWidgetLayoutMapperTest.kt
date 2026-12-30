@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.constants.AppIconsWidgetConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.shouldRefreshCatalog
-import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.views.components.stablePositiveItemId
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.transformers.stablePositiveItemId
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

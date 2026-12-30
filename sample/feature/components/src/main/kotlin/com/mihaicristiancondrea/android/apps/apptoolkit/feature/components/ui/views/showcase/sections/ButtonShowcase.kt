@@ -20,59 +20,42 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.v
 import android.graphics.Bitmap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.outlined.AutoAwesome
-import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.SmartButton
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SnackbarData
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseHeader
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.components.ui.views.showcase.ShowcaseSurface
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.elevation.elevation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.MessageSnackbarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.rememberScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonIconPosition
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonLoadingStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonIconPosition
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonLoadingStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ConnectedButtonPair
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.rememberScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.SmallVerticalSpacer
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
 
 /**
  * Each group of buttons shows one kind of snackbar, through the page frame's snackbars.
@@ -416,113 +399,6 @@ fun ButtonShowcase(
                         ga4Event = onLogEvent("button", "connected_end"),
                     )
                 },
-            )
-        }
-    }
-}
-
-/** A button that starts loading when it is pressed, and stops when it is pressed again. */
-@Composable
-private fun LoadingButton(
-    label: String?,
-    loadingStyle: ButtonLoadingStyle,
-    ga4Event: Ga4EventData,
-) {
-    var isLoading by rememberSaveable { mutableStateOf(true) }
-    GeneralButton(
-        style = GeneralButtonStyle.Tonal,
-        label = label,
-        icon = IconSource.Vector(imageVector = Icons.Outlined.Favorite),
-        contentDescription = label ?: stringResource(id = R.string.components_icon_content_description),
-        loading = isLoading,
-        loadingStyle = loadingStyle,
-        onClick = { isLoading = !isLoading },
-        ga4Event = ga4Event,
-    )
-}
-
-/**
- * One showcase card rendering [button] once per expressive size class, smallest first.
- *
- * @param button Receives the size class and its resolved name, which doubles as the button's label
- *   or content description so each button says which size it is.
- */
-@Composable
-private fun ButtonSizeGroup(
-    titleResId: Int,
-    titleColor: Color,
-    shape: Shape,
-    button: @Composable (ButtonMeasurements, String) -> Unit,
-) {
-    ShowcaseSurface(shape = shape) {
-        Text(
-            text = stringResource(id = titleResId),
-            style = MaterialTheme.typography.labelLarge,
-            color = titleColor,
-            fontWeight = FontWeight.Bold,
-        )
-        SmallVerticalSpacer()
-        FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            ButtonSizes.forEach { (measurements, labelResId) ->
-                button(measurements, stringResource(id = labelResId))
-            }
-        }
-    }
-}
-
-/** GA4 variant suffix for a size class. */
-private fun ButtonMeasurements.sizeVariant(): String = name.lowercase()
-
-/** Every expressive size class, in ascending order, paired with its label. */
-private val ButtonSizes: ImmutableList<Pair<ButtonMeasurements, Int>> = persistentListOf(
-    ButtonMeasurements.ExtraSmall to R.string.components_button_size_extra_small,
-    ButtonMeasurements.Small to R.string.components_button_size_small,
-    ButtonMeasurements.Medium to R.string.components_button_size_medium,
-    ButtonMeasurements.Large to R.string.components_button_size_large,
-    ButtonMeasurements.ExtraLarge to R.string.components_button_size_extra_large,
-)
-
-/** A snackbar the screen draws itself, passed as `content`: the Toolkit hands it the data. */
-@Composable
-private fun ShowcaseCustomSnackbar(data: SnackbarData) {
-    Surface(
-        modifier = Modifier
-            .padding(all = MaterialTheme.spacing.large)
-            .fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = MaterialTheme.colorScheme.primaryContainer,
-        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        tonalElevation = 4.dp,
-        shadowElevation = MaterialTheme.elevation.level4,
-    ) {
-        Row(
-            modifier = Modifier.padding(
-                start = MaterialTheme.spacing.large,
-                end = MaterialTheme.spacing.small,
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(imageVector = Icons.Outlined.AutoAwesome, contentDescription = null)
-            Text(
-                text = data.visuals.message,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(
-                        horizontal = MaterialTheme.spacing.medium,
-                        vertical = MaterialTheme.spacing.large,
-                    ),
-            )
-            GeneralButton(
-                style = GeneralButtonStyle.Text,
-                icon = IconSource.Vector(imageVector = Icons.Outlined.Close),
-                contentDescription = stringResource(id = android.R.string.cancel),
-                onClick = data::dismiss,
             )
         }
     }

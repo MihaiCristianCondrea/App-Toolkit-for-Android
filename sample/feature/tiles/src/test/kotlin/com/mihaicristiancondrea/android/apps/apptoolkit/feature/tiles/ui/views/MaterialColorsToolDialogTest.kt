@@ -27,7 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -83,6 +83,7 @@ class MaterialColorsToolDialogTest {
         stopKoin()
     }
 
+    /** Even with a search in progress, a dialog opened from the widget reports the widget. */
     @Test
     fun `opening with a selected colour expands the sheet, copies swatches and reports widget source once`() {
         var addWidgetCalls = 0
@@ -92,7 +93,6 @@ class MaterialColorsToolDialogTest {
             MaterialTheme {
                 CompositionLocalProvider(
                     LocalTelemetry provides telemetry,
-                    // Even with an ambient search query, a widget-selected dialog must report widget.
                     LocalShellSearch provides ShellSearch(initialQuery = "material"),
                 ) {
                     MaterialColorsToolDialog(

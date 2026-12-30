@@ -77,11 +77,11 @@ class ToolCardDefaultsTest {
         }
     }
 
+    /** The inner shape sits a step further from the background than the card around it. */
     @Test fun visualContainerStandsApartFromTheCard() {
         for (dark in modes) {
             for ((name, colors) in palettes(dark)) {
                 assertNotEquals(colors.container, colors.visualContainer, name)
-                // The inner shape sits a step further from the background than the card around it.
                 if (dark) {
                     assertTrue(colors.visualContainer.luminance() > colors.container.luminance(), name)
                 } else {
@@ -124,6 +124,11 @@ class ToolCardDefaultsTest {
         }
     }
 
+    /**
+     * The sponsored accent is muted: less saturated than the SOS signal red.
+     *
+     * The filled action's label is the card colour on the accent.
+     */
     @Test fun sponsoredColoursAreApartFromToolsSosAndErrors() {
         for (dark in modes) {
             val sponsored = ToolCardDefaults.sponsoredColors(dark = dark)
@@ -140,9 +145,7 @@ class ToolCardDefaultsTest {
                 assertNotEquals(role, sponsored.accent)
                 assertNotEquals(role, sponsored.visualContainer)
             }
-            // Muted: the sponsored accent is less saturated than the SOS signal red.
             assertTrue(saturation(sponsored.accent) < saturation(sos.accent), "dark=$dark")
-            // The filled action's label is the card colour on the accent.
             assertContrast(4.5f, sponsored.container, sponsored.accent, "sponsored action dark=$dark")
         }
     }

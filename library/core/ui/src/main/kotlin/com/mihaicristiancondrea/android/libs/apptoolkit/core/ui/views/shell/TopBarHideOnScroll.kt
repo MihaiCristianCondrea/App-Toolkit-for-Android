@@ -22,8 +22,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.layout.Layout
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.TopBarHideState
 import kotlin.math.roundToInt
 
+/** A [TopBarHideState] that lasts as long as the screen. */
 @Composable
 fun rememberTopBarHideState(): TopBarHideState = remember { TopBarHideState() }
 

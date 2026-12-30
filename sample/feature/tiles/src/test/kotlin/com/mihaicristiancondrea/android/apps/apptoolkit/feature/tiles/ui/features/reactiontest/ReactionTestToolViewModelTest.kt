@@ -22,11 +22,11 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.states.ReactionTestPhase
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ReactionTestToolViewModelTest {
@@ -69,6 +69,7 @@ class ReactionTestToolViewModelTest {
         assertEquals(0, state.history.size)
     }
 
+    /** Both taps arrive before anything launched by the first has run. */
     @Test
     fun `a double tap on the signal records one result`() {
         val viewModel = createViewModel()
@@ -77,7 +78,6 @@ class ReactionTestToolViewModelTest {
         simulatedTimeMs = 3_000L
         advance()
         simulatedTimeMs = 3_250L
-        // Both taps arrive before anything launched by the first has run.
         viewModel.onEvent(ReactionTestToolEvent.Tap)
         viewModel.onEvent(ReactionTestToolEvent.Tap)
         advance()

@@ -31,7 +31,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -42,6 +42,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ItemListExposureConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.trackExposure
 import kotlinx.coroutines.runBlocking
@@ -69,7 +70,7 @@ class ItemListExposureTest {
         .map { event -> event.items.map { item -> item.itemId } }
 
     private fun settle() {
-        compose.mainClock.advanceTimeBy(ItemListExposure.SETTLE_MILLIS + 100)
+        compose.mainClock.advanceTimeBy(ItemListExposureConstants.SETTLE_MILLIS + 100)
         compose.waitForIdle()
     }
 
@@ -123,11 +124,11 @@ class ItemListExposureTest {
         assertEquals(listOf(listOf("card_0", "card_1"), listOf("card_2", "card_3")), exposures())
     }
 
+    /** The list scrolls to its end and straight back, faster than an item takes to settle. */
     @Test
     fun aCardThatOnlyPassesByIsNotSeen() {
         showCards()
 
-        // Scrolled to the end and straight back, faster than an item takes to settle.
         runBlocking { scroll.scrollTo(scroll.maxValue) }
         compose.mainClock.advanceTimeBy(100)
         runBlocking { scroll.scrollTo(0) }
@@ -136,6 +137,7 @@ class ItemListExposureTest {
         assertEquals(listOf(listOf("card_0", "card_1")), exposures())
     }
 
+    /** The resume reaches the screen through the main looper, which only idling runs. */
     @Test
     fun aNewVisitReportsTheCardsAgain() {
         showCards()
@@ -143,7 +145,6 @@ class ItemListExposureTest {
         cap = Lifecycle.State.CREATED
         compose.waitForIdle()
         cap = Lifecycle.State.RESUMED
-        // The resume reaches the screen through the main looper, which only idling runs.
         compose.waitForIdle()
         settle()
 

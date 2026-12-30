@@ -19,10 +19,7 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/Season
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/ThemeMode;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/ThemePreferencesState;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/AdMobAppIdTransformerKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/ApiUrlTransformerKt;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/DynamicPaletteVariantTransformerKt;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/StaticPaletteTransformerKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;
@@ -109,10 +106,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/Weat
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;-><init>(Ljava/lang/String;I)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;->values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/AdMobAppIdTransformerKt;->sanitizeAdMobAppId(Ljava/lang/String;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/ApiUrlTransformerKt;->appsUrl(Ljava/lang/String;)Ljava/lang/String;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/DynamicPaletteVariantTransformerKt;->clampDynamicPaletteVariant(I)I
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/StaticPaletteTransformerKt;->sanitizeStaticPaletteId(Ljava/lang/String;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;->sanitizeUrlOrNull(Ljava/lang/String;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;->toBuildInfo(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;-><clinit>()V

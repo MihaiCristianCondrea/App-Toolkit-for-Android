@@ -17,18 +17,18 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenEntranceConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import android.os.SystemClock
 import android.view.View
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.VisibilityCascade
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenEntranceConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.VisibilityCascade
 
 /**
  * One screen's entrance, provided by [ScreenHost]: its own cascade, so two screens never share a

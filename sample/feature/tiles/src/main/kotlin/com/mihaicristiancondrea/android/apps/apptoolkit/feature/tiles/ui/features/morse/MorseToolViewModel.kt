@@ -21,13 +21,12 @@ import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.MorseStateConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.constants.MorseToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.contracts.MorseToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseInputError
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.mappers.stateFor
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.morse.states.MorseToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
@@ -124,26 +123,4 @@ class MorseToolViewModel(
     override fun onCleared() {
         reviewReadiness.setOperationActive(toolId = ToolkitTileIds.MORSE, active = false)
     }
-}
-
-/**
- * The tool's state for [input]: whether it is SOS, why it cannot be sent, and the code it would
- * flash. Validation and the preview read the same normalized message that [MorseRepository.start]
- * plays.
- */
-private fun MorseRepository.stateFor(input: String, playback: MorsePlaybackState): MorseToolUiState {
-    val message: String = MorseRepository.normalize(input)
-    val error: MorseInputError? = when {
-        message.isEmpty() -> MorseInputError.Empty
-        message.length > MorseConstants.MAXIMUM_MESSAGE_LENGTH -> MorseInputError.TooLong
-        !MorseRepository.isSupportedMessage(message) -> MorseInputError.UnsupportedCharacters
-        else -> null
-    }
-    return MorseToolUiState(
-        input = input,
-        isSos = MorseRepository.isSos(input),
-        previewCode = if (error == null) previewCode(message) else "",
-        inputError = error,
-        playback = playback,
-    )
 }

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.CloseGuard
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent

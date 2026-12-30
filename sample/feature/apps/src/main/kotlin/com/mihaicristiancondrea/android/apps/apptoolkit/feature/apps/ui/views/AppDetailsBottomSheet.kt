@@ -17,65 +17,41 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views
 
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material.icons.outlined.Category
-import androidx.compose.material.icons.outlined.CheckBox
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Share
-import androidx.compose.material.icons.outlined.Verified
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.ElevatedCard
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppDetails
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.models.AppInfoChipUi
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.transformers.toDisplayRatio
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.LargeVerticalSpacer
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
  * Content of the app details sheet: header, install actions, metadata chips, the quick-action grid
@@ -207,194 +183,5 @@ fun AppDetailsBottomSheet(
             }
         }
         LargeVerticalSpacer()
-    }
-}
-
-@Composable
-private fun AppDetailsHeader(
-    appInfo: AppSummary,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = MaterialTheme.spacing.large),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-    ) {
-        Card(shape = MaterialTheme.shapes.large) {
-            AsyncImage(
-                model = appInfo.iconUrl,
-                contentDescription = appInfo.name,
-                modifier = Modifier.size(96.dp),
-            )
-        }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = appInfo.name,
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.SemiBold,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-            Text(
-                text = appInfo.packageName,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-            appInfo.shortDescription.takeIf(String::isNotBlank)?.let { shortDescription ->
-                Text(
-                    text = shortDescription,
-                    style = MaterialTheme.typography.bodyMedium,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun AppDetailsActions(
-    isAppInstalled: Boolean?,
-    onShareClick: () -> Unit,
-    onOpenAppClick: () -> Unit,
-    onPlayStoreClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = MaterialTheme.spacing.large),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        when (isAppInstalled) {
-            true -> {
-                GeneralButton(
-                    style = GeneralButtonStyle.Outlined,
-                    onClick = onShareClick,
-                    icon = IconSource.Vector(imageVector = Icons.Outlined.Share),
-                    label = stringResource(id = R.string.app_details_share),
-                    modifier = Modifier.weight(1f),
-                )
-                GeneralButton(
-                    onClick = onOpenAppClick,
-                    icon = IconSource.Vector(imageVector = Icons.AutoMirrored.Outlined.OpenInNew),
-                    label = stringResource(id = R.string.app_details_open_app),
-                    modifier = Modifier.weight(1f),
-                )
-            }
-
-            false -> {
-                Spacer(modifier = Modifier.weight(1f))
-                Image(
-                    painter = painterResource(id = R.drawable.get_it_on_google_play),
-                    contentDescription = stringResource(R.string.app_details_view_on_play_store),
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier
-                        .height(MaterialTheme.size.extraExtraLarge)
-                        .bounceClick()
-                        .clickable(
-                            interactionSource = remember { MutableInteractionSource() },
-                            indication = null,
-                            onClick = onPlayStoreClick,
-                        ),
-                )
-            }
-
-            null -> {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    CircularWavyProgressIndicator()
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun AppMetadataChips(
-    appInfo: AppSummary,
-    appDetails: AppDetails?,
-    isAppInstalled: Boolean?,
-    installedVersionName: String?,
-) {
-    val chipItems = listOfNotNull(
-        AppInfoChipUi(
-            icon = Icons.Outlined.CheckBox,
-            label = when (isAppInstalled) {
-                true -> stringResource(id = R.string.app_details_installed)
-                false -> stringResource(id = R.string.app_details_not_installed)
-                null -> stringResource(id = R.string.app_details_checking_install_state)
-            },
-        ),
-        appInfo.category?.label?.takeIf { it.isNotBlank() }?.let { category ->
-            AppInfoChipUi(icon = Icons.Outlined.Category, label = category)
-        },
-        installedVersionName?.takeIf { it.isNotBlank() }?.let { versionName ->
-            AppInfoChipUi(
-                icon = Icons.Outlined.Verified,
-                label = stringResource(id = R.string.app_details_version, versionName),
-            )
-        },
-        appDetails?.latestVersion?.versionName?.takeIf { it.isNotBlank() }?.let { versionName ->
-            AppInfoChipUi(icon = Icons.Outlined.Verified, label = versionName)
-        },
-    )
-
-    LazyRow(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = PaddingValues(horizontal = MaterialTheme.spacing.large),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-    ) {
-        items(chipItems) { chipItem ->
-            AppInfoChip(icon = chipItem.icon, label = chipItem.label)
-        }
-    }
-}
-
-@Composable
-private fun AppInfoChip(
-    icon: ImageVector,
-    label: String,
-) {
-    ElevatedCard(
-        shape = MaterialTheme.shapes.extraLarge,
-    ) {
-        Row(
-            modifier = Modifier.padding(
-                horizontal = MaterialTheme.spacing.medium,
-                vertical = MaterialTheme.spacing.small,
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-        ) {
-            Icon(imageVector = icon, contentDescription = null)
-            Text(text = label, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
-private fun AppSection(
-    title: String,
-    icon: ImageVector,
-    content: @Composable () -> Unit,
-) {
-    LargeVerticalSpacer()
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = MaterialTheme.spacing.large),
-    ) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(imageVector = icon, contentDescription = null)
-            MediumHorizontalSpacer()
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
-        }
-        ExtraSmallVerticalSpacer()
-        content()
     }
 }

@@ -34,16 +34,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.externalLinkEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumHorizontalSpacer
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportPreferenceKeys
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.externalLinkEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN_NAME
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.ShortenLinkConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.models.DonationOption
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.views.ads.SupportNativeAdCard
 import kotlinx.collections.immutable.ImmutableMap
@@ -167,28 +166,4 @@ internal fun SupportList(
             }
         }
     }
-}
-
-/** A tier without a one-time offer from Play shows as unavailable and cannot be tapped. */
-@Composable
-private fun DonationButton(
-    productId: String,
-    option: DonationOption?,
-    isBillingInProgress: Boolean,
-    onDonate: (productId: String) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val eligibleOption: DonationOption? = option?.takeIf { it.isEligible }
-    GeneralButton(
-        style = GeneralButtonStyle.Tonal,
-        modifier = modifier,
-        onClick = { onDonate(productId) },
-        enabled = eligibleOption != null && !isBillingInProgress,
-        icon = IconSource.Vector(imageVector = Icons.Outlined.Paid),
-        label = if (eligibleOption != null) {
-            eligibleOption.formattedPrice.orEmpty()
-        } else {
-            stringResource(id = R.string.support_offer_unavailable)
-        },
-    )
 }

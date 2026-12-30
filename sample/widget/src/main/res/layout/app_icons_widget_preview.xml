@@ -15,11 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!--
-  Android 12+ picker preview for the redesigned App Icons widget at its default 3 x 3 size:
-  dynamic widget background, compact More Apps header with a refresh button and a tonal arrow
-  button, and expressive rounded tiles with bundled offline app icons and app names.
--->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@android:id/background"

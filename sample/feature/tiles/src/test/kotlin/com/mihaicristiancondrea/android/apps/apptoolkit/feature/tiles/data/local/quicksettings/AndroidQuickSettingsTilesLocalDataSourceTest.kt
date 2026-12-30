@@ -30,7 +30,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatc
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.slot
-import java.util.function.Consumer
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancelAndJoin
@@ -40,6 +39,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import java.util.function.Consumer
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
 
@@ -151,6 +151,7 @@ class AndroidQuickSettingsTilesLocalDataSourceTest {
         assertEquals(source.componentName(ToolkitTileIds.COIN_FLIP), added.componentName)
     }
 
+    /** A system callback that arrives after the cancel must not throw. */
     @Test
     fun ignoresLateCallbackAfterCancellation() = runTest {
         val callbackSlot = slot<Consumer<Int>>()
@@ -170,7 +171,6 @@ class AndroidQuickSettingsTilesLocalDataSourceTest {
         advanceUntilIdle()
         deferred.cancelAndJoin()
 
-        // Must not throw IllegalStateException when a late system callback arrives after cancel.
         callbackSlot.captured.accept(StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED)
     }
 }

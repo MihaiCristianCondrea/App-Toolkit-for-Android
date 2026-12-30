@@ -19,8 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.NetworkException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenErrorConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 
@@ -74,7 +75,7 @@ fun Throwable.toUiText(fallback: UiText = UiText.StringResource(R.string.screen_
  */
 val Throwable.isRetryable: Boolean
     get() = when (this) {
-        is NetworkException -> reason !in NonRetryableNetworkReasons
+        is NetworkException -> reason !in ScreenErrorConstants.NON_RETRYABLE_NETWORK_REASONS
         is StorageException -> reason != StorageException.Reason.CORRUPT
         else -> true
     }
@@ -108,9 +109,3 @@ fun Throwable.toErrorMessage(
  */
 val UiMessage.isRetry: Boolean
     get() = actionLabel == UiText.StringResource(R.string.try_again)
-
-private val NonRetryableNetworkReasons: Set<NetworkException.Reason> = setOf(
-    NetworkException.Reason.CLIENT,
-    NetworkException.Reason.UNEXPECTED_RESPONSE,
-    NetworkException.Reason.SERIALIZATION,
-)

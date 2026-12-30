@@ -55,6 +55,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TopBarSearch
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ShellSearch
 
 @Composable

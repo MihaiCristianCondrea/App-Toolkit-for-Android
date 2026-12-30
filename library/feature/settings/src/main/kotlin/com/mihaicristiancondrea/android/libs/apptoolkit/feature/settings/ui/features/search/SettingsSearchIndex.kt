@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.constants.SettingsSearchConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.transformers.normalizedForSearch
 
@@ -39,10 +40,8 @@ internal class SettingsSearchIndex(buildRows: () -> List<Row>) {
      * accents, in the order the pages list them.
      */
     fun matching(query: String): List<SettingsSearchResult> {
-        val words = query.normalizedForSearch().split(regex = Whitespace).filter { it.isNotEmpty() }
+        val words = query.normalizedForSearch().split(regex = SettingsSearchConstants.WHITESPACE).filter { it.isNotEmpty() }
         if (words.isEmpty()) return emptyList()
         return rows.filter { row -> words.all { it in row.text } }.map { it.result }
     }
 }
-
-private val Whitespace = Regex(pattern = "\\s+")

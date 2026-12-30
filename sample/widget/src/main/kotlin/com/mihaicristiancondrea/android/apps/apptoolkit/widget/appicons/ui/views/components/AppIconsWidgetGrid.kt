@@ -30,6 +30,7 @@ import androidx.glance.layout.fillMaxSize
 import androidx.glance.layout.padding
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.AppIconsWidgetLayoutSpec
 import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.models.WidgetAppEntry
+import com.mihaicristiancondrea.android.apps.apptoolkit.widget.appicons.ui.transformers.stablePositiveItemId
 import kotlinx.collections.immutable.ImmutableList
 
 /**
@@ -68,18 +69,4 @@ internal fun AppIconsWidgetGrid(
             }
         }
     }
-}
-
-/**
- * Computes a deterministic non-negative 63-bit FNV-1a identifier for a package name so
- * `LazyVerticalGrid` item IDs remain stable across refreshes and never collide with Glance's
- * negative reserved range.
- */
-internal fun String.stablePositiveItemId(): Long {
-    var hash = -0x340d631b7bdddcdbL
-    for (ch in this) {
-        hash = hash xor ch.code.toLong()
-        hash *= 0x100000001b3L
-    }
-    return (hash and Long.MAX_VALUE).coerceAtLeast(1L)
 }

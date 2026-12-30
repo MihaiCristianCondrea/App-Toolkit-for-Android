@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- The Paint Chips grid. Columns and rows are set per size; chips are added column by column. -->
 <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/paint_chips_grid"
     android:layout_width="match_parent"

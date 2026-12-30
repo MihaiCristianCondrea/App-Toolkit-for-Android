@@ -18,10 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.di
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.data.local.SettingsSearchDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.ThemeSettingsViewModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeManager
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.SeasonalThemeOverlayViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.data.local.ThemeSettingsSearchDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.ThemeSettingsViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.SeasonalThemeOverlayViewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeInstaller
 import org.koin.android.ext.koin.androidApplication
 import org.koin.core.module.Module
 import org.koin.core.module.dsl.viewModel
@@ -30,7 +30,7 @@ import org.koin.dsl.module
 
 /**
  * Binds the theme settings search data source, [ThemeSettingsViewModel], [SeasonalThemeOverlayViewModel],
- * [SeasonalThemeManager].
+ * [SeasonalThemeInstaller].
  */
 val themeSettingsModule: Module = module {
     single<SettingsSearchDataSource>(qualifier = named(name = "theme")) { ThemeSettingsSearchDataSource() }
@@ -40,5 +40,5 @@ val themeSettingsModule: Module = module {
     viewModel {
         SeasonalThemeOverlayViewModel(seasonal = get(), theme = get(), telemetryRepository = get())
     }
-    single<SeasonalThemeManager> { SeasonalThemeManager(application = androidApplication()) }
+    single<SeasonalThemeInstaller> { SeasonalThemeInstaller(application = androidApplication()) }
 }

@@ -20,18 +20,18 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.featur
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
-import androidx.compose.ui.test.click
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.click
 import androidx.compose.ui.test.isDialog
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
@@ -174,9 +174,9 @@ class HolidayGreetingDialogTest {
         capture(HolidaySeason.HALLOWEEN, "halloween_large_font")
     }
 
+    /** The app's own scheme, light or dark, around the greeting, which keeps its season's colours. */
     private fun capture(season: HolidaySeason, name: String) {
         compose.setContent {
-            // The app's own scheme, light or dark, around the greeting, which keeps its season's colours.
             MaterialTheme(colorScheme = if (isSystemInDarkTheme()) darkColorScheme() else lightColorScheme()) {
                 HolidayGreetingContent(season = season, onAnswer = {})
             }

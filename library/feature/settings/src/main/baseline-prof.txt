@@ -52,8 +52,6 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsS
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsScreenKt;->withConfig(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/Loadable;Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/models/SettingsConfig;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/Loadable;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$1;-><clinit>()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$1;-><init>()V
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$Companion;-><init>()V
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$loadSettings$1$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel;Lkotlin/coroutines/Continuation;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$loadSettings$1$2;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel;Lkotlin/coroutines/Continuation;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/SettingsViewModel$loadSettings$1$2;->create(Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
@@ -146,7 +144,7 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/Set
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/dropdowns/SettingsMenuActionsKt;->SettingsMenuActions$lambda$0$0()Landroidx/compose/runtime/MutableState;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/dropdowns/SettingsMenuActionsKt;->SettingsMenuActions$lambda$1(Landroidx/compose/runtime/State;)F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/dropdowns/SettingsMenuActionsKt;->SettingsMenuActions$lambda$2$0(Landroidx/compose/runtime/State;Landroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/dropdowns/SettingsMenuActionsKt;->SettingsMenuActions(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/views/buttons/GeneralButtonStyle;Landroidx/compose/runtime/Composer;II)V
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/ui/views/dropdowns/SettingsMenuActionsKt;->SettingsMenuActions(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/styles/buttons/GeneralButtonStyle;Landroidx/compose/runtime/Composer;II)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/di/SettingsModuleKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/di/SettingsModuleKt;->getSettingsModule()Lorg/koin/core/module/Module;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/settings/di/SettingsModuleKt;->settingsModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;

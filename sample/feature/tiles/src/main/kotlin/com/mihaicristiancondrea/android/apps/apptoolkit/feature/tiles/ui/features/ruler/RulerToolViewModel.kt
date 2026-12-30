@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.lifecycle.SavedStateHandle
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.RulerConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.RulerRepository
@@ -95,7 +96,7 @@ class RulerToolViewModel(
             is RulerToolEvent.EdgeSelected -> updateSettings { copy(edge = event.edge) }
             is RulerToolEvent.CountFromEndChanged -> updateSettings { copy(countFromEnd = event.countFromEnd) }
             is RulerToolEvent.InchDivisionsSelected -> {
-                if (event.divisions !in RulerSettings.InchDivisions) return
+                if (event.divisions !in RulerConstants.INCH_DIVISIONS) return
                 updateSettings { copy(inchDivisions = event.divisions) }
             }
             RulerToolEvent.Dismiss -> usage.endSession()

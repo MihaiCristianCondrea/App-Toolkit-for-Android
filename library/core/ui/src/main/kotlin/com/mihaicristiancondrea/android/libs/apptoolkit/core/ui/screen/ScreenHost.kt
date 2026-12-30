@@ -17,16 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
-
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenVisitStoreConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisitTracker
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisits
 import android.app.Activity
 import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.layout.Box
@@ -47,13 +37,22 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceCue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenVisitStoreConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceCue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisitTracker
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisits
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
@@ -93,7 +92,14 @@ import kotlinx.coroutines.flow.first
  * screen with nothing that loads passes none, and a screen with several loading sections passes
  * the one that says how the screen is doing, or a status of its own.
  *
- * Watches the screen's scrolling, so rows a scroll brings in appear rather than enter.
+ * **Entrances.** The screen's `animateVisibility` elements cascade in once it settles, in the order
+ * they are shown: once it is resumed, or earlier, while it is started, when its [LocalEntranceCue]
+ * is reached, which the shell does well into the transition bringing it in, so its content arrives
+ * as it lands. A loading case of [ScreenStateHandler] stays until then. They play each time the
+ * screen is opened, not on going back to it, unless `LocalEntranceReplay` says every visit
+ * (`EntranceReplay.EveryVisit`) or only the first copy in a run (`EntranceReplay.FirstVisit`);
+ * coming back from the background, rotating or scrolling within the visit never replays them. A row
+ * that a scroll brings in appears at once.
  *
  * @param screen the stable name and class reported for this screen.
  * @param status what the screen shows now, such as its main `Loadable`, or null.
@@ -104,14 +110,6 @@ import kotlinx.coroutines.flow.first
  * Toolkit scaffold like [ScaffoldFabs]; null declares none, leaving the destination's own. Declared
  * here, once for the screen, they follow its state without the cases of a [StateContent] both
  * declaring buttons while one fades into the other.
- *
- * **Entrances.** The screen's `animateVisibility` elements cascade in once it settles, in the
- * order they are shown: once it is resumed, or earlier, while it is started, when its
- * [LocalEntranceCue] is reached, which the shell does well into the transition bringing it in, so
- * its content arrives as it lands. A loading case of [ScreenStateHandler] stays until then. They play each
- * time the screen is opened, not on going back to it, unless `LocalEntranceReplay` says every
- * visit (`EntranceReplay.EveryVisit`) or only the first copy in a run (`EntranceReplay.FirstVisit`);
- * coming back from the background, rotating or scrolling within the visit never replays them.
  */
 @Composable
 fun ScreenHost(

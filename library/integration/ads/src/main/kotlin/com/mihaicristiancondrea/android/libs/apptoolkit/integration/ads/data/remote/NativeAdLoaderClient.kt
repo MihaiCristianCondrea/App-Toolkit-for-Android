@@ -19,9 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.re
 
 import androidx.compose.runtime.Stable
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAd
-import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoader
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallback
-import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdRequest
 
 /**
  * The single seam between
@@ -37,15 +35,4 @@ fun interface NativeAdLoaderClient {
 
     /** Starts a native ad request for [adUnitId] and reports the outcome to [callback]. */
     fun load(adUnitId: String, callback: NativeAdLoaderCallback)
-
-    companion object {
-        /** The production client, backed by [NativeAdLoader]. */
-        val Default: NativeAdLoaderClient = NativeAdLoaderClient { adUnitId, callback ->
-            val request: NativeAdRequest = NativeAdRequest.Builder(
-                adUnitId,
-                listOf(NativeAd.NativeAdType.NATIVE),
-            ).build()
-            NativeAdLoader.load(request, callback)
-        }
-    }
 }

@@ -41,16 +41,9 @@ internal class ToolExposure(
     /** The card of [toolId] as a list item: its position in the workspace and its catalogue section. */
     fun itemOf(toolId: String) = toolItem(
         toolId = toolId,
-        sectionId = SECTION_OF_TOOL[toolId],
+        sectionId = ToolkitTileCatalogue.CATEGORY_IDS[toolId],
         index = toolOrder.indexOf(toolId).takeIf { it >= 0 },
     )
-
-    private companion object {
-        /** Each tool's catalogue section, such as `sensors` or `chance`. */
-        val SECTION_OF_TOOL: Map<String, String> = ToolkitTileCatalogue.CATEGORIES
-            .flatMap { category -> category.tiles.map { tile -> tile.id to category.id } }
-            .toMap()
-    }
 }
 
 /** The [ToolExposure] of the workspace around this point, or null outside a workspace, as in a preview. */

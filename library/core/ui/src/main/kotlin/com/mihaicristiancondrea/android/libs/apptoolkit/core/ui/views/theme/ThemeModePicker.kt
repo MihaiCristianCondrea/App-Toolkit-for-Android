@@ -21,29 +21,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.BrightnessAuto
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.LightMode
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.DarkModeThumbnail
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.LightModeThumbnail
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails.SystemModeThumbnail
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-
-private val ThemeModes: ImmutableList<ThemeMode> = persistentListOf(
-    ThemeMode.LIGHT,
-    ThemeMode.DARK,
-    ThemeMode.FOLLOW_SYSTEM,
-)
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemeModePickerConstants
 
 /**
  * The theme mode choice: light, dark and follow system, each a card with a preview of the mode.
@@ -64,7 +47,7 @@ fun ThemeModePicker(
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
     ) {
-        ThemeModes.forEach { mode ->
+        ThemeModePickerConstants.MODES.forEach { mode ->
             ThemeModeCard(
                 mode = mode,
                 selected = selectedMode == mode,
@@ -73,50 +56,4 @@ fun ThemeModePicker(
             )
         }
     }
-}
-
-@Composable
-private fun ThemeModeCard(
-    mode: ThemeMode,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val title: Int
-    val description: Int
-    val icon: ImageVector
-    when (mode) {
-        ThemeMode.LIGHT -> {
-            title = R.string.light_mode
-            description = R.string.onboarding_theme_light_desc
-            icon = Icons.Filled.LightMode
-        }
-
-        ThemeMode.DARK -> {
-            title = R.string.dark_mode
-            description = R.string.onboarding_theme_dark_desc
-            icon = Icons.Filled.DarkMode
-        }
-
-        ThemeMode.FOLLOW_SYSTEM -> {
-            title = R.string.follow_system
-            description = R.string.onboarding_theme_system_desc
-            icon = Icons.Filled.BrightnessAuto
-        }
-    }
-    ThemeChoicePreviewCard(
-        title = stringResource(id = title),
-        description = stringResource(id = description),
-        icon = icon,
-        isSelected = selected,
-        onClick = onClick,
-        modifier = modifier,
-        preview = {
-            when (mode) {
-                ThemeMode.LIGHT -> LightModeThumbnail(Modifier.fillMaxWidth())
-                ThemeMode.DARK -> DarkModeThumbnail(Modifier.fillMaxWidth())
-                ThemeMode.FOLLOW_SYSTEM -> SystemModeThumbnail(Modifier.fillMaxWidth())
-            }
-        },
-    )
 }

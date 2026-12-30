@@ -24,11 +24,10 @@ import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.snapshotFlow
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.AnalyticsReporter
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenVisit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ItemListExposureConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.ScreenVisitTracker
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.flow.debounce
@@ -38,7 +37,7 @@ import kotlinx.coroutines.flow.debounce
  * event with an `items` array.
  *
  * Each item the list shows takes `Modifier.trackExposure(exposure, item)`. An item counts as seen
- * once at least half of it has stayed on screen for [SETTLE_MILLIS], so a row a fast scroll passes
+ * once at least half of it has stayed on screen for [ItemListExposureConstants.SETTLE_MILLIS], so a row a fast scroll passes
  * over does not count. Seen items are sent together, one event for the items that appeared at
  * once, and each item at most once per visit of the screen around it: scrolling back, recomposing,
  * rotating or the screen animating does not send it again. A new visit, such as coming back from
@@ -77,28 +76,11 @@ class ItemListExposure internal constructor(
             .sortedBy { item -> item.index ?: Int.MAX_VALUE }
         if (fresh.isEmpty()) return
         reported += fresh.map { item -> item.itemId }
-        telemetry.logEvent(
-            AnalyticsEvent(
-                name = VIEW_ITEM_LIST,
-                params = mapOf(
-                    ITEM_LIST_ID to AnalyticsValue.Str(itemListId),
-                    ITEM_LIST_NAME to AnalyticsValue.Str(itemListName),
-                ),
-                items = fresh.map { item -> item.copy(itemListId = itemListId, itemListName = itemListName) },
-            ),
+        telemetry.logViewItemList(
+            itemListId = itemListId,
+            itemListName = itemListName,
+            items = fresh.map { item -> item.copy(itemListId = itemListId, itemListName = itemListName) },
         )
-    }
-
-    companion object {
-        /** How long an item must stay at least half on screen to count as seen. */
-        const val SETTLE_MILLIS: Long = 1_000L
-
-        /** The share of an item that must be on screen for it to count as visible. */
-        const val MIN_VISIBLE_FRACTION: Float = 0.5f
-
-        private const val VIEW_ITEM_LIST: String = "view_item_list"
-        private const val ITEM_LIST_ID: String = "item_list_id"
-        private const val ITEM_LIST_NAME: String = "item_list_name"
     }
 }
 
@@ -122,7 +104,7 @@ fun rememberItemListExposure(itemListId: String, itemListName: String = itemList
     }
     LaunchedEffect(exposure, telemetry, visit?.visitNumber) {
         snapshotFlow { exposure.visible.values.toList() }
-            .debounce(ItemListExposure.SETTLE_MILLIS)
+            .debounce(ItemListExposureConstants.SETTLE_MILLIS)
             .collect { items -> exposure.report(items, telemetry) }
     }
     return exposure

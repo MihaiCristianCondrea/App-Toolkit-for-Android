@@ -21,9 +21,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.excepti
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.developerOptionsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
@@ -104,6 +104,7 @@ class DeveloperOptionsViewModelTest {
             assertTrue(viewModel.messages.value.isEmpty())
         }
 
+    /** The failure is a crash-report breadcrumb, never an analytics event. */
     @Test
     fun `a failed save keeps settings and shows an error without a success event, then retries`() =
         runTest(context = dispatcherExtension.testDispatcher) {
@@ -118,7 +119,6 @@ class DeveloperOptionsViewModelTest {
             assertTrue(viewModel.messages.value.single().isError)
             assertTrue(savedEvents().isEmpty())
             assertEquals(1, telemetry.viewModelErrors.size)
-            // The failure is a crash-report breadcrumb, never an analytics event.
             assertTrue(telemetry.loggedEvents.none { it.name == "vm_op_error" })
             val error = telemetry.failedOperations().single()
             assertEquals("layout", error.attributes[SettingsAnalytics.Params.SETTING])

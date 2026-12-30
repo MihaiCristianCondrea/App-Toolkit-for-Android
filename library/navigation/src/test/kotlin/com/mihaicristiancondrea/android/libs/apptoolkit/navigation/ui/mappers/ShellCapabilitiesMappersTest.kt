@@ -54,8 +54,8 @@ class ShellCapabilitiesMappersTest {
 
     private val icon = IconSource.Vector(Icons.Outlined.Home)
 
+    /** The builder registers the reified type, so each tab needs its concrete key type. */
     private fun ShellGraphBuilder.tabs(count: Int) {
-        // The builder registers the reified type, so each tab needs its concrete key type.
         if (count >= 1) tab(First, 0, icon) {}
         if (count >= 2) tab(Second, 0, icon) {}
         if (count >= 3) tab(Third, 0, icon) {}

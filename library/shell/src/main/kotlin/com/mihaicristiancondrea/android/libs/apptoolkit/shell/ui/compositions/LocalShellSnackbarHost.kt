@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellSnackbarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.states.ShellSnackbarHost
 
 /** The shell's snackbar host while inside `ShellHost`, null outside it. */
 internal val LocalShellSnackbarHost = staticCompositionLocalOf<ShellSnackbarHost?> { null }

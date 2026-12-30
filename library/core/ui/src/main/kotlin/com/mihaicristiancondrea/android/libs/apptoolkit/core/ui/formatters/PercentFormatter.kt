@@ -18,16 +18,21 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.formatters
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.platform.LocalConfiguration
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.formatters.formatPercent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.formatters.formatShare
 
 /** [percent] the way the app's language writes it, such as `42%`, `42 %` or `%42`. */
 @Composable
-fun formatPercent(percent: Int): String =
-    formatPercent(percent = percent, locale = LocalConfiguration.current.locales[0])
+fun formatPercent(percent: Int): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(percent, locale) { formatPercent(percent = percent, locale = locale) }
+}
 
 /** A share from 0 to 1 as a percentage in the app's language, with one decimal below 1%. */
 @Composable
-fun formatShare(share: Float): String =
-    formatShare(share = share, locale = LocalConfiguration.current.locales[0])
+fun formatShare(share: Float): String {
+    val locale = LocalConfiguration.current.locales[0]
+    return remember(share, locale) { formatShare(share = share, locale = locale) }
+}

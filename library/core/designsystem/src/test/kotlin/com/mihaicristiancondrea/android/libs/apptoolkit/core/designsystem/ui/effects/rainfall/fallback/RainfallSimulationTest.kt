@@ -17,11 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.rainfall.fallback
 
-import kotlin.random.Random
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.random.Random
 
 class RainfallSimulationTest {
 
@@ -135,9 +135,9 @@ class RainfallSimulationTest {
         assertFalse(showery.intensity > 1f)
     }
 
+    /** Without drops only the waves move, for two hours of 50 ms frames. */
     @Test
     fun `the wind stays smooth however long the rain falls`() {
-        // No drops, so only the waves move: two hours of 50ms frames.
         val rain = simulation(RainfallFallbackStyle(density = 0f, gusts = 1f))
         var previous = rain.windSlant
         var largestStep = 0f

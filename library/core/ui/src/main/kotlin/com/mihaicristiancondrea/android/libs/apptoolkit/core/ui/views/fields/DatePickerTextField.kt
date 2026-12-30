@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields
 
-import android.content.res.Configuration
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -44,18 +43,23 @@ import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalHapticFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.DatePickerDialog
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import java.text.DateFormat
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
-import java.util.Date
-import java.util.Locale
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resolveDisplayLocale
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.parseIsoDateToLocalMillis
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dialogs.DatePickerDialog
+import java.text.DateFormat
+import java.util.Date
 
+/**
+ * A field that shows a date in the app's language and opens a date picker when it is tapped.
+ *
+ * @param dateMillis The date, in milliseconds since the epoch.
+ * @param onDateSelected Receives the start of the chosen day, on this device's clock.
+ * @param ga4Event Logged when the picker opens.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DatePickerTextField(
@@ -128,16 +132,3 @@ fun DatePickerTextField(
         )
     }
 }
-
-internal fun resolveDisplayLocale(configuration: Configuration): Locale =
-    configuration.locales.takeUnless { it.isEmpty }?.get(0) ?: Locale.getDefault()
-
-internal fun parseIsoDateToLocalMillis(
-    dateString: String,
-    zone: ZoneId = ZoneId.systemDefault(),
-): Long? = runCatching {
-    LocalDate.parse(dateString, DateTimeFormatter.ISO_LOCAL_DATE)
-        .atStartOfDay(zone)
-        .toInstant()
-        .toEpochMilli()
-}.getOrNull()

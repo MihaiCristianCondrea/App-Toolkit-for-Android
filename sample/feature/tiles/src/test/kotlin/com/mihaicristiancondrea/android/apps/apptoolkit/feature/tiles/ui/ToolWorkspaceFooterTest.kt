@@ -36,7 +36,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotDisplayed
 import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.unit.dp
@@ -108,6 +108,7 @@ class ToolWorkspaceFooterTest {
         assertEquals(listOf(1), revealed)
     }
 
+    /** While the catalogue is still loading, stay at the top and keep the request pending. */
     @Test fun delayedFooterAvailabilityWaitsForContentAndScrollsIntoView() {
         var pendingRequest by mutableIntStateOf(value = 1)
         var footerAvailable by mutableStateOf<Boolean?>(value = null)
@@ -144,7 +145,6 @@ class ToolWorkspaceFooterTest {
         }
         compose.waitForIdle()
 
-        // While the catalogue is still loading, stay at the top and keep the request pending.
         compose.onNodeWithTag(testTag = "row_0").assertIsDisplayed()
         compose.onNodeWithTag(testTag = "footer").assertDoesNotExist()
         assertEquals(emptyList(), revealed)
@@ -224,7 +224,6 @@ class ToolWorkspaceFooterTest {
         compose.onNodeWithTag(testTag = "footer").assertIsDisplayed()
         assertEquals(listOf(1), revealed)
 
-        // Scroll back to the top and send a second widget request.
         compose.onNode(matcher = hasScrollAction()).performScrollToNode(matcher = hasTestTag(testTag = "row_0"))
         compose.waitForIdle()
         compose.onNodeWithTag(testTag = "row_0").assertIsDisplayed()
@@ -236,6 +235,11 @@ class ToolWorkspaceFooterTest {
         assertEquals(listOf(1, 2), revealed)
     }
 
+    /**
+     * Late content above the footer (such as a native ad) should not push More apps off-screen.
+     *
+     * Once the user scrolls away, further layout growth must not pull them back down.
+     */
     @Test fun lateContentAboveFooterKeepsFooterVisibleUntilUserScrollsAway() {
         var pendingRequest by mutableIntStateOf(value = 1)
         var adLoaded by mutableStateOf(value = false)
@@ -279,12 +283,10 @@ class ToolWorkspaceFooterTest {
         compose.onNodeWithTag(testTag = "footer").assertIsDisplayed()
         assertEquals(listOf(1), revealed)
 
-        // Late content above the footer (such as a native ad) should not push More apps off-screen.
         compose.runOnIdle { adLoaded = true }
         compose.waitForIdle()
         compose.onNodeWithTag(testTag = "footer").assertIsDisplayed()
 
-        // Once the user scrolls away, further layout growth must not pull them back down.
         compose.onNode(matcher = hasScrollAction()).performScrollToNode(matcher = hasTestTag(testTag = "row_0"))
         compose.waitForIdle()
         compose.onNodeWithTag(testTag = "row_0").assertIsDisplayed()

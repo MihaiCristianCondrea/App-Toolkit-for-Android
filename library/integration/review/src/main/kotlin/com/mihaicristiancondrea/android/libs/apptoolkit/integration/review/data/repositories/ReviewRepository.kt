@@ -39,4 +39,14 @@ interface ReviewRepository {
 
     /** Attempts to launch the in-app review flow. */
     suspend fun launchReview(activity: Activity): Boolean
+
+    /**
+     * Runs [block] once no other request is running, and returns its result.
+     *
+     * A request reads the session count, launches the flow and stores that the person was asked. An
+     * automatic and a requested review that overlap would both read the count before either stores it,
+     * so an implementation holds one lock for all of them, for example with a `Mutex`. [block] never
+     * calls this function again.
+     */
+    suspend fun <T> withRequestLock(block: suspend () -> T): T
 }

@@ -18,19 +18,21 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
 import androidx.activity.ComponentActivity
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.Density
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsSectionConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.moreAppsAvailability
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import kotlinx.collections.immutable.persistentListOf
@@ -113,7 +115,7 @@ class MoreAppsSectionTest {
         compose.onNodeWithContentDescription("View all apps on Google Play").performClick()
 
         assertEquals(1, viewAll)
-        assertEquals("https://play.google.com/store/apps/dev?id=5390214922640123642", DeveloperPageUrl)
+        assertEquals("https://play.google.com/store/apps/dev?id=5390214922640123642", MoreAppsSectionConstants.DEVELOPER_PAGE_URL)
     }
 
     @Test

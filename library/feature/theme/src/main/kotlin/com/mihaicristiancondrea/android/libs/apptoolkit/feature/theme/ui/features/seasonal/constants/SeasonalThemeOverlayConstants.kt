@@ -17,7 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.constants
 
-/** Values `SeasonalThemeManager` and `SeasonalThemeOverlay` share about the overlay view. */
+/** Values `SeasonalThemeInstaller` and `SeasonalThemeOverlay` share about the overlay view. */
 internal object SeasonalThemeOverlayConstants {
     /** Marks the overlay view the manager adds, so it is added once per activity. */
     const val OVERLAY_TAG: String =

@@ -20,9 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.models
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.about.ui.contracts.AboutItemAction
 
-/**
- * Represents an entry displayed on the About screen.
- */
+/** One entry of the About screen. */
 sealed interface AboutItem {
     /** Unique, stable identifier used for LazyColumn item keys and analytics. */
     val key: String

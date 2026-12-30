@@ -79,6 +79,7 @@ class RepositoryConventionsTest {
 
     private fun File.invariantPath(): String = path.replace(File.separatorChar, '/')
 
+    /** Matches prefixed repository class names too, which a literal `class RepositoryImpl` would miss. */
     private fun File.relativePath(): String = relativeTo(repositoryRoot).invariantPath()
 
     private companion object {
@@ -89,7 +90,6 @@ class RepositoryConventionsTest {
 
         const val REPOSITORY_IMPL = "RepositoryImpl"
 
-        // Match prefixed repository class names; a literal `class RepositoryImpl` would miss them.
         val REPOSITORY_IMPL_DECLARATION = Regex("""class\s+\w*RepositoryImpl\b""")
         const val SETTINGS_FILE = "settings.gradle.kts"
 

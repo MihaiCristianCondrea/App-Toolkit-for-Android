@@ -14,7 +14,6 @@
             android:viewportWidth="24"
             android:viewportHeight="24">
 
-            <!-- Left Bar -->
             <path
                 android:name="bar_left"
                 android:pathData="M 6,19 L 6,7"
@@ -22,7 +21,6 @@
                 android:strokeWidth="3"
                 android:strokeLineCap="round" />
 
-            <!-- Center Bar -->
             <path
                 android:name="bar_center"
                 android:pathData="M 12,19 L 12,4"
@@ -30,7 +28,6 @@
                 android:strokeWidth="3"
                 android:strokeLineCap="round" />
 
-            <!-- Right Bar -->
             <path
                 android:name="bar_right"
                 android:pathData="M 18,19 L 18,10"
@@ -40,7 +37,6 @@
         </vector>
     </aapt:attr>
 
-    <!-- Left Bar Animation -->
     <target android:name="bar_left">
         <aapt:attr name="android:animation">
             <objectAnimator
@@ -58,7 +54,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Center Bar Animation -->
     <target android:name="bar_center">
         <aapt:attr name="android:animation">
             <objectAnimator
@@ -76,7 +71,6 @@
         </aapt:attr>
     </target>
 
-    <!-- Right Bar Animation -->
     <target android:name="bar_right">
         <aapt:attr name="android:animation">
             <objectAnimator

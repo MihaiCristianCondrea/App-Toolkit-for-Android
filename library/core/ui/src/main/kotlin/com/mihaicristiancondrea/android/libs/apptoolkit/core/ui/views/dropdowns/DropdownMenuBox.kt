@@ -43,6 +43,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import kotlinx.collections.immutable.ImmutableList
 
+/**
+ * A field that shows the chosen one of a few [options] and opens a menu with all of them.
+ *
+ * @param ga4Event Logged when the menu opens or closes and when an option is chosen.
+ */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun DropdownMenuBox(

@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.constants
 
+/** The app store a review is written in. */
 object StoreConstants {
     const val PLAY_STORE_PACKAGE: String = "com.android.vending"
 }

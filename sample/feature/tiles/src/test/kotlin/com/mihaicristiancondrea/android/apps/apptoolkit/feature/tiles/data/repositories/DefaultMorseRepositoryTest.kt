@@ -125,13 +125,16 @@ class DefaultMorseRepositoryTest {
         repository.stop()
     }
 
+    /**
+     * The Flash Dimmer and its tile stop Morse before every level change; that must not switch the
+     * torch off.
+     */
     @Test
     fun `stopping with nothing playing leaves the torch alone`() = runTest {
         val dispatcher = StandardTestDispatcher(testScheduler)
         val torch = MorseRecordingTorchRepository()
         val repository = DefaultMorseRepository(torch, TestDispatchers(dispatcher))
 
-        // The Flash Dimmer and its tile stop Morse before every level change; that must not switch the torch off.
         repository.stop()
         runCurrent()
 

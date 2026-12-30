@@ -75,11 +75,11 @@ class ToolReviewReadinessTest {
         assertFalse(readiness.isReady.value)
     }
 
+    /** Readiness does not depend on telemetry, so it is tracked with NoOpTelemetryRepository. */
     @Test
     fun `meaningful use inside a sheet becomes ready only after dismissing the sheet`() {
         val readiness = ToolReviewReadiness()
         val sheets = OpenToolSheets(reviewReadiness = readiness)
-        // Independent of Firebase / telemetry: uses NoOpTelemetryRepository.
         val tracker = ToolUsageTracker(
             telemetryRepository = NoOpTelemetryRepository,
             toolId = ToolkitTileIds.UNIT_CONVERTER,

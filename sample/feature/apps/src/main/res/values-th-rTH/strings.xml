@@ -41,10 +41,8 @@
     <string name="more_apps_title">แอปอื่นๆ</string>
     <string name="more_apps_view_all">ดูทั้งหมด</string>
     <string name="more_apps_view_all_description">ดูแอปทั้งหมดใน Google Play</string>
-    <string name="more_apps_google_play">Google Play</string>
     <string name="more_apps_open">เปิด</string>
     <string name="more_apps_empty">ไม่มีแอปให้ใช้ในขณะนี้</string>
-    <string name="more_apps_store_action_description">เปิด %1$s ใน Google Play</string>
     <string name="more_apps_open_action_description">เปิด %1$s</string>
     <string name="more_apps_open_details">เปิดรายละเอียด</string>
     <string name="more_apps_details_action_description">เปิดรายละเอียด: %1$s</string>

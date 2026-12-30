@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.ui.compositions
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -29,7 +28,7 @@ import org.koin.core.context.GlobalContext
  * The [RequestInAppReviewUseCase] consumed by automatic in-app review UI effects.
  *
  * `ProvideAppToolkit` sets it at the library composition root, or callers using this module
- * standalone can supply it with [ProvideRequestInAppReview]. When nothing provides it, such as in a
+ * standalone can provide it themselves. When nothing provides it, such as in a
  * preview or an app without the review integration installed, it is null and effects remain
  * inactive.
  *
@@ -37,27 +36,6 @@ import org.koin.core.context.GlobalContext
  */
 val LocalRequestInAppReview: ProvidableCompositionLocal<RequestInAppReviewUseCase?> =
     staticCompositionLocalOf { null }
-
-/**
- * Provides [requestInAppReview] as [LocalRequestInAppReview] to [content].
- *
- * By default it preserves an outer [LocalRequestInAppReview] binding, or resolves the app's Koin
- * binding when available. Without either, such as in previews or tests without Koin, it provides
- * null instead of failing.
- *
- * @param requestInAppReview The use case to provide, or null when in-app reviews are unavailable.
- * @param content The composable hierarchy that reads [LocalRequestInAppReview].
- */
-@Composable
-fun ProvideRequestInAppReview(
-    requestInAppReview: RequestInAppReviewUseCase? = rememberRequestInAppReview(),
-    content: @Composable () -> Unit,
-) {
-    CompositionLocalProvider(
-        LocalRequestInAppReview provides requestInAppReview,
-        content = content,
-    )
-}
 
 /**
  * Resolves the [RequestInAppReviewUseCase] to provide at a composition root: the outer

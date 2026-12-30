@@ -54,6 +54,11 @@ internal object ToolkitTileCatalogue {
             tile(ToolkitTileIds.REACTION_TEST),
         )),
     )
+
+    /** Each tool's section, such as `sensors` or `chance`, by tool. */
+    val CATEGORY_IDS: Map<String, String> = CATEGORIES
+        .flatMap { category -> category.tiles.map { tile -> tile.id to category.id } }
+        .toMap()
 }
 
 private fun tile(

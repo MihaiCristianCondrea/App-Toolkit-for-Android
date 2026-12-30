@@ -34,13 +34,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedD
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
-import kotlinx.collections.immutable.ImmutableList
-import kotlinx.collections.immutable.persistentListOf
-import kotlinx.coroutines.flow.MutableStateFlow
 
 class ToolkitTilesAnalyticsTest {
 
@@ -114,6 +114,7 @@ class ToolkitTilesAnalyticsTest {
         assertTrue(telemetryRepository.loggedEvents.isEmpty(), telemetryRepository.loggedEvents.toString())
     }
 
+    /** A new catalogue with the same number of tiles in the panel arrives too. */
     @Test
     fun `the tiles in Quick Settings are a user property, set again only when their number changes`() {
         val scheduler = dispatcherExtension.testDispatcher.scheduler
@@ -129,7 +130,6 @@ class ToolkitTilesAnalyticsTest {
         assertEquals("0", telemetryRepository.userProperties[ToolGa4Contract.UserProperty.QS_TILES_ADDED])
 
         telemetryRepository.userProperties.clear()
-        // A new catalogue with the same number of tiles in the panel.
         categories.value = measureWith(ToolkitTileStatus.NotAdded)
         scheduler.advanceUntilIdle()
         assertTrue(telemetryRepository.userProperties.isEmpty(), "the same number is not set again")

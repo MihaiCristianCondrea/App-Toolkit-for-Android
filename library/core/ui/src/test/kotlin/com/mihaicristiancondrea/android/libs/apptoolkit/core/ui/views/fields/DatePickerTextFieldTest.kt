@@ -26,17 +26,19 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import java.text.DateFormat
-import java.time.LocalDate
-import java.time.ZoneId
-import java.util.Date
-import java.util.Locale
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resolveDisplayLocale
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.parseIsoDateToLocalMillis
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
+import java.text.DateFormat
+import java.time.LocalDate
+import java.time.ZoneId
+import java.util.Date
+import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [36])

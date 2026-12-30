@@ -20,16 +20,18 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.loc
 import androidx.datastore.core.CorruptionException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.exceptions.StorageException
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.storageCall
-import java.io.IOException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.test.runTest
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Test
+import java.io.IOException
 
-// The SQLite exceptions are android.jar stubs that throw when constructed in a JVM test, so the
-// mapping is covered here through the DataStore and I/O cases.
+/**
+ * The SQLite exceptions are android.jar stubs that throw when constructed in a JVM test, so the
+ * mapping is covered here through the DataStore and I/O cases.
+ */
 class StorageExceptionMappersTest {
 
     @Test

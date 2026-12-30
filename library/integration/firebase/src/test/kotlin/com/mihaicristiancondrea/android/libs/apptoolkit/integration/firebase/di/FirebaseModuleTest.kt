@@ -23,23 +23,29 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import io.mockk.mockk
-import kotlin.test.assertEquals
-import kotlin.test.assertIs
 import org.junit.jupiter.api.Test
 import org.koin.android.ext.koin.androidContext
 import org.koin.dsl.bind
 import org.koin.dsl.koinApplication
 import org.koin.dsl.module
+import kotlin.test.assertEquals
+import kotlin.test.assertIs
 
 class FirebaseModuleTest {
 
+    /**
+     * The Test Lab check reads a system setting through it; on the JVM that read fails, which
+     * counts as not Test Lab.
+     *
+     * FirebaseApp is not initialized on JVM, so FirebaseTelemetryRepository fails closed while
+     * ObservedTelemetryRepository still forwards events to bound observers.
+     */
     @Test
     fun `firebaseModule wraps FirebaseTelemetryRepository in ObservedTelemetryRepository and notifies observers`() {
         val observedEvents = mutableListOf<AnalyticsEvent>()
         val observedScreens = mutableListOf<Pair<String, String?>>()
 
         val app = koinApplication {
-            // The Test Lab check reads a system setting through it; on the JVM that read fails, which counts as not Test Lab.
             androidContext(mockk<Context>(relaxed = true))
             modules(
                 firebaseModule,
@@ -63,8 +69,6 @@ class FirebaseModuleTest {
             val repository = app.koin.get<TelemetryRepository>()
             assertIs<ObservedTelemetryRepository>(repository)
 
-            // FirebaseApp is not initialized on JVM, so FirebaseTelemetryRepository fails closed
-            // while ObservedTelemetryRepository still forwards events to bound observers.
             val event = AnalyticsEvent(name = "custom_event")
             repository.logEvent(event)
             repository.logScreenView(screenName = "HomeScreen", screenClass = "MainActivity")

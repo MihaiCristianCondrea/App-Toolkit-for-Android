@@ -19,9 +19,10 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.d
 
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.constants.GithubIssueMarkdownConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.mappers.toDeviceInfoFields
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.ExtraInfo
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportDeviceInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.Report
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.remote.formatters.formatMarkdownTable
 
 internal fun Report.toGithubIssueBody(): String = buildString {
     append(GithubIssueMarkdownConstants.DESCRIPTION_HEADING)
@@ -63,18 +64,3 @@ private fun formatExtraInfoTable(extraInfo: ExtraInfo): String {
     if (extraInfo.values.isEmpty()) return ""
     return formatMarkdownTable(rows = extraInfo.values.entries.map { (key, value) -> key to value })
 }
-
-private fun formatMarkdownTable(rows: List<Pair<String, String>>): String = buildString {
-    append(GithubIssueMarkdownConstants.TABLE_HEADER)
-    append(GithubIssueMarkdownConstants.TABLE_DIVIDER)
-    rows.forEach { (label, value) ->
-        append("| ${escapeTableCell(value = label)} | ${escapeTableCell(value = value)} |\n")
-    }
-}
-
-/** Keeps pipes and line breaks inside a value from breaking the Markdown table row. */
-private fun escapeTableCell(value: String): String = value
-    .replace(oldValue = "|", newValue = "\\|")
-    .replace(oldValue = "\r\n", newValue = "<br>")
-    .replace(oldValue = "\n", newValue = "<br>")
-    .replace(oldValue = "\r", newValue = "<br>")

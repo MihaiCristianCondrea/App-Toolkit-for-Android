@@ -64,10 +64,10 @@ class ScreenVisitTrackerTest {
         assertEquals(listOf("no_data", "error"), states())
     }
 
+    /** A cancelled back gesture or a dismissed overlay: paused, then resumed, never left. */
     @Test
     fun `resuming again within a visit reports nothing`() {
         tracker.onResumed(error, telemetry)
-        // A cancelled back gesture or a dismissed overlay: paused, then resumed, never left.
         tracker.onResumed(error, telemetry)
 
         assertEquals(1, views())
@@ -85,9 +85,9 @@ class ScreenVisitTrackerTest {
         assertEquals(listOf("error", "error"), states())
     }
 
+    /** A screen that is composed but not yet resumed is in an entering transition. */
     @Test
     fun `a status before the visit starts waits for it`() {
-        // Composed but not yet resumed: an entering transition.
         tracker.onStatus(error, telemetry)
         assertEquals(0, views())
         assertEquals(emptyList<String>(), states())
@@ -119,10 +119,10 @@ class ScreenVisitTrackerTest {
         assertEquals(listOf("error"), states())
     }
 
+    /** The tracker lives in the destination's ViewModelStore, which process death clears. */
     @Test
     fun `after process death the return is a new visit`() {
         tracker.onResumed(success, telemetry)
-        // The tracker lives in the destination's ViewModelStore, which process death clears.
         ScreenVisitTracker(screen).onResumed(success, telemetry)
 
         assertEquals(2, views())

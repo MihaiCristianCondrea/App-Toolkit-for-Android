@@ -30,17 +30,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.painterResource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconLoopTrigger
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.shouldLoopIcon
 
 /**
  * Renders a single [IconSource] exactly as described: a Compose [ImageVector], a static
  * drawable/vector resource, a runtime bitmap, or one frame state of an animated source.
  *
- * This composable is intentionally stateless. Deciding *which* icon a navigation item shows,
- * and whether an AVD currently rests on its first or last frame, is the job of
- * [AnimatedIcon].
+ * It keeps no state: [AnimatedIcon] decides which icon a selected item shows and on which frame an
+ * animated one rests.
  *
  * @param icon The [IconSource] to display.
  * @param contentDescription Optional description of the icon for accessibility.

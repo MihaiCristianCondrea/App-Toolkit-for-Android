@@ -23,6 +23,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.da
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.FiledIssueReport
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportHistory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.data.models.IssueReportRefusal
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.transformers.normalizedReportText
 import java.io.IOException
 import java.security.MessageDigest
 
@@ -87,17 +88,9 @@ class DefaultIssueReportHistoryRepository(
      * whitespace collapsed, then hashed so the text itself is never stored.
      */
     private fun fingerprint(title: String, description: String): String {
-        val normalized = "${normalizeText(text = title)}\n${normalizeText(text = description)}"
+        val normalized = "${title.normalizedReportText()}\n${description.normalizedReportText()}"
         return MessageDigest.getInstance(IssueReportHistoryConstants.HASH_ALGORITHM)
             .digest(normalized.toByteArray(charset = Charsets.UTF_8))
             .joinToString(separator = "") { byte -> "%02x".format(byte) }
-    }
-
-    private fun normalizeText(text: String): String =
-        text.trim().lowercase().replace(regex = Whitespace, replacement = " ")
-
-    companion object {
-
-        private val Whitespace = Regex(pattern = """\s+""")
     }
 }

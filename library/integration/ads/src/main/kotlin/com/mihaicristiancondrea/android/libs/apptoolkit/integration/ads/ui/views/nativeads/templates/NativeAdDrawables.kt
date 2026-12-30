@@ -35,6 +35,7 @@ import android.view.ViewOutlineProvider
 fun pathDrawable(color: Int, path: Path, sourceSize: Float): ShapeDrawable =
     ShapeDrawable(PathShape(path, sourceSize, sourceSize)).apply { paint.color = color }
 
+/** A solid rectangle with round corners. */
 fun roundedDrawable(color: Int, radiusPx: Int): GradientDrawable = GradientDrawable().apply {
     shape = GradientDrawable.RECTANGLE
     cornerRadius = radiusPx.toFloat()
@@ -47,6 +48,7 @@ fun ovalDrawable(color: Int): GradientDrawable = GradientDrawable().apply {
     setColor(color)
 }
 
+/** Clips a view to round corners. The view also needs `clipToOutline`. */
 fun roundedOutline(radiusPx: Int): ViewOutlineProvider = object : ViewOutlineProvider() {
     override fun getOutline(view: View, outline: Outline) {
         outline.setRoundRect(0, 0, view.width, view.height, radiusPx.toFloat())

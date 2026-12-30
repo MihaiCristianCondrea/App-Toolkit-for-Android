@@ -36,33 +36,21 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.transitions.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 
 /**
- * A top app bar for the main screen of the application.
+ * The app bar of an app's main screen: a menu button, an optional title and actions.
  *
- * It includes the application title, a navigation icon, and route-specific actions.
- * The "Support Us" overflow item is rendered only when the host supplies [onSupportClick], so this
- * module stays free of any dependency on a support feature. Hosts can disable that action entirely
- * and provide their destination's own actions instead. The navigation icon's action is
- * configurable.
+ * The Support entry of its "More options" menu shows only when the host passes [onSupportClick], so
+ * this module needs no support feature.
  *
- * @param title is the optional title that can be provided by the host app
- * @param centerTitle Whether the title is centered in the bar. Off by default, which keeps the
- * Material small top app bar; on, the bar becomes a centre-aligned one instead.
- * @param navigationIcon The [ImageVector] to be displayed as the navigation icon.
- * @param onNavigationIconClick A lambda to be executed when the navigation icon is clicked.
- * @param onSupportClick Host callback that opens Support. The overflow action is hidden when it
- * is null, so hosts without a support surface get no dead menu entry.
- * @param showSupportAction Whether to render the Support overflow action when a callback exists.
- * @param actions Additional destination-owned app bar actions.
- * @param scrollBehavior A [TopAppBarScrollBehavior] to be applied to the top app bar,
- * which defines its behavior when content is scrolled.
- * @param navigationButtonStyle Button style for the navigation icon; defaults to standard icon button ([GeneralButtonStyle.Text]).
- * @param supportActionStyle Button style for the Support overflow action; defaults to standard icon button ([GeneralButtonStyle.Text]).
+ * @param centerTitle Whether the title is centred in the bar instead of beside the menu button.
+ * @param showSupportAction Whether the Support entry shows when [onSupportClick] is given.
+ * @param actions The destination's own actions.
  */
 @Composable
 fun MainTopAppBar(

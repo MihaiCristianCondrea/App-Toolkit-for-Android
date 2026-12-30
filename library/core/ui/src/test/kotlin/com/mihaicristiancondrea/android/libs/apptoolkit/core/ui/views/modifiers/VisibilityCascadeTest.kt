@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.VisibilityCascade
 import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 

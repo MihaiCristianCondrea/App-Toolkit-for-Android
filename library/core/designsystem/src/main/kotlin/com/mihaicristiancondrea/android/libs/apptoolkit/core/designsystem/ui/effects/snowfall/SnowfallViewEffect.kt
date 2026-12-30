@@ -33,7 +33,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.vie
  * [targetView] on Android 13 and later when hardware acceleration is active.
  *
  * Because the shader runs on [targetView] itself, AOSP's atmospheric range conversion, subtle
- * frost tint, and five parallax snow layers composite cleanly over the rendered UI pixels while
+ * frost tint, and five parallax snow layers are drawn over the rendered UI pixels while
  * leaving touch dispatch, focus, and accessibility untouched.
  *
  * The frame loop follows Compose's frame clock, pauses automatically while the window is in the

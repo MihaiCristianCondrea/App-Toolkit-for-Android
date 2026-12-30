@@ -33,8 +33,4 @@ data class RulerSettings(
     val countFromEnd: Boolean = false,
     val inchDivisions: Int = 16,
     val advanced: Boolean = false,
-) {
-    companion object {
-        val InchDivisions: List<Int> = listOf(8, 16, 32)
-    }
-}
+)

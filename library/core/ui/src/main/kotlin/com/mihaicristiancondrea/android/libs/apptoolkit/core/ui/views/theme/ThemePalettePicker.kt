@@ -19,67 +19,47 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme
 
 import android.content.Context
 import android.os.Build
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.DynamicPaletteVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isChristmasSeason
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isHalloweenSeason
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.applyDynamicVariant
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemePreferencesState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalDefaultThemePalette
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.toSwatchColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.WallpaperSwatchColors
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.WallpaperColorOptionCard
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.applyDynamicVariant
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.dedupeStaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.transformers.filterSeasonalStaticPalettes
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePalettePickerConstants
-import java.time.LocalDate
-import java.time.ZoneId
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.effects.rememberScrolledToSelected
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.collections.immutable.toImmutableList
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ThemePaletteConstants
-
-private val PaletteTabTitles: ImmutableList<Int> = persistentListOf(R.string.wallpaper_colors, R.string.other_colors)
+import java.time.LocalDate
+import java.time.ZoneId
 
 /**
  * The color palette choice that the theme settings page and the onboarding theme page both show.
@@ -160,7 +140,7 @@ fun ThemePalettePicker(
     val initialPage: Int = if (supportsDynamicColors && isDynamicColors) ThemePaletteConstants.WALLPAPER_PAGE else ThemePaletteConstants.OTHER_PAGE
     val pagerState: PagerState = rememberPagerState(
         initialPage = initialPage,
-        pageCount = { PaletteTabTitles.size },
+        pageCount = { ThemePalettePickerConstants.TAB_TITLES.size },
     )
     LaunchedEffect(initialPage) {
         if (pagerState.currentPage != initialPage) {
@@ -235,118 +215,4 @@ fun ThemePalettePicker(
             )
         }
     }
-}
-
-/** The wallpaper and other colors tabs above the palette pager, which animate it to their page. */
-@Composable
-private fun PaletteTabs(
-    pagerState: PagerState,
-    onTabSelected: (page: Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val coroutineScope = rememberCoroutineScope()
-    SingleChoiceSegmentedButtonRow(modifier = modifier.fillMaxWidth()) {
-        PaletteTabTitles.forEachIndexed { page, title ->
-            SegmentedButton(
-                selected = pagerState.currentPage == page,
-                onClick = {
-                    onTabSelected(page)
-                    coroutineScope.launch { pagerState.animateScrollToPage(page) }
-                },
-                shape = SegmentedButtonDefaults.itemShape(index = page, count = PaletteTabTitles.size),
-            ) {
-                Text(
-                    text = stringResource(id = title),
-                    modifier = Modifier.padding(vertical = MaterialTheme.spacing.large),
-                )
-            }
-        }
-    }
-}
-
-/** The wallpaper color variants; [selectedVariant] is [ThemePalettePickerConstants.NO_SELECTION] while a static palette is on. */
-@Composable
-private fun DynamicPaletteRow(
-    swatches: ImmutableList<WallpaperSwatchColors>,
-    selectedVariant: Int,
-    state: LazyListState,
-    contentPadding: PaddingValues,
-    onSelected: (variant: Int) -> Unit,
-) {
-    LazyRow(
-        state = state,
-        contentPadding = contentPadding,
-        horizontalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.spacing.medium,
-            alignment = Alignment.CenterHorizontally,
-        ),
-    ) {
-        itemsIndexed(items = swatches, key = { index, _ -> index }) { index, colors ->
-            WallpaperColorOptionCard(
-                colors = colors,
-                selected = index == selectedVariant,
-                onClick = { onSelected(index) },
-            )
-        }
-    }
-}
-
-/**
- * The static palettes, with a badge on a holiday palette during its season. [selectedId] is null
- * while wallpaper colors are on.
- */
-@Composable
-private fun StaticPaletteRow(
-    options: ImmutableList<String>,
-    swatches: ImmutableList<WallpaperSwatchColors>,
-    selectedId: String?,
-    isChristmasSeason: Boolean,
-    isHalloweenSeason: Boolean,
-    state: LazyListState,
-    contentPadding: PaddingValues,
-    onSelected: (id: String, seasonal: Boolean) -> Unit,
-) {
-    LazyRow(
-        state = state,
-        contentPadding = contentPadding,
-        horizontalArrangement = Arrangement.spacedBy(
-            space = MaterialTheme.spacing.medium,
-            alignment = Alignment.CenterHorizontally,
-        ),
-    ) {
-        itemsIndexed(items = options, key = { _, id -> id }) { index, id ->
-            val seasonal: Boolean = (isChristmasSeason && id == StaticPaletteIds.CHRISTMAS) ||
-                (isHalloweenSeason && id == StaticPaletteIds.HALLOWEEN)
-            WallpaperColorOptionCard(
-                colors = swatches[index],
-                selected = id == selectedId,
-                showSeasonalBadge = seasonal,
-                onClick = { onSelected(id, seasonal) },
-            )
-        }
-    }
-}
-
-/**
- * A row state that opens with [selectedIndex] in view and then centers it, once, so a later pick
- * never scrolls the row under the finger. It waits for the row's first layout, which may be on a
- * pager page that is not composed yet. A negative [selectedIndex] leaves the row at its start.
- */
-@Composable
-private fun rememberScrolledToSelected(selectedIndex: Int): LazyListState {
-    val state: LazyListState = rememberLazyListState(
-        initialFirstVisibleItemIndex = selectedIndex.coerceAtLeast(0),
-    )
-    var centered: Boolean by rememberSaveable { mutableStateOf(selectedIndex < 0) }
-    LaunchedEffect(state) {
-        if (centered) return@LaunchedEffect
-        val item = snapshotFlow {
-            state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == selectedIndex }
-        }.filterNotNull().first()
-        val layoutInfo = state.layoutInfo
-        val center = (layoutInfo.viewportStartOffset + layoutInfo.viewportEndOffset) / 2f
-        state.scrollBy(item.offset + item.size / 2f - center)
-        centered = true
-    }
-    return state
 }

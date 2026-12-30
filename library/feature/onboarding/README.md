@@ -54,6 +54,8 @@ single<OnboardingPagesDataSource> { AppOnboardingPagesDataSource() }
 single { appOnboardingPageContents }
 ```
 
+`OnboardingPageKeys` in `data/constants` holds the keys of the pages most apps have, so analytics compares the same page across apps. A page only your app has brings its own key.
+
 A custom page without a renderer for its key draws nothing.
 
 ## Flow chart

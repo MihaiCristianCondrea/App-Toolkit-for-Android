@@ -34,7 +34,7 @@ import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -112,10 +112,12 @@ class AnimateVisibilityTest {
         assertTrue("Not fully shown once settled: ${shown()}", shown() > 0.98f)
     }
 
+    /**
+     * A lazy list or a pager deactivates an item that leaves the screen and reattaches the same
+     * nodes when it returns, which cancels an entrance still running.
+     */
     @Test
     fun `an element set aside halfway through its entrance enters again when it returns`() {
-        // A lazy list or a pager deactivates an item that leaves the screen and reattaches the same
-        // nodes when it returns, which cancels an entrance still running.
         var active by mutableStateOf(true)
         setContent {
             ReusableContentHost(active = active) { RedBox(Modifier.animateVisibility()) }

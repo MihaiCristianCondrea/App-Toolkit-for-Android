@@ -18,9 +18,9 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases
 
 import android.app.Activity
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewOutcome
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
@@ -30,7 +30,11 @@ import org.junit.jupiter.api.Test
 
 class ForceInAppReviewUseCaseTest {
 
-    private val reviewRepository = mockk<ReviewRepository>(relaxed = true)
+    private val reviewRepository = mockk<ReviewRepository>(relaxed = true) {
+        coEvery { withRequestLock(any<suspend () -> ReviewOutcome>()) } coAnswers {
+            firstArg<suspend () -> ReviewOutcome>().invoke()
+        }
+    }
     private val useCase = ForceInAppReviewUseCase(reviewRepository = reviewRepository)
     private val host = object : ReviewHost {
         override val activity: Activity = mockk()
@@ -66,6 +70,15 @@ class ForceInAppReviewUseCaseTest {
 
         assertEquals(ReviewOutcome.Failed, outcome)
         coVerify(exactly = 1) { reviewRepository.launchReview(host.activity) }
+    }
+
+    @Test
+    fun `runs inside the repository's request lock`() = runTest {
+        coEvery { reviewRepository.withRequestLock(any<suspend () -> ReviewOutcome>()) } returns ReviewOutcome.Unavailable
+
+        assertEquals(ReviewOutcome.Unavailable, useCase(host = host))
+
+        coVerify(exactly = 0) { reviewRepository.isReviewAvailable(any()) }
     }
 }
 

@@ -102,7 +102,6 @@ class InAppReviewEffectTest {
         assertEquals(1, fakeRepo.incrementCalls)
         assertTrue(fakeRepo.promptedValue)
 
-        // Repeated recompositions and resumes within the same session must not request again.
         recompositionTrigger++
         compose.waitForIdle()
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
@@ -125,6 +124,7 @@ class InAppReviewEffectTest {
         assertTrue(telemetry.breadcrumbs.any { (message, _) -> message == "review_outcome" })
     }
 
+    /** Turning ready while Activity is already resumed immediately triggers the review request. */
     @Test
     fun `contextual review waits while shouldRequest is false and triggers when it becomes true while resumed`() {
         val fakeRepo = FakeReviewRepository(sessionCount = 3, hasPrompted = false, available = true, launchResult = true)
@@ -143,13 +143,11 @@ class InAppReviewEffectTest {
         assertEquals(0, fakeRepo.launchCalls)
         assertEquals(0, fakeRepo.incrementCalls)
 
-        // Turning ready while Activity is already resumed immediately triggers the review request.
         reviewReady = true
         compose.waitForIdle()
         assertEquals(1, fakeRepo.launchCalls)
         assertEquals(1, fakeRepo.incrementCalls)
 
-        // Toggling false -> true again in the same session must not repeat the request.
         reviewReady = false
         compose.waitForIdle()
         reviewReady = true
@@ -224,6 +222,7 @@ class InAppReviewEffectTest {
         sharedStore.clear()
     }
 
+    /** Stopping cancels pre-launch work without incrementing session count or reporting failure. */
     @Test
     fun `stopping activity cancels pre-launch request cleanly and allows retry on next resume`() {
         val availabilityGate = CompletableDeferred<Boolean>()
@@ -257,14 +256,12 @@ class InAppReviewEffectTest {
         compose.waitForIdle()
         assertEquals(1, availabilityCalls)
 
-        // Stopping cancels pre-launch work without incrementing session count or reporting failure.
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.waitForIdle()
         assertTrue(cancelled)
         assertEquals(0, fakeRepo.incrementCalls)
         assertTrue(telemetry.nonFatals.isEmpty())
 
-        // Returning to RESUMED retries cleanly and completes once.
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         assertEquals(2, availabilityCalls)
@@ -272,6 +269,7 @@ class InAppReviewEffectTest {
         assertEquals(1, fakeRepo.incrementCalls)
     }
 
+    /** Play review overlay pauses the Activity (STARTED) without stopping it. */
     @Test
     fun `pausing while play review overlay is active does not cancel in-flight launch`() {
         val launchGate = CompletableDeferred<Boolean>()
@@ -294,11 +292,9 @@ class InAppReviewEffectTest {
         compose.waitForIdle()
         assertEquals(1, fakeRepo.launchCalls)
 
-        // Play review overlay pauses the Activity (STARTED) without stopping it.
         compose.activityRule.scenario.moveToState(Lifecycle.State.STARTED)
         compose.waitForIdle()
 
-        // Review dialog completes while paused.
         launchGate.complete(true)
         compose.waitForIdle()
 
@@ -346,6 +342,7 @@ class InAppReviewEffectTest {
         assertTrue(telemetry.nonFatals.isEmpty())
     }
 
+    /** While update check is in flight, review must not launch. */
     @Test
     fun `review defers while in-app update flow is active and runs once update settles`() {
         val updateGate = CompletableDeferred<InAppUpdateResult>()
@@ -369,11 +366,9 @@ class InAppReviewEffectTest {
         }
         compose.waitForIdle()
 
-        // While update check is in flight, review must not launch.
         assertEquals(0, fakeReviewRepo.launchCalls)
         assertEquals(0, fakeReviewRepo.incrementCalls)
 
-        // Settling update to NotAvailable unblocks review immediately.
         updateGate.complete(InAppUpdateResult.NotAvailable)
         compose.waitForIdle()
 
@@ -494,5 +489,7 @@ class InAppReviewEffectTest {
             launchCalls++
             return launchResult
         }
+
+        override suspend fun <T> withRequestLock(block: suspend () -> T): T = block()
     }
 }

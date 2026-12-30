@@ -15,12 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 <resources>
-    <!--
-      Gives the seasonal overlay its own saved-state key. Compose keys a ComposeView's saved state by
-      its view id, and the activity's own setContent view has no id either, so without this the two
-      would share one key.
-    -->
     <item name="seasonal_theme_overlay" type="id" />
-    <!-- Marks a content view the seasonal overlay already watches for new content. -->
     <item name="seasonal_theme_overlay_watcher" type="id" />
 </resources>

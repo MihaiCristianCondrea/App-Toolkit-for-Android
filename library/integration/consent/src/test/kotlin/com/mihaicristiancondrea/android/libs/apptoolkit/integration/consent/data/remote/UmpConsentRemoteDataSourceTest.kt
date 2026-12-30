@@ -36,9 +36,6 @@ import io.mockk.mockkStatic
 import io.mockk.slot
 import io.mockk.unmockkAll
 import io.mockk.verify
-import kotlin.test.assertEquals
-import kotlin.test.assertFailsWith
-import kotlin.test.assertTrue
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.async
 import kotlinx.coroutines.launch
@@ -51,6 +48,9 @@ import kotlinx.coroutines.withTimeoutOrNull
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class UmpConsentRemoteDataSourceTest {
@@ -358,6 +358,7 @@ class UmpConsentRemoteDataSourceTest {
         assertTrue(request.await().isSuccess)
     }
 
+    /** UMP has not answered yet: its answer comes from the earlier session's consent. */
     @Test
     fun `ads are allowed right after the update is asked for when earlier consent holds`() = runTest {
         var update: ConsentInformation.OnConsentInfoUpdateSuccessListener? = null
@@ -372,7 +373,6 @@ class UmpConsentRemoteDataSourceTest {
         val request = async { runCatching { dataSource.requestConsent(host = host(), showIfRequired = true) } }
         runCurrent()
 
-        // UMP has not answered yet: its answer comes from the earlier session's consent.
         assertEquals(true, dataSource.canRequestAds.value)
         assertEquals(true, dataSource.isPrivacyOptionsRequired.value)
         update!!.onConsentInfoUpdateSuccess()

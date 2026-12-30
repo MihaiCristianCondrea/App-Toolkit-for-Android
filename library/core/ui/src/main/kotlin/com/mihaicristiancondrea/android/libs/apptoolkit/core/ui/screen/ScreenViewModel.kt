@@ -17,11 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenStateConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenStateConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.PersistentList
 import kotlinx.collections.immutable.persistentListOf
@@ -120,16 +120,10 @@ abstract class ScreenViewModel<S, E : Any>(initialState: S) : ViewModel() {
      * [block] again at once.
      */
     protected fun launchWhileSubscribed(block: suspend () -> Unit): Job = viewModelScope.launch {
-        WhileScreenSubscribed.command(mutableState.subscriptionCount)
+        ScreenStateConstants.WHILE_SCREEN_SUBSCRIBED.command(mutableState.subscriptionCount)
             .distinctUntilChanged()
             .collectLatest { command ->
                 if (command == SharingCommand.START) block()
             }
-    }
-
-    companion object {
-
-        private val WhileScreenSubscribed: SharingStarted =
-            SharingStarted.WhileSubscribed(stopTimeoutMillis = ScreenStateConstants.STOP_TIMEOUT_MILLIS)
     }
 }

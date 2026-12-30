@@ -34,13 +34,14 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toPath
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.wavyLineGeometry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.WavyLineGeometry
 
 /**
  * A horizontal divider drawn as the toolkit's wavy line, `il_wavy_line`.
  *
  * It fills the available width and adapts to whatever it is given. The wave scales with
  * [waveHeight], keeping the drawable's proportions, and its wavelength is stretched or squeezed
- * slightly so a whole number of half-waves fits the width. Both ends therefore finish cleanly on
+ * slightly so a whole number of half-waves fits the width. Both ends therefore end on
  * the centre line at any width, instead of the wave being cut off mid-curve.
  *
  * Like Material's `HorizontalDivider` it is decorative and adds nothing to the semantics tree.

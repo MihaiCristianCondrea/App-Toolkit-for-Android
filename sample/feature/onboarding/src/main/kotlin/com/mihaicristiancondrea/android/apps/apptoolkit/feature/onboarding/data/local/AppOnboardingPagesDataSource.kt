@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.onboarding.data.constants.OnboardingKeys
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.constants.OnboardingPageKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.local.OnboardingPagesDataSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.onboarding.data.models.OnboardingPages
@@ -29,20 +30,20 @@ class AppOnboardingPagesDataSource : OnboardingPagesDataSource {
     private val pages: OnboardingPages = OnboardingPages(
         pages = listOf(
             OnboardingPage.Info(
-                key = OnboardingKeys.WELCOME,
+                key = OnboardingPageKeys.WELCOME,
                 title = R.string.onboarding_welcome_title,
                 description = R.string.onboarding_welcome_description,
                 icon = R.drawable.ic_onboarding_welcome,
             ),
-            OnboardingPage.Custom(key = OnboardingKeys.THEME_OPTIONS),
+            OnboardingPage.Custom(key = OnboardingPageKeys.THEME_OPTIONS),
             OnboardingPage.Info(
                 key = OnboardingKeys.QUICK_SETTINGS,
                 title = R.string.onboarding_quick_settings_title,
                 description = R.string.onboarding_quick_settings_description,
                 icon = R.drawable.ic_onboarding_quick_settings,
             ),
-            OnboardingPage.Custom(key = OnboardingKeys.CRASHLYTICS_OPTIONS),
-            OnboardingPage.Custom(key = OnboardingKeys.ONBOARDING_COMPLETE),
+            OnboardingPage.Custom(key = OnboardingPageKeys.CRASHLYTICS_OPTIONS),
+            OnboardingPage.Custom(key = OnboardingPageKeys.ONBOARDING_COMPLETE),
         ),
     )
 

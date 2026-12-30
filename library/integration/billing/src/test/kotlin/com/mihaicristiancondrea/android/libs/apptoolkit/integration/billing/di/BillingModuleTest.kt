@@ -113,6 +113,11 @@ class BillingModuleTest {
         }
     }
 
+    /**
+     * While the scope is alive a successful setup starts recovering past purchases.
+     *
+     * A cancelled scope launches nothing, so a late setup callback queries nothing more.
+     */
     @Test
     fun `closing the graph ends the client connection and cancels the repository scope`() {
         val graph = createGraph()
@@ -123,7 +128,6 @@ class BillingModuleTest {
             .setResponseCode(BillingClient.BillingResponseCode.OK)
             .build()
 
-        // While the scope is alive a successful setup starts recovering past purchases.
         listener.onBillingSetupFinished(setupOk)
         verify(exactly = 1) { client.queryPurchasesAsync(any(), any()) }
         verify(exactly = 0) { client.endConnection() }
@@ -131,7 +135,6 @@ class BillingModuleTest {
         graph.close()
 
         verify(exactly = 1) { client.endConnection() }
-        // A cancelled scope launches nothing, so a late setup callback queries nothing more.
         listener.onBillingSetupFinished(setupOk)
         verify(exactly = 1) { client.queryPurchasesAsync(any(), any()) }
     }

@@ -17,8 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.OpenedScreens
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -36,7 +34,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -53,6 +51,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenOpening
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.visits.OpenedScreens
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.componentEntrance
 import org.junit.Assert.assertTrue
@@ -109,6 +109,7 @@ class ScreenEntranceTest {
 
     private fun settle() = compose.mainClock.advanceTimeBy(3_000)
 
+    /** Saved by key, as a lazy list saves each item it scrolls away. */
     private fun setContent() {
         compose.mainClock.autoAdvance = false
         compose.setContent {
@@ -126,7 +127,6 @@ class ScreenEntranceTest {
                         if (onScreen) {
                             saveable.SaveableStateProvider("news_$copy") {
                                 ScreenHost(screen = TrackedScreen(name = "News")) {
-                                    // Saved by key, as a lazy list saves each item it scrolls away.
                                     if (boxShown) saveable.SaveableStateProvider("item") { RedBox() }
                                 }
                             }
@@ -168,6 +168,7 @@ class ScreenEntranceTest {
         assertTrue("Did not enter on the cue: ${shown()}", shown() > 0.98f)
     }
 
+    /** An overlay covers the screen, then something new appears under it. */
     @Test
     fun `after the first resume, a started screen under an overlay waits to be resumed again`() {
         cue = EntranceCue { true }
@@ -175,7 +176,6 @@ class ScreenEntranceTest {
         setContent()
         settle()
 
-        // An overlay covers the screen, then something new appears under it.
         set { cap = Lifecycle.State.STARTED }
         settle()
         set { boxShown = true }
@@ -245,13 +245,13 @@ class ScreenEntranceTest {
         assertTrue("Did not enter when opened again: ${shown()}", shown() > 0.98f)
     }
 
+    /** Picked again from the navigation, the same copy opens anew. */
     @Test
     fun `on open, a tab picked again enters again while going back to it does not`() {
         replay = EntranceReplay.OnOpen
         setContent()
         settle()
 
-        // Picked again from the navigation: the same copy, opened anew.
         set { onScreen = false }
         settle()
         set {

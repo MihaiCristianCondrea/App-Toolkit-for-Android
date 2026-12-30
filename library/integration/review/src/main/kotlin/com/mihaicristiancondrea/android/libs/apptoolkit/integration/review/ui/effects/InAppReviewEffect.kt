@@ -69,8 +69,8 @@ import kotlinx.coroutines.launch
  * Play review overlay pauses the Activity while open), and are cancelled on `ON_STOP` or disposal.
  * If cancelled before completion, the session guard clears so a later resumed moment can retry.
  *
- * Wait one frame so sibling lifecycle effects (such as InAppUpdateEffect) finish registering and
- * marking shared session state active regardless of sibling order.
+ * The request waits one frame, so an `InAppUpdateEffect` beside it can say first that an update is
+ * running.
  *
  * @param shouldRequest Whether the host considers this moment appropriate to request a review.
  */

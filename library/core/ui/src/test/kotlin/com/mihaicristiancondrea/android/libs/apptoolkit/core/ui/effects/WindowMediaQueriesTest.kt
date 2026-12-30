@@ -46,6 +46,7 @@ class WindowMediaQueriesTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /** Resizing within Compact must not recompose readers thanks to derivedMediaQuery. */
     @Test
     fun `rememberWindowWidthSizeClass tracks breakpoints and skips same-bucket recompositions`() {
         val mediaScope = FakeUiMediaScope(width = 400.dp, height = 800.dp)
@@ -63,7 +64,6 @@ class WindowMediaQueriesTest {
         compose.onNodeWithText(AppWindowWidthSizeClass.Compact.name).assertExists()
         assertEquals(1, recompositions)
 
-        // Resizing within Compact must not recompose readers thanks to derivedMediaQuery.
         mediaScope.widthState = 480.dp
         compose.waitForIdle()
         mediaScope.widthState = 599.dp

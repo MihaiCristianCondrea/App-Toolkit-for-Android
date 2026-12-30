@@ -17,6 +17,8 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+
 /** Sources and link names of the More apps section. */
 internal object MoreAppsSectionConstants {
     /** Where the details sheet's own actions are reported from, as the former apps page reported them. */
@@ -24,6 +26,9 @@ internal object MoreAppsSectionConstants {
 
     /** The `link` key of "View all", which opens the developer's page on Google Play. */
     const val DEVELOPER_PAGE_LINK: String = "developer_page"
+
+    /** The developer's page on Google Play, which "View all" opens. */
+    const val DEVELOPER_PAGE_URL: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
 
     /** Sentinel so the initial availability value is always reported on first composition. */
     val UNSET_AVAILABILITY: Any = Any()

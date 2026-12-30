@@ -40,37 +40,19 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalPageSnackbarHostState
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScaffoldSnackbars
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.ScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
 
 /**
- * Provides a scaffold with a Material 3 large collapsing top app bar, back navigation, and
- * optional actions.
+ * A screen with a large app bar that collapses as its content scrolls, a back button and actions, for
+ * an activity of its own. A page of the shell gets its app bar from `PageScaffold`.
  *
- * State ownership:
- * - Callers own the title text, navigation callback, top-bar actions, and body content.
- * - Callers can provide [snackbarHostState] and [scrollBehavior] to integrate with screen-level state.
- *
- * Behavior:
- * - The default [scrollBehavior] is [TopAppBarDefaults.exitUntilCollapsedScrollBehavior], so the
- *   top app bar collapses as content scrolls.
- * - A default empty lambda is used when [floatingActionButton] is not provided.
- *
- * Usage note:
- * - Pass [content] that applies the provided [PaddingValues] to avoid overlap with the top app bar.
- *
- * @param title Title rendered in the large top app bar.
- * @param onBackClicked Callback invoked when the back button is pressed.
- * @param actions Optional action-slot composables displayed on the top app bar.
- * @param floatingActionButton Optional floating action button content for the scaffold.
- * @param snackbarHostState Snackbar host state used by the scaffold.
- * @param scrollBehavior Scroll behavior applied to the top app bar.
- * @param navigationButtonStyle Button style for the back button; defaults to expressive tonal.
- * @param content Main screen content receiving scaffold paddings.
+ * @param content The screen. It applies the [PaddingValues] it receives, so it does not start under
+ * the app bar.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

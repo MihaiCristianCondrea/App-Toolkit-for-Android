@@ -17,8 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
+import kotlinx.coroutines.flow.SharingStarted
+
 /** Lifecycle timing of shared screen state. */
 internal object ScreenStateConstants {
     /** How long a stream outlives the screen that stopped collecting it, as Google recommends. */
     const val STOP_TIMEOUT_MILLIS: Long = 5_000
+
+    /** Runs a stream while a screen collects it, and [STOP_TIMEOUT_MILLIS] longer. */
+    val WHILE_SCREEN_SUBSCRIBED: SharingStarted = SharingStarted.WhileSubscribed(stopTimeoutMillis = STOP_TIMEOUT_MILLIS)
 }

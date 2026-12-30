@@ -39,16 +39,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.MediumVerticalSpacer
 
 /**
- * Fullscreen wrapper that displays an animated [LoadingIndicator].
+ * A loading indicator in the middle of the screen, while its content is on its way.
  *
- * This composable is typically used while data is being loaded. Optional
- * text can be shown beneath the indicator, and the indicator size or padding
- * can be customized through the provided parameters.
- *
- * @param modifier Modifier applied to the root [Column].
- * @param paddingValues Additional padding around the content.
- * @param indicatorSize Size of the circular loading indicator.
- * @param showText When true a localized "loading" label is rendered.
+ * @param showText Whether a "Loading" label shows under the indicator.
  */
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable

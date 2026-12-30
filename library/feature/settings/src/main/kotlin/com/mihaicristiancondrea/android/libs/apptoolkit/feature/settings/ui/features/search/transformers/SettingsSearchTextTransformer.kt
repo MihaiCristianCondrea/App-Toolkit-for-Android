@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.transformers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.constants.SettingsSearchConstants
 import java.text.Normalizer
 import java.util.Locale
 
@@ -26,8 +27,6 @@ import java.util.Locale
  */
 internal fun String.normalizedForSearch(): String =
     Normalizer.normalize(this, Normalizer.Form.NFD)
-        .replace(regex = CombiningMarks, replacement = "")
+        .replace(regex = SettingsSearchConstants.COMBINING_MARKS, replacement = "")
         .lowercase(locale = Locale.ROOT)
         .trim()
-
-private val CombiningMarks = Regex(pattern = "\\p{Mn}+")
