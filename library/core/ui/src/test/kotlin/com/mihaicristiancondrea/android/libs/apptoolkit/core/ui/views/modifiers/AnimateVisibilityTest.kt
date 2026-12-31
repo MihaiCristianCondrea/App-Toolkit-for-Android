@@ -21,6 +21,8 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.ReusableContentHost
@@ -29,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.layout.Layout
@@ -36,6 +39,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.captureToImage
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
@@ -155,5 +159,46 @@ class AnimateVisibilityTest {
         assertTrue("Hid at once instead of animating: ${shown()}", shown() > 0.5f)
         compose.mainClock.advanceTimeBy(2_000)
         assertTrue("Still shown once hidden: ${shown()}", shown() < 0.02f)
+    }
+
+    @Test
+    fun `a list that stays still while scrolling enters only what shows when it opens`() {
+        openStillList()
+        assertTrue("Shown on its first frame: ${shown()}", shown() < 0.2f)
+        compose.mainClock.advanceTimeBy(2_000)
+        assertTrue("Not fully shown once settled: ${shown()}", shown() > 0.98f)
+
+        scrollOnePage()
+        assertTrue("Entered though a scroll brought it in: ${shown()}", shown() > 0.98f)
+    }
+
+    @Test
+    fun `an item that jumps into view without a scroll still enters`() {
+        val state = openStillList()
+        compose.mainClock.advanceTimeBy(2_000)
+
+        set { state.requestScrollToItem(index = 5) }
+        compose.mainClock.advanceTimeByFrame()
+        assertTrue("Did not enter: ${shown()}", shown() < 0.2f)
+    }
+
+    /** One item per page of the frame. */
+    private fun openStillList(): LazyListState {
+        val state = LazyListState()
+        setContent {
+            LazyRow(modifier = Modifier.stillWhileScrolling().testTag("list"), state = state) {
+                items(count = 10) { RedBox(Modifier.animateVisibility()) }
+            }
+        }
+        return state
+    }
+
+    /** Drags past the touch slop to the middle of the next page, which shows in the middle of the frame. */
+    private fun scrollOnePage() {
+        compose.onNodeWithTag("list").performTouchInput {
+            down(centerRight)
+            repeat(times = 6) { moveBy(Offset(x = -width / 6f, y = 0f)) }
+        }
+        compose.mainClock.advanceTimeByFrame()
     }
 }

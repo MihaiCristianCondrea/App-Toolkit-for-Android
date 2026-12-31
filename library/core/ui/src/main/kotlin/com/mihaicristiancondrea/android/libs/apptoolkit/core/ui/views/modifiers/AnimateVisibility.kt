@@ -35,6 +35,7 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.findNearestAncestor
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
@@ -64,7 +65,8 @@ import kotlin.time.Duration.Companion.milliseconds
  * transition over, then arrive one after another in their order on screen. Give list items their
  * [index] and each waits [staggerDelay] per position after the first item shown, up to
  * [maxStaggeredItems] positions; leave it out and elements cascade in the order they appear. An
- * item a scroll brings into view enters at once, on the fast springs, outside the cascade.
+ * item a scroll brings into view enters at once, on the fast springs, outside the cascade. In a list
+ * with [stillWhileScrolling] it is already in place.
  *
  * By default an element enters each time its screen is opened, and not on going back to it;
  * `LocalEntranceReplay` can replay it on every return (`EntranceReplay.EveryVisit`) or play it only
@@ -228,6 +230,9 @@ private class EntranceNode(
     /** Whether the cascaded entrance is still to start, at the first placement. */
     private var awaitingPlacement: Boolean = startHidden && cascade != null
 
+    /** Whether a scroll brought it into a list with [stillWhileScrolling], so it shows without an entrance. */
+    private var inPlace: Boolean = false
+
     fun update(
         visible: Boolean,
         style: EntranceStyle,
@@ -279,6 +284,12 @@ private class EntranceNode(
      */
     private fun enter() {
         val position = cascade ?: return
+        val list = findNearestAncestor(StillWhileScrollingNode::class) as? StillWhileScrollingNode
+        if (list?.isScrolling == true) {
+            inPlace = true
+            onStarted()
+            return
+        }
         if (screen != null && screen.settled && screen.isScrolling()) {
             onStarted()
             coroutineScope.launch { effects.animateTo(1f, scrollEffectsSpec) }
@@ -304,6 +315,7 @@ private class EntranceNode(
     }
 
     private fun GraphicsLayerScope.draw(distance: Float) {
+        if (inPlace) return
         alpha = effects.value.coerceIn(0f, 1f)
         when (style) {
             EntranceStyle.Slide -> {

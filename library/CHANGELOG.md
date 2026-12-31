@@ -28,6 +28,7 @@
 - `formatNumber` and `formatRelativeDate` in `core.ui.formatters` write a number, and a date as "Today", "Yesterday" or the day, in the app's language. Outside Compose, use the ones in `core.common.ui.formatters` and give them the language.
 - `ExpandChevron` in `core.ui.views.icons` is the arrow of a section that opens. `Modifier.chevronRotation` turns your own.
 - `MoreOptionsMenu` in `core.ui.views.dropdowns` is an app bar's "More options" button with its menu.
+- `Modifier.stillWhileScrolling()` in `core.ui.views.modifiers` is for a list in a sheet or a dialog. The elements it opens with play their entrance, and the ones you scroll to are already in place.
 - `Modifier.tallestCellHeight(cells)` in `core.ui.views.modifiers` makes the cards of a row equally tall without cutting a text that wraps. `Modifier.inert()` keeps an element visible but out of reach.
 - `OnboardingPageKeys` in `feature.onboarding.data.constants` holds the keys of the onboarding pages most apps have.
 - `ConnectedChoiceGroup` in `core.ui.views.buttons` is a connected group of two to five buttons with one picked, Material's replacement of segmented buttons. `ConnectedChoicePreference` uses it.
