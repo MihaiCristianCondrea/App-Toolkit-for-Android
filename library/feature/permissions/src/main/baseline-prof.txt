@@ -1,4 +1,5 @@
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/data/local/PermissionCatalogLocalDataSource;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/data/models/PermissionLinks;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/data/repositories/PermissionsRepository;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt$permissionsModule$lambda$0$$inlined$viewModelOf$default$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/permissions/di/PermissionsModuleKt;

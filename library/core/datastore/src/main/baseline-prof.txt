@@ -25,6 +25,9 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/Defa
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2$2$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2$2;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$1;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2$1;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$2$1;
@@ -116,6 +119,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constant
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;->getHolidaySeason()Landroidx/datastore/preferences/core/Preferences$Key;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;->getLastHolidayGreeting()Landroidx/datastore/preferences/core/Preferences$Key;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;->getPreviousThemeMode()Landroidx/datastore/preferences/core/Preferences$Key;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;->getUnlocked()Landroidx/datastore/preferences/core/Preferences$Key;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/constants/SeasonalPreferenceKeys;->getWeatherEffect()Landroidx/datastore/preferences/core/Preferences$Key;
@@ -148,7 +152,6 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/De
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource$startupPage$$inlined$map$1$2;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource$startupPage$$inlined$map$1;-><init>(Lkotlinx/coroutines/flow/Flow;Ljava/lang/String;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource$startupPage$$inlined$map$1;->collect(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource;-><init>(Landroidx/datastore/core/DataStore;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource;->getBouncyButtons()Lkotlinx/coroutines/flow/Flow;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultDisplayPreferencesDataSource;->getLanguage()Lkotlinx/coroutines/flow/Flow;
@@ -168,7 +171,12 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/De
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2$2;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2;-><init>(Lkotlinx/coroutines/flow/Flow;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$2;->collect(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3;Lkotlin/coroutines/Continuation;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2;Lkotlin/coroutines/Continuation;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2;-><init>(Lkotlinx/coroutines/flow/FlowCollector;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3$2;->emit(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3;-><init>(Lkotlinx/coroutines/flow/Flow;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$3;->collect(Lkotlinx/coroutines/flow/FlowCollector;Lkotlin/coroutines/Continuation;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4;Lkotlin/coroutines/Continuation;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$2$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$2;Lkotlin/coroutines/Continuation;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource$special$$inlined$map$4$2$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
@@ -187,6 +195,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/De
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->access$readHolidaySnapshot(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;Landroidx/datastore/preferences/core/Preferences;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/models/HolidayThemeSnapshot;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->access$storedThemeModes(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;Landroidx/datastore/preferences/core/Preferences;)Ljava/util/List;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->getHolidayThemeSnapshot()Lkotlinx/coroutines/flow/Flow;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->getLastHolidayGreeting()Lkotlinx/coroutines/flow/Flow;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->getSeasonalThemesUnlocked()Lkotlinx/coroutines/flow/Flow;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->getWeatherEffect()Lkotlinx/coroutines/flow/Flow;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/DefaultSeasonalThemePreferencesDataSource;->readHolidaySnapshot(Landroidx/datastore/preferences/core/Preferences;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/datastore/data/local/models/HolidayThemeSnapshot;

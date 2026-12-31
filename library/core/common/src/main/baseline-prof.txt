@@ -20,12 +20,17 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/ThemeM
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/ThemePreferencesState;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/ApiUrlTransformerKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/AdMobAppIdValidatorKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/DynamicPaletteVariantValidatorKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/StaticPaletteIdValidatorKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/modules/CorePlatformModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/services/SafeTileService;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/ui/extensions/ContextActivityExtensionsKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/ui/extensions/ContextMotionExtensionsKt;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/ui/formatters/NumberFormatterKt;->formatNumber(Ljava/lang/Number;Ljava/util/Locale;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/AppToolkitApplication$Companion;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/AppToolkitApplication$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/AppToolkitApplication$initializeApp$2$appComponentsInitialization$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/AppToolkitApplication;Lkotlin/coroutines/Continuation;)V
@@ -66,8 +71,8 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/constants/S
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/ActivityAvailabilityExtensionsKt;->isAvailable(Landroid/app/Activity;)Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/ActivityAvailabilityExtensionsKt;->isAvailableAt(Landroid/app/Activity;Landroidx/lifecycle/Lifecycle$State;)Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/LocalDateExtensionsKt;->getHolidaySeason(Ljava/time/LocalDate;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/LocalDateExtensionsKt;->holidayOccurrenceKey(Ljava/time/LocalDate;Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/LocalDateExtensionsKt;->isChristmasSeason(Ljava/time/LocalDate;)Z
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/LocalDateExtensionsKt;->isHalloweenSeason(Ljava/time/LocalDate;)Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/extensions/LocalDateExtensionsKt;->isWithinSeason(Ljava/time/LocalDate;Ljava/time/MonthDay;Ljava/time/MonthDay;)Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/local/ManifestAdMobAppIdDataSource$adMobAppId$2;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/local/ManifestAdMobAppIdDataSource;Lkotlin/coroutines/Continuation;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/local/ManifestAdMobAppIdDataSource$adMobAppId$2;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
@@ -83,6 +88,9 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/local/Manif
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;-><init>(Ljava/lang/String;Ljava/lang/String;JZ)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;->isDebugBuild()Z
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;->$values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;-><init>(Ljava/lang/String;ILjava/lang/String;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/SeasonalThemeState;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/SeasonalThemeState;-><init>(ZLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/HolidaySeason;Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/SeasonalThemeState;->getUnlocked()Z
@@ -107,6 +115,9 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/Weat
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;-><init>(Ljava/lang/String;I)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;->values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/WeatherEffect;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/transformers/ApiUrlTransformerKt;->appsUrl(Ljava/lang/String;)Ljava/lang/String;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/AdMobAppIdValidatorKt;->sanitizeAdMobAppId(Ljava/lang/String;)Ljava/lang/String;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/DynamicPaletteVariantValidatorKt;->clampDynamicPaletteVariant(I)I
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/StaticPaletteIdValidatorKt;->sanitizeStaticPaletteId(Ljava/lang/String;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/validators/UrlValidatorKt;->sanitizeUrlOrNull(Ljava/lang/String;)Ljava/lang/String;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/mappers/HostBuildConfigMappersKt;->toBuildInfo(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/data/models/BuildInfo;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/core/common/di/models/AppToolkitHostBuildConfig;-><clinit>()V

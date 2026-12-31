@@ -31,7 +31,6 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/di/Consent
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSdkCrashGuard;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup$onActivityResumed$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->access$getDiagnostics$p(Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/telemetry/contracts/DiagnosticsReporter;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->onActivityDestroyed(Landroid/app/Activity;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->onActivityPaused(Landroid/app/Activity;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->onActivityStopped(Landroid/app/Activity;)V
@@ -130,6 +129,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup$onActivityResumed$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup$onActivityResumed$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/data/repositories/ConsentRepository;Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/telemetry/contracts/DiagnosticsReporter;Lkotlinx/coroutines/CoroutineScope;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->access$getDiagnostics$p(Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/telemetry/contracts/DiagnosticsReporter;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->access$getRepository$p(Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/data/repositories/ConsentRepository;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->install(Landroid/app/Application;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/consent/startup/ConsentSessionStartup;->onActivityCreated(Landroid/app/Activity;Landroid/os/Bundle;)V

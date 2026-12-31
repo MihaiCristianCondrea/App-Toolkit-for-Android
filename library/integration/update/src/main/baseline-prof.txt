@@ -93,6 +93,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/InAppUpdateSession;->isSettledForSession()Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/InAppUpdateSession;->isUpdateFlowActive()Landroidx/compose/runtime/MutableState;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/InAppUpdateSession;->setSettledForSession(Z)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/UpdateJobHolder;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/UpdateJobHolder;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/UpdateJobHolder;->clearIf(Lkotlinx/coroutines/Job;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/update/ui/states/UpdateJobHolder;->getJob()Lkotlinx/coroutines/Job;

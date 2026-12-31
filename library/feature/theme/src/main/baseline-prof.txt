@@ -79,9 +79,10 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/se
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/constants/SeasonalThemeOverlayConstants;->getTHIRD_PARTY_ACTIVITY_PREFIXES()Ljava/util/List;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;-><init>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->getLambda$1552379523$theme()Lkotlin/jvm/functions/Function2;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->lambda_1552379523$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->lambda_611653981$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->_get_lambda_1676680589_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->_get_lambda__721892505_$lambda$0(Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->getLambda$-721892505$theme()Lkotlin/jvm/functions/Function2;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/ComposableSingletons$SeasonalThemeInstallerKt;->getLambda$1676680589$theme()Lkotlin/jvm/functions/Function2;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/SeasonalThemeInstaller;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/SeasonalThemeInstaller;-><init>(Landroid/app/Application;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/theme/ui/features/seasonal/effects/SeasonalThemeInstaller;->attachOverlay(Landroid/app/Activity;Landroid/view/ViewGroup;)V

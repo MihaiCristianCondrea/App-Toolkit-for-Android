@@ -58,4 +58,5 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/effect
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/effects/InAppReviewEffectKt;->rememberInAppReviewSession(Landroidx/compose/runtime/Composer;I)Lcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/states/InAppReviewSession;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/states/InAppReviewSession;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/states/InAppReviewSession;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/states/ReviewJobHolder;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/integration/review/ui/states/ReviewJobHolder;-><init>()V
