@@ -11,7 +11,8 @@ Dinner's over and the bill is on the table. Type in the amount, pick a tip and s
 
 • Unit Converter: Convert length, mass, temperature, volume and data.
 • Counter: Keep count of anything with a tap.
-• Ruler: Measure small things on your screen, in millimetres or inches.
+• Digit Counter: Paste a text to see how many digits it has and how often each one is there.
+• Ruler: Measure small things on your screen, in centimetres, inches or both.
 • Protractor: Measure an angle with your finger.
 
 🔦 Quick tools

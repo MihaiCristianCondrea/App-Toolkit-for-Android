@@ -11,10 +11,11 @@ Recipe in pounds, scale in kilograms? Pick two units, type a number and read the
 
 📐 Measure and calculate
 
-• Ruler: Measure small things on your screen, in millimetres or inches.
+• Ruler: Measure small things on your screen, in centimetres, inches or both.
 • Protractor: Measure an angle with your finger.
 • Tip & Bill Splitter: Add the tip and see what each person pays.
 • Counter: Keep count of anything with a tap.
+• Digit Counter: Paste a text to see how many digits it has and how often each one is there.
 
 🔦 Quick tools
 

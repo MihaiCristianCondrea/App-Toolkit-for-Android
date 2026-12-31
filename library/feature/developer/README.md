@@ -23,7 +23,7 @@ The developer options page, the shell's laboratory: every override that forces, 
   | Motion          | Animation speed, entrance style, motion tempo, entrance replay | always                                                                                        |
   | Accessories     | Bottom accessory                                               | a banner or a player the tabs can show; all four choices with both, otherwise shown or hidden |
 
-  A heading without a row is left out, and Reset is always last.
+  A heading without a row is left out, and Reset is always last. The entrance style offers "The app's own" first when the app sets an `EntranceAnimation` of its own.
 - `DeveloperOptionsScreenContent` in the screen file renders explicit values and reports edits through `DeveloperOptionsEvent`, with Compose previews in `DeveloperOptionsScreenPreview.kt`.
 - `DeveloperOptionsViewModel`, `DeveloperOptionsUiState`, and `DeveloperOptionsEvent` apply edits and Reset through the host's `ShellPreferencesRepository`, report failures as snackbar messages, and record successful actions.
 - `DeveloperOption`, `DeveloperCategory`, `availableDeveloperOptions(capabilities)`, `accessoryModes(capabilities)`, `effectiveAccessoryMode(mode, capabilities)`, and `developerOptionCategories(capabilities)`: which overrides act on something in this app and how single-accessory selections normalize to the available options.
@@ -88,10 +88,10 @@ flowchart TD
 
 - `DeveloperOptionsTransformer.kt` filters applicable options by `ShellCapabilitiesUiModel`, groups them by `DeveloperCategory`, and normalizes single-accessory selections.
 - `DeveloperOptionLabelFormatter.kt` and `NavigationStackFormatter.kt` format display labels and readable navigation stack traces.
-- `DeveloperAnalytics.kt` owns `DEVELOPER_OPTIONS_SCREEN` and the bounded settings action builders.
+- `DeveloperOptionsAnalytics.kt` owns `DEVELOPER_OPTIONS_SCREEN` and the bounded settings action builders.
 - `DeveloperOptionsOperationNames.kt` owns stable ViewModel operation names for telemetry.
 
 ## Current risks
 
-- Adding a field to `ShellSettings` requires updating `DeveloperOption`, `DeveloperOptionsEvent`, `DeveloperOptionsViewModel`, `DeveloperOptionsTransformer`, `DeveloperOptionItem`, `DeveloperOptionLabelFormatter`, and `DeveloperAnalytics` together so no override is silently omitted.
+- Adding a field to `ShellSettings` requires updating `DeveloperOption`, `DeveloperOptionsEvent`, `DeveloperOptionsViewModel`, `DeveloperOptionsTransformer`, `DeveloperOptionItem`, `DeveloperOptionLabelFormatter`, and `DeveloperOptionsAnalytics` together so no override is silently omitted.
 - `DeveloperOptionsViewModelTest`, `DeveloperOptionsTransformerTest`, `DeveloperAnalyticsTest`, and `NavigationStackFormatterTest` cover state transitions, capability filtering, analytics vocabulary, and stack formatting.

@@ -122,7 +122,7 @@ Bitmap artwork preserves its original colors by default, which is the expected b
 
 ### Components with a selected state
 
-Navigation items own two slots, `icon` for the unselected state and `selectedIcon` for the selected one. Supply both slots explicitly, or use `animatedIcon` to share one animation across both states. Any source is allowed in either slot, which gives four combinations:
+Navigation items own two slots, `icon` for the unselected state and `selectedIcon` for the selected one. Supply both slots explicitly, or leave `selectedIcon` out to share one animation across both states. Any source is allowed in either slot, which gives four combinations:
 
 | `icon`   | `selectedIcon`             | Result                                                                                                                          |
 |----------|----------------------------|---------------------------------------------------------------------------------------------------------------------------------|
@@ -131,7 +131,7 @@ Navigation items own two slots, `icon` for the unselected state and `selectedIco
 | animated | animated (same or another) | The drawable rests on its first frame while unselected and on its last frame while selected, and replays on every click.        |
 | animated | static                     | The animated icon plays while the item is unselected; the static one takes over once it is selected.                            |
 
-The static plus animated combination is the one to use for an action such as Share, which is clicked repeatedly and never becomes a selected destination. Draw the first frame of the animated vector like the static icon, otherwise the swap on the first click is visible. When the first frame already matches, using the `animatedIcon` constructor is simpler and behaves the same.
+The static plus animated combination is the one to use for an action such as Share, which is clicked repeatedly and never becomes a selected destination. Draw the first frame of the animated vector like the static icon, otherwise the swap on the first click is visible. When the first frame already matches, leaving `selectedIcon` out is simpler and behaves the same.
 
 ### Components without a selected state
 

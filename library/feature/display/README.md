@@ -74,7 +74,7 @@ flowchart TD
 ## Architectural decisions
 
 - **The person's preferences only.** A row belongs here when it changes the person's experience in a way they would choose: theme, colors, feedback, startup page, labels, language. Overrides that force or compare the shell's own variations (app bar style, navigation bar style, tint, content width, hiding the bars on scroll, transitions, back swipe) are developer options.
-- **One list for the page and its search.** `displayRows` decides the rows from `ShellCapabilities`, the host's `StartupDestinations` and the Android version. The page maps the shell's presentation model to those facts, then draws them and `displaySettingsSearch` lists them, so a row can never show without being searchable, or be found without showing. Each `DisplayRow` carries its heading, title and searched summary.
+- **One list for the page and its search.** `displayRows` decides the rows from `ShellCapabilities`, the host's `StartupDestinations` and the Android version. The page maps the shell's presentation model to those facts, then draws them and `DisplaySettingsSearchDataSource` lists them, so a row can never show without being searchable, or be found without showing. Each `DisplayRow` carries its heading, title and searched summary.
 - **Rows follow the app as declared.** Capabilities come from the graph and the layout policy, not the window drawn now or a forced layout: an app that uses a bottom bar on phones keeps its labels row on a tablet. The labels row needs more than one tab, since the bar always labels the selected tab.
 - **On `core.ui.screen`.** `DisplaySettingsViewModel` follows the theme mode, dynamic colors, bouncy buttons, bottom bar labels, language and startup page with one `collectReport`. A failed read is `Loadable.Failed` with Retry; a failed write keeps the preferences on screen and shows an error message. Every write is its own `launchReport`, so one never cancels another.
 - **The screen owns platform calls; the ViewModel reports changes.** Opening the theme page, the system language settings, the startup page dialog and the language dialog stay in `DisplaySettingsScreen` and report nothing. Each stored change (theme mode, dynamic colour, bouncy buttons, bottom bar labels, language, startup page) is reported by the ViewModel as `settings_change`, once the write has succeeded. `DisplaySettingsScreenContent` takes the rows as a value, so it renders in a preview.
@@ -82,7 +82,7 @@ flowchart TD
 
 ## Public contracts
 
-- `DisplaySettingsScreen()`, `displaySettingsScreen()`, `DisplaySettingsViewModel`, `DisplaySettingsUiState`, `DisplaySettings`, `DisplaySettingsEvent`, `StartupDestinations`, `StartupDestination`, `SelectLanguageAlertDialog` and `displaySettingsModule`. `DisplaySettingsScreenContent`, `SelectStartupScreenAlertDialog`, `DisplayRow`, `DisplayCategory`, `displayRows` and `displaySettingsSearch` are internal.
+- `DisplaySettingsScreen()`, `displaySettingsScreen()`, `DisplaySettingsViewModel`, `DisplaySettingsUiState`, `DisplaySettings`, `DisplaySettingsEvent`, `StartupDestinations`, `StartupDestination`, `SelectLanguageAlertDialog` and `displaySettingsModule`. `DisplaySettingsScreenContent`, `SelectStartupScreenAlertDialog`, `DisplayRow`, `DisplayCategory`, `displayRows` and `DisplaySettingsSearchDataSource` are internal.
 
 ## Current risks
 

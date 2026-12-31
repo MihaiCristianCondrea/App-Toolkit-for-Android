@@ -18,6 +18,7 @@ Need to measure something and there's no ruler around? App Toolkit puts one on y
 • Unit Converter: Convert length, mass, temperature, volume and data.
 • Tip & Bill Splitter: Add the tip and see what each person pays.
 • Counter: Keep count of anything with a tap.
+• Digit Counter: Paste a text to see how many digits it has and how often each one is there.
 
 🔦 Quick tools
 

@@ -9,11 +9,12 @@ Speaker sounding muffled after a splash? Water Eject plays a low 165 Hz tone tha
 
 📐 Measure and calculate
 
-• Ruler: Measure small things on your screen, in millimetres or inches.
+• Ruler: Measure small things on your screen, in centimetres, inches or both.
 • Protractor: Measure an angle with your finger.
 • Unit Converter: Convert length, mass, temperature, volume and data.
 • Tip & Bill Splitter: Add the tip and see what each person pays.
 • Counter: Keep count of anything with a tap.
+• Digit Counter: Paste a text to see how many digits it has and how often each one is there.
 
 🔦 Quick tools
 
