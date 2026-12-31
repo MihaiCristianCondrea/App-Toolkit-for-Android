@@ -21,6 +21,7 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.colors.ColorPalette
 
+/** The light and dark colours of `StaticPaletteIds.ROSE`. */
 val rosePalette: ColorPalette = ColorPalette(
     lightColorScheme = lightColorScheme(
         primary = primaryLight,

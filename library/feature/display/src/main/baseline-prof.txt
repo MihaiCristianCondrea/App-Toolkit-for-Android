@@ -1,4 +1,5 @@
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/di/DisplaySettingsModuleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/startup/AppLanguageStartup;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/DisplaySettingsViewModel;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/models/StartupDestinations;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;
@@ -75,7 +76,7 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/models/Sta
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/models/StartupDestinations;-><clinit>()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/models/StartupDestinations;-><init>(Ljava/util/List;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/models/StartupDestinations;->getDestinations()Lkotlinx/collections/immutable/ImmutableList;
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;->lambda_1072750826$lambda$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/DisplaySettingsScreen;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;->_get_lambda_1072750826_$lambda$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/DisplaySettingsScreen;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/DisplaySettingsNavigationKt;->displaySettingsScreen$lambda$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/DisplaySettingsScreen;Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/states/DisplaySettingsUiState;-><clinit>()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/states/DisplaySettingsUiState;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/core/ui/screen/Loadable;)V
@@ -92,6 +93,9 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/views/list
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/di/DisplaySettingsModuleKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/di/DisplaySettingsModuleKt;->displaySettingsModule$lambda$0(Lorg/koin/core/module/Module;)Lkotlin/Unit;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/di/DisplaySettingsModuleKt;->getDisplaySettingsModule()Lorg/koin/core/module/Module;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/startup/AppLanguageStartup;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/startup/AppLanguageStartup;-><init>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/startup/AppLanguageStartup;->install(Landroid/app/Application;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/feature/display/ui/navigation/ComposableSingletons$DisplaySettingsNavigationKt;->getLambda$1072750826$display()Lkotlin/jvm/functions/Function3;

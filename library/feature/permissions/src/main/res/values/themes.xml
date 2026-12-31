@@ -17,7 +17,6 @@
 
 <resources>
 
-    <!-- PermissionsActivity's window before Compose draws: no action bar, and the Toolkit's font. -->
     <style name="PermissionsActivityTheme" parent="Theme.Material3.DynamicColors.DayNight">
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>

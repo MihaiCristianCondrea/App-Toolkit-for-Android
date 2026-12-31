@@ -23,14 +23,16 @@ import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdLoaderCallba
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.remote.NativeAdLoaderClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.NativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.NativeAdHolder
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
+import org.junit.jupiter.api.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotSame
 import kotlin.test.assertNull
 import kotlin.test.assertSame
-import org.junit.jupiter.api.Test
 
 class NativeAdCacheTest {
 

@@ -34,6 +34,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.unit.Dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonLoadingStyle
 
 /**
  * The indicator that takes a button's icon slot while it loads.

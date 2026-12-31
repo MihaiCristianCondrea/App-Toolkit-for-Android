@@ -1,23 +1,54 @@
-App Toolkit brings a screen ruler and an interactive protractor together for everyday measurements. Measure a small object against your phone's screen or set an angle by touch.
+Need to measure something and there's no ruler around? App Toolkit puts one on your screen. Lay a small object along the edge, drag the line to its end and read the length. There's a protractor for angles too, next to handy tools for converting units, light and more.
 
-Surface Ruler
+📏 Measure on your screen
 
-Use centimetre and millimetre or inch scales, or show both together. In Simple mode, drag the marker to read a length from zero. Advanced mode adds a two-point measurement range and settings for the scale edge, zero position and inch subdivisions.
+• Surface Ruler: Read a length in centimetres, in inches or in both.
+• Calibration: Hold a real ruler against the screen and move the slider until the marks line up.
+• Measurement Range: Set a start and an end when your object doesn't begin at zero.
+• Your Scale: Choose its side, where zero sits and how fine the inch steps are.
 
-Adjust the display scale against a physical ruler using the calibration control. Ruler layouts adapt to portrait and landscape screens.
+📐 Angles by touch
 
-Protractor
+• Protractor: Drag across the screen to set an angle from 0° to 180°.
+• Angle Presets: Jump straight to 0°, 45°, 90° or 180°.
+• Bubble Level: Check if a shelf or a table is straight.
 
-Set an angle from 0° to 180° by touching or dragging on the screen. The full-screen display shows the angle and its classification. Use the slider or the 0°, 45°, 90° and 180° presets to select an angle.
+🔢 Convert and calculate
 
-More measurement tools
+• Unit Converter: Convert length, mass, temperature, volume and data.
+• Tip & Bill Splitter: Add the tip and see what each person pays.
+• Counter: Keep count of anything with a tap.
+• Digit Counter: Paste a text to see how many digits it has and how often each one is there.
 
-Use Bubble Level to check your phone's tilt, or Unit Converter to convert between supported units of length and other quantities.
+🔦 Quick tools
 
-How to use
+• Compass: See which way you're facing.
+• Flash Dimmer: Turn on the flashlight and make it dimmer or brighter on supported phones.
+• Morse & SOS: Send a message or an SOS with the flashlight.
+• Water Eject: Play a short tone that may help move water out of a wet speaker. It doesn't repair water damage.
+• Quick Settings Tiles: Keep Flash Dimmer, Counter, Coin Flip and Dice Roll one swipe away.
 
-Open the Measure workspace and select Surface Ruler or Protractor. Place a small object against the ruler's screen edge, or use the protractor display to set an angle.
+🎲 Play & Decide
 
-Accuracy and limitations
+• Decision Wheel: Type in your choices, spin and let the wheel pick one.
+• Random Number: Set your own range, or tap a preset like 1 to 10 or 1 to 100.
+• Coin Flip: Flip a coin and get heads or tails.
+• Dice Roll: Roll a six-sided die when the real one is missing.
 
-The ruler is limited to the size of your screen. Display characteristics vary by device, so compare its scale with a physical ruler and adjust calibration when needed. These tools are for everyday reference and do not guarantee measurement accuracy. The protractor is an on-screen tool and does not measure angles with the camera.
+🎈 Take a break
+
+• Breathe: Follow a short breathing exercise.
+• Reaction Test: See how fast you are and try to beat your best time.
+• Bell: Shake your phone to ring it, just because you can.
+
+How it works
+
+Open App Toolkit, go to Measure and tap Surface Ruler or Protractor. Calibrate the ruler once against a real one, because every screen is a little different.
+
+The ruler is as long as your screen, so it's made for small things. Both tools are for everyday use, not for work that needs an exact measurement. You set the protractor by touch. It doesn't measure angles with the camera.
+
+Feedback
+
+We are constantly improving App Toolkit. If you have suggestions or discover an issue, please leave a review or contact us. Describing the issue helps us investigate and improve the app.
+
+Thank you for choosing App Toolkit!

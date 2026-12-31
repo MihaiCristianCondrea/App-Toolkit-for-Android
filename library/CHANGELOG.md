@@ -2,6 +2,60 @@
 
 ---
 
+# December 31, 2026
+
+**Version:** `3.0.0-rc6`
+
+### Breaking changes
+
+- Types that are not composables left the `views` packages. Styles are in `core.ui.styles`, states such as `FabHost` in `core.ui.states`, and models such as `GroupedGridItem` in `core.ui.models`. The [migration guide](../docs/migration/3.0.0.md#rc5-to-rc6) lists every new import. Nothing about them changed but the package.
+- `IssueReporterShakeManager` is now `ShakeToReportLauncher` in `feature.issuereporter.ui.launchers`, and `SeasonalThemeManager` is `SeasonalThemeInstaller`.
+- `ReviewRepository` has a new function, `withRequestLock`. An app with an implementation of its own adds it, for example with a `Mutex`.
+- Constants left their companion objects: read `ItemListExposureConstants` (`core.ui.constants`) instead of `ItemListExposure.SETTLE_MILLIS` and `MIN_VISIBLE_FRACTION`. `NativeAdLoaderClient.Default` and `NativeAdCache.DefaultMaxAdAge` are internal; both are still what you get by default.
+- `LocalBesideNavigationTransitions` is now `LocalBesideNavigationTitleMotion` and holds a `BesideNavigationTitleMotion` instead of a `SharedTransitionScope`. An app that only uses `besideNavigationTitle()` changes nothing.
+- `NativeAdPresentation` has a new entry, `TitledGroup`, and `NativeAdViewHolder.advertiser` can be null. A `NativeAdViewFactory` of your own passes the presentations it doesn't draw to `DefaultNativeAdViewFactory`.
+- `LocalEntranceStyle`, `ShellSettings.entranceStyle` and the `style` of `animateVisibility` are an `EntranceAnimation`, which `EntranceStyle` implements. Code that sets one stays as it is. A `when` over the current one needs an `else` for an app's own animation.
+- Parts that nothing used are removed: `SearchTopAppBar`, `rememberCollapsedTopAppBarState`, `BasicFullScreenDialog`, `NonLazyGrid`, the system bar spacers other than `NavigationBarSpacer`, `collectDataStoreState`, `persistChanges`, `getApplicationInfoCompat`, `ProvideRequestInAppReview` and `ProvideInAppUpdateRepository`. The migration guide says what to use instead.
+
+### Added
+
+- `StatusPage` in `core.ui.views.screens` lays out a page that says how something stands, such as "Nothing to clean" or a missing permission. Its content is centred and scrolls, and its button stays at the bottom while the content fades out under it. `StatusHero` is the picture, title and text at its top, and `FadedActionArea` the faded button area on its own.
+- `NothingFoundPage` in `core.ui.views.screens` is the page of a search that finds nothing: your picture, what was searched for, a few suggestions to tap, and an ad if you pass one. It sits in the middle of the window. `SuggestionsSection` in `core.ui.views.layouts.sections` is a titled group of such suggestions on its own.
+- `TitledNativeAd` in `integration.ads.ui.views.nativeads` is an ad that looks like one more titled group of the page: its label is the title, over a tile with the icon, two texts and a button. It draws the new `NativeAdPresentation.TitledGroup`.
+- `popEntrance`, `riseEntrance`, `statusCardEntrance` and `openEntrance` in `core.ui.views.modifiers` bring the parts of such a page in one after another, once. They stay still when the system's animations are off.
+- `PageBottomBar` in `core.ui.views.navigation` holds the actions of a whole page. Its colour reaches the edge of the screen, and its buttons stay above the system navigation bar.
+- `PreferenceSection` in `core.ui.views.preferences` groups settings rows outside a lazy list and rounds the group itself, so rows can come and go. Give each row `PreferenceItemDefaults.sectionShapes()`. `PreferenceColumns` puts two groups side by side in a wide window.
+- `AnimatedNumberText` in `core.ui.views.digits` rolls the digits of an amount such as `1.36 GB` and leaves the unit still. Screen readers hear one text. `splitAmount` takes such an amount apart when you draw the unit differently.
+- `formatNumber` and `formatRelativeDate` in `core.ui.formatters` write a number, and a date as "Today", "Yesterday" or the day, in the app's language. Outside Compose, use the ones in `core.common.ui.formatters` and give them the language.
+- `ExpandChevron` in `core.ui.views.icons` is the arrow of a section that opens. `Modifier.chevronRotation` turns your own.
+- `MoreOptionsMenu` in `core.ui.views.dropdowns` is an app bar's "More options" button with its menu.
+- An app can draw its own entrance animation, such as a slide from the side or a turn, with `EntranceAnimation` in `core.ui.models`. Set it for the whole app with `appToolkitDefaults { shell { entranceStyle = ... } }`, or for one element with `animateVisibility(style = ...)`. The developer options offer it beside App Toolkit's four.
+- `Modifier.stillWhileScrolling()` in `core.ui.views.modifiers` is for a list in a sheet or a dialog. The elements it opens with play their entrance, and the ones you scroll to are already in place.
+- `Modifier.tallestCellHeight(cells)` in `core.ui.views.modifiers` makes the cards of a row equally tall without cutting a text that wraps. `Modifier.inert()` keeps an element visible but out of reach.
+- `OnboardingPageKeys` in `feature.onboarding.data.constants` holds the keys of the onboarding pages most apps have.
+- `ConnectedChoiceGroup` in `core.ui.views.buttons` is a connected group of two to five buttons with one picked, Material's replacement of segmented buttons. `ConnectedChoicePreference` uses it.
+- `rememberPermissionRequest` in `core.ui.effects` asks for the permissions a screen cannot work without, such as the camera. Once Android no longer shows its dialog, the same request opens the app's settings page, so its button never does nothing. `rememberSettingsAccessRequest` does the same for an access that only the settings grant, such as usage access. Both return an `AccessRequest`, which knows whether the access is granted and notices a change made in the settings.
+- `rememberDocumentExport` and `rememberDocumentImport` in `core.ui.effects` let a person choose where to save a file and which one to open, without a permission. A device without a file picker says so instead of crashing.
+- `DocumentRepository` in `core.system.data.repositories` reads and writes the text of such a file. Saving over an existing file replaces all of it, and a file that is too large or not text is an `IOException`. `documentModule` binds it, and the Toolkit foundation includes it.
+- A tap on a permission in the Permissions page opens a web page that explains it. Android's own permissions and the ones App Toolkit's libraries add have a page already. Bind `PermissionLinks` in Koin to add pages for your own permissions, to replace a default one, or to take one away.
+
+### Improved
+
+- The content of a `StatusPage` is at most 420 dp wide and stays in the middle of a wide window.
+- The arrow of an advertising consent choice turns, as the one of a question in Help does, instead of changing at once.
+- The Baseline Profiles of the library modules are recorded again and cover the new parts, so they run compiled from the first start.
+
+### Fixed
+
+- `ShellHost` no longer puts an app's screens inside a shared transition. Compose laid every screen out twice because of it, and a lazy list could crash in that second pass with "measure is called on a deactivated node". The app bar titles beside a rail or drawer still grow and shrink into one another. A shared transition of your own around a lazy list can still crash, because Compose UI 1.13.1 has not fixed it.
+- A tab keeps its state when the window turns or folds and the navigation moves from the bottom bar to a rail or drawer. An open sheet closed and a list went back to its start before.
+- The end of a tab no longer sits under the system's back, home and recents buttons once the bottom bar has hidden. Apps can remove their own `navigationBarsPadding()` for it.
+- The text of a native ad stays beside its icon when an app runs right to left and the ad is in English.
+- A review that the person asks for and an automatic one no longer overlap when an app uses its own `ReviewRepository`.
+- A text in a `GroupedGrid` cell is no longer cut when the width of the row does not divide evenly between its cells.
+
+---
+
 # December 29, 2026
 
 **Version:** `3.0.0-rc5`

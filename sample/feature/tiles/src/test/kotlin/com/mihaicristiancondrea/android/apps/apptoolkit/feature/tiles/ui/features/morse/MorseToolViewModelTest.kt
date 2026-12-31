@@ -161,6 +161,7 @@ class MorseToolViewModelTest {
         }
     }
 
+    /** The field is locked while a message flashes. */
     @Test
     fun `start, stop and closing the sheet drive the shared playback`() {
         val viewModel = viewModel()
@@ -168,7 +169,6 @@ class MorseToolViewModelTest {
         viewModel.onEvent(MorseToolEvent.Toggle)
         assertTrue(viewModel.state.value.playback.isActive)
         assertEquals("SOS", repository.state.value.message)
-        // The field is locked while a message flashes.
         viewModel.onEvent(MorseToolEvent.InputChanged(input = "HELLO"))
         assertEquals("SOS", viewModel.state.value.input)
 

@@ -27,13 +27,13 @@ class MorseCodeFormatterTest {
         assertEquals("\u00B7\u2060\u00B7\u2060\u00B7 \u2212\u2060\u2212\u2060\u2212 \u00B7\u2060\u00B7\u2060\u00B7", formatMorseCode("... --- ..."))
     }
 
+    /** Within a character, a word joiner sits between every two symbols. */
     @Test
     fun `a line can break only between characters and around word separators`() {
         val formatted = formatMorseCode(".... .. / - .... . .-. .")
         val breaks = formatted.split(' ')
 
         assertEquals(listOf("\u00B7\u00B7\u00B7\u00B7", "\u00B7\u00B7", "/", "\u2212", "\u00B7\u00B7\u00B7\u00B7", "\u00B7", "\u00B7\u2212\u00B7", "\u00B7"), breaks.map { it.replace("\u2060", "") })
-        // Within a character, a word joiner sits between every two symbols.
         assertEquals("\u00B7\u2060\u2212", formatMorseCode(".-"))
     }
 

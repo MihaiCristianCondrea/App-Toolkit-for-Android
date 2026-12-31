@@ -17,21 +17,12 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Notifications
-import androidx.compose.material.icons.outlined.Palette
-import androidx.compose.material.icons.outlined.Security
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.data.constants.SettingsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.settings.ui.styles.AppSettingsPreferenceStyles
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openAppNotificationSettings
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.SettingsScreen
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreferenceStyle
 
 /**
  * The sample's settings screen: the Toolkit's settings list, with the sample's icon and colors for
@@ -41,7 +32,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mode
 fun AppSettingsScreen() {
     val context = LocalContext.current
     SettingsScreen(
-        preferenceStyles = AppSettingsStyles,
+        preferenceStyles = AppSettingsPreferenceStyles,
         onAction = { action ->
             when (action) {
                 SettingsConstants.ACTION_OPEN_NOTIFICATION_SETTINGS -> context.openAppNotificationSettings()
@@ -50,42 +41,3 @@ fun AppSettingsScreen() {
         },
     )
 }
-
-private val AppSettingsStyles: Map<String, SettingsPreferenceStyle> = mapOf(
-    SettingsConstants.KEY_SETTINGS_NOTIFICATION to style(
-        icon = Icons.Outlined.Notifications,
-        iconColor = 0xFF8D0154,
-        containerColor = 0xFFFFD8EF,
-    ),
-    SettingsConstants.KEY_SETTINGS_DISPLAY to style(
-        icon = Icons.Outlined.Palette,
-        iconColor = 0xFF763504,
-        containerColor = 0xFFFFDCC3,
-    ),
-    SettingsConstants.KEY_SETTINGS_SECURITY_AND_PRIVACY to style(
-        icon = Icons.Outlined.Security,
-        iconColor = 0xFF014E69,
-        containerColor = 0xFFBDE9FF,
-    ),
-    SettingsConstants.KEY_SETTINGS_ADVANCED to style(
-        icon = Icons.Outlined.Build,
-        iconColor = 0xFF572AA4,
-        containerColor = 0xFFEEDCFE,
-    ),
-    SettingsConstants.KEY_SETTINGS_ABOUT to style(
-        icon = Icons.Outlined.Info,
-        iconColor = 0xFF484848,
-        containerColor = 0xFFE3E3E3,
-    ),
-)
-
-private fun style(
-    icon: ImageVector,
-    iconColor: Long,
-    containerColor: Long,
-) = SettingsPreferenceStyle(
-    icon = IconSource.Vector(imageVector = icon),
-    useIconContainer = true,
-    iconColor = Color(color = iconColor),
-    iconContainerColor = Color(color = containerColor),
-)

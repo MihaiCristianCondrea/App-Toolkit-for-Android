@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Einblenden und vergrößern</string>
     <string name="shell_entrance_fade">Einblenden</string>
     <string name="shell_entrance_none">Keine</string>
+    <string name="shell_entrance_custom">Eigene der App</string>
     <string name="shell_dev_motion_tempo">Bewegungstempo</string>
     <string name="shell_tempo_calm">Ruhig</string>
     <string name="shell_tempo_standard">Standard</string>

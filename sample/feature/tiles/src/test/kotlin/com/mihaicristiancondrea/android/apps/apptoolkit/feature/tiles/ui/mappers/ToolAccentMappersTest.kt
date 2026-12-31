@@ -40,6 +40,7 @@ class ToolAccentMappersTest {
             ToolkitTileIds.UNIT_CONVERTER to ToolAccent.Magenta,
             ToolkitTileIds.BILL_SPLITTER to ToolAccent.Magenta,
             ToolkitTileIds.COUNTER to ToolAccent.Gold,
+            ToolkitTileIds.DIGIT_COUNTER to ToolAccent.Gold,
             ToolkitTileIds.REACTION_TEST to ToolAccent.Gold,
             ToolkitTileIds.DECISION_WHEEL to ToolAccent.Gold,
             ToolkitTileIds.RANDOM_NUMBER to ToolAccent.Gold,

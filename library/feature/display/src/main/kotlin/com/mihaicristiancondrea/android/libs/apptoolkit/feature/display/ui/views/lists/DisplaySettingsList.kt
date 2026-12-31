@@ -32,18 +32,18 @@ import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.models.ThemeMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.isAppInDarkTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItemsIndexed
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceCategoryItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItemWithDivider
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.formatters.summaryText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.data.models.DisplayRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.contracts.DisplaySettingsEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.formatters.summaryText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.display.ui.models.DisplaySettings
 import kotlinx.collections.immutable.ImmutableList
 

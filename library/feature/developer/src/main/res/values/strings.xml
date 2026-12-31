@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Fade and grow</string>
     <string name="shell_entrance_fade">Fade</string>
     <string name="shell_entrance_none">None</string>
+    <string name="shell_entrance_custom">The app\'s own</string>
     <string name="shell_dev_motion_tempo">Motion tempo</string>
     <string name="shell_tempo_calm">Calm</string>
     <string name="shell_tempo_standard">Standard</string>

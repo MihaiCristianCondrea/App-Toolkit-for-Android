@@ -1,14 +1,20 @@
-phone-screenshots/1-wheel.png	Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices
-phone-screenshots/2-result.png	Decision Wheel with six activity choices, settled on Music
-phone-screenshots/3-choices.png	Decision Wheel choice entry with Ava, Leo, Mia and Noah
-phone-screenshots/4-number.png	Random Number displaying 37 within the range 1 to 100
-phone-screenshots/5-coin.png	Coin Flip settled on Tails
-phone-screenshots/6-dice.png	Dice Roll showing five
-tablet-screenshots/1-wheel.png	Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices on a foldable
-tablet-screenshots/2-result.png	Decision Wheel with six activity choices, settled on Music on a foldable
-tablet-screenshots/3-number.png	Random Number displaying 37 within the range 1 to 100 on a foldable
-tablet-screenshots/4-dice.png	Dice Roll showing five on a foldable
-desktop-screenshots/1-wheel.png	Decision Wheel with Pizza, Pasta, Sushi and Salad as four choices in a desktop window
-desktop-screenshots/2-result.png	Decision Wheel with six activity choices, settled on Music in a desktop window
-desktop-screenshots/3-number.png	Random Number displaying 37 within the range 1 to 100 in a desktop window
-desktop-screenshots/4-dice.png	Dice Roll showing five in a desktop window
+phone-screenshots/1-wheel.png	Decision Wheel with Pizza, Pasta, Sushi and Salad, settled on Pasta
+phone-screenshots/2-play.png	Play & Decide with the Decision Wheel, a random number, a coin flip and a dice roll
+phone-screenshots/3-names.png	Decision Wheel with the names Ava, Leo, Mia and Noah, settled on Mia
+phone-screenshots/4-coin.png	Coin Flip settled on Tails, with the option to add it to Quick Settings
+phone-screenshots/5-activities.png	Decision Wheel with six activities, settled on Music
+phone-screenshots/6-number.png	Random Number showing 37 from the range 1 to 100
+phone-screenshots/7-dice.png	Dice Roll showing five, with the option to add it to Quick Settings
+phone-screenshots/8-quick-tools.png	Quick Tools with a live compass, bubble level, flashlight and SOS
+tablet-screenshots/1-wheel.png	Decision Wheel settled on Pasta on a tablet, with the navigation rail
+tablet-screenshots/2-play.png	Play & Decide with the wheel, a random number, a coin and a die on a tablet, with the navigation rail
+tablet-screenshots/3-number.png	Random Number showing 37 from the range 1 to 100 on a tablet, with the navigation rail
+tablet-screenshots/4-names.png	Decision Wheel with four names, settled on Mia on a tablet, with the navigation rail
+foldable-screenshots/1-wheel.png	Decision Wheel settled on Pasta on an unfolded foldable
+foldable-screenshots/2-play.png	Play & Decide with the wheel, a random number, a coin and a die on an unfolded foldable
+foldable-screenshots/3-number.png	Random Number showing 37 from the range 1 to 100 on an unfolded foldable
+foldable-screenshots/4-names.png	Decision Wheel with four names, settled on Mia on a folded cover screen
+desktop-screenshots/1-wheel.png	Decision Wheel settled on Pasta in a desktop window, with the navigation drawer
+desktop-screenshots/2-play.png	Play & Decide with the wheel, a random number, a coin and a die in a desktop window, with the navigation drawer
+desktop-screenshots/3-number.png	Random Number showing 37 from the range 1 to 100 in a desktop window, with the navigation drawer
+desktop-screenshots/4-names.png	Decision Wheel with four names, settled on Mia in a desktop window, with the navigation drawer

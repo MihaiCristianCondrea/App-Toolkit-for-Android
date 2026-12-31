@@ -25,8 +25,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.di.initializeKoin
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.constants.AdsConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.integration.ads.data.transformers.appOpenAdUnitIdForBuild
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.AppToolkitApplication
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.effects.IssueReporterShakeManager
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeManager
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.ui.launchers.ShakeToReportLauncher
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.theme.ui.features.seasonal.effects.SeasonalThemeInstaller
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.controllers.AppOpenAdController
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.launchers.AppOpenAdLauncher
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
@@ -47,8 +47,8 @@ class AppToolkit : AppToolkitApplication(), DefaultLifecycleObserver {
     override fun onCreate() {
         initializeKoin(context = this)
         super<AppToolkitApplication>.onCreate()
-        getKoin().get<IssueReporterShakeManager>().install()
-        getKoin().get<SeasonalThemeManager>().install()
+        getKoin().get<ShakeToReportLauncher>().install()
+        getKoin().get<SeasonalThemeInstaller>().install()
         getKoin().get<AppOpenAdLauncher>().install()
         ProcessLifecycleOwner.get().lifecycle.addObserver(observer = this)
     }

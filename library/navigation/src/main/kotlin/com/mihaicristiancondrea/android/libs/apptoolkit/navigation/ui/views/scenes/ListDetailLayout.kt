@@ -82,13 +82,15 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chr
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.FrameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.CloseGuard
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.PaneScrollOffset
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.besideNavigationTitle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.requiredWidthOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers.widthOf
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ListDetailTopBar
-import kotlin.math.roundToInt
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 
 /** The back gesture on a detail as last seen, kept for the moment back completes. */
 private class ListDetailGesture {

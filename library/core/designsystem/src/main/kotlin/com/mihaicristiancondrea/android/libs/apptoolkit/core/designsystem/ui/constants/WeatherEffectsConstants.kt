@@ -24,6 +24,13 @@ internal object WeatherEffectsConstants {
     const val AOSP_SNOW_FLAKE_SAMPLES_SHADER_ASSET_PATH: String = "shaders/snow_flake_samples.agsl"
     const val AOSP_WEATHER_BACKGROUND_UNIFORM: String = "background"
 
+    /** A shader transform that changes nothing. */
+    val AOSP_IDENTITY_MATRIX_3X3: FloatArray = floatArrayOf(
+        1f, 0f, 0f,
+        0f, 1f, 0f,
+        0f, 0f, 1f,
+    )
+
     const val AOSP_DEFAULT_WIDTH_DP: Float = 1080f / 2.625f
     const val COMPACT_WIDTH_BREAKPOINT_DP: Float = 600f
     const val MEDIUM_WIDTH_BREAKPOINT_DP: Float = 840f

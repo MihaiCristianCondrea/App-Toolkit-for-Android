@@ -23,14 +23,17 @@ import android.view.View
 import android.widget.LinearLayout
 import android.widget.TextView
 
+/** Leaves [margin] pixels above a view of a `LinearLayout`. */
 fun <T : View> T.withTopMargin(margin: Int): T = apply {
     (layoutParams as? LinearLayout.LayoutParams)?.topMargin = margin
 }
 
+/** Centres a text and its lines in a `LinearLayout`. */
 fun TextView.centerHorizontally(): TextView = apply {
     gravity = Gravity.CENTER_HORIZONTAL
     (layoutParams as? LinearLayout.LayoutParams)?.gravity = Gravity.CENTER_HORIZONTAL
 }
 
+/** [value] dp in whole pixels of this screen. */
 fun Context.dp(value: Int): Int =
     (value * resources.displayMetrics.density).toInt()

@@ -72,6 +72,7 @@ dependencies {
     testRuntimeOnly(libs.test.junit.vintage.engine)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     api(project(":library:core:common"))
+    implementation(project(":library:core:system"))
     api(project(":library:core:telemetry"))
     api(project(":library:core:designsystem"))
     api(project(":library:navigation"))

@@ -61,8 +61,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forAr
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.resetTo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TitleSlot
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TitleSlotKey
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.TopBarSearch
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.transitions.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TwoRowsTopAppBarTitle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.textSwap
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.ArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.topbars.ArticleReadingProgress
@@ -103,17 +104,11 @@ fun topBarInsets(reachesStart: Boolean = true): WindowInsets = WindowInsets.safe
 /**
  * Draws [style]. Draws nothing for [TopBarStyle.Hidden].
  *
- * - A large bar draws its title twice, once expanded and once collapsed; a field cannot be.
- * - Wrap centered titles; other styles fill the width available to search.
- * - The single-row title and search slot are kept separate from large two-row titles so search
- *   transitions stay pinned to the field height while large titles grow freely with font scaling.
- * - Share the visual search slot across tabs; the editor has its own per-tab identity.
- * - A search field and a title swap at once, and the newcomer fades in. The field fills the bar
- *   while a centred title's slot shrinks around its content, so a slower swap would draw a leaving
- *   field cut in half.
- * - The bar is a different Material composable per style, and a tab with search is always small, so
- *   moving between tabs can swap the bar. Moved rather than rebuilt, the title, the menu button and
- *   the actions keep their state across that swap instead of replaying their entrance.
+ * - A search field and a title swap at once, and the newcomer fades in. A slower swap would draw the
+ *   leaving field cut in half, since a centred title's slot shrinks around its content.
+ * - Tabs share the place of the search field, while each keeps its own text.
+ * - Moving between tabs can swap one Material bar for another. The title, the menu button and the
+ *   actions are moved into the new one, so they keep their state and do not enter again.
  *
  * @param colors The bar's colours; null keeps Material's, which tint the bar once content scrolls
  * under it.

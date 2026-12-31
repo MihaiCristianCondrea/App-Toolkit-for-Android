@@ -176,6 +176,7 @@ internal fun PlayScreenContent(
             query = searchQuery,
             catalogue = searchCatalogue,
             workspace = PlayWorkspaceConstants.PLAY_WORKSPACE,
+            workspaceTools = PlayWorkspaceConstants.TOOL_IDS,
             padding = padding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,

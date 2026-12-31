@@ -37,6 +37,7 @@ internal object MeasureWorkspaceConstants {
         ToolkitTileIds.UNIT_CONVERTER,
         ToolkitTileIds.BILL_SPLITTER,
         ToolkitTileIds.COUNTER,
+        ToolkitTileIds.DIGIT_COUNTER,
         ToolkitTileIds.REACTION_TEST,
     )
 
@@ -59,7 +60,7 @@ internal object MeasureWorkspaceConstants {
         MeasureSectionDefinition(
             titleResId = R.string.section_count,
             icon = ToolSymbols.Rounded.Timer,
-            toolIds = listOf(ToolkitTileIds.COUNTER, ToolkitTileIds.REACTION_TEST),
+            toolIds = listOf(ToolkitTileIds.COUNTER, ToolkitTileIds.DIGIT_COUNTER, ToolkitTileIds.REACTION_TEST),
             isStackedCountSection = true,
         ),
     )

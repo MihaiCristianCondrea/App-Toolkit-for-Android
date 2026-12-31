@@ -51,6 +51,7 @@ class BellToolTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /** Let the host lay out the subcomposed bell before advancing the effect clock. */
     @Test
     fun strikeCompletesUnderTestFrameClockAndAnnouncesViaDedicatedLiveRegion() {
         val state = mutableStateOf(BellToolUiState(audioReady = true))
@@ -72,7 +73,6 @@ class BellToolTest {
 
         compose.mainClock.autoAdvance = false
         compose.runOnIdle { state.value = state.value.copy(strike = 1) }
-        // Let the host lay out the subcomposed bell before advancing the effect clock.
         compose.mainClock.advanceTimeByFrame()
         compose.waitForIdle()
         compose.mainClock.advanceTimeBy(100L)

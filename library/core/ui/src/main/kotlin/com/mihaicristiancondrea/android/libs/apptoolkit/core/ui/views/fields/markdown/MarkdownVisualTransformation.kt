@@ -15,8 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("DEPRECATION")
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown
 
 import androidx.compose.material3.MaterialTheme
@@ -56,6 +54,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.Markdo
  * @param quoteStyle Applied to a whole `>` quoted line.
  * @param symbolStyle Applied to the markers themselves, so syntax recedes behind the text.
  */
+@Suppress("DEPRECATION")
 class MarkdownVisualTransformation(
     private val boldStyle: SpanStyle,
     private val italicStyle: SpanStyle,

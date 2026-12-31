@@ -6,6 +6,7 @@
   "description": "App Toolkit web UI kit - Lit + Material Web 3 translating the Android Compose app into browser components.",
   "scripts": {
     "assets": "node scripts/sync-assets.mjs",
+    "content": "mnw-android-content --out src/config/android-content.js --changelog ../../sample/CHANGELOG.md --questions ../../sample/feature/faq/src/main/res/values/strings.xml",
     "palettes": "node scripts/extract-palettes.mjs",
     "tool-cards": "node scripts/sync-tool-cards.mjs",
     "dev": "npm run assets && npm run tool-cards && vite",
@@ -16,12 +17,12 @@
   "dependencies": {
     "@material/web": "^2.5.0",
     "lit": "^3.3.3",
-    "material-next-web-components": "^0.2.0",
+    "material-next-web-components": "^0.3.2",
     "material-symbols": "^0.47.5"
   },
   "devDependencies": {
     "@material/material-color-utilities": "^0.3.0",
     "playwright-core": "^1.56.1",
-    "vite": "^8.3.1"
+    "vite": "^8.4.6"
   }
 }

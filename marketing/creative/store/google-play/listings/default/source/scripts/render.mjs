@@ -1,8 +1,10 @@
 // Renders this listing's Google Play graphics with Remotion, from one source into every language: each
 // strings/<locale>.json becomes ../listing/<locale>/graphics/ (phone, tablet, foldable and desktop screenshots,
 // feature graphic, icon) and ../listing/<locale>/alt-text.txt. Review strips go to output/ (not committed).
-// The Wear OS screenshots are device captures, not rendered: they stay in graphics/wear-os-screenshots/ and only get their alt text.
-// Usage: npm run render [-- locale ...] [--shot=N] [--only=tablet,foldable]. REMOTION_BROWSER (or CHROME_PATH) picks Chrome.
+// Wear OS screenshots, in an app that has them, are not rendered here: they stay in graphics/wear-os-screenshots/ and only get their alt text.
+// A custom listing that shares this source renders with --listing=<id>: its strings come from ../../custom/<id>/source/ and its
+// images go to ../../custom/<id>/listing/. Its icon and TV banner are the default listing's.
+// Usage: npm run render [-- locale ...] [--listing=<id>] [--shot=N] [--only=tablet,foldable]. REMOTION_BROWSER (or CHROME_PATH) picks Chrome.
 import { bundle } from "@remotion/bundler";
 import { openBrowser, renderStill, selectComposition } from "@remotion/renderer";
 import { execFileSync } from "node:child_process";
@@ -12,9 +14,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const listing = path.resolve(root, "..", "listing");
-const output = path.join(root, "output");
 const args = process.argv.slice(2);
+const id = args.find((a) => a.startsWith("--listing="))?.slice("--listing=".length) ?? "default";
+const home = id === "default" ? root : path.resolve(root, "../../custom", id, "source");
+const listing = path.resolve(home, "..", "listing");
+const output = path.join(root, "output", ...(id === "default" ? [] : [id]));
 const shotArg = args.find((a) => a.startsWith("--shot="));
 const onlyShot = shotArg ? Number(shotArg.split("=")[1]) : null;
 const onlyArg = args.find((a) => a.startsWith("--only="));
@@ -22,18 +26,19 @@ const ALL_GROUPS = ["phone", "tablet", "foldable", "desktop", "feature", "icon",
 // The Android TV banner goes into the app, not the listing, so only --only=banner (npm run banner) renders it. xhdpi is 1x.
 const APP_RES = ["app", "sample/app"].map((app) => path.resolve(root, "../../../../../../..", app, "src/main/res")).find((dir) => existsSync(dir));
 const BANNERS = [["mdpi", 0.5], ["hdpi", 0.75], ["xhdpi", 1], ["xxhdpi", 1.5], ["xxxhdpi", 2]];
-const groups = new Set(onlyArg ? onlyArg.slice("--only=".length).split(",").map((g) => g.trim()).filter(Boolean) : ALL_GROUPS);
+const groups = new Set(onlyArg ? onlyArg.slice("--only=".length).split(",").map((g) => g.trim()).filter(Boolean) : ALL_GROUPS.filter((g) => id === "default" || !["icon", "tv"].includes(g)));
 for (const g of groups) if (![...ALL_GROUPS, "banner"].includes(g)) throw new Error(`Unknown --only group "${g}"`);
 const wanted = args.filter((a) => !a.startsWith("--"));
-const locales = (await readdir(path.join(root, "strings"))).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
+const locales = (await readdir(path.join(home, "strings"))).filter((f) => f.endsWith(".json")).map((f) => f.slice(0, -5))
   .filter((l) => !wanted.length || wanted.includes(l));
 const browserExecutable = process.env.REMOTION_BROWSER ?? process.env.CHROME_PATH ?? undefined;
 const chromiumOptions = { gl: "angle" };
+const envVariables = { REMOTION_LISTING: id };
 
 const serveUrl = await bundle({ entryPoint: path.join(root, "src/index.ts"), publicDir: path.join(root, "public") });
 const browser = await openBrowser("chrome", { browserExecutable, chromiumOptions });
 const still = async (id, inputProps, file, scale = 1) => {
-  const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, browserExecutable, chromiumOptions });
+  const composition = await selectComposition({ serveUrl, id, inputProps, puppeteerInstance: browser, browserExecutable, chromiumOptions, envVariables });
   await mkdir(path.dirname(file), { recursive: true });
   await renderStill({
     composition,
@@ -44,6 +49,7 @@ const still = async (id, inputProps, file, scale = 1) => {
     puppeteerInstance: browser,
     browserExecutable,
     chromiumOptions,
+    envVariables,
     imageFormat: "png",
     timeoutInMilliseconds: 120000,
   });
@@ -90,8 +96,9 @@ try {
     if (!groups.size) locales.length = 0;
   }
   for (const locale of locales) {
-    const strings = JSON.parse(await readFile(path.join(root, "strings", `${locale}.json`), "utf8"));
+    const strings = JSON.parse(await readFile(path.join(home, "strings", `${locale}.json`), "utf8"));
     const out = path.join(listing, locale, "graphics");
+    await mkdir(out, { recursive: true });
 
     if (onlyShot !== null) {
       const s = strings.screenshots[onlyShot];

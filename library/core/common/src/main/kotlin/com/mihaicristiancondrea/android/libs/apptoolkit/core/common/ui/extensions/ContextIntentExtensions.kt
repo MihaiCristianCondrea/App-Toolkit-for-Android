@@ -26,6 +26,7 @@ import androidx.annotation.StringRes
 import androidx.core.net.toUri
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.SettingsIntentConstants
 
 /**
  * Attempts the launch and catches failures instead of using `resolveActivity`, which can reject
@@ -98,7 +99,7 @@ fun Context.openPlayStoreForApp(packageName: String): Boolean {
  */
 fun Context.openAppStorageSettings(): Boolean {
     val packageUri = Uri.fromParts("package", packageName, null)
-    val storage = Intent("com.android.settings.APP_STORAGE_SETTINGS", packageUri)
+    val storage = Intent(SettingsIntentConstants.ACTION_APP_STORAGE_SETTINGS, packageUri)
     val appDetails = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, packageUri)
     return startActivitySafely(intent = storage) || startActivitySafely(intent = appDetails)
 }

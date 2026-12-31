@@ -22,8 +22,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.remember
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalNativeAdViewFactory
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberAdsEnabled
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.rememberNativeAdCache
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.effects.rememberNativeAdState
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.rememberNativeAdCache
 
 /**
  * Loads the screen's native ad and exposes a slot once it is ready. Hiding the slot through

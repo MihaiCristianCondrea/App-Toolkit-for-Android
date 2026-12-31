@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Проявлення зі збільшенням</string>
     <string name="shell_entrance_fade">Проявлення</string>
     <string name="shell_entrance_none">Немає</string>
+    <string name="shell_entrance_custom">Власна анімація застосунку</string>
     <string name="shell_dev_motion_tempo">Темп руху</string>
     <string name="shell_tempo_calm">Спокійний</string>
     <string name="shell_tempo_standard">Стандартний</string>

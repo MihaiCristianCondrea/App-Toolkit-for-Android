@@ -30,19 +30,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 
 /**
- * Provides a scaffold with a scroll-aware large top app bar and optional floating action button.
+ * A screen with a large app bar that comes back as soon as the content scrolls down, and an optional
+ * floating action button.
  *
- * State ownership:
- * - Callers own [title], optional [floatingActionButton], and body [content].
- * - This composable owns an internal enter-always [TopAppBarScrollBehavior].
- *
- * Usage note:
- * - Apply the provided [PaddingValues] inside [content] so list and screen content does not draw
- *   under the app bar.
- *
- * @param title Title rendered in the large top app bar.
- * @param content Main scaffold content that receives top app bar paddings.
- * @param floatingActionButton Optional floating action button content.
+ * @param content The screen. It applies the [PaddingValues] it receives, so it does not start under
+ * the app bar.
  */
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable

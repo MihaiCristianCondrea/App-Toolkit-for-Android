@@ -17,11 +17,6 @@
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!--
-      Shake-to-report reads the accelerometer, which needs no permission. It is declared optional so
-      the reporter, and therefore any app embedding it, is not filtered off devices without one:
-      the gesture is one of several ways to open the reporter, never the only one.
-    -->
     <uses-feature
         android:name="android.hardware.sensor.accelerometer"
         android:required="false" />

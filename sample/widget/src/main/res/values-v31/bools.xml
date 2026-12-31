@@ -16,6 +16,5 @@
   -->
 
 <resources>
-    <!-- Whether the Paint Chips widget is offered: only from Android 12, which has dynamic palettes. -->
     <bool name="paint_chips_widget_enabled">true</bool>
 </resources>

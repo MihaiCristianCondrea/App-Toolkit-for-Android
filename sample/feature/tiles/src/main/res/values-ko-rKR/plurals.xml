@@ -24,4 +24,8 @@
         <item quantity="other">%d명</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="other">%1$s개의 숫자</item>
+    </plurals>
+
 </resources>

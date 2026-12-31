@@ -58,7 +58,6 @@
                         android:pathData=" M6 6 C6,6 9,6 9,6 C9,6 9,9 9,9 C9,9 6,9 6,9 C6,9 6,6 6,6c " />
                 </group>
             </group>
-            <!-- Preserves the authored duration, including the final hold before reverse playback. -->
             <group android:name="timeline" />
         </vector>
     </aapt:attr>

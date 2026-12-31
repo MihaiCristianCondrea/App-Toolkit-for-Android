@@ -99,8 +99,8 @@ class ShellNavigatorTest {
         assertEquals(listOf<NavKey>(ShellHomeScreen), startPages)
         assertTrue(startNavigator.inShell)
         assertEquals(1, startNavigator.currentTabIndex)
-        startNavigator.goBack() // Second → First
-        startNavigator.goBack() // First → leaves, never back to the start screen
+        startNavigator.goBack()
+        startNavigator.goBack()
         assertEquals(1, exits)
     }
 
@@ -222,6 +222,7 @@ class ShellNavigatorTest {
         assertEquals(listOf(0, 2, 1), navigator.tabsInUse)
     }
 
+    /** The history is spent away from the first tab: back goes there before leaving. */
     @Test
     fun `the first tab is part of the history like any other`() {
         navigator.navigate(Second)
@@ -233,7 +234,6 @@ class ShellNavigatorTest {
         assertEquals(2, navigator.currentTabIndex)
         navigator.goBack()
         assertEquals(1, navigator.currentTabIndex)
-        // The history is spent away from the first tab: back goes there before leaving.
         navigator.goBack()
         assertEquals(0, navigator.currentTabIndex)
         assertEquals(0, exits)

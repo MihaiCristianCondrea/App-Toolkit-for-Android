@@ -80,14 +80,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.LargeTopAppBarWithScaffold
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.MainTopAppBar
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.SearchTopAppBar
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.navigation.TopAppBarScaffold
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SettingsPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.PageScaffold
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
@@ -162,6 +161,11 @@ class ExpressiveTopAppBarTest {
     @After
     fun tearDown() = stopKoin()
 
+    /**
+     * The 40dp visual tonal circle and expanded headline share the 16dp leading keyline.
+     *
+     * The bar is also checked mid-collapse, after a slight drag upward.
+     */
     @Test
     fun settings_expanded_partial_and_collapsed_keep_back_button_stationary_and_aligned() {
         showSettingsPage()
@@ -171,12 +175,10 @@ class ExpressiveTopAppBarTest {
             .getUnclippedBoundsInRoot()
         val titleExpanded = compose.onNodeWithText("Settings").getUnclippedBoundsInRoot()
 
-        // The 40dp visual tonal circle and expanded headline share the 16dp leading keyline.
         assertEquals(16f, backExpanded.left.value, 1.5f)
         assertEquals(backExpanded.left.value, titleExpanded.left.value, 1.5f)
         capture("expressive_settings_expanded")
 
-        // Partial collapse: drag slightly upward so the bar sits mid-collapse.
         compose.onNodeWithTag("settings_list").performTouchInput {
             swipeUp(startY = height * 0.55f, endY = height * 0.45f, durationMillis = 400)
         }
@@ -186,7 +188,6 @@ class ExpressiveTopAppBarTest {
         assertEquals(backExpanded.top.value, backPartial.top.value, 0.5f)
         capture("expressive_settings_partial")
 
-        // Full collapse.
         repeat(2) {
             compose.onNodeWithTag("settings_list").performTouchInput {
                 swipeUp(startY = height * 0.8f, endY = height * 0.1f)
@@ -431,45 +432,6 @@ class ExpressiveTopAppBarTest {
             .fetchSemanticsNodes()
             .single { it.positionInRoot.x >= 0f }
         return with(compose.density) { visibleNode.positionInRoot.x.toDp().value }
-    }
-
-    @Test
-    fun standalone_bars_preserve_touch_targets_and_search_transition() {
-        var showSearch by mutableStateOf(true)
-        var query by mutableStateOf("Display")
-        compose.setContent {
-            AppTheme {
-                SearchTopAppBar(
-                    title = "Settings",
-                    navigationIcon = Icons.AutoMirrored.Rounded.ArrowBack,
-                    onNavigationIconClick = {},
-                    onSupportClick = {},
-                    showSearch = showSearch,
-                    searchQuery = query,
-                    onSearchQueryChange = { query = it },
-                    scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior(rememberTopAppBarState()),
-                )
-            }
-        }
-        compose.waitForIdle()
-        val backInSearch = compose.onNodeWithContentDescription(goBack)
-            .assertExpressiveTopBarButtonMetrics()
-            .getUnclippedBoundsInRoot()
-        val supportInSearch = compose.onNodeWithContentDescription(moreOptions)
-            .assertExpressiveTopBarButtonMetrics()
-            .getUnclippedBoundsInRoot()
-        assertEquals(16f, backInSearch.left.value, 1.5f)
-        assertEquals(411f - 8f, supportInSearch.right.value, 1.5f)
-        assertEquals(backInSearch.top.value, supportInSearch.top.value, 1f)
-        capture("expressive_search_active")
-
-        showSearch = false
-        compose.waitForIdle()
-        val backInTitle = compose.onNodeWithContentDescription(goBack).getUnclippedBoundsInRoot()
-        val titleBounds = compose.onNodeWithText("Settings").getUnclippedBoundsInRoot()
-        assertEquals(backInSearch.left.value, backInTitle.left.value, 0.5f)
-        assertTrue("Title overlapped back button after search swap", titleBounds.left >= backInTitle.right + 12.dp)
-        capture("expressive_search_to_title")
     }
 
     @Test

@@ -15,10 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!--
-  Paint Chips: placed at 3 x 2 cells by default, which shows twelve chips with readable labels,
-  and resizable from a single chip at one cell up to all 65. Nothing updates it on a schedule.
--->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:description="@string/paint_chips_widget_description"

@@ -30,4 +30,11 @@
         <item quantity="other">%d человека</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s цифра</item>
+        <item quantity="few">%1$s цифры</item>
+        <item quantity="many">%1$s цифр</item>
+        <item quantity="other">%1$s цифры</item>
+    </plurals>
+
 </resources>

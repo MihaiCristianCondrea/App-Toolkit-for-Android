@@ -19,7 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers
 
 import androidx.compose.ui.graphics.Path
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.WavyDividerConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.dividers.WavyLineGeometry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.WavyLineGeometry
 import kotlin.math.max
 import kotlin.math.roundToInt
 

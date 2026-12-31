@@ -64,13 +64,13 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.Loc
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.forArticle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.frameTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.withoutBottom
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.FabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.ScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.rememberFabScrollBehavior
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.AnimatedIconButtonDirection
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ToolkitFabColumn
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.rememberFabScrollBehavior
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.DefaultSnackbarHost
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalArticleTopBarHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalPageKey
@@ -118,12 +118,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modi
  *
  * A screen inside can turn the app bar into an article bar with `ScaffoldArticleTopBar`; inside a
  * list-detail pane it reaches the scene's bar over that pane instead.
- *
- * - A navigation page replaces the tab beside a rail or permanent drawer, so it uses tab chrome.
- * - Keep the shared navigation color synchronized with the active page's scroll state.
- * - What sits flush under the bar, such as tabs, takes its colour; a see-through bar has none.
- * - The buttons fold on the scroll the bar takes too, as on a page too short to scroll far.
- * - The hiding behaviour runs after the bar's own, so a large bar collapses before it slides away.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

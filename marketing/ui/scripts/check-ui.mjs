@@ -10,6 +10,7 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH ? {executablePat
 let checks = 0;
 // Material Next's Android preview draws the shell in a shadow root: `.sheet` is its surface, and what a sheet
 // contains is the screen's own content, slotted as [slot="overlay"].
+const SCREENS = ['quick-tools', 'numbers', 'play', 'onboarding', 'settings', 'settings-display', 'settings-theme', 'settings-privacy', 'settings-permissions', 'settings-ads', 'settings-diagnostics', 'settings-advanced', 'settings-about', 'help', 'support'];
 const SHEET = 'mnw-android-screen .sheet';
 const SHEET_CONTENT = 'mnw-android-screen > [slot="overlay"]';
 try {
@@ -22,11 +23,11 @@ try {
     page.on('pageerror', e => errors.push(e.message));
     await page.goto(base);
     await page.locator('mnw-screen-card').first().waitFor();
-    assert.equal(await page.locator('mnw-screen-card').count(), 3);
-    assert.deepEqual(await page.locator('[data-screen]').evaluateAll(nodes => nodes.map(node => node.dataset.screen)), ['quick-tools', 'numbers', 'play']);
+    assert.equal(await page.locator('mnw-screen-card').count(), SCREENS.length);
+    assert.deepEqual(await page.locator('[data-screen]').evaluateAll(nodes => nodes.map(node => node.dataset.screen)), SCREENS);
     assert.equal(await page.locator('mnw-marketing-shell .catalog-header, mnw-marketing-shell [aria-label="Filter screens"]').count(), 0);
     assert.equal(await page.locator('mnw-device-frame').count(), 0);
-    assert.equal(await page.locator('mnw-android-screen').count(), 3);
+    assert.equal(await page.locator('mnw-android-screen').count(), SCREENS.length);
     // A marketing page: no footer, no drawer, no menu button.
     assert.equal(await page.locator('mnw-site-footer, .g-footer').count(), 0);
     const shell = page.locator('mnw-marketing-shell mnw-app-shell');
@@ -62,7 +63,7 @@ try {
   const page = await browser.newPage({viewport: {width: 1280, height: 1000}});
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  for (const id of ['quick-tools', 'numbers', 'play']) {
+  for (const id of SCREENS) {
     for (const window of ['phone', 'fold', 'desktop']) {
       for (const theme of ['light', 'dark']) {
         await page.goto(`${base}/screen.html?id=${id}&window=${window}&theme=${theme}&frame=device&panel=none`);
@@ -99,7 +100,34 @@ try {
     await checkMask(compass.locator('.qt-live__face'), '8-sided-cookie.svg');
     await checkMask(bubbleLevel.locator('.qt-live__face'), '16-sided-cookie.svg');
     await bubbleLevel.click();
-    await checkMask(page.locator(SHEET_CONTENT).locator('.tk-level'), '16-sided-cookie.svg');
+    await page.locator(SHEET_CONTENT).locator('.tk-level').waitFor();
+    checks++;
+  }
+  // Bubble Level: each direction turns level on its own, the vial keeps the card's cookie, and the phone may stand on an edge.
+  {
+    const show = async (state) => {
+      await page.goto(`${base}/screen.html?id=quick-tools&panel=none&state=${encodeURIComponent(JSON.stringify({activeToolId: 'bubble_level', ...state}))}`);
+      await page.locator('.tk-level').waitFor();
+    };
+    const readings = () => page.locator('.tk-level__readings > div > span').allInnerTexts();
+    const level = () => page.locator('.tk-level__readings > div, .tk-level__glass').evaluateAll(parts => parts.map(part => part.hasAttribute('data-level')));
+    await show({levelRoll: 0.5, levelPitch: 45});
+    assert.deepEqual(await readings(), ['0.5°', '45.0°']);
+    assert.deepEqual(await level(), [true, false, false, true, false]);
+    assert.deepEqual(await page.locator('.tk-level__readings md-icon').allInnerTexts(), ['swap_horiz', 'swap_vert']);
+    for (const [unit, texts] of [['Percent', ['0.9%', '100.0%']], ['mm/m', ['9 mm/m', '1000 mm/m']], ['in/ft', ['0.10 in/ft', '12.00 in/ft']]]) {
+      await page.getByRole('radio', {name: unit}).check();
+      assert.deepEqual(await readings(), texts);
+    }
+    checks++;
+    assert.deepEqual(await page.locator('.tk-level input').evaluateAll(inputs => inputs.map(input => input.type)), Array(4).fill('radio'));
+    // The units are one row of connected buttons.
+    assert.equal(new Set(await page.locator('.tk-level .tk-group label').evaluateAll(units => units.map(unit => { const box = unit.getBoundingClientRect(); return `${box.top} ${box.height}`; }))).size, 1);
+    assert.equal(await page.locator('.tk-level .tk-group label').first().evaluate(unit => unit.offsetHeight), 40);
+    assert.match(await page.locator('.tk-level__glasses mask image').getAttribute('href'), /16-sided-cookie\.svg$/);
+    await show({levelRoll: 6, levelPitch: 0, levelStanding: true});
+    assert.deepEqual(await readings(), ['6.0°', '0.0°']);
+    assert.equal(await page.locator('.tk-level__glass[data-standing]').count(), 1);
     checks++;
   }
   // Chance uses Compose range controls and six-sided dice.
@@ -209,7 +237,8 @@ try {
     await bellPage.locator('[data-tool="water_eject"]').waitFor();
     assert.equal(await bellPage.locator('[data-tool="bell"]').count(), 0);
     await bellPage.goto(`${bellUrl}&panel=none&state=${encodeURIComponent(JSON.stringify({searchQuery: 'bell'}))}`);
-    await bellPage.getByRole('heading', {name: 'Toys'}).waitFor();
+    await bellPage.locator('.ws-result[data-tool="bell"]').waitFor();
+    assert.equal(await bellPage.locator('.ws-result').count(), 1);
     assert.equal(await bellPage.getByRole('heading', {name: 'Chance'}).count(), 0);
     await bellPage.goto(bellUrl);
     await bellPage.getByRole('heading', {name: 'Toys'}).waitFor();
@@ -385,7 +414,7 @@ try {
     await page.goto(base + '/screen.html?id=quick-tools&panel=none');
     await page.locator('.qt-colors').waitFor();
   await page.locator('.qt-colors').click();
-  await page.waitForFunction(() => document.querySelectorAll('.mc-swatch__hex').length === 12 && [...document.querySelectorAll('.mc-swatch__hex')].every((el) => /^#[0-9A-F]{8}$/.test(el.textContent)));
+  await page.waitForFunction(() => document.querySelectorAll('.mc-swatch .mc-swatch__hex').length === 12 && [...document.querySelectorAll('.mc-swatch__hex')].every((el) => /^#[0-9A-F]{8}$/.test(el.textContent)));
   checks++;
     assert.equal(await page.locator('button.mc-swatch').count(), 12);
     await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -394,7 +423,7 @@ try {
     await page.waitForFunction(hex => document.querySelector('.mc-sheet__feedback').textContent === `Copied ${hex}`, primaryHex);
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), primaryHex);
     // The component must reflow inside a narrow sheet, independent of the preview's fixed phone frame.
-    for (const width of [320, 430, 560]) {
+    for (const width of [320, 411, 430, 560]) {
       await page.locator('.mc-sheet').evaluate((el, width) => { el.style.width = `${width}px`; }, width);
       assert.equal(await page.locator('.mc-sheet__body').evaluate(el => el.scrollWidth <= el.clientWidth + 1), true);
       assert.equal(await page.locator('.mc-swatch').evaluateAll(nodes => nodes.every(el => el.scrollWidth <= el.clientWidth + 1)), true);
@@ -403,19 +432,26 @@ try {
     await page.locator('.mc-sheet').evaluate(el => { el.style.width = ''; });
     await page.locator(SHEET).evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
     const sheetY = (await page.locator('.mc-sheet').boundingBox()).y;
-    const headerY = (await page.locator('.mc-sheet__head').boundingBox()).y;
+    const headerY = (await page.locator('.mc-sheet > .tk-sheet-title-row').boundingBox()).y;
     assert.equal(headerY, sheetY);
     await page.locator('.mc-sheet__body').evaluate(el => { el.scrollTop = el.scrollHeight; });
     await page.locator('.mc-swatch').last().scrollIntoViewIfNeeded();
-    assert.equal((await page.locator('.mc-sheet__head').boundingBox()).y, headerY);
+    assert.equal((await page.locator('.mc-sheet > .tk-sheet-title-row').boundingBox()).y, headerY);
     assert.equal((await page.locator('.mc-sheet').boundingBox()).y, sheetY);
+    checks++;
+    // Android's five system palettes follow, each from white to black, and the button to the Paint Chips widget says
+    // when a home screen refuses it.
+    assert.deepEqual(await page.locator('.mc-strip').evaluateAll(strips => strips.map(strip => [strip.children.length, strip.firstElementChild.querySelector('.mc-swatch__hex').textContent, strip.lastElementChild.querySelector('.mc-swatch__hex').textContent])),
+      Array.from({length: 5}, () => [13, '#FFFFFFFF', '#FF000000']));
+    await page.locator('.mc-sheet').getByText('Add Paint Chips widget').click();
+    await page.waitForFunction(() => document.querySelector('.mc-sheet__feedback').textContent === "Your home screen couldn't add the widget");
     checks++;
     for (const theme of ['light', 'dark']) {
       const state = encodeURIComponent(JSON.stringify({activeToolId: 'material_colors'}));
       await page.goto(`${base}/screen.html?id=quick-tools&panel=none&theme=${theme}&state=${state}`);
-      await page.waitForFunction(() => [...document.querySelectorAll('.mc-swatch__hex')].length === 12 && [...document.querySelectorAll('.mc-swatch__hex')].every(el => /^#[0-9A-F]{8}$/.test(el.textContent)));
+      await page.waitForFunction(() => [...document.querySelectorAll('.mc-swatch .mc-swatch__hex')].length === 12 && [...document.querySelectorAll('.mc-swatch__hex')].every(el => /^#[0-9A-F]{8}$/.test(el.textContent)));
       // Both black and white labels must meet normal-text contrast on the real scheme colours.
-      const contrast = await page.locator('.mc-swatch').evaluateAll(nodes => {
+      const contrast = await page.locator('.mc-swatch, .mc-tone').evaluateAll(nodes => {
         const channels = css => {
           const ctx = document.createElement('canvas').getContext('2d');
           ctx.fillStyle = css; ctx.fillRect(0, 0, 1, 1);
@@ -541,20 +577,100 @@ try {
     checks++;
   }
   await page.goto(`${base}/screen.html?id=numbers&panel=none`);
-  const measureSearch = page.getByRole('searchbox', {name:'Search tools'});
-  for (const [query, ids] of [['RULER',['ruler']],['tip',['bill_splitter']],['reflex',['reaction_test']],['zzzz',[]],['',['ruler','protractor','unit_converter','bill_splitter','counter','reaction_test']]]) {
-    await measureSearch.fill(query);
-    assert.deepEqual(await page.locator('.mw-widget').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),ids);
-    if(ids.length===1) assert.equal(await page.locator('.qt-section').count(),1);
-    if(!ids.length) assert.equal(await page.locator('.measure-empty').count(),1);
+  // Every tab searches the tools of all tabs, and a result opens its tool in place.
+  const search = page.getByRole('searchbox', {name:'Search tools'});
+  for (const [query, ids] of [['RULER',['ruler']],['tip',['bill_splitter']],['reflex',['reaction_test']],['digits',['digit_counter']],['heads',['coin_flip']],['flash',['flash_dimmer']],['zzzz',[]]]) {
+    await search.fill(query);
+    assert.deepEqual(await page.locator('.ws-result').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),ids);
+    assert.equal(await page.locator('.qt-section').count(),0);
+    assert.equal(await page.locator('.nf').count(),ids.length?0:1);
   }
+  // Without results the page names the search and offers the tab's tools, a misspelt one first; each opens in place.
+  const offered = () => page.locator('.tk-suggestions button').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool));
+  assert.match(await page.locator('.nf-text').innerText(),/No tool matches “zzzz”/);
+  assert.deepEqual(await offered(),['ruler','protractor','unit_converter','bill_splitter']);
+  await search.fill('compss');
+  assert.deepEqual(await offered(),['compass','ruler','protractor','unit_converter']);
+  // The page is in the middle of the screen, with and without its ad.
+  const middleOf = (view) => view.locator('.nf-page').evaluate((el) => {
+    const page = el.getBoundingClientRect(), nf = el.querySelector('.nf').getBoundingClientRect();
+    return {above: nf.top - page.top, below: page.bottom - nf.bottom};
+  });
+  const assertCentered = ({above, below}) =>
+    assert.ok(above >= 16 && Math.abs(above - below) < 2, `nothing found is centered: ${above} above, ${below} below`);
+  assertCentered(await middleOf(page));
   checks++;
+  await page.locator('.tk-suggestions button').first().click();
+  await page.locator(SHEET_CONTENT).getByRole('heading',{name:'Compass'}).waitFor();
+  await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
+  await search.fill('heads');
+  await page.locator('.ws-result').click();
+  await page.locator(SHEET_CONTENT).getByRole('heading',{name:'Coin Flip'}).waitFor();
+  await page.locator(SHEET_CONTENT).locator('[aria-label="Close"]').click();
+  assert.equal(await page.locator('.ws-result').count(),1);
+  await search.fill('');
+  assert.deepEqual(await page.locator('.mw-widget').evaluateAll(nodes=>nodes.map(n=>n.dataset.tool)),['ruler','protractor','unit_converter','bill_splitter','counter','digit_counter','reaction_test']);
+  checks++;
+  // The states a tab can be in. Only Quick Tools waits for its catalogue; on the others just the search does.
+  {
+    const show = async (id, state) => {
+      await page.goto(`${base}/screen.html?id=${id}&panel=none&state=${encodeURIComponent(JSON.stringify(state))}`);
+      await page.locator('html[data-ready]').waitFor();
+    };
+    await show('quick-tools', {phase: 'loading'});
+    await page.locator('mnw-android-screen mnw-loading-indicator').waitFor();
+    await show('quick-tools', {phase: 'error'});
+    await page.getByText('Failed to load Quick Tools').waitFor();
+    await page.getByText('Try again').click();
+    await page.locator('.qt-live').first().waitFor();
+    await show('quick-tools', {phase: 'empty'});
+    await page.locator('.ws-empty-card').waitFor();
+    assert.equal(await page.locator('.qt-app-card').count(), 2);
+    await show('play', {phase: 'loading'});
+    await page.locator('.play-wheel-card').waitFor();
+    await show('play', {phase: 'loading', searchQuery: 'dice'});
+    await page.locator('mnw-android-screen mnw-loading-indicator').waitFor();
+    checks++;
+  }
+  // Every section title and card comes in once its tab opens, one after another, and none when motion is reduced.
+  for (const reducedMotion of ['no-preference', 'reduce']) {
+    const motionPage = await browser.newPage({viewport: {width: 1280, height: 1000}, reducedMotion});
+    await motionPage.addInitScript(() => {
+      window.entered = new Set();
+      const animate = Element.prototype.animate;
+      Element.prototype.animate = function (keyframes, options) {
+        if (this.matches('.qt-section__title, [data-tool]')) window.entered.add(this.dataset.tool ?? this.textContent.trim());
+        return animate.call(this, keyframes, options);
+      };
+    });
+    for (const [id, name, tool] of [['quick-tools', 'Sensors', 'compass'], ['numbers', 'Length & angle', 'ruler'], ['play', 'Chance', 'decision_wheel']]) {
+      await motionPage.goto(`${base}/screen.html?id=${id}&panel=none`);
+      await motionPage.locator(`[data-tool="${tool}"]`).waitFor();
+      if (reducedMotion === 'reduce') {
+        await motionPage.waitForTimeout(400);
+        assert.equal(await motionPage.evaluate(() => window.entered.size), 0, `${id} stays still`);
+      } else {
+        await motionPage.waitForFunction(([name, tool]) => [...window.entered].some(text => text.endsWith(name)) && window.entered.has(tool), [name, tool], {timeout: 5000});
+      }
+    }
+    await motionPage.close();
+    checks++;
+  }
+  // App Toolkit's own pages open from the drawer and the menu.
+  for (const [state, name, heading] of [[{drawerOpen: true}, 'Settings', 'Settings'], [{drawerOpen: true}, 'Help & feedback', 'Help'], [{overflowOpen: true}, 'Support the app', 'Support']]) {
+    await page.goto(`${base}/?id=quick-tools&state=${encodeURIComponent(JSON.stringify(state))}`);
+    const entry = page.locator('mnw-android-screen').getByText(name, {exact: true});
+    await entry.waitFor();
+    await entry.click();
+    await page.waitForURL(url => new URL(url).searchParams.get('id') === heading.toLowerCase());
+    checks++;
+  }
   // Compose Measure presentations at every supported window and theme.
   for(const window of ['phone','fold','desktop']) for(const theme of ['light','dark']) {
-    for(const activeSheet of ['ruler','protractor','counter','bill_splitter','unit_converter','reaction_test']) {
+    for(const activeSheet of ['ruler','protractor','counter','digit_counter','bill_splitter','unit_converter','reaction_test']) {
       await page.goto(`${base}/screen.html?id=numbers&window=${window}&theme=${theme}&panel=none&state=${encodeURIComponent(JSON.stringify({activeSheet}))}`);
       await page.locator('[role="dialog"]').waitFor();
-      if(activeSheet==='ruler') {assert.equal(await page.locator(SHEET).count(),0);assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1);assert.equal(await page.locator('.measure-ruler__settings[aria-hidden="true"]').count(),1);assert.equal(await page.locator('.measure-ruler__card').count(),1);}
+      if(activeSheet==='ruler') {assert.equal(await page.locator(SHEET).count(),0);assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1);assert.equal(await page.locator('.measure-ruler__settings[inert]').count(),1);assert.equal(await page.locator('.measure-ruler__readings > div').count(),2);}
       if(activeSheet==='protractor') { assert.equal(await page.locator(SHEET).count(),0); assert.equal(await page.locator('mnw-android-screen .fullscreen').count(),1); }
       if(activeSheet==='counter') assert.equal(await page.locator('[aria-label="Step increment"]').count(),0);
       checks++;
@@ -570,24 +686,139 @@ try {
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='1');
   await page.locator('.measure-actions md-outlined-button').click();
   await page.waitForFunction(()=>document.querySelector('.measure-counter .measure-counter__value').textContent.trim()==='0');checks++;
-  // The simple ruler reads from zero to wherever it is dragged; advanced shows the range and the settings.
+  // Digit Counter counts the digits of any script, and nothing else.
+  await openMeasure('digit_counter',{digitText:''});
+  const digits=()=>page.locator('.tk-digits__result').evaluate(el=>[el.querySelector('.tk-digits__total').textContent.replace(/\s+/g,' ').trim(),[...el.querySelectorAll('li')].map(li=>li.firstElementChild.textContent).join('')]);
+  assert.deepEqual(await digits(),['0 digits','0000000000']);
+  for(const [text,total,counts] of [['7','1 digit','0000000100'],['Room 12, floor 1½','3 digits','0210000000'],['٣٠٣ ९ 𝟗','5 digits','1002000002']]) {
+    await page.locator('.tk-digits textarea').fill(text);
+    assert.deepEqual(await digits(),[total,counts]);
+  }
+  await page.locator('.tk-digits [aria-label="Clear"]').click();
+  assert.deepEqual(await digits(),['0 digits','0000000000']);checks++;
+  // Simple reads the real centimetres and inches, each from zero to its own line, until the two are synced.
   await openMeasure('ruler');
+  // The rulers unfold from the edges: how far each one is out, start edge first.
+  const rulersOut=(...reach)=>page.waitForFunction(reach=>{
+    const inset=getComputedStyle(document.querySelector('.measure-ruler__panel'));
+    const wide=document.querySelector('.measure-ruler').hasAttribute('data-landscape');
+    return [wide?inset.top:inset.left,wide?inset.bottom:inset.right].every((side,i)=>Math.abs(parseFloat(side)-reach[i])<.5);
+  },reach);
+  await rulersOut(88,88);
   const rulerBox=await page.locator('.measure-ruler__scale').boundingBox();
-  await page.mouse.move(rulerBox.x+8,rulerBox.y+rulerBox.height/4);
-  await page.mouse.down();await page.mouse.up();
-  await page.waitForFunction(()=>Math.abs(parseFloat(document.querySelector('.measure-ruler__card .measure-display').textContent)-parseFloat(document.querySelector('.measure-ruler__scale').clientHeight)/4/(160/25.4))<0.2);
-  await page.locator('md-outlined-segmented-button[label="Advanced"]').click();
-  await page.locator('.measure-ruler__panel[data-advanced] .tk-slider--range').waitFor();
-  await page.locator('md-outlined-segmented-button[label="Imperial"]').click();
-  await page.waitForFunction(()=>document.querySelector('.measure-ruler .measure-display').textContent.includes('in'));
+  const rulerReads=(unit,fraction,scale=1)=>page.waitForFunction(([unit,fraction,scale])=>{
+    const inches=document.querySelector('.measure-ruler__scale').clientHeight*fraction/160/scale;
+    return Math.abs(parseFloat(document.querySelector(`.measure-ruler__readings [data-unit="${unit}"]`)?.textContent)-(unit==='metric'?inches*2.54:inches))<0.02;
+  },[unit,fraction,scale]);
+  const dragRuler=async(side,fraction)=>{
+    await page.mouse.move(rulerBox.x+(side==='left'?8:rulerBox.width-8),rulerBox.y+rulerBox.height*fraction);
+    await page.mouse.down();await page.mouse.up();
+  };
+  await dragRuler('left',.25);
+  await dragRuler('right',.75);
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);checks++;
+  // Only the rulers can be dragged: a press between them changes nothing, and neither does moving on over a ruler.
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.4);
+  await page.mouse.down();
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.6);
+  await page.mouse.move(rulerBox.x+8,rulerBox.y+rulerBox.height*.6);
+  await page.mouse.up();
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);
+  // A drag that started on a ruler goes on when the finger leaves it.
+  await page.mouse.move(rulerBox.x+80,rulerBox.y+rulerBox.height*.4);
+  await page.mouse.down();
+  await page.mouse.move(rulerBox.x+rulerBox.width/2,rulerBox.y+rulerBox.height*.25,{steps:4});
+  await page.mouse.up();
+  await rulerReads('metric',.25);await rulerReads('imperial',.75);checks++;
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await rulerReads('imperial',.25);
+  await dragRuler('right',.6);
+  await rulerReads('metric',.6);await rulerReads('imperial',.6);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  // The ruler moved last stays, and the other comes to it, whichever side it is on.
+  await dragRuler('right',.3);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await rulerReads('metric',.3);await rulerReads('imperial',.3);
+  await page.locator('.measure-ruler__sync md-checkbox').click();
+  await dragRuler('right',.6);
+  await dragRuler('left',.5);
+  await rulerReads('metric',.5);await rulerReads('imperial',.6);checks++;
+  // No line runs through a number or past its scale, wherever it stops.
+  const crossed=await page.evaluate(async()=>{
+    const {rulerDialog}=await import('/src/kit/ruler.js');const {render,html}=await import('/node_modules/lit/index.js');
+    const target=document.createElement('div');target.style.cssText='position:fixed;inset:0;width:430px;height:957px';document.body.append(target);
+    const found=[];
+    for(let marker=0;marker<=1;marker+=.004) {
+      render(rulerDialog({rulerWidth:430,rulerHeight:957,rulerMarker:marker,rulerInchMarker:1-marker},undefined,html``),target);
+      const texts=[...target.querySelectorAll('text')].map(el=>el.getBoundingClientRect());
+      const panel=target.querySelector('.measure-ruler__panel').getBoundingClientRect();
+      for(const line of target.querySelectorAll('.measure-ruler__scale line:not([stroke="currentColor"])')) {
+        const box=line.getBoundingClientRect();
+        if(texts.some(text=>box.left<text.right&&box.right>text.left&&box.bottom>text.top+3&&box.top<text.bottom-3)) found.push(marker);
+        if(box.right>panel.left+1&&box.left<panel.right-1) found.push(marker);
+      }
+    }
+    target.remove();
+    return found;
+  });
+  assert.deepEqual(crossed,[]);checks++;
+  await page.getByRole('radio',{name:'Advanced'}).check();
+  await page.locator('.measure-ruler__panel[data-advanced] .tk-slider--range').first().waitFor();
+  assert.equal(await page.locator('.measure-ruler__panel .tk-slider--range').count(),2);
+  // Another unit folds one ruler away and unfolds the other, and what lies between them stretches along, frame by frame.
+  const pickInPage=async ([name,side])=>{
+    [...document.querySelectorAll('.measure-ruler .tk-group label')].find(label=>label.textContent.trim()===name).click();
+    const reach=[];
+    for(let frame=0;frame<40;frame++){await new Promise(requestAnimationFrame);reach.push(parseFloat(getComputedStyle(document.querySelector('.measure-ruler__panel'))[side]));}
+    return reach;
+  };
+  assert.ok((await page.evaluate(pickInPage,['cm','right'])).filter(right=>right>1&&right<87).length>3);
+  await rulersOut(88,0);
+  await page.waitForFunction(()=>document.querySelectorAll('.measure-ruler__strip').length===1);checks++;
+  // On its own it keeps its line in place too, and only the reading changes.
+  const readingNow=()=>page.locator('.measure-ruler__readings [data-open] [data-unit]').first().textContent().then(parseFloat);
+  const centimetres=await readingNow();
+  // On the same side the ruler stays open, whether its unit changes or its zero goes to the other end and back.
+  for(const name of ['in','Bottom','Top']) assert.deepEqual([...new Set(await page.evaluate(pickInPage,[name,'left']))],[88]);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.measure-ruler__scale text')].filter(el=>el.getAttribute('opacity')!=='0').map(el=>el.textContent).join()==='in,1,2,3,4,5');
+  await page.waitForFunction(inches=>Math.abs(parseFloat(document.querySelector('.measure-ruler__readings [data-open] [data-unit]').textContent)-inches)<.011,centimetres/2.54);checks++;
+  await page.waitForFunction(()=>document.querySelectorAll('.measure-ruler__readings [data-open]').length===1&&document.querySelector('.measure-ruler__readings [data-open] [data-unit="imperial"]'));
   // Calibrating rescales the ruler itself, so the slider stays where it is: nothing in the panel grows.
-  const calibration=page.locator('.measure-calibration .tk-slider');
+  const calibration=page.locator('.measure-ruler .tk-slider').last();
   await calibration.locator('input').focus();
   await calibration.scrollIntoViewIfNeeded();
   const calibrationTop=(await calibration.boundingBox()).y;
   await page.keyboard.press('End');
-  await page.waitForFunction(()=>document.querySelector('.measure-calibration .tk-slider input').value==='2');
+  await page.waitForFunction(()=>document.querySelector('.measure-ruler [aria-label="Calibration"]').value==='2');
   assert.equal((await calibration.boundingBox()).y,calibrationTop);checks++;
+  // Simple keeps both units at their real size, whatever Advanced was set to.
+  await page.getByRole('radio',{name:'Simple'}).check();
+  await rulerReads('metric',.5);await rulerReads('imperial',.6);checks++;
+  // Wide windows have the rulers above and below, and the space between them changes nothing there either.
+  await page.goto(`${base}/screen.html?id=numbers&panel=none&window=desktop&state=${encodeURIComponent(JSON.stringify({activeSheet:'ruler'}))}`);
+  await page.locator('[role="dialog"]').waitFor();
+  await rulersOut(88,88);
+  const wideBox=await page.locator('.measure-ruler__scale').boundingBox();
+  const wideReading=()=>page.locator('.measure-ruler__readings').innerText();
+  const wideBefore=await wideReading();
+  await page.mouse.click(wideBox.x+wideBox.width*.8,wideBox.y+wideBox.height/2);
+  assert.equal(await wideReading(),wideBefore);
+  await page.mouse.click(wideBox.x+wideBox.width*.25,wideBox.y+8);
+  await page.waitForFunction(before=>document.querySelector('.measure-ruler__readings').innerText!==before,wideBefore);
+  await page.locator('.measure-ruler [aria-label="Close"]').click();
+  assert.equal(await page.locator('[role="dialog"]').count(),0);checks++;
+  // A reader who wants less motion gets every change at once.
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await openMeasure('ruler',{rulerAdvanced:true});
+  await rulersOut(88,88);
+  assert.deepEqual([...new Set(await page.evaluate(pickInPage,['cm','right']))],[0]);
+  await page.emulateMedia({reducedMotion:null});checks++;
+  // Two range lines at the far end can still be pulled apart: a press before them takes the start line.
+  await openMeasure('ruler',{rulerAdvanced:true,rulerStart:1,rulerEnd:1});
+  await rulersOut(88,88);
+  await rulerReads('metric',0);
+  await dragRuler('left',.4);
+  await rulerReads('metric',.6);checks++;
   await openMeasure('protractor');
   await page.locator('.measure-body .tk-slider input').focus();
   await page.keyboard.press('ArrowRight');
@@ -712,7 +943,7 @@ try {
         const presets = screen.controls?.filter((c) => c.type === 'presets').flatMap((c) => c.options.map(([, patch]) => patch)) ?? [];
         for (const patch of [{}, ...presets, {drawerOpen: true}, {railOpen: true}, {overflowOpen: true}]) states.push([screen.id, patch]);
       }
-      for (const activeSheet of ['ruler', 'protractor', 'counter', 'bill_splitter', 'unit_converter', 'reaction_test']) states.push(['numbers', {activeSheet}]);
+      for (const activeSheet of ['ruler', 'protractor', 'counter', 'digit_counter', 'bill_splitter', 'unit_converter', 'reaction_test']) states.push(['numbers', {activeSheet}]);
       for (const activeToolId of ['compass', 'bubble_level', 'flash_dimmer', 'morse_sos', 'breathing', 'water_eject']) states.push(['quick-tools', {activeToolId}]);
       for(const activeToolId of ['random_number','dice_roll','coin_flip','decision_wheel']) states.push(['play',{activeToolId}]);
       const onError = (e) => failures.push(String(e.message ?? e.reason));
@@ -745,10 +976,10 @@ try {
       const api=await import('/src/embed.js');await api.setup();const target=document.createElement('div');document.body.append(target);
       try {await api.mount(target,'numbers',{activeSheet:'protractor'},{window:{width:957,height:430,system:'android'},frame:false});
         const dialog=target.querySelector('.measure-protractor-dialog'),controls=dialog.querySelector('.measure-protractor-controls'),bounds=dialog.getBoundingClientRect(),box=controls.getBoundingClientRect();
-        return {landscape:dialog.hasAttribute('data-landscape'),titleIcons:dialog.querySelectorAll('header > md-icon').length,inside:box.right<=bounds.right&&box.bottom<=bounds.bottom&&box.top>=bounds.top};
+        return {landscape:dialog.hasAttribute('data-landscape'),badges:dialog.querySelectorAll('.tk-sheet-title-row .tk-shape-badge').length,inside:box.right<=bounds.right&&box.bottom<=bounds.bottom&&box.top>=bounds.top};
       }finally{target.remove();}
     });
-    assert.deepEqual(landscape,{landscape:true,titleIcons:0,inside:true});checks++;
+    assert.deepEqual(landscape,{landscape:true,badges:1,inside:true});checks++;
   }
   // Without set() nothing measures the page: the ruler's scale and the protractor still have to be drawn
   // at their real size, or a capture shows the wrong millimetres.
@@ -771,20 +1002,26 @@ try {
   }
   assert.deepEqual(errors, []);
   await page.close();
-  // Every overview uses the same ad preview and suppresses it during search and clean captures.
+  // Every overview uses the same ad preview. Search results and clean captures have none, and a search that
+  // finds nothing ends with an ad of its own.
   {
     const adPage = await browser.newPage({viewport: {width: 430, height: 1000}});
     const adErrors = [];
     adPage.on('pageerror', error => adErrors.push(error.message));
     for (const theme of ['light', 'dark']) {
       for (const id of ['quick-tools', 'numbers', 'play']) {
-        for (const mode of ['on', 'off', 'search']) {
+        for (const mode of ['on', 'off', 'search', 'nothing']) {
           const params = new URLSearchParams({id, theme, window: 'phone', frame: 'none', panel: 'none'});
           if (mode !== 'off') params.set('ads', 'on');
           if (mode === 'search') params.set('state', JSON.stringify({searchQuery: id === 'numbers' ? 'unit' : id === 'play' ? 'dice' : 'compass'}));
+          if (mode === 'nothing') params.set('state', JSON.stringify({searchQuery: 'zzzz'}));
           await adPage.goto(base + '/screen.html?' + params);
           await adPage.locator('mnw-android-screen').waitFor();
-          assert.equal(await adPage.locator('[data-native-ad]').count(), mode === 'on' ? 1 : 0, id + ' ' + theme + ' ' + mode);
+          assert.equal(await adPage.locator('[data-native-ad]').count(), mode === 'on' || mode === 'nothing' ? 1 : 0, id + ' ' + theme + ' ' + mode);
+          if (mode === 'nothing') {
+            assert.equal(await adPage.locator('.nf > :last-child[data-native-ad]').count(), 1, `${id}: the ad ends the page`);
+            assertCentered(await middleOf(adPage));
+          }
           if (mode === 'on') {
             const order = await adPage.locator('[data-native-ad]').evaluate(el => ({
               before: el.previousElementSibling?.querySelector('h2')?.textContent ?? '',
@@ -810,8 +1047,8 @@ try {
     const CARDS = {
       'quick-tools': [
         ['[data-accent="teal"]:has(.qt-live__label)', 'teal'],
-        ['.qt-live--signal[data-accent="gold"]', 'gold'],
-        ['.qt-live--signal[data-accent="red"]', 'red'],
+        ['[data-tool="flash_dimmer"]', 'gold'],
+        ['[data-tool="morse_sos"]', 'red'],
         ['[data-tool="water_eject"]', 'blue'],
         ['.qt-breathe', 'orange'],
         ['.qt-colors', 'gold'],

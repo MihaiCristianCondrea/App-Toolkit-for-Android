@@ -22,18 +22,18 @@ import androidx.lifecycle.Lifecycle
 import com.android.billingclient.api.ProductDetails
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.extensions.isAvailableAt
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.data.constants.DonationProductIds
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SUPPORT_SCREEN
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.SupportAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.beginCheckoutEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.analytics.donationResultEvent
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.DonationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.constants.SupportOperationNames
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.contracts.SupportEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.mappers.toDonationOptions
@@ -42,11 +42,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.model
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.support.ui.states.SupportUiState
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.repositories.BillingRepository
-import java.util.concurrent.atomic.AtomicReference
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.seconds
+import java.util.concurrent.atomic.AtomicReference
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 
 /**
@@ -116,7 +114,7 @@ class SupportViewModel(
                     donationOptions = if (details.isEmpty()) {
                         Loadable.Empty()
                     } else {
-                        Loadable.Ready(details.toDonationOptions(productIds = DonationProducts))
+                        Loadable.Ready(details.toDonationOptions(productIds = DonationConstants.PRODUCT_IDS))
                     },
                 )
             }
@@ -154,14 +152,14 @@ class SupportViewModel(
                         copy(donationOptions = Loadable.Loading)
                     }
                 }
-                billingRepository.queryProductDetails(productIds = DonationProducts)
+                billingRepository.queryProductDetails(productIds = DonationConstants.PRODUCT_IDS)
             }
         }
     }
 
     /**
      * Launches Play's purchase sheet and keeps the donation buttons disabled until a result arrives,
-     * or for [BillingLaunchTimeout] when Play never answers. The [activity] reference is dropped
+     * or for [DonationConstants.BILLING_LAUNCH_TIMEOUT] when Play never answers. The [activity] reference is dropped
      * once Play has it, so the wait cannot keep a destroyed activity alive.
      *
      * The sheet may still be open, so keep the checkout and report its result when it arrives.
@@ -175,7 +173,7 @@ class SupportViewModel(
         }
         val details: ProductDetails? = productDetails[productId]
         if (option?.isEligible != true || details == null) {
-            showMessage(UiMessage(text = OfferUnavailableText, isError = true))
+            showMessage(UiMessage(text = UiText.StringResource(R.string.support_offer_unavailable), isError = true))
             return
         }
 
@@ -201,7 +199,7 @@ class SupportViewModel(
                     activity = checkNotNull(host.getAndSet(null)),
                     details = details,
                 )
-                delay(BillingLaunchTimeout)
+                delay(DonationConstants.BILLING_LAUNCH_TIMEOUT)
                 setState { copy(isBillingInProgress = false) }
             }
         }
@@ -233,7 +231,7 @@ class SupportViewModel(
     private fun showPurchaseFailure(failure: PurchaseResult.Failed) {
         when (currentState.donationOptions) {
             is Loadable.Loading ->
-                setState { copy(donationOptions = Loadable.Failed(message = LoadFailedText)) }
+                setState { copy(donationOptions = Loadable.Failed(message = UiText.StringResource(R.string.error_failed_to_load_sku_details))) }
 
             is Loadable.Failed -> Unit
 
@@ -245,9 +243,9 @@ class SupportViewModel(
     /** Options already on screen stay, with a message; otherwise the failure replaces the page. */
     private fun showLoadFailure(error: Throwable) {
         if (currentState.donationOptions is Loadable.Ready) {
-            showMessage(error.toErrorMessage(fallback = LoadFailedText))
+            showMessage(error.toErrorMessage(fallback = UiText.StringResource(R.string.error_failed_to_load_sku_details)))
         } else {
-            setState { copy(donationOptions = error.toFailed(fallback = LoadFailedText)) }
+            setState { copy(donationOptions = error.toFailed(fallback = UiText.StringResource(R.string.error_failed_to_load_sku_details))) }
         }
     }
 
@@ -269,22 +267,5 @@ class SupportViewModel(
         is PurchaseResult.Success -> SupportAnalytics.Outcomes.SUCCESS
         is PurchaseResult.Failed -> SupportAnalytics.Outcomes.FAILED
         is PurchaseResult.UserCancelled -> SupportAnalytics.Outcomes.CANCELLED
-    }
-
-    private companion object {
-        /** The donation tiers, in the order the page shows them. */
-        val DonationProducts: List<String> = listOf(
-            DonationProductIds.LOW_DONATION,
-            DonationProductIds.NORMAL_DONATION,
-            DonationProductIds.HIGH_DONATION,
-            DonationProductIds.EXTREME_DONATION,
-        )
-
-        val BillingLaunchTimeout: Duration = 20.seconds
-
-        /** Fallback shown when loading donation product details fails without a specific message. */
-        val LoadFailedText = UiText.StringResource(R.string.error_failed_to_load_sku_details)
-
-        val OfferUnavailableText = UiText.StringResource(R.string.support_offer_unavailable)
     }
 }

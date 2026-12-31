@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Dissolvenza e ingrandimento</string>
     <string name="shell_entrance_fade">Dissolvenza</string>
     <string name="shell_entrance_none">Nessuna</string>
+    <string name="shell_entrance_custom">Quella dell\'app</string>
     <string name="shell_dev_motion_tempo">Ritmo delle animazioni</string>
     <string name="shell_tempo_calm">Calmo</string>
     <string name="shell_tempo_standard">Standard</string>

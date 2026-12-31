@@ -26,4 +26,9 @@
         <item quantity="other">%d জন</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$sটি অঙ্ক</item>
+        <item quantity="other">%1$sটি অঙ্ক</item>
+    </plurals>
+
 </resources>

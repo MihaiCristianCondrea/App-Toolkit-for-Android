@@ -28,11 +28,9 @@ import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.FloatingActionButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -41,31 +39,23 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedback
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.AnimatedIcon
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.extensions.logGa4Event
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.buttons.ButtonFeedback
 
 /**
- * An animated extended floating action button that scales in and out based on its visibility.
+ * An extended floating action button that scales in and out with [visible], with the Toolkit's click
+ * feedback.
  *
- * State ownership:
- * - The caller owns [visible], [expanded], and click side effects.
- * - This composable is intended as a render-only wrapper with shared interaction feedback.
- *
- * Accessibility:
- * - Ensure the passed [icon] and [text] communicate the same action intent.
- *
- * @param visible Controls the visibility of the button. When true, the button is fully visible; when false, it's scaled down to nothing.
- * @param enabled Controls the enabled state of the button. When false, the button is dimmed and unclickable.
- * @param onClick The action to perform when the button is clicked.
- * @param icon The icon to display within the button.
- * @param text Optional text to display alongside the icon in the button.
- * @param expanded Determines whether the button is in its expanded state (with text) or collapsed (icon only).
- * @param modifier Modifier to apply to the button.
- * @param feedback The feedback configuration for sound and haptics.
- * @param ga4Event Optional GA4 event data to log on click.
+ * @param icon The icon, which names the action on its own while the button is folded.
+ * @param text The label, or null for a button that is only an icon.
+ * @param expanded Whether the label shows beside the icon.
+ * @param feedback The sound and vibration of a click.
+ * @param ga4Event Logged on click.
  */
 @Composable
 fun AnimatedExtendedFloatingActionButton(

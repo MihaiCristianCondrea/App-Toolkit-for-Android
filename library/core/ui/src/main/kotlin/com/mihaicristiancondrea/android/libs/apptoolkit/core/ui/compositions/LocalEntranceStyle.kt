@@ -18,11 +18,12 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 
 /**
- * The [EntranceStyle] every `animateVisibility` here uses unless it names its own. The shell
+ * The [EntranceAnimation] every `animateVisibility` here uses unless it names its own. The shell
  * provides the app's choice, `appToolkitDefaults { shell { entranceStyle = ... } }`, or the one
  * picked in the developer options.
  */
-val LocalEntranceStyle = staticCompositionLocalOf { EntranceStyle.Slide }
+val LocalEntranceStyle = staticCompositionLocalOf<EntranceAnimation> { EntranceStyle.Slide }

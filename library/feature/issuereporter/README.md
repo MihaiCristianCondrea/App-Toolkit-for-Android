@@ -42,7 +42,7 @@ Collects device/report data and submits structured issues to a configured GitHub
 ```mermaid
 flowchart TD
     Settings[Advanced settings row] -->|Koin: IssueReporterSheet| Sheet[IssueReporterBottomSheet]
-    Shake[ShakeDetector via IssueReporterShakeManager] --> Launcher[IssueReporterLauncher]
+    Shake[ShakeDetector via ShakeToReportLauncher] --> Launcher[IssueReporterLauncher]
     Launcher -->|ComposeView on the content view| Sheet
     Sheet --> Content[IssueReporterBottomSheetContent]
     Content -->|Editing / Sending / Failed| Form[IssueReportForm and device info]
@@ -74,8 +74,9 @@ flowchart TD
 - The sheet follows the `core.ui.screen` split. `IssueReporterBottomSheet` holds the ViewModel, the tracking, the GA4 tap events, the presence flag and the reset on dismissal. `IssueReporterBottomSheetContent` only renders the state and reports input through callbacks, so it previews with plain values.
 - `IssueReporterPresence` is what keeps those two paths from stacking. A host composing the sheet is invisible to the launcher, which would otherwise mount a second one when the device is shaken on a screen already showing the reporter.
 - Dismissing the sheet resets the ViewModel. The sheet holds no state of its own and the ViewModel is scoped to the screen that opened it, so without `IssueReporterEvent.Reset` an abandoned draft, or the confirmation card of a report already filed, would be waiting the next time it opened. A send in flight is left to finish rather than cancelled, and the reset runs when it lands.
+- The manifest declares the accelerometer as optional. Reading it needs no permission, and shaking is one of several ways to open the reporter, so an app with the reporter is still offered to devices without the sensor.
 - Shake detection is application-scoped, not per screen. Only the foreground activity can present anything, so one listener that follows the resumed activity replaces a sensor listener retrofitted into every activity of every host app. The accelerometer is registered on resume and unregistered on pause, because a sensor left registered keeps drawing power with nothing to show for it.
-- Screens and sheets that consume shaking themselves can pause shake-to-report through `IssueReporterShakeManager.suppress()` or the Compose `SuppressShakeToReport` helper. Suppression is reference-counted and unregisters the accelerometer rather than only dropping the callback, so the gesture does not run a duplicate sensor or carry half-finished shakes across into the screen behind it.
+- Screens and sheets that consume shaking themselves can pause shake-to-report through `ShakeToReportLauncher.suppress()` or the Compose `SuppressShakeToReport` helper. Suppression is reference-counted and unregisters the accelerometer rather than only dropping the callback, so the gesture does not run a duplicate sensor or carry half-finished shakes across into the screen behind it.
 - The gesture is opt-in through `IssueReporterConfig`. This is a library shipping into several apps, and a listener nobody asked for is a cost nobody agreed to; a host that does not enable it registers nothing.
 - The send action is a persistent bottom button, not the floating one the full screen used. A floating action button inside another floating surface reads as an unrelated second layer, and the sheet is one focused operation with one action that commits it.
 - Submission is a state, not an inference. `IssueSubmissionState` names Editing, Sending, Failed and Submitted, and the sheet shows exactly one of them. Submitting replaces the editor outright, so the sheet shrinks to a confirmation and the shrinking is itself the signal that there is nothing left to do. The state is also the sheet's `TrackedStatus`: `success` while editing or filed, `loading` while sending and `error` after a failed send. Only the error is sent as `screen_state`.
@@ -121,7 +122,7 @@ The cooldown and duplicate refusals are shown as a message because they belong t
 
 - The `single<IssueReporterSheet>` binding in the module's Koin module. A feature that offers a bug report resolves it with `getOrNull()` and hides the entry when it is absent.
 - `IssueReporterBottomSheet(onDismissRequest)` is the entry point for a host inside a composition, and `IssueReporterLauncher.show(activity)` for one that is not.
-- `IssueReporterConfig`, `IssueReporterShakeManager.install()`, `IssueReporterShakeManager.suppress()`, and `SuppressShakeToReport` are the shake-gesture contract. A host enables the gesture by passing the config into `appToolkitModules` and calling `install()` from its `Application`, and any shake-driven surface can suppress it temporarily while active.
+- `IssueReporterConfig`, `ShakeToReportLauncher.install()`, `ShakeToReportLauncher.suppress()`, and `SuppressShakeToReport` are the shake-gesture contract. A host enables the gesture by passing the config into `appToolkitModules` and calling `install()` from its `Application`, and any shake-driven surface can suppress it temporarily while active.
 - `IssueReporterRepository`: `sendReport` returns the created issue's URL and throws `IssueReportRejectedException` or `NetworkException`; `captureDeviceInfo` returns `IssueReportDeviceInfo`. Both are main-safe.
 - `IssueReportHistoryRepository`: `refusalFor` returns why a report cannot be sent now, or null, and `recordSubmission` remembers a filed one. Both are main-safe and never throw for storage.
 - `ValidateIssueReportUseCase`, which returns an `IssueReportValidation`. Its limits are public constants.

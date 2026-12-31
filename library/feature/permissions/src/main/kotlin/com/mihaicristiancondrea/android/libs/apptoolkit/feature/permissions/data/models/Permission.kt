@@ -24,12 +24,14 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.dat
  * @property protection Android's base protection category when available.
  * @property label Display label from the owning package.
  * @property description Description from the owning package.
+ * @property link Web page that explains the permission. Its row opens it; without one the row can't be tapped.
  */
 data class Permission(
     val name: String,
     val protection: Protection,
     val label: String? = null,
     val description: String? = null,
+    val link: String? = null,
 ) {
     /** Protection categories used to group the informational list. */
     enum class Protection { Normal, Runtime, Other }

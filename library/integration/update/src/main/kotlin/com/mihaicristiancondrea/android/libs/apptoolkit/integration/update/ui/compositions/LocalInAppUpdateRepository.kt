@@ -18,7 +18,6 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.update.ui.compositions
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ProvidableCompositionLocal
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -29,7 +28,7 @@ import org.koin.core.context.GlobalContext
  * The [InAppUpdateRepository] consumed by in-app update UI effects.
  *
  * `ProvideAppToolkit` sets it at the library composition root, or callers using this module
- * standalone can supply it with [ProvideInAppUpdateRepository]. When nothing provides it, such as
+ * standalone can provide it themselves. When nothing provides it, such as
  * in a preview or an app without the update integration installed, it is null and effects remain
  * inactive.
  *
@@ -37,27 +36,6 @@ import org.koin.core.context.GlobalContext
  */
 val LocalInAppUpdateRepository: ProvidableCompositionLocal<InAppUpdateRepository?> =
     staticCompositionLocalOf { null }
-
-/**
- * Provides [repository] as [LocalInAppUpdateRepository] to [content].
- *
- * By default it preserves an outer [LocalInAppUpdateRepository] binding, or resolves the app's Koin
- * binding when available. Without either, such as in previews or tests without Koin, it provides
- * null instead of failing.
- *
- * @param repository The repository to provide, or null when in-app updates are unavailable.
- * @param content The composable hierarchy that reads [LocalInAppUpdateRepository].
- */
-@Composable
-fun ProvideInAppUpdateRepository(
-    repository: InAppUpdateRepository? = rememberInAppUpdateRepository(),
-    content: @Composable () -> Unit,
-) {
-    CompositionLocalProvider(
-        LocalInAppUpdateRepository provides repository,
-        content = content,
-    )
-}
 
 /**
  * Resolves the [InAppUpdateRepository] to provide at a composition root: the outer

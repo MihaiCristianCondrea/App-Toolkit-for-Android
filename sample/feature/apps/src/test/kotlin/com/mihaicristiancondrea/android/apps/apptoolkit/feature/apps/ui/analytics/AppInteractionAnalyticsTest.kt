@@ -25,12 +25,12 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class AppInteractionAnalyticsTest {
+    /** The app's name changes with the language, so only its package identifies it. */
     @Test fun `app interaction keeps its event schema`() {
         val telemetry = FakeTelemetryRepository()
         telemetry.logAppInteraction("more_apps", AppSummary("App", "example.app", ""), AppInteractionType.AddFavorite)
         val event = telemetry.loggedEvents.single()
         assertEquals("app_card_interaction", event.name)
-        // The app's name changes with the language, so only its package identifies it.
         assertEquals(setOf("source", "interaction", "package_name"), event.params.keys)
         assertTrue(event.params.keys.containsAll(AppInteractionGa4Contract.requiredParams))
         assertTrue(AppGa4ContractValidator.isValidEventName(event.name))

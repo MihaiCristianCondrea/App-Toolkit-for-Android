@@ -23,11 +23,12 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.DisposeTool
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.contracts.ProtractorToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.views.ProtractorTool
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-internal fun ProtractorToolSheet(onClose: () -> Unit, viewModel: ProtractorToolViewModel = koinViewModel()) {
+internal fun ProtractorToolSheet(tile: ToolkitTile, onClose: () -> Unit, viewModel: ProtractorToolViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     DisposeTool { viewModel.onEvent(ProtractorToolEvent.Dismiss) }
-    ProtractorTool(state = state, onEvent = viewModel::onEvent, onClose = onClose)
+    ProtractorTool(tile = tile, state = state, onEvent = viewModel::onEvent, onClose = onClose)
 }

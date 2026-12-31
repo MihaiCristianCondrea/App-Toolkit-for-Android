@@ -22,10 +22,11 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.MutablePreferences
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.AdsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.constants.AdsPreferenceKeys
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.contracts.DiagnosticsReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.AdsDataLogTags
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.constants.AdsRetryConstants
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
@@ -39,6 +40,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.retryWhen
 import kotlinx.coroutines.flow.stateIn
 import java.io.IOException
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * Ads preference stored in the shared `settings` Preferences DataStore.
@@ -86,9 +88,10 @@ class DefaultAdsPreferencesDataSource(
                 attributes = mapOf("attempt" to attempt.toString()),
             )
             emit(value = false)
-            val delaySeconds: Long = (1L shl attempt.coerceAtMost(maximumValue = 5).toInt())
-                .coerceAtMost(maximumValue = 30L)
-            delay(timeMillis = 1_000L * delaySeconds)
+            val doublings: Int = attempt.coerceAtMost(maximumValue = AdsRetryConstants.MAX_DOUBLINGS).toInt()
+            val delaySeconds: Long = (AdsRetryConstants.INITIAL_DELAY_SECONDS shl doublings)
+                .coerceAtMost(maximumValue = AdsRetryConstants.MAX_DELAY_SECONDS)
+            delay(duration = delaySeconds.seconds)
             true
         }
         .catch { failure ->

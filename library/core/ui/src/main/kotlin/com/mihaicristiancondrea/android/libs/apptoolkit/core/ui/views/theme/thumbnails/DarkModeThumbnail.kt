@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
+/** A small screen of the app in the dark theme, for the card that chooses it. */
 @Composable
 fun DarkModeThumbnail(modifier: Modifier = Modifier) {
     MiniUiThumbnail(

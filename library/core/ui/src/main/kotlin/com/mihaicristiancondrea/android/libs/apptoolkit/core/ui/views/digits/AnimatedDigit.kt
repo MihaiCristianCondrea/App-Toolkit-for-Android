@@ -25,7 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.transitions.AnimatedDigitTransitions
 
+/**
+ * One digit that rolls to the next when it changes. `AnimatedNumberText` draws a whole number, with
+ * its unit.
+ */
 @Composable
 fun AnimatedDigit(
     digit: Char,

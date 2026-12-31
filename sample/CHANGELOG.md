@@ -2,20 +2,33 @@
 
 ---
 
-# Unreleased
+# December 31, 2026
+
+**Version:** `26.12.06`
 
 ### Added
 
+- A digit counter in Measure counts the digits in any text and shows how often each one is there.
+- A search that finds no tool suggests a few to open instead. If you misspell a tool's name, that tool comes first.
 - The component gallery shows settings rows for a slider, connected choices, days and a time, and a pair of connected buttons.
 
 ### Improved
 
+- The bubble level has a tube for each direction, shows a horizon when the phone stands on an edge, and reads in degrees, percent, mm/m or in/ft.
+- The ruler has taller scales that show in colour what you measure. The centimetre and inch scales can be moved separately or together, and only the scales react to a drag.
+- The simple ruler always shows real centimetres and inches. Your calibration applies to the advanced ruler.
+- The ruler's scales unfold, slide and stretch when you change a setting.
+- Material Colors has more room around its sections, and Android's palettes scroll from edge to edge.
+- The ruler and the protractor have a badge, a title and a close button like the other tools, and their lines no longer run through the numbers.
 - Help opened from Settings on a wide screen looks the same as when you open it from the side navigation.
 
 ### Fixed
 
+- The bubble level's bubble goes to the higher end when you raise the top or the bottom of the phone.
+- An open tool stays open, and a page keeps its place, when you turn the phone or unfold it.
 - The back gesture on a wide screen no longer covers the side navigation or turns part of the screen black.
 - The bottom bar no longer has a pale strip under it when you use the back, home and recents buttons.
+- Colours that you scroll to in Material Colors no longer play the opening animation.
 - Long dialog titles are centred under their icon.
 - The app no longer closes when Android restarts its system bar while it loads a Quick Settings tile.
 - The app no longer closes when snow or rain starts on a phone with animations turned off, slowed down or sped up.

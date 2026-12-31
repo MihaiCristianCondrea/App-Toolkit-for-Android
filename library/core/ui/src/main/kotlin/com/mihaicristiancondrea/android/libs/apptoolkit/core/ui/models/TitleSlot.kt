@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.TopBarSearch
 
 /**
  * What the title slot shows: a search field, an article's compact title, or the bar's title. A

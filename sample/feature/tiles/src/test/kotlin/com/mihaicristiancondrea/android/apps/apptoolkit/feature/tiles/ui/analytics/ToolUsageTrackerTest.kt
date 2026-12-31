@@ -76,9 +76,9 @@ class ToolUsageTrackerTest {
         assertFalse(sheets.isOpen(ToolkitTileIds.SOS))
     }
 
+    /** An entering sheet can compose before the leaving one is disposed. */
     @Test
     fun `a sheet shown twice at once stays open until both close`() {
-        // An entering sheet can compose before the leaving one is disposed.
         sheets.opened(ToolkitTileIds.COMPASS)
         sheets.opened(ToolkitTileIds.COMPASS)
         sheets.closed(ToolkitTileIds.COMPASS)

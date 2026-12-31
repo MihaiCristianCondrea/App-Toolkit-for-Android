@@ -20,8 +20,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferenc
 import androidx.compose.foundation.shape.CornerBasedShape
 import androidx.compose.material3.ListItemShapes
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -46,6 +47,20 @@ class PreferenceItemDefaultsTest {
         }
 
         compose.runOnIdle { assertEquals(outer, shapes.shape) }
+    }
+
+    @Test
+    fun `a row of a section leaves the outer corners to the section`() {
+        lateinit var shapes: ListItemShapes
+        lateinit var inner: CornerBasedShape
+        compose.setContent {
+            MaterialTheme {
+                inner = MaterialTheme.shapes.extraSmall
+                shapes = PreferenceItemDefaults.sectionShapes()
+            }
+        }
+
+        compose.runOnIdle { assertEquals(inner, shapes.shape) }
     }
 
     @Test

@@ -22,7 +22,7 @@ import com.android.billingclient.api.BillingResult
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.constants.BillingResponseConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models.PurchaseResult
 
-/** Whether this [BillingResult] represents a transient Play Billing failure worth retrying. */
+/** Whether this [BillingResult] is a temporary Play Billing failure worth another try. */
 internal fun BillingResult.isRetryable(): Boolean = responseCode in BillingResponseConstants.RETRYABLE_RESPONSE_CODES
 
 /** Maps Play's response to a user-facing reason and preserves its debug message for diagnostics. */

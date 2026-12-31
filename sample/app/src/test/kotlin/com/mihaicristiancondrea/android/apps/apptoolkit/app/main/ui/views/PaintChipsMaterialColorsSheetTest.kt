@@ -31,7 +31,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.StateRestorationTester
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -89,9 +89,9 @@ class PaintChipsMaterialColorsSheetTest {
         }
     }
 
+    /** ActivityScenario matches the activity by intent on close(), so restore its launch intent. */
     @After
     fun tearDown() {
-        // ActivityScenario matches the activity by intent on close(), so restore its launch intent.
         compose.activity.intent = originalIntent
         koin.close()
     }
@@ -177,7 +177,6 @@ class PaintChipsMaterialColorsSheetTest {
         compose.onNode(isSelected() and hasText("500", substring = true, ignoreCase = true))
             .assertIsDisplayed()
 
-        // Second tap while the sheet is already open updates in place without stacking another sheet.
         deliverNewIntent(
             MaterialColorsLink.intentFor(
                 packageName = context.packageName,
@@ -196,7 +195,6 @@ class PaintChipsMaterialColorsSheetTest {
         assertWidgetToolOpened(toolOpenedEvents().single().params)
         assertNoColorValuesLogged()
 
-        // One close tap returns straight to the underlying workspace.
         compose.onNodeWithContentDescription(
             label = context.getString(R.string.tool_dialog_close_content_description),
         ).performClick()

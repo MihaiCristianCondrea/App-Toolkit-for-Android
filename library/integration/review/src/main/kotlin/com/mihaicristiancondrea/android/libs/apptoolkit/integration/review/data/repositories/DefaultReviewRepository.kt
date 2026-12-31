@@ -71,7 +71,6 @@ class DefaultReviewRepository(
     override suspend fun launchReview(activity: Activity): Boolean =
         remoteDataSource.launchReview(activity = activity)
 
-    /** Serializes automatic and forced review requests against this repository instance. */
-    internal suspend fun <T> withRequestLock(block: suspend () -> T): T =
+    override suspend fun <T> withRequestLock(block: suspend () -> T): T =
         requestMutex.withLock { block() }
 }

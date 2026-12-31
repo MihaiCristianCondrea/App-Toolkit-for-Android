@@ -26,4 +26,9 @@
         <item quantity="other">%d kişi</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s rakam</item>
+        <item quantity="other">%1$s rakam</item>
+    </plurals>
+
 </resources>

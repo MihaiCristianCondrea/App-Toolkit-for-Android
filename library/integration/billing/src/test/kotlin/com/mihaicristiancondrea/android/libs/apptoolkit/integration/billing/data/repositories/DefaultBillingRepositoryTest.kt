@@ -694,12 +694,12 @@ class DefaultBillingRepositoryTest {
         }
     }
 
+    /** The purchase was made elsewhere, so its type is unknown here and a typed query resolves it. */
     @Test
     fun `a successful callback for another product is settled and keeps the launch attribution`() =
         runTest {
             val harness = createHarness(isReady = true)
             val unrelated: Purchase = mockPurchase(token = "token-high", products = listOf("donation_high"))
-            // Bought elsewhere, so its type is unknown here and a typed query resolves it.
             harness.remote.onQueryPurchases = { productType ->
                 okPurchases(if (productType == BillingClient.ProductType.INAPP) listOf(unrelated) else emptyList())
             }
@@ -730,6 +730,7 @@ class DefaultBillingRepositoryTest {
             }
         }
 
+    /** A stray cancel after the launch ended belongs to no product. */
     @Test
     fun `a successful callback for the launched product settles it and ends the attribution`() =
         runTest {
@@ -746,7 +747,6 @@ class DefaultBillingRepositoryTest {
                     billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
                     purchases = listOf(purchase),
                 )
-                // A stray cancel after the launch ended belongs to no product.
                 harness.remote.emitPurchaseUpdate(
                     billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
                     purchases = null,
@@ -767,6 +767,11 @@ class DefaultBillingRepositoryTest {
             }
         }
 
+    /**
+     * An update with only other products' purchases leaves the launch attributed.
+     *
+     * The launch is still in progress, so launching it again is ignored.
+     */
     @Test
     fun `a callback with several purchases settles each and ends the attribution through the launched one`() =
         runTest {
@@ -788,13 +793,11 @@ class DefaultBillingRepositoryTest {
                 harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
                 advanceUntilIdle()
 
-                // Only purchases of other products: the launch stays attributed.
                 harness.remote.emitPurchaseUpdate(
                     billingResult = billingResult(code = BillingClient.BillingResponseCode.OK),
                     purchases = listOf(unrelated, pending),
                 )
                 advanceUntilIdle()
-                // The launch is still in progress, so launching it again is ignored.
                 harness.repository.launchInAppDonationFlow(validActivity(), mockInAppProduct("donation_low"))
                 advanceUntilIdle()
                 assertEquals(1, harness.remote.launchedFlows.size)
@@ -826,6 +829,7 @@ class DefaultBillingRepositoryTest {
             }
         }
 
+    /** The launch ended, so launching again is not refused as already in progress. */
     @Test
     fun `an empty successful callback ends the launch instead of leaving it in progress`() = runTest {
         val harness = createHarness(isReady = true)
@@ -844,7 +848,6 @@ class DefaultBillingRepositoryTest {
             advanceUntilIdle()
             assertTrue(events.isEmpty())
 
-            // The launch ended, so launching again is not refused as already in progress.
             harness.repository.launchInAppDonationFlow(validActivity(), product)
             advanceUntilIdle()
             assertEquals(2, harness.remote.launchedFlows.size)
@@ -854,6 +857,11 @@ class DefaultBillingRepositoryTest {
         }
     }
 
+    /**
+     * Play's cancel ends the first attempt while its launch call has not returned yet.
+     *
+     * The first attempt's launch now fails, and its cleanup runs late.
+     */
     @Test
     fun `a delayed cleanup of an earlier launch does not end a newer launch of the same product`() =
         runTest {
@@ -872,7 +880,6 @@ class DefaultBillingRepositoryTest {
                 harness.repository.launchInAppDonationFlow(validActivity(), product)
                 advanceUntilIdle()
 
-                // Play's cancel ends the first attempt while its launch call has not returned yet.
                 harness.remote.emitPurchaseUpdate(
                     billingResult = billingResult(code = BillingClient.BillingResponseCode.USER_CANCELED),
                     purchases = null,
@@ -882,7 +889,6 @@ class DefaultBillingRepositoryTest {
                 advanceUntilIdle()
                 assertEquals(2, harness.remote.launchedFlows.size)
 
-                // The first attempt's launch now fails, and its cleanup runs late.
                 firstLaunch.complete(billingResult(code = BillingClient.BillingResponseCode.ERROR))
                 advanceUntilIdle()
 
@@ -946,6 +952,7 @@ class DefaultBillingRepositoryTest {
         }
     }
 
+    /** A later reconnection finds the same purchase still listed and does not settle it twice. */
     @Test
     fun `a reconnection recovers purchases completed while billing was disconnected`() = runTest {
         val harness = createHarness(isReady = false)
@@ -960,7 +967,6 @@ class DefaultBillingRepositoryTest {
             harness.remote.ready = true
             harness.remote.emitConnectionEvent(BillingRemoteDataSource.ConnectionEvent.Connected)
             advanceUntilIdle()
-            // A later reconnection finds the same purchase still listed and does not settle it twice.
             harness.remote.emitConnectionEvent(BillingRemoteDataSource.ConnectionEvent.Connected)
             advanceUntilIdle()
 

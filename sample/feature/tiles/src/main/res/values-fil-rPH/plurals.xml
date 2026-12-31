@@ -26,4 +26,9 @@
         <item quantity="other">%d na tao</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s digit</item>
+        <item quantity="other">%1$s na digit</item>
+    </plurals>
+
 </resources>

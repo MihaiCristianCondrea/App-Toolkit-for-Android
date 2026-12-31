@@ -18,6 +18,7 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.MorseTimingConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.MorsePlaybackState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchPreset
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.coroutines.dispatchers.DispatcherProvider
@@ -26,8 +27,6 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancelAndJoin
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -35,8 +34,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlin.time.Duration.Companion.milliseconds
 
 /** Owns custom and SOS Morse playback so only one patterned torch job can run at a time. */
 class DefaultMorseRepository(
@@ -66,7 +66,7 @@ class DefaultMorseRepository(
             try {
                 while (currentCoroutineContext().isActive) {
                     flashOnce(normalizedMessage)
-                    delay(wordGap)
+                    delay(MorseTimingConstants.WORD_GAP)
                 }
             } finally {
                 withContext(NonCancellable) {
@@ -100,7 +100,7 @@ class DefaultMorseRepository(
     }
 
     private suspend fun flashOnce(message: String) {
-        val words = message.split(Regex(" +"))
+        val words = message.split(' ')
         words.forEachIndexed { wordIndex, word ->
             word.forEachIndexed { characterIndex, character ->
                 val code = MorseConstants.MORSE_ALPHABET.getValue(character)
@@ -110,22 +110,13 @@ class DefaultMorseRepository(
                 )
                 code.forEachIndexed { symbolIndex, symbol ->
                     torchRepository.applyPreset(TorchPreset.Maximum)
-                    delay(if (symbol == '.') dotDuration else dashDuration)
+                    delay(if (symbol == '.') MorseTimingConstants.DOT else MorseTimingConstants.DASH)
                     torchRepository.turnOff()
-                    if (symbolIndex < code.lastIndex) delay(symbolGap)
+                    if (symbolIndex < code.lastIndex) delay(MorseTimingConstants.SYMBOL_GAP)
                 }
-                if (characterIndex < word.lastIndex) delay(characterGap)
+                if (characterIndex < word.lastIndex) delay(MorseTimingConstants.CHARACTER_GAP)
             }
-            if (wordIndex < words.lastIndex) delay(wordGap)
+            if (wordIndex < words.lastIndex) delay(MorseTimingConstants.WORD_GAP)
         }
-    }
-
-    private companion object {
-        private val unitDuration = 200.milliseconds
-        private val dotDuration = unitDuration
-        private val dashDuration = unitDuration * 3
-        private val symbolGap = unitDuration
-        private val characterGap = unitDuration * 3
-        private val wordGap = unitDuration * 7
     }
 }

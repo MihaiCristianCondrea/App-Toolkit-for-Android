@@ -1,84 +1,109 @@
 {
   "schemaVersion": "3.0",
   "campaign": {
-    "slug": "unit-converter",
-    "title": "App Toolkit Unit Converter"
+    "slug": "play-2026-12-unit-converter",
+    "title": "Google Play custom listing, December 2026",
+    "releaseDate": "2026-12-30"
   },
   "software": "Android Studio",
   "copy": {
-    "title": "Unit Converter: App Toolkit",
-    "headline": "Everyday numbers beautifully connected",
-    "description": "Convert length, mass, temperature, volume and data units both ways.",
+    "title": "App Toolkit on Google Play",
+    "headline": "Convert everyday units as you type",
+    "description": "Google Play custom listing visuals for App Toolkit's Unit Converter: length, temperature and mass, next to the Surface Ruler, Protractor, Measure and Quick Tools, with tablet, foldable and desktop versions.",
     "keywords": [
       "App Toolkit",
-      "Android",
       "unit converter",
-      "length",
-      "mass",
-      "temperature",
-      "volume",
-      "decimal storage",
-      "metric",
-      "imperial"
+      "metric converter",
+      "Celsius to Fahrenheit",
+      "pounds to kilograms",
+      "Measure"
     ],
     "hashtags": []
   },
   "files": {
+    "../listing/en-US/graphics/phone-screenshots/1-length.png": {
+      "title": "App Toolkit: Convert units both ways",
+      "altText": "Unit Converter turning 1 metre into 100 centimetres"
+    },
+    "../listing/en-US/graphics/phone-screenshots/2-ruler.png": {
+      "title": "App Toolkit: Measure it on your screen",
+      "altText": "Surface Ruler with a centimetre and an inch scale, both set to the same length"
+    },
+    "../listing/en-US/graphics/phone-screenshots/3-temperature.png": {
+      "title": "App Toolkit: Celsius to Fahrenheit",
+      "altText": "Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit"
+    },
+    "../listing/en-US/graphics/phone-screenshots/4-measure.png": {
+      "title": "App Toolkit: More everyday tools",
+      "altText": "Measure with the ruler, protractor, unit converter, bill splitter and counter"
+    },
+    "../listing/en-US/graphics/phone-screenshots/5-mass.png": {
+      "title": "App Toolkit: Pounds to kilograms",
+      "altText": "Unit Converter turning 10 pounds into 4.5359237 kilograms"
+    },
+    "../listing/en-US/graphics/phone-screenshots/6-protractor.png": {
+      "title": "App Toolkit: Measure angles by touch",
+      "altText": "Protractor set to 45 degrees"
+    },
+    "../listing/en-US/graphics/phone-screenshots/7-miles.png": {
+      "title": "App Toolkit: Miles to kilometres",
+      "altText": "Unit Converter turning 5 miles into 8.04672 kilometres"
+    },
+    "../listing/en-US/graphics/phone-screenshots/8-quick-tools.png": {
+      "title": "App Toolkit: Plus tools for every day",
+      "altText": "Quick Tools with a live compass, bubble level, flashlight and SOS"
+    },
     "../listing/en-US/graphics/tablet-screenshots/1-length.png": {
-      "title": "App Toolkit: length conversion",
-      "altText": "Length conversion from 1 metre to 100 centimetres on the foldable layout"
+      "title": "App Toolkit: Convert units both ways",
+      "altText": "Unit Converter turning 1 metre into 100 centimetres on a tablet"
     },
     "../listing/en-US/graphics/tablet-screenshots/2-temperature.png": {
-      "title": "App Toolkit: temperature conversion",
-      "altText": "Temperature conversion from 20 Celsius to 68 Fahrenheit on the foldable layout"
+      "title": "App Toolkit: Celsius to Fahrenheit",
+      "altText": "Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit on a tablet"
     },
     "../listing/en-US/graphics/tablet-screenshots/3-mass.png": {
-      "title": "App Toolkit: mass conversion",
-      "altText": "Mass conversion from 2.26796185 kilograms to 5 pounds on the foldable layout"
+      "title": "App Toolkit: Pounds to kilograms",
+      "altText": "Unit Converter turning 10 pounds into 4.5359237 kilograms on a tablet"
     },
-    "../listing/en-US/graphics/tablet-screenshots/4-data.png": {
-      "title": "App Toolkit: data conversion",
-      "altText": "Decimal storage conversion from 1 gigabyte to 1000 megabytes on the foldable layout"
+    "../listing/en-US/graphics/tablet-screenshots/4-measure.png": {
+      "title": "App Toolkit: More everyday tools",
+      "altText": "Measure with the ruler, protractor and unit converter on a tablet"
+    },
+    "../listing/en-US/graphics/foldable-screenshots/1-length.png": {
+      "title": "App Toolkit: Convert units both ways",
+      "altText": "Unit Converter turning 1 metre into 100 centimetres on an unfolded foldable"
+    },
+    "../listing/en-US/graphics/foldable-screenshots/2-temperature.png": {
+      "title": "App Toolkit: Celsius to Fahrenheit",
+      "altText": "Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit on an unfolded foldable"
+    },
+    "../listing/en-US/graphics/foldable-screenshots/3-mass.png": {
+      "title": "App Toolkit: Pounds to kilograms",
+      "altText": "Unit Converter turning 10 pounds into 4.5359237 kilograms on an unfolded foldable"
+    },
+    "../listing/en-US/graphics/foldable-screenshots/4-measure.png": {
+      "title": "App Toolkit: More everyday tools",
+      "altText": "Measure with the ruler, protractor and unit converter on a folded cover screen"
     },
     "../listing/en-US/graphics/desktop-screenshots/1-length.png": {
-      "title": "App Toolkit: length conversion",
-      "altText": "Length conversion from 1 metre to 100 centimetres on the desktop layout"
+      "title": "App Toolkit: Convert units both ways",
+      "altText": "Unit Converter turning 1 metre into 100 centimetres in a desktop window"
     },
     "../listing/en-US/graphics/desktop-screenshots/2-temperature.png": {
-      "title": "App Toolkit: temperature conversion",
-      "altText": "Temperature conversion from 20 Celsius to 68 Fahrenheit on the desktop layout"
+      "title": "App Toolkit: Celsius to Fahrenheit",
+      "altText": "Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit in a desktop window"
     },
     "../listing/en-US/graphics/desktop-screenshots/3-mass.png": {
-      "title": "App Toolkit: mass conversion",
-      "altText": "Mass conversion from 2.26796185 kilograms to 5 pounds on the desktop layout"
+      "title": "App Toolkit: Pounds to kilograms",
+      "altText": "Unit Converter turning 10 pounds into 4.5359237 kilograms in a desktop window"
     },
-    "../listing/en-US/graphics/desktop-screenshots/4-data.png": {
-      "title": "App Toolkit: data conversion",
-      "altText": "Decimal storage conversion from 1 gigabyte to 1000 megabytes on the desktop layout"
+    "../listing/en-US/graphics/desktop-screenshots/4-measure.png": {
+      "title": "App Toolkit: More everyday tools",
+      "altText": "Measure with the ruler, protractor and unit converter in a desktop window"
     },
     "../listing/en-US/graphics/feature-graphic/feature-graphic.png": {
-      "title": "Unit Converter: App Toolkit",
-      "altText": "Unit Converter in App Toolkit, paired sea-glass and butter MaterialShapes connected by conversion arrows"
-    },
-    "../listing/en-US/graphics/icon/icon.png": {
-      "title": "App Toolkit icon",
-      "altText": "A cream toolbox with an amber handle, a wrench and a screwdriver"
-    },
-    "../listing/en-US/graphics/phone-screenshots/1-convert.png": {
-      "title": "App Toolkit: Convert units both ways",
-      "altText": "Large close view of the real converter showing 1 metre and 100 centimetres; the phone extends beyond the top edge"
-    },
-    "../listing/en-US/graphics/phone-screenshots/2-everyday.png": {
-      "title": "App Toolkit: Mass and volume side by side",
-      "altText": "Two Pixels in complementary poses: mass conversion from 2.26796185 kg to 5 lb and volume from 1 L to 1000 mL"
-    },
-    "../listing/en-US/graphics/phone-screenshots/3-temperature-data.png": {
-      "title": "App Toolkit: Temperature and data too",
-      "altText": "Two whole Pixels showing 20 Celsius to 68 Fahrenheit and 1 GB to 1000 MB, with native controls and the decimal units note"
-    },
-    "../listing/en-US/graphics/phone-screenshots/4-toolkit.png": {
-      "title": "App Toolkit: More everyday tools",
-      "altText": "The real Measure workspace with Surface Ruler, Protractor, Unit Converter and Tip & Bill Splitter"
+      "title": "App Toolkit: Convert everyday units as you type",
+      "altText": "App Toolkit between two phones that convert metres to centimetres and Celsius to Fahrenheit"
     }
   }
 }

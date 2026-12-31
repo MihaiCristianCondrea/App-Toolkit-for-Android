@@ -41,10 +41,8 @@
     <string name="more_apps_title">Altre app</string>
     <string name="more_apps_view_all">Mostra tutte</string>
     <string name="more_apps_view_all_description">Mostra tutte le app su Google Play</string>
-    <string name="more_apps_google_play">Google Play</string>
     <string name="more_apps_open">Apri</string>
     <string name="more_apps_empty">Al momento non ci sono app disponibili.</string>
-    <string name="more_apps_store_action_description">Apri %1$s su Google Play</string>
     <string name="more_apps_open_action_description">Apri %1$s</string>
     <string name="more_apps_open_details">Apri dettagli</string>
     <string name="more_apps_details_action_description">Apri dettagli: %1$s</string>

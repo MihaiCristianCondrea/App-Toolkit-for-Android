@@ -23,6 +23,7 @@ import androidx.benchmark.macro.StartupMode
 import androidx.benchmark.macro.StartupTimingMetric
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile.constants.AppJourneyConstants
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,7 +40,7 @@ class StartupBenchmarks {
     fun withProfile() = startup(CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require))
 
     private fun startup(compilation: CompilationMode) = rule.measureRepeated(
-        packageName = TARGET_PACKAGE,
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         metrics = listOf(StartupTimingMetric()),
         compilationMode = compilation,
         startupMode = StartupMode.COLD,

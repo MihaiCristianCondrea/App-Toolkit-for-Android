@@ -66,10 +66,10 @@ export const compassRose = (heading = 312, size = 240, { labels = true, face = t
   </svg>`;
 };
 
-/** Bubble level dial; x and y are tilt in degrees and move the bubble inside the 10 degree window. */
+/** Bubble level dial; the bubble goes to the higher side as the tilt, x and y in degrees, grows to 10. */
 export const levelDial = (x = 0.4, y = -0.2, size = 96, { ring = true, edge = false } = {}) => {
-  const px = 50 + Math.max(-1, Math.min(1, x / 10)) * 30;
-  const py = 50 + Math.max(-1, Math.min(1, y / 10)) * 30;
+  const px = 50 - Math.max(-1, Math.min(1, x / 10)) * 30;
+  const py = 50 - Math.max(-1, Math.min(1, y / 10)) * 30;
   return html`<svg class="tk-dial tk-dial--level" width=${size} height=${size} viewBox="0 0 100 100" role="img"
     aria-label="Bubble level, ${x} degrees roll, ${y} degrees pitch">
     ${ring ? svg`<circle class="tk-dial__ring" cx="50" cy="50" r="46" />` : nothing}
@@ -79,8 +79,6 @@ export const levelDial = (x = 0.4, y = -0.2, size = 96, { ring = true, edge = fa
     <circle class="tk-dial__bubble" cx="${px}" cy="${py}" r="9" />
   </svg>`;
 };
-
-const stat = (label, value) => html`<div class="tk-stat"><span class="tk-stat__label">${label}</span><span class="tk-stat__value">${value}</span></div>`;
 
 const MORSE = { S: "...", O: "---", E: ".", T: "-", A: ".-", N: "-.", I: "..", M: "--", H: "....", R: ".-.", L: ".-..", D: "-..", U: "..-", W: ".--", K: "-.-", G: "--.", C: "-.-.", B: "-...", F: "..-.", P: ".--.", J: ".---", Q: "--.-", V: "...-", X: "-..-", Y: "-.--", Z: "--..", " ": "/", 0:"-----", 1:".----", 2:"..---", 3:"...--", 4:"....-", 5:".....", 6:"-....", 7:"--...", 8:"---..", 9:"----." };
 /** Mirrors `MorseRepository.isSos`: the whole message spells SOS once case, whitespace and full stops are ignored. */
@@ -92,53 +90,9 @@ const toMorse = (text) => normalizeMorse(text).split(" ").map((word) => [...word
 /** Mirrors `formatMorseCode`: middle dots and minus signs, held together within a character by a word joiner. */
 const formatMorse = (code) => code.split(" ").map((group) => [...group].map((s) => (s === "." ? "\u00B7" : s === "-" ? "\u2212" : s)).join("\u2060")).join(" ");
 
-const roundShare = (value, mode) => (mode === "up" ? Math.ceil(value) : mode === "five" ? Math.ceil(value / 5) * 5 : value);
-
-/** Returns the template for `tool`, or null when the generic body in components.js should render. */
+/** The body of a tool that measures nothing and plays nothing. */
 export function extraToolBody(tool, state, onState) {
   switch (tool.id) {
-    case "bill_splitter": {
-      const bill = Number(state.billAmount ?? 100);
-      const tipPct = Number(state.tipPercent ?? 15);
-      const people = Math.max(1, Number(state.splitPeople ?? 4));
-      const mode = state.billRound || "exact";
-      const tip = (bill * tipPct) / 100;
-      const total = bill + tip;
-      const share = roundShare(total / people, mode);
-      return html`
-        <div class="tk-tool-interactive">
-          <div class="tk-result">
-            <span class="tk-result__label">Total per person</span>
-            <span class="tk-result__value">$${share.toFixed(2)}</span>
-            <div class="tk-stat-grid">
-              ${stat("Subtotal", `$${bill.toFixed(2)}`)} ${stat(`Tip (${tipPct}%)`, `$${tip.toFixed(2)}`)}
-              ${stat("Total bill", `$${total.toFixed(2)}`)} ${stat("Party split", `${people} ${people === 1 ? "person" : "people"}`)}
-            </div>
-          </div>
-          <md-outlined-text-field label="Bill subtotal ($)" type="number" style="width:100%" .value=${String(bill)}
-            @input=${(e) => onState({ billAmount: Number(e.target.value) || 0 })}></md-outlined-text-field>
-          <div class="tk-field">
-            <span class="tk-field__label">Tip</span>
-            <md-chip-set aria-label="Tip percentage">
-              ${[10, 15, 18, 20, 25].map((p) => html`<md-filter-chip label="${p}%" ?selected=${tipPct === p} @click=${() => onState({ tipPercent: p })}></md-filter-chip>`)}
-            </md-chip-set>
-          </div>
-          <div class="tk-split-stepper">
-            <span class="body-medium">Split between <strong>${people}</strong></span>
-            <div style="display:flex;gap:8px">
-              <md-filled-tonal-icon-button aria-label="Fewer people" @click=${() => onState({ splitPeople: Math.max(1, people - 1) })}><md-icon>remove</md-icon></md-filled-tonal-icon-button>
-              <md-filled-tonal-icon-button aria-label="More people" @click=${() => onState({ splitPeople: people + 1 })}><md-icon>add</md-icon></md-filled-tonal-icon-button>
-            </div>
-          </div>
-          <div class="tk-field">
-            <span class="tk-field__label">Round each share</span>
-            <md-chip-set aria-label="Rounding">
-              ${[["exact", "Exact"], ["up", "Round up"], ["five", "Round to $5"]].map(([id, label]) => html`<md-filter-chip label=${label} ?selected=${mode === id} @click=${() => onState({ billRound: id })}></md-filter-chip>`)}
-            </md-chip-set>
-          </div>
-        </div>`;
-    }
-
     case "compass": {
       const heading = Number(state.compassHeading ?? 312);
       return html`
@@ -152,32 +106,11 @@ export function extraToolBody(tool, state, onState) {
         </div>`;
     }
 
-    case "bubble_level": {
-      // LevelTool.kt: a 200dp face over the pitch and roll pills, with a 40dp target ring and a 30dp bubble that moves
-      // 80dp at 45°, primary when level and secondary otherwise. The face is the 16-sided cookie, crossed edge to
-      // edge like the Quick Tools widget, and the pills sit under it.
-      const roll = Number(state.levelRoll ?? 0.4);
-      const pitch = Number(state.levelPitch ?? -0.2);
-      const flat = Math.abs(roll) < 1 && Math.abs(pitch) < 1;
-      const shift = (deg) => (-Math.max(-45, Math.min(45, deg)) / 45) * 80;
-      return html`
-        <div class="tk-tool-interactive tk-tool-interactive--center">
-          <div class="tk-level" style=${shapeMaskStyle(asset("shapes/16-sided-cookie.svg"))} role="img"
-            aria-label="Bubble level, ${flat ? "level" : "tilted"}, pitch ${Math.trunc(pitch)} degrees, roll ${Math.trunc(roll)} degrees">
-            <svg class="tk-level__cross" viewBox="0 0 100 100" aria-hidden="true">
-              <line x1="0" y1="50" x2="100" y2="50" /><line x1="50" y1="0" x2="50" y2="100" />
-            </svg>
-            <span class="tk-level__target"></span>
-            <span class="tk-level__bubble ${flat ? "is-level" : ""}" style="transform:translate(${shift(roll)}px, ${shift(pitch)}px)"></span>
-          </div>
-          ${pillPair(`P: ${Math.trunc(pitch)}°`, `R: ${Math.trunc(roll)}°`)}
-        </div>`;
-    }
-
     case "flash_dimmer": {
       // FlashDimmerTool.kt: presets on the left (weight 3), a segmented level bar on the right (weight 2) that
       // follows the finger, 240dp tall. Level 0 is off; the maximum comes from the device (a Pixel 8 Pro has 45).
-      const max = Math.max(1, Number(state.flashMaxLevel ?? 5));
+      const max = Number(state.flashMaxLevel ?? 5);
+      if (max < 1) return html`<div class="tk-tool-interactive tk-tool-interactive--center"><span class="tk-pill tk-pill--single">Flashlight unavailable</span></div>`;
       const level = state.flashOn ? Math.min(Number(state.flashLevel ?? 3), max) : 0;
       if (max === 1) {
         // SimpleTorchControl: a torch that cannot dim is only on or off.

@@ -15,11 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!--
-  Paint Chips before its first update, as Android 12's widget started: one A1-500 chip filling
-  whatever size the widget has, so it looks right from one cell to the full grid, including when a
-  launcher restores the widget after a restart.
--->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

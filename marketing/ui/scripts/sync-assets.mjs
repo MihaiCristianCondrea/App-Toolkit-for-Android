@@ -3,6 +3,7 @@
 //  - marketing/assets/illustrations            -> public/illustrations/
 //  - marketing/assets/logos/*.svg              -> public/logos/
 //  - marketing/assets/shapes/*.svg             -> public/shapes/
+//  - marketing/assets/app-icons/*.svg          -> public/app-icons/
 import { cpSync, copyFileSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -55,6 +56,8 @@ if (existsSync(shapesDir)) {
     }
   }
 }
+
+cpSync(join(repo, "marketing", "assets", "app-icons"), join(pub, "app-icons"), { recursive: true });
 
 // Shared device frames, badges and launcher artwork have one source in Material Next.
 const packageAssets = fileURLToPath(new URL("../node_modules/material-next-web-components/assets/marketing/", import.meta.url));

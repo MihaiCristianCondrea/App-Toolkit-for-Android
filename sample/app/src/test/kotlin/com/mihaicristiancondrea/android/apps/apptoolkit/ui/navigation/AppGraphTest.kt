@@ -96,9 +96,9 @@ class AppGraphTest {
         assertEquals(QuickToolsScreen, graph.start)
     }
 
+    /** Back stacks and the startup-page setting store these values: changing one loses saved state. */
     @Test
     fun `the tab keys keep the serial names and route ids saved before their rename`() {
-        // Back stacks and the startup-page setting store these values: changing one loses saved state.
         val prefix = "com.mihaicristiancondrea.android.apps.apptoolkit.app.navigation"
         assertEquals("$prefix.ToolkitTilesScreen", QuickToolsScreen.serializer().descriptor.serialName)
         assertEquals("$prefix.NumbersScreen", MeasureScreen.serializer().descriptor.serialName)
@@ -108,6 +108,7 @@ class AppGraphTest {
         assertEquals("toolkit_play", PlayScreen.ROUTE_ID)
     }
 
+    /** A blank value, or one a removed page left behind, opens the default tab. */
     @Test
     fun `the stored start page maps to its tab`() = runTest {
         suspend fun startFor(stored: String): Any {
@@ -120,7 +121,6 @@ class AppGraphTest {
         assertEquals(PlayScreen, startFor(PlayScreen.ROUTE_ID))
         assertEquals(MeasureScreen, startFor(MeasureScreen.ROUTE_ID))
         assertEquals(QuickToolsScreen, startFor(QuickToolsScreen.ROUTE_ID))
-        // A blank value, or one a removed page left behind, opens the default tab.
         assertEquals(QuickToolsScreen, startFor(""))
         assertEquals(QuickToolsScreen, startFor("favorite_apps"))
     }
@@ -162,6 +162,7 @@ class AppGraphTest {
         assertTrue(ComponentsScreen in graph(showDebugPages = true).drawerLinks())
     }
 
+    /** The debug page comes first, and developer options are reached from Advanced. */
     @Test
     fun `the drawer ends with settings, help, updates and share, pinned to the bottom`() {
         val drawer = graph(showDebugPages = true).drawer
@@ -172,7 +173,6 @@ class AppGraphTest {
         assertEquals(HelpScreen, (footer[1] as DrawerEntry.Link).key)
         assertEquals(NavigationR.string.updates, (footer[2] as DrawerEntry.Action).label)
         assertEquals(NavigationR.string.share, (footer[3] as DrawerEntry.Action).label)
-        // The debug page comes first, and developer options are reached from Advanced.
         assertEquals(ComponentsScreen, (drawer.first() as DrawerEntry.Link).key)
         assertFalse(DeveloperOptionsScreen in graph().drawerLinks())
     }

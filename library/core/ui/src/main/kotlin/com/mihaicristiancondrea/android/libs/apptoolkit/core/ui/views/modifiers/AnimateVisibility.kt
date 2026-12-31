@@ -35,26 +35,27 @@ import androidx.compose.ui.layout.MeasureResult
 import androidx.compose.ui.layout.MeasureScope
 import androidx.compose.ui.node.LayoutModifierNode
 import androidx.compose.ui.node.ModifierNodeElement
+import androidx.compose.ui.node.findNearestAncestor
 import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.unit.Constraints
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.LayoutDirection
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.isSystemAnimationDisabled
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalEntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalInsideEntrance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalScreenEntrance
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SCALE_INITIAL_SCALE
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants.SLIDE_INITIAL_SCALE
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntrancePlaybackConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
-import kotlin.time.Duration.Companion.milliseconds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.VisibilityCascade
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Brings a composable into place as its screen is shown, in a cascade.
@@ -63,11 +64,13 @@ import kotlinx.coroutines.launch
  * transition over, then arrive one after another in their order on screen. Give list items their
  * [index] and each waits [staggerDelay] per position after the first item shown, up to
  * [maxStaggeredItems] positions; leave it out and elements cascade in the order they appear. An
- * item a scroll brings into view enters at once, on the fast springs, outside the cascade. By default an element enters each time its screen
- * is opened, and not on going back to it; `LocalEntranceReplay` can replay it on every return
- * (`EntranceReplay.EveryVisit`) or play it only for the first copy of each screen in a run
- * (`EntranceReplay.FirstVisit`). Returning from the background, rotating or scrolling back within
- * the visit never does.
+ * item a scroll brings into view enters at once, on the fast springs, outside the cascade. In a list
+ * with [stillWhileScrolling] it is already in place.
+ *
+ * By default an element enters each time its screen is opened, and not on going back to it;
+ * `LocalEntranceReplay` can replay it on every return (`EntranceReplay.EveryVisit`) or play it only
+ * for the first copy of each screen in a run (`EntranceReplay.FirstVisit`). Returning from the
+ * background, rotating or scrolling back within the visit never does.
  *
  * ```kotlin
  * LazyColumn {
@@ -82,20 +85,21 @@ import kotlinx.coroutines.launch
  * enters on screen. The motion follows `MaterialTheme.motionScheme`, its default spatial spring for
  * the movement and its slow effects spring for the fade, so the app's `MotionTempo` sets the pace.
  * It runs in the draw phase without recomposing. When animations are turned off system-wide, or
- * [style] is [EntranceStyle.None], the element simply appears.
+ * [style] is [EntranceStyle.None], the element appears at once.
  *
  * The entrance this element last played in is saved with it, so a configuration change or
  * scrolling an item back within the visit does not play it again.
  *
  * @param index The element's position in its list, which orders it within the cascade.
- * @param style How it enters; by default the app's [LocalEntranceStyle].
+ * @param style How it enters, an [EntranceStyle] or an animation of your own; by default the app's
+ * [LocalEntranceStyle].
  * @param staggerDelay Delay added per position in the cascade, in milliseconds.
  * @param maxStaggeredItems Positions past this one wait no longer than it does.
  */
 @Composable
 fun Modifier.animateVisibility(
     index: Int? = null,
-    style: EntranceStyle = LocalEntranceStyle.current,
+    style: EntranceAnimation = LocalEntranceStyle.current,
     staggerDelay: Int = 50,
     maxStaggeredItems: Int = 16,
 ): Modifier {
@@ -152,7 +156,7 @@ fun Modifier.componentEntrance(): Modifier {
 @Composable
 fun Modifier.animateVisibility(
     visible: Boolean,
-    style: EntranceStyle = LocalEntranceStyle.current,
+    style: EntranceAnimation = LocalEntranceStyle.current,
 ): Modifier {
     val context = LocalContext.current
     val still: Boolean = style == EntranceStyle.None || remember { context.isSystemAnimationDisabled() }
@@ -181,7 +185,7 @@ private data class EntranceElement(
     val startHidden: Boolean,
     val cascade: CascadePosition?,
     val screen: ScreenEntrance?,
-    val style: EntranceStyle,
+    val style: EntranceAnimation,
     val spatialSpec: FiniteAnimationSpec<Float>,
     val effectsSpec: FiniteAnimationSpec<Float>,
     val scrollSpatialSpec: FiniteAnimationSpec<Float>,
@@ -212,7 +216,7 @@ private class EntranceNode(
     startHidden: Boolean,
     private val cascade: CascadePosition?,
     private val screen: ScreenEntrance?,
-    private var style: EntranceStyle,
+    private var style: EntranceAnimation,
     private var spatialSpec: FiniteAnimationSpec<Float>,
     private var effectsSpec: FiniteAnimationSpec<Float>,
     private val scrollSpatialSpec: FiniteAnimationSpec<Float>,
@@ -226,9 +230,12 @@ private class EntranceNode(
     /** Whether the cascaded entrance is still to start, at the first placement. */
     private var awaitingPlacement: Boolean = startHidden && cascade != null
 
+    /** Whether a scroll brought it into a list with [stillWhileScrolling], so it shows without an entrance. */
+    private var inPlace: Boolean = false
+
     fun update(
         visible: Boolean,
-        style: EntranceStyle,
+        style: EntranceAnimation,
         spatialSpec: FiniteAnimationSpec<Float>,
         effectsSpec: FiniteAnimationSpec<Float>,
     ) {
@@ -256,13 +263,13 @@ private class EntranceNode(
     override fun MeasureScope.measure(measurable: Measurable, constraints: Constraints): MeasureResult {
         val placeable = measurable.measure(constraints)
         val lookingAhead = isLookingAhead
-        val distance = 32.dp.toPx()
+        val direction = layoutDirection
         return layout(placeable.width, placeable.height) {
             if (awaitingPlacement && !lookingAhead) {
                 awaitingPlacement = false
                 enter()
             }
-            placeable.placeWithLayer(0, 0) { draw(distance) }
+            placeable.placeWithLayer(0, 0) { draw(direction) }
         }
     }
 
@@ -277,6 +284,12 @@ private class EntranceNode(
      */
     private fun enter() {
         val position = cascade ?: return
+        val list = findNearestAncestor(StillWhileScrollingNode::class) as? StillWhileScrollingNode
+        if (list?.isScrolling == true) {
+            inPlace = true
+            onStarted()
+            return
+        }
         if (screen != null && screen.settled && screen.isScrolling()) {
             onStarted()
             coroutineScope.launch { effects.animateTo(1f, scrollEffectsSpec) }
@@ -301,21 +314,9 @@ private class EntranceNode(
         coroutineScope.launch { spatial.animateTo(target, spatialSpec) }
     }
 
-    private fun GraphicsLayerScope.draw(distance: Float) {
+    private fun GraphicsLayerScope.draw(layoutDirection: LayoutDirection) {
+        if (inPlace) return
         alpha = effects.value.coerceIn(0f, 1f)
-        when (style) {
-            EntranceStyle.Slide -> {
-                translationY = (1f - spatial.value) * distance
-                val scale = SLIDE_INITIAL_SCALE + (1f - SLIDE_INITIAL_SCALE) * spatial.value
-                scaleX = scale
-                scaleY = scale
-            }
-            EntranceStyle.Scale -> {
-                val scale = SCALE_INITIAL_SCALE + (1f - SCALE_INITIAL_SCALE) * spatial.value
-                scaleX = scale
-                scaleY = scale
-            }
-            EntranceStyle.Fade, EntranceStyle.None -> Unit
-        }
+        with(style) { animate(progress = spatial.value, layoutDirection = layoutDirection) }
     }
 }

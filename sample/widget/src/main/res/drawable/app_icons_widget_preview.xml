@@ -15,11 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!--
-  Pre-Android 12 static widget picker preview: mirrors the redesigned App Icons widget with a
-  rounded widget surface, compact header with refresh and a tonal arrow button, expressive rounded
-  tiles and nine bundled offline app icons in baseline Material 3 colours.
--->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
@@ -31,7 +26,6 @@
         </shape>
     </item>
 
-    <!-- Compact header icons -->
     <item
         android:width="18dp"
         android:height="18dp"
@@ -64,7 +58,6 @@
         android:left="179dp"
         android:top="13dp" />
 
-    <!-- Row 1 -->
     <item
         android:width="58dp"
         android:height="48dp"
@@ -110,7 +103,6 @@
         android:left="153dp"
         android:top="48dp" />
 
-    <!-- Row 2 -->
     <item
         android:width="58dp"
         android:height="48dp"
@@ -156,7 +148,6 @@
         android:left="153dp"
         android:top="102dp" />
 
-    <!-- Row 3 -->
     <item
         android:width="58dp"
         android:height="48dp"

@@ -18,12 +18,11 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.data.validators
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.contracts.AppGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.data.constants.AnalyticsNameConstants
 
 /** Checks the GA4 events the sample features build against [AppGa4Contract], in their tests. */
 object AppGa4ContractValidator {
-    private val eventNameRegex = Regex("^[A-Za-z][A-Za-z0-9_]{0,39}$")
-
-    fun isValidEventName(name: String): Boolean = eventNameRegex.matches(name)
+    fun isValidEventName(name: String): Boolean = AnalyticsNameConstants.EVENT_NAME.matches(name)
 
     fun missingRequiredParams(eventName: String, params: Set<String>): Set<String> =
         AppGa4Contract.requiredParams(eventName) - params

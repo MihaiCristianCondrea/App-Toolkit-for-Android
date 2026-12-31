@@ -17,9 +17,16 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
+import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.persistentListOf
+
 /** Selection and contrast values of the palette picker. */
 internal object ThemePalettePickerConstants {
     const val DARK_SURFACE_LUMINANCE: Float = 0.5f
+
+    /** The tab titles, in page order. */
+    val TAB_TITLES: ImmutableList<Int> = persistentListOf(R.string.wallpaper_colors, R.string.other_colors)
 
     /** The selection index of a row that has nothing selected. */
     const val NO_SELECTION: Int = -1

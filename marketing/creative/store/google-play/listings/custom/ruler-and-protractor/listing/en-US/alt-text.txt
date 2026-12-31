@@ -1,13 +1,20 @@
-phone-screenshots/1-ruler.png	Surface Ruler with centimetre and inch scales and a movable reading line
-phone-screenshots/2-protractor.png	Protractor displaying a 45 degree angle with its slider and presets
-phone-screenshots/3-advanced.png	Surface Ruler in Advanced mode with measurement settings
-phone-screenshots/4-converter.png	Unit Converter showing a length conversion
-phone-screenshots/5-measure.png	Measure workspace with ruler and protractor tools
-tablet-screenshots/1-ruler.png	Surface Ruler on a foldable
-tablet-screenshots/2-protractor.png	Protractor on a foldable
-tablet-screenshots/3-advanced.png	Advanced Surface Ruler settings on a foldable
-tablet-screenshots/4-measure.png	Measure workspace on a foldable
-desktop-screenshots/1-ruler.png	Surface Ruler in a desktop window
-desktop-screenshots/2-protractor.png	Protractor in a desktop window
-desktop-screenshots/3-advanced.png	Advanced Surface Ruler settings in a desktop window
-desktop-screenshots/4-measure.png	Measure workspace in a desktop window
+phone-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale, both set to the same length
+phone-screenshots/2-protractor.png	Protractor set to 45 degrees, with its slider and presets
+phone-screenshots/3-calibrate.png	Surface Ruler in Advanced mode, with its units, measurement range and calibration slider
+phone-screenshots/4-measure.png	Measure with the ruler, protractor, unit converter, bill splitter and counter
+phone-screenshots/5-level.png	Bubble Level with a tube for each direction, a vial for both and its units
+phone-screenshots/6-right-angle.png	Protractor set to 90 degrees, a right angle
+phone-screenshots/7-inches.png	Unit Converter turning 5 inches into 12.7 centimetres
+phone-screenshots/8-quick-tools.png	Quick Tools with a live compass, bubble level, flashlight and SOS
+tablet-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale on a tablet
+tablet-screenshots/2-protractor.png	Protractor set to 45 degrees on a tablet
+tablet-screenshots/3-inches.png	Unit Converter turning 5 inches into 12.7 centimetres on a tablet
+tablet-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter on a tablet
+foldable-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale on an unfolded foldable
+foldable-screenshots/2-protractor.png	Protractor set to 45 degrees on an unfolded foldable
+foldable-screenshots/3-calibrate.png	Surface Ruler in Advanced mode with its calibration slider on an unfolded foldable
+foldable-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter on a folded cover screen
+desktop-screenshots/1-ruler.png	Surface Ruler with a centimetre and an inch scale in a desktop window
+desktop-screenshots/2-protractor.png	Protractor set to 45 degrees in a desktop window
+desktop-screenshots/3-inches.png	Unit Converter turning 5 inches into 12.7 centimetres in a desktop window
+desktop-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter in a desktop window

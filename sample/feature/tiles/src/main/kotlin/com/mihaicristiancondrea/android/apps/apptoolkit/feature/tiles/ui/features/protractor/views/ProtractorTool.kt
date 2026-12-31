@@ -17,11 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.views
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.layout.displayCutoutPadding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -29,18 +24,22 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Surface
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberSliderState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -48,39 +47,44 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.extensions.drawLineAround
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.contracts.ProtractorToolEvent
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.models.protractorGeometry
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.states.ProtractorToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolSheetHeader
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.formatters.formatNumber
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
 import kotlin.math.cos
 import kotlin.math.sin
 
 /**
  * Full-screen edge alignment, with a side control dock when the window is wide.
  *
- * The labels of 0 and 180 are kept on screen, since they sit on the edge the pivot is on.
+ * The labels of 0 and 180 are kept on screen, since they sit on the edge the pivot is on. The arm leaves a
+ * gap around a label, so it never crosses a number.
  *
  * In landscape the three-button navigation sits at the side: the dock keeps clear of it.
  */
 @Composable
-fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) -> Unit, onClose: () -> Unit) {
+fun ProtractorTool(tile: ToolkitTile, state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) -> Unit, onClose: () -> Unit) {
     val latestEvent by rememberUpdatedState(onEvent)
     val color = MaterialTheme.colorScheme.onSurface
     val sectorColor = MaterialTheme.colorScheme.primaryContainer
@@ -89,8 +93,9 @@ fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) 
     val surfaceColor = MaterialTheme.colorScheme.surface
     val labelStyle = MaterialTheme.typography.labelSmall.copy(color = color)
     val textMeasurer = rememberTextMeasurer()
-    val measuredLabels = androidx.compose.runtime.remember(labelStyle) {
-        (0..180 step 10).associateWith { degree -> textMeasurer.measure(degree.toString(), labelStyle) }
+    val locale = LocalConfiguration.current.locales[0]
+    val measuredLabels = androidx.compose.runtime.remember(labelStyle, locale) {
+        (0..180 step 10).associateWith { degree -> textMeasurer.measure(formatNumber(degree, locale), labelStyle) }
     }
     val dial = androidx.compose.runtime.remember { Path() }
     val sector = androidx.compose.runtime.remember { Path() }
@@ -126,6 +131,7 @@ fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) 
                     drawPath(sector, sectorColor)
                     drawArc(color.copy(alpha = .4f), if (geometry.landscape) 180f else -90f, 180f, false,
                         pivot - Offset(radius, radius), Size(radius * 2, radius * 2), style = Stroke(1.dp.toPx()))
+                    val labels = mutableListOf<Rect>()
                     val labelStep = if (radius < 200.dp.toPx()) 30 else 10
                     for (degree in 0..180) {
                         val tick = if (degree % 10 == 0) 20.dp.toPx() else if (degree % 5 == 0) 12.dp.toPx() else 6.dp.toPx()
@@ -133,28 +139,22 @@ fun ProtractorTool(state: ProtractorToolUiState, onEvent: (ProtractorToolEvent) 
                         if (degree % labelStep == 0) {
                             val label = measuredLabels.getValue(degree)
                             val p = point(degree.toFloat(), radius - 38.dp.toPx())
-                            drawText(label, topLeft = Offset(
+                            val topLeft = Offset(
                                 (p.x - label.size.width / 2f).coerceIn(4.dp.toPx(), (size.width - label.size.width - 4.dp.toPx()).coerceAtLeast(4.dp.toPx())),
                                 (p.y - label.size.height / 2f).coerceIn(4.dp.toPx(), (size.height - label.size.height - 4.dp.toPx()).coerceAtLeast(4.dp.toPx())),
-                            ))
+                            )
+                            drawText(label, topLeft = topLeft)
+                            labels += Rect(topLeft, label.size.toSize())
                         }
                     }
                     drawLine(accent, pivot, point(0f, radius), 4.dp.toPx(), cap = StrokeCap.Round)
-                    drawLine(accent, pivot, point(state.angle, radius), 4.dp.toPx(), cap = StrokeCap.Round)
+                    drawLineAround(labels, accent, pivot, point(state.angle, radius), 4.dp.toPx(), StrokeCap.Round)
                     drawCircle(accent, 9.dp.toPx(), pivot)
                     val endpoint = point(state.angle, radius)
                     drawCircle(accent, 8.dp.toPx(), endpoint)
                     drawCircle(surfaceColor, 8.dp.toPx(), endpoint, style = Stroke(3.dp.toPx()))
                 }
-                Row(Modifier.fillMaxWidth().statusBarsPadding().padding(MaterialTheme.spacing.large), verticalAlignment = Alignment.CenterVertically) {
-                    Text(title, style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
-                    GeneralButton(
-                        style = GeneralButtonStyle.Text,
-                        onClick = onClose,
-                        icon = IconSource.Vector(ToolSymbols.Close),
-                        contentDescription = stringResource(R.string.tool_dialog_close_content_description),
-                    )
-                }
+                ToolSheetHeader(tile = tile, onClose = onClose, modifier = Modifier.statusBarsPadding().padding(MaterialTheme.spacing.large))
                 val dock = if (geometry.landscape) Modifier.align(Alignment.CenterEnd).navigationBarsPadding().displayCutoutPadding().width(280.dp).padding(MaterialTheme.spacing.extraLargeCompact)
                     else Modifier.align(Alignment.BottomCenter).fillMaxWidth().navigationBarsPadding().padding(MaterialTheme.spacing.largeIncreased)
                 Column(dock.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium)) {

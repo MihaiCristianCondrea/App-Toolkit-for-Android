@@ -122,7 +122,7 @@ Bitmap artwork preserves its original colors by default, which is the expected b
 
 ### Components with a selected state
 
-Navigation items own two slots, `icon` for the unselected state and `selectedIcon` for the selected one. Supply both slots explicitly, or use `animatedIcon` to share one animation across both states. Any source is allowed in either slot, which gives four combinations:
+Navigation items own two slots, `icon` for the unselected state and `selectedIcon` for the selected one. Supply both slots explicitly, or leave `selectedIcon` out to share one animation across both states. Any source is allowed in either slot, which gives four combinations:
 
 | `icon`   | `selectedIcon`             | Result                                                                                                                          |
 |----------|----------------------------|---------------------------------------------------------------------------------------------------------------------------------|
@@ -131,7 +131,7 @@ Navigation items own two slots, `icon` for the unselected state and `selectedIco
 | animated | animated (same or another) | The drawable rests on its first frame while unselected and on its last frame while selected, and replays on every click.        |
 | animated | static                     | The animated icon plays while the item is unselected; the static one takes over once it is selected.                            |
 
-The static plus animated combination is the one to use for an action such as Share, which is clicked repeatedly and never becomes a selected destination. Draw the first frame of the animated vector like the static icon, otherwise the swap on the first click is visible. When the first frame already matches, using the `animatedIcon` constructor is simpler and behaves the same.
+The static plus animated combination is the one to use for an action such as Share, which is clicked repeatedly and never becomes a selected destination. Draw the first frame of the animated vector like the static icon, otherwise the swap on the first click is visible. When the first frame already matches, leaving `selectedIcon` out is simpler and behaves the same.
 
 ### Components without a selected state
 
@@ -258,7 +258,7 @@ The module still depends directly on the preference contracts needed by `AppThem
 
 ## GeneralButton (3.0)
 
-Import `GeneralButton`, `GeneralButtonStyle`, and `ButtonIconPosition` from `com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons`. The component lives in `core:ui`, which owns feedback and analytics; this module owns its theme and IconSource rendering.
+Import `GeneralButton` from `com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons`, and `GeneralButtonStyle` and `ButtonIconPosition` from `com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons`. The component lives in `core:ui`, which owns feedback and analytics; this module owns its theme and IconSource rendering.
 
 One button API handles a nonblank label, an icon, or both. A null, empty, or whitespace-only label selects the icon-only form. Missing content fails fast. `contentDescription` is optional; a null value leaves the icon without a spoken description, so callers own any surrounding accessibility semantics. Labelled icons are decorative; the label names the action by default. An explicit description replaces the visible label's accessibility text without announcing both.
 

@@ -28,8 +28,8 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
@@ -40,6 +40,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.cont
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.mappers.toSettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.features.search.models.SettingsSearchEnvironment
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mappers.toSettingsConfig
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.mappers.withConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreferenceStyle
@@ -183,17 +184,4 @@ internal fun SettingsScreenContent(
             )
         },
     )
-}
-
-/** This state with [config], the rows the loaded catalog draws, in place of the catalog. */
-private fun Loadable<*>.withConfig(config: SettingsConfig?): Loadable<SettingsConfig> = when (this) {
-    is Loadable.Ready -> if (config != null) {
-        Loadable.Ready(value = config, refreshing = refreshing, stale = stale)
-    } else {
-        Loadable.Loading
-    }
-
-    is Loadable.Empty -> this
-    is Loadable.Failed -> this
-    Loadable.Loading -> Loadable.Loading
 }

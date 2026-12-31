@@ -10,7 +10,7 @@ Owns ad enablement settings and Google Mobile Ads integration UI used by AppTool
 - `di.adsIntegrationModule()` binds `AdsPreferencesDataSource`, `AdsSdkInitializer` (`DefaultAdsSdkInitializer`), `AppOpenAdController`, `AppOpenAdLauncher`, `AdsSettingsRepository`, `AdsSettingsViewModel`, `AdLoadReporter`, and the `NoDataAdContent` that `NoDataScreen` shows. The main toolkit module composes it; hosts supply their placement configuration and foundation providers.
 - The ad rendering primitives, in `ui/views` by kind:
   - `banners`: `AdBanner`.
-  - `nativeads`: `NativeAdSlot`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`, `NativeAdCache` and the renderer.
+  - `nativeads`: `NativeAdSlot`, `TitledNativeAd`, `BottomAppBarNativeAdBanner`, `NoDataNativeAdCard`, `NativeAdCache` and the renderer.
   - `nativeads/templates`: the Android View templates a host can reuse in its own factory: `NativeAdViewFactory`, `DefaultNativeAdViewFactory`, `NativeAdViewHolder`, the view and drawable builders, and `AspectRatioFrameLayout`.
   - `settings`: the ads settings list. `debug`: `AdSlotDebugPlaceholder`.
 
@@ -176,6 +176,8 @@ NativeAdSlot(
     onAdLoaded = { visible -> },
 )
 ```
+
+On a page made of titled groups, `TitledNativeAd` places an ad as one more of them. The disclosure label is the group's title, with AdChoices at its end, over a tile in `surfaceContainerHigh`. The tile is the ad's own surface, so there is no container color to pass. `NothingFoundPage` in [`:library:core:ui`](../../core/ui/README.md) has a slot for it.
 
 The slot supplies the ad assets and disclosure. The host still reviews the placement and can match its appearance to the surrounding content with Level 1b.
 
@@ -499,7 +501,7 @@ Ads, consent, and Mobile Ads initialization previously diverged in ways that cou
 
 Changes to ads enablement must preserve all four boundaries; fixing only the settings repository is not sufficient.
 
-The separately reported `HsdpShimActivity` failure (`targetPackageName is null`) is unresolved and is not covered by those initialization fixes. See the [SDK activity crash investigation](../../../docs/crashes/open/billing-proxy-activity-null-intent/README.md) before applying workarounds or describing it as fixed in consuming apps.
+The separately reported `HsdpShimActivity` failure (`targetPackageName is null`) is unresolved and is not covered by those initialization fixes. Do not describe it as fixed in consuming apps.
 
 ## Preference storage ownership
 

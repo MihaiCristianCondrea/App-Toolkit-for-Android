@@ -1,12 +1,20 @@
-phone-screenshots/1-convert.png	Large close view of the real converter showing 1 metre and 100 centimetres; the phone extends beyond the top edge
-phone-screenshots/2-everyday.png	Two Pixels in complementary poses: mass conversion from 2.26796185 kg to 5 lb and volume from 1 L to 1000 mL
-phone-screenshots/3-temperature-data.png	Two whole Pixels showing 20 Celsius to 68 Fahrenheit and 1 GB to 1000 MB, with native controls and the decimal units note
-phone-screenshots/4-toolkit.png	The real Measure workspace with Surface Ruler, Protractor, Unit Converter and Tip & Bill Splitter
-tablet-screenshots/1-length.png	Length conversion from 1 metre to 100 centimetres on the foldable layout
-tablet-screenshots/2-temperature.png	Temperature conversion from 20 Celsius to 68 Fahrenheit on the foldable layout
-tablet-screenshots/3-mass.png	Mass conversion from 2.26796185 kilograms to 5 pounds on the foldable layout
-tablet-screenshots/4-data.png	Decimal storage conversion from 1 gigabyte to 1000 megabytes on the foldable layout
-desktop-screenshots/1-length.png	Length conversion from 1 metre to 100 centimetres on the desktop layout
-desktop-screenshots/2-temperature.png	Temperature conversion from 20 Celsius to 68 Fahrenheit on the desktop layout
-desktop-screenshots/3-mass.png	Mass conversion from 2.26796185 kilograms to 5 pounds on the desktop layout
-desktop-screenshots/4-data.png	Decimal storage conversion from 1 gigabyte to 1000 megabytes on the desktop layout
+phone-screenshots/1-length.png	Unit Converter turning 1 metre into 100 centimetres
+phone-screenshots/2-ruler.png	Surface Ruler with a centimetre and an inch scale, both set to the same length
+phone-screenshots/3-temperature.png	Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit
+phone-screenshots/4-measure.png	Measure with the ruler, protractor, unit converter, bill splitter and counter
+phone-screenshots/5-mass.png	Unit Converter turning 10 pounds into 4.5359237 kilograms
+phone-screenshots/6-protractor.png	Protractor set to 45 degrees
+phone-screenshots/7-miles.png	Unit Converter turning 5 miles into 8.04672 kilometres
+phone-screenshots/8-quick-tools.png	Quick Tools with a live compass, bubble level, flashlight and SOS
+tablet-screenshots/1-length.png	Unit Converter turning 1 metre into 100 centimetres on a tablet
+tablet-screenshots/2-temperature.png	Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit on a tablet
+tablet-screenshots/3-mass.png	Unit Converter turning 10 pounds into 4.5359237 kilograms on a tablet
+tablet-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter on a tablet
+foldable-screenshots/1-length.png	Unit Converter turning 1 metre into 100 centimetres on an unfolded foldable
+foldable-screenshots/2-temperature.png	Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit on an unfolded foldable
+foldable-screenshots/3-mass.png	Unit Converter turning 10 pounds into 4.5359237 kilograms on an unfolded foldable
+foldable-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter on a folded cover screen
+desktop-screenshots/1-length.png	Unit Converter turning 1 metre into 100 centimetres in a desktop window
+desktop-screenshots/2-temperature.png	Unit Converter turning 20 degrees Celsius into 68 degrees Fahrenheit in a desktop window
+desktop-screenshots/3-mass.png	Unit Converter turning 10 pounds into 4.5359237 kilograms in a desktop window
+desktop-screenshots/4-measure.png	Measure with the ruler, protractor and unit converter in a desktop window

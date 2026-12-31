@@ -84,8 +84,10 @@ class AppOpenAdControllerInitializationTest {
         unmockkObject(AppOpenAd.Companion)
     }
 
-    // `observeAdsEnabled()` returns a Flow; inside mockk `verify` the call is recorded rather than
-    // collected, so UnusedFlow does not apply.
+    /**
+     * `observeAdsEnabled()` returns a Flow; inside mockk `verify` the call is recorded rather than
+     * collected, so UnusedFlow does not apply.
+     */
     @Suppress("UnusedFlow")
     @Test
     fun `ads enablement is read from the same flow the ad views observe`() = runTest {
@@ -111,6 +113,7 @@ class AppOpenAdControllerInitializationTest {
         assertTrue(initializer.isReady.value)
     }
 
+    /** The session's consent update found consent from an earlier session. */
     @Test
     fun `the SDK waits for UMP to allow ad requests, then starts once`() = runTest {
         val canRequestAds = MutableStateFlow(false)
@@ -120,7 +123,6 @@ class AppOpenAdControllerInitializationTest {
         assertEquals(0, initializer.calls)
         assertEquals(false, initializer.isReady.value)
 
-        // The session's consent update found consent from an earlier session.
         canRequestAds.value = true
         assertEquals(1, initializer.calls)
         assertTrue(initializer.isReady.value)

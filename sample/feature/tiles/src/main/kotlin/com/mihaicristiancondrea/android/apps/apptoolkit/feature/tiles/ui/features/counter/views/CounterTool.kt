@@ -17,38 +17,38 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.views
 
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.size
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.AnimatedToolNumber
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolCardColors
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.AnimatedToolNumber
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.formatters.formatNumber
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.digits.AnimatedDigit
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.digits.AnimatedNumberText
 
 @Composable
 fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, onReset: () -> Unit) {
@@ -69,21 +69,11 @@ fun CounterTool(count: Int, onIncrement: () -> Unit, onDecrement: () -> Unit, on
                 ),
                 contentAlignment = Alignment.Center,
             ) {
-                Row(
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    val countString = count.toString()
-                    countString.forEachIndexed { index, char ->
-                        key(countString.length - index) {
-                            AnimatedDigit(
-                                digit = char,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer,
-                                textStyle = MaterialTheme.typography.displayMedium,
-                            )
-                        }
-                    }
-                }
+                AnimatedNumberText(
+                    text = formatNumber(count),
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    style = MaterialTheme.typography.displayMedium,
+                )
             }
         }
 
@@ -144,9 +134,10 @@ internal fun CounterControls(count: Int, colors: ToolCardColors, onIncrement: ()
                     contentAlignment = Alignment.Center,
                 ) {
                     val density = LocalDensity.current
-                    val fit = with(density) { (maxWidth.toPx() / (count.toString().length * .75f)).toSp() }
+                    val number = formatNumber(count)
+                    val fit = with(density) { (maxWidth.toPx() / (number.length * .75f)).toSp() }
                     AnimatedToolNumber(
-                        value = count.toString(),
+                        value = number,
                         textStyle = MaterialTheme.typography.displayMedium.copy(
                             fontSize = if (fit.value < 45f) fit else 45.sp,
                             fontFeatureSettings = "tnum",

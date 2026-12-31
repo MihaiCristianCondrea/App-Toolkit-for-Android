@@ -20,8 +20,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.model
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
 
 sealed interface RulerToolEvent {
-    data class MarkerMoved(val position: Float) : RulerToolEvent
-    data class RangeChanged(val start: Float, val end: Float) : RulerToolEvent
+    data class MarkerMoved(val units: RulerUnits, val position: Float) : RulerToolEvent
+    data class RangeChanged(val units: RulerUnits, val start: Float, val end: Float) : RulerToolEvent
     data class ScaleChanged(val scale: Float) : RulerToolEvent
     data object SaveScale : RulerToolEvent
     data object ResetScale : RulerToolEvent
@@ -30,5 +30,6 @@ sealed interface RulerToolEvent {
     data class EdgeSelected(val edge: RulerEdge) : RulerToolEvent
     data class CountFromEndChanged(val countFromEnd: Boolean) : RulerToolEvent
     data class InchDivisionsSelected(val divisions: Int) : RulerToolEvent
+    data class SyncedChanged(val synced: Boolean) : RulerToolEvent
     data object Dismiss : RulerToolEvent
 }

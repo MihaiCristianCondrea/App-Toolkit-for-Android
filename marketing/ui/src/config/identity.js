@@ -1,4 +1,5 @@
-import {defineProductIdentity, supportUs, toolkitFooter} from "material-next-web-components/marketing.js";
+import {defineProductIdentity} from "material-next-web-components/marketing.js";
+import {TOOLKIT} from "./toolkit.js";
 
 /**
  * App Toolkit's identity, declared once, as sample/app declares it in AppGraph.kt (`toolkitGraph(appTitle,
@@ -7,8 +8,7 @@ import {defineProductIdentity, supportUs, toolkitFooter} from "material-next-web
  * `IDENTITY.app` and the hub from `IDENTITY.product`; the assets stay in public/.
  *
  * Tab ids are the marketing screens they open; `numbers` keeps its route id under the Measure label. Settings,
- * Help & feedback, Updates, Share and Support the app open library pages the marketing UI does not draw, so they
- * only close the navigation.
+ * Help & feedback, Updates and Support the app are App Toolkit's own pages (config/toolkit.js).
  */
 export const IDENTITY = defineProductIdentity({
   id: "app-toolkit",
@@ -36,9 +36,10 @@ export const IDENTITY = defineProductIdentity({
       { id: "play", label: "Play & Decide", icon: "casino" },
     ],
     // The apps catalog and the components page are debug pages in the app, so the drawer has only the footer.
-    drawer: { footer: toolkitFooter() },
-    overflow: [supportUs()],
+    drawer: { footer: TOOLKIT.footer },
+    overflow: TOOLKIT.overflow,
   },
+  overlays: TOOLKIT.overlays,
   links: {
     repository: "https://github.com/MihaiCristianCondrea/App-Toolkit-for-Android",
     privacy: "https://mihaicristiancondrea.github.io/profile/#privacy-policy",

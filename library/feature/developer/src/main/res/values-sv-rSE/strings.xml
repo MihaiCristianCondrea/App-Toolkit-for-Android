@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Tona in och väx</string>
     <string name="shell_entrance_fade">Tona in</string>
     <string name="shell_entrance_none">Ingen</string>
+    <string name="shell_entrance_custom">Appens egen</string>
     <string name="shell_dev_motion_tempo">Rörelsetempo</string>
     <string name="shell_tempo_calm">Lugnt</string>
     <string name="shell_tempo_standard">Standard</string>

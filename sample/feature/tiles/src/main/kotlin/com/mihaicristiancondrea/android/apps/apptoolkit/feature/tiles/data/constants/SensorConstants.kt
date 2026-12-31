@@ -17,7 +17,10 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants
 
-/** Units of the sensor readings. */
+/** Units and limits of the sensor readings. */
 internal object SensorConstants {
     const val FULL_TURN = 360f
+
+    /** Below this squared pull, in (m/s²)², the accelerometer cannot tell which way is down. */
+    const val MINIMUM_SQUARED_GRAVITY = 0.1f
 }

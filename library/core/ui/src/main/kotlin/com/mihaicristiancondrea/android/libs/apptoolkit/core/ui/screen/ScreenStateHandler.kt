@@ -17,6 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.ScreenEntrance
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material.icons.Icons
@@ -154,7 +155,7 @@ fun <T> ScreenStateHandler(
 @Composable
 private fun <T> heldWhileEntering(state: Loadable<T>): Loadable<T> {
     val entrance: ScreenEntrance? = LocalScreenEntrance.current
-    val style: EntranceStyle = LocalEntranceStyle.current
+    val style: EntranceAnimation = LocalEntranceStyle.current
     val context = LocalContext.current
     val shown = remember { LoadingShown() }
     val holds = shown.loading &&

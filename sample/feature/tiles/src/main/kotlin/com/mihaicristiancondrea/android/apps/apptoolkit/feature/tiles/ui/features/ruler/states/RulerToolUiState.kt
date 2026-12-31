@@ -18,22 +18,36 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerSettings
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.RulerUnits
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.models.RulerLines
 
 /**
- * The ruler on screen. Positions are fractions of the ruler's length counted from its zero edge, so
- * they keep their meaning when zero moves to the other end.
+ * The ruler on screen: how it is set up and where the lines of each scale stand.
  *
  * @property scale Calibration applied to the display's reported pixels per millimetre.
- * @property marker The simple ruler's reading line, measured from zero.
- * @property start The start of the advanced ruler's measurement range.
- * @property end The end of the advanced ruler's measurement range.
+ * @property metric The centimetres' lines, which synced scales share.
+ * @property imperial The inches' lines while the scales are not synced.
  */
 @Immutable
 data class RulerToolUiState(
     val scale: Float = 1f,
     val settings: RulerSettings = RulerSettings(),
-    val marker: Float = 0.5f,
-    val start: Float = 0f,
-    val end: Float = 0.5f,
+    val metric: RulerLines = RulerLines(marker = 0.52f, start = 0f, end = 0.5f),
+    val imperial: RulerLines = RulerLines(marker = 0.68f, start = 0f, end = 0.35f),
     val saveFailed: Boolean = false,
-)
+) {
+    /** The set-up on screen: the simple ruler shows both real scales, whatever the advanced one is set to. */
+    val shown: RulerSettings get() = if (settings.advanced) settings else RulerSettings(synced = settings.synced)
+
+    /** The calibration on screen, which only the advanced ruler follows. */
+    val shownScale: Float get() = if (settings.advanced) scale else 1f
+
+    /** The lines of the scale in [units]. */
+    fun lines(units: RulerUnits): RulerLines = if (units == RulerUnits.Imperial && !settings.synced) imperial else metric
+
+    /** Where the measurement of the scale in [units] starts. */
+    fun from(units: RulerUnits): Float = if (settings.advanced) lines(units).start else 0f
+
+    /** Where the measurement of the scale in [units] ends. */
+    fun to(units: RulerUnits): Float = lines(units).let { if (settings.advanced) it.end else it.marker }
+}

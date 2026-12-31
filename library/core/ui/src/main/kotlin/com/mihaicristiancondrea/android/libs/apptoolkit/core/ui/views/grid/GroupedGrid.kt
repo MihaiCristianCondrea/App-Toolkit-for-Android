@@ -17,49 +17,35 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.grid
 
-import android.view.View
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.background
-import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.MaterialShapes
-import androidx.compose.material3.Text
 import androidx.compose.material3.toShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Shape
-import androidx.compose.ui.graphics.isSpecified
-import androidx.compose.ui.hapticfeedback.HapticFeedback
-import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.DimensionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.icons.IconFromSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.views.modifiers.bounceClick
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.cornerShape
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.groupedGridRows
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.grid.GroupedGridItem
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.grid.GroupedGridRow
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.grid.GroupedGridColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.grid.GroupedGridDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.grid.GroupedGridMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.tallestCellHeight
 import kotlinx.collections.immutable.ImmutableList
 
 /**
@@ -119,7 +105,7 @@ fun GroupedGrid(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(IntrinsicSize.Min),
+                        .tallestCellHeight(cells = row.cells.size),
                     horizontalArrangement = Arrangement.spacedBy(space = itemSpacing),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
@@ -138,95 +124,6 @@ fun GroupedGrid(
                             bounceOnClick = bounceOnClick,
                         )
                     }
-                }
-            }
-        }
-    }
-}
-
-/** One cell of the group: the icon badge, the title, and the optional supporting line. */
-@Composable
-private fun RowScope.GroupedGridCard(
-    item: GroupedGridItem,
-    shape: Shape,
-    measurements: GroupedGridMeasurements,
-    iconShape: Shape,
-    colors: GroupedGridColors,
-    bounceOnClick: Boolean,
-) {
-    val view: View = LocalView.current
-    val hapticFeedback: HapticFeedback = LocalHapticFeedback.current
-    val feedback: ButtonFeedback = remember { ButtonFeedback() }
-
-    Card(
-        modifier = Modifier
-            .weight(weight = 1f)
-            .fillMaxHeight()
-            .bounceClick(animationEnabled = bounceOnClick && item.enabled),
-        onClick = {
-            feedback.performClick(view = view, hapticFeedback = hapticFeedback)
-            item.onClick()
-        },
-        enabled = item.enabled,
-        shape = shape,
-        colors = CardDefaults.cardColors(
-            containerColor = colors.containerColor,
-            contentColor = colors.contentColor,
-        ),
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .fillMaxHeight()
-                .heightIn(min = measurements.cellHeight)
-                .padding(paddingValues = measurements.contentPadding),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(size = measurements.iconContainerSize)
-                    .clip(shape = item.iconShape ?: iconShape)
-                    .background(
-                        color = if (item.iconContainerColor.isSpecified) {
-                            item.iconContainerColor
-                        } else {
-                            colors.iconContainerColor
-                        },
-                    ),
-                contentAlignment = Alignment.Center,
-            ) {
-                IconFromSource(
-                    icon = item.icon,
-                    contentDescription = null,
-                    modifier = Modifier.size(size = measurements.iconSize),
-                    tint = if (item.iconContentColor.isSpecified) {
-                        item.iconContentColor
-                    } else {
-                        colors.iconContentColor
-                    },
-                )
-            }
-
-            Spacer(modifier = Modifier.width(width = measurements.iconSpacing))
-
-            Column(modifier = Modifier.weight(weight = 1f)) {
-                Text(
-                    text = item.title,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .basicMarquee(),
-                    style = measurements.titleTextStyle(),
-                    fontWeight = FontWeight.SemiBold,
-                    maxLines = 1,
-                )
-                item.subtitle?.let { subtitle ->
-                    Text(
-                        text = subtitle,
-                        style = measurements.subtitleTextStyle(),
-                        color = colors.subtitleColor,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
                 }
             }
         }

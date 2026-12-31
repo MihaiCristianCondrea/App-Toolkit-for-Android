@@ -25,6 +25,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.badgeShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.imageVector
@@ -38,18 +39,21 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.styles.
  *
  * @param icon Tool icon descriptor supplying the vector glyph and badge shape.
  * @param accent The tool's colour identity.
- * @param large When true, renders the larger header size used by tool sheets and dialogs.
+ * @param size The badge's size. Tool sheets and dialogs head with 64 dp.
+ * @param iconSize The glyph's size inside it.
  */
 @Composable
 internal fun TileIconBadge(
     icon: ToolkitTileIcon,
     accent: ToolAccent,
-    large: Boolean = false,
+    modifier: Modifier = Modifier,
+    size: Dp = 44.dp,
+    iconSize: Dp = 24.dp,
 ) {
     val colors = ToolCardDefaults.colors(accent = accent)
     Box(
-        modifier = Modifier
-            .size(size = if (large) 64.dp else 44.dp)
+        modifier = modifier
+            .size(size = size)
             .clip(shape = icon.badgeShape())
             .background(color = colors.visualContainer),
         contentAlignment = Alignment.Center,
@@ -58,7 +62,7 @@ internal fun TileIconBadge(
             imageVector = icon.imageVector(),
             contentDescription = null,
             tint = colors.accent,
-            modifier = Modifier.size(size = if (large) 32.dp else 24.dp),
+            modifier = Modifier.size(size = iconSize),
         )
     }
 }

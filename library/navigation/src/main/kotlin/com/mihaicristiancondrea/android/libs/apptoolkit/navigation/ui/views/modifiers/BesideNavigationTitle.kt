@@ -17,15 +17,21 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.modifiers
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
-import androidx.compose.animation.SharedTransitionScope
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
+import androidx.compose.animation.EnterExitState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipRect
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTransitions
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTitleMotion
 
 /**
  * The modifier for the title of an app bar that stands in for the tab's beside the navigation:
@@ -36,24 +42,32 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositio
  * Use it on one title per bar at most, and not on a large bar, which draws its title twice.
  * Anywhere but beside the navigation it changes nothing.
  *
- * The title is laid out again at each size on the way, so its text ellipsises rather than
- * stretching, the way `animateContentSize` resizes it.
+ * Only the drawing changes, never the layout. A shared transition would do the same, but it lays
+ * out everything inside it twice, and lazy lists can crash in that second pass.
  */
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 fun Modifier.besideNavigationTitle(): Modifier {
-    val transitions = LocalBesideNavigationTransitions.current ?: return this
+    val motion = LocalBesideNavigationTitleMotion.current ?: return this
     if (LocalBesideNavigation.current == null) return this
-    val destination = LocalNavAnimatedContentScope.current
-    return with(transitions) {
-        this@besideNavigationTitle.sharedBounds(
-            sharedContentState = rememberSharedContentState(key = BesideNavigationTitleKey),
-            animatedVisibilityScope = destination,
-            enter = fadeIn(),
-            exit = fadeOut(),
-            resizeMode = SharedTransitionScope.ResizeMode.RemeasureToBounds,
-        )
+    val destination = LocalNavAnimatedContentScope.current.transition
+    val arrives = destination.targetState == EnterExitState.Visible
+    val replacing = destination.currentState != destination.targetState
+    var ownWidth by remember { mutableIntStateOf(0) }
+    LaunchedEffect(motion, arrives, ownWidth) {
+        if (arrives && ownWidth > 0) motion.show(ownWidth.toFloat(), replacing)
+    }
+    return onSizeChanged { ownWidth = it.width }.drawWithContent {
+        val shown = motion.shownWidth
+        if (shown > 0f && (replacing || motion.isMoving)) {
+            val fromStart = layoutDirection == LayoutDirection.Ltr
+            clipRect(
+                left = if (fromStart) 0f else size.width - shown,
+                right = if (fromStart) shown else size.width,
+            ) {
+                this@drawWithContent.drawContent()
+            }
+        } else {
+            drawContent()
+        }
     }
 }
-
-private object BesideNavigationTitleKey

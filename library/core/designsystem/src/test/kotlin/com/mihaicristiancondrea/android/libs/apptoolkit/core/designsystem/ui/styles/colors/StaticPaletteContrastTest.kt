@@ -22,9 +22,9 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.constants.StaticPaletteIds
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.mappers.paletteById
 
 /**
  * Guards the static palettes against the contrast failures they used to ship.
@@ -66,10 +66,12 @@ class StaticPaletteContrastTest {
         assertTrue(failures.isEmpty(), "Outline contrast below $NON_TEXT_CONTRAST:1: $failures")
     }
 
+    /**
+     * lightColorScheme() and darkColorScheme() fill any fixed role left out with Material's
+     * baseline purple, so a palette that forgets them tints fixed-role components purple.
+     */
     @Test
     fun `static palettes define their own fixed roles`() {
-        // lightColorScheme() and darkColorScheme() fill any fixed role left out with Material's
-        // baseline purple, so a palette that forgets them tints fixed-role components purple.
         val baseline = lightColorScheme()
         val failures = schemes().mapNotNull { (name, scheme) ->
             val borrowed = listOf(

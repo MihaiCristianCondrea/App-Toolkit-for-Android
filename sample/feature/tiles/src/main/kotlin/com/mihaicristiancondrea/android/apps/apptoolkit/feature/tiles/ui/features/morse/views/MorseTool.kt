@@ -45,7 +45,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.SignalPanel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.icons.ToolSymbols
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonMeasurements
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.ButtonMeasurements
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 
 /**

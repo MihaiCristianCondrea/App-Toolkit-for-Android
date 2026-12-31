@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">รายการลำดับเลข</string>
     <string name="markdown_format_quote">ข้อความอ้างอิง</string>
     <string name="markdown_supported">รองรับ Markdown</string>
+    <string name="nothing_found">ไม่พบรายการ</string>
     <string name="onboarding_theme_dark_desc">สบายตา</string>
     <string name="onboarding_theme_light_desc">สว่างสดใสและมีชีวิตชีวา</string>
     <string name="onboarding_theme_system_desc">ตรงกับอุปกรณ์ของคุณ</string>

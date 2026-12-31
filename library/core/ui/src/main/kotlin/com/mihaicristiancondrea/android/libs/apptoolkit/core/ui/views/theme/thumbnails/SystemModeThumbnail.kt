@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 
+/** A small screen of the app, half light and half dark, for the card that follows the system. */
 @Composable
 fun SystemModeThumbnail(modifier: Modifier = Modifier) {
     val lightBg = Color(0xFFF2F4F8)

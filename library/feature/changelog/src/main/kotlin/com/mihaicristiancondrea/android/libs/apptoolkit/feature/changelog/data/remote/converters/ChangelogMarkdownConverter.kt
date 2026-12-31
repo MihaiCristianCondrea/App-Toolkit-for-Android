@@ -17,20 +17,15 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.constants.ChangelogPatternConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.models.MarkdownHeading
-
-/** An ATX heading: up to three spaces, one to six `#`, the title, and optional closing `#`s. */
-private val heading = Regex(pattern = """^ {0,3}(#{1,6})[\t ]+(.+?)[\t ]*#*[\t ]*$""")
-
-/** Three or more of the same `-`, `*` or `_`, spaces allowed between, indented at most three. */
-private val thematicBreak = Regex(pattern = """^ {0,3}([-*_])(?:\s*\1){2,}\s*$""")
 
 /** The ATX headings among these Markdown lines, in order, skipping lines inside code fences. */
 internal fun List<String>.markdownHeadings(): List<MarkdownHeading> {
     val fence = MarkdownFence()
     return mapIndexedNotNull { index, line ->
         if (fence.consume(line = line)) return@mapIndexedNotNull null
-        val match = heading.matchEntire(input = line) ?: return@mapIndexedNotNull null
+        val match = ChangelogPatternConstants.HEADING.matchEntire(input = line) ?: return@mapIndexedNotNull null
         MarkdownHeading(
             lineIndex = index,
             level = match.groupValues[1].length,
@@ -54,7 +49,7 @@ internal fun String.splitAtThematicBreaks(): List<String> {
     lineSequence().forEach { line ->
         val trimmed = line.trim()
         val fenced = fence.consume(line = line)
-        if (!fenced && previousBlank && thematicBreak.matches(input = line)) {
+        if (!fenced && previousBlank && ChangelogPatternConstants.THEMATIC_BREAK.matches(input = line)) {
             parts += current.toString()
             current.clear()
         } else {
@@ -69,7 +64,7 @@ internal fun String.splitAtThematicBreaks(): List<String> {
 /** Removes a trailing thematic break while keeping literal text and fenced Markdown intact. */
 internal fun String.trimReleaseMarkdown(): String {
     val lines = trimEnd().lines()
-    if ((lines.size < 2) || lines[lines.lastIndex - 1].isNotBlank() || !thematicBreak.matches(input = lines.last())) {
+    if ((lines.size < 2) || lines[lines.lastIndex - 1].isNotBlank() || !ChangelogPatternConstants.THEMATIC_BREAK.matches(input = lines.last())) {
         return trim()
     }
     val fence = MarkdownFence()

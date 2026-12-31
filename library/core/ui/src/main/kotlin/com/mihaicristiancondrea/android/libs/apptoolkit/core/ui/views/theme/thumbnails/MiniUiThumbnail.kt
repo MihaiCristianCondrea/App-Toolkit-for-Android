@@ -18,16 +18,10 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.theme.thumbnails
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.ZeroCornerSize
 import androidx.compose.material3.MaterialTheme
@@ -42,6 +36,13 @@ import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.ExtraSmallVerticalSpacer
 
+/**
+ * A small screen of the app in the given colours: a search field and three rows on a phone cut off at the
+ * bottom.
+ *
+ * @param surface Colour of the field and the rows. A light one gets a light phone around it.
+ * @param line Colour of the lines that stand for text.
+ */
 @Composable
 fun MiniUiThumbnail(
     background: Brush,
@@ -102,92 +103,3 @@ fun MiniUiThumbnail(
         }
     }
 }
-
-@Composable
-private fun PreviewPill(
-    surface: Color,
-    line: Color,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier = modifier
-            .clip(CircleShape)
-            .background(surface)
-            .padding(
-                horizontal = MaterialTheme.spacing.small,
-                vertical = MaterialTheme.spacing.extraSmall,
-            ),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
-    ) {
-        Spacer(
-            Modifier
-                .height(8.dp)
-                .width(32.dp)
-                .clip(CircleShape)
-                .background(line.copy(alpha = 0.9f))
-        )
-        Spacer(
-            Modifier
-                .height(8.dp)
-                .width(20.dp)
-                .clip(CircleShape)
-                .background(line.copy(alpha = 0.6f))
-        )
-    }
-}
-
-@Composable
-private fun PreviewRowItem(
-    surface: Color,
-    line: Color,
-    accent: Color,
-    trailingDot: Boolean = false,
-) {
-    Row(
-        modifier = Modifier
-            .clip(MaterialTheme.shapes.small)
-            .background(surface)
-            .padding(
-                horizontal = MaterialTheme.spacing.small,
-                vertical = MaterialTheme.spacing.extraSmallIncreased,
-            ),
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-    ) {
-        Spacer(
-            Modifier
-                .size(8.dp)
-                .clip(CircleShape)
-                .background(accent)
-        )
-
-        Column(
-            verticalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.extraSmall),
-            modifier = Modifier.weight(1f)
-        ) {
-            Spacer(
-                Modifier
-                    .height(4.dp)
-                    .width(72.dp)
-                    .clip(CircleShape)
-                    .background(line.copy(alpha = 0.95f))
-            )
-            Spacer(
-                Modifier
-                    .height(4.dp)
-                    .width(44.dp)
-                    .clip(CircleShape)
-                    .background(line.copy(alpha = 0.65f))
-            )
-        }
-
-        if (trailingDot) {
-            Spacer(
-                Modifier
-                    .size(8.dp)
-                    .clip(CircleShape)
-                    .background(line.copy(alpha = 0.75f))
-            )
-        }
-    }
-}
-

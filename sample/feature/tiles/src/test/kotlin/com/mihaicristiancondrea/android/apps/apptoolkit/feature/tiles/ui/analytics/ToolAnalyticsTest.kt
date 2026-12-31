@@ -25,6 +25,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeTorchRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.MorseRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolUsageConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.CoinFlipToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.coinflip.contracts.CoinFlipToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.CompassToolViewModel
@@ -41,12 +42,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.An
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.TestDispatchers
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ToolAnalyticsTest {
@@ -143,6 +144,7 @@ class ToolAnalyticsTest {
         assertEquals(listOf(ToolkitTileIds.SOS), toolUses())
     }
 
+    /** The test dispatcher outlives this test: leave no playback looping on it. */
     @Test
     fun `a message is a use of SOS when it spells SOS, and of Morse otherwise`() {
         val viewModel = MorseToolViewModel(repository = morseRepository(), telemetryRepository = telemetryRepository, savedStateHandle = SavedStateHandle())
@@ -152,7 +154,6 @@ class ToolAnalyticsTest {
         viewModel.onEvent(MorseToolEvent.Dismiss)
         viewModel.onEvent(MorseToolEvent.InputChanged(input = "s.o.s."))
         viewModel.onEvent(MorseToolEvent.Toggle)
-        // The test dispatcher outlives this test: leave no playback looping on it.
         viewModel.onEvent(MorseToolEvent.Dismiss)
 
         assertEquals(listOf(ToolkitTileIds.MORSE, ToolkitTileIds.SOS), toolUses())
@@ -189,13 +190,13 @@ class ToolAnalyticsTest {
 
         val glance = CompassToolViewModel(repository = sensors, telemetryRepository = telemetryRepository)
         glance.onEvent(CompassToolEvent.Open)
-        scheduler.advanceTimeBy(ToolUsageTracker.WATCHED_USE_DELAY_MS - 1)
+        scheduler.advanceTimeBy(ToolUsageConstants.WATCHED_USE_DELAY.inWholeMilliseconds - 1)
         glance.onEvent(CompassToolEvent.Dismiss)
         scheduler.advanceUntilIdle()
         assertTrue(toolUses().isEmpty())
 
         glance.onEvent(CompassToolEvent.Open)
-        scheduler.advanceTimeBy(ToolUsageTracker.WATCHED_USE_DELAY_MS + 1)
+        scheduler.advanceTimeBy(ToolUsageConstants.WATCHED_USE_DELAY.inWholeMilliseconds + 1)
         assertEquals(listOf(ToolkitTileIds.COMPASS), toolUses())
     }
 

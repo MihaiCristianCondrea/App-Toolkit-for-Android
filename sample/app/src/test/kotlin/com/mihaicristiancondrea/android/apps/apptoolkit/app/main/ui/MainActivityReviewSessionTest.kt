@@ -63,12 +63,18 @@ class MainActivityReviewSessionTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /** Ensure no open sheet remains registered across tests if an assertion failed mid-test. */
     @After
     fun tearDown() {
-        // Ensure no open sheet remains registered across tests if an assertion failed mid-test.
         OpenToolSheets.closed(ToolkitTileIds.UNIT_CONVERTER)
     }
 
+    /**
+     * Ending the first activity's session clears what was used in it, although the readiness lives
+     * with the process.
+     *
+     * A new app session does not ask for a review until something is used in it.
+     */
     @Test
     fun `new application session requires fresh meaningful usage even when sharing readiness instance`() {
         val processReadiness = ToolReviewReadiness()
@@ -97,13 +103,11 @@ class MainActivityReviewSessionTest {
         assertTrue(processReadiness.isReady.value)
         assertEquals(1, reviewRepo.incrementCalls)
 
-        // Ending the first Activity session clears meaningful usage even though processReadiness stays alive.
         firstController.pause().stop().destroy()
         shadowOf(Looper.getMainLooper()).idle()
         compose.waitForIdle()
         assertFalse(processReadiness.isReady.value)
 
-        // Genuinely new application session must not trigger a review until fresh meaningful use occurs.
         val secondController = Robolectric.buildActivity(ComponentActivity::class.java).setup()
         secondController.get().setContent {
             SessionHostContent(
@@ -128,6 +132,10 @@ class MainActivityReviewSessionTest {
         secondController.pause().stop().destroy()
     }
 
+    /**
+     * The first activity is destroyed while the shared ViewModelStore stays, as in a configuration
+     * change.
+     */
     @Test
     fun `configuration change retains meaningful usage and does not repeat review request`() {
         val processReadiness = ToolReviewReadiness()
@@ -159,7 +167,6 @@ class MainActivityReviewSessionTest {
         assertTrue(processReadiness.isReady.value)
         assertEquals(1, reviewRepo.incrementCalls)
 
-        // Destroy first Activity while keeping shared ViewModelStore (simulates configuration change).
         firstController.pause().stop().destroy()
         shadowOf(Looper.getMainLooper()).idle()
         compose.waitForIdle()
@@ -182,6 +189,7 @@ class MainActivityReviewSessionTest {
         sharedStore.clear()
     }
 
+    /** Backgrounding and returning preserves meaningful usage while keeping review deferred until close. */
     @Test
     fun `backgrounding and returning preserve readiness and open sheets defer review until closed`() {
         val processReadiness = ToolReviewReadiness()
@@ -206,14 +214,12 @@ class MainActivityReviewSessionTest {
         compose.waitForIdle()
         assertEquals(0, reviewRepo.incrementCalls)
 
-        // Backgrounding and returning preserves meaningful usage while keeping review deferred until close.
         compose.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         compose.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
         compose.waitForIdle()
         assertTrue(processReadiness.isReady.value)
         assertEquals(0, reviewRepo.incrementCalls)
 
-        // Dismissing the open sheet unblocks the review prompt for this session.
         OpenToolSheets.closed(ToolkitTileIds.UNIT_CONVERTER)
         compose.waitForIdle()
         assertEquals(1, reviewRepo.incrementCalls)
@@ -254,5 +260,7 @@ class MainActivityReviewSessionTest {
         override suspend fun isReviewAvailable(activity: Activity): Boolean = false
 
         override suspend fun launchReview(activity: Activity): Boolean = false
+
+        override suspend fun <T> withRequestLock(block: suspend () -> T): T = block()
     }
 }

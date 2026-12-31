@@ -21,12 +21,6 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <application>
-        <!--
-            Retained compatibility override for Play Billing proxy activities. This is not a proven
-            fix for ProxyBillingActivity.onCreate null-PendingIntent crashes; see
-            docs/crashes/open/billing-proxy-activity-null-intent/README.md before changing or
-            removing it without licensed purchase-flow validation.
-        -->
         <activity
             android:name="com.android.billingclient.api.ProxyBillingActivity"
             android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|smallestScreenSize|orientation|uiMode|fontScale|layoutDirection|locale|density"

@@ -17,17 +17,40 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models
 
-/** How an element enters with `animateVisibility`. */
-enum class EntranceStyle {
+import androidx.compose.ui.graphics.GraphicsLayerScope
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.EntranceConstants
+
+/** The entrances App Toolkit draws for `animateVisibility`. An app's own is an [EntranceAnimation]. */
+enum class EntranceStyle : EntranceAnimation {
     /** It fades in while rising into place. */
-    Slide,
+    Slide {
+        override fun GraphicsLayerScope.animate(progress: Float, layoutDirection: LayoutDirection) {
+            translationY = (1f - progress) * 32.dp.toPx()
+            growFrom(scale = EntranceConstants.SLIDE_INITIAL_SCALE, progress = progress)
+        }
+    },
 
     /** It fades in while growing into place from slightly smaller. */
-    Scale,
+    Scale {
+        override fun GraphicsLayerScope.animate(progress: Float, layoutDirection: LayoutDirection) {
+            growFrom(scale = EntranceConstants.SCALE_INITIAL_SCALE, progress = progress)
+        }
+    },
 
     /** It only fades in. */
-    Fade,
+    Fade {
+        override fun GraphicsLayerScope.animate(progress: Float, layoutDirection: LayoutDirection) = Unit
+    },
 
     /** It appears at once. */
-    None,
+    None {
+        override fun GraphicsLayerScope.animate(progress: Float, layoutDirection: LayoutDirection) = Unit
+    },
+}
+
+private fun GraphicsLayerScope.growFrom(scale: Float, progress: Float) {
+    scaleX = scale + (1f - scale) * progress
+    scaleY = scaleX
 }

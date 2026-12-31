@@ -136,6 +136,11 @@ class AdBannerTest {
         assertEquals(failure, diagnostics.nonFatals.single())
     }
 
+    /**
+     * Request 1 succeeds after request 2 replaced it: must be ignored.
+     *
+     * Request 1 fails late: must neither hide request 2 nor report a stale failure.
+     */
     @Test
     fun `obsolete request callbacks cannot modify current banner state or report stale failures`() {
         val callbacks = mutableListOf<AdLoadCallback<BannerAd>>()
@@ -148,15 +153,12 @@ class AdBannerTest {
         state.load(adView = adView, adsConfig = AdsConfig(bannerAdUnitId = "unit-1"), reporter = reporter)
         state.load(adView = adView, adsConfig = AdsConfig(bannerAdUnitId = "unit-2"), reporter = reporter)
 
-        // Request 1 succeeds after request 2 replaced it: must be ignored.
         callbacks[0].onAdLoaded(mockk(relaxed = true))
         assertFalse(state.isAdLoaded)
 
-        // Request 2 succeeds.
         callbacks[1].onAdLoaded(mockk(relaxed = true))
         assertTrue(state.isAdLoaded)
 
-        // Request 1 fails late: must neither hide request 2 nor report a stale failure.
         val staleError = mockk<LoadAdError> {
             every { code } returns LoadAdError.ErrorCode.INVALID_REQUEST
             every { message } returns "Stale error"
@@ -168,6 +170,13 @@ class AdBannerTest {
         assertTrue(diagnostics.nonFatals.isEmpty())
     }
 
+    /**
+     * Callback arrives and queues its UI state update before disposal.
+     *
+     * Banner disposes before the posted runnable executes.
+     *
+     * A failure arriving after disposal is also ignored.
+     */
     @Test
     fun `disposed request callbacks including queued main-thread work cannot mutate state`() {
         val callbacks = mutableListOf<AdLoadCallback<BannerAd>>()
@@ -183,15 +192,12 @@ class AdBannerTest {
             reporter = reporter,
         )
 
-        // Callback arrives and queues its UI state update before disposal.
         callbacks.single().onAdLoaded(mockk(relaxed = true))
-        // Banner disposes before the posted runnable executes.
         state.reset()
         queuedMainWork.forEach { runnable -> runnable() }
 
         assertFalse(state.isAdLoaded)
 
-        // A failure arriving after disposal is also ignored.
         val lateError = mockk<LoadAdError> {
             every { code } returns LoadAdError.ErrorCode.INVALID_REQUEST
             every { message } returns "Late failure"

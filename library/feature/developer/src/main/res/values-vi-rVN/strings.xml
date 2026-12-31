@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">Hiện dần và phóng to</string>
     <string name="shell_entrance_fade">Hiện dần</string>
     <string name="shell_entrance_none">Không có</string>
+    <string name="shell_entrance_custom">Của riêng ứng dụng</string>
     <string name="shell_dev_motion_tempo">Nhịp chuyển động</string>
     <string name="shell_tempo_calm">Thong thả</string>
     <string name="shell_tempo_standard">Tiêu chuẩn</string>

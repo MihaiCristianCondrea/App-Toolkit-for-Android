@@ -61,8 +61,6 @@ import androidx.navigationevent.NavigationEventDispatcherOwner
 import androidx.navigationevent.NavigationEventInfo
 import androidx.navigationevent.NavigationEventTransitionState
 import androidx.navigationevent.compose.LocalNavigationEventDispatcherOwner
-import androidx.navigationevent.compose.NavigationBackHandler as SystemBackHandler
-import androidx.navigationevent.compose.rememberNavigationEventState as rememberSystemBackState
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigation
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.ActivityMotionConstants
@@ -70,6 +68,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.constants.
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.CrossActivityBackMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes.MotionSceneStrategy
 import kotlin.math.roundToInt
+import androidx.navigationevent.compose.NavigationBackHandler as SystemBackHandler
+import androidx.navigationevent.compose.rememberNavigationEventState as rememberSystemBackState
 
 /**
  * A [NavDisplay] whose predictive back is Android's cross-activity back animation.
@@ -106,10 +106,6 @@ import kotlin.math.roundToInt
  *
  * Feeding a dispatcher through `DirectNavigationEventInput` is the technique of *3 unique
  * predictive back animations you can create with the Navigation Events library* (tunjid.com).
- *
- * The motion reads these when a gesture starts, so they are set once composition has applied.
- *
- * The scene state is a new object whenever the entries change; the forwarder outlives it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable

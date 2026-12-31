@@ -1,6 +1,6 @@
 # Default listing: source
 
-App Toolkit's default listing visuals redrawn December 24, 2026: 8 phone, 4 tablet, 4 foldable and 4 desktop screenshots, the feature graphic, the TV banner and the icon, all rendered with Remotion from the UI kit's real screens (`marketing/ui`). They replace the sourceless visuals of the retired `default-legacy` listing, which is no longer in the repository.
+App Toolkit's default listing visuals, redrawn December 31, 2026 from the kit's current screens: 8 phone, 4 tablet, 4 foldable and 4 desktop screenshots, the feature graphic, the TV banner and the icon, all rendered with Remotion from the UI kit's real screens (`marketing/ui`). They replace the sourceless visuals of the retired `default-legacy` listing, which is no longer in the repository.
 
 **Upload with the redesigned app, not before.** The screenshots and the text show the redesign as the UI kit draws it: Measure, Play & Decide, the Decision Wheel and Water Eject are not in the Compose app on Google Play yet. Play requires the listing to show the app people install, so these go up with the release that ships the redesign.
 
@@ -20,8 +20,10 @@ A Remotion project of stills (`src/Root.tsx`), one per graphic, each a pure func
 
 - `strings/<locale>.json`: every caption (`lines`, the `highlight` drawn on the pill and its Material Symbol `icon`), every alt text, and the feature graphic's text. A new language is a new strings file listed in `src/strings.ts`.
 - `src/screens.ts`: which kit screen and state each screenshot mounts.
-- `src/LitScreen.tsx`: mounts a kit screen through `src/kit.ts` (`marketing/ui/src/embed.js`), in its device frame and window (`phone`, `fold`, `desktop` or a custom size), and holds the still until Material Web has settled. Ads are off.
-- `src/DeviceArtFrame.tsx`: wraps a bare screen in Android Studio's device art (`pixel_tablet` or `pixel_9_pro_fold/closed`).
+- `src/listing.ts`: the custom listings that share this source and what each changes (captions, screens, shapes, colours). They keep every position; `lifts` moves a phone up a little when its result would be cut off. `src/palettes.ts` has the themes to choose from. `npm run render -- --listing=<id>` draws one into `../../custom/<id>/listing/`.
+- `src/paper.ts` and `src/Confetti.tsx`: the paper over the free ground of a listing that has `confetti`, clear of devices, titles and shapes. Only Decision Wheel has it.
+- `src/LitScreen.tsx`: mounts a kit screen through `src/kit.ts` (`marketing/ui/src/embed.js`), in its device frame and window (`phone`, `fold`, `desktop` or a custom size), and holds the still until Material Web has settled and every entrance, such as a sheet sliding in, has finished. Ads are off.
+- `src/DeviceArtFrame.tsx`: wraps a bare screen in Android Studio's device art (`pixel_tablet` or `pixel_9_pro_fold/closed`), with the shadow on the art alone.
 - `src/theme.ts` and `src/look.ts`: everything that is App Toolkit's own: colours, the shape set, the phones' poses, the side the large-screen captions stand on and every placed shape. With `src/kit.ts`, `src/screens.ts`, `src/Icon.tsx` and `strings/`, these are the only files that differ from Smart Cleaner's listing.
 - `src/decor.ts`: the three shape roles (backdrop, bridge, accent), the clearance rules, the devices that show in each screenshot and the seeded decoration of the large-screen sets. `src/layout.ts`: where devices and texts stand, and the checks. A render stops when a shape is cut, leaves a sliver at a cut, touches a device, a title or another shape; when a device covers a title or another device or leaves a sliver in the next screenshot; when two neighbouring phones stand alike; or when the 16:9 crop would cut a phone. `npm run check` runs the same checks in a second, without a browser.
 - `src/Caption.tsx`: the caption of every set, with its 20% and box checks.
@@ -39,6 +41,7 @@ cd - && npm install
 npm run dev                                                  # Remotion Studio, to preview every still
 npm run check                                                # the layout checks alone
 npm run render                                               # every language; or: npm run render -- en-US
+npm run render -- --listing=decision-wheel                   # a custom listing that shares this source
 npm run banner                                               # the sample app's own tv_banner.png, all densities
 python3 ../../../../../../.agents/skills/first-party/metadata/files-metadata/scripts/inject_metadata.py --manifest metadata.json \
   --readme ../../../../../../README.md ../listing/en-US/graphics/*/*.png

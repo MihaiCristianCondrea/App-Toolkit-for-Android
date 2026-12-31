@@ -47,6 +47,7 @@ data class NativeAdPalette(
     @get:ColorInt val tertiary: Int = primary,
     @get:ColorInt val tertiaryContainer: Int = secondaryContainer,
     @get:ColorInt val onTertiaryContainer: Int = onSecondaryContainer,
+    @get:ColorInt val onPrimary: Int = surface,
 )
 
 /**
@@ -74,6 +75,7 @@ fun nativeAdPalette(): NativeAdPalette {
             tertiary = colorScheme.tertiary.toArgb(),
             tertiaryContainer = colorScheme.tertiaryContainer.toArgb(),
             onTertiaryContainer = colorScheme.onTertiaryContainer.toArgb(),
+            onPrimary = colorScheme.onPrimary.toArgb(),
         )
     }
 }

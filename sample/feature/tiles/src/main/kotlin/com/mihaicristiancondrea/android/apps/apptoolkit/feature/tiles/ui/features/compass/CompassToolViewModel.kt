@@ -21,13 +21,13 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analyt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.SensorRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolUsageTracker
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.constants.ToolUsageConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.constants.CompassToolOperationNames
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.contracts.CompassToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.states.CompassToolUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.LoggedScreenViewModel
-import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 
@@ -66,7 +66,7 @@ class CompassToolViewModel(
     private fun open() {
         watchJob = watchJob.restart {
             launchReport(action = CompassToolOperationNames.OPEN) {
-                delay(ToolUsageTracker.WATCHED_USE_DELAY_MS.milliseconds)
+                delay(ToolUsageConstants.WATCHED_USE_DELAY)
                 usage.markUsed()
             }
         }

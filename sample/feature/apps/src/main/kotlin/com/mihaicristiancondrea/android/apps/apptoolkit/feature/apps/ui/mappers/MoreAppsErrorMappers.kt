@@ -18,14 +18,11 @@
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers
 
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toErrorMessage
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toFailed
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.UiMessage
-
-private val LoadAppsFailedText = UiText.StringResource(R.string.error_failed_to_load_apps)
-private val UpdateFavoriteFailedText = UiText.StringResource(R.string.error_failed_to_update_favorite)
 
 /**
  * This failure as the catalogue's [Loadable.Failed], for a load with no saved catalogue to show.
@@ -33,10 +30,11 @@ private val UpdateFavoriteFailedText = UiText.StringResource(R.string.error_fail
  * The catalogue throws no failures of its own, so every one gets the shared text from `toUiText`,
  * or "Failed to load apps" when there is none.
  */
-internal fun Throwable.toCatalogueFailed(): Loadable.Failed = toFailed(fallback = LoadAppsFailedText)
+internal fun Throwable.toCatalogueFailed(): Loadable.Failed = toFailed(fallback = UiText.StringResource(R.string.error_failed_to_load_apps))
 
 /** This failure as the details sheet's [Loadable.Failed]. */
-internal fun Throwable.toAppDetailsFailed(): Loadable.Failed = toFailed(fallback = LoadAppsFailedText)
+internal fun Throwable.toAppDetailsFailed(): Loadable.Failed = toFailed(fallback = UiText.StringResource(R.string.error_failed_to_load_apps))
 
 /** This failure as the message shown when adding or removing a favorite failed. */
-internal fun Throwable.toFavoriteErrorMessage(): UiMessage = toErrorMessage(fallback = UpdateFavoriteFailedText)
+internal fun Throwable.toFavoriteErrorMessage(): UiMessage =
+    toErrorMessage(fallback = UiText.StringResource(R.string.error_failed_to_update_favorite))

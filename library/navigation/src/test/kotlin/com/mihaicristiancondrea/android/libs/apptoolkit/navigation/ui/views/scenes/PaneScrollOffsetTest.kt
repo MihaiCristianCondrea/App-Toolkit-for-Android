@@ -19,6 +19,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.sce
 
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.states.PaneScrollOffset
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertTrue

@@ -57,6 +57,24 @@ if (isDir(join(listingsRoot, "default", "listing"))) targets.push(["default", jo
 const customRoot = join(listingsRoot, "custom");
 if (isDir(customRoot)) for (const id of readdirSync(customRoot).filter((d) => isDir(join(customRoot, d)))) targets.push([`custom/${id}`, join(customRoot, id)]);
 
+// A search keyword belongs to one listing: the first one in listings/custom/topics.json whose words it contains. A keyword
+// without a topic word is too general for a custom listing.
+const topicsFile = join(customRoot, "topics.json");
+const topics = existsSync(topicsFile) ? JSON.parse(readFileSync(topicsFile, "utf8")) : [];
+const topicOf = (keyword) => topics.find(({ words }) => words.some((word) => ` ${keyword} `.includes(` ${word} `)));
+const seenIn = new Map();
+for (const [name, dir] of targets) {
+  const file = join(dir, "keywords.txt");
+  if (!existsSync(file)) continue;
+  for (const keyword of readFileSync(file, "utf8").split(/\r?\n/).map((k) => k.trim().toLowerCase()).filter(Boolean)) {
+    if (seenIn.has(keyword)) errors.push(`${name}/keywords.txt: "${keyword}" is already in ${seenIn.get(keyword)}`);
+    seenIn.set(keyword, name);
+    const topic = topicOf(keyword);
+    if (!topic) errors.push(`${name}/keywords.txt: "${keyword}" is too general, it has no topic word`);
+    else if (name !== `custom/${topic.listing}`) errors.push(`${name}/keywords.txt: "${keyword}" belongs to ${topic.listing}`);
+  }
+}
+
 for (const [name, dir] of targets) {
   const listing = join(dir, "listing");
   if (!isDir(listing)) continue;
@@ -116,7 +134,6 @@ for (const [name, dir] of targets) {
     const words = readFileSync(kw, "utf8").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
     if (words.length > 500) errors.push(`${name}/keywords.txt: ${words.length} keywords, Play allows 500`);
     for (const k of words) if (k.length > 80) errors.push(`${name}/keywords.txt: "${k.slice(0, 30)}..." longer than 80 characters`);
-    if (new Set(words.map((k) => k.toLowerCase())).size !== words.length) warn.push(`${name}/keywords.txt: duplicate keywords`);
   }
 }
 

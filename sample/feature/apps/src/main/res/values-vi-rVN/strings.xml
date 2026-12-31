@@ -41,10 +41,8 @@
     <string name="more_apps_title">Ứng dụng khác</string>
     <string name="more_apps_view_all">Xem tất cả</string>
     <string name="more_apps_view_all_description">Xem tất cả ứng dụng trên Google Play</string>
-    <string name="more_apps_google_play">Google Play</string>
     <string name="more_apps_open">Mở</string>
     <string name="more_apps_empty">Hiện không có ứng dụng nào.</string>
-    <string name="more_apps_store_action_description">Mở %1$s trên Google Play</string>
     <string name="more_apps_open_action_description">Mở %1$s</string>
     <string name="more_apps_open_details">Mở chi tiết</string>
     <string name="more_apps_details_action_description">Mở chi tiết: %1$s</string>

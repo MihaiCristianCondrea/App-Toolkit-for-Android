@@ -17,51 +17,26 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase
 
-import androidx.compose.foundation.gestures.snapping.SnapPosition
-import androidx.compose.foundation.gestures.snapping.rememberSnapFlingBehavior
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyRow
-import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.OpenInNew
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularWavyProgressIndicator
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.onVisibilityChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.min
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.size.size
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseLabels
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.ShowcaseApp
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.animateVisibility
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.lists.animatedItems
-import kotlinx.collections.immutable.ImmutableList
 
 /** [AppShowcaseLabels] with the Toolkit's own loading and retry strings. */
 @Composable
@@ -146,71 +121,6 @@ fun AppShowcase(
                 TextButton(onClick = onRetry) { Text(labels.retry) }
             }
             is AppShowcaseState.Ready -> ShowcaseRow(state.apps, labels, onAppClick, onAppAction, contentPadding, onCardsVisibilityChanged)
-        }
-    }
-}
-
-@Composable
-private fun AppShowcaseHeading(labels: AppShowcaseLabels, icon: ImageVector, onViewAll: () -> Unit, modifier: Modifier) {
-    Row(
-        modifier = modifier.animateVisibility().fillMaxWidth().padding(start = MaterialTheme.spacing.extraSmall),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.small),
-    ) {
-        Icon(icon, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(size = MaterialTheme.size.small))
-        Text(
-            text = labels.title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        TextButton(
-            onClick = onViewAll,
-            modifier = Modifier.semantics { contentDescription = labels.viewAllDescription },
-        ) {
-            Text(labels.viewAll)
-            Icon(
-                Icons.AutoMirrored.Outlined.OpenInNew,
-                contentDescription = null,
-                modifier = Modifier
-                    .padding(start = ButtonDefaults.IconSpacing)
-                    .size(ButtonDefaults.IconSize),
-            )
-        }
-    }
-}
-
-@Composable
-private fun ShowcaseMessage(modifier: Modifier, content: @Composable androidx.compose.foundation.layout.RowScope.() -> Unit) {
-    Row(
-        modifier = modifier.fillMaxWidth().heightIn(min = 96.dp).semantics { liveRegion = LiveRegionMode.Polite },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-        content = content,
-    )
-}
-
-@Composable
-private fun ShowcaseRow(
-    apps: ImmutableList<ShowcaseApp>,
-    labels: AppShowcaseLabels,
-    onAppClick: (ShowcaseApp) -> Unit,
-    onAppAction: (ShowcaseApp) -> Unit,
-    contentPadding: PaddingValues,
-    onCardsVisibilityChanged: (Boolean) -> Unit,
-) {
-    BoxWithConstraints(Modifier.fillMaxWidth()) {
-        val listState = rememberLazyListState()
-        LazyRow(
-            modifier = Modifier.onVisibilityChanged(minFractionVisible = 0.5f, callback = onCardsVisibilityChanged),
-            state = listState,
-            contentPadding = contentPadding,
-            horizontalArrangement = Arrangement.spacedBy(MaterialTheme.spacing.medium),
-            flingBehavior = rememberSnapFlingBehavior(listState, SnapPosition.Start),
-        ) {
-            animatedItems(apps, key = { it.key }) { app ->
-                ShowcaseAppCard(app, labels, { onAppClick(app) }, { onAppAction(app) }, Modifier.width(showcaseCardWidth(maxWidth, MaterialTheme.spacing.medium)))
-            }
         }
     }
 }

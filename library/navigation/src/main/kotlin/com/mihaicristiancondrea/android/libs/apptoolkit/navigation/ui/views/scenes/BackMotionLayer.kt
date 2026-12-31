@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.views.scenes
 
-import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
@@ -28,7 +27,7 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTransitions
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalBesideNavigationTitleMotion
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.effects.rememberDeviceCornerShape
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.extensions.withStartCorners
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.motion.CrossActivityBackMotion
@@ -42,11 +41,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.styles.mot
  * square against the navigation, round off as it shrinks away from it. The app bar titles stop
  * growing into one another while the motion plays, so each stays with its own page.
  */
-@OptIn(ExperimentalSharedTransitionApi::class)
 @Composable
 internal fun BackMotionLayer(motion: CrossActivityBackMotion, key: Any, content: @Composable () -> Unit) {
     val corners = rememberDeviceCornerShape()
-    val titleTransitions = LocalBesideNavigationTransitions.current.takeIf { motion.phase == CrossActivityBackMotion.Phase.Idle }
+    val titleMotion = LocalBesideNavigationTitleMotion.current.takeIf { motion.phase == CrossActivityBackMotion.Phase.Idle }
     DisposableEffect(motion, key) { onDispose { motion.onSceneGone(key) } }
     Box(Modifier.fillMaxSize()) {
         Box(
@@ -69,7 +67,7 @@ internal fun BackMotionLayer(motion: CrossActivityBackMotion, key: Any, content:
                     clip = true
                 },
         ) {
-            CompositionLocalProvider(LocalBesideNavigationTransitions provides titleTransitions, content = content)
+            CompositionLocalProvider(LocalBesideNavigationTitleMotion provides titleMotion, content = content)
         }
         Box(
             Modifier

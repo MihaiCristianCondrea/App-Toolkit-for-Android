@@ -20,10 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.carousel
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -34,23 +31,12 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.platform.LocalLayoutDirection
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.PageIndicatorConstants
-import kotlin.math.PI
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.transformers.pageIndicatorPosition
 import kotlin.math.abs
-import kotlin.math.ceil
-import kotlin.math.floor
-import kotlin.math.sin
 
 /**
  * An Android 10 Quick Settings-inspired page indicator that tracks a [PagerState] continuously.
@@ -190,138 +176,4 @@ fun AospPageIndicator(
             pageDescription = pageDescription,
         )
     }
-}
-
-/**
- * - The animation position is read while drawing, rather than recomposing the whole component on
- *   every frame.
- * - Inactive dots keep their fixed circular shape.
- * - The fraction determines how far the active dot has travelled towards the next page.
- * - At the midpoint the circle becomes a capsule; at integer page positions it returns to a circle.
- */
-@Composable
-private fun PageIndicatorCanvas(
-    pageCount: Int,
-    selectedIndex: Int,
-    positionProvider: () -> Float,
-    modifier: Modifier,
-    dotSize: Dp,
-    dotSpacing: Dp,
-    maxVisibleDots: Int,
-    selectedColor: Color,
-    unselectedColor: Color,
-    pageDescription: String?,
-) {
-    require(dotSize > 0.dp)
-    require(dotSpacing >= 0.dp)
-    require(maxVisibleDots >= 2)
-
-    val visibleDots = minOf(pageCount, maxVisibleDots)
-    val dotStep = dotSize + dotSpacing
-    val indicatorWidth = dotSize + dotStep * (visibleDots - 1)
-    val indicatorHeight = maxOf(dotSize, 8.dp)
-    val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-
-    val description = pageDescription
-        ?: "Page ${selectedIndex.coerceIn(0, pageCount - 1) + 1} of $pageCount"
-
-    Canvas(
-        modifier = modifier
-            .semantics {
-                stateDescription = description
-            }
-            .width(indicatorWidth)
-            .height(indicatorHeight),
-    ) {
-        val diameter = dotSize.toPx()
-        val radius = diameter / 2f
-        val step = dotStep.toPx()
-        val centerY = size.height / 2f
-
-        val position = positionProvider()
-            .coerceIn(0f, (pageCount - 1).toFloat())
-
-        val windowStart = pageIndicatorWindowStart(
-            position = position,
-            pageCount = pageCount,
-            visibleDots = visibleDots,
-        )
-
-        fun centerX(page: Float): Float {
-            val logicalX = radius + (page - windowStart) * step
-            return if (isRtl) size.width - logicalX else logicalX
-        }
-
-        clipRect {
-            val firstVisible = floor(windowStart)
-                .toInt()
-                .coerceAtLeast(0)
-
-            val lastVisible = ceil(windowStart + visibleDots)
-                .toInt()
-                .coerceAtMost(pageCount - 1)
-
-            for (index in firstVisible..lastVisible) {
-                drawCircle(
-                    color = unselectedColor,
-                    radius = radius,
-                    center = Offset(
-                        x = centerX(index.toFloat()),
-                        y = centerY,
-                    ),
-                )
-            }
-
-            val fraction = position - floor(position)
-
-            val stretch = sin(PI * fraction).toFloat()
-            val capsuleWidth = diameter + step * PageIndicatorConstants.CAPSULE_STRETCH * stretch
-
-            val activeCenterX = centerX(position)
-
-            drawRoundRect(
-                color = selectedColor,
-                topLeft = Offset(
-                    x = activeCenterX - capsuleWidth / 2f,
-                    y = centerY - radius,
-                ),
-                size = Size(
-                    width = capsuleWidth,
-                    height = diameter,
-                ),
-                cornerRadius = CornerRadius(radius),
-            )
-        }
-    }
-}
-
-/**
- * Converts [PagerState]'s nearest-page representation into a single continuous position across all pages.
- */
-internal fun pageIndicatorPosition(
-    currentPage: Int,
-    offsetFraction: Float,
-    pageCount: Int,
-): Float {
-    if (pageCount <= 0) return 0f
-
-    return (currentPage + offsetFraction)
-        .coerceIn(0f, (pageCount - 1).toFloat())
-}
-
-/**
- * Keeps the active page near the middle of the visible window so long carousels scroll smoothly.
- */
-internal fun pageIndicatorWindowStart(
-    position: Float,
-    pageCount: Int,
-    visibleDots: Int,
-): Float {
-    if (pageCount <= visibleDots) return 0f
-
-    val centerOffset = (visibleDots - 1) / 2f
-    val maximumStart = (pageCount - visibleDots).toFloat()
-
-    return (position - centerOffset)
-        .coerceIn(0f, maximumStart)
 }

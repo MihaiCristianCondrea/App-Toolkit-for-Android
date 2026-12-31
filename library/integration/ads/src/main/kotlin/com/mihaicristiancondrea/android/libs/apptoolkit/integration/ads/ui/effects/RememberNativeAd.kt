@@ -28,8 +28,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.data.rem
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.analytics.AdLoadReporter
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.compositions.LocalNativeAdLoaderClient
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.models.NativeAdSlotState
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdCache
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.views.nativeads.NativeAdHolder
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.NativeAdCache
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.NativeAdHolder
 import org.koin.compose.koinInject
 
 /**

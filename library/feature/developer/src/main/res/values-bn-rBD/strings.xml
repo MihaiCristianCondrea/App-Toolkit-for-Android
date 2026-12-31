@@ -32,6 +32,7 @@
     <string name="shell_entrance_scale">ফেড ও বড় হওয়া</string>
     <string name="shell_entrance_fade">ফেড</string>
     <string name="shell_entrance_none">কোনোটি নয়</string>
+    <string name="shell_entrance_custom">অ্যাপের নিজস্ব</string>
     <string name="shell_dev_motion_tempo">গতির ছন্দ</string>
     <string name="shell_tempo_calm">ধীরস্থির</string>
     <string name="shell_tempo_standard">সাধারণ</string>

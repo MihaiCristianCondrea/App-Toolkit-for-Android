@@ -49,29 +49,20 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.spacers.Me
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.text.LearnMoreText
 
 /**
- * Displays an information message section with an optional "Learn More" link.
+ * An information icon above a message, with an optional link after it.
  *
- * This composable displays a section containing:
- * - An info icon.
- * - A text message.
- * - Optionally, a clickable "Learn More" link that opens a specified URL.
- *
- * @param message The main message to be displayed.
- * @param modifier The modifier to be applied to the container (Column).
- * @param learnMoreText The text to be displayed for the "Learn More" link. If null or empty, the link will not be shown.
- * @param learnMoreUrl The URL to be opened when the "Learn More" link is clicked. If null or empty, the link will not be shown.
- *
- * Example Usage:
  * ```
  * InfoMessageSection(
- *     message = "This is an important information message.",
- *     modifier = Modifier.padding(16.dp),
- *     learnMoreText = "Learn More",
- *     learnMoreUrl = "https://www.example.com"
+ *     message = stringResource(R.string.ads_explanation),
+ *     learnMoreText = stringResource(R.string.learn_more),
+ *     learnMoreUrl = AppLinks.ADS_HELP_CENTER,
  * )
+ * ```
  *
- * InfoMessageSection(
- *     message = "Another message without a learn more link",
+ * @param learnMoreText The link's text. Without it, or without a target, there is no link.
+ * @param learnMoreUrl The page the link opens.
+ * @param learnMoreAction What the link does instead of opening [learnMoreUrl].
+ * @param newLine Whether the link has a line of its own instead of following the message.
  */
 @Composable
 fun InfoMessageSection(

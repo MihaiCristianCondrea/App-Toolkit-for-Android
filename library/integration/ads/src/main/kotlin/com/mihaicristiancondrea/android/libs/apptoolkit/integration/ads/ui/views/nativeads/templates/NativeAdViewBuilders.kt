@@ -25,6 +25,7 @@ import android.view.ViewGroup
 import android.widget.LinearLayout
 import com.google.android.libraries.ads.mobile.sdk.nativead.NativeAdView
 
+/** The view a native ad is drawn in, as wide as its place. The SDK counts taps only inside it. */
 fun nativeAdRoot(
     context: Context,
     height: Int = ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -32,6 +33,7 @@ fun nativeAdRoot(
     layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, height)
 }
 
+/** A column inside the ad, with [padding] pixels on every side. */
 fun verticalContent(context: Context, padding: Int): LinearLayout = LinearLayout(context)
     .apply {
         orientation = LinearLayout.VERTICAL

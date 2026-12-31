@@ -17,14 +17,6 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsConstants
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsSectionConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logShare
-
-import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
-
 import android.widget.Toast
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -33,57 +25,59 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import androidx.lifecycle.compose.currentStateAsState
-import kotlinx.coroutines.delay
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.compose.currentStateAsState
 import com.mihaicristiancondrea.android.apps.apptoolkit.core.catalog.data.models.AppSummary
+import com.mihaicristiancondrea.android.apps.apptoolkit.core.telemetry.ui.analytics.AppScreenTracking
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.AppInteractionType
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.analytics.logAppInteraction
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsConstants
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.constants.MoreAppsSectionConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.contracts.MoreAppsEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.effects.rememberOpenAppAction
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.copyPackageName
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.extensions.shareAppListing
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.formatters.moreAppsLabels
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.moreAppsAvailability
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.mappers.toShowcaseApp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.states.MoreAppsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.AppDetailsBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.apps.ui.views.MoreAppsIcon
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.constants.AppLinks
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openPlayStoreForApp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.ClipboardRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.repositories.InstalledAppsRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.data.validators.isValidPackageName
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppInfoSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.system.ui.extensions.openAppNotificationSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logExternalLink
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.logShare
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.showcase.AppShowcaseState
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.messages.MessageToastHost
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.showcase.AppShowcase
-import kotlinx.collections.immutable.ImmutableList
 import kotlinx.collections.immutable.toImmutableList
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.compose.koinInject
 import org.koin.compose.viewmodel.koinViewModel
-
-/** The developer's page on Google Play, which "View all" opens. */
-internal val DeveloperPageUrl: String = AppLinks.PLAY_STORE_DEVELOPER + AppLinks.DEFAULT_DEVELOPER_ID
 
 /**
  * "More apps": the developer's other apps as a carousel at the end of Quick Tools, which the app
@@ -166,7 +160,7 @@ fun MoreAppsSection(
         },
         onViewAll = {
             telemetry.logExternalLink(screen = AppScreenTracking.Screens.QUICK_TOOLS.name, link = MoreAppsSectionConstants.DEVELOPER_PAGE_LINK)
-            context.openUrl(DeveloperPageUrl)
+            context.openUrl(MoreAppsSectionConstants.DEVELOPER_PAGE_URL)
         },
         onDetailsClosed = {},
         onFavoriteToggle = { app ->
@@ -296,14 +290,4 @@ internal fun MoreAppsSectionContent(
             )
         }
     }
-}
-
-internal fun moreAppsAvailability(
-    apps: Loadable<ImmutableList<AppSummary>>,
-    retrying: Boolean = false,
-): Boolean? = when (apps) {
-    is Loadable.Loading -> null
-    is Loadable.Ready -> apps.value.isNotEmpty()
-    is Loadable.Empty -> false
-    is Loadable.Failed -> if (retrying) null else false
 }

@@ -17,6 +17,11 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local.sensors
 
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.azimuthDegrees
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.upDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.mappers.writeUpDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.validators.isFiniteReading
 import org.junit.jupiter.api.Test
 import kotlin.math.PI
 import kotlin.test.assertEquals
@@ -48,10 +53,22 @@ class SensorReadingsTest {
     }
 
     @Test
-    fun `a tilt with a nan angle is dropped`() {
-        assertNull(tiltDegrees(Float.NaN, 0f))
-        assertNull(tiltDegrees(0f, Float.NaN))
-        assertEquals(90f to 0f, tiltDegrees((PI / 2).toFloat(), 0f))
+    fun `gravity alone tells which way is up for a phone without a compass`() {
+        fun up(vararg gravity: Float): UpDirection? =
+            FloatArray(9).takeIf { writeUpDirection(gravity = gravity, rotationMatrix = it) }?.let(::upDirection)
+
+        assertEquals(UpDirection(x = 0f, y = 0f, z = 1f), up(0f, 0f, 9.81f))
+        assertEquals(UpDirection(x = 0f, y = 1f, z = 0f), up(0f, 9.81f, 0f))
+        assertEquals(UpDirection(x = 0.6f, y = 0f, z = 0.8f), up(6f, 0f, 8f))
+        assertNull(up(0f, 0f, 0f))
+    }
+
+    @Test
+    fun `up is the last row of a rotation matrix, and none with a nan in it`() {
+        val matrix = floatArrayOf(1f, 0f, 0f, 0f, 0.8f, -0.6f, 0f, 0.6f, 0.8f)
+
+        assertEquals(UpDirection(x = 0f, y = 0.6f, z = 0.8f), upDirection(matrix))
+        assertNull(upDirection(matrix.copyOf().also { it[7] = Float.NaN }))
     }
 
     @Test

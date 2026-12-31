@@ -25,7 +25,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -33,8 +33,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.const
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.TrackedScreen
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.ItemListExposure
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions.LocalTelemetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ItemListExposureConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -51,6 +51,7 @@ class ToolExposureTest {
     private val telemetry = FakeTelemetryRepository()
     private val order = listOf(ToolkitTileIds.COMPASS, ToolkitTileIds.BUBBLE_LEVEL, ToolkitTileIds.SOS)
 
+    /** The cards come in a different order from the workspace's; the reported index is the workspace's. */
     @Test
     fun aWorkspaceReportsTheCardsSeenAsItsListWithTheirSections() {
         compose.setContent {
@@ -59,7 +60,6 @@ class ToolExposureTest {
                     val exposure = rememberToolExposure(workspace = "quick_tools", toolOrder = order)
                     CompositionLocalProvider(LocalToolExposure provides exposure) {
                         Column {
-                            // Cards in a different order from the workspace's: the index is the workspace's.
                             listOf(ToolkitTileIds.SOS, ToolkitTileIds.COMPASS).forEach { toolId ->
                                 Box(
                                     Modifier
@@ -73,7 +73,7 @@ class ToolExposureTest {
                 }
             }
         }
-        compose.mainClock.advanceTimeBy(ItemListExposure.SETTLE_MILLIS + 100)
+        compose.mainClock.advanceTimeBy(ItemListExposureConstants.SETTLE_MILLIS + 100)
         compose.waitForIdle()
 
         val items: List<AnalyticsItem> = telemetry.loggedEvents.single { it.name == "view_item_list" }.items
@@ -99,7 +99,7 @@ class ToolExposureTest {
             }
         }
         compose.onNodeWithTag("tool_card_compass").assertIsDisplayed()
-        compose.mainClock.advanceTimeBy(ItemListExposure.SETTLE_MILLIS + 100)
+        compose.mainClock.advanceTimeBy(ItemListExposureConstants.SETTLE_MILLIS + 100)
         compose.waitForIdle()
 
         assertEquals(0, telemetry.loggedEvents.count { it.name == "view_item_list" })

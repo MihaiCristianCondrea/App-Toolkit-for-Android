@@ -41,10 +41,8 @@
     <string name="more_apps_title">Higit pang app</string>
     <string name="more_apps_view_all">Tingnan lahat</string>
     <string name="more_apps_view_all_description">Tingnan ang lahat ng app sa Google Play</string>
-    <string name="more_apps_google_play">Google Play</string>
     <string name="more_apps_open">Buksan</string>
     <string name="more_apps_empty">Walang available na app sa ngayon.</string>
-    <string name="more_apps_store_action_description">Buksan ang %1$s sa Google Play</string>
     <string name="more_apps_open_action_description">Buksan ang %1$s</string>
     <string name="more_apps_open_details">Buksan ang mga detalye</string>
     <string name="more_apps_details_action_description">Buksan ang mga detalye: %1$s</string>

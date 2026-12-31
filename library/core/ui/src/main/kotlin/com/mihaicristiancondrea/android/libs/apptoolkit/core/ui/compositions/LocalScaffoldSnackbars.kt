@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.snackbar.ScaffoldSnackbars
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.ScaffoldSnackbars
 
 /** The [ScaffoldSnackbars] of the Toolkit scaffold around this point of the composition, if any. */
 val LocalScaffoldSnackbars = staticCompositionLocalOf<ScaffoldSnackbars?> { null }

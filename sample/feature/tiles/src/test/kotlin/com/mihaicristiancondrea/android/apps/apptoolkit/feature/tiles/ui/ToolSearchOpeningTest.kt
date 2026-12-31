@@ -22,10 +22,11 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.lifecycle.SavedStateHandle
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
@@ -35,6 +36,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.local
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.transformers.filterUnavailableTorchTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.ToolGa4Contract
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.constants.MeasureWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.toToolkitTileCategories
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.search.ToolWorkspaceSearch
@@ -103,7 +105,17 @@ class ToolSearchOpeningTest {
     @Test
     fun torchlessCatalogueDoesNotReturnTheCombinedSignalTool() {
         render(query = "morse", workspace = "measure", hasTorch = false)
-        compose.onNodeWithText(text = compose.activity.getString(R.string.tiles_filter_empty)).assertIsDisplayed()
+        compose.onNodeWithText(text = compose.activity.getString(R.string.tiles_search_empty, "morse")).assertIsDisplayed()
+    }
+
+    @Test
+    fun aSearchWithoutResultsOpensASuggestionOfAnyTab() {
+        render(query = "rulr", workspace = "play")
+        compose.onNodeWithText(text = compose.activity.getString(R.string.tiles_search_empty, "rulr")).assertIsDisplayed()
+        compose.onNodeWithText(text = compose.activity.getString(R.string.tile_ruler_title)).performScrollTo().performClick()
+        closeTool()
+        compose.onNodeWithText(text = compose.activity.getString(R.string.tiles_search_try)).assertExists()
+        assertOpening(toolId = ToolkitTileIds.RULER, workspace = "play")
     }
 
     private fun render(query: String, workspace: String, hasTorch: Boolean = true) {
@@ -119,6 +131,7 @@ class ToolSearchOpeningTest {
                             query = query,
                             catalogue = Loadable.Ready(value = categories),
                             workspace = workspace,
+                            workspaceTools = MeasureWorkspaceConstants.TOOL_IDS,
                             padding = PaddingValues(),
                             onEvent = {},
                             overview = {},

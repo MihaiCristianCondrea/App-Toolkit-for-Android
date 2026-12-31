@@ -12,8 +12,8 @@ Owns the theme settings page and the seasonal themes: the color palette, theme m
 - `WeatherEffectAction` in `ui/views` and its `WeatherEffectDialog` in `ui/views/dialogs`. The page registration observes the shared ViewModel and passes the current effect and callback.
 - `themeSettingsScreen()`, the registration of `ThemeSettingsScreen`. The display settings' dark theme row opens it by key. The page is `PaneRole.None`: display is itself a detail beside the settings list, and a detail opened from a detail would replace it instead of stacking on it.
 - Its rows in the settings search, `ThemeSettingsSearchDataSource` in `data/local`, a `SettingsSearchDataSource` bound as `theme`: theme mode, AMOLED, wallpaper colors and palette.
-- `SeasonalThemeManager` (`ui/features/seasonal/effects`), `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, its state and event, and `HolidayGreetingDialog`. It mirrors shake-to-report: the manager is an effect, `HolidayGreetingPresence` (`seasonal/states`) keeps one greeting on screen across activities, and `SeasonalThemeOverlayConstants` (`seasonal/constants`) holds the overlay tag and the SDK activity prefixes it skips.
-- `themeSettingsModule`, which binds the theme settings search data source, `ThemeSettingsViewModel`, `SeasonalThemeOverlayViewModel`, and `SeasonalThemeManager`. Built-in palettes are no longer registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls back to `bluePalette`.
+- `SeasonalThemeInstaller` (`ui/features/seasonal/effects`), `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, its state and event, and `HolidayGreetingDialog`. It mirrors shake-to-report: the manager is an effect, `HolidayGreetingPresence` (`seasonal/states`) keeps one greeting on screen across activities, and `SeasonalThemeOverlayConstants` (`seasonal/constants`) holds the overlay tag and the SDK activity prefixes it skips.
+- `themeSettingsModule`, which binds the theme settings search data source, `ThemeSettingsViewModel`, `SeasonalThemeOverlayViewModel`, and `SeasonalThemeInstaller`. Built-in palettes are no longer registered in Koin; `AppTheme` resolves an optional unqualified `ColorPalette` binding and falls back to `bluePalette`.
 - `rememberPaletteImageVector` (`ui/views`), the palette icon of the palette row.
 - Localized resources for the page and the seasonal themes.
 
@@ -33,7 +33,7 @@ Owns the theme settings page and the seasonal themes: the color palette, theme m
 ## Used by
 
 - [`:library:apptoolkit`](../../apptoolkit/README.md), which calls `themeSettingsScreen()` from the Toolkit graph and assembles `themeSettingsModule`.
-- `:sample:app`, which installs `SeasonalThemeManager`.
+- `:sample:app`, which installs `SeasonalThemeInstaller`.
 
 ## Flow chart
 
@@ -47,7 +47,7 @@ flowchart TD
     VM --> Prefs[ThemePreferencesRepository]
     VM --> Seasonal[SeasonalThemeRepository]
     VM -->|failed write| Message[MessageHost snackbar]
-    Manager[SeasonalThemeManager] --> Overlay[SeasonalThemeOverlay per activity]
+    Manager[SeasonalThemeInstaller] --> Overlay[SeasonalThemeOverlay per activity]
     Overlay --> OverlayVM[SeasonalThemeOverlayViewModel]
     OverlayVM --> Seasonal
     OverlayVM --> Prefs
@@ -65,10 +65,10 @@ flowchart TD
 
 ## Seasonal themes
 
-`SeasonalThemeManager` puts `SeasonalThemeOverlay` over every activity of the host, the same way shake-to-report follows activities. A host opts in by calling `install()` from `Application.onCreate`:
+`SeasonalThemeInstaller` puts `SeasonalThemeOverlay` over every activity of the host, the same way shake-to-report follows activities. A host opts in by calling `install()` from `Application.onCreate`:
 
 ```kotlin
-getKoin().get<SeasonalThemeManager>().install()
+getKoin().get<SeasonalThemeInstaller>().install()
 ```
 
 The overlay is a full-size `ComposeView` added on top of each resumed activity's content. It is never added to an empty content view: `ComponentActivity.setContent` adopts the first child when it is a `ComposeView`, so an activity that sets its content after resuming would otherwise run inside the overlay without its navigation owners. Such activities get the overlay after their content's first layout. It only draws, so touches reach the screen underneath, and it is hidden from accessibility services and focus. Activities from Google Play services, Play Billing and Firebase are skipped. The overlay composes no app theme of its own until a greeting is due, so outside Christmas it costs one small composition per activity. A host that prefers to place the overlay itself can compose `SeasonalThemeOverlay()` last in its root `Box` instead of installing the manager.
@@ -86,10 +86,12 @@ What people see:
 
   The choice is stored with `SeasonalThemeRepository.setWeatherEffect` as a `WeatherEffect`. The action appears when `themeSettingsScreen()` observes the unlock on the page's `ThemeSettingsViewModel`.
 
+The overlay's `ComposeView` has an id of its own, `seasonal_theme_overlay`. Compose keys a `ComposeView`'s saved state by its view id, and the activity's own content view has none, so without it the two would share one key.
+
 ## Public contracts
 
 - `ThemeSettingsScreen`, `themeSettingsScreen()`, `ThemeSettingsViewModel`, `ThemeSettingsUiState`, `ThemeSettingsEvent` and `themeSettingsModule`. `ThemeSettingsScreenContent` is internal.
-- `SeasonalThemeManager`, `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, `SeasonalThemeOverlayUiState`, `SeasonalThemeOverlayEvent` and `HolidayGreetingDialog`.
+- `SeasonalThemeInstaller`, `SeasonalThemeOverlay`, `SeasonalThemeOverlayViewModel`, `SeasonalThemeOverlayUiState`, `SeasonalThemeOverlayEvent` and `HolidayGreetingDialog`.
 - The palette qualifiers. The purple and orange palettes are available through the `purple` and `orange` static IDs and the `purplePalette` and `orangePalette` qualifiers. Android and Halloween have qualifiers too.
 
 ## Validation and risks

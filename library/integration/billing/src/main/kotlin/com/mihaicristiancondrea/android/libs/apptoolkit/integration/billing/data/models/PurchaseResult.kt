@@ -17,9 +17,7 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.billing.data.models
 
-/**
- * Represents the result of a purchase operation.
- */
+/** How a purchase ended. */
 sealed class PurchaseResult {
     data object Success : PurchaseResult()
     data object Pending : PurchaseResult()

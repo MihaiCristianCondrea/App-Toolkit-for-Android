@@ -17,18 +17,13 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance
 
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ScreenEntranceConstants
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
-import android.os.SystemClock
 import android.view.View
 import androidx.compose.runtime.Stable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
-import androidx.compose.ui.input.nestedscroll.NestedScrollSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.VisibilityCascade
+import androidx.compose.runtime.setValue
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.VisibilityCascade
 
 /**
  * One screen's entrance, provided by [ScreenHost]: its own cascade, so two screens never share a
@@ -56,25 +51,13 @@ internal class ScreenEntrance(
 
     val cascade: VisibilityCascade = VisibilityCascade()
 
-    /** When content in the screen last scrolled, on [SystemClock.uptimeMillis]; read on the main thread. */
-    private var scrolledAt: Long = ScreenEntranceConstants.NEVER_SCROLLED
-
-    /**
-     * Notes every scroll inside the screen, a person's drag or the fling after it. [ScreenHost]
-     * installs it around the screen's content, so any list in it reports here.
-     */
-    val scrollWatcher: NestedScrollConnection = object : NestedScrollConnection {
-        override fun onPreScroll(available: Offset, source: NestedScrollSource): Offset {
-            scrolledAt = SystemClock.uptimeMillis()
-            return Offset.Zero
-        }
-    }
+    /** Notes the scrolls in the screen. [ScreenHost] installs it around the content, so any list in it reports here. */
+    val scrollWatcher: ScrollWatcher = ScrollWatcher()
 
     /**
      * Whether the screen's content is scrolling now. An element that arrives meanwhile was
      * brought in by the scroll, not by the screen opening, so it enters at once, outside the
      * cascade.
      */
-    fun isScrolling(now: Long = SystemClock.uptimeMillis()): Boolean =
-        scrolledAt != ScreenEntranceConstants.NEVER_SCROLLED && now - scrolledAt <= ScreenEntranceConstants.SCROLL_QUIET_MILLIS
+    fun isScrolling(): Boolean = scrollWatcher.isScrolling()
 }

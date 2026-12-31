@@ -114,6 +114,7 @@ class Bell extends LitElement {
   static properties = {
     motionAvailable: { type: Boolean },
     capture: { type: Boolean },
+    audioFailed: { type: Boolean },
     shake: { type: Boolean },
     onShakeHandled: { attribute: false },
     ringing: { state: true },
@@ -337,8 +338,8 @@ class Bell extends LitElement {
               </svg>
               <md-icon class="sc-filled">notifications</md-icon>
             </div>
-            <p class="label-large tk-bell__status" data-visible=${Boolean(this.audioUnavailable)} role="status">${this.audioUnavailable
-              ? "Audio is unavailable."
+            <p class="label-large tk-bell__status" data-visible=${Boolean(this.audioFailed || this.audioUnavailable)} role="status">${this.audioFailed || this.audioUnavailable
+              ? "Bell audio is unavailable."
               : ringing ? "Ringing" : ""}</p>
           </div>
           <md-filled-button @click=${this.ring}>Ring bell</md-filled-button>

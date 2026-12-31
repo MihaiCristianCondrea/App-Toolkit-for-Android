@@ -62,12 +62,6 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.tra
  *
  * Components without a selected state, such as buttons, pass only [icon] and [clickCount].
  *
- * - Looping sources bypass interaction playback; the shared renderer drives their cycles.
- * - Recreate the painter on click to restart from its first frame.
- * - Draw the initial frame before changing the target to avoid creating the drawable at its final
- *   state.
- * - Keep the selected frame while the component remains selected.
- *
  * @param icon Icon shown while the component is unselected.
  * @param clickCount Number of clicks the component received while composed. Incrementing it replays
  *   the animation; components that are never selected rely on this alone. Owners that never animate

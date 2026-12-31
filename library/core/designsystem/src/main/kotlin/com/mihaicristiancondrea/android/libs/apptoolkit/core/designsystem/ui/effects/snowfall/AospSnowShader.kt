@@ -28,7 +28,6 @@ import android.os.Build
 import androidx.annotation.RequiresApi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.constants.WeatherEffectsConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_EMPTY_MASK_SHADER
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.AOSP_IDENTITY_MATRIX_3X3
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherAspectRatio
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.computeAospWeatherGridScale
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.weather.loadAospShaderFromAssets
@@ -77,9 +76,9 @@ internal fun loadAospSnowShader(assets: AssetManager): RuntimeShader? = runCatch
             "snowFlakeSamplesSize",
             WeatherEffectsConstants.SNOW_FLAKE_SAMPLES_SIZE.toFloat(),
         )
-        setFloatUniform("transformMatrixBitmap", AOSP_IDENTITY_MATRIX_3X3)
-        setFloatUniform("transformMatrixWeather", AOSP_IDENTITY_MATRIX_3X3)
-        setFloatUniform("transformMatrixAccumulation", AOSP_IDENTITY_MATRIX_3X3)
+        setFloatUniform("transformMatrixBitmap", WeatherEffectsConstants.AOSP_IDENTITY_MATRIX_3X3)
+        setFloatUniform("transformMatrixWeather", WeatherEffectsConstants.AOSP_IDENTITY_MATRIX_3X3)
+        setFloatUniform("transformMatrixAccumulation", WeatherEffectsConstants.AOSP_IDENTITY_MATRIX_3X3)
     }
 }.getOrNull()
 

@@ -39,13 +39,14 @@ import androidx.compose.ui.unit.sp
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.constants.ToolkitTileIds
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.compass.views.CompassRose
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.views.LevelFace
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.formatTilt
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.quicktools.states.LiveToolsUiState
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.formatters.compassDirection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.backgroundShape
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolPair
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.collections.immutable.ImmutableList
 
@@ -113,31 +114,22 @@ internal fun QuickToolsWidgets(
             }
 
             ToolkitTileIds.BUBBLE_LEVEL -> {
-                val currentLive = live()
-                val flat = abs(currentLive.pitch) < 1f && abs(currentLive.roll) < 1f
+                val level = live().level
+                val locale = LocalConfiguration.current.locales[0]
                 LiveWidget(
                     label = stringResource(id = tile.titleResId),
                     colors = ToolCardDefaults.colors(accent = tile.accent),
                     faceShape = tile.icon.backgroundShape(),
                     value = stringResource(
-                        id = if (flat) R.string.tile_preview_level_result else R.string.widget_level_tilted,
+                        id = if (level.level) R.string.tile_preview_level_result else R.string.widget_level_tilted,
                     ),
-                    note = String.format(
-                        LocalConfiguration.current.locales[0],
-                        "%.1f° · %.1f°",
-                        abs(currentLive.roll),
-                        abs(currentLive.pitch),
-                    ),
+                    note = formatTilt(degrees = level.side, unit = LevelUnit.Degrees, locale = locale) + " · " +
+                        formatTilt(degrees = level.front, unit = LevelUnit.Degrees, locale = locale),
                     onClick = { onOpen(tile) },
                     modifier = modifier,
                     shape = shape,
                 ) {
-                    val faceLive = live()
-                    LevelFace(
-                        pitch = faceLive.pitch,
-                        roll = faceLive.roll,
-                        modifier = Modifier.fillMaxSize(),
-                    )
+                    LevelFace(reading = live().level, modifier = Modifier.fillMaxSize())
                 }
             }
 

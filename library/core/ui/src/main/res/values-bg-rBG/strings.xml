@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Номериран списък</string>
     <string name="markdown_format_quote">Цитат</string>
     <string name="markdown_supported">Поддържа се Markdown</string>
+    <string name="nothing_found">Нищо не е намерено</string>
     <string name="onboarding_theme_dark_desc">Приятен за очите.</string>
     <string name="onboarding_theme_light_desc">Светъл и енергичен.</string>
     <string name="onboarding_theme_system_desc">Съответства на твоето устройство.</string>

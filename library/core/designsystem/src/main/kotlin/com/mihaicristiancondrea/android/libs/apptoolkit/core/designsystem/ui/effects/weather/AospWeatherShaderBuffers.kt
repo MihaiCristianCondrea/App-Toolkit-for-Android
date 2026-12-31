@@ -23,12 +23,7 @@ import android.graphics.Color
 import android.graphics.Shader
 import androidx.core.graphics.createBitmap
 
-internal val AOSP_IDENTITY_MATRIX_3X3: FloatArray = floatArrayOf(
-    1f, 0f, 0f,
-    0f, 1f, 0f,
-    0f, 0f, 1f,
-)
-
+/** A transparent shader for the mask input of the AOSP effects, which the app does not use. */
 internal val AOSP_EMPTY_MASK_SHADER: BitmapShader by lazy(LazyThreadSafetyMode.NONE) {
     val bitmap: Bitmap = createBitmap(width = 1, height = 1).apply {
         eraseColor(Color.TRANSPARENT)

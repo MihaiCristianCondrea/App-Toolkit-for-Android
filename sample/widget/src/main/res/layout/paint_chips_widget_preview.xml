@@ -15,12 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!--
-  Paint Chips in the widget picker, at its default 3 x 2 placement: what the live widget shows at
-  200 x 120 dp, the size three by two cells usually gives. Four palettes (N1, N2, A1, A2) in
-  columns and tones 300, 500 and 700 in rows, chips laid out column by column like the widget's,
-  on a transparent background, in the wallpaper's current colours.
--->
 <GridLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"

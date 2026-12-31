@@ -1,41 +1,29 @@
-# Incident Report: InlineClassHelperKt IllegalArgumentException Crash
+# IllegalArgumentException with only a helper in its stack
 
-* **Status:** Open (Unresolved)
+* **Status:** Open. The full stack trace is needed.
 * **Application:** `com.d4rk.android.apps.apptoolkit` version `26.10.31` (`137261031`)
 * **Date:** October 8, 2026 at 14:41:04
 
-## Behavior and Impact
+## Behavior and impact
 
-When running application version `26.10.31` on Android 15 (Samsung SM-A055F), a fatal `java.lang.IllegalArgumentException` occurred originating from Kotlin's runtime helper `InlineClassHelperKt.throwIllegalArgumentException`.
+The app closed on a Samsung SM-A055F with Android 15. Nothing shows which screen was open.
 
-## Failure Details
+## Failure details
 
-* **Exception:** `java.lang.IllegalArgumentException`
-* **Location:** `kotlin.jvm.internal.InlineClassHelperKt.throwIllegalArgumentException`
-* **Stack Trace Summary:**
-  ```text
-  Fatal Exception: java.lang.IllegalArgumentException
-         at kotlin.jvm.internal.InlineClassHelperKt.throwIllegalArgumentException(InlineClassHelper.kt)
-  ```
+```text
+Fatal Exception: java.lang.IllegalArgumentException
+       at kotlin.jvm.internal.InlineClassHelperKt.throwIllegalArgumentException(InlineClassHelper.kt)
+```
 
-## Affected Area
+## What is known
 
-* **Component:** Unconfirmed validation helper (`InlineClassHelperKt`); the exported frame does not establish Kotlin runtime ownership.
+* The report holds one frame, no message and no session log. The frame is a helper that throws for whoever called it, so it does not say what failed.
+* Kotlin has no class with that name. Compose UI has one, `androidx.compose.ui.internal.InlineClassHelperKt`, and it throws the crash in [compose-measure-deactivated-node-exception](../../fixed/compose-measure-deactivated-node-exception/README.md). That crash is from the same app version and five days later.
+* So this may be the same crash, which `3.0.0-rc6` fixes. It is not proven: Compose uses that helper in many places.
 
-## Guidance & Open Questions
+## What would settle it
 
-1. Keep this issue classified as **Open / Unresolved** until a full stack trace identifying the specific caller site is obtained.
-2. Use the full retraced caller stack to identify the failed precondition before changing value classes.
-3. Watch Firebase Crashlytics for additional session events, breadcrumbs, or user actions preceding the crash.
-
-## Investigation: October 17, 2026
-
-The supplied stack contains only the exception type and helper frame, with no message or caller. It does not identify which inline value or precondition failed. No session export accompanies this report. Keep open until the full retraced stack, matching release mapping and triggering screen or inputs are available. Adding clamps, catches or changing value classes would be speculative.
-
-## References
-
-* Resolved AAR audit, October 17 (removed in `fb5dd507a`): the resolved Kotlin stdlib has no such class; Compose UI has a helper with this name in a different package. This is a lead, not proof that this report duplicates the Compose layout crash.
-* [`docs/crashes/README.md`](../../README.md)
+The complete stack trace of this issue from Firebase Crashlytics, with the exception's message. If it passes through `LookaheadPassDelegate`, it is the same crash, and this record can join that one. Changing code before that would be a guess.
 
 ## Artifacts
 

@@ -17,16 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell
 
-import androidx.compose.ui.test.swipeDown
-import androidx.compose.ui.test.swipeUp
-import androidx.compose.ui.test.performTouchInput
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
-import org.junit.Assert.assertTrue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabSize
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabColor
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -54,6 +44,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
+import androidx.compose.ui.test.swipeUp
 import androidx.compose.ui.unit.dp
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
@@ -63,42 +56,49 @@ import androidx.navigationevent.DirectNavigationEventInput
 import androidx.navigationevent.NavigationEvent
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabColor
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.FabSize
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.AppTheme
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.compositions.LocalShowBottomBarLabels
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakePreferencesDataStore
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.ScaffoldFabs
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.shell.contentPadding
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.compositions.LocalShellNavigator
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.destinations.PaneRole
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.chrome.TopBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.keys.SupportScreen
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.data.repositories.InMemoryShellPreferencesRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationTint
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.ShellSettings
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOverride
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultDisplayPreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.local.DefaultThemePreferencesDataSource
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultDisplayPreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.ThemePreferencesRepository
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.data.repositories.DefaultThemePreferencesRepository
 import kotlinx.serialization.Serializable
-import org.koin.core.context.startKoin
-import org.koin.core.context.stopKoin
-import org.koin.dsl.module
 import org.junit.After
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.koin.core.context.startKoin
+import org.koin.core.context.stopKoin
+import org.koin.dsl.module
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.R as CommonR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R as DesignSystemR
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.R as CoreUiR
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.R as NavigationR
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.shellGraph
 
 /**
  * Renders the shell's chrome in every navigation layout, against the Toolkit's theme, and the
@@ -116,7 +116,7 @@ class ShellScreenshotTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
-    // The Toolkit's theme reads the person's theme settings from the common data store in Koin.
+    /** The Toolkit's theme reads the person's theme settings from the common data store in Koin. */
     @Before
     fun setUpKoin() {
         startKoin {
@@ -163,12 +163,12 @@ class ShellScreenshotTest {
         capture("phone_updates")
     }
 
+    /** The label is merged into the button's semantics. */
     @Test
     fun a_screen_declares_its_own_floating_action_button_and_it_leaves_with_the_screen() {
         show()
         compose.onNodeWithText("Item 2").performClick()
         compose.waitForIdle()
-        // The label is merged into the button's semantics.
         compose.onNodeWithText("Item action", useUnmergedTree = true).assertExists()
 
         compose.onNodeWithContentDescription("Go back").performClick()
@@ -200,13 +200,15 @@ class ShellScreenshotTest {
         capture("phone_child")
     }
 
+    /**
+     * Mid-way, the menu button has crossfaded into a back arrow in place and the overflow button is
+     * sliding out to the end.
+     */
     @Test
     fun phone_app_bar_buttons_move_with_a_child() {
         show()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithText("Item 1").performClick()
-        // Mid-way, the menu button has crossfaded into a back arrow in place and the overflow
-        // button is sliding out to the end.
         compose.mainClock.advanceTimeUntil(timeoutMillis = 2_000) {
             compose.onAllNodesWithContentDescription("Go back").fetchSemanticsNodes().isNotEmpty()
         }
@@ -256,6 +258,10 @@ class ShellScreenshotTest {
         capture("phone_predictive_back")
     }
 
+    /**
+     * The capture is a third of the way into the phase after the commit, continued from where the
+     * finger let go.
+     */
     @Test
     fun phone_predictive_back_released_early() {
         show()
@@ -263,17 +269,18 @@ class ShellScreenshotTest {
         val gesture = backGesture(edge = NavigationEvent.EDGE_LEFT, touchX = 120f, touchY = 900f, progress = 0.25f)
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { gesture.backCompleted() }
-        // A third of the way into the post-commit phase, continued from where the finger let go.
         compose.mainClock.advanceTimeBy(150)
         capture("phone_predictive_back_commit")
     }
 
+    /**
+     * Three-button navigation on Android 16 reports no edge and a progress the system animates
+     * while the button is held.
+     */
     @Test
     fun phone_back_button_press() {
         show()
         openSettings()
-        // Three-button navigation on Android 16 reports no edge and a progress the system
-        // animates while the button is held.
         val button = backGesture(edge = NavigationEvent.EDGE_NONE, touchX = 0f, touchY = 0f, progress = 0.1f)
         compose.mainClock.autoAdvance = false
         compose.runOnUiThread { button.backCompleted() }
@@ -335,27 +342,30 @@ class ShellScreenshotTest {
         capture("expanded_list_detail")
     }
 
+    /**
+     * Every title and row must take the dark theme's light text, including the list-detail scene's
+     * own app bar, which is drawn outside any Material surface.
+     */
     @Test
     @Config(qualifiers = EXPANDED_NIGHT)
     fun expanded_detail_beside_the_list_in_the_dark_theme() {
-        // Every title and row must take the dark theme's light text, including the list-detail
-        // scene's own app bar, which is drawn outside any Material surface.
         show()
         openSettingsDetail()
         capture("expanded_list_detail_dark")
     }
 
+    /** No way back but the navigation beside it. */
     @Test
     @Config(qualifiers = EXPANDED)
     fun expanded_page_opened_from_the_drawer_looks_like_a_tab() {
         show()
         compose.onNodeWithText("Help & feedback").performClick()
         compose.waitForIdle()
-        // No way back but the navigation beside it.
         compose.onAllNodesWithContentDescription("Go back").assertCountEquals(0)
         capture("expanded_top_level_page")
     }
 
+    /** Mid-swap both pages are drawn, and the one leaving is still the drawer's page. */
     @Test
     @Config(qualifiers = EXPANDED)
     fun a_page_swapped_for_another_leaves_without_growing_a_back_button() {
@@ -364,7 +374,6 @@ class ShellScreenshotTest {
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false
         compose.onNodeWithText("Updates").performClick()
-        // Mid-swap, both pages are drawn; the one leaving is still the drawer's page.
         repeat(6) {
             compose.mainClock.advanceTimeByFrame()
             compose.onAllNodesWithContentDescription("Go back").assertCountEquals(0)
@@ -372,6 +381,7 @@ class ShellScreenshotTest {
         compose.mainClock.autoAdvance = true
     }
 
+    /** A long swipe: the large app bar takes the first part of it as it collapses. */
     @Test
     fun an_extended_button_folds_while_the_list_scrolls_down_and_unfolds_going_up() {
         show()
@@ -379,7 +389,6 @@ class ShellScreenshotTest {
         compose.waitForIdle()
         compose.onNodeWithText("Check", useUnmergedTree = true).assertExists()
 
-        // A long swipe: the large app bar takes the first part of it as it collapses.
         compose.onRoot().performTouchInput { swipeUp(startY = centerY + 500f, endY = centerY - 700f) }
         compose.waitForIdle()
         compose.onAllNodesWithText("Check", useUnmergedTree = true).assertCountEquals(0)
@@ -454,13 +463,16 @@ class ShellScreenshotTest {
         }
     }
 
-    /** Opens the settings list page from the drawer, or the rail and permanent drawer where shown. */
+    /**
+     * Opens the settings list page from the drawer, or the rail and permanent drawer where shown.
+     *
+     * Settings opens beside the permanent drawer, which stays.
+     */
     @Test
     @Config(qualifiers = EXPANDED)
     fun beside_the_navigation_an_entry_replaces_the_page_and_a_tab_closes_it() {
         show()
         openSettings()
-        // Settings opened beside the permanent drawer, which stays.
         compose.onNodeWithText("Privacy").assertExists()
         compose.onNodeWithText("Help & feedback").assertExists()
 
@@ -561,6 +573,10 @@ internal data object LicensesKey : NavKey
  * A small app: a searchable-looking home tab of items, an updates tab with a large app bar and a
  * floating action button, a child, a settings list with details, the drawer, the overflow menu and
  * a banner. Its labels reuse the Toolkit's own strings.
+ *
+ * The column holds a small secondary button over the main, extended one.
+ *
+ * One screen declares a button of its own, from inside, as a screen with state would.
  */
 private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_name) {
     tab(HomeKey, CoreUiR.string.search, IconSource.Vector(Icons.Outlined.Search)) {
@@ -571,7 +587,6 @@ private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_nam
         label = NavigationR.string.updates,
         icon = IconSource.Vector(Icons.Outlined.Update),
         topBar = TopBarStyle.Large,
-        // A column: a small secondary button over the main, extended one.
         fabs = {
             listOf(
                 ToolkitFab(
@@ -588,7 +603,6 @@ private val TestGraph: ShellGraph = shellGraph(appTitle = CommonR.string.app_nam
         Rows(prefix = "Update") { name -> ItemKey(name) }
     }
     child<ItemKey>(title = { it.name }) { key ->
-        // One screen declares a button of its own, from inside, as a screen with state would.
         if (key.name == "Item 2") {
             ScaffoldFabs(listOf(ToolkitFab(IconSource.Vector(Icons.Outlined.Info), onClick = {}, label = "Item action")))
         }

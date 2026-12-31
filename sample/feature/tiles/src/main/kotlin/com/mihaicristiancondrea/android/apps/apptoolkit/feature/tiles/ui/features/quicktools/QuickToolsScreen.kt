@@ -153,8 +153,7 @@ fun QuickToolsScreen(
                     val torch = torchState.value
                     LiveToolsUiState(
                         heading = heading.azimuth,
-                        pitch = tilt.pitch,
-                        roll = tilt.roll,
+                        level = tilt.reading,
                         torch = torch.torch,
                     )
                 },

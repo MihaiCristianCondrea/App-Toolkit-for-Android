@@ -26,6 +26,7 @@ import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.InspectorInfo
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.ItemListExposure
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ItemListExposureConstants
 
 /**
  * Counts this element as [item] of [exposure]'s list while at least half of it is on screen:
@@ -60,7 +61,7 @@ private class ExposureNode(
     var item: AnalyticsItem,
 ) : Modifier.Node(), GlobalPositionAwareModifierNode {
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
-        exposure.update(item = item, isVisible = coordinates.visibleFraction() >= ItemListExposure.MIN_VISIBLE_FRACTION)
+        exposure.update(item = item, isVisible = coordinates.visibleFraction() >= ItemListExposureConstants.MIN_VISIBLE_FRACTION)
     }
 
     override fun onDetach() {

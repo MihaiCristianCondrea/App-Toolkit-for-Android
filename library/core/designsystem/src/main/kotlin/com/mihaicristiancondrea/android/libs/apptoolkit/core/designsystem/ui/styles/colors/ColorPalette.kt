@@ -20,9 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.st
 import androidx.compose.material3.ColorScheme
 import androidx.compose.runtime.Immutable
 
-/**
- * Represents a pair of light and dark color schemes that can be injected into the app.
- */
+/** The light and the dark colours of one theme. */
 @Immutable
 data class ColorPalette(
     val lightColorScheme: ColorScheme,

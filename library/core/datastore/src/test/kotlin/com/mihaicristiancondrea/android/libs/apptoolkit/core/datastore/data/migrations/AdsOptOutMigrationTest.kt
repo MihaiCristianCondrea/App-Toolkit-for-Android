@@ -46,7 +46,7 @@ class AdsOptOutMigrationTest {
         assertEquals(true, after[reduceAdsKey])
     }
 
-    // Preserve explicit opt-ins even when the caller supplies a disabled ads default.
+    /** Preserve explicit opt-ins even when the caller supplies a disabled ads default. */
     @Test
     fun `an opted-in install is left alone`() = runTest {
         val before = mutablePreferencesOf(adsKey to true)

@@ -21,10 +21,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.data.excepti
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.data.repositories.TelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.telemetry.models.AnalyticsValue
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.analytics.SettingsAnalytics
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.isRetry
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.di.developerOptionsModule
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.contracts.DeveloperOptionsEvent
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
@@ -42,6 +43,7 @@ import org.koin.dsl.koinApplication
 import org.koin.dsl.module
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertSame
 import kotlin.test.assertTrue
 
 class DeveloperOptionsViewModelTest {
@@ -105,6 +107,24 @@ class DeveloperOptionsViewModelTest {
         }
 
     @Test
+    fun `the app's own entrance is offered only when it has one, and saving it reports no name`() =
+        runTest(context = dispatcherExtension.testDispatcher) {
+            assertNull(viewModel().state.value.ownEntrance)
+
+            val own = EntranceAnimation { _, _ -> }
+            val preferences = object : ShellPreferencesRepository by repository {
+                override val defaults = repository.defaults.copy(entranceStyle = own)
+            }
+            val viewModel = DeveloperOptionsViewModel(preferences = preferences, telemetryRepository = telemetry)
+            assertSame(own, viewModel.state.value.ownEntrance)
+
+            viewModel.onEvent(event = DeveloperOptionsEvent.SetEntranceStyle(value = own))
+            advance()
+            assertEquals(AnalyticsValue.Str(value = "custom"), savedEvents().single().params[SettingsAnalytics.Params.SETTING_VALUE])
+        }
+
+    /** The failure is a crash-report breadcrumb, never an analytics event. */
+    @Test
     fun `a failed save keeps settings and shows an error without a success event, then retries`() =
         runTest(context = dispatcherExtension.testDispatcher) {
             val viewModel = viewModel()
@@ -118,7 +138,6 @@ class DeveloperOptionsViewModelTest {
             assertTrue(viewModel.messages.value.single().isError)
             assertTrue(savedEvents().isEmpty())
             assertEquals(1, telemetry.viewModelErrors.size)
-            // The failure is a crash-report breadcrumb, never an analytics event.
             assertTrue(telemetry.loggedEvents.none { it.name == "vm_op_error" })
             val error = telemetry.failedOperations().single()
             assertEquals("layout", error.attributes[SettingsAnalytics.Params.SETTING])

@@ -17,11 +17,16 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level
 
+import androidx.lifecycle.SavedStateHandle
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.UpDirection
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.FakeSensorRepository
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ReadLevelUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.contracts.LevelToolEvent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.level.models.LevelUnit
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.FakeTelemetryRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.testing.UnconfinedDispatcherExtension
 import kotlin.test.assertEquals
+import kotlin.test.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.extension.RegisterExtension
 
@@ -36,21 +41,35 @@ class LevelToolViewModelTest {
     private val telemetryRepository = FakeTelemetryRepository()
     private val sensors = FakeSensorRepository()
 
+    private fun viewModel(savedState: SavedStateHandle = SavedStateHandle()) = LevelToolViewModel(
+        repository = sensors,
+        readLevel = ReadLevelUseCase(),
+        telemetryRepository = telemetryRepository,
+        savedStateHandle = savedState,
+    )
+
     @Test
     fun `closing the level stops its sensor`() {
-        val viewModel = LevelToolViewModel(
-            repository = sensors,
-            telemetryRepository = telemetryRepository,
-        )
+        val viewModel = viewModel()
 
         viewModel.onEvent(LevelToolEvent.Open)
         viewModel.onEvent(LevelToolEvent.StartSensor)
-        sensors.orientation.tryEmit(12f to -4f)
-        assertEquals(12f, viewModel.state.value.pitch)
-        assertEquals(-4f, viewModel.state.value.roll)
+        sensors.up.tryEmit(UpDirection(x = -0.5f, y = 0f, z = 0.866f))
+        assertEquals(30f, viewModel.state.value.reading.side, 0.01f)
+        assertTrue(viewModel.state.value.reading.frontLevel)
 
         viewModel.onEvent(LevelToolEvent.Dismiss)
 
         assertEquals(0, sensors.subscriptionCount)
+    }
+
+    @Test
+    fun `the picked unit stays when Android restores the app`() {
+        val savedState = SavedStateHandle()
+
+        viewModel(savedState).onEvent(LevelToolEvent.UnitSelected(unit = LevelUnit.Imperial))
+
+        assertEquals(LevelUnit.Imperial, viewModel(savedState).state.value.unit)
+        assertEquals(LevelUnit.Degrees, viewModel().state.value.unit)
     }
 }

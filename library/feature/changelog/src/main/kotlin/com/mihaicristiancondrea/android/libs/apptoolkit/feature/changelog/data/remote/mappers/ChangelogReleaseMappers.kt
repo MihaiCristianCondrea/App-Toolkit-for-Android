@@ -17,20 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.mappers
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.constants.ChangelogPatternConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.models.ChangelogRelease
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.markdownHeadings
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.splitAtThematicBreaks
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.changelog.data.remote.converters.trimReleaseMarkdown
-
-private val date = Regex(pattern = """[A-Za-z]+[\t ]+\d{1,2},[\t ]+\d{4}""")
-private val versionHeading = Regex(
-    pattern = """(?:Version[\t ]+|v)?\[?(\d[^ \t\]]*)]?(?:[\t ]+[-:(].*|[\t ]*:.*)?""",
-    option = RegexOption.IGNORE_CASE,
-)
-private val versionLine = Regex(
-    pattern = """\*\*Version:\*\*[\t ]+(.+)""",
-    option = RegexOption.IGNORE_CASE,
-)
 
 /**
  * Maps raw changelog Markdown into releases in document order and marks exact matches for
@@ -47,7 +38,7 @@ internal fun String.toChangelogReleases(currentVersion: String): List<ChangelogR
         val isUnreleased = title
             .removeSurrounding(prefix = "[", suffix = "]")
             .equals(other = "Unreleased", ignoreCase = true)
-        val isRelease = date.matches(input = title) || versionHeading.matches(input = title) || isUnreleased
+        val isRelease = ChangelogPatternConstants.DATE.matches(input = title) || ChangelogPatternConstants.VERSION_HEADING.matches(input = title) || isUnreleased
         val isWithinReleaseLevel = (releaseLevel == null) || (level <= releaseLevel)
         if (isRelease && isWithinReleaseLevel) {
             boundaries += index
@@ -94,12 +85,12 @@ internal fun String.toChangelogReleases(currentVersion: String): List<ChangelogR
             .firstOrNull { it.isNotBlank() }
             ?.trim()
             .orEmpty()
-        val versionMetadata = versionLine.matchEntire(input = metadata)
+        val versionMetadata = ChangelogPatternConstants.VERSION_LINE.matchEntire(input = metadata)
         val listedVersions = versionMetadata?.groupValues?.get(1)
             ?.split(',')
             ?.map { it.trim().removeSurrounding(delimiter = "`") }
             .orEmpty()
-        val titleVersion = versionHeading.matchEntire(input = titles[index])?.groupValues?.get(1)
+        val titleVersion = ChangelogPatternConstants.VERSION_HEADING.matchEntire(input = titles[index])?.groupValues?.get(1)
         val current = currentVersion.isNotBlank() &&
             (listedVersions + listOfNotNull(titleVersion)).any {
                 it.equals(other = currentVersion.trim(), ignoreCase = true)

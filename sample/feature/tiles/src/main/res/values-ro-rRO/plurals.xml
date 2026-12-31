@@ -28,4 +28,10 @@
         <item quantity="other">%d de persoane</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s cifră</item>
+        <item quantity="few">%1$s cifre</item>
+        <item quantity="other">%1$s de cifre</item>
+    </plurals>
+
 </resources>

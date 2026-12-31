@@ -43,6 +43,14 @@ sealed interface NativeAdPresentation {
     data object BarRow : NativeAdPresentation
 
     /**
+     * A group of its own for a page made of titled groups: the disclosure label is the group's title,
+     * with AdChoices at its end, over a tile with the icon, the headline, the body and the CTA. It has
+     * no advertiser line. The tile is the ad's own surface, so `TitledNativeAd` places it without a
+     * container.
+     */
+    data object TitledGroup : NativeAdPresentation
+
+    /**
      * One row of a grouped grid: icon badge, headline, the disclosure chip inline with the body,
      * advertiser, and a trailing CTA, all on a single row, so the ad is no taller than the cells
      * it sits between.

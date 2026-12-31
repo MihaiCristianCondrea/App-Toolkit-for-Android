@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Numaralı liste</string>
     <string name="markdown_format_quote">Alıntı</string>
     <string name="markdown_supported">Markdown destekleniyor</string>
+    <string name="nothing_found">Hiçbir şey bulunamadı</string>
     <string name="onboarding_theme_dark_desc">Gözleri yormaz.</string>
     <string name="onboarding_theme_light_desc">Parlak ve enerjik.</string>
     <string name="onboarding_theme_system_desc">Cihazınızla eşleşir.</string>

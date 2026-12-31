@@ -28,21 +28,16 @@ class DiceRollToolTest {
 
     @Test
     fun `targetAnglesFor returns expected rotations for each dice value`() {
-        // 1 -> Top visible
         assertEquals(-90f to 0f, targetAnglesFor(1))
-        // 2 -> Front visible
         assertEquals(0f to 0f, targetAnglesFor(2))
-        // 3 -> Right visible
         assertEquals(0f to -90f, targetAnglesFor(3))
-        // 4 -> Left visible
         assertEquals(0f to 90f, targetAnglesFor(4))
-        // 5 -> Back visible
         assertEquals(0f to 180f, targetAnglesFor(5))
-        // 6 -> Bottom visible
         assertEquals(90f to 0f, targetAnglesFor(6))
         assertEquals(0f to 0f, targetAnglesFor(7))
     }
 
+    /** Opposite faces of a standard die add up to seven. */
     @Test
     fun `ConstantFaceNumbers mapping is stable and follows standard dice layout`() {
         assertEquals(1, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Top])
@@ -52,7 +47,6 @@ class DiceRollToolTest {
         assertEquals(3, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Right])
         assertEquals(4, DiceCubeConstants.FACE_NUMBERS[DiceCubeFace.Left])
 
-        // Verify opposite faces sum to 7 (standard dice)
         assertEquals(
             7,
             DiceCubeConstants.FACE_NUMBERS.getValue(DiceCubeFace.Top) + DiceCubeConstants.FACE_NUMBERS.getValue(

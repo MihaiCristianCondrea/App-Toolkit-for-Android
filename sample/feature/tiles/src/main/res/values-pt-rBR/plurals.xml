@@ -28,4 +28,10 @@
         <item quantity="other">%d pessoas</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s dígito</item>
+        <item quantity="many">%1$s de dígitos</item>
+        <item quantity="other">%1$s dígitos</item>
+    </plurals>
+
 </resources>

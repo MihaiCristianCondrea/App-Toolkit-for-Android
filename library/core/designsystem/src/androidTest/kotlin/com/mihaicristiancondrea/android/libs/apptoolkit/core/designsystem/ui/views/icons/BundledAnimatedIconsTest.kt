@@ -29,8 +29,8 @@ import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.R
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconReplayMode
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.icons.IconSource
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
@@ -58,7 +58,6 @@ class BundledAnimatedIconsTest(private val resource: Int, private val mode: Icon
             val resting = node.captureToImage().asAndroidBitmap()
             rule.runOnIdle { clicks.intValue++ }
             var changed = false
-            // Include the delayed clock morph as well as the short grid/check animations.
             for (step in listOf(160L, 340L, 400L)) {
                 rule.mainClock.advanceTimeBy(step)
                 val frame = node.captureToImage().asAndroidBitmap()

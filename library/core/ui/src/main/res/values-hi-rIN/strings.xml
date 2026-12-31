@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">क्रमांकित सूची</string>
     <string name="markdown_format_quote">उद्धरण</string>
     <string name="markdown_supported">Markdown समर्थित है</string>
+    <string name="nothing_found">कुछ नहीं मिला</string>
     <string name="onboarding_theme_dark_desc">आंखों के लिए आसान।</string>
     <string name="onboarding_theme_light_desc">उज्ज्वल और ऊर्जावान।</string>
     <string name="onboarding_theme_system_desc">आपके डिवाइस से मेल खाता है।</string>

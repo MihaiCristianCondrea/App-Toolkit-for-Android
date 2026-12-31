@@ -39,24 +39,28 @@ import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.analytics.LocalToolSearchWorkspace
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.mappers.accent
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTile
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.models.ToolkitTileCategory
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.searchTools
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.transformers.suggestTools
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.TileIconBadge
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.ToolkitToolBottomSheet
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.views.catalog.ToolWorkspace
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.Loadable
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.ScreenStateHandler
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
+import com.mihaicristiancondrea.android.libs.apptoolkit.integration.ads.ui.states.rememberNativeAdCache
 import kotlinx.collections.immutable.ImmutableList
+import kotlinx.collections.immutable.toImmutableList
 
 /**
  * Shows the workspace [overview] for a blank [query], retaining its saveable UI state across
  * searches. Active queries use the available [catalogue] and open tools in the current [workspace].
+ * A query that finds nothing offers the tools it misspells and the tab's own [workspaceTools].
  * [onEvent] handles catalogue retries and Quick Settings requests.
  */
 @Composable
@@ -64,12 +68,14 @@ internal fun ToolWorkspaceSearch(
     query: String,
     catalogue: Loadable<ImmutableList<ToolkitTileCategory>>,
     workspace: String,
+    workspaceTools: List<String>,
     padding: PaddingValues,
     onEvent: (ToolkitTilesEvent) -> Unit,
     onAddPaintChipsWidget: (() -> Boolean)? = null,
     overview: @Composable () -> Unit,
 ) {
     val overviewState = rememberSaveableStateHolder()
+    val adCache = rememberNativeAdCache()
     if (query.isBlank()) {
         overviewState.SaveableStateProvider(key = "overview", content = overview)
         return
@@ -90,21 +96,33 @@ internal fun ToolWorkspaceSearch(
         val keyboard = LocalSoftwareKeyboardController.current
         var openedId by rememberSaveable { mutableStateOf<String?>(null) }
 
-        ToolWorkspace(
-            padding = padding,
-            modifier = Modifier.testTag("workspace_search_results"),
-        ) {
-            if (results.isEmpty()) {
-                Text(text = stringResource(id = R.string.tiles_filter_empty))
-            } else {
+        fun open(tile: ToolkitTile) {
+            focusManager.clearFocus()
+            keyboard?.hide()
+            openedId = tile.id
+        }
+
+        if (results.isEmpty()) {
+            ToolSearchNothingFound(
+                query = query,
+                tools = remember(ready.value, query, workspaceTools, resources, locales) {
+                    ready.value.suggestTools(query = query, workspaceTools = workspaceTools, text = resources::getString)
+                        .toImmutableList()
+                },
+                padding = padding,
+                adCache = adCache,
+                onOpen = ::open,
+                modifier = Modifier.testTag("workspace_search_results"),
+            )
+        } else {
+            ToolWorkspace(
+                padding = padding,
+                modifier = Modifier.testTag("workspace_search_results"),
+            ) {
                 Column(verticalArrangement = Arrangement.spacedBy(space = MaterialTheme.spacing.extraSmall)) {
                     results.forEachIndexed { index, tile ->
                         SegmentedListItem(
-                            onClick = {
-                                focusManager.clearFocus()
-                                keyboard?.hide()
-                                openedId = tile.id
-                            },
+                            onClick = { open(tile) },
                             shapes = PreferenceItemDefaults.segmentedShapes(index = index, count = results.size),
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -118,7 +136,7 @@ internal fun ToolWorkspaceSearch(
             }
         }
 
-        val opened = results.firstOrNull { it.id == openedId }
+        val opened = ready.value.flatMap { category -> category.tiles }.firstOrNull { it.id == openedId }
         if (opened != null) {
             CompositionLocalProvider(LocalToolSearchWorkspace provides workspace) {
                 ToolkitToolBottomSheet(

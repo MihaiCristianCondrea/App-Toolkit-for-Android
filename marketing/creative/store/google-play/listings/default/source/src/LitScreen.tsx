@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { cancelRender, continueRender, delayRender, staticFile } from "remotion";
 import { mount, setup } from "./kit";
-import { PALETTE } from "./theme";
+import { THEME, type Theme } from "./theme";
 
 export type PixelFinish = "obsidian" | "porcelain" | "hazel" | "rose-quartz";
 
@@ -53,7 +53,7 @@ const injectFrameStyle = (frameEl: DeviceFrameElement) => {
 
 // One-time setup: the kit's fonts, Material Web and the asset base Remotion serves public/ from.
 const assetBase = staticFile("fonts/GoogleSansFlex.ttf").replace("fonts/GoogleSansFlex.ttf", "");
-export const ready = setup({ assetBase, marketingAssetBase: `${assetBase}material-next/`, palette: PALETTE, theme: "light" })
+export const ready = setup({ assetBase, marketingAssetBase: `${assetBase}material-next/`, palette: THEME.palette, theme: "light" })
   .then(() => document.fonts.ready);
 
 /** Holds the still until the kit's fonts are loaded, for compositions that draw text of their own. */
@@ -64,17 +64,24 @@ export const useFonts = () => {
   }, []);
 };
 
+/** `root` and every open shadow root under it. */
+const rootsOf = (root: ParentNode): ParentNode[] =>
+  [root, ...Array.from(root.querySelectorAll("*")).flatMap((el) => (el.shadowRoot ? rootsOf(el.shadowRoot) : []))];
+
 /** Decodes every `<img>` under `root`, including inside open shadow roots (`mnw-device-frame` renders the 3D Pixel to an `<img>`). */
-const decodeImages = async (root: ParentNode) => {
-  const imgs: HTMLImageElement[] = [];
-  const walk = (node: ParentNode) => {
-    for (const el of Array.from(node.querySelectorAll("*"))) {
-      if (el instanceof HTMLImageElement) imgs.push(el);
-      if (el.shadowRoot) walk(el.shadowRoot);
-    }
-  };
-  walk(root);
-  await Promise.all(imgs.map((img) => img.decode().catch(() => undefined)));
+const decodeImages = (root: ParentNode) =>
+  Promise.all(rootsOf(root).flatMap((r) => Array.from(r.querySelectorAll("img"))).map((img) => img.decode().catch(() => undefined)));
+
+/**
+ * Takes every entrance under `root` to its end. A sheet that still slides in would stand at another height in every
+ * render, and Chrome leaves parts of the tablet's frame out behind a layer that moves.
+ */
+const finishEntrances = async (root: Element) => {
+  await new Promise((resolve) => requestAnimationFrame(resolve));
+  rootsOf(root)
+    .flatMap((r) => (r instanceof ShadowRoot ? r.getAnimations() : (r as Element).getAnimations({ subtree: true })))
+    .filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime))
+    .forEach((a) => a.finish());
 };
 
 /**
@@ -84,6 +91,8 @@ const decodeImages = async (root: ParentNode) => {
 export const LitScreen: React.FC<{
   id: string;
   state?: Record<string, unknown>;
+  /** The palette and the mode the screen is drawn in. */
+  theme: Theme;
   frame?: boolean;
   window?: string | WindowSpec;
   yaw?: number;
@@ -91,16 +100,18 @@ export const LitScreen: React.FC<{
   perspective?: number;
   finish?: PixelFinish;
   style?: React.CSSProperties;
-}> = ({ id, state = {}, frame = true, window = "phone", yaw = 0, pitch = 0, perspective, finish = "obsidian", style }) => {
+}> = ({ id, state = {}, theme, frame = true, window = "phone", yaw = 0, pitch = 0, perspective, finish = "obsidian", style }) => {
   const ref = useRef<HTMLDivElement>(null);
   const key = JSON.stringify(state);
   const winKey = typeof window === "string" ? window : JSON.stringify(window);
+  const { palette, dark } = theme;
   useLayoutEffect(() => {
     const handle = delayRender(`Rendering ${id}`);
+    ref.current!.dataset.theme = dark ? "dark" : "light";
     const resolvedWindow = typeof window === "string" ? window : JSON.parse(winKey);
     ready
       // No-op navigation: a still never follows a tap. Screenshots never show ads.
-      .then(() => mount(ref.current!, id, { go: () => {}, set: () => {}, ...JSON.parse(key) }, { frame, window: resolvedWindow as string, palette: PALETTE, showAds: false }))
+      .then(() => mount(ref.current!, id, { go: () => {}, set: () => {}, ...JSON.parse(key) }, { frame, window: resolvedWindow as string, palette, showAds: false }))
       .then(async () => {
         const frameEl = ref.current?.querySelector("mnw-device-frame") as DeviceFrameElement | null;
         if (frameEl) {
@@ -122,8 +133,9 @@ export const LitScreen: React.FC<{
           injectFrameStyle(frameEl);
         }
         await decodeImages(ref.current!);
+        await finishEntrances(ref.current!);
       })
       .then(() => continueRender(handle), cancelRender);
-  }, [id, key, frame, winKey, yaw, pitch, perspective, finish]);
+  }, [id, key, palette, dark, frame, winKey, yaw, pitch, perspective, finish]);
   return <div ref={ref} style={style} />;
 };

@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.R
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.DigitCount
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.contracts.ToolkitTilesEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.effects.RequestQuickSettingsTileEffect
@@ -47,6 +48,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.CounterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.contracts.CounterToolEvent
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.counter.states.CounterToolUiState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.DigitCounterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.constants.MeasureWorkspaceConstants
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.measure.views.MeasureSectionWidgets
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.protractor.ProtractorToolViewModel
@@ -112,11 +114,13 @@ fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
     val counter: CounterToolViewModel = koinViewModel()
     val bill: BillSplitterToolViewModel = koinViewModel()
     val converter: UnitConverterToolViewModel = koinViewModel()
+    val digitCounter: DigitCounterToolViewModel = koinViewModel()
     val reaction: ReactionTestToolViewModel = koinViewModel()
     val protractor: ProtractorToolViewModel = koinViewModel()
     val count by counter.state.collectAsStateWithLifecycle()
     val split by bill.state.collectAsStateWithLifecycle()
     val conversion by converter.state.collectAsStateWithLifecycle()
+    val digitCount by digitCounter.state.collectAsStateWithLifecycle()
     val reflex by reaction.state.collectAsStateWithLifecycle()
     val angle by protractor.state.collectAsStateWithLifecycle()
     val query = LocalShellSearch.current?.query.orEmpty()
@@ -131,6 +135,7 @@ fun MeasureScreen(onAddPaintChipsWidget: (() -> Boolean)? = null) {
             contentPadding = contentPadding(),
             bill = split,
             converter = conversion,
+            digits = digitCount.digits,
             reaction = reflex,
             searchQuery = query,
             onCounter = counter::onEvent,
@@ -154,6 +159,7 @@ internal fun MeasureScreenContent(
     contentPadding: PaddingValues,
     bill: BillSplitterToolUiState = BillSplitterToolUiState(),
     converter: UnitConverterToolUiState = UnitConverterToolUiState(),
+    digits: DigitCount = DigitCount(),
     reaction: ReactionTestToolUiState = ReactionTestToolUiState(),
     searchQuery: String = "",
     onCounter: (CounterToolEvent) -> Unit = {},
@@ -180,6 +186,7 @@ internal fun MeasureScreenContent(
             query = searchQuery,
             catalogue = searchCatalogue,
             workspace = MeasureWorkspaceConstants.MEASURE_WORKSPACE,
+            workspaceTools = MeasureWorkspaceConstants.TOOL_IDS,
             padding = contentPadding,
             onEvent = onCatalogueEvent,
             onAddPaintChipsWidget = onAddPaintChipsWidget,
@@ -205,6 +212,7 @@ internal fun MeasureScreenContent(
                                     counterState = counterState,
                                     bill = bill,
                                     converter = converter,
+                                    digits = digits,
                                     reaction = reaction,
                                     protractorAngle = protractorAngle,
                                     locale = locale,

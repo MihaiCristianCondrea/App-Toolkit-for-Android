@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.shell.chrome.ShellFrameState
+import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.states.ShellFrameState
 
 /** The frame around the displays, for the chrome inside them; null outside `ShellHost`. */
 internal val LocalShellFrame = staticCompositionLocalOf<ShellFrameState?> { null }

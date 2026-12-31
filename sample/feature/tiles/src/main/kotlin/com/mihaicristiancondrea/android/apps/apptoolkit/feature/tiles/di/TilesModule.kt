@@ -37,6 +37,8 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repos
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.DefaultRulerRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.WaterEjectRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ControlTorchUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.CountDigitsUseCase
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.ReadLevelUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.usecases.SplitBillUseCase
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.BreathingRepository
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.repositories.CounterRepository
@@ -66,6 +68,7 @@ import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.feature
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.reactiontest.ReactionTestToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.ruler.RulerToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.ToolkitTilesViewModel
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.digitcounter.DigitCounterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.features.unitconverter.UnitConverterToolViewModel
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.states.ToolReviewReadiness
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.datastore.di.constants.DataStoreQualifiers
@@ -153,6 +156,8 @@ val tilesModule: Module = module {
         )
     }
     single { ConvertUnitUseCase() }
+    single { CountDigitsUseCase() }
+    single { ReadLevelUseCase() }
     single<RulerRepository> { DefaultRulerRepository(preferences = get()) }
     viewModel {
         UnitConverterToolViewModel(
@@ -200,6 +205,14 @@ val tilesModule: Module = module {
         )
     }
     viewModel {
+        DigitCounterToolViewModel(
+            countDigits = get(),
+            telemetryRepository = get(),
+            savedStateHandle = get(),
+            reviewReadiness = get(),
+        )
+    }
+    viewModel {
         CompassToolViewModel(
             repository = get(),
             telemetryRepository = get(),
@@ -209,7 +222,9 @@ val tilesModule: Module = module {
     viewModel {
         LevelToolViewModel(
             repository = get(),
+            readLevel = get(),
             telemetryRepository = get(),
+            savedStateHandle = get(),
             reviewReadiness = get(),
         )
     }

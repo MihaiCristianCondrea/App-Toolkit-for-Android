@@ -7,7 +7,7 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigatorKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalArticleTopBarHostKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellGraphKt;
@@ -47,7 +47,6 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/layout/Sh
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ShellTransitions;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder$Companion;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DrawerBuilder;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraph;
@@ -72,10 +71,10 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/ThemeSettingsScreen;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ArticleTopBarHost;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ArticleTopBarHostKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/BesideNavigationTitleMotion;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/FrameScrollTint;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ShellSearch;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$WhenMappings;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;
@@ -85,10 +84,10 @@ Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/Sh
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ShellMotionKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/modifiers/BesideNavigationTitleKt;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt$BackMotionLayer$lambda$1$0$$inlined$onDispose$1;
+Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailSceneStrategy;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionScene;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt$BackMotionLayer$lambda$0$0$$inlined$onDispose$1;
-Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneStrategy;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/PageScene;
 Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/PageSceneStrategy;
@@ -120,6 +119,7 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/Lo
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalPaneRoleKt;->LocalPaneRole$lambda$0()Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/PaneRole;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalPaneRoleKt;->getLocalPaneRole()Landroidx/compose/runtime/ProvidableCompositionLocal;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;->EMPHASIZED$lambda$0$1(Landroid/view/animation/PathInterpolator;F)F
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;->getBACK_GESTURE()Landroidx/compose/animation/core/Easing;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/IsTopLevelPageKt;->isTopLevelPage(Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Z
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/ShellBackHandlerKt$ShellBackHandler$1$1;-><init>(Landroidx/compose/runtime/MutableState;Lkotlin/coroutines/Continuation;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/ShellBackHandlerKt$ShellBackHandler$1$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
@@ -146,6 +146,7 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;->equals(Ljava/lang/Object;)Z
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;->values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraph;->contains(Landroidx/navigation3/runtime/NavKey;)Z
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraph;->isInNavigation(Landroidx/navigation3/runtime/NavKey;)Z
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/ShellGraph;->transitionOf(Landroidx/navigation3/runtime/NavKey;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/layout/ShellLayoutMode;)Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/AboutScreen;-><clinit>()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/keys/AboutScreen;-><init>()V
@@ -173,8 +174,6 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/A
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->drift(I)I
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->open$lambda$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;I)I
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->open$lambda$1(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;I)I
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;->access$decelerate(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;F)F
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;->decelerate(F)F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$commit$1$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Lkotlin/jvm/internal/Ref$FloatRef;Lkotlin/coroutines/Continuation;)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$commit$1$1;->create(Ljava/lang/Object;Lkotlin/coroutines/Continuation;)Lkotlin/coroutines/Continuation;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$commit$1$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
@@ -206,6 +205,7 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/C
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->finishNow()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->fling()F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->full()Landroidx/compose/ui/geometry/Rect;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getBesideNavigation()Z
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getClosingGone()Z
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getDurationScale()F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getGestureProgress()F
@@ -223,7 +223,9 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/C
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->setTouchY(F)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->start-cSwnlzA(Landroidx/navigationevent/NavigationEvent;Ljava/lang/Object;J)V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->yOffset(Landroidx/compose/ui/geometry/Rect;)F
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotionKt;->access$decelerate(F)F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotionKt;->access$lerp(Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;F)Landroidx/compose/ui/geometry/Rect;
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotionKt;->decelerate(F)F
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotionKt;->lerp(Landroidx/compose/ui/geometry/Rect;Landroidx/compose/ui/geometry/Rect;F)Landroidx/compose/ui/geometry/Rect;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ScreenTransitions;->back$default(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ScreenTransitions;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;ZILjava/lang/Object;)Landroidx/compose/animation/ContentTransform;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ScreenTransitions;->back(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;Z)Landroidx/compose/animation/ContentTransform;
@@ -233,9 +235,10 @@ PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/T
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;->between$lambda$1(II)I
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;->between(Z)Landroidx/compose/animation/ContentTransform;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;->duration(I)I
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt$BackMotionLayer$lambda$1$0$$inlined$onDispose$1;->dispose()V
+PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;->BackMotionLayer$lambda$3(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;ILandroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailScene$DetailPlaceholderKey;-><clinit>()V
 PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailScene$DetailPlaceholderKey;-><init>()V
-PLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt$BackMotionLayer$lambda$0$0$$inlined$onDispose$1;->dispose()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/data/models/ShellCapabilities;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/data/models/ShellCapabilities;-><init>(IIZZZZZZZZ)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/data/models/ShellCapabilities;->equals(Ljava/lang/Object;)Z
@@ -252,7 +255,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDispla
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt$ShellNavDisplay$7$1;->invokeSuspend(Ljava/lang/Object;)Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay$lambda$11(Landroidx/navigation3/scene/SceneState;Landroidx/navigationevent/compose/NavigationEventState;Lkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;I)Lkotlin/Unit;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay$lambda$16$0(Landroidx/compose/runtime/MutableState;Landroidx/compose/ui/unit/IntSize;)Lkotlin/Unit;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay$lambda$3$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ShellMotion;Z)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay$lambda$3$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ShellMotion;ZZ)Lkotlin/Unit;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay$lambda$7(Landroidx/compose/runtime/MutableState;J)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavDisplayKt;->ShellNavDisplay(Ljava/util/List;Ljava/util/List;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function1;Lkotlin/jvm/functions/Function0;ZLkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;II)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;-><clinit>()V
@@ -260,6 +263,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getCurrentKey()Landroidx/navigation3/runtime/NavKey;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getCurrentTabIndex()I
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getCurrentTabStack()Ljava/util/List;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getPageInTabPlace()Landroidx/navigation3/runtime/NavKey;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getPages()Ljava/util/List;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->getTabsInUse()Ljava/util/List;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/ShellNavigator;->isShowingChild()Z
@@ -274,8 +278,8 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/L
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalArticleTopBarHostKt;->getLocalArticleTopBarHost()Landroidx/compose/runtime/ProvidableCompositionLocal;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationKt;->getLocalBesideNavigation()Landroidx/compose/runtime/ProvidableCompositionLocal;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;-><clinit>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTransitionsKt;->getLocalBesideNavigationTransitions()Landroidx/compose/runtime/ProvidableCompositionLocal;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalBesideNavigationTitleMotionKt;->getLocalBesideNavigationTitleMotion()Landroidx/compose/runtime/ProvidableCompositionLocal;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt$LocalShellCapabilities$1;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalShellCapabilitiesKt;-><clinit>()V
@@ -295,9 +299,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/L
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/compositions/LocalTopBarScrollModeKt;->getLocalTopBarScrollMode()Landroidx/compose/runtime/ProvidableCompositionLocal;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;-><init>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;->getDISPLAY_BOUNDS_MARGIN-D9Ej5fM()F
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;->getEMPHASIZED()Landroidx/compose/animation/core/Easing;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/constants/ActivityMotionConstants;->getENTERING_START_OFFSET-D9Ej5fM()F
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/DeviceCornerShapeKt;->rememberDeviceCornerShape$radius(Landroidx/core/view/WindowInsetsCompat;I)I
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/DeviceCornerShapeKt;->rememberDeviceCornerShape(ZLandroidx/compose/runtime/Composer;II)Landroidx/compose/ui/graphics/Shape;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/effects/FollowScrollWithFrameTintKt;->FollowScrollWithFrameTint(ZLkotlin/jvm/functions/Function0;Landroidx/compose/runtime/Composer;II)V
@@ -372,8 +374,8 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destina
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo$Key;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo$Key;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;-><clinit>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/DestinationKind;ILcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/PaneRole;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;)V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/DestinationKind;ILcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/PaneRole;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/DestinationKind;ILcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/PaneRole;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;Z)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/DestinationKind;ILcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/PaneRole;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;->getKind()Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/destinations/DestinationKind;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;->getTabIndex()I
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/entries/ShellEntryInfo;->getTransition()Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/ScreenTransition;
@@ -428,8 +430,6 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;->$values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;-><init>(Ljava/lang/String;I)V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder$Companion;-><init>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder;->action$default(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/navigation/DeepLinkBuilder;Ljava/lang/String;Ljava/lang/String;Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)V
@@ -513,6 +513,8 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/Article
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ArticleTopBarHost;->isDeclared()Z
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ArticleTopBarHostKt;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ArticleTopBarHostKt;->access$getNeverCompact$p()Lkotlin/jvm/functions/Function0;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/BesideNavigationTitleMotion;-><clinit>()V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/BesideNavigationTitleMotion;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/FrameScrollTint;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/FrameScrollTint;-><init>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/states/ShellSearch;-><clinit>()V
@@ -526,8 +528,6 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->fade()Landroidx/compose/animation/core/FiniteAnimationSpec;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->motion()Landroidx/compose/animation/core/FiniteAnimationSpec;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ActivityTransitions;->open()Landroidx/compose/animation/ContentTransform;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;-><init>()V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Companion;-><init>(Lkotlin/jvm/internal/DefaultConstructorMarker;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;->$values()[Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;-><init>(Ljava/lang/String;I)V
@@ -538,6 +538,7 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getClosingKey()Ljava/lang/Object;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->getPhase()Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion$Phase;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->scrimAlpha()F
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->setBesideNavigation(Z)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->setDarkTheme(Z)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->setDurationScale(F)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;->setMirrorRightEdge(Z)V
@@ -556,7 +557,12 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ShellMotionKt;->rememberShellMotion(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;FZLandroidx/compose/runtime/Composer;II)Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/ShellMotion;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/TabTransitions;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/models/motion/TabTransitionStyle;FI)V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/modifiers/BesideNavigationTitleKt;->besideNavigationTitle(Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/modifiers/BesideNavigationTitleKt;->besideNavigationTitle(Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/Modifier;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt$BackMotionLayer$lambda$1$0$$inlined$onDispose$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;)V
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;->BackMotionLayer$lambda$1$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Landroidx/compose/runtime/DisposableEffectScope;)Landroidx/compose/runtime/DisposableEffectResult;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;->BackMotionLayer$lambda$2$0$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;->BackMotionLayer$lambda$2$2$0(Ljava/lang/Object;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Landroidx/compose/ui/graphics/drawscope/DrawScope;)Lkotlin/Unit;
+SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/BackMotionLayerKt;->BackMotionLayer(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailSceneStrategy;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailSceneStrategy;-><init>(ZZ)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/ListDetailSceneStrategy;-><init>(ZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -571,12 +577,6 @@ SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/M
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionScene;->getMetadata()Ljava/util/Map;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionScene;->getPreviousEntries()Ljava/util/List;
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionScene;->hashCode()I
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt$BackMotionLayer$lambda$0$0$$inlined$onDispose$1;-><init>(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;)V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;->BackMotionLayer$lambda$0$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Landroidx/compose/runtime/DisposableEffectScope;)Landroidx/compose/runtime/DisposableEffectResult;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;->BackMotionLayer$lambda$1$0$0(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Landroidx/compose/ui/graphics/Shape;Landroidx/compose/ui/graphics/GraphicsLayerScope;)Lkotlin/Unit;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;->BackMotionLayer$lambda$1$2$0(Ljava/lang/Object;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Landroidx/compose/ui/graphics/drawscope/DrawScope;)Lkotlin/Unit;
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;->BackMotionLayer(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
-SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneKt;->access$BackMotionLayer(Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;Ljava/lang/Object;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneStrategy;-><clinit>()V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneStrategy;-><init>(Landroidx/navigation3/scene/SceneStrategy;Lcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/styles/motion/CrossActivityBackMotion;)V
 SPLcom/mihaicristiancondrea/android/libs/apptoolkit/navigation/ui/views/scenes/MotionSceneStrategy;->calculateScene(Landroidx/navigation3/scene/SceneStrategyScope;Ljava/util/List;)Landroidx/navigation3/scene/Scene;

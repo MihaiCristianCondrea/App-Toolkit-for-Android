@@ -17,11 +17,13 @@
 
 package com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile
 
+import android.os.SystemClock
 import androidx.benchmark.macro.BaselineProfileMode
 import androidx.benchmark.macro.CompilationMode
 import androidx.benchmark.macro.FrameTimingMetric
 import androidx.benchmark.macro.junit4.MacrobenchmarkRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.mihaicristiancondrea.android.apps.apptoolkit.baselineprofile.constants.AppJourneyConstants
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -47,8 +49,16 @@ class ScrollingBenchmarks {
         CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
     )
 
+    @Test
+    fun bubbleLevelWithoutProfile() = bubbleLevel(CompilationMode.None())
+
+    @Test
+    fun bubbleLevelWithProfile() = bubbleLevel(
+        CompilationMode.Partial(baselineProfileMode = BaselineProfileMode.Require),
+    )
+
     private fun catalog(compilation: CompilationMode) = rule.measureRepeated(
-        packageName = TARGET_PACKAGE,
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         metrics = listOf(FrameTimingMetric()),
         compilationMode = compilation,
         iterations = 5,
@@ -60,8 +70,9 @@ class ScrollingBenchmarks {
         scrollCatalog()
     }
 
-    private fun navigationAndSheets(compilation: CompilationMode) = rule.measureRepeated(
-        packageName = TARGET_PACKAGE,
+    /** The level redraws with every movement of the phone, so its sheet is watched for a while after it opens. */
+    private fun bubbleLevel(compilation: CompilationMode) = rule.measureRepeated(
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
         metrics = listOf(FrameTimingMetric()),
         compilationMode = compilation,
         iterations = 5,
@@ -70,9 +81,24 @@ class ScrollingBenchmarks {
             awaitCatalog()
         },
     ) {
-        openTab(tabIndex = TAB_MEASURE, workspaceTag = WORKSPACE_MEASURE)
-        scrollWorkspace(workspaceTag = WORKSPACE_MEASURE, flings = 2)
-        openAndCloseTool(workspaceTag = WORKSPACE_MEASURE, toolId = TOOL_UNIT_CONVERTER)
-        openTab(tabIndex = TAB_QUICK_TOOLS, workspaceTag = WORKSPACE_QUICK_TOOLS)
+        openTool(workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS, toolId = AppJourneyConstants.TOOL_BUBBLE_LEVEL)
+        SystemClock.sleep(AppJourneyConstants.LIVE_TOOL_WATCH_MS)
+        closeTool(toolId = AppJourneyConstants.TOOL_BUBBLE_LEVEL)
+    }
+
+    private fun navigationAndSheets(compilation: CompilationMode) = rule.measureRepeated(
+        packageName = AppJourneyConstants.TARGET_PACKAGE,
+        metrics = listOf(FrameTimingMetric()),
+        compilationMode = compilation,
+        iterations = 5,
+        setupBlock = {
+            startActivityAndWait()
+            awaitCatalog()
+        },
+    ) {
+        openTab(tabIndex = AppJourneyConstants.TAB_MEASURE, workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE)
+        scrollWorkspace(workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE, flings = 2)
+        openAndCloseTool(workspaceTag = AppJourneyConstants.WORKSPACE_MEASURE, toolId = AppJourneyConstants.TOOL_UNIT_CONVERTER)
+        openTab(tabIndex = AppJourneyConstants.TAB_QUICK_TOOLS, workspaceTag = AppJourneyConstants.WORKSPACE_QUICK_TOOLS)
     }
 }

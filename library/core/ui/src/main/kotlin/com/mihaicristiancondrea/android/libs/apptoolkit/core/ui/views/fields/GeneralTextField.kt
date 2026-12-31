@@ -15,8 +15,6 @@
  * along with this program. If not, see <https://www.gnu.org/licenses/>.
  */
 
-@file:Suppress("DEPRECATION")
-
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields
 
 import androidx.compose.foundation.layout.Arrangement
@@ -53,6 +51,12 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.toTextFi
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.GeneralTextFieldSkin
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.analytics.Ga4EventData
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.markdown.MarkdownFormatAction
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.GeneralTextFieldMarkdown
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.GeneralTextFieldStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.generalTextFieldColors
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.isOutlined
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.rememberFieldTransformation
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.fields.rememberGeneralTextFieldSkin
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.fields.markdown.MarkdownFormattingBar
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.logFocusGain
@@ -119,15 +123,11 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.modifiers.
  * @param onMarkdownFormat Reports which formatting action was used, for hosts that log them.
  * @param shape Overrides the resting shape of the field. For [GeneralTextFieldStyle.Grouped], pass
  *   a [CornerBasedShape] (such as a segmented shape or custom [RoundedCornerShape]) so a Markdown
- *   formatting bar inherits its lower corners seamlessly.
+ *   formatting bar takes over its lower corners.
  * @param colors Overrides the colors of the field.
  * @param ga4Event Optional GA4 event data, logged when the field gains focus.
  */
-/**
- * The value-based public API still accepts Compose VisualTransformation implementations.
- *
- * The formatting bar owns caret placement; this overload exposes only text changes.
- */
+@Suppress("DEPRECATION")
 @Composable
 fun GeneralTextField(
     value: String,
@@ -166,7 +166,7 @@ fun GeneralTextField(
             label = null,
             placeholder = placeholder,
             supportingText = null,
-            leadingIcon = leadingIcon ?: SearchLeadingIcon,
+            leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search),
             leadingIconContentDescription = leadingIconContentDescription,
             trailingIcon = trailingIcon,
             trailingIconContentDescription = trailingIconContentDescription,
@@ -255,7 +255,7 @@ fun GeneralTextField(
         label = label,
         placeholder = placeholder,
         supportingText = errorText ?: supportingText,
-        leadingIcon = leadingIcon ?: SearchLeadingIcon.takeIf {
+        leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search).takeIf {
             style == GeneralTextFieldStyle.SearchOutlined
         },
         leadingIconContentDescription = leadingIconContentDescription,
@@ -334,6 +334,7 @@ fun GeneralTextField(
  * [GeneralTextFieldStyle.Search] is rejected: the Material search input owns its own text state, so
  * there is no caret for this overload to hand over.
  */
+@Suppress("DEPRECATION")
 @Composable
 fun GeneralTextField(
     value: TextFieldValue,
@@ -379,7 +380,7 @@ fun GeneralTextField(
         label = label,
         placeholder = placeholder,
         supportingText = errorText ?: supportingText,
-        leadingIcon = leadingIcon ?: SearchLeadingIcon.takeIf {
+        leadingIcon = leadingIcon ?: IconSource.Vector(imageVector = Icons.Outlined.Search).takeIf {
             style == GeneralTextFieldStyle.SearchOutlined
         },
         leadingIconContentDescription = leadingIconContentDescription,
@@ -463,6 +464,3 @@ fun GeneralTextField(
         }
     }
 }
-
-/** What a search field leads with when its caller names no icon of its own. */
-private val SearchLeadingIcon: IconSource = IconSource.Vector(imageVector = Icons.Outlined.Search)

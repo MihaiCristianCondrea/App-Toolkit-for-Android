@@ -19,19 +19,18 @@ package com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.ui.featur
 
 import androidx.compose.runtime.Immutable
 import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.data.models.TorchState
+import com.mihaicristiancondrea.android.apps.apptoolkit.feature.tiles.domain.models.LevelReading
 
 /**
  * Snapshot of live sensor and flashlight readings rendered by Quick Tools overview cards.
  *
  * @property heading Compass azimuth in degrees.
- * @property pitch Bubble level pitch angle in degrees.
- * @property roll Bubble level roll angle in degrees.
+ * @property level How the phone lies.
  * @property torch Current flashlight state and hardware dimming capabilities.
  */
 @Immutable
 data class LiveToolsUiState(
     val heading: Float = 0f,
-    val pitch: Float = 0f,
-    val roll: Float = 0f,
+    val level: LevelReading = LevelReading(),
     val torch: TorchState = TorchState(),
 )

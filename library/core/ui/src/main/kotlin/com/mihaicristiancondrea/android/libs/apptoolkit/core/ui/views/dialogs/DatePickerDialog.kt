@@ -24,14 +24,10 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.pickerMillisToIsoDate
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.mappers.todayAsPickerMillis
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.buttons.GeneralButtonStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButton
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.GeneralButtonStyle
-import java.time.Instant
-import java.time.LocalDate
-import java.time.ZoneId
-import java.time.ZoneOffset
-import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 /**
  * Returns the selected date as `yyyy-MM-dd`, the calendar day the person picked. The caller owns visibility, validation, and
@@ -63,18 +59,3 @@ fun DatePickerDialog(onDateSelected: (String) -> Unit, onDismiss: () -> Unit) {
         DatePicker(state = selectedDatePickerState)
     }
 }
-
-/**
- * Formats [pickerMillis] as `yyyy-MM-dd`. Material's date picker reports the picked day as
- * midnight UTC, so it is read in UTC: any other zone would move the date by a day.
- */
-internal fun pickerMillisToIsoDate(pickerMillis: Long): String =
-    Instant.ofEpochMilli(pickerMillis).atZone(ZoneOffset.UTC).toLocalDate()
-        .format(DateTimeFormatter.ISO_LOCAL_DATE.withLocale(Locale.ROOT))
-
-/**
- * Today in [zone] as the midnight UTC value the Material date picker uses for a selected day, so
- * the picker opens on the person's current calendar day whatever their offset from UTC.
- */
-internal fun todayAsPickerMillis(zone: ZoneId = ZoneId.systemDefault()): Long =
-    LocalDate.now(zone).atStartOfDay(ZoneOffset.UTC).toInstant().toEpochMilli()

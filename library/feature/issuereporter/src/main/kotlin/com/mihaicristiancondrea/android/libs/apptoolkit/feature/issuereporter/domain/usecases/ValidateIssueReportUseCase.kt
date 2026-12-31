@@ -17,9 +17,11 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.usecases
 
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.constants.IssueReportPatternConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.constants.IssueReportValidationConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportFieldError
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.models.IssueReportValidation
+import com.mihaicristiancondrea.android.libs.apptoolkit.feature.issuereporter.domain.transformers.normalizedReportText
 
 /**
  * Decides whether a report says enough to be worth filing, field by field.
@@ -57,7 +59,7 @@ class ValidateIssueReportUseCase {
             maximumLength = IssueReportValidationConstants.DESCRIPTION_MAX_LENGTH,
             minimumLetters = IssueReportValidationConstants.DESCRIPTION_MIN_LETTERS,
         ) ?: IssueReportFieldError.SameAsTitle.takeIf {
-            title.isNotEmpty() && (normalizeText(text = description) == normalizeText(text = title))
+            title.isNotEmpty() && (description.normalizedReportText() == title.normalizedReportText())
         }
 
     /**
@@ -87,15 +89,15 @@ class ValidateIssueReportUseCase {
 
     private fun emailError(email: String): IssueReportFieldError? = when {
         email.isEmpty() -> IssueReportFieldError.Missing
-        (email.length > IssueReportValidationConstants.EMAIL_MAX_LENGTH) || !EmailPattern.matches(input = email) ->
+        (email.length > IssueReportValidationConstants.EMAIL_MAX_LENGTH) || !IssueReportPatternConstants.EMAIL.matches(input = email) ->
             IssueReportFieldError.InvalidEmail
         else -> null
     }
 
     /** Whether [text] holds a link and, without its links, fewer than [minimumLetters] letters. */
     private fun isLinkOnly(text: String, minimumLetters: Int): Boolean =
-        LinkPattern.containsMatchIn(input = text) &&
-            extractLetters(text = text.replace(regex = LinkPattern, replacement = " ")).size < minimumLetters
+        IssueReportPatternConstants.LINK.containsMatchIn(input = text) &&
+            extractLetters(text = text.replace(regex = IssueReportPatternConstants.LINK, replacement = " ")).size < minimumLetters
 
     /** The letters and digits of [text], in any script, lowercased, one code point each. */
     private fun extractLetters(text: String): List<Int> = buildList {
@@ -126,23 +128,5 @@ class ValidateIssueReportUseCase {
             border[index] = matched
         }
         return letters.size - border[letters.size - 1]
-    }
-
-    private fun normalizeText(text: String): String =
-        text.lowercase().replace(regex = Whitespace, replacement = " ")
-
-    companion object {
-
-        private val LinkPattern = Regex(pattern = """(?i)(?:https?://|www\.)\S+""")
-
-        private val Whitespace = Regex(pattern = """\s+""")
-
-        /**
-         * A dotted local part, then a host of dotted labels ending in a top-level domain of two or
-         * more letters. Letters and digits may be in any script, for internationalised addresses.
-         */
-        private val EmailPattern = Regex(
-            pattern = """[\p{L}\p{N}_%+-]+(?:\.[\p{L}\p{N}_%+-]+)*@(?:[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?\.)+\p{L}{2,}""",
-        )
     }
 }

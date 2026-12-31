@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">Daftar bernomor</string>
     <string name="markdown_format_quote">Kutipan</string>
     <string name="markdown_supported">Markdown didukung</string>
+    <string name="nothing_found">Tidak ditemukan apa pun</string>
     <string name="onboarding_theme_dark_desc">Nyaman di mata.</string>
     <string name="onboarding_theme_light_desc">Terang dan energik.</string>
     <string name="onboarding_theme_system_desc">Sesuai dengan perangkat Anda.</string>

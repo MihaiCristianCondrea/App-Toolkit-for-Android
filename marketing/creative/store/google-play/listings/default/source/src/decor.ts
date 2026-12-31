@@ -9,7 +9,7 @@
  * No two shapes touch.
  */
 export type Role = "backdrop" | "bridge" | "accent";
-export type Piece = { role: Role; shape: string; cx: number; cy: number; size: number; color: string; rotate?: number };
+export type Piece = { role: Role; shape: string; cx: number; cy: number; size: number; color: string; rotate?: number; stops?: { at: number; color: string }[] };
 export type Point = { x: number; y: number };
 export type Box = { left: number; top: number; right: number; bottom: number };
 

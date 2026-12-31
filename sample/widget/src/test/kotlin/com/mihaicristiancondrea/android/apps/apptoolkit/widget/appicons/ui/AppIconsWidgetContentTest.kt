@@ -93,6 +93,7 @@ class AppIconsWidgetContentTest {
         ).assertExists()
     }
 
+    /** Only the arrow opens More apps; the title is a label, not a second way in. */
     @Test
     fun `content state renders more than nine catalog apps with app names at 3 by 3`() = runGlanceAppWidgetUnitTest {
         setContext(context)
@@ -108,7 +109,6 @@ class AppIconsWidgetContentTest {
             hasStartActivityClickAction(MoreAppsLink.intentFor(context.packageName)) and
                 hasAnyDescendant(hasContentDescription(context.getString(R.string.widget_apps_open_more_apps))),
         ).assertExists()
-        // Only the arrow opens More apps; the title is a label, not a second way in.
         onAllNodes(hasStartActivityClickAction(MoreAppsLink.intentFor(context.packageName))).assertCountEquals(1)
     }
 

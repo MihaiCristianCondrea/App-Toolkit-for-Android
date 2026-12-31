@@ -26,4 +26,9 @@
         <item quantity="other">%d Personen</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="one">%1$s Ziffer</item>
+        <item quantity="other">%1$s Ziffern</item>
+    </plurals>
+
 </resources>

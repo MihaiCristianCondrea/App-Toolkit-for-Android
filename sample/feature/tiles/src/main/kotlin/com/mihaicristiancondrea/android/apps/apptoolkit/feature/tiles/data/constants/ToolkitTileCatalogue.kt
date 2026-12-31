@@ -51,9 +51,14 @@ internal object ToolkitTileCatalogue {
         ToolkitTileCategoryData(id = "measure", tiles = persistentListOf(
             tile(ToolkitTileIds.RULER), tile(ToolkitTileIds.PROTRACTOR), tile(ToolkitTileIds.UNIT_CONVERTER),
             tile(ToolkitTileIds.BILL_SPLITTER), tile(ToolkitTileIds.COUNTER, requestKey = ToolkitTileIds.COUNTER),
-            tile(ToolkitTileIds.REACTION_TEST),
+            tile(ToolkitTileIds.DIGIT_COUNTER), tile(ToolkitTileIds.REACTION_TEST),
         )),
     )
+
+    /** Each tool's section, such as `sensors` or `chance`, by tool. */
+    val CATEGORY_IDS: Map<String, String> = CATEGORIES
+        .flatMap { category -> category.tiles.map { tile -> tile.id to category.id } }
+        .toMap()
 }
 
 private fun tile(

@@ -17,7 +17,6 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.usecases
 
-import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.DefaultReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.data.repositories.ReviewRepository
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.constants.ReviewEligibilityConstants
 import com.mihaicristiancondrea.android.libs.apptoolkit.integration.review.domain.models.ReviewHost
@@ -38,8 +37,8 @@ class RequestInAppReviewUseCase(
      * Launches the review flow when the user is eligible.
      *
      * The caller does not need to manage persisted session counts or prompt flags; both are
-     * updated inside this use case. Concurrent automatic and forced requests sharing a
-     * [DefaultReviewRepository] are serialized so eligibility and prompt history do not race.
+     * updated inside this use case. The request waits for one that is already running, see
+     * [ReviewRepository.withRequestLock].
      *
      * An eligible user on an install Play cannot serve (sideloaded, no Play Store, or a debug build
      * run from the IDE) gets [ReviewOutcome.Unavailable] rather than [ReviewOutcome.Failed]. The
@@ -58,40 +57,31 @@ class RequestInAppReviewUseCase(
      * threshold (`ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW`) and persistence rules remain
      * unchanged.
      */
-    suspend operator fun invoke(host: ReviewHost): ReviewOutcome {
-        val runRequest: suspend () -> ReviewOutcome = {
-            val sessionCount = reviewRepository.sessionCount().first()
-            val hasPromptedBefore = reviewRepository.hasPromptedReview().first()
-            val eligible = (sessionCount >= ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW) && !hasPromptedBefore
+    suspend operator fun invoke(host: ReviewHost): ReviewOutcome = reviewRepository.withRequestLock {
+        val sessionCount = reviewRepository.sessionCount().first()
+        val hasPromptedBefore = reviewRepository.hasPromptedReview().first()
+        val isEligible = sessionCount >= ReviewEligibilityConstants.MIN_SESSIONS_FOR_REVIEW && !hasPromptedBefore
 
-            val outcome = when {
-                !eligible -> ReviewOutcome.NotEligible
+        val outcome = when {
+            !isEligible -> ReviewOutcome.NotEligible
 
-                !reviewRepository.isReviewAvailable(activity = host.activity) ->
-                    ReviewOutcome.Unavailable
+            !reviewRepository.isReviewAvailable(activity = host.activity) -> ReviewOutcome.Unavailable
 
-                reviewRepository.launchReview(activity = host.activity) -> {
-                    withContext(context = NonCancellable) {
-                        reviewRepository.setHasPromptedReview(value = true)
-                        reviewRepository.incrementSessionCount()
-                    }
-                    ReviewOutcome.Launched
+            reviewRepository.launchReview(activity = host.activity) -> {
+                withContext(context = NonCancellable) {
+                    reviewRepository.setHasPromptedReview(value = true)
+                    reviewRepository.incrementSessionCount()
                 }
-
-                else -> ReviewOutcome.Failed
+                ReviewOutcome.Launched
             }
 
-            if (outcome != ReviewOutcome.Launched) {
-                currentCoroutineContext().ensureActive()
-                reviewRepository.incrementSessionCount()
-            }
-            outcome
+            else -> ReviewOutcome.Failed
         }
 
-        return if (reviewRepository is DefaultReviewRepository) {
-            reviewRepository.withRequestLock(block = runRequest)
-        } else {
-            runRequest()
+        if (outcome != ReviewOutcome.Launched) {
+            currentCoroutineContext().ensureActive()
+            reviewRepository.incrementSessionCount()
         }
+        outcome
     }
 }

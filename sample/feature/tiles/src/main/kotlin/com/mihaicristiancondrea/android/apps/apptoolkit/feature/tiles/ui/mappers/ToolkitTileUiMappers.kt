@@ -109,6 +109,12 @@ private fun String.tileVisuals(): TileVisuals = when (this) {
         ToolkitTileIcon.Counter
     )
 
+    ToolkitTileIds.DIGIT_COUNTER -> TileVisuals(
+        R.string.tile_digit_counter_title,
+        R.string.tile_digit_counter_summary,
+        ToolkitTileIcon.DigitCounter
+    )
+
     ToolkitTileIds.MATERIAL_COLORS -> TileVisuals(
         R.string.tool_material_colors_title,
         R.string.tool_material_colors_summary,

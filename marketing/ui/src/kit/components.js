@@ -1,8 +1,11 @@
 import {wheelBody} from "./decision-wheel.js";
 import {waterBody} from "./water-eject.js";
 import "./bell.js";
-import { measureBody, rulerDialog, protractorDialog } from "./measure.js";
+import { measureBody, protractorDialog } from "./measure.js";
+import { rulerDialog } from "./ruler.js";
 import { chanceBody } from "./chance.js";
+import { digitCounterBody } from "./digit-counter.js";
+import { levelBody } from "./level.js";
 import { html, nothing } from "lit";
 import { shapeMaskStyle, shapeUrl } from "./assets.js";
 import { extraToolBody } from "./tool-bodies.js";
@@ -94,6 +97,17 @@ export function toolMetaChips({
   `;
 }
 
+/** ToolSheetHeader.kt: the tool's shape, name and summary, and the way out. Every tool sheet and full-screen tool has it. */
+export const toolHeader = (tool, onClose) => html`
+  <div class="tk-sheet-title-row">
+    ${shapeBadge({ shape: tool.shape, icon: tool.icon, palette: tool.palette, size: 64, iconSize: 32 })}
+    <div class="tk-sheet-title-meta">
+      <h3 class="tk-sheet-title">${tool.title}</h3>
+      ${tool.subtitle ? html`<p class="tk-sheet-sub">${tool.subtitle}</p>` : nothing}
+    </div>
+    <md-icon-button aria-label="Close" @click=${() => onClose?.()}><md-icon>close</md-icon></md-icon-button>
+  </div>`;
+
 /**
  * The overlay a tool opens, for the shell's `overlay` (Material Next draws the scrim, the sheet, dismissal and
  * focus): `ToolkitToolBottomSheet.kt` (`ToolSheetHeader` with the 56 dp `TileIconBadge`,
@@ -103,28 +117,21 @@ export function toolMetaChips({
 export function toolOverlay({ tool, state, onState, onClose, showQuickSettingsAction = true }) {
   if (!tool) return null;
   if (tool.id === "protractor") {
-    return { presentation: "fullscreen", label: tool.title, content: protractorDialog(state, onState, onClose), onDismiss: onClose };
+    return { presentation: "fullscreen", label: tool.title, content: protractorDialog(state, onState, toolHeader(tool, onClose)), onDismiss: onClose };
   }
   if (tool.id === "material_colors") {
-    const badge = shapeBadge({ shape: tool.shape, icon: tool.icon, palette: tool.palette || "gold", size: 64, iconSize: 32 });
-    return { presentation: "sheet", label: tool.title, handle: false, flush: true, content: materialColorsSheet(onClose, badge), onDismiss: onClose };
+    const header = toolHeader({ ...tool, subtitle: null }, onClose);
+    return { presentation: "sheet", label: tool.title, handle: false, flush: true, content: materialColorsSheet(state, onState, header), onDismiss: onClose };
   }
   if (tool.id === "ruler") {
-    return { presentation: "fullscreen", label: tool.title, content: rulerDialog(state, onState, onClose), onDismiss: onClose };
+    return { presentation: "fullscreen", label: tool.title, content: rulerDialog(state, onState, toolHeader(tool, onClose)), onDismiss: onClose };
   }
   const isAdded = Boolean(state.addedTiles?.[tool.id]);
-  const showQsCard = showQuickSettingsAction && tool.supportsTile !== false;
+  const showQsCard = showQuickSettingsAction && Boolean(tool.tile);
   const accent = tool.palette && tool.palette !== "gold" ? tool.palette : nothing;
   const content = html`
     <div class="tk-sheet-content ${tool.id === "bell" ? "tk-bell-sheet" : ""}" data-accent=${accent}>
-      <div class="tk-sheet-title-row">
-        ${shapeBadge({ shape: tool.shape, icon: tool.icon, palette: tool.palette || "gold", size: 64, iconSize: 32 })}
-        <div class="tk-sheet-title-meta">
-          <h3 class="tk-sheet-title">${tool.title}</h3>
-          <p class="tk-sheet-sub">${tool.subtitle}</p>
-        </div>
-        <md-icon-button aria-label="Close" @click=${() => onClose?.()}><md-icon>close</md-icon></md-icon-button>
-      </div>
+      ${toolHeader(tool, onClose)}
       ${renderToolBody(tool, state, onState)}
       ${showQsCard
         ? html`<div class="tk-qs-integration-group">
@@ -157,37 +164,15 @@ export function toolOverlay({ tool, state, onState, onClose, showQuickSettingsAc
 function renderToolBody(tool, state, onState) {
   if(tool.id === "decision_wheel") return wheelBody(state,onState);
   if(tool.id === "water_eject") return waterBody(state,onState);
+  if (tool.id === "bubble_level") return levelBody(state, onState);
+  if (tool.id === "digit_counter") return digitCounterBody(state, onState);
   if (tool.id === "bell") {
     return html`<tk-bell .motionAvailable=${state.bellMotionAvailable !== false} .capture=${Boolean(state.bellCapture)}
-      .shake=${Boolean(state.bellShake)} .onShakeHandled=${onState ? () => onState({ bellShake: false }) : undefined}></tk-bell>`;
+      .audioFailed=${Boolean(state.bellAudioFailed)} .shake=${Boolean(state.bellShake)} .onShakeHandled=${onState ? () => onState({ bellShake: false }) : undefined}></tk-bell>`;
   }
   const measure = measureBody(tool,state,onState);
   if (measure) return measure;
   const chance = chanceBody(tool, state, onState);
   if (chance) return chance;
-  const extra = extraToolBody(tool, state, onState);
-  if (extra) return extra;
-  switch (tool.id) {
-    default: {
-      return html`
-        <div class="tk-tool-interactive">
-          <div class="tk-result-banner">
-            <div>
-              <div class="label-small">Interactive Tool Surface</div>
-              <div class="title-medium" style="font-weight:600">
-                ${tool.title} is ready
-              </div>
-            </div>
-            <span class="material-symbols-outlined">${tool.icon}</span>
-          </div>
-          <p
-            class="body-medium"
-            style="margin:0;color:var(--md-sys-color-on-surface-variant)"
-          >
-            ${tool.description || tool.subtitle}
-          </p>
-        </div>
-      `;
-    }
-  }
+  return extraToolBody(tool, state, onState);
 }

@@ -34,4 +34,13 @@
         <item quantity="other">%d شخص</item>
     </plurals>
 
+    <plurals name="tool_digit_counter_digits">
+        <item quantity="zero">%1$s رقم</item>
+        <item quantity="one">%1$s رقم</item>
+        <item quantity="two">%1$s رقمان</item>
+        <item quantity="few">%1$s أرقام</item>
+        <item quantity="many">%1$s رقمًا</item>
+        <item quantity="other">%1$s رقم</item>
+    </plurals>
+
 </resources>

@@ -17,10 +17,10 @@
 
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.effects.snowfall.fallback
 
-import kotlin.random.Random
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import kotlin.random.Random
 
 class SnowfallSimulationTest {
 
@@ -52,6 +52,7 @@ class SnowfallSimulationTest {
         assertEquals(mdpi.flakeCount, xxhdpi.flakeCount)
     }
 
+    /** The simulation runs long enough for every flake to cross the whole screen at least once. */
     @Test
     fun `flakes fall and re-enter from the top once past the bottom`() {
         val simulation = simulation(SnowfallFallbackStyle(density = 0.5f))
@@ -61,7 +62,6 @@ class SnowfallSimulationTest {
         val after = (0 until simulation.flakeCount).map { simulation.positionOf(it).y }
         assertTrue(before.indices.all { after[it] > before[it] }, "every flake moves down")
 
-        // Long enough for every flake to cross the whole screen at least once.
         repeat(3_000) { simulation.advance(elapsedMillis = 16f) }
         (0 until simulation.flakeCount).forEach { index ->
             val position = simulation.positionOf(index)

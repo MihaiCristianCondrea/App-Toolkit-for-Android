@@ -15,7 +15,6 @@
   ~ along with this program. If not, see <https://www.gnu.org/licenses/>.
   -->
 
-<!-- App Toolkit's splash: the toolbox hops once a second while the wrench and screwdriver rock. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt">
 
@@ -26,7 +25,6 @@
             android:viewportWidth="393"
             android:viewportHeight="393">
 
-            <!-- Scales from the box's bottom edge, so it squashes on the ground it lands on. -->
             <group
                 android:name="toolbox"
                 android:pivotX="196.5"

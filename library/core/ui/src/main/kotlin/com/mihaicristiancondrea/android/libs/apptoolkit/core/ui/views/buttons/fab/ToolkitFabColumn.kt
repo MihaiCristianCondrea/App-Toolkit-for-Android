@@ -29,11 +29,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.key
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.unit.Dp
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.fab.ToolkitFab
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.styles.spacing.spacing
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.constants.ToolkitFabConstants
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.buttons.ButtonFeedback
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.FabScrollBehavior
 
 /**
  * Draws [fabs] as a column at the bottom end of the screen, top to bottom in list order, so the
@@ -42,6 +43,10 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.Bu
  *
  * The Toolkit's scaffolds call this for the buttons a destination or a screen declares; call it
  * directly only in a scaffold of your own.
+ *
+ * @param expanded False folds every extended button to its icon, as the Toolkit's scaffolds do while
+ * content scrolls toward its end (see [FabScrollBehavior]); a button's own [ToolkitFab.expanded]
+ * still applies.
  */
 @Composable
 fun ToolkitFabColumn(
@@ -49,11 +54,6 @@ fun ToolkitFabColumn(
     modifier: Modifier = Modifier,
     spacing: Dp = MaterialTheme.spacing.large,
     feedback: ButtonFeedback = ButtonFeedback(),
-    /**
-     * False folds every extended button to its icon, as the Toolkit's scaffolds do while content
-     * scrolls toward its end (see [FabScrollBehavior]); a button's own [ToolkitFab.expanded] still
-     * applies.
-     */
     expanded: Boolean = true,
 ) {
     if (fabs.isEmpty()) return
@@ -66,8 +66,8 @@ fun ToolkitFabColumn(
             key(fab.id) {
                 AnimatedVisibility(
                     visible = fab.visible,
-                    enter = scaleIn(transformOrigin = FabOrigin) + fadeIn(),
-                    exit = scaleOut(transformOrigin = FabOrigin) + fadeOut(),
+                    enter = scaleIn(transformOrigin = ToolkitFabConstants.TRANSFORM_ORIGIN) + fadeIn(),
+                    exit = scaleOut(transformOrigin = ToolkitFabConstants.TRANSFORM_ORIGIN) + fadeOut(),
                 ) {
                     ToolkitFloatingActionButton(fab, feedback, expanded = expanded)
                 }
@@ -75,6 +75,3 @@ fun ToolkitFabColumn(
         }
     }
 }
-
-/** Buttons grow from, and shrink into, the corner they sit in. */
-private val FabOrigin = TransformOrigin(pivotFractionX = 1f, pivotFractionY = 1f)

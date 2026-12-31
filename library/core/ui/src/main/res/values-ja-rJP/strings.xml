@@ -35,6 +35,7 @@
     <string name="markdown_format_numbered_list">番号付きリスト</string>
     <string name="markdown_format_quote">引用</string>
     <string name="markdown_supported">Markdown に対応</string>
+    <string name="nothing_found">見つかりませんでした</string>
     <string name="onboarding_theme_dark_desc">目に優しい。</string>
     <string name="onboarding_theme_light_desc">明るくエネルギッシュ。</string>
     <string name="onboarding_theme_system_desc">デバイスに合わせる。</string>

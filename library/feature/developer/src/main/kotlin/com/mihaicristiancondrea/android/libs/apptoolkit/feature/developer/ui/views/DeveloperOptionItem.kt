@@ -32,10 +32,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.designsystem.ui.models.MotionTempo
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceAnimation
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.EntranceStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.screen.entrance.EntranceReplay
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.styles.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.ChoicePreferenceItem
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.PreferenceItemDefaults
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.preferences.SwitchPreferenceItem
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.R
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.constants.DeveloperOptionConstants
@@ -56,9 +57,9 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.mod
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.accessoryModes
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.developer.ui.transformers.effectiveAccessoryMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellCapabilitiesUiModel
-import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.layout.ShellLayoutMode
 import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.models.motion.TabTransitionStyle
+import com.mihaicristiancondrea.android.libs.apptoolkit.navigation.ui.navigation.ShellGraph
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.AnimationSpeed
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.BackEdgeStyle
 import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.NavigationBarStyle
@@ -69,6 +70,8 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.shell.ui.models.TopBarOv
 /**
  * One shell override: it renders [settings] and reports changes through [onChange], so the change
  * applies to the whole app at once and persists.
+ *
+ * @param ownEntrance The app's own entrance animation, when it has one to offer beside the Toolkit's.
  */
 @Composable
 internal fun DeveloperOptionItem(
@@ -77,6 +80,7 @@ internal fun DeveloperOptionItem(
     onChange: (DeveloperOptionsEvent) -> Unit,
     graph: ShellGraph,
     capabilities: ShellCapabilitiesUiModel,
+    ownEntrance: EntranceAnimation?,
     modifier: Modifier = Modifier,
     shapes: ListItemShapes = PreferenceItemDefaults.segmentedShapes(index = 0, count = 1),
 ) {
@@ -202,7 +206,7 @@ internal fun DeveloperOptionItem(
 
         DeveloperOption.EntranceStyle -> ChoicePreferenceItem(
             title = stringResource(id = R.string.shell_dev_entrance_style),
-            options = EntranceStyle.entries,
+            options = listOfNotNull(ownEntrance) + EntranceStyle.entries,
             selected = settings.entranceStyle,
             optionLabel = { entranceStyleLabel(value = it) },
             onSelect = { onChange(DeveloperOptionsEvent.SetEntranceStyle(value = it)) },

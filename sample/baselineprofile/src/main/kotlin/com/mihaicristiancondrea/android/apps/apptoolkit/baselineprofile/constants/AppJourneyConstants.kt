@@ -26,6 +26,7 @@ internal object AppJourneyConstants {
     const val WORKSPACE_QUICK_TOOLS = "workspace_quick_tools"
     const val WORKSPACE_MEASURE = "workspace_measure"
     const val WORKSPACE_PLAY = "workspace_play"
+    const val TOOL_BUBBLE_LEVEL = "bubble_level"
     const val TOOL_UNIT_CONVERTER = "unit_converter"
     const val TOOL_DECISION_WHEEL = "decision_wheel"
     const val TOOL_BELL = "bell"
@@ -39,4 +40,7 @@ internal object AppJourneyConstants {
     const val STARTUP_TIMEOUT_MS = 15_000L
     const val UI_TIMEOUT_MS = 10_000L
     const val DRAWER_CLICK_TIMEOUT_MS = 2_000L
+
+    /** How long a tool that moves on its own is watched for its frame times. */
+    const val LIVE_TOOL_WATCH_MS = 3_000L
 }

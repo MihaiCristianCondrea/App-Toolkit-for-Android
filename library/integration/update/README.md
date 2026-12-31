@@ -10,7 +10,7 @@ Encapsulates Google Play in-app update checks, update-flow launches, and reusabl
 - `InAppUpdateRemoteDataSource` and `DefaultInAppUpdateRemoteDataSource` (`data/remote`) for Play Core `AppUpdateManager` communication and immediate update launches.
 - `InAppUpdateRepository`, `DefaultInAppUpdateRepository` (`data/repositories`), and `InAppUpdateHost` / `InAppUpdateResult` (`data/models`).
 - The `in_app_update` analytics vocabulary in `ui/analytics` (`InAppUpdateAnalytics`, `inAppUpdateEvent`, `logInAppUpdate`), reported only when Play says an update exists.
-- Composition-local binding in `ui/compositions/LocalInAppUpdateRepository.kt` (`LocalInAppUpdateRepository`, `ProvideInAppUpdateRepository`, `rememberInAppUpdateRepository`), mirroring `LocalTelemetry`.
+- Composition-local binding in `ui/compositions/LocalInAppUpdateRepository.kt` (`LocalInAppUpdateRepository`, `rememberInAppUpdateRepository`), mirroring `LocalTelemetry`.
 - Reusable immediate update orchestration in `ui/effects/InAppUpdateEffect.kt` (`InAppUpdateEffect`, `rememberIsInAppUpdateActiveState`), which owns the `StartIntentSenderForResult` launcher, checks on `ON_RESUME`, recovers interrupted immediate updates, retains session settlement across configuration changes, and reports analytics and diagnostics through `LocalTelemetry`.
 
 ## Does not own
@@ -36,7 +36,7 @@ Encapsulates Google Play in-app update checks, update-flow launches, and reusabl
 
 ```mermaid
 flowchart TD
-    Root[ProvideAppToolkit / ProvideInAppUpdateRepository] --> Local[LocalInAppUpdateRepository]
+    Root[ProvideAppToolkit] --> Local[LocalInAppUpdateRepository]
     HostUI[Host composition] --> Effect[InAppUpdateEffect]
     Local --> Effect
     Effect -->|ON_RESUME when session unsettled| Active[Mark update flow active in ViewModelStoreOwner session]
@@ -92,7 +92,7 @@ If `LocalInAppUpdateRepository.current` is null, such as in Compose previews or 
 ## Public contracts
 
 - `InAppUpdateEffect()` and `rememberIsInAppUpdateActiveState()` (`ui/effects`).
-- `LocalInAppUpdateRepository`, `ProvideInAppUpdateRepository`, and `rememberInAppUpdateRepository()` (`ui/compositions`).
+- `LocalInAppUpdateRepository` and `rememberInAppUpdateRepository()` (`ui/compositions`).
 - `InAppUpdateRepository`, `InAppUpdateHost`, `InAppUpdateResult`, and `updateModule`.
 
 ## Internal implementations

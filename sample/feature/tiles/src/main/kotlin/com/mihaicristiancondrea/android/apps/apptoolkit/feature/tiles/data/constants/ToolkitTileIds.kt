@@ -24,6 +24,7 @@ object ToolkitTileIds {
     const val DICE_ROLL = "dice_roll"
     const val BELL = "bell"
     const val COUNTER = "counter"
+    const val DIGIT_COUNTER = "digit_counter"
     const val COMPASS = "compass"
     const val BUBBLE_LEVEL = "bubble_level"
     const val REACTION_TEST = "reaction_test"

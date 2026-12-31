@@ -46,6 +46,17 @@ class AdBannerLifecycleTest {
     @get:Rule
     val compose = createAndroidComposeRule<ComponentActivity>()
 
+    /**
+     * The load callback posts to the main looper, which the paused clock does not drain.
+     *
+     * During the exit animation, the view must still exist without crashing and must not be
+     * destroyed yet.
+     *
+     * Advance past the end of shrinkVertically(): AnimatedVisibility disposes its content and
+     * destroys once.
+     *
+     * Disposing the parent composable afterwards must not destroy the same AdView a second time.
+     */
     @Test
     fun disabling_ads_keeps_rendered_ad_view_valid_during_exit_animation_and_destroys_once() {
         var showAds by mutableStateOf(true)
@@ -72,27 +83,22 @@ class AdBannerLifecycleTest {
         compose.runOnIdle {
             callbacks.single().onAdLoaded(mockk(relaxed = true))
         }
-        // The load callback posts to the main looper, which the paused clock does not drain.
         shadowOf(Looper.getMainLooper()).idle()
         compose.mainClock.advanceTimeBy(1_000L)
         compose.onNodeWithTag("ad-banner").assertExists()
         assertEquals(0, destroyCalls)
 
-        // Flip showAds to false: shrinkVertically() begins its exit animation while activeEntry becomes null.
         showAds = false
         compose.mainClock.advanceTimeByFrame()
         compose.mainClock.advanceTimeBy(50L)
 
-        // During the exit animation, the view must still exist without crashing and must not be destroyed yet.
         compose.onNodeWithTag("ad-banner").assertExists()
         assertEquals(0, destroyCalls)
 
-        // Advance past the end of shrinkVertically(): AnimatedVisibility disposes its content and destroys once.
         compose.mainClock.advanceTimeBy(1_000L)
         compose.onNodeWithTag("ad-banner").assertDoesNotExist()
         assertEquals(1, destroyCalls)
 
-        // Disposing the parent composable afterwards must not destroy the same AdView a second time.
         inComposition = false
         compose.mainClock.advanceTimeByFrame()
         assertEquals(1, destroyCalls)

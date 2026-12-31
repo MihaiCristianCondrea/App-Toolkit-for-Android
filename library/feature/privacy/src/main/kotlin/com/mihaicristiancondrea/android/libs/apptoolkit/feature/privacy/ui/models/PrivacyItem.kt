@@ -20,9 +20,7 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.mode
 import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.models.UiText
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.privacy.ui.contracts.PrivacyItemAction
 
-/**
- * Represents an entry displayed on the privacy screen.
- */
+/** One entry of the Privacy screen. */
 sealed interface PrivacyItem {
     /** Unique, stable identifier used for LazyColumn item keys and analytics. */
     val key: String

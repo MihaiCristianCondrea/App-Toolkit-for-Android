@@ -19,7 +19,9 @@ package com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.
 
 import android.Manifest
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.common.ui.extensions.openUrl
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsCategory
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsConfig
 import com.mihaicristiancondrea.android.libs.apptoolkit.feature.settings.ui.models.SettingsPreference
@@ -29,6 +31,7 @@ import com.mihaicristiancondrea.android.libs.apptoolkit.feature.permissions.ui.m
 
 @Composable
 internal fun List<Permission>.toPermissionSettingsConfig(): SettingsConfig {
+    val context = LocalContext.current
     val permissionsByProtection = groupBy(Permission::protection)
     val categories = Permission.Protection.entries.mapNotNull { protection ->
         val permissions = permissionsByProtection[protection] ?: return@mapNotNull null
@@ -48,6 +51,7 @@ internal fun List<Permission>.toPermissionSettingsConfig(): SettingsConfig {
                         ?: permission.description ?: permission.name.takeIf {
                             permission.label != null && permission.label != permission.name
                         },
+                    action = permission.link?.let { link -> { context.openUrl(url = link) } },
                 )
             },
         )

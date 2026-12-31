@@ -18,7 +18,7 @@
 package com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.compositions
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.views.buttons.fab.FabHost
+import com.mihaicristiancondrea.android.libs.apptoolkit.core.ui.states.FabHost
 
 /** The [FabHost] of the Toolkit scaffold around this point of the composition, if any. */
 val LocalFabHost = staticCompositionLocalOf<FabHost?> { null }

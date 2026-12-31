@@ -53,6 +53,7 @@ class DefaultToolkitTilesPreferencesDataSourceTest {
             edge = RulerEdge.End,
             countFromEnd = true,
             inchDivisions = 32,
+            synced = true,
             advanced = true,
         )
         source.saveRulerSettings(chosen)
