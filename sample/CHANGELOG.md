@@ -2,7 +2,9 @@
 
 ---
 
-# Unreleased
+# December 31, 2026
+
+**Version:** `26.12.06`
 
 ### Added
 
